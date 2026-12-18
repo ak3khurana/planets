@@ -308,3 +308,62 @@ File names for Book III:
 - [ ] Footnote labels follow the file's prefix; all definitions at the end; every label used is defined.
 - [ ] HOME material developed; other chapters' HOME material only glanced at.
 - [ ] The prose sings. Read the opening and closing paragraphs aloud in your head. If they don't stir you, rewrite them.
+
+---
+
+## 12. Quotation Assignments After Fact-Check (binding)
+
+The quotation register (`_research/vetted-quotations.md`) has been completed. Use only ✅ wording; follow every ⚠️ note. Key assignments and corrections:
+
+- **Book I Ch 3 (HOME):** Augustine, *Tractates on John* 120.2 — "This second Adam bowed His head and fell asleep on the cross, that a spouse might be formed for Him from that which flowed from the sleeper's side." (Also the "opened… gate of life" line.) Chrysostom's Good Friday catechesis may be cited per its ⚠️ note (cite Liturgy of the Hours).
+- **Book II Ch 1 (HOME):** Augustine, *City of God* 22.17 on the verb "built" (✅) — superb support for *banah*. Matthew Henry (✅, credit Henry with the wording, note the idea is older — Peter Lombard). Aquinas ST I q.92 a.3 in the FEDP wording only.
+- **Book I Ch 9:** Chesterton's "true soldier" — **paraphrase only** (or "in the form in which it is usually quoted"). Mansfield's definition is **"confidence in a situation of risk"**. Lewis's Screwtape courage line ✅. Faramir ✅ (*The Two Towers*, Book IV, ch. 5).
+- **Book I Ch 4:** Lewis, "Priestesses in the Church?" — the word is **"sensitive"** ("living and sensitive figures"), never "seminal".
+- **Book I Ch 7:** Mead quotation ✅ via secondary sources; acknowledge her next point about women (paraphrase) so as not to distort her. Gilmore: "Man-the-Impregnator-Protector-Provider" ✅.
+- **Book I Ch 10:** Chrysostom Homily 20 (New Advent wording) ✅; Lewis *Four Loves* headship line ✅ and *Mere Christianity* lines ✅; Danvers Affirmation 4 ✅ ("loving, humble headship… domination or passivity… intelligent, willing submission… usurpation or servility") — this Danvers line may also be used in Book II Ch 10 and Book III Ch 3/6.
+- **Book I Ch 11 / Book III Ch 7:** Tolkien Letter 43 — only the two ✅ lines. Bonhoeffer wedding sermon ✅ is HOME in Book III Ch 7.
+- **Book I Ch 13:** Lewis *Abolition of Man* full ✅ passage. Elisabeth Elliot, *The Mark of a Man* line is ⚠️ — use only with "as she put it" and the exact ⚠️ wording, or paraphrase.
+- **Book I Epilogue:** Roosevelt ✅ ("who knows great enthusiasms, the great devotions"). Jim Elliot ✅ with "**that which** he cannot lose".
+- **Book II Ch 3:** Irenaeus 3.22.4 ✅. Elisabeth Elliot "This is what I understand to be the essence of femininity. It means surrender." ✅ — give her context (Mary's "Behold the handmaid"; surrender as self-gift, not servility). Could also serve Ch 10; use in only one of them (Ch 3).
+- **Book II Ch 4:** Lewis *That Hideous Strength* "so masculine that we are all feminine in relation to it" ✅ (Ransom to Jane, ch. 14). *rachamim*/*rechem*: say "related", not "derived".
+- **Book II Ch 9:** Perpetua's "I cannot be called anything other than what I am, a Christian" ✅ (Musurillo). *ʾeshet chayil* occurs exactly three times (Ruth 3:11; Prov 12:4; 31:10); Boaz is *ʾish gibbor chayil* (Ruth 2:1) — a lovely pairing.
+- **Book II Ch 10:** Danvers Affirmation 4 and Nashville Article 3 may be quoted. Do not reuse Elliot's "surrender" line (it's in Ch 3).
+- **Book II Ch 11:** Dostoevsky — write that Myshkin is *reported* to have said "beauty will save the world" (Ippolit attributes it to him). Lewis's Sarah Smith: only "Every young man or boy that met her became her son." ✅ (could alternatively serve Ch 12 — assign it to **Ch 12**).
+- **Book II Ch 12:** Chesterton Rule of Three ✅ ("every one / some one"); JP2 *Mulieris Dignitatem* 30 ✅; *Letter to Women* "Thank you, women who are mothers!…" ✅; Wallace ✅ (poem "What Rules the World", 1865); Sarah Smith line ✅.
+- **Book II Ch 13:** Edith Stein — the long "expansive and open" passage is **not fully confirmed**: quote only the confirmed opening clauses ("expansive and open to all human beings… quiet so that no small weak flame will be extinguished by stormy winds… warm so as not to benumb fragile buds") and paraphrase the rest; or quote the confirmed line "The woman's soul is fashioned as a shelter in which other souls may unfold." Source: "Fundamental Principles of Women's Education" (1930), in *Essays on Woman*, trans. Freda Mary Oben (ICS, 1987; 2nd ed. 1996). Elisabeth Elliot's *Let Me Be a Woman* "wings" line is ⚠️ — may be used as "in words often quoted from *Let Me Be a Woman*" with exact ⚠️ text, or paraphrased.
+- **Book II Epilogue:** "Apostle to the apostles": Hippolytus applied the idea to the women at the tomb (paraphrase); the Latin title *apostolorum apostola* for Mary Magdalene is medieval (pseudo-Rabanus; Aquinas on John 20). Say exactly that.
+- **Book III Ch 1:** JP2 "Man becomes the image of God not so much in the moment of solitude as in the moment of communion." ✅ (14 Nov 1979). Nuptial meaning per ✅ 16 Jan 1980 wording (vatican.va translation).
+- **Book III Ch 11:** Augustine *City of God* 22.17 ✅ ("the sex of woman is not a vice, but nature"; "He, then, who created both sexes will restore both").
+- **Anywhere (once per book at most):** Augustine *Confessions* 1.1 (Chadwick) ✅; Irenaeus 4.20.7 — "the glory of God is a living man; and the life of man consists in beholding God" (never "fully alive"); Nietzsche's why/how line credited to Nietzsche as quoted by Frankl.
+- **Not usable in quotation marks:** Kass (paraphrase his readings), Alice von Hildebrand (paraphrase), the Tolkien "devil… sex" line, Elliot's "receive the given" line, Chesterton's "Mrs. Jones" sentence.
+- **ʿezer:** 21 occurrences; God is the helper in about 15–16. Do not claim the root means "strength/power" as fact (it's disputed). **ʿabad/shamar** priestly reading: present as a strong scholarly position (Wenham, Beale), not consensus.
+
+## 13. Science Notes After Fact-Check (binding)
+
+Follow `_research/vetted-sources-science.md` exactly, especially its REJECTED / CORRECTED list. In brief:
+- **Abraham 2014:** the "primary-caregiving fathers" with mother-like amygdala activation were gay fathers in two-father homes — say so if used, or (better) use the general finding: across fathers, more hands-on care time correlated with stronger amygdala–STS connectivity.
+- **Stoet & Geary 2018:** cite with its 2020 corrigendum and the Richardson et al. 2020 challenge; prefer Falk & Hermle 2018 as the main support for "freedom amplifies difference."
+- **Schmitt 2008:** strongest predictor is national human development (health, education, wealth); it has a 2009 correction.
+- **Janssen 2000:** has a 2014 correction; say "men carry substantially more skeletal muscle, and the difference is larger in the upper body."
+- **Gottman:** cite Gottman & Levenson 1992 for withdrawal as a divorce predictor; the "85% of stonewallers are men" figure only "according to the Gottman Institute."
+- **Ingalhalikar 2014:** contested (Hänggi 2014: brain size, not sex); use the "safe wording."
+- **Connellan 2000 + Khan et al. 2026:** newborn girls give a larger share of looking time to faces; do NOT say newborn boys prefer mechanical objects.
+- **Monkey toy studies:** males strongly preferred wheeled toys; females were more flexible — not "preferred dolls."
+- **Phoenix 1959:** guinea pigs. **Young & Wang 2004:** voles. Say so.
+- **Chetty 2020:** father presence in the *neighborhood*. **Chetty 2014:** community-level, correlational.
+- **Jordan 2010:** one of 24 carriers was a true tetrachromat — a rare case.
+- **Hoekzema 2017:** changes lasted "at least two years," framed as refinement/specialization, not loss.
+- **Archer 2004:** no sex difference in anger; Card 2008 found indirect-aggression differences trivial — do not claim girls are more indirectly aggressive.
+- **Paquette 2004, Taylor 2000, Baumeister & Sommer 1997:** theory — "proposes."
+- **Hall et al. 2025:** female advantage in decoding emotion is small but extremely consistent (d ≈ 0.24).
+- **Del Giudice 2012:** multivariate D = 2.71 (~10% overlap); replication Kaiser et al. 2020 D ≈ 2.06–2.10; use the safe wording.
+- **Hyde 2005 / Zell 2015:** most single-trait differences are small (average d ≈ 0.21) — always pair with the multivariate and large-difference findings.
+- **Gilmore:** he concludes the manhood pattern is cultural rather than innate — represent him accurately (we may read his data as testimony to a design he does not himself affirm).
+- **Hrdy:** argues against a simple automatic "maternal instinct" — don't cite her for one.
+- **Klein & Flanagan 2016:** say "males and females differ in immune responses, contributing to sex differences in autoimmune disease, infection, and vaccine response"; do not assert direction from this source alone. (It is common medical knowledge that women have far higher rates of autoimmune disease; that may be stated.)
+- **CDC:** 2024 suicide rate males ≈ 22.2 vs females ≈ 5.6 per 100,000 (nearly 4:1; NCHS Data Brief 572); life expectancy 2024 males 76.5, females 81.4 (NCHS Data Brief 548).
+- **Lassek & Gaulin 2009:** "summarize" men as having ~61% more total muscle, ~75% more arm muscle, ~90% greater upper-body strength.
+- **Leyk 2007:** "90% of females produced less force than 95% of males"; elite female athletes averaged the 25th percentile of men.
+- **Wilcox 2004:** 2.8% (regularly attending evangelical husbands) vs 7.2% (nominal) reported domestic violence; cite with Ellison & Anderson 2001; key variable is attendance.
+- **Survey Center 2021:** men with no close friends 3% (1990) → 15% (2021); six-or-more close friends 55% → 27%.
+- **Mansfield:** quote "confidence in a situation of risk" (the quotation register overrides the books table).

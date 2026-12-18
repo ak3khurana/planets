@@ -147,6 +147,6 @@ Come. Let us begin where God began — in the dust.
 
 [^p-1]: David D. Gilmore, *Manhood in the Making: Cultural Concepts of Masculinity* (Yale University Press, 1990).
 [^p-2]: Daniel A. Cox, "The State of American Friendship: Change, Challenges, and Loss," Survey Center on American Life, American Enterprise Institute, June 2021.
-[^p-3]: Centers for Disease Control and Prevention, National Center for Health Statistics, suicide mortality data for the United States.
+[^p-3]: National Center for Health Statistics, "Changes in Suicide Rates in the United States From 2023 to 2024," NCHS Data Brief No. 572 (Centers for Disease Control and Prevention, 2026). In 2024 the male rate was nearly four times the female rate.
 [^p-4]: Anne Case and Angus Deaton, *Deaths of Despair and the Future of Capitalism* (Princeton University Press, 2020).
 [^p-5]: Richard V. Reeves, *Of Boys and Men: Why the Modern Male Is Struggling, Why It Matters, and What to Do about It* (Brookings Institution Press, 2022).
