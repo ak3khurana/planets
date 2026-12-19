@@ -6,7 +6,7 @@
 
 Nazareth is a nowhere place.
 
-It clings to a limestone ridge in the hill country of lower Galilee, a scatter of small houses, a spring, terraced plots of olive and grain. No prophet ever named it. No king ever marched through it on purpose. When a man named Nathanael first hears that the Messiah has come from there, he will laugh out loud: "Can anything good come out of Nazareth?" (John 1:46).
+It clings to a ridge in lower Galilee: a scatter of small houses, a spring, terraced plots of olive and grain. No prophet ever named it. No king ever marched through it on purpose. When a man named Nathanael first hears that the Messiah has come from there, he will laugh out loud: "Can anything good come out of Nazareth?" (John 1:46).
 
 Somewhere in that village a young woman is alone. Luke does not tell us what she is doing. Perhaps she is grinding grain, or mending, or sitting for once with her hands still in the half-light of a stone room. We know only what matters: she is a virgin, she is betrothed to a man named Joseph of the house of David, and her name is Mary — *Miryam*, the name of the prophetess who once took up a tambourine on the far shore of the Red Sea and led the women of Israel in a song of deliverance (Exod 15:20–21).
 
@@ -16,7 +16,7 @@ Six months earlier the angel Gabriel stood at the right side of the altar of inc
 
 "Greetings, O favored one, the Lord is with you!" (Luke 1:28).
 
-Luke tells us that she was greatly troubled. Then he adds a phrase that is easy to pass over: she "tried to discern what sort of greeting this might be" (Luke 1:29). She does not faint. She does not flee. Under the gaze of an archangel, she *thinks*. She weighs his words the way a jeweler turns a stone to the light.
+Luke tells us that she was greatly troubled. Then he adds a phrase that is easy to pass over: she "tried to discern what sort of greeting this might be" (Luke 1:29). She does not faint or flee. Under the gaze of an archangel, she *thinks*. She weighs his words the way a jeweler turns a stone to the light.
 
 He tells her not to be afraid. He tells her that she will conceive and bear a son and call his name Jesus; that "he will be great and will be called the Son of the Most High"; that God will give him the throne of his father David; that "of his kingdom there will be no end" (Luke 1:32–33).
 
@@ -34,7 +34,7 @@ She speaks.
 
 "Behold, I am the servant of the Lord; let it be to me according to your word" (Luke 1:38).
 
-The angel departs. Nothing in the little room has changed. Everything in the world has.
+The angel departs. Nothing in the room has changed. Everything in the world has.
 
 ## The Knot and the Loosing
 
@@ -48,11 +48,11 @@ In the middle of the second century, Justin Martyr — a philosopher who became 
 
 > "And thus also it was that the knot of Eve's disobedience was loosed by the obedience of Mary. For what the virgin Eve had bound fast through unbelief, this did the virgin Mary set free through faith."[^c03-2]
 
-Anyone who has ever untied a hard knot understands the image. You cannot loosen it by pulling harder in the direction it was tied. You have to pass the cord back the way it came, loop by loop. Eve doubted; Mary trusted. Eve grasped at what was withheld; Mary received what was offered. Eve listened to a creature against God; Mary listened to God through a creature. Eve wanted to become like God; Mary consented to carry God. The cord is drawn back through every turn of the old knot until it falls open.
+Anyone who has untied a hard knot understands the image: you cannot loosen it by pulling harder; you must pass the cord back the way it came, loop by loop. Eve doubted; Mary trusted. Eve grasped at what was withheld; Mary received what was offered. Eve listened to a creature against God; Mary listened to God through a creature. Eve wanted to become like God; Mary consented to carry God. The cord is drawn back through every turn of the old knot until it falls open.
 
 None of this means that Mary saved the world. Christ alone saves. Mary herself would be the first to insist on it; in a few weeks she will sing of "God my Savior" (Luke 1:47). Her yes was not a work that earned favor but the fruit of a favor that had already found her: "you have found favor with God" (Luke 1:30). But grace does not bypass a woman's will. It awakens it. The God who could have commanded chose instead to ask.
 
-The medieval preacher Bernard of Clairvaux, whom Luther and Calvin both read with admiration, imagined the whole fallen world holding its breath in that moment of silence — Adam and his children, exiled and weeping, waiting on the answer of a girl.[^c03-3] We need not press his poetry into doctrine to feel its truth. God's eternal purposes did not hang on human whim. Yet he did not force his way into the world. He came by invitation. The Incarnation, the turning point of all history, began with a woman's consent.
+Bernard of Clairvaux, whom Luther and Calvin both read with admiration, imagined the whole fallen world holding its breath in that silence, waiting on the answer of a girl.[^c03-3] We need not press his poetry into doctrine to feel its truth. God did not force his way into the world. He came by invitation. The turning point of all history began with a woman's consent.
 
 Think what this says about the dignity of woman. In Eden, the serpent singled out the woman to begin the ruin; in Nazareth, God singled out a woman to begin the rescue. The first gospel promise, spoken over the wreckage of the garden, had named "the seed of the woman" as the one who would crush the serpent's head (Gen 3:15). Now the promise comes true in exactly those terms. "When the fullness of time had come, God sent forth his Son, born of woman" (Gal 4:4). Not born of a man and a woman. Born of woman.
 
@@ -60,9 +60,9 @@ Think what this says about the dignity of woman. In Eden, the serpent singled ou
 
 Listen again to her words. "Behold the handmaid of the Lord."
 
-The Greek word is *doulē* — a female bondservant, a slave. It is not a soft word. To modern ears it may sound like a woman making herself small. But notice who else in Scripture wears the masculine form of the same title. Moses, at his death, is called "the servant of the LORD" (Deut 34:5). Paul opens his letter to the Romans by calling himself "a servant of Christ Jesus" (Rom 1:1). And the eternal Son, "though he was in the form of God," took "the form of a servant" (Phil 2:6–7). In the kingdom of God, there is no higher name. Mary was the first person in the New Testament to claim it.
+The Greek word is *doulē* — a female bondservant, a slave. It is not a soft word. To modern ears it may sound like a woman making herself small. But notice who else in Scripture bears this title. Moses, at his death, is called "the servant of the LORD" (Deut 34:5). Paul opens his letter to the Romans by calling himself "a servant of Christ Jesus" (Rom 1:1). And the eternal Son, "though he was in the form of God," took "the form of a servant" (Phil 2:6–7). In the kingdom of God, there is no higher name, and Mary is the first in the Gospels to claim it.
 
-Her yes is often described as *passive*, and that is exactly wrong. A stone is passive; it is moved by whatever moves it. Mary is *receptive*, which is something else entirely. Receptivity is the open hand, the listening ear, the field that drinks the rain and turns it into harvest. It is a choice — the deliberate opening of the whole self to another. Look at how completely Mary receives. Her mind receives: she questions, she discerns, she understands. Her will receives: she consents. Her body receives: she conceives. Faith, in its purest form, has exactly this shape. It is the empty hand held out to God.
+Her yes is often called *passive*, and that is exactly wrong. A stone is passive. Mary is *receptive*, which is something else entirely: the open hand, the listening ear, the field that drinks the rain and turns it into harvest — the deliberate opening of the whole self to another. Look at how completely Mary receives. Her mind receives: she questions, she discerns, she understands. Her will receives: she consents. Her body receives: she conceives. Faith, in its purest form, has exactly this shape. It is the empty hand held out to God.
 
 Elisabeth Elliot spent much of her life thinking about what it means to be a woman before God, and she found the answer in this scene. In an essay written near the end of her long ministry, she reflected on Mary's "Behold the handmaid of the Lord" and drew a conclusion that startles many modern readers:
 
@@ -74,15 +74,15 @@ And it was the hardest and bravest thing Mary ever did.
 
 Consider what her yes cost. She was betrothed — legally bound to Joseph, though not yet living with him. In a few months she would be visibly pregnant, and every person in Nazareth would draw the obvious conclusion. Under the law of Moses, a betrothed woman found unfaithful faced the gravest penalties (Deut 22:23–24). Even Joseph, "a just man and unwilling to put her to shame, resolved to divorce her quietly" (Matt 1:19). When Mary said yes, she had no assurance that he would be visited by an angel in a dream. She had no guarantee that her reputation, her marriage, or even her life would survive. She had only a word from God: *nothing will be impossible with God.* She staked everything on it.
 
-This is courage. It is not the courage of a drawn sword. It is the courage of an opened life — the willingness to let God in, whatever it costs. Throughout history, women have shown this kind of courage in ten thousand hidden places: in the decision to carry a child against every pressure, in the choice to stay faithful when it would be easier to leave, in the quiet yes to a calling no one else will ever see. Mary is their patron in the oldest sense: the first and greatest of them.
+This is courage. It is not the courage of a drawn sword. It is the courage of an opened life — the willingness to let God in, whatever it costs. Women have shown this kind of courage in ten thousand hidden places: carrying a child against every pressure, staying faithful when it would be easier to leave, saying a quiet yes to a calling no one else will ever see. Mary is the first and greatest of them.
 
-There is something here, too, about the particular genius of a woman. God built woman with a remarkable capacity to make room for another — to receive another life within her own body, to welcome, to attend, to shelter. We will explore that capacity more fully when we come to the female body and mind in Part Two. For now, simply notice that Mary is its supreme example. She made room for God. Every woman who makes room — for a child, for a guest, for a stranger, for a grief, for a calling from God she did not choose — walks in her footsteps.
+There is something here, too, about the particular genius of a woman: a remarkable capacity to make room for another — to receive another life within her own body, to welcome, to attend, to shelter. Part Two will explore that capacity more fully. Mary is its supreme example. She made room for God. Every woman who makes room — for a child, for a guest, for a stranger, for a grief, for a calling from God she did not choose — walks in her footsteps.
 
 ## A Song in Her Mouth
 
 What did Mary do after the angel left? She did not sit alone and wait. Luke says she "arose and went with haste" to the hill country of Judah, to the house of her relative Elizabeth (Luke 1:39). The girl who received is also the girl who runs.
 
-When she arrives and calls out a greeting, the child in Elizabeth's womb leaps, and the old woman, "filled with the Holy Spirit," cries out: "Blessed are you among women, and blessed is the fruit of your womb!" (Luke 1:41–42). Then Elizabeth names the heart of the matter: "And blessed is she who believed that there would be a fulfillment of what was spoken to her from the Lord" (Luke 1:45). Two women — one too old to bear a child, one too young and unmarried — stand in a doorway in the hills, both carrying impossibilities, and bless each other. It is one of the most tender scenes of friendship in all of Scripture.
+When she arrives and calls out a greeting, the child in Elizabeth's womb leaps, and the old woman, "filled with the Holy Spirit," cries out: "Blessed are you among women, and blessed is the fruit of your womb!" (Luke 1:41–42). Then Elizabeth names the heart of the matter: "And blessed is she who believed that there would be a fulfillment of what was spoken to her from the Lord" (Luke 1:45). Two women, one too old to bear a child and one too young and unmarried, stand in a doorway in the hills, both carrying impossibilities, and bless each other.
 
 And then Mary sings.
 
@@ -102,11 +102,11 @@ The song rolls on — through God's mercy "from generation to generation," throu
 
 This is not the song of a woman with an empty head. It is theology — deep, dense, and fierce. Nearly every line echoes the Old Testament. Its bones are the song of Hannah, who long before had cried, "My heart exults in the LORD" and praised the God who "raises up the poor from the dust" (1 Sam 2:1, 8). Its sinews are the Psalms and the prophets. Here is a young woman from a nowhere village whose mind is so saturated with Scripture that when joy overflowed in her, it overflowed in the language of the Word of God.
 
-She stands in a long line of singing women. Miriam sang at the sea (Exod 15:21). Deborah sang after the battle (Judg 5). Hannah sang over her son. Mary's song gathers all their voices into one, and the church has never stopped singing it; for centuries, Christians have prayed the Magnificat at the close of the day. The first great hymn of the New Testament was composed by a woman.
+She stands in a long line of singing women — Miriam at the sea, Deborah after the battle, Hannah over her son — and her song gathers all their voices into one. For centuries the church has prayed it at the close of the day. The first great hymn of the New Testament came from the lips of a woman.
 
-Notice, too, what her song is *about*. It is not about herself. Even the line "all generations will call me blessed" is immediately explained: "for he who is mighty has done great things for me." Martin Luther — no friend to excessive devotion to Mary — wrote an entire commentary on this song and held it up as a model of how a believer should boast: only in the God who looks with favor on what the world overlooks.[^c03-5] Mary's glory is borrowed glory. She is like the moon, which has no light of its own and yet lights the whole night sky. That is precisely why she shines.
+Notice, too, that her song is not about herself. Even "all generations will call me blessed" is immediately explained: "for he who is mighty has done great things for me." Martin Luther — no friend to excessive devotion to Mary — wrote an entire commentary on this song and held it up as a model of how a believer should boast: only in the God who looks with favor on what the world overlooks.[^c03-5] Mary's glory is borrowed glory, like the moon's, and that is precisely why she shines.
 
-Let every woman who has been told that faith is a matter of feelings and that theology is for men hear this song. The mother of the Lord was a theologian. She thought about God, sang about God, and saw history through the lens of God's promises. A woman's mind is meant to be filled with the Word of God, as Mary's was, until it overflows.
+Let every woman who has been told that theology is for men hear this song. The mother of the Lord was a theologian. A woman's mind is meant to be filled with the Word of God, as Mary's was, until it overflows.
 
 ## She Kept All These Things
 
@@ -116,7 +116,7 @@ After the shepherds have come and gone from the stable in Bethlehem, babbling ab
 
 The word translated *pondering* carries the sense of putting things together — laying one piece beside another, turning them over, looking for how they fit. Mary does not simply feel her experiences; she reflects on them. She keeps them. She holds mysteries she cannot yet understand, patiently, until their meaning unfolds.
 
-This is the contemplative heart, and it is one of the treasures of the feminine soul. Not every woman is quiet by temperament, and not every man is restless; this is not about personality. It is about a way of holding life — receiving it deeply, carrying it within, letting it ripen in the dark the way a seed does, or a child. Our hurried, distracted age has almost forgotten how to do this. Mary shows the way.
+This is the contemplative heart, one of the treasures of the feminine soul. It is not a matter of temperament; it is a way of holding life — receiving it deeply, carrying it within, letting it ripen in the dark the way a seed does, or a child. Our hurried, distracted age has almost forgotten how. Mary shows the way.
 
 Her pondering was not always peaceful. When she and Joseph brought the infant Jesus to the temple, an old man named Simeon took him in his arms and blessed God — and then turned to Mary with a word she would carry for thirty years: "and a sword will pierce through your own soul also" (Luke 2:35). Twelve years later, when the boy went missing for three days, she spoke with the raw honesty of every frightened mother: "Son, why have you treated us so? Behold, your father and I have been searching for you in great distress." His answer — "Did you not know that I must be in my Father's house?" — did not comfort her, and Luke says plainly that "they did not understand the saying" (Luke 2:48–50). And yet, in the very next verse, she treasures it. Here is faith that does not yet understand and keeps trusting anyway.
 
@@ -126,7 +126,7 @@ At a wedding in Cana, years later, we see another side of her. The wine has run 
 
 There is a whole vocation in that sentence. She sees the need. She brings it to Jesus. She does not command him or manipulate him; she trusts him. And she points everyone else toward him. Then she steps out of the way, and water becomes wine.
 
-The sword Simeon foretold found its mark on a hill outside Jerusalem. When Jesus was arrested, the men who had followed him for three years "all left him and fled" (Mark 14:50). But John records who was there at the end: "standing by the cross of Jesus were his mother and his mother's sister, Mary the wife of Clopas, and Mary Magdalene" (John 19:25). She stood. We will return to what her son said to her from that cross when we come to the calling of motherhood. For now, simply see her: a woman who said yes in Nazareth and did not take it back at Golgotha.
+The sword Simeon foretold found its mark on a hill outside Jerusalem. When Jesus was arrested, the men who had followed him for three years "all left him and fled" (Mark 14:50). But John records who was there at the end: "standing by the cross of Jesus were his mother and his mother's sister, Mary the wife of Clopas, and Mary Magdalene" (John 19:25). She stood — a woman who said yes in Nazareth and did not take it back at Golgotha.
 
 Her last appearance in Scripture is quiet and fitting. After the ascension, before the Spirit fell at Pentecost, the disciples gathered in an upper room and "with one accord were devoting themselves to prayer, together with the women and Mary the mother of Jesus" (Acts 1:14). The woman who received the Spirit's overshadowing in Nazareth is found, at the birth of the church, on her knees.
 
@@ -134,13 +134,13 @@ Her last appearance in Scripture is quiet and fitting. After the ascension, befo
 
 Mary was not the only woman whose life was transformed by her son. To understand how astonishing his treatment of women was, we have to remember the world he lived in.
 
-It was a world in which a woman's word often carried little weight. The Jewish historian Josephus, writing later in that same century, records the principle that the testimony of women was not to be admitted in court.[^c03-6] In the wider Greco-Roman world, philosophers as revered as Aristotle could teach that a woman possesses the faculty of deliberation, but without authority.[^c03-7] Women were frequently regarded as dangerous to speak with, unfit to be taught, and valuable chiefly for their usefulness to men.
+It was a world in which a woman's word often carried little weight. The Jewish historian Josephus, writing later in that century, records the principle that the testimony of women was not to be admitted in court.[^c03-6] In the wider Greco-Roman world, philosophers as revered as Aristotle could teach that a woman possesses the faculty of deliberation, but without authority.[^c03-7]
 
 Into that world walked Jesus of Nazareth.
 
 He sat down at a well at noon and asked a Samaritan woman for a drink — crossing in one sentence the lines of race, religion, and sex. When his disciples returned, they "marveled that he was talking with a woman" (John 4:27). Yet to this woman, with her tangled history of five husbands, he spoke of living water and true worship, and to her he gave one of the plainest declarations of his identity in all the Gospels: "I who speak to you am he" (John 4:26). She left her water jar and ran into town, and "many Samaritans from that town believed in him because of the woman's testimony" (John 4:39). The first evangelist to Samaria was a woman whose testimony would not have been admitted in court.
 
-He was on his way to heal a dying girl when a woman who had suffered from a flow of blood for twelve years — ritually unclean all that time, and penniless from doctors who had only made her worse — touched the fringe of his garment and was healed (Mark 5:25–29). She meant to slip away unseen. He would not let her. He stopped the whole crowd and searched until she came forward trembling and told him "the whole truth" (Mark 5:33). Then he gave her not only healing but a name: "Daughter, your faith has made you well; go in peace, and be healed of your disease" (Mark 5:34). She is the only woman in the Gospels whom he addresses simply as "Daughter."
+On his way to heal a dying girl, he was touched by a woman who had suffered from a flow of blood for twelve years — ritually unclean all that time, and penniless from doctors who had only made her worse. She touched the fringe of his garment and was healed (Mark 5:25–29). She meant to slip away unseen. He would not let her. He stopped the whole crowd and searched until she came forward trembling and told him "the whole truth" (Mark 5:33). Then he gave her not only healing but a name: "Daughter, your faith has made you well; go in peace, and be healed of your disease" (Mark 5:34). She is the only woman in the Gospels whom he addresses simply as "Daughter."
 
 He was a dinner guest in the house of a Pharisee when a woman known in the town as a sinner came in weeping, wet his feet with her tears, wiped them with her hair, and anointed them with ointment. His host was scandalized. Jesus turned to her and asked his host a question that sums up his entire posture toward women: "Do you see this woman?" (Luke 7:44). Simon had seen a sinner, a category, a problem. Jesus saw a person. "Her sins, which are many, are forgiven — for she loved much" (Luke 7:47).
 
@@ -156,7 +156,7 @@ Search the four Gospels and you will not find Jesus demeaning a woman, mocking a
 
 Most women will never see an angel. But every woman's life has its annunciations: moments when God's word arrives unannounced and asks for an answer.
 
-It may come as two pink lines on a test you did not plan to take. It may come as a diagnosis, or a death, or a door that closes and will not reopen. It may come as a season of singleness that stretches far longer than you hoped, or as a marriage harder than you imagined. It may come as an aging parent who needs you, a child whose needs will shape the rest of your life, a calling to a place or a people you never would have chosen. It may come quietly, in prayer, as a conviction you cannot shake.
+It may come as two pink lines on a test you did not plan to take, or as a diagnosis, or a door that closes and will not reopen. It may come as a season of singleness far longer than you hoped, a marriage harder than you imagined, an aging parent who needs you, a calling to a people you never would have chosen. It may come quietly, in prayer, as a conviction you cannot shake.
 
 And when it comes, two voices will speak. One is very old. It whispers, as it did in Eden: *Did God really say? Is he really good? Wouldn't you be wiser to take control of this yourself?* The other is the voice of a girl in Nazareth, speaking across two thousand years: *Behold the handmaid of the Lord. Let it be to me according to your word.*
 
@@ -166,7 +166,7 @@ Notice, too, what her yes was *not*. It was not a yes to everyone. It was a yes 
 
 If you are single, see that Mary's first and defining yes was given not to a husband but to God. Your life, too, is first of all a response to him. If you are married, see that even Mary's marriage was held within that larger yes. And if you are a woman whose yes was once taken from you — whose consent was ignored, overridden, or stolen — look again at Nazareth. God did not seize this woman. He sent a messenger to ask. He waited for her answer. The Lord of heaven and earth treated a young woman's consent as something sacred. That is how he regards yours.
 
-The angel departed, and Mary was alone again in the small stone room — except that she was not alone, and never would be again. Nothing about her looked different. No one in Nazareth knew. The greatest event in the history of the world had begun in secret, hidden in a woman's body, in a village that did not matter, because a woman said yes.
+The angel departed, and Mary was alone again — except that she was not alone, and never would be again. No one in Nazareth knew. The greatest event in the history of the world had begun in secret, hidden in a woman's body, in a village that did not matter, because a woman said yes.
 
 Your yes may be hidden, too. No one may ever know what it cost you. But heaven notices. And through the hidden yes of ordinary women, God is still bringing Christ into the world.
 

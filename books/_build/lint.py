@@ -18,7 +18,7 @@ MYTHS = [r"20,000 words", r"7,000 words", r"left[- ]brain", r"right[- ]brain", r
 
 def body_words(text: str) -> int:
     text = re.sub(r"^\[\^[^\]]+\]:.*$", "", text, flags=re.M)        # footnote defs
-    text = text.split("## For Reflection")[0]
+    text = re.split(r"## For (Reflection|Conversation)", text)[0]
     text = re.sub(r"\[\^[^\]]+\]", "", text)
     return len(re.findall(r"[A-Za-z0-9ʿʾāēīōūḥṣšâêîôû'’-]+", text))
 
@@ -38,9 +38,14 @@ def check(path: pathlib.Path):
     if is_epi and not (2300 <= n <= 3800):
         issues.append(f"body words {n} outside 2500-3500")
     if is_chapter or is_epi:
-        for h in ("## For Reflection", "## A Prayer"):
-            if h not in t and "## For Conversation" not in t:
-                issues.append(f"missing {h}")
+        if "## For Reflection" not in t and "## For Conversation" not in t:
+            issues.append("missing For Reflection/Conversation")
+        if "## A Prayer" not in t:
+            issues.append("missing A Prayer")
+        if name.startswith(("1", "2", "3", "4")) and "3-the-profound" in str(path):
+            for h in ("## Through His Eyes", "## Through Her Eyes", "## Together"):
+                if h not in t:
+                    issues.append(f"missing {h}")
     used = set(re.findall(r"\[\^([^\]]+)\](?!:)", t))
     defined = set(re.findall(r"^\[\^([^\]]+)\]:", t, flags=re.M))
     if used - defined:

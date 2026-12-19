@@ -146,7 +146,7 @@ Let us go back, one last time, to the Praetorium, where this book began.
 
 Pilate brings out a beaten man in a crown of thorns and says, "Behold the man!" We can now see how much he said without meaning to. Here is the Man — the second Adam, standing where the first should have stood. Here is the true Prophet, silent now because his words have all been spoken. Here is the true Priest, about to become the offering. Here is the true King, crowned by his enemies with the only crown this world had to give him. Here is the Lion who is a Lamb. Here is the Keeper who did not lose one. Here is the Bridegroom whose side will soon be opened, so that his bride may live.
 
-Irenaeus of Lyons, writing in the second century, said something about human beings that has echoed through the centuries: "For the glory of God is a living man; and the life of man consists in beholding God."[^c03-11] Notice the second half. A man comes fully alive not by staring at himself, nor by measuring himself against other men, but by beholding God. And the face of God has been shown to us in the face of Jesus Christ.
+We heard Irenaeus say, at the very beginning, that the glory of God is a living man and that the life of man consists in beholding God. Here, at last, is the One to behold. A man comes alive not by staring at himself, nor by measuring himself against other men, but by beholding God — and the face of God has been shown to us in the face of Jesus Christ.
 
 So look at him. Look long. Look at him in the garden, sweating blood, saying *not my will*. Look at him stepping out from the olive trees to meet the torches. Look at him with his arms full of children, and with a whip in his hand, and with tears on his face. Look at him with a towel around his waist. Look at him on the cross with his side opened.
 
@@ -178,4 +178,3 @@ Behold the man. Then go and become, by his grace, what you have beheld.
 [^c03-8]: Westminster Shorter Catechism (1647), Questions 23–26.
 [^c03-9]: The Greek of Eph 4:13 is *eis andra teleion*, "unto a complete [or mature] man." Paul applies the image to the whole church.
 [^c03-10]: The Greek *anthrakia*, "charcoal fire," occurs in the New Testament only at John 18:18 and John 21:9.
-[^c03-11]: Irenaeus, *Against Heresies* 4.20.7, in *Ante-Nicene Fathers*, vol. 1. The Latin reads *Gloria enim Dei vivens homo, vita autem hominis visio Dei*. The popular paraphrase "the glory of God is man fully alive" omits the second clause, which governs the meaning.
