@@ -1,3 +1,4 @@
 books/_build/template.html
 books/_build/toc-only.html
 books/_build/epub-*.css
+books/dist/
