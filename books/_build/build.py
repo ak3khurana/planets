@@ -96,7 +96,8 @@ section.level1 > blockquote p { text-align: center; }
 section.level1 > blockquote p:last-child { font-style: normal; font-variant: small-caps;
   letter-spacing: .05em; color: var(--muted); }
 section.level1 > blockquote + p { text-indent: 0; display: flow-root; }
-section.level1 > blockquote + p + p { text-indent: 0; }
+section.level1 > blockquote + p.opening-short { display: block; }
+section.level1 > blockquote + p.opening-short::first-letter { float: none; font-size: 1.9em; line-height: 1; padding: 0 .02em 0 0; }
 section.level1 > blockquote + p::first-letter { float: left; font-size: 3.6em; line-height: .82;
   padding: .06em .08em 0 0; color: var(--accent); font-weight: 400; }
 ol, ul { padding-left: 1.4rem; margin: .8rem 0; }
@@ -106,7 +107,7 @@ hr { border: 0; text-align: center; margin: 2rem 0; }
 hr::after { content: "❧"; color: var(--accent); font-size: 1.2rem; }
 a { color: var(--accent); text-decoration: none; }
 a.footnote-ref sup, sup { font-size: .62em; line-height: 0; }
-section.footnotes, aside.footnotes { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+section.footnotes, aside.footnotes { break-before: avoid; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule);
   font-size: .78rem; line-height: 1.45; color: #3f382f; }
 section.footnotes hr, aside.footnotes hr { display: none; }
 section.footnotes p, aside.footnotes p { text-align: left; text-indent: 0 !important; }
@@ -224,25 +225,30 @@ def build(book_key: str):
     common = ["pandoc", str(md_path), "-f", "markdown+smart", "--wrap=none",
               "--metadata", f"pagetitle={meta['title']} — {meta['subtitle']}"]
 
-    # HTML (self-contained fonts)
-    raw = subprocess.run(common + ["-t", "html5", "--section-divs", "--toc", "--toc-depth=1",
-                                   "--reference-location=section",
-                                   "--template", str(tpl_path),
-                                   "--variable", "css=" + "CSS_PLACEHOLDER",
-                                   "--variable", "fonts=" + "FONTS_PLACEHOLDER"],
-                         check=True, capture_output=True, text=True).stdout
-    raw = raw.replace("CSS_PLACEHOLDER", css).replace("FONTS_PLACEHOLDER", font_faces(embed=True))
-    # Move the TOC after the front matter (pandoc puts $toc$ only where the template says; we inject manually).
-    toc = subprocess.run(common + ["-t", "html5", "--toc", "--toc-depth=1", "--standalone",
-                                   "--template", str(BUILD / "toc-only.html")],
-                         check=True, capture_output=True, text=True).stdout
-    raw = raw.replace("<!--TOC-->", toc)
-    html = postprocess_html(raw, meta)
-    # Insert TOC after the note on sources block (end of front matter).
-    marker = '<section id="prologue'
-    if marker in html and toc.strip():
-        toc_html = postprocess_html(toc, meta)
-        html = html.replace(marker, toc_html + "\n" + marker, 1)
+    # HTML: render each file separately so that notes collect at the end of each chapter.
+    fragments, toc_items = [], []
+    for f in sorted(book_dir.glob("*.md")):
+        idp = "f" + f.stem.split("-")[0] + "-"
+        frag = subprocess.run(["pandoc", str(f), "-f", "markdown+smart", "--wrap=none", "-t", "html5",
+                               "--section-divs", "--id-prefix", idp],
+                              check=True, capture_output=True, text=True).stdout
+        fragments.append(frag)
+        m = re.search(r'<section id="([^"]+)" class="level1">\s*<h1>(.*?)</h1>', frag, re.S)
+        if m:
+            toc_items.append((m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()))
+    toc_html = '<nav id="TOC" role="doc-toc">\n<ul>\n' + "\n".join(
+        f'<li{" class=\"part\"" if t.startswith("Part ") else ""}><a href="#{i}">{t}</a></li>'
+        for i, t in toc_items) + "\n</ul>\n</nav>\n"
+    body = fragments[0] + "\n" + toc_html + "\n".join(fragments[1:])
+    body = re.sub(r'<section id="(f[1-4]0-[^"]*)" class="level1">', r'<section id="\1" class="level1 part">', body)
+    def mark_short(m):
+        text = re.sub(r"<[^>]+>", "", m.group(2))
+        cls = ' class="opening-short"' if len(text) < 220 else ""
+        return f"{m.group(1)}<p{cls}>{m.group(2)}</p>"
+    body = re.sub(r"(</blockquote>\s*)<p>(.*?)</p>", mark_short, body, flags=re.S)
+    html = (TEMPLATE.replace("$pagetitle$", f"{meta['title']} — {meta['subtitle']}")
+            .replace("$fonts$", font_faces(embed=True)).replace("$css$", css).replace("$body$", body))
+    html = postprocess_html(html, meta)
     colophon = ('<div class="colophon"><p>' + meta["series"] + "</p>"
                 "<p>Set in EB Garamond (SIL Open Font License).</p></div>")
     html = html.replace("</main>", colophon + "\n</main>")
@@ -260,7 +266,10 @@ def build(book_key: str):
                              "--metadata", f"subtitle={meta['subtitle']}",
                              "--metadata", "lang=en-US",
                              "-o", str(DIST / f"{meta['slug']}.epub")], check=True)
-    print(f"built {meta['slug']}: html, epub")
+    # PDF via headless Chromium
+    subprocess.run(["node", str(BUILD / "pdf.js"), str(DIST / f"{meta['slug']}.html"),
+                    str(DIST / f"{meta['slug']}.pdf"), meta["title"]], check=True)
+    print(f"built {meta['slug']}: html, epub, pdf")
 
 
 if __name__ == "__main__":
