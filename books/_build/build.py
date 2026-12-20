@@ -226,6 +226,47 @@ def postprocess_html(html: str, meta: dict) -> str:
     return html
 
 
+def fix_outline(pdf_path: pathlib.Path, html: str):
+    """Give the PDF bookmarks clean titles.
+
+    Chromium builds the outline from rendered heading text, so the label and title
+    spans run together ("CHAPTER 1Dust and Breath") and soft line breaks drop their
+    spaces. Each bookmark is matched to its heading by letters alone and retitled.
+    """
+    try:
+        from pypdf import PdfWriter
+        from pypdf.generic import NameObject, TextStringObject
+    except ImportError:
+        return
+    key = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    proper = {}
+    for m in re.finditer(r'<h1[^>]*><span class="label">(.*?)</span><span class="title">(.*?)</span></h1>', html, re.S):
+        label, title = (re.sub(r"<[^>]+>", "", x).strip() for x in m.groups())
+        proper[key(label + title)] = f"{label}: {title}"
+    for m in re.finditer(r"<h([12])[^>]*>(.*?)</h\1>", html, re.S):
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        proper.setdefault(key(text), text)
+    w = PdfWriter(clone_from=str(pdf_path))
+    root = w._root_object
+    if "/Outlines" not in root:
+        return
+
+    def walk(node):
+        item = node.get("/First")
+        while item is not None:
+            o = item.get_object()
+            title = str(o.get("/Title", ""))
+            fixed = proper.get(key(title))
+            if fixed:
+                o[NameObject("/Title")] = TextStringObject(fixed)
+            if "/First" in o:
+                walk(o)
+            item = o.get("/Next")
+
+    walk(root["/Outlines"].get_object())
+    w.write(str(pdf_path))
+
+
 def build(book_key: str):
     meta = BOOKS[book_key]
     book_dir = ROOT / book_key
@@ -286,6 +327,7 @@ def build(book_key: str):
     # PDF via headless Chromium
     subprocess.run(["node", str(BUILD / "pdf.js"), str(DIST / f"{meta['slug']}.html"),
                     str(DIST / f"{meta['slug']}.pdf"), meta["title"]], check=True)
+    fix_outline(DIST / f"{meta['slug']}.pdf", html)
     print(f"built {meta['slug']}: html, epub, pdf")
 
 

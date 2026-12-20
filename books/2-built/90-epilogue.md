@@ -6,7 +6,7 @@
 
 It is still dark.
 
-A woman is walking alone through the streets of Jerusalem in the hour before dawn, when the sky over the Mount of Olives has only begun to turn from black to the color of ash. The city is asleep. The Sabbath is over, and with it the long, enforced stillness that kept her away while the body of the man she loved lay sealed in a rock. She has not slept much. She has seen too much to sleep.
+A woman is walking through the streets of Jerusalem in the hour before dawn, when the sky over the Mount of Olives has only begun to turn from black to the color of ash. The city is asleep. The Sabbath is over, and with it the long, enforced stillness that kept her away while the body of her Lord lay sealed in a rock. She has not slept much. She has seen too much to sleep.
 
 Her name is Mary, and she comes from Magdala, a fishing town on the western shore of the Sea of Galilee. Luke tells us only one thing about her past: she was a woman "from whom seven demons had gone out" (Luke 8:2). Later tradition would confuse her with other women in the Gospels and paint her as a reformed prostitute, but Scripture says nothing of the kind.[^e-1] It says she was tormented, and that Jesus set her free. After that, she followed him. With Joanna and Susanna and many others, she provided for him and his disciples out of her own means (Luke 8:3). She walked the roads of Galilee behind him. She came with him to Jerusalem.
 
@@ -30,11 +30,11 @@ The two men race to the tomb. They see the linen cloths lying there, and the fac
 
 The men go home. The woman stays.
 
-The Gospels sound this note with such consistency that it can hardly be accidental. It was women who stood by the cross when nearly all the disciples had fled. It was women who followed the body to the grave. It was women who prepared spices through their grief and came at first light to offer the last tender service love can give to the dead. Again and again, when the men's courage failed or their understanding ran out, the women simply stayed — the stubborn, faithful presence of a love that does not know how to leave.
+We have watched this pattern through the pages of this book. At the cross, at the burial, and at the tomb at first light, when the men's courage failed or their understanding ran out, the women stayed: the stubborn, faithful presence of a love that does not know how to leave.
 
 That staying is one of the glories this book has tried to honor. It is the strength of a mother at a sickbed, the vigilance of a wife who keeps praying for a wayward husband, the endurance of a woman who will not abandon a friend in disgrace. It does not always look like strength. Often it looks like weeping outside a tomb. But heaven sees it. And heaven is about to answer it.
 
-Mary stoops to look into the tomb, and she sees two angels in white "sitting where the body of Jesus had lain, one at the head and one at the feet" (20:12). Anyone who knew the Scriptures of Israel might have caught the echo. Over the ark of the covenant in the Most Holy Place, two golden cherubim faced each other from either end of the mercy seat, the place where God promised to meet his people (Exod 25:18–22). And at the very beginning of the story, after the man and the woman were driven out of Eden, God placed cherubim and a flaming sword to guard the way back to the tree of life (Gen 3:24). Now, in a new garden, two angels sit in an empty grave — not barring the way, but marking the place where death has been defeated, like living cherubim over a mercy seat of stone.
+Mary stoops to look into the tomb, and she sees two angels in white "sitting where the body of Jesus had lain, one at the head and one at the feet" (20:12). Anyone who knew the Scriptures of Israel might have caught the echo. Over the ark of the covenant in the Most Holy Place, two golden cherubim faced each other from either end of the mercy seat, the place where God promised to meet his people (Exod 25:18–22). And at the very beginning of the story, after the man and the woman were driven out of Eden, God placed cherubim and a flaming sword to guard the way back to the tree of life (Gen 3:24). Now, in a new garden, two angels sit in an empty grave. They do not bar the way. They mark the place where death has been defeated, like living cherubim over a mercy seat of stone.
 
 They ask her a question: "Woman, why are you weeping?"
 
@@ -46,13 +46,13 @@ Then she turns around.
 
 There is a man standing behind her. Through her tears she does not recognize him. And he asks the angels' question, with one more added: "Woman, why are you weeping? Whom are you seeking?"
 
-These are the first words of the risen Christ in John's Gospel. Not a proclamation to the crowds. Not a confrontation with Pilate or the high priests. Not even a commission to the Twelve. A question — tender, searching — put to a weeping woman in a garden.
+These are the first words of the risen Christ in John's Gospel. Not a proclamation to the crowds. Not a confrontation with Pilate or the high priests. Not even a commission to the Twelve. A question, tender and searching, put to a weeping woman in a garden.
 
 *Whom are you seeking?* John's readers have heard this question before. At the beginning of his Gospel, the first words Jesus speaks are to two would-be disciples: "What are you seeking?" (John 1:38). And on the night he was betrayed, in another garden across the Kidron Valley, Jesus stepped forward to meet the soldiers who had come with torches and weapons to arrest him, and asked them, "Whom do you seek?" (John 18:4). In that garden, the question led to his death. In this one, it leads to her life.
 
 Mary, John tells us, supposed him to be the gardener.
 
-She was wrong, and she was right. Wrong, because this was no hired caretaker who had moved a body in the night. Right, because he *is* the Gardener — the last Adam, the true Man, who came to do what the first man failed to do. In Eden, God placed the man in the garden "to work it and keep it" (Gen 2:15): to tend it, to guard it, and to protect the woman God would give him. The first Adam failed. He stood silent while the serpent spoke, and the garden was lost. The second Adam has just walked out of a grave, having laid down his life for his Bride, and now he stands in a garden on "the first day of the week" (John 20:1) — the first day of a new creation — and the first person he seeks out is a woman.
+She was wrong, and she was right. Wrong, because this was no hired caretaker who had moved a body in the night. Right, because he *is* the Gardener: the last Adam, the true Man, who came to do what the first man failed to do. In Eden, God placed the man in the garden "to work it and keep it" (Gen 2:15): to tend it, to guard it, and to protect the woman God would give him. The first Adam failed. He stood silent while the serpent spoke, and the garden was lost. The second Adam has just walked out of a grave, having laid down his life for his Bride, and now he stands in a garden on "the first day of the week" (John 20:1), the first day of a new creation, and the first person he seeks out is a woman.
 
 "Sir," she says, "if you have carried him away, tell me where you have laid him, and I will take him away."
 
@@ -62,25 +62,25 @@ And then he says one word.
 
 Not "woman" this time. Her name.
 
-Jesus once said that the good shepherd "calls his own sheep by name and leads them out," and that "the sheep follow him, for they know his voice" (John 10:3–4). Mary knows this voice. She heard it command the demons to leave her. She heard it teach on the hillsides of Galilee. She heard it cry out from the cross. And now she hears it speak her name in a garden at dawn, and in that single word the whole world turns over.
+Jesus once said that the good shepherd "calls his own sheep by name and leads them out," and that "the sheep follow him, for they know his voice" (John 10:3–4). Mary knows this voice. It is the voice that set her free. She heard it teach on the hillsides of Galilee. She heard it cry out from the cross. And now she hears it speak her name in a garden at dawn, and in that single word the whole world turns over.
 
-She turns and cries out, "Rabboni!" — my Teacher.
+She turns and cries out, "Rabboni!" My Teacher.
 
-Do you remember the first human words recorded in the Bible? They, too, were a cry of recognition in a garden. The first man woke from a deep sleep, saw the woman God had built from his side, and burst into poetry: *This at last is bone of my bones and flesh of my flesh; she shall be called Woman.* Now, at the dawn of the new creation, the poles of that moment are reversed. The second Adam has awakened from the deep sleep of death — the sleep from which, as the church fathers loved to say, his Bride was formed out of his opened side — and it is a woman who sees him and cries out in wonder.
+Do you remember the first human words recorded in the Bible? They, too, were a cry of recognition in a garden. The first man woke from a deep sleep, saw the woman God had built from his side, and burst into the poem with which this book began: *This at last is bone of my bones* (Gen 2:23). Now, at the dawn of the new creation, the poles of that moment are reversed. The second Adam has awakened from the deep sleep of death, the sleep in which, as the church fathers loved to say, his Bride was formed from his opened side, and it is a woman who sees him and cries out in wonder.
 
 *Rabboni.* This at last.
 
 ## Go to My Brothers
 
-Mary reaches for him; we know, because his next words are, "Do not cling to me." But he does not say it to push her away. He says it to send her. "Do not cling to me, for I have not yet ascended to the Father; but go to my brothers and say to them, 'I am ascending to my Father and your Father, to my God and your God'" (John 20:17).
+Mary must have reached for him, for his next words are, "Do not cling to me." But he does not say it to push her away. He says it to send her. "Do not cling to me, for I have not yet ascended to the Father; but go to my brothers and say to them, 'I am ascending to my Father and your Father, to my God and your God'" (John 20:17).
 
-Notice the words *my brothers*. For the first time in John's Gospel, Jesus calls his disciples his brothers. Notice, too, what he calls the Father: *my Father and your Father, my God and your God*. The cross and the empty tomb have done their work. Those who were once called servants, and then friends (John 15:15), are now family. The way to the Father is open. And the first person entrusted with this news — the news that would turn the world upside down — is a woman.
+Notice the words *my brothers*. For the first time in John's Gospel, Jesus calls his disciples his brothers. Notice, too, what he calls the Father: *my Father and your Father, my God and your God*. The cross and the empty tomb have done their work. Those who were once called servants, and then friends (John 15:15), are now family. The way to the Father is open. And the first person entrusted with this news, the news that would turn the world upside down, is a woman.
 
 "Mary Magdalene went and announced to the disciples, 'I have seen the Lord'" (20:18).
 
-It is hard for us to feel how startling this was. The first-century Jewish historian Josephus records that the law of his people did not accept the testimony of women in court.[^e-2] Had the apostles been inventing a story to persuade the world, they would never have made women its first witnesses. They told it this way because this is what happened — and because God, who "chose what is foolish in the world to shame the wise" (1 Cor 1:27), delighted to entrust the greatest news in history to those the world was least inclined to believe.
+It is hard for us to feel how startling this was. The first-century Jewish historian Josephus records that the law of his people did not accept the testimony of women in court.[^e-2] Had the apostles been inventing a story to persuade the world, they would hardly have made women its first witnesses. They told it this way because this is what happened, and because God, who "chose what is foolish in the world to shame the wise" (1 Cor 1:27), delighted to entrust the greatest news in history to those the world was least inclined to believe.
 
-The early church noticed. Early in the third century, Hippolytus of Rome, commenting on the Song of Songs, set the women who came to the tomb over against Eve and described them as sent by Christ himself to the apostles — apostles to the apostles, in substance if not in so many words.[^e-3] Centuries later, medieval writers gave Mary Magdalene that very title in Latin: *apostolorum apostola*, "apostle of the apostles." It appears in a life of Mary Magdalene once attributed to Rabanus Maurus, and Thomas Aquinas used it in his commentary on John's Gospel.[^e-4]
+The early church noticed. Early in the third century, Hippolytus of Rome, commenting on the Song of Songs, set the women who came to the tomb over against Eve and presented them as sent by Christ himself to the apostles: apostles to the apostles, in substance.[^e-3] The title came later. It was medieval writers who gave it to Mary Magdalene in particular, in Latin: *apostolorum apostola*, "apostle of the apostles." It appears in a life of Mary Magdalene traditionally attributed to Rabanus Maurus, and Thomas Aquinas used it in his commentary on John's Gospel.[^e-4]
 
 The title does not make her an officer of the church; the ordering of the church's offices that the apostles would later teach still stands. It honors something deeper. In the kingdom of God, the one who stays longest at the tomb is often the first to be sent from it. The one who weeps is the one who is told to proclaim.
 
@@ -92,15 +92,15 @@ In the first garden, a woman was built by the hand of God and brought to the man
 
 In the first garden, a woman listened to the voice of a deceiver and was led toward death. In the second, a woman hears the voice of her Shepherd and is led into life.
 
-In the first garden, the woman reached out her hand to take what was forbidden. In the second, she reaches out to hold her Lord — and is sent instead to give.
+In the first garden, the woman reached out her hand to take what was forbidden. In the second, she reaches out to hold her Lord, and is sent instead to give.
 
 In the first garden, after the fall, the man and the woman hid among the trees when they heard God walking in the cool of the day. In the second, the woman is seeking God before the sun is up.
 
-In the first garden, the woman heard a word of judgment: "in pain you shall bring forth children" (Gen 3:16). But even in that dark hour she heard a promise — that her offspring would one day crush the serpent's head (Gen 3:15). In the second garden, the promise has been kept. The Seed of the woman has crushed the serpent's head, and the stone that sealed his grave lies rolled away.
+In the first garden, the woman heard a word of judgment: "in pain you shall bring forth children" (Gen 3:16). But even in that dark hour she heard a promise: that her offspring would one day crush the serpent's head (Gen 3:15). In the second garden, the promise has been kept. The Seed of the woman has crushed the serpent's head, and the stone that sealed his grave lies rolled away.
 
-On the night before he died, Jesus took up the very image of the curse and turned it into a prophecy of joy: "When a woman is giving birth, she has sorrow because her hour has come, but when she has delivered the baby, she no longer remembers the anguish, for joy that a human being has been born into the world. So also you have sorrow now, but I will see you again, and your hearts will rejoice, and no one will take your joy from you" (John 16:21–22). Mary's tears at the tomb were the sorrow of labor. That morning, a new world was born.
+On the night before he died, Jesus took up the very image of the curse, a woman in labor whose anguish gives way to joy, and turned it into a prophecy: "So also you have sorrow now, but I will see you again, and your hearts will rejoice, and no one will take your joy from you" (John 16:21–22). Mary's tears at the tomb were the sorrow of labor. That morning, a new world was born.
 
-And in the first garden, the first man looked upon the woman and called her *Woman*. In the second, the risen Man looks upon a weeping woman and calls her *Woman* too — and then, more tenderly still, by her own name.
+And in the first garden, the first man looked upon the woman and called her *Woman*. In the second, the risen Man looks upon a weeping woman and calls her *Woman* too, and then, more tenderly still, by her own name.
 
 Everything that was broken in Eden is being mended in this garden. Not by the woman's effort, nor by the man's, but by the One who is both the Seed of the woman and the eternal Son of God, who loved his Bride and gave himself up for her.
 
@@ -116,15 +116,15 @@ He does not ask because he does not know. He asks because he wants to hear it fr
 
 Your tears are not wasted. "You have kept count of my tossings; put my tears in your bottle. Are they not in your book?" (Ps 56:8). Every tear Mary shed in that garden was seen by the One standing behind her. Every tear you have shed has been seen by him too. One day "the Lord GOD will wipe away tears from all faces" (Isa 25:8). And even now, before that day, he comes into the gardens of our grief, calls us by name, and sends us back into the world with the news that changes everything: *I have seen the Lord.*
 
-This is the last word of this book, and the deepest truth about what it means to be a woman. You were built by God in a garden. You were wounded in a garden. And in a garden, on the first morning of the new creation, the risen Christ came looking for a weeping woman, called her by name, and made her the first herald of his victory. Whatever else your life holds — marriage or singleness, children of your body or children of your spirit, honor or obscurity, long years or few — you belong to that story. You are a daughter of Eve, made new. You are part of the Bride he died to win. And he knows your name.
+This is the last word of this book, and the deepest truth about what it means to be a woman. You were built by God in a garden. You were wounded in a garden. And in a garden, on the first morning of the new creation, the risen Christ came looking for a weeping woman, called her by name, and made her the first herald of his victory. Whatever else your life holds (marriage or singleness, children of your body or children of your spirit, honor or obscurity, long years or few), you belong to that story. You are a daughter of Eve, made new. You are part of the Bride he died to win. And he knows your name.
 
 ## The Lamp Still Burning
 
-The book of Proverbs closes with a poem about a woman whose "lamp does not go out at night" (Prov 31:18). We met her earlier — the woman of valor, strong and wise and kind, who laughs at the time to come. Her lamp burns through the darkest hours because she is watching over those she loves. And the poem ends with a blessing spoken over her by those who know her best:
+The book of Proverbs closes with a poem about a woman whose "lamp does not go out at night" (Prov 31:18). We met her earlier: the woman of valor, strong and wise and kind, who laughs at the time to come. Her lamp burns through the darkest hours because she is watching over those she loves. And the poem ends with a blessing spoken over her by those who know her best:
 
-"Many women have done excellently, but you surpass them all. Charm is deceitful, and beauty is vain, but a woman who fears the LORD is to be praised. Give her of the fruit of her hands, and let her works praise her in the gates" (Prov 31:29–31).
+"Many women have done excellently, but you surpass them all.… Give her of the fruit of her hands, and let her works praise her in the gates" (Prov 31:29, 31).
 
-Jesus once told a story about ten young women waiting through the night with their lamps for a bridegroom (Matt 25:1–13). The wise ones kept oil in their lamps, so that when the cry went up at midnight — "Here is the bridegroom! Come out to meet him" — their lights were still burning, and they went in with him to the marriage feast.
+Jesus once told a story about ten young women waiting through the night with their lamps for a bridegroom (Matt 25:1–13). The wise ones kept oil in their lamps, so that when the cry went up at midnight, "Here is the bridegroom! Come out to meet him" (Matt 25:6), their lights were still burning, and they went in with him to the marriage feast.
 
 That is the picture to carry away from this book.
 
@@ -149,4 +149,4 @@ The Bridegroom is coming.
 [^e-1]: The identification of Mary Magdalene with the sinful woman of Luke 7:36–50 and with Mary of Bethany became common in the Western church after a homily of Gregory the Great (Homily 33 on the Gospels, AD 591). The Gospels themselves make no such identification.
 [^e-2]: Josephus, *Antiquities of the Jews* 4.8.15 (4.219).
 [^e-3]: Hippolytus of Rome, *Commentary on the Song of Songs* 24–25 (early third century; extant mainly in Georgian and Old Slavonic). Hippolytus speaks of the women at the tomb collectively; his wording varies by translation and is paraphrased here.
-[^e-4]: Thomas Aquinas, *Commentary on the Gospel of John* (*Super Evangelium S. Ioannis lectura*), ch. 20, lect. 3. The title also appears in a medieval *Life of St. Mary Magdalene* attributed to Rabanus Maurus (d. 856), though many scholars date that work to the twelfth century. In 2016 the Catholic Church raised her liturgical memorial to a feast, with a preface titled *de Apostolorum Apostola*.
+[^e-4]: Thomas Aquinas, *Commentary on the Gospel of John* (*Super Evangelium S. Ioannis lectura*), ch. 20, lect. 3. The title also appears in a medieval *Life of St. Mary Magdalene* attributed to Rabanus Maurus (d. 856); the attribution is disputed, and many scholars date the work to the twelfth century. In 2016 the Catholic Church's Congregation for Divine Worship raised her liturgical memorial to a feast, with a preface titled *de Apostolorum Apostola*.

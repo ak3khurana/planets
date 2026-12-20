@@ -12,7 +12,7 @@ He is dictating a letter.
 
 He has been soaring. He has written of the Father who chose a people "before the foundation of the world" (Eph 1:4), of the Son in whom all things will one day be gathered up, of the Spirit who seals those who believe. He has written of Jews and Gentiles made one, of a dividing wall torn down, of a temple built of living people. He has prayed that his readers might know "the love of Christ that surpasses knowledge" (Eph 3:19). And now he has come down from the heights to the kitchen table. He is talking about husbands and wives.
 
-*Wives, submit to your own husbands, as to the Lord. Husbands, love your wives, as Christ loved the church and gave himself up for her.* He is explaining it carefully, the way a man explains something he has thought about for a long time. And then, as he reaches for the oldest sentence in the Bible about marriage — the words spoken in Eden, *the two shall become one flesh* — something happens. You can almost hear him stop. The scribe's pen hovers. The guard looks up.
+*Wives, submit to your own husbands, as to the Lord. Husbands, love your wives, as Christ loved the church and gave himself up for her.* He is explaining it carefully, the way a man explains something he has thought about for a long time. And then, as he reaches for the oldest sentence in the Bible about marriage, the words from Eden, *the two shall become one flesh*, something happens. You can almost hear him stop. The scribe's pen hovers. The guard looks up.
 
 *This mystery is profound,* says Paul, *and I am saying that it refers to Christ and the church.*
 
@@ -22,7 +22,7 @@ That is the mystery this book is about.
 
 ## Two Halves of One Token
 
-In the ancient world, when two people made a binding agreement — a debt, a treaty, a promise of hospitality between families — they would sometimes take a small object, a piece of pottery or bone or metal, and break it in two. Each party kept one half. Years later, a stranger might arrive at your door claiming to be the son of your father's old friend. You would bring out your half; he would bring out his. If the broken edges fit, the bond was proven, and you would welcome him as family.
+In the ancient world, when two people made a binding agreement (a debt, a treaty, a promise of hospitality between families), they would sometimes take a small object, a piece of pottery or bone or metal, and break it in two. Each party kept one half. Years later, a stranger might arrive at your door claiming to be the son of your father's old friend. You would bring out your half; he would bring out his. If the broken edges fit, the bond was proven, and you would welcome him as family.
 
 The Greeks called such a token a *symbolon*, from a verb meaning "to throw together." It is where our word *symbol* comes from. A symbol, in the oldest sense, is something broken in two whose halves, brought together, reveal a covenant.
 
@@ -52,7 +52,7 @@ This means that a man who wants to understand his own manhood must learn somethi
 
 When Paul calls the union of man and woman a "mystery," he does not mean what a detective novel means. A puzzle is something you solve and then set aside. Once you know who did it, the story is over.
 
-In the New Testament, a *mystērion* is something else entirely: a truth once hidden in the counsels of God and now revealed — but revealed in such depth that the more you understand it, the more there is to understand. Paul speaks of "the mystery hidden for ages and generations but now revealed to his saints," and he names its content: "Christ in you, the hope of glory" (Col 1:26–27). A mystery in this sense is not darkness but an excess of light. It is like the ocean: you can wade into it at the shore, and you can sail it for a lifetime, and you will never reach the bottom.
+In the New Testament, a *mystērion* is something else entirely: a truth once hidden in the counsels of God and now revealed, but revealed in such depth that the more you understand it, the more there is to understand. Paul speaks of "the mystery hidden for ages and generations but now revealed to his saints," and he names its content: "Christ in you, the hope of glory" (Col 1:26–27). A mystery in this sense is not darkness but an excess of light. It is like the ocean: you can wade into it at the shore, and you can sail it for a lifetime, and you will never reach the bottom.
 
 Man and woman are a mystery of that kind. We will never reduce the other sex to a formula, and we should be suspicious of any book that promises to. Real men and real women are persons, not averages, and every person is a universe. But a mystery can be *entered*. It can be known truly even if never exhaustively. And it can be loved.
 
@@ -62,9 +62,9 @@ Our age has not so much rejected the mystery as forgotten it was there. Three gr
 
 The first is **sameness**: the belief that men and women are essentially interchangeable, that the differences between them are superficial or socially manufactured, and that equality requires erasing them. This error flattens the mystery into a single dimension. If there is no real difference, there is nothing to understand, nothing to fit, nothing to marvel at. The token has no edges.
 
-The second is **war**: the belief that men and women are rivals locked in a contest for power, so that every gain for one is a loss for the other. This error is the oldest of all; it began in Eden, in the curse that followed the Fall, and it has run through every century since. In our own day it has hardened into ideologies on both sides — voices telling women that men are their oppressors and voices telling men that women are their enemies. Both voices are loud. Both are lying.
+The second is **war**: the belief that men and women are rivals locked in a contest for power, so that every gain for one is a loss for the other. This error is the oldest of all; it began in Eden, in the curse that followed the Fall, and it has run through every century since. In our own day it has hardened into ideologies on both sides: voices telling women that men are their oppressors and voices telling men that women are their enemies. Both voices are loud. Both are lying.
 
-The third error is the counterfeit of order: **hierarchy without love**. This is the error that has disgraced so much of human history, including much that has borne the name of Christ — men ruling women not as Christ rules the church, by laying down his life, but as the Gentile kings rule, by lording it over them. This error does not flatten the mystery; it corrupts it, turning the sacred dance of headship and help into a dominance display. It is no less a betrayal of the design for claiming to defend it.
+The third error is the counterfeit of order: **hierarchy without love**. This is the error that has disgraced so much of human history, including much that has borne the name of Christ: men ruling women not as Christ rules the church, by laying down his life, but as the Gentile kings rule, by lording it over them. This error does not flatten the mystery; it corrupts it, turning the sacred dance of headship and help into a dominance display. It is no less a betrayal of the design for claiming to defend it.
 
 All three errors leave men and women baffled, lonely, and suspicious of one another. All three leave children without the gift of a father and a mother who love each other well. All three leave the church unable to show the world what it was made to show: that the love between Christ and his people is real, and that it can be seen, faintly but truly, in the love between a man and a woman.
 
@@ -74,7 +74,7 @@ This book is an attempt to recover what was forgotten.
 
 You can read this book alone. But it was written to be read *together*.
 
-Every chapter contains three sections that do not appear in the first two books. One is called **"Through His Eyes."** It is written to help a woman see a particular truth as a man experiences it — what he feels, fears, hopes, and struggles with, often without the words to say it. Another is called **"Through Her Eyes."** It does the same for a man, opening a window onto a woman's experience of that truth. The third is called **"Together,"** and it brings the two views into a single picture.
+Every chapter contains three sections that do not appear in the first two books. One is called **"Through His Eyes."** It is written to help a woman see a particular truth as a man experiences it: what he feels, fears, hopes, and struggles with, often without the words to say it. Another is called **"Through Her Eyes."** It does the same for a man, opening a window onto a woman's experience of that truth. The third is called **"Together,"** and it brings the two views into a single picture.
 
 At the end of each chapter, instead of questions for private reflection, you will find questions **"For Conversation."** They are meant to be talked through out loud: by a husband and wife over coffee, by an engaged couple preparing for marriage, by a father and daughter or a mother and son, by friends, by a small group in a living room or a church hall. Some of the questions are easy. Some are not. Answer them honestly, listen generously, and expect to be surprised. The person across from you is a mystery too.
 
@@ -110,7 +110,7 @@ The old man with the chain on his wrist has finished his sentence. *I am saying 
 
 That is the rhythm of this whole book. Up to the heights, and back to the kitchen table. Into the mystery of God's eternal love, and out into the daily work of loving the person beside you. The two movements belong together. The heavenly marriage gives the earthly one its meaning; the earthly marriage gives the heavenly one its flesh.
 
-Paul knew something about chains. He wore one on his wrist as he wrote. But he wrote of another bond — the bond of a covenant love that holds a man and a woman together for life, and the bond of a greater love that holds Christ and his people together forever. That second bond is the one that sets prisoners free.
+Paul knew something about chains. He wore one on his wrist as he wrote. But he wrote of another bond: the bond of a covenant love that holds a man and a woman together for life, and the bond of a greater love that holds Christ and his people together forever. That second bond is the one that sets prisoners free.
 
 The mystery is profound. But it is not hidden anymore. It has a name, and his name is Jesus, and he is coming for his bride.
 

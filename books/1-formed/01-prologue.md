@@ -10,7 +10,7 @@ The stone pavement outside the governor's headquarters holds the cold of the nig
 
 Now the doors open again, and the governor brings him out.
 
-The soldiers have had their sport. Someone twisted a wreath of thorn branches into the shape of a crown and pressed it down onto his scalp. Someone found a faded purple cloak, the color of kings, and threw it over the shredded skin of his back. Someone put a reed in his hand for a scepter and then took it back to beat him with it. His face is swollen. His beard has been torn. He can barely stand, and he is standing.
+The soldiers have had their sport. Someone twisted a wreath of thorn branches into the shape of a crown and pressed it down onto his scalp. Someone found a faded purple cloak, the color of kings, and threw it over the shredded skin of his back. Someone put a reed in his hand for a scepter and then took it back to beat him with it. His face is swollen from their blows. He can barely stand, and he is standing.
 
 Pontius Pilate gestures toward him with something between contempt and pity and speaks the words that will outlive the empire he served. The Latin Bible gives them in two:
 
@@ -32,15 +32,15 @@ A boy asks it at seven, when he climbs higher in the tree than he was told to an
 
 The psalmist asked it under a sky full of stars: "What is man that you are mindful of him, and the son of man that you care for him?" (Ps 8:4). The question is as old as Adam and as fresh as this morning's news.
 
-Every civilization has had to answer it. Most did so without thinking very hard, because the answer seemed written into the order of things: a man is the one who goes out into the field and the forest and comes home with food; the one who stands at the gate when the raiders come; the one who builds the house and takes the wife and raises the sons and teaches them to do the same. The anthropologist David Gilmore, surveying cultures across the world (hunters and herders, farmers and fishermen, from the Mediterranean to the Pacific), found that most of them treat manhood not as something a male simply has, but as something he must *become*. Boyhood is given; manhood is earned, tested, conferred.[^p-1] Almost everywhere, a real man was expected to do three things: to beget life, to provide for it, and to protect it.
+Every civilization has had to answer it. Most did so without thinking very hard, because the answer seemed written into the order of things: a man is the one who goes out into the field and the forest and comes home with food; the one who stands at the gate when the raiders come; the one who builds the house and takes the wife and raises the sons and teaches them to do the same. The anthropologist David Gilmore, surveying cultures across the world (hunters and herders, farmers and fishermen, from the Mediterranean to the Pacific), found that most of them treat manhood not as something a male simply has, but as something he must *become*. Boyhood is given; manhood is earned, tested, conferred.[^p-1] In culture after culture, a real man was expected to do three things: to beget life, to provide for it, and to protect it.
 
-Our age is the first in history to look at that ancient answer and shrug.
+Our age may be the first in history to look at that ancient answer and shrug.
 
 ## A Generation Without a Map
 
 Look around.
 
-In the wealthiest, most educated, most technologically powerful civilization the world has ever seen, men are quietly coming apart. They are falling behind in school and dropping out of college; women now earn the clear majority of degrees in nearly every developed nation. They are drifting out of the workforce in prime working years. They are marrying later or not at all. Increasingly, they are alone. In 1990, about three percent of American men said they had no close friends; by 2021 that figure had risen to fifteen percent: one man in seven, without a single close friend in the world.[^p-2] Men die by suicide at roughly four times the rate of women.[^p-3] They account for most of what two Princeton economists have called "deaths of despair," death by drugs, by drink, and by one's own hand.[^p-4] In his careful study *Of Boys and Men*, Richard Reeves gathers the evidence and concludes that a great many boys and men are struggling not in one area of life but in several at once: in the classroom, in the workplace, and in the family.[^p-5]
+In the wealthiest, most educated, most technologically powerful civilization the world has ever seen, men are quietly coming apart. They are falling behind in school and dropping out of college; women now earn most university degrees in most developed nations. They are drifting out of the workforce in prime working years. They are marrying later or not at all. Increasingly, they are alone. In 1990, about three percent of American men said they had no close friends; by 2021 that figure had risen to fifteen percent: one man in seven, without a single close friend in the world.[^p-2] Men die by suicide at roughly four times the rate of women.[^p-3] They account for most of what two Princeton economists have called "deaths of despair," death by drugs, by drink, and by one's own hand.[^p-4] In his careful study *Of Boys and Men*, Richard Reeves gathers the evidence and concludes that a great many boys and men are struggling not in one area of life but in several at once: in the classroom, in the workplace, and in the family.[^p-5]
 
 The numbers are only the shadow cast by something deeper. Beneath them lies a crisis of meaning. A man can endure almost anything if he knows what he is for. Strip that knowledge away and even comfort becomes unbearable.
 
@@ -54,9 +54,9 @@ Many young men bounce between these two voices like a ball between two walls, an
 
 Out of this confusion two figures emerge, again and again, in every age, but with special clarity in ours. You have met them. You may have been them. Most of us, in one season or another, have been both.
 
-The first is **the Brute**. He has strength without love. He takes. He confuses dominance with leadership, appetite with desire, volume with authority. He uses women, intimidates children, belittles weaker men, and calls it being "real." Scripture introduces him early: his name is Lamech, and he sang to his wives a song boasting that he had killed a young man for wounding him (Gen 4:23–24). The Brute is ancient, and he is everywhere, from the warlord to the abusive husband to the online influencer teaching boys to despise the women they claim to want.
+The first is *the Brute*. He has strength without love. He takes. He confuses dominance with leadership, appetite with desire, volume with authority. He uses women, intimidates children, belittles weaker men, and calls it being "real." Scripture introduces him early: his name is Lamech, and he sang to his wives a song boasting that he had killed a young man for wounding him (Gen 4:23–24). The Brute is ancient, and he is everywhere, from the warlord to the abusive husband to the online influencer teaching boys to despise the women they claim to want.
 
-The second is **the Boy**. He has comfort without responsibility. He refuses to grow up. He drifts. He can be pleasant company, even charming, but you cannot build anything on him; he will not bear weight. He confuses freedom with the absence of obligation. He keeps his options open forever and thereby never chooses anything. He spends his twenties and thirties in a long adolescence of screens and games and sleeping late, avoiding the risk of commitment and so avoiding the joy of it. Scripture knows him, too. His name is Adam, standing silent beside his wife while the serpent talks: present, capable, and doing nothing at all (Gen 3:6).
+The second is *the Boy*. He has comfort without responsibility. He refuses to grow up. He drifts. He can be pleasant company, even charming, but you cannot build anything on him; he will not bear weight. He confuses freedom with the absence of obligation. He keeps his options open forever and thereby never chooses anything. He spends his twenties and thirties in a long adolescence of screens and games and sleeping late, avoiding the risk of commitment and so avoiding the joy of it. Scripture knows him, too. His name is Adam, standing silent beside his wife while the serpent talks: present, capable, and doing nothing at all (Gen 3:6).
 
 The Brute and the Boy look like opposites. They are twins. Both are failures of love. The Brute takes what is not his; the Boy will not give what is his to give. One grasps; the other withholds. And between them, women are left unprotected, children unfathered, churches unled, and the world unkept.
 
@@ -78,13 +78,13 @@ Not by inventing it. We did not invent ourselves. A man is not a blank canvas on
 
 To read it, this book holds up three lights.
 
-The first and brightest is **Scripture**. The Bible is not a manual of manhood, but it is something better: the story of the God who made man, the man who fell, and the Man who came to redeem him. From the dust of Genesis to the bridegroom of Revelation, the Word of God tells us what a man is and what he is for. It is our final authority, and everything else is read in its light.
+The first and brightest is *Scripture*. The Bible is not a manual of manhood, but it is something better: the story of the God who made man, the man who fell, and the Man who came to redeem him. From the dust of Genesis to the bridegroom of Revelation, the Word of God tells us what a man is and what he is for. It is our final authority, and everything else is read in its light.
 
-The second light is **the body and the world God made**. The Belgic Confession, one of the old Reformed confessions, describes creation as a most elegant book, in which every creature, great and small, is like a letter that spells out something of its Author.[^p-6] The human body is one of the most eloquent pages in that book. Modern science (genetics, endocrinology, neuroscience, psychology) has given us a reading glass our grandfathers did not have. It reveals that maleness is not a social costume but a reality written into the chromosomes of nearly every cell, into the shape of the skeleton and the chemistry of the blood and the architecture of the brain. Science cannot tell us what a man is *for*. But it can show us, with astonishing precision, how a man is *made*, and the making turns out to fit the purpose like a hand in a glove.
+The second light is *the body and the world God made*. The Belgic Confession, one of the old Reformed confessions, describes creation as a most elegant book, in which every creature, great and small, is like a letter that spells out something of its Author.[^p-6] The human body is one of the most eloquent pages in that book. Modern science (genetics, endocrinology, neuroscience, psychology) has given us a reading glass our grandfathers did not have. It reveals that maleness is not a social costume but a reality written into the chromosomes of nearly every cell, into the shape of the skeleton and the chemistry of the blood and the architecture of the brain. Science cannot tell us what a man is *for*. But it can show us, with astonishing precision, how a man is *made*, and the making turns out to fit the purpose like a hand in a glove.
 
 We will handle that evidence honestly. Men and women differ in some respects only slightly, in others substantially; in almost every trait there is overlap, and no individual is a statistic. A man who is gentle is not less a man; a woman who is strong is not less a woman. But "overlap" does not mean "no difference," and honest science, read without ideology, has been confirming in our generation what Scripture and common sense have always said: male and female are real, distinct, and deep.
 
-The third light is **the wisdom of the ages**: the long memory of the church and the accumulated experience of the human race. The church fathers and the Reformers, poets and philosophers, anthropologists who have studied manhood among the peoples of the earth: they are a great cloud of witnesses, and we are fools if we think we have nothing to learn from people who lived before electricity.
+The third light is *the wisdom of the ages*: the long memory of the church and the accumulated experience of the human race. The church fathers and the Reformers, poets and philosophers, anthropologists who have studied manhood among the peoples of the earth: they are a great cloud of witnesses, and we are fools if we think we have nothing to learn from people who lived before electricity.
 
 Where these three lights converge — Scripture, nature, and wisdom — we can stand with confidence.
 
@@ -92,13 +92,13 @@ Where these three lights converge — Scripture, nature, and wisdom — we can s
 
 The book moves in four parts.
 
-**Part One, "The Blueprint,"** returns to the beginning. We will stand in the dust of Genesis and watch God form the first man with his own hands and breathe into him the breath of life. We will see what the man was made for before anything went wrong, and then watch, with grief, as it all goes wrong, in a silence that still echoes in every man. Then we will meet the second Adam, Jesus Christ, the only man who ever lived as a man was meant to live, and discover that all true fatherhood flows from the heart of God the Father.
+*Part One, "The Blueprint,"* returns to the beginning. We will stand in the dust of Genesis and watch God form the first man with his own hands and breathe into him the breath of life. We will see what the man was made for before anything went wrong, and then watch, with grief, as it all goes wrong, in a silence that still echoes in every man. Then we will meet the second Adam, Jesus Christ, the only man who ever lived as a man was meant to live, and discover that all true fatherhood flows from the heart of God the Father.
 
-**Part Two, "The Body and the Brain,"** examines how a man is made (his cells, his hormones, his body, his mind) and how men have been made into men across the cultures of the world. We will ask what the science actually shows, and what it means.
+*Part Two, "The Body and the Brain,"* examines how a man is made (his cells, his hormones, his body, his mind) and how men have been made into men across the cultures of the world. We will ask what the science actually shows, and what it means.
 
-**Part Three, "The Calling,"** turns to what a man is for: to work and to keep; to guard and to fight; to lead in the shape of the cross; to love a woman with the whole of himself, or to give himself entirely to God in chastity; to father sons and daughters, natural and spiritual, and to stand shoulder to shoulder with his brothers.
+*Part Three, "The Calling,"* turns to what a man is for: to work and to keep; to guard and to fight; to lead in the shape of the cross; to love a woman with the whole of himself, or, if unmarried, to give himself entirely to God in chastity; to father sons and daughters, natural and spiritual, and to stand shoulder to shoulder with his brothers.
 
-**Part Four, "The Forge,"** is about formation: how a boy becomes a man and how a man becomes a saint, through discipline, suffering, virtue, and grace.
+*Part Four, "The Forge,"* is about formation: how a boy becomes a man and how a man becomes a saint, through discipline, suffering, virtue, and grace.
 
 At the end of each chapter you will find questions for reflection and a prayer. Do not hurry past them. A book can inform you. Only God can form you.
 
@@ -116,7 +116,7 @@ And some of you reading this are women. You may have picked up this book because
 
 Let us go back to the courtyard.
 
-The crowd does not see what Pilate is showing them. They see a failed messiah, a beaten troublemaker, a man who did not even defend himself. "Crucify him!" they shout. They do not know that they are looking at the strongest man who ever lived.
+The chief priests and the crowd do not see what Pilate is showing them. They see a failed messiah, a beaten troublemaker, a man who did not even defend himself. "Crucify him!" they shout. They do not know that they are looking at the strongest man who ever lived.
 
 Consider what he is doing as he stands there. He is not being overpowered; he is laying his power down. A few hours ago, in another garden, he told the soldiers who came to arrest him, "I am he," and they drew back and fell to the ground (John 18:6). He could have walked away. Instead he said, "If you seek me, let these men go" (John 18:8) — and he stepped forward so that his friends could step back. He is standing in a purple cloak and a crown of thorns because he has chosen to stand there, in the place of others, absorbing in his own body the violence meant for them.
 
