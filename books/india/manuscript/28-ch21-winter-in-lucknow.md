@@ -44,7 +44,7 @@ And he learned how to feed someone.
 
 On the first evening home from the hospital, his mother made dalia and the old man couldn't eat it; it caught in his throat. On the second evening she made soup, and he took two spoons and turned his face away. On the third evening Kabir went into the kitchen himself, without telling anyone, and made khichdi. Rice and yellow moong dal, a little haldi, a little ghee, cooked soft. He was nervous and put in too much salt, and it caught slightly at the bottom of the pan.
 
-He brought it to his grandfather's room in a small steel bowl and sat on the edge of the bed. He tucked a napkin into the collar of the old man's kurta, the way, nine hundred kilometres away, a retired nurse tucked one into her husband's cardigan every evening. He lifted the first spoonful to his grandfather's lips.
+He brought it to his grandfather's room in a small steel bowl and sat on the edge of the bed. He tucked a napkin into the collar of the old man's kurta, the way, more than a thousand kilometres away, a retired nurse tucked one into her husband's cardigan every evening. He lifted the first spoonful to his grandfather's lips.
 
 Dadaji took it. He held it in his mouth for a long moment. Then his face creased slowly into a smile, and he laughed, a thin, rustling, delighted laugh, like wind in old paper.
 
@@ -118,7 +118,7 @@ He breathed for a while.
 
 The words hung in the cold air of the room.
 
-"It took years," Dadaji said. "It wasn't a feeling that came one day. It was built. Like a house. One brick, then another. The khichdi on the first night. Asha. The signal cabin. The year I had TB and she sold her gold and nursed me and never once let me see she was afraid. Your father's birth. Your aunt's. The ledger every month. Ten thousand cups of tea. Fifty-four years of seasons — hot, cold, rain, drought, hard years, good years." He paused. "In the spring, anyone can love. The question is whether you can love in the winter. We learned that in the first year, in Jhansi. After that, every winter was a little easier, because we knew we could get through it together."
+"It took years," Dadaji said. "It wasn't a feeling that came one day. It was built. Like a house. One brick, then another. The khichdi on the first night. Asha. The signal cabin. The year I had TB and she sold her gold and nursed me and never once let me see she was afraid. Your father's birth. Vinod's. The ledger every month. Ten thousand cups of tea. Fifty-four years of seasons — hot, cold, rain, drought, hard years, good years." He paused. "In the spring, anyone can love. The question is whether you can love in the winter. We learned that in the first year, in Jhansi. After that, every winter was a little easier, because we knew we could get through it together."
 
 There was a long silence.
 
@@ -154,7 +154,7 @@ They were the words he had once said to a girl in his drawing room who told him 
 
 He lay back on the pillow. He looked out of the window, where the sky was beginning to turn grey and the last stars were going out. His hand found Kabir's on the blanket, and held it.
 
-At four-fifty, the time the first train used to leave Charbagh, the time he had been awake for every morning of his working life, Shri Harish Chandra Mathur, retired stationmaster, stopped breathing.
+At four-fifty, the time the first train used to leave Charbagh, the hour he had been awake for, at one station or another, every morning of his working life, Shri Harish Chandra Mathur, retired stationmaster, stopped breathing.
 
 Kabir sat on the edge of the bed holding his grandfather's hand for a long time while the room filled slowly with light. Outside, somewhere in the colony, a boy who had got up early for the festival was already flying a yellow kite.
 
@@ -162,7 +162,7 @@ Kabir sat on the edge of the bed holding his grandfather's hand for a long time 
 
 They cremated him that afternoon at the ghat by the Gomti, where the river curves past the city and the smoke from the pyres rises among the trees.
 
-Rajiv lit the pyre. That is the son's duty. Kabir stood beside him, in white kurta-pyjama, his head newly shaved, the cold wind off the river on his scalp. He watched his father circle the pyre with the burning torch, and touch it to the wood, and step back as the flames caught, and then — in front of the whole family, in front of fifty relatives and neighbours and old railway colleagues of his father's who had come in their best shawls — Rajiv Mathur, the quiet man, the man who went to the terrace, began to weep.
+Rajiv lit the pyre. That is the son's duty. Kabir stood beside him, in white kurta-pyjama, his head newly shaved, the cold wind off the river on his scalp. He watched his father circle the pyre with the burning torch, and touch it to the wood, and step back as the flames caught, and then — in front of the whole family, in front of fifty relatives and neighbours and old railway colleagues of Dadaji's who had come in their best shawls — Rajiv Mathur, the quiet man, the man who went to the terrace, began to weep.
 
 Not discreetly. Not behind a hand. He wept like a child, with his whole body, his shoulders shaking, standing beside the burning pyre of his father.
 
@@ -170,7 +170,7 @@ And Kabir put his arms around him.
 
 His father stiffened for a moment, the old reflex. Then he leaned into his son and held on, and the two of them stood there together by the river with the flames rising and the smoke drifting over the water, and neither of them went anywhere.
 
-Across the crowd, Kabir's mother watched her husband cry for the first time in thirty-one years of marriage. She put her hand over her mouth. Pihu stood beside her with her arm through hers, and with her other hand, very quietly, she took out her phone, and typed a message, and sent it.
+Across the crowd, Kabir's mother watched her husband cry for the first time in thirty-one years of marriage. She put her hand over her mouth. Pihu stood beside her with her arm through hers. She had already sent one message that day, at dawn, before anyone could tell her not to.
 
 ---
 
@@ -220,7 +220,7 @@ Rosalind looked at the bandage for a while.
 
 She was quiet for a moment.
 
-"Forty-four years ago, in St. Patrick's, in front of Father Lobo and the whole parish and my grandmother crying in the front row, I said: *in sickness and in health*. I didn't say: *until he forgets me*." She touched the bandage gently. "He forgot my name. I did not forget my vows."
+"Forty-five years ago, in St. Patrick's, in front of Father Lobo and the whole parish and my grandmother crying in the front row, I said: *in sickness and in health*. I didn't say: *until he forgets me*." She touched the bandage gently. "He forgot my name. I did not forget my vows."
 
 Meera put down the safety pin and looked at her for a long time.
 
@@ -278,11 +278,11 @@ She looked at the bangle on Meera's wrist for a long moment. Then she looked at 
 
 She took the train.
 
-There was a train from Pune to Lucknow, the long way, a day and a night across the whole width of India. She could have flown in two hours. She booked an upper berth in a sleeper coach instead, and packed a small bag, and Rosalind made her a tiffin of chapatis and potato bhaji and four kulkuls left over from Christmas, wrapped in foil, and stood at the gate with Bosco on her arm and waved until the auto turned the corner.
+There was a train from Pune to Lucknow, the long way, a day and a night across half the length of India. She could have flown in two hours. She booked an upper berth in a sleeper coach instead, and packed a small bag, and Rosalind made her a tiffin of chapatis and potato bhaji and four kulkuls left over from Christmas, wrapped in foil, and stood at the gate with Bosco on her arm and waved until the auto turned the corner.
 
 All that day and all that night, the train rolled north. Through the brown Deccan. Through the forests of Madhya Pradesh, where she pressed her face to the window as it passed through the edges of Bhopal and thought of her father on his grey scooter and her mother on the old tin trunk. Through Jhansi, in the middle of the night, where the train stood for twenty minutes on a cold, empty platform under yellow lights, and she lay awake on her upper berth and wondered, without knowing why, whether there had once been a small signal cabin at the end of that platform, and who had sat in it.
 
-She drank chai in clay cups at stations in the middle of the night. She watched the lights of small towns go past and wondered who lived in each one. She listened to the clatter of the wheels on the tracks, the sound she had loved more than anything in the world when she was a child, and had not heard in nine years.
+She drank chai in clay cups at stations in the middle of the night. She watched the lights of small towns go past and wondered who lived in each one. She listened to the clatter of the wheels on the tracks, the sound she had loved more than anything in the world when she was a child, and had not heard in almost ten years.
 
 *People who fly see the beginning and the end*, an old stationmaster had told her once. *People who take the train see the whole country.*
 

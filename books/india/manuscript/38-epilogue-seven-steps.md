@@ -21,11 +21,11 @@ The wedding was in December, in Bhopal, in the wedding season, after the gods ar
 
 The guests came from everywhere.
 
-Rosalind came from Pune on the train, two days and a night in a second-class AC compartment, with Bosco in a wheelchair and his violin case on his lap. "He wouldn't come without it," she said. "He doesn't know where we're going. But he knew it was a wedding, and he's never played a wedding without his violin in fifty years, and he wasn't going to start now." Bosco sat in the front row of the shamiana in his maroon cardigan, beaming at everyone, telling the Srivastavas' elderly neighbours to practise their scales.
+Rosalind came from Pune on the overnight train, in a second-class AC compartment, with Bosco in a wheelchair and his violin case on his lap. "He wouldn't come without it," she said. "He doesn't know where we're going. But he knew it was a wedding, and he's never played a wedding without his violin in fifty years, and he wasn't going to start now." Bosco sat in the front row of the shamiana in his maroon cardigan, beaming at everyone, telling the Srivastavas' elderly neighbours to practise their scales.
 
 Imran came from Lucknow with Sana and little Zoya, who was two now and had decided that Kabir Chacha's job at the wedding was to carry her everywhere. Tanvi came, thinner and quieter and somehow more real than before, and cried at the haldi and laughed at the mehendi and danced at the sangeet with a looseness Meera had never seen in her in all their years of friendship. Pandey ji came, the old friend who had nearly lent nine lakh rupees for a car, and he and Ashok sat together for an hour at the side of the shamiana and said almost nothing, the way old friends do.
 
-Shyam came, the coolie from Charbagh, with his wife and his two sons, in new clothes, carrying a box of sweets from Lucknow that he refused to let anyone pay for. He told the story of the fifty rupees to anyone who would listen. By the end of the night, half the guests had heard it.
+Shyam came, the coolie from Charbagh, with his wife and his two sons, in new clothes, carrying a box of sweets from Lucknow that he refused to let anyone pay for. He told the story of the five hundred rupees to anyone who would listen. By the end of the night, half the guests had heard it.
 
 And Vinod Chacha came. He was quieter than before, and the gold chain was gone, though nobody ever knew what had become of it. Neha came on Rohit's arm, glowing, four months pregnant. When the baraat set off from the hotel, with Kabir on a white mare in a cream sherwani and a sehra of fresh flowers, Vinod Chacha danced in front of the horse with a fistful of ten-rupee notes, the way uncles have danced in front of horses since before anyone can remember. And when the baraat reached the gate of the community hall, and Ashok Srivastava stood there with folded hands to receive the groom's family, Vinod went to him first, before anyone else, and bent, and touched his feet.
 
@@ -151,7 +151,7 @@ They went to Lucknow first, for the griha pravesh. They went on the train.
 
 At the door of the house in Mahanagar, Nirmala had placed a small brass kalash full of rice on the threshold. Meera tipped it over gently with her right foot and the rice scattered across the floor, abundance spilling into the house. Then she stepped inside, her feet dipped in red alta, leaving small footprints across the floor of the drawing room, past the glass cabinet of crystal that nobody was allowed to use, under the garlanded photograph of a woman with a small, private smile, and now, beside it, a man with owl-like eyes.
 
-For her pehli rasoi, her first cooking in her husband's home, she made Kamla Devi's kadhi, the way Nirmala had taught her, whisking the besan until there wasn't a single lump and letting it simmer longer than you'd think. When Rajiv took the first spoonful, he put down his spoon and said, very quietly, "*Amma's*." And Nirmala looked at her daughter-in-law and smiled.
+For her pehli rasoi, her first cooking in her husband's home, she made Kamla Devi's kadhi, the way Nirmala had taught her, whisking the besan until there wasn't a single lump and letting it simmer longer than you'd think. When Rajiv took the first spoonful, he said nothing at all this time. He only held out his bowl for more. And Nirmala looked at her daughter-in-law and smiled.
 
 ---
 
@@ -161,7 +161,7 @@ It was before dawn. The house was dark and silent. Meera woke to find the other 
 
 She got up, wrapped a shawl around herself, and went to the kitchen door, and stood there without making a sound.
 
-Kabir was at the stove in an old sweater, with his back to her. She watched him. One cup of water for each person and a little extra, because the fire takes its share. Ginger, crushed, not cut. Wait for the colour. One level spoon. The milk.
+Kabir was at the stove in an old sweater, with his back to her. She watched him. One cup of water for each person and a little extra, because the fire takes its share. Ginger, crushed, not cut. One level spoon. Wait for the colour. The milk.
 
 His phone was on the counter. It buzzed. He didn't look at it.
 

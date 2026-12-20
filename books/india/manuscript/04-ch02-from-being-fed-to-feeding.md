@@ -118,7 +118,7 @@ Every Indian child knows the story of Shravan Kumar.
 
 His parents were old and blind, and they longed to go on pilgrimage before they died. Shravan Kumar had no cart, no horse and no money. So he made a *kanwar*: a long pole across his shoulders with a basket hanging from each end. He put his mother in one basket and his father in the other, lifted them onto his shoulders and walked. He carried them through forests, across rivers and over hills, from one holy place to the next.
 
-The story ends in tragedy. One night, while he was filling a pot with water at a river, he was struck by an arrow from a young prince who was out hunting and mistook the sound for a deer. That prince was Dasharatha, who would one day be the father of Rama. As he lay dying, Shravan Kumar's only concern was for his thirsty parents waiting in the dark.
+The story ends in tragedy. One night, while he was filling a pot with water at a river, he was struck by an arrow from a young prince who was out hunting and mistook the gurgle of the pot for an elephant drinking. That prince was Dasharatha, who would one day be the father of Rama. As he lay dying, Shravan Kumar's only concern was for his thirsty parents waiting in the dark.
 
 We've told this story for thousands of years as the ideal of a son's devotion, and that is exactly what it is. But notice something about it that we rarely point out.
 
@@ -156,9 +156,9 @@ The same applies to a hundred smaller decisions inside marriage. When you and yo
 
 ### Pangat: what the langar teaches
 
-If you want to understand feeding as a spiritual practice, go to a gurudwara.
+If you want to understand feeding as a spiritual practice, go to a gurdwara.
 
-In every gurudwara in the world, from the Golden Temple in Amritsar to a small one above a shop in a Mumbai suburb, there is a *langar*, a community kitchen. It feeds anyone who walks in, free of charge, every day, without asking a single question about their caste, religion, wealth or name. At the Golden Temple, volunteers serve vast numbers of people every single day: pilgrims, tourists, labourers and the destitute. Everyone sits together on the floor in long rows called *pangat*, and everyone eats the same dal, the same roti and the same kheer, served by the same hands.
+In almost every gurdwara in the world, from the Golden Temple in Amritsar to a small one above a shop in a Mumbai suburb, there is a *langar*, a community kitchen. It feeds anyone who walks in, free of charge, every day, without asking a single question about their caste, religion, wealth or name. At the Golden Temple, volunteers serve vast numbers of people every single day: pilgrims, tourists, labourers and the destitute. Everyone sits together on the floor in long rows called *pangat*, and everyone eats the same dal, the same roti and the same kheer, served by the same hands.
 
 The story goes that when the Mughal emperor Akbar came to meet the third Sikh Guru, Guru Amar Das, he was told that before he could have an audience with the Guru, he must first sit in the pangat and eat with everyone else, on the floor, beside the poor. The emperor of Hindustan sat in the row and ate.
 

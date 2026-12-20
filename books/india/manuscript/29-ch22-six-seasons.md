@@ -1,6 +1,6 @@
 # 22. Six Seasons
 
-When Kalidasa was young, long before he wrote *Shakuntala*, he wrote a poem about the weather.
+When Kalidasa was young, tradition says, long before he wrote *Shakuntala*, he wrote a poem about the weather.
 
 It's called the *Ritusamhara*, "The Gathering of the Seasons", and it moves through the Indian year one season at a time, describing each through the eyes of lovers. Summer is a time of moonlit terraces and sandalwood paste and pools of cool water. The rains bring dark clouds like elephants, peacocks dancing and rivers in flood. Autumn comes with clear skies and lotus ponds and white kasha grass waving like a bride's veil. The early winter has fields heavy with rice, and the deep winter is a time of fires and shawls and long nights. Then spring returns, with mango blossom and the cry of the koel and the whole world turning gold.
 
@@ -72,7 +72,7 @@ Then the rains come, and with them, floods.
 
 For most couples, the great monsoon of marriage is the arrival of children. Few things in life change two people as completely or as suddenly. There are sleepless nights for months. Bodies change, and the woman's body changes in ways that can leave her feeling like a stranger to herself. Roles shift. Time together vanishes. Money gets tighter. The baby cries at three in the morning and you're both too exhausted to be kind. Every question you thought you'd settled comes back again, in a new form: who does what, who gives up what, whose parents come to help, and what kind of family you're becoming.
 
-I want to say something here that our families too often leave unsaid. After childbirth, many women go through a period of deep sadness, anxiety or exhaustion, sometimes mild and sometimes severe, that doctors call postpartum depression. It's real. It's common. It's no one's fault, and it has nothing to do with whether she loves her baby. In too many Indian homes it's ignored, or dismissed as *nakhre*, as drama, or blamed on the woman herself. If it comes to your home, take it seriously. Get help. Hold her through it.
+I want to say something here that our families too often leave unsaid. After childbirth, most women have a few weepy, fragile days, the "baby blues", which pass within a couple of weeks. But many go through something deeper and longer: a sadness, anxiety or exhaustion that doesn't lift, which doctors call postpartum depression. It's real. It's common. It's no one's fault, and it has nothing to do with whether she loves her baby. In too many Indian homes it's ignored, or dismissed as *nakhre*, as drama, or blamed on the woman herself. If it comes to your home, take it seriously. Get help. Hold her through it.
 
 The rains bring other floods too: a job lost, a move to a new city, a parent's sudden illness, a business that fails. Marriage, in Varsha, can feel like two people trying to keep a small boat afloat in a flooded river.
 
@@ -122,7 +122,9 @@ This is the season that the sixth vow is really about. Anyone can love in spring
 
 In the story, a retired nurse in Pune feeds her husband soup every evening with a spoon. He has Alzheimer's. He doesn't know her name. One night, terrified and confused, he shoves her against a table and bruises her arm. And at three in the morning, with her arm in a bandage, she tells the young woman who lodges with her: *In sickness and in health, I said. I didn't say: until he forgets me. He forgot my name. I did not forget my vows.*
 
-That's the sixth step in its fullness. It's the most beautiful thing a human being can do for another, and it can't be faked. You can't decide to love like that in the winter if you haven't been practising all year.
+Notice two things about her. His illness isn't cruelty: he no longer knows what his hands are doing, and she knows it. And even so, she doesn't confuse faithfulness with going unprotected. In the same breath she says that if it becomes unsafe, for him or for her, she will get help. Love that lasts into winter is not love that refuses to call the doctor.
+
+That faithfulness, steady and clear-eyed, is the sixth step in its fullness. It's the most beautiful thing a human being can do for another, and it can't be faked. You can't decide to love like that in the winter if you haven't been practising all year.
 
 ---
 
@@ -148,7 +150,7 @@ He told her to go back, and she kept walking. She spoke to him as she walked, wi
 
 And Yama, caught in his own promise and moved beyond measure by her love and her wisdom, laughed and gave her husband back.
 
-The story is a fairy tale, of course. Yama doesn't usually return what he takes. But its truth isn't about cheating death. Its truth is about the woman who *chose with her eyes open*, who knew the hardest season was coming, chose her husband anyway, and then fought for him, not with tears alone but with patience, wisdom and a refusal to let go.
+The story belongs to the world of myth. In ours, Yama doesn't return what he takes. But its truth isn't about cheating death. Its truth is about the woman who *chose with her eyes open*, who knew the hardest season was coming, chose her husband anyway, and then fought for him, not with tears alone but with patience, wisdom and a refusal to let go.
 
 ---
 
@@ -172,7 +174,7 @@ And now I must draw a line, as clearly as I know how, because the sixth step can
 
 **Hard seasons are to be endured together. Cruelty is not a season.**
 
-A husband who beats his wife isn't passing through a difficult season. A wife who is systematically humiliated, controlled, starved of money, cut off from her family, or threatened with harm isn't being asked by dharma to "endure the winter". Abuse isn't weather. It's a fire in the house. When the house is on fire, you don't stay and wait for spring. You get out, you get safe, and you get help.
+A husband who beats his wife, or forces himself on her, isn't passing through a difficult season. A wife who is systematically humiliated, controlled, starved of money, harassed over dowry, cut off from her family, or threatened with harm isn't being asked by dharma to "endure the winter". It is far more often the wife who suffers this, but not always, and a husband who is beaten, threatened or tormented is no less in danger. Abuse isn't weather. It's a fire in the house. When the house is on fire, you don't stay and wait for spring. You get out, you get safe, and you get help: your parents' home if it is safe, a trusted friend's or relative's, or a shelter. In India, the Women Helpline is 181 and the emergency number is 112, and most districts now have a One Stop Centre for women facing violence. The law is on your side.
 
 This book believes, firmly and without apology, that marriage is meant to be permanent, and that most marriages that end in the heat of summer could have reached the harvest of autumn if both people had been more mature. That's exactly why it must also say: **no vow, no tradition and no fear of what people will say requires anyone to remain in danger.** The sixth vow is a promise to walk through the seasons together. It is not a promise to be destroyed.
 

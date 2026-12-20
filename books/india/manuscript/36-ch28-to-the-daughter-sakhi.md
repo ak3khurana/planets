@@ -74,7 +74,7 @@ I'll say to you what I said to your brother. After you marry, the deepest emotio
 
 **And be honest.**
 
-There's no friendship without truth. No secret debts, no secret habits, no secret phone, no secret relationships, no secret stash in the rice tin. Let him know you completely, the good and the difficult, and ask him to do the same. The marriages that last longest are the ones where two people have nothing to hide from each other.
+There's no friendship without truth. No secret debts, no secret habits, no secret phone, no secret relationships. Savings or streedhan kept in your own name, which he knows about, aren't secrecy; they're wisdom. What kills friendship is the thing you'd be ashamed for him to find. Let him know you completely, the good and the difficult, and ask him to do the same. The marriages that last longest are the ones where two people have nothing to hide from each other.
 
 ---
 

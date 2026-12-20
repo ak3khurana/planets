@@ -1,0 +1,78 @@
+@font-face { font-family: "Book"; src: local("EB Garamond"); }
+
+@page { size: 6in 9in; margin: 0.66in 0.66in 0.76in 0.66in; }
+
+html { font-family: "EB Garamond", "Book", Georgia, serif; font-size: 10.5pt; color: #1b1b1b; }
+body { margin: 0; line-height: 1.3; text-rendering: optimizeLegibility; font-kerning: normal;
+       font-variant-ligatures: common-ligatures; hyphens: auto; -webkit-hyphens: auto; }
+
+p { margin: 0; text-align: justify; orphans: 2; widows: 2; }
+p + p { text-indent: 1.3em; }
+h1 + p, h2 + p, h3 + p, hr + p, blockquote + p, ul + p, ol + p { text-indent: 0; }
+
+/* every H1 opens a new page */
+h1 { break-before: page; font-weight: 400; text-align: center; margin: 0; }
+
+h1.chapter, h1.letter, h1.mirror { font-size: 21pt; letter-spacing: 0.01em; padding-top: 0.9in; margin-bottom: 0.15in; line-height: 1.15; }
+h1 .num { display: block; font-size: 12pt; letter-spacing: 0.25em; color: #8a2b1c; margin-bottom: 0.16in; }
+h1.letter { font-style: italic; }
+h1.mirror { font-variant: small-caps; letter-spacing: 0.06em; }
+
+/* subtitle lines directly under chapter titles (Introduction, Prologue, Epilogue) */
+h1 + h2 { font-size: 15pt; font-style: italic; font-weight: 400; text-align: center; margin: 0 0 0.35in; }
+h1.chapter + p, h1.letter + p, h1.mirror + p { margin-top: 0.35in; }
+h1 + h2 + p { margin-top: 0; }
+
+/* part openers */
+h1.part { font-size: 12pt; letter-spacing: 0.32em; padding-top: 2.2in; color: #8a2b1c; }
+h1.part + h2 { font-size: 22pt; font-style: italic; margin: 0.25in 0 0.15in; }
+h1.part + h2 + h3 { font-size: 12pt; font-variant: normal; letter-spacing: 0.02em; font-style: normal;
+                    text-transform: none; text-align: center; margin: 0; color: #444; }
+
+h3 { font-size: 10.5pt; font-weight: 600; font-variant: small-caps; letter-spacing: 0.08em; text-align: left;
+     margin: 0.32in 0 0.1in; break-after: avoid; }
+h1.mirror + h3 { text-align: center; font-weight: 400; font-style: italic; font-variant: normal;
+                 letter-spacing: 0; font-size: 12pt; margin-top: 0; }
+
+hr { border: none; text-align: center; margin: 0.22in 0; height: 1em; break-after: avoid; }
+hr::after { content: "\2767"; color: #8a2b1c; font-size: 11pt; }
+
+blockquote { margin: 0.14in 0.35in; font-style: normal; }
+blockquote p { text-align: left; text-indent: 0 !important; }
+
+ol, ul { margin: 0.12in 0 0.12in 1.2em; padding: 0; }
+li { margin-bottom: 0.08in; text-align: justify; }
+
+strong { font-weight: 600; }
+em strong, strong em { font-weight: 600; }
+
+/* front matter */
+section.title-page { height: 7.4in; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; break-after: page; }
+.title-page .title { font-size: 40pt; line-height: 1.02; letter-spacing: 0.02em; }
+.title-page .ornament { color: #8a2b1c; font-size: 18pt; margin: 0.3in 0; }
+.title-page .subtitle { font-size: 12.5pt; font-style: italic; line-height: 1.4; color: #333; }
+
+section.notice-page { break-after: page; padding-top: 4.6in; font-size: 9.5pt; color: #444; }
+section.notice-page p { text-indent: 0; margin-bottom: 0.12in; text-align: left; }
+
+section.dedication-page { break-after: page; padding-top: 2.6in; text-align: center; }
+section.dedication-page p { text-align: center; text-indent: 0; font-size: 12.5pt; line-height: 1.6; }
+
+section.epigraph-page { break-after: page; padding-top: 1.6in; }
+section.epigraph-page blockquote { margin: 0 0.3in 0.5in; }
+section.epigraph-page p { text-align: left; margin-bottom: 0.08in; line-height: 1.5; }
+section.epigraph-page .attr { text-align: right; font-size: 10pt; color: #555; }
+
+section.contents-page { break-after: page; font-size: 9.6pt; line-height: 1.28; }
+section.contents-page .contents-title { font-size: 18pt; font-weight: 400; text-align: center; margin: 0.15in 0 0.22in; }
+.toc-row { display: flex; align-items: baseline; }
+.toc-row .t { flex: 0 1 auto; }
+.toc-row .lead { flex: 1 1 auto; border-bottom: 1px dotted #9a9a9a; margin: 0 0.35em; min-width: 0.6em; position: relative; top: -0.28em; }
+.toc-row .pg { flex: 0 0 auto; min-width: 1.6em; text-align: right; font-variant-numeric: oldstyle-nums; }
+.toc-top { margin-top: 0.09in; }
+.toc-part { margin-top: 0.15in; margin-bottom: 0.02in; color: #8a2b1c; font-variant: small-caps; letter-spacing: 0.04em; }
+.toc-part em { font-variant: normal; letter-spacing: 0; }
+.toc-part .gloss { font-variant: normal; letter-spacing: 0; color: #666; font-size: 9pt; }
+.toc-part .gloss::before { content: "("; } .toc-part .gloss::after { content: ")"; }
+.toc-sub .n { display: inline-block; width: 1.9em; padding-left: 0.4em; color: #8a2b1c; font-variant-numeric: oldstyle-nums; }
+main > h1:first-child { break-before: auto; }

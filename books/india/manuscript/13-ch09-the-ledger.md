@@ -92,7 +92,7 @@ Dadaji smiled. He took a key from a string around his neck, unlocked the glass d
 
 The shelves were full of notebooks. There were dozens of them, perhaps a hundred, thin school exercise books in faded covers of brown, blue and green, the kind sold in every stationery shop in India for a few rupees. They were stacked in neat rows, each one labelled on the spine in the old man's careful hand with a year.
 
-"Fifty-eight years," Dadaji said. "From my first salary until today. Every rupee."
+"Sixty years," Dadaji said. "From my first salary until today. Every rupee."
 
 He took one down from the top shelf, gently, as if it might crumble, and opened it on the desk under the lamp.
 
@@ -104,7 +104,7 @@ Down the side of almost every page, in a different handwriting, rounder, softer 
 
 *No new saree this Diwali. Rajiv needs school books first.*
 
-*Gave ₹50 to Ramdeen's daughter's shaadi. Don't tell anyone.*
+*Gave ₹500 to Ramdeen's daughter's shaadi. Don't tell anyone.*
 
 *Too much spent on sweets this month. My fault. Next month I will make at home.*
 

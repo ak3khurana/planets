@@ -142,7 +142,7 @@ They took it back to the verandah. Kabir sipped it, and it was so good that for 
 
 They sat until the light went gold and then grey. And because the tea was good, and the evening was quiet, and nobody else was home, Dadaji told him a story Kabir had never heard.
 
-"When I married your Dadi," he said, "I was twenty-five. She was nineteen. I had already been working in the railways for three years. My first posting was at a small station near Jhansi. There was no canteen, no hotel, nothing. Only one dhaba that made the same dal every day, and after two weeks of it, I became ill. My mother sent me a letter. One line." He smiled. "*Learn to cook or die, the choice is yours.* So I learned. Dal, rice, roti, one or two sabzis. Not well, but enough."
+"When I married your Dadi," he said, "I was twenty-five. She was nineteen. I had already been working in the railways for three years. My first posting was at a small station near Jhansi. There was no canteen, no hotel, nothing. Only one dhaba that made the same dal every day, and after two weeks of it, I became ill. My mother sent me a letter. One line." He smiled. "*Learn to cook or die, the choice is yours.* So I learned. Dal, rice, roti, one or two sabzis. Not well, but enough. By the time of the wedding they had transferred me to Jhansi itself."
 
 "Then we were married. She came to my quarters in Jhansi. Two small rooms with a tin roof, very hot in summer. She had never been away from her mother for even one night. On the first evening she went into that little kitchen to make our first meal. You know the custom, *pehli rasoi*, the bride's first cooking. And she couldn't. She stood in front of that strange stove in that strange kitchen in that strange town, with a strange man waiting outside whom she had met twice before the wedding. And she started crying. Not loudly. She was trying very hard not to let me hear."
 
@@ -160,7 +160,7 @@ He set the empty cup down.
 
 ---
 
-Nine hundred kilometres away, on the same evening, Meera was standing in the kitchen of an old bungalow in Pune, staring at a pressure cooker as though it might explode. She was fairly sure that it would.
+More than a thousand kilometres away, on the same evening, Meera was standing in the kitchen of an old bungalow in Pune, staring at a pressure cooker as though it might explode. She was fairly sure that it would.
 
 She had moved in a week earlier. Her paying-guest accommodation in Kalyani Nagar had become unbearable after the engagement ended. Eight girls shared two floors, and all of them knew. There were the sympathetic looks at breakfast and the conversations that stopped when she entered a room. One of the girls had a wedding countdown on her phone that she kept showing everyone. When a colleague mentioned that her aunt, a retired nurse in Camp, was looking for "a decent, quiet girl" to rent the spare room in her house, Meera went to see it the same evening.
 
@@ -272,6 +272,6 @@ He stood at the stove and watched. The tea was very patient, very patient, very 
 
 It didn't boil over.
 
-He took the cup out onto the dark verandah and sat in his grandfather's cane chair and drank it slowly. On the other side of the country, a girl he had once spent six months talking to without ever really speaking was sitting by a window looking at a mango tree. Around her wrist was a silver bangle that she had told herself she would send back, and hadn't.
+He took the cup out onto the dark verandah and sat in his grandfather's cane chair and drank it slowly. On the other side of the country, a girl he had once spent six months talking to without ever really speaking was sitting by a window looking at a mango tree. In the drawer of her desk lay a silver bangle that she had told herself she would send back, and hadn't.
 
 Neither of them knew yet that they had both just taken the first step.

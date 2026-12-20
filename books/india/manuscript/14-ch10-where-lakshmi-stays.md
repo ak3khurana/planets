@@ -6,7 +6,7 @@ For two weeks beforehand, the house has been turned upside down. Cupboards have 
 
 Why? Because, as our grandmothers told us, on this night Lakshmi, the goddess of wealth and abundance and good fortune, walks the earth. She chooses which homes to enter, and she enters only those that are clean, lit and welcoming.
 
-But our grandmothers told us something else about Lakshmi, which is less often repeated. They said she is *chanchala*, restless and fickle. She doesn't stay where she isn't respected. She may visit a house, but she won't remain in one full of quarrels, filth, laziness, arrogance or waste. Wealth, in the old wisdom, isn't something you simply acquire. It's a guest, and it stays or leaves depending on how it's treated.
+But our grandmothers told us something else about Lakshmi, which is less often repeated. They said she is *chanchala*, restless and fickle. She doesn't stay where she isn't respected. She may visit a house, but she won't remain in one full of quarrels, filth, laziness, arrogance or waste. Wealth, in the old wisdom, isn't something you simply acquire. It's a guest, and it stays or leaves depending on how it's treated. Chanakya put it in a single verse: where fools are not honoured, where grain is stored with care, and where husband and wife do not quarrel, there Lakshmi comes of her own accord.
 
 And there is one saying, passed from old women to young ones in a great many old courtyards, that deserves never to be forgotten: **Lakshmi does not live in a house where husband and wife fight about money.**
 

@@ -28,7 +28,7 @@ He said nothing. Not that day.
 
 But he went to the tilak ceremony two weeks later, in a rented banquet hall in Aliganj with plastic chandeliers and a buffet of fourteen dishes. He watched Neha's father arrive with his family and a procession of gifts in decorated baskets: sweets, dry fruits, clothes, a gold chain for Rohit, an envelope of cash for Vinod Chacha. He watched the man touch Vinod Chacha's feet. He watched Vinod Chacha accept it with a big laugh and a heavy hand on the man's shoulder, the way a landlord accepts rent.
 
-And then, later, while the photographer was arranging everyone for the group photo, he saw Neha's father standing alone by the window at the far end of the hall, looking out at the car park. His face was very still. His lips were moving slightly. Kabir knew that look. He had never seen it on this man before, but he'd seen it on another face, on another night, at a dinner table in Bhopal.
+And then, later, while the photographer was arranging everyone for the group photo, he saw Neha's father standing alone by the window at the far end of the hall, looking out at the car park. His face was very still. His lips were moving slightly. Kabir knew that look. He had never seen it on this man before, but he had heard it described once, in Meera's voice, on the worst phone call of his life: a father at a dinner table in Bhopal, gone quiet, doing sums.
 
 It was the face of a father doing sums in his head.
 
@@ -44,7 +44,7 @@ He made two cups of tea. He'd become good at it by now. He put one in front of h
 
 Nirmala looked up sharply. "Who told you that?"
 
-"Nobody told me. I saw his face." He paused. "I've seen that face before."
+"Nobody told me. I saw his face." He paused. "I've heard about that face before."
 
 His mother was silent.
 
@@ -64,11 +64,11 @@ He could see it reach her. He watched it travel across her face like a shadow ac
 
 She put her face in her hands.
 
-"When I got married," she said through her fingers, "my father gave a scooter. A Bajaj. And a fridge. And a television, and a steel almirah, and a dining set. He didn't have the money. He sold my mother's bangles. I watched him do it. I was twenty-two years old and I watched my father sell my mother's bangles so that your Dadaji's family wouldn't be insulted." She lowered her hands. Her eyes were red. "Your Dadaji never asked for any of it, you know. Never. It was his brothers, and his mother, my mother-in-law. She would mention, at every festival, how her friend's daughter-in-law had brought a colour TV. And I swore. I swore to God, in that first year, that when my son got married, I would never, never do that to another girl's father."
+"When I got married," she said through her fingers, "my father gave a scooter. A Bajaj. And a fridge. And a television, and a steel almirah, and a dining set. He didn't have the money. He sold my mother's bangles. I watched him do it. I was twenty-two years old and I watched my father sell my mother's bangles so that your Dadaji's family wouldn't be insulted." She lowered her hands. Her eyes were red. "Your Dadaji never asked for any of it, you know. Never. It was his brothers, and his mother, Badi Amma, who still ruled that house when I came into it. She would mention, at every festival, how her friend's daughter-in-law had brought a colour TV. And I swore. I swore to God, in that first year, that when my son got married, I would never, never do that to another girl's father."
 
 She laughed, a terrible, cracked laugh.
 
-"And then Vinod said it, and I laughed. *Vinod, you also.* I didn't even think. It just came out of my mouth. Like it was nothing. Like it was a joke." She shook her head slowly. "*Saas bhi kabhi bahu thi.* The mother-in-law was also once a daughter-in-law. That's what they say, na? Thirty years I spent hating what was done to me. And then I opened my mouth and my mother-in-law's laugh came out."
+"And then Vinod said it, and I laughed. *Vinod, you also.* I didn't even think. It just came out of my mouth. Like it was nothing. Like it was a joke." She shook her head slowly. "*Saas bhi kabhi bahu thi.* The mother-in-law was also once a daughter-in-law. That's what they say, na? Thirty years I spent hating what was done to me. And then I opened my mouth and Badi Amma's laugh came out."
 
 Kabir reached across and took her hand. It was something he did easily now. A year ago he couldn't have imagined it.
 
@@ -94,7 +94,7 @@ Every part of Kabir wanted to say *nothing, Chacha, sorry, just joking*. He coul
 
 He stayed.
 
-"I said they're not giving it with love," he said. His voice was shaking, but it carried. "Neha's father is taking a loan for that car. I saw his face at the tilak. He was standing by the window doing sums. Chacha, I've seen that face before. I saw it on Meera's father."
+"I said they're not giving it with love," he said. His voice was shaking, but it carried. "Neha's father is taking a loan for that car. I saw his face at the tilak. He was standing by the window doing sums. Chacha, Meera saw that face on her father, and I didn't listen."
 
 "Who are you to teach me?" Vinod Chacha was half out of his chair now. "You? You couldn't even hold on to your own rishta. Your girl ran away three weeks before the wedding and made our whole family a laughing stock, and now you're going to stand here and lecture me about—"
 
@@ -184,7 +184,7 @@ Ashok said nothing. He waited, the way a good headmaster waits for a boy to fini
 
 He took a breath.
 
-"I also know you lost money. The advances. Meera's mother... I heard that it was nearly three lakh. I'd like to repay it. I can't do it at once; I lost my job this year and I'm paying off my own debts. But I can pay something every month—"
+"I also know you lost money. The advances. Pihu told me it was nearly three lakh. I'd like to repay it. I can't do it at once; I lost my job this year and I'm paying off my own debts. But I can pay something every month—"
 
 "No," said Ashok.
 
@@ -264,7 +264,7 @@ Her mother found her there ten minutes later. She stood in the doorway and looke
 
 Sunanda came in and sat down on the trunk.
 
-"You were five," she said. "Anshul was born with a hole in his heart. A big one. The doctors in Bhopal said there was nothing they could do; we had to go to Delhi. The first surgery was when he was four months old. Then another at two. Then another at six." She smoothed the edge of the silk saree with her fingers. "I got that letter three weeks before he was born. I'd wanted to teach since I was fifteen. I'd written my whole thesis on Mahadevi Varma." A faint smile. "And then he was born, and he was blue, and there was no question."
+"You were five," she said. "Anshul was born with a hole in his heart. A big one. The doctors in Bhopal said there was nothing they could do; we had to go to Delhi. The first surgery was when he was four months old. Then another before his first birthday. Then another at six." She smoothed the edge of the silk saree with her fingers. "I got that letter three weeks before he was born. I'd wanted to teach since I was fifteen. I'd written my whole thesis on Mahadevi Varma." A faint smile. "And then he was born, and he was blue, and there was no question."
 
 "You gave it up."
 
@@ -274,7 +274,7 @@ Meera couldn't answer.
 
 "Do you remember," her mother said, "the year you stayed with Rekha Mausi? You were six. Four months."
 
-Meera remembered. She remembered it with a kind of dull childhood ache she had never examined. She had been sent away, to Lucknow, to her aunt's house, for what seemed like forever. She had cried every night. And when she came home, her mother had been thin and tired and distracted, always holding Anshul, always on the phone with doctors. Meera had decided, at six, with the merciless logic of a child, that her mother loved her brother more. She had decided it so firmly that she had never thought to question it. She had gone to her father instead. Her father had become her whole world: her protector, her manane-wala, the one who came when she sulked. And her mother had become, in her mind, *just a housewife*. The quiet one in the kitchen. The one who hadn't done anything with her life.
+Meera remembered. She remembered it with a kind of dull childhood ache she had never examined. She had been sent away to her aunt's house, for what seemed like forever. She had cried every night. And when she came home, her mother had been thin and tired and distracted, always holding Anshul, always on the phone with doctors. Meera had decided, at six, with the merciless logic of a child, that her mother loved her brother more. She had decided it so firmly that she had never thought to question it. She had gone to her father instead. Her father had become her whole world: her protector, her manane-wala, the one who came when she sulked. And her mother had become, in her mind, *just a housewife*. The quiet one in the kitchen. The one who hadn't done anything with her life.
 
 "That was the second surgery," her mother said. "In Delhi. Your father and I slept in the corridor of the hospital for eleven weeks. On newspapers. We couldn't take you; there was nowhere for you to stay. I used to read Mahadevi Varma to Anshul in the ICU, because it was the only thing I had with me." She smiled again, very faintly. "*Main neer bhari dukh ki badli*. I am a cloud full of the water of sorrow. That was the line I read most. It felt like me, those years."
 

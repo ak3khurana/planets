@@ -2,7 +2,7 @@
 
 If you're the mother or father of a son or daughter approaching marriage, this book wasn't written for you. But I suspect some of you have read it anyway, perhaps because your child left it on the dining table, or because you bought it for them and couldn't resist turning the pages first.
 
-So let me speak to you directly, for a few pages, as one Indian parent to another.
+So let me speak to you directly, for a few pages, as one Indian to another.
 
 ---
 
@@ -26,13 +26,13 @@ Here are a few things I would ask of you, gently.
 
 **Teach your daughters money.** Not only how to save and spend, but how to read a bank statement, understand an investment, know what streedhan is and keep it in her own name. A daughter who understands money can never be cheated, trapped or made helpless. That isn't rebellion against our traditions. It's the oldest tradition of all, the woman with the ledger who runs the house.
 
-**Talk to your children about the things we never talk about.** About the body and desire. About pornography, which almost every one of our children has encountered by fifteen and which almost none of us has ever mentioned. About alcohol. About anger. I know how hard this is, because our own parents never did it for us. But silence doesn't protect our children. It only leaves them to learn from their phones.
+**Talk to your children about the things we never talk about.** About the body and desire. About pornography, which most of our children encounter long before we imagine and which almost none of us has ever mentioned. About alcohol. About anger. I know how hard this is, because our own parents never did it for us. But silence doesn't protect our children. It only leaves them to learn from their phones.
 
 **Let your children see your marriage honestly.** They're watching you. They're learning what a husband is by watching their father, and what a wife is by watching their mother. Let them see you apologise to each other. Let them see you disagree kindly and make up before bed. Let them see you sit together with the household accounts. Let them see you hold hands, sometimes, at the age of sixty. You're teaching them more about marriage at the dinner table every evening than any book ever could.
 
 **Let them make decisions, and own them.** Counsel them, guide them and share your wisdom; it's real, and they need it. But let them practise making choices, small ones and then larger ones, so that by the time they choose a spouse, the choice is truly theirs. A child who has never owned a decision will always keep an escape route open: *I only did it because my parents wanted me to.*
 
-**Never force a marriage.** Your child's free consent isn't a modern idea imported from the West. It's the oldest form of Indian marriage we know of, Savitri choosing Satyavan, Damayanti choosing Nala, Sita placing the garland around Rama's neck. A marriage forced on an unwilling son or daughter isn't a marriage. It's a wound that may never close.
+**Never force a marriage.** Your child's free consent isn't a modern idea imported from the West. It's one of the oldest ideals we have: Savitri choosing Satyavan, Damayanti choosing Nala over the gods themselves, Rukmini writing to Krishna to come and take her as his bride. A marriage forced on an unwilling son or daughter isn't a marriage. It's a wound that may never close.
 
 ---
 
@@ -58,7 +58,7 @@ You won't be replaced. But you will have to move, gently, from the centre of his
 
 *Saas bhi kabhi bahu thi.* You were once a daughter-in-law. Remember what you needed then, and give it.
 
-And for fathers of daughters: let her go forward. Be her refuge in danger, always, and make sure she knows it. But don't let your home become her escape from the ordinary difficulties of marriage. Help her stay and work things through, unless there's cruelty. If there is cruelty, bring her home, and never let her doubt for a moment that you will.
+And for fathers of daughters: let her go forward. Be her refuge in danger, always, and make sure she knows it. But don't let your home become her escape from the ordinary difficulties of marriage. Help her stay and work things through, unless there's cruelty. If there is cruelty, bring her home, and never let her doubt for a moment that you will. And if it is your son who is being tormented, believe him too. Men suffer this more silently, and they are told even more often to keep quiet about it.
 
 ---
 

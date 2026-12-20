@@ -88,7 +88,7 @@ They went in an auto, in silence, through the streets of Lucknow in the late aft
 
 They walked out onto platform one.
 
-It was enormous and old, with a high roof held up on iron pillars and the light coming down through it in long, dusty bars. A train was standing at the far platform, the Lucknow Mail, getting ready for its evening run to Delhi, and the whole station had that particular sound that big Indian stations have: a roar made of ten thousand separate noises. There were announcements, whistles, the hiss of a brake, a chaiwala's cry, a child wailing, a porter shouting *side, side, side*, and somewhere a radio playing an old film song.
+It was enormous and old, with a high roof held up on iron pillars and the light coming down through it in long, dusty bars. A train was standing at the far platform, an evening express getting ready for its run to Delhi, and the whole station had that particular sound that big Indian stations have: a roar made of ten thousand separate noises. There were announcements, whistles, the hiss of a brake, a chaiwala's cry, a child wailing, a porter shouting *side, side, side*, and somewhere a radio playing an old film song.
 
 Kabir walked her slowly down the length of the platform, toward the far end where the roof stopped and the tracks ran out into the open air and the signals stood against the evening sky.
 
@@ -102,17 +102,17 @@ He was a big man in his fifties with a grey moustache and a red shirt and a bras
 
 The coolie looked at Meera, curious, polite, and then back at Kabir.
 
-"You know, my father carried luggage on this platform for forty years," he said to Meera, as if she had asked. "Ramdeen. Badge number one-one-four." He touched the brass on his arm. "This one. It was his. Now it's mine." He paused. "When my sister got married, my father didn't have money for the wedding. Not even for the food. Mathur sahab found out. He never said anything to anyone. He just came to our house one evening and gave my father an envelope and said, *For the girl. Don't tell anybody.*" The big man's eyes were wet. "Fifty rupees. In those days, that was a lot of money, didi. A lot. My sister's wedding happened because of that envelope. My father never forgot. He told us that story until the day he died. And Mathur sahab never once mentioned it. Not once, in forty years."
+"You know, my father carried luggage on this platform for forty years," he said to Meera, as if she had asked. "Ramdeen. Badge number one-one-four." He touched the brass on his arm. "This one. It was his. Now it's mine." He paused. "When my sister got married, my father didn't have money for the wedding. Not even for the food. Mathur sahab found out. He never said anything to anyone. He just came to our house one evening and gave my father an envelope and said, *For the girl. Don't tell anybody.*" The big man's eyes were wet. "Five hundred rupees. In those days, for people like us, that was a lot of money, didi. A lot. My sister's wedding happened because of that envelope. My father never forgot. He told us that story until the day he died. And Mathur sahab never once mentioned it. Not once, in forty years."
 
 Kabir was very still.
 
-"I know," he said quietly. "I saw it in his ledger. My grandmother wrote it in the margin." He looked at Meera. "*Gave fifty rupees to Ramdeen's daughter's shaadi. Don't tell anyone.*"
+"I know," he said quietly. "I saw it in his ledger. My grandmother wrote it in the margin." He looked at Meera. "*Gave five hundred rupees to Ramdeen's daughter's shaadi. Don't tell anyone.*"
 
 ---
 
 They sat on a bench at the very end of platform one, where the roof ended and the evening sky began. In front of them the tracks ran out toward the west, shining, dividing and dividing again, like the lines on a palm. The signals were changing colour. A goods train went by slowly, wagon after wagon after wagon, rust-red and endless.
 
-"There used to be a signal cabin, there," Kabir said, pointing. "Not here. At Jhansi. He told me about it." He was quiet for a while. "He told me a lot of things, at the end."
+"At Jhansi there was a signal cabin at the end of the platform, like that one," Kabir said, pointing. "He told me about it." He was quiet for a while. "He told me a lot of things, at the end."
 
 Meera waited. She had learned, this year, how to wait.
 
@@ -142,7 +142,7 @@ A train came in on the next platform, the evening passenger from Faizabad, and t
 
 He nodded.
 
-"I'm sorry," she said. "For what *I* said. *A boy who needs his mummy's permission to have an opinion.* That was cruel too. I'd been saving it up, I think. For months. Every time you said *whatever you think* or *Mummy will handle it*, I put it in a little box, and that night I opened the box and threw everything at you at once." She turned the clay cup in her hands. "And I'm sorry for the way I looked at your house, that first day. You were right about that. I did look at it like it was a dharamshala. I looked down on your mother. I looked down on my own mother too, for twenty years, and I didn't know until this October that she had a gold medal in a trunk." She laughed slightly, without much humour. "I thought I was so sophisticated. I was just a girl who'd never cooked a meal or paid a bill or sat up with anybody sick."
+"I'm sorry," she said. "For what *I* said. *A boy who still needs his mummy's permission to have an opinion.* That was cruel too. I'd been saving it up, I think. For months. Every time you said *whatever you think* or *Mummy will handle it*, I put it in a little box, and that night I opened the box and threw everything at you at once." She turned the clay cup in her hands. "And I'm sorry for the way I looked at your house, that first day. You were right about that. I did look at it like it was a dharamshala. I looked down on your mother. I looked down on my own mother too, for twenty years, and I didn't know until last Diwali that she had a gold medal in a trunk." She laughed slightly, without much humour. "I thought I was so sophisticated. I was just a girl who'd never cooked a meal or paid a bill or sat up with anybody sick."
 
 She took a breath.
 
@@ -188,11 +188,11 @@ He almost smiled. "Like what?"
 
 And Kabir Mathur, sitting on a bench at the end of platform one at Charbagh, three days after his grandfather's death, with his head shaved and a clay cup of chai in his hand, laughed out loud for the first time in a week.
 
-On the far platform, the Lucknow Mail blew its whistle, long and low, and began, very slowly, to move.
+On the far platform, the Delhi train blew its whistle, long and low, and began, very slowly, to move.
 
 ---
 
-They did not get engaged. Not that day, and not for a long time after.
+They did not get engaged. Not that day, and not for a long time after. When, on one of the early calls, he began to ask, she stopped him. "Ask me again after our first proper fight," she said. "After we've had one, and handled it. Not before."
 
 They talked.
 
@@ -224,7 +224,7 @@ And somewhere in the middle of it, while the kadhi was simmering and neither of 
 
 Meera stopped chopping.
 
-"I've thought about that laugh every day for a year and a half," Nirmala said. "Every day. When I got married, my father sold my mother's bangles to pay for a scooter and a fridge for this family. I hated my mother-in-law for it. I swore I'd never be like her. And then I opened my mouth and her laugh came out of it." She kept her eyes on the kadhi. "*Saas bhi kabhi bahu thi.* I don't want to be my mother-in-law, beta. I don't want to be her to you." Her voice cracked. "Will you help me?"
+"I've thought about that laugh every day for a year and a half," Nirmala said. "Every day. When I got married, my father sold my mother's bangles to pay for a scooter and a fridge for this family. I hated Badi Amma for it. Your Dadi used to come to my room at night and hold my hand, but even she couldn't stand up to her. I swore I'd never be like her. And then I opened my mouth and her laugh came out of it." She kept her eyes on the kadhi. "*Saas bhi kabhi bahu thi.* I don't want to be Badi Amma, beta. I don't want to be her to you." Her voice cracked. "Will you help me?"
 
 Meera put down the knife. She was quiet for a moment.
 

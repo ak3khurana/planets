@@ -42,7 +42,7 @@ He went home to Lucknow for Holi.
 
 On the second day, after the colours had been washed off and the house smelled of gujiya and wet earth, he went to see Imran.
 
-Imran Siddiqui had been his best friend in engineering college, two boys from Lucknow in a hostel in Allahabad who found each other in the first week because they were the only ones who said *hum* instead of *main*. Imran was the one who'd stayed up all night with Kabir before the thermodynamics exam, and the one who'd talked Kabir out of a terrible decision involving a motorcycle and a girl from the hostel opposite. They hadn't met properly in two years. Imran had married Sana in Kabir's final year in Gurugram, and Kabir had missed the walima because of a product launch, and then there had been a baby, and then life.
+Imran Siddiqui had been his best friend in engineering college, two boys from Lucknow in a hostel in Allahabad who found each other in the first week because they were the only ones who said *hum* instead of *main*. Imran was the one who'd stayed up all night with Kabir before the thermodynamics exam, and the one who'd talked Kabir out of a terrible decision involving a motorcycle and a girl from the hostel opposite. They hadn't met properly in two years. Imran had married Sana two years ago, and Kabir had missed the walima because of a product launch, and then there had been a baby, and then life.
 
 The Siddiqui house was in the old city, in a lane near Aminabad so narrow that two scooters had to negotiate like diplomats to pass each other. Imran opened the door holding a baby on his hip, a tiny girl in a yellow frock with enormous kohl-rimmed eyes who stared at Kabir with deep suspicion.
 
@@ -118,7 +118,7 @@ They walked to the riverfront along the Gomti in the blue darkness before dawn. 
 
 Dadaji walked slowly, and mostly in silence. Every so often he stopped to point at a bird with his stick and name it. *Kingfisher. Pond heron. That is a koel, she'll be singing all summer, very irritating.* Kabir had lived in this city for eighteen years and couldn't have named a single one.
 
-"In the railways," Dadaji said, when they stopped on a bench to rest, "the first train out of Charbagh left at four-fifty. For forty years, I was awake before it." He looked out at the river. "There's a name for this hour in our tradition. *Brahma muhurta*. The hour of Brahman. The rishis said the mind is clearest now, before the world has had a chance to fill it with noise."
+"In the railways," Dadaji said, when they stopped on a bench to rest, "the first train out of Charbagh left at four-fifty. For forty years, at every station they posted me to, I was awake before the first train." He looked out at the river. "There's a name for this hour in our tradition. *Brahma muhurta*. The hour of Brahman. The rishis said the mind is clearest now, before the world has had a chance to fill it with noise."
 
 They watched the sun come up out of the mist, enormous and red.
 
@@ -140,11 +140,11 @@ He looked at his grandson.
 
 ---
 
-Kabir lasted eleven days.
+Kabir lasted nineteen days.
 
 He kept up the five a.m. walks for the whole two weeks in Lucknow. On the ninth day he told his grandfather, haltingly, without detail, what he was fighting. The old man listened without looking at him, nodded, and said only: "Every man fights something. The ones who say they don't are fighting it in the dark."
 
-Then he went back to Gurugram. On the eleventh day his manager sent an email at nine p.m. that began with the words *We need to talk about your performance*. Kabir sat alone in the flat with the Swiggy containers and the silence, and the old, familiar pull came up from somewhere below his ribs. At one in the morning, he gave in.
+Then he went back to Gurugram. Five days later his manager sent an email at nine p.m. that began with the words *We need to talk about your performance*. Kabir sat alone in the flat with the Swiggy containers and the silence, and the old, familiar pull came up from somewhere below his ribs. At one in the morning, he gave in.
 
 Afterwards he sat on the edge of the bed in the dark and felt the grey nothing, and under it something worse: a deep, sick shame, the feeling of having proved to himself that he was exactly as weak as he had always secretly feared.
 
@@ -220,7 +220,7 @@ Meera actually laughed. "Aunty, nobody talks like that any more."
 
 The words sat in the room.
 
-"Let me tell you something," Rosalind said. "When I was twenty-three, I was a nurse at Sassoon. Fresh from Goa, very innocent, very silly. There was a resident doctor, oh, he was handsome. Like a film star. Very charming, very clever, always bringing me chai on night shifts. And he said all these beautiful things. That I was special. That he'd never met anyone like me. That I should come with him for a weekend to Mahabaleshwar, just the two of us, no pressure." She smiled thinly. "Same words, my dear. They've been using the same words for a thousand years. They just change the hill station."
+"Let me tell you something," Rosalind said. "When I was twenty, I was a nurse at Sassoon. Fresh from Goa, very innocent, very silly. There was a resident doctor, oh, he was handsome. Like a film star. Very charming, very clever, always bringing me chai on night shifts. And he said all these beautiful things. That I was special. That he'd never met anyone like me. That I should come with him for a weekend to Mahabaleshwar, just the two of us, no pressure." She smiled thinly. "Same words, my dear. They've been using the same words for a thousand years. They just change the hill station."
 
 "What happened?"
 
@@ -242,7 +242,7 @@ Meera looked down at the half-packed suitcase.
 
 Meera didn't go to Goa.
 
-She unpacked the suitcase that night and sent Varun a short message: *I'm going to pass on Goa. Thank you for asking.* He replied twenty minutes later with *Your loss* and a winking emoji. Two weeks later, at the office, she saw him perched on the edge of the new intern's desk, with his head tilted slightly and his warm brown eyes on her face, telling her something about light and space.
+She unpacked the suitcase that night and sent Varun a short message: *I'm going to pass on Goa. Thank you for asking.* He replied twenty minutes later with *Your loss* and a winking emoji. Two weeks later, at the office, she saw him perched on the edge of the new intern's desk, with his head tilted slightly and his warm brown eyes on the intern's face, telling her something about light and space.
 
 Meera watched for a moment. Then she went back to her drawing, and was surprised to find that what she felt was not jealousy, or even anger, but a strange, clean relief. It was like stepping back from the edge of a platform just as the express train roars through.
 
@@ -266,7 +266,7 @@ The first week was horrible. Her thumb kept reaching for the spot on the screen 
 
 On the fortieth day, Easter Sunday, she reinstalled Instagram, out of curiosity.
 
-She scrolled for thirty seconds: a reel of a bride on a white horse, a reel of a couple in Santorini, Tanvi's new post, *#100DaysToGo*. She felt the old pull come up from somewhere beneath her ribs, warm and familiar and hungry.
+She scrolled for thirty seconds: a reel of a bride on a white horse, a reel of a couple in Santorini, Tanvi's new post, *#150DaysToGo*. She felt the old pull come up from somewhere beneath her ribs, warm and familiar and hungry.
 
 She closed the app, held her thumb on the icon, and deleted it again.
 

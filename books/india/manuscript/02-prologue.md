@@ -44,7 +44,7 @@ Kabir himself was nervous. That was the first thing she liked about him. He kept
 
 In the corner, in a cane chair by the window, sat his grandfather.
 
-Shri Harish Chandra Mathur was eighty-one. He wore a white kurta and a grey sleeveless sweater and had thick glasses that made his eyes look enormous and wise, like an owl's. He had said nothing during the conversation about salaries and cooking. But when the samosas had been eaten and the conversation had stalled into that terrible Indian silence in which everyone looks at the floor and someone says "Aur batao," he cleared his throat.
+Shri Harish Chandra Mathur was eighty-two. He wore a white kurta and a grey sleeveless sweater and had thick glasses that made his eyes look enormous and wise, like an owl's. He had said nothing during the conversation about salaries and cooking. But when the samosas had been eaten and the conversation had stalled into that terrible Indian silence in which everyone looks at the floor and someone says "Aur batao," he cleared his throat.
 
 "Beti," he said to Meera, "do you like trains?"
 
@@ -80,7 +80,7 @@ They mistook this for compatibility.
 
 ---
 
-The roka took place in Lucknow in April. It is a small, intimate ceremony, the moment two families formally say *yes, this is happening*. Haldi and rice went onto foreheads, sweets went into mouths, and the families exchanged gifts while a pandit chanted at a speed that suggested he had another roka to get to.
+The roka took place in Lucknow in April, two months into the calls. It is a small, intimate ceremony, the moment two families formally say *yes, this is happening*. Haldi and rice went onto foreheads, sweets went into mouths, and the families exchanged gifts while a pandit chanted at a speed that suggested he had another roka to get to.
 
 When the gifts were done, Dadaji called Meera over to his chair.
 
@@ -226,7 +226,7 @@ Meera put in the last thing herself.
 
 She slid the silver bangle off her wrist, where it had lived for seven months, and looked at the little lotus for a long time. Then she wrapped it in a handkerchief and laid it on top of everything else, and her mother closed the suitcase, and the click of the lock was the loudest sound Meera had ever heard.
 
-Rekha Mausi's husband drove the suitcase to Lucknow, nine hours each way, and handed it over at the Mathurs' gate without going inside. Nobody offered him tea. That, too, said everything.
+Rekha Mausi's husband drove the suitcase to Lucknow, ten hours each way, and handed it over at the Mathurs' gate without going inside. Nobody offered him tea. That, too, said everything.
 
 ---
 

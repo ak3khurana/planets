@@ -74,9 +74,9 @@ Target length: about 65,000 to 75,000 words, which is 220 to 250 printed pages.
 ### Kabir's world (Lucknow, then Gurugram, then Lucknow)
 - **Kabir Mathur**, 29. Engineer turned product manager at a payments startup in Gurugram. Royal Enfield on EMI. Plays games until 3 a.m. Has a secret porn habit, credit-card debt (about ₹2.3 lakh) and a small crypto loss. Inherited his father's silence, and his anger flares when he's criticised. Defers to his mother on everything.
 - **Rajiv Mathur**, his father, 58. Bank officer. Gentle, quiet, avoids conflict. His habit is to vanish.
-- **Nirmala Mathur**, his mother, 55. Loving, anxious, dominant. Still packs Kabir's suitcase.
+- **Nirmala Mathur**, his mother, 55. Loving, anxious, dominant. Still packs Kabir's suitcase. Married at 22; her father sold her mother's bangles for the dowry demanded by Dadaji's mother, **Badi Amma**, who still ruled the house then. Kamla (Dadi) quietly comforted her. Nirmala swore never to repeat it, and then laughed at Vinod's remark.
 - **Pihu (Priyanka)**, his sister, 24. Sharp, funny, tells the truth. Stays quietly in touch with Meera.
-- **Dadaji: Shri Harish Chandra Mathur**, 81. Retired stationmaster at Charbagh, Lucknow. Widower. His wife, **Kamla Devi (Dadi)**, died three years ago after 54 years of marriage (he was 25, she was 19). Keeps a daily ledger, with Kamla's handwriting in the margins. They lost their first child, a daughter who lived eleven days. His key line: *"I married a stranger, and I buried my best friend."*
+- **Dadaji: Shri Harish Chandra Mathur**, 82 in the Prologue. Retired stationmaster at Charbagh, Lucknow. Widower. His wife, **Kamla Devi (Dadi)**, died three years ago after 54 years of marriage (he was 25, she was 19). Keeps a daily ledger, with Kamla's handwriting in the margins. They lost their first child, a daughter who lived eleven days. His key line: *"I married a stranger, and I buried my best friend."*
 - **Vinod Chacha**, Rajiv's younger brother. Loud and status-conscious. He made the "car" remark.
 - **Imran Siddiqui**, Kabir's college friend in Lucknow. Married to Sana, with a baby daughter. He is the honest friend who quit porn himself.
 
@@ -122,3 +122,13 @@ After the breakup, all gifts are returned, the bangle among them. Weeks later a 
 ## 8. The American book (later)
 
 A completely separate book: different frame, stories, idiom and cultural problems. Notes go in `books/america/` when that work begins.
+
+## Continuity notes (added after review)
+
+- Dadaji's gift to the coolie Ramdeen for his daughter's wedding was **₹500** (Kamla's margin note in the ledger; told by his son Shyam, badge 114).
+- Dadaji's first posting was near Jhansi; by the wedding he had been transferred to Jhansi itself (two rooms, tin roof, the signal cabin).
+- Dadaji was stationmaster at Charbagh for his last eleven years of service, and rose before the first train at every station for forty years.
+- Rosalind was a nurse at Sassoon at twenty and married Bosco about four years later. Married 44 years in Year 1 and 45 by Christmas of Year 2.
+- Pihu and Meera have been quietly in touch since Pihu's birthday in March of Year 1. Pihu is Kabir's source for the ₹3 lakh figure.
+- Meera keeps the bangle in her desk drawer, unworn, until the morning Dadaji dies.
+- Kabir and Meera's first real fight is in July of Year 3. She told him early in Year 3: "Ask me again after our first proper fight."

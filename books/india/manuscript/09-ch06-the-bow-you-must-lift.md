@@ -1,12 +1,12 @@
 # 6. The Bow You Must Lift
 
-In the city of Mithila, long ago, King Janaka announced that his daughter would choose her husband.
+In the city of Mithila, long ago, as the story is most often told, King Janaka called the princes of the land to a *svayamvara* for his daughter Sita.
 
-It was a *svayamvara*, a ceremony in which the bride selects her groom, and Janaka attached a condition to it. In his palace he kept an ancient bow that had once belonged to Shiva himself. It was so enormous and so heavy that it took hundreds of men to wheel it into the assembly hall on an iron cart. Whoever could lift that bow and string it, Janaka declared, would be worthy of Sita.
+He attached a condition to it. In his palace he kept an ancient bow that had once belonged to Shiva himself. It was so enormous and so heavy that, in Valmiki's telling, five thousand men were needed to haul it on its iron cart. Whoever could lift that bow and string it, Janaka declared, would be worthy of Sita.
 
 Kings came from every corner of the land. They were proud kings and rich kings with famous lineages, kings with armies and elephants and treasuries full of gold. One by one they stepped up to the bow. They strained, sweated and heaved until their faces went red and the veins stood out on their foreheads, and most of them could not even make it stir. They went back to their seats humiliated, while the court murmured.
 
-Then a young prince from Ayodhya stepped forward. He had spent his youth not in palaces but in the forest ashram of the sage Vishvamitra, learning discipline, restraint and the use of weapons. He bowed to the weapon, lifted it as if it weighed nothing, and drew the string back so far that the great bow broke in two with a crack like thunder.
+Then a young prince from Ayodhya stepped forward. He had been trained from boyhood by the sage Vasishtha, and he came to Mithila straight from the forest, where he had walked for weeks behind the sage Vishvamitra, sleeping on the ground, guarding the rishis' fires and learning discipline, restraint and the use of weapons. He bowed to the weapon, lifted it as if it weighed nothing, and drew the string back so far that the great bow broke in two with a crack like thunder.
 
 His name was Rama, and Sita placed the garland around his neck.
 
@@ -60,7 +60,7 @@ Our tradition, and nearly every great religious tradition in the world, says som
 
 Here's why that matters in practice, not just in principle.
 
-**It bonds.** The physical union of two people was designed, by God or nature or both, to bind them together. It does this whether or not you intend it to. When it's given and taken back, given and taken back, the binding grows weaker each time, like tape that has been stuck and peeled too many times. People who have had many partners often find it harder, not easier, to bond deeply with the one they finally marry.
+**It bonds.** The physical union of two people was designed, by God or nature or both, to bind them together. It does this whether or not you intend it to. When it's given and taken back, given and taken back, the binding grows weaker each time, like tape that has been stuck and peeled too many times. Some research suggests that people who have had many partners find it harder, not easier, to bond deeply with the one they finally marry, and many who have lived it would say the same.
 
 **It leaves ghosts.** Everyone you've been with comes with you into the marriage in some form, as memory, comparison or a wound. The world tells you this doesn't matter, and many married people will tell you quietly that it does.
 
@@ -68,7 +68,7 @@ Here's why that matters in practice, not just in principle.
 
 **Restraint creates trust.** A person who waited for you, who could have given themselves away and chose not to, is a person you can trust to keep refusing for you. And a person you know was capable of saying no is a person whose yes means something.
 
-And here's something our poets understood better than any modern dating app. **Waiting isn't the opposite of desire. It's desire at its most intense.** Indian aesthetics has a word for the ache of longing for an absent beloved: *viraha*. Our greatest poetry is soaked in it: Radha longing for Krishna by the Yamuna at dusk, or the exiled yaksha in Kalidasa's *Meghaduta* who begs a passing monsoon cloud to carry a message across the whole subcontinent to his wife. Our tradition treated longing as one of the deepest flavours of love. A couple who have waited arrive at their wedding night carrying something no amount of casual experience can give them: the full, undivided weight of a desire that was saved for one person.
+And here's something our poets understood better than any modern dating app. **Waiting isn't the opposite of desire. It's desire at its most intense.** Indian aesthetics has a word for the ache of longing for an absent beloved: *viraha*. Our greatest poetry is soaked in it: Radha longing for Krishna by the Yamuna at dusk, or the exiled yaksha in Kalidasa's *Meghaduta* who begs a passing monsoon cloud to carry a message across half of India to his wife. Our tradition treated longing as one of the deepest flavours of love. A couple who have waited arrive at their wedding night carrying something no amount of casual experience can give them: the full, undivided weight of a desire that was saved for one person.
 
 ---
 
@@ -84,7 +84,7 @@ And if you've kept yourself, don't for a moment look down on someone who hasn't.
 
 Now I have to say something about pornography, plainly, because almost no one in our families will.
 
-It's almost certainly the most widespread habit among young Indian men, and increasingly among young women, and it's the one we talk about least. Nearly everyone has encountered it by fifteen. Many are caught by it for years. Our parents never mention it and our teachers pretend it doesn't exist. The internet is happy to supply it, endlessly and free, because the industry behind it profits from every minute you give it.
+It's among the most common hidden habits of young Indian men, and increasingly of young women, and it's the one we talk about least. Most young people encounter it long before their parents imagine. Many are caught by it for years. Our parents never mention it and our teachers pretend it doesn't exist. The internet is happy to supply it, endlessly and free, because the industry behind it profits from every minute you give it.
 
 Here is what it does.
 
@@ -176,7 +176,7 @@ You have more strength than you know. Sometimes all it takes is for someone to s
 
 When Rama lifted Shiva's bow in Mithila, it looked effortless. The court gasped. It seemed like a miracle.
 
-It wasn't a miracle. It was the fruit of years in a forest ashram, years of rising before dawn, refusing comfort, training his body and mastering his mind, which nobody in that glittering assembly hall had seen. The strength was built in the years before the svayamvara. When the moment came, it only had to be revealed.
+It wasn't a miracle. It was the fruit of years under a guru and hard days in the forest, years of rising before dawn, refusing comfort, training his body and mastering his mind, which nobody in that glittering assembly hall had seen. The strength was built in the years before the svayamvara. When the moment came, it only had to be revealed.
 
 Your moment will come too. You won't face a bow on an iron cart. You'll face a lonely night, a tempting message, a screen at one in the morning, or a hard season in your marriage when walking away seems easier than staying. When it comes, the strength must already be in you.
 

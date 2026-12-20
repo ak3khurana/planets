@@ -48,7 +48,7 @@ Of course there will be difficulties. There may be a mother-in-law who is genuin
 
 **Don't run to your parents with every complaint.** Your parents' home is your refuge in *danger*. It isn't your escape from *difficulty*. If you call your mother after every disagreement and every slight, two things happen: your parents begin to hate your husband and his family, and you never learn to solve problems within your own marriage. Every marriage has hard months. Work through them where you are.
 
-But hear me clearly on this, beta, because it matters more than anything else in this letter. **If there is cruelty, if there is violence, if there is abuse of any kind, then go home and stay home.** No tradition, no honour, no fear of what people will say requires you to endure it. Your parents would rather have you alive and divorced in their house than dead in someone else's. Our dharma does not ask any woman to stay in danger. Difficulty is something you work through. Danger is something you leave.
+But hear me clearly on this, beta, because it matters more than anything else in this letter. **If there is cruelty, if there is violence, if he forces himself on you, if anyone harasses you over dowry, if there is abuse of any kind, then leave, and go where you are safe.** Come to us. If for any reason you can't, go to a friend, a relative or a shelter, and call 181, the Women Helpline, or 112 in an emergency. No tradition, no honour, no fear of what people will say requires you to endure it. Your parents would rather have you alive and divorced in their house than dead in someone else's. Our dharma does not ask any woman to stay in danger. Difficulty is something you work through. Danger is something you leave.
 
 ---
 
@@ -68,9 +68,9 @@ Do you know what happened to Shakuntala?
 
 She walked down that path with the fawn tugging at her garment and the trees dropping their leaves, into a court where her husband, under a curse, didn't even recognise her. She was humiliated and sent away. It was the worst day of her life.
 
-But she didn't break. She raised her son alone, in a hermitage far away, with dignity and courage. And in time the curse lifted and the ring was found, and her husband came looking for her, and they were reunited.
+But she didn't break. She raised her son alone, in a hermitage far away, with dignity and courage. And in time the curse lifted and the ring was found, and her husband, returning from a war in the heavens, came by chance to the hermitage where she lived, saw a small boy playing fearlessly with a lion cub, and knew him for his own son. And they were reunited.
 
-Her son's name was Bharata. Our tradition holds that this land itself, *Bharatvarsha*, was named after him.
+Her son's name was Bharata. The Mahabharata holds that this land itself, *Bharatvarsha*, takes its name from him.
 
 So the girl who left her home in tears became the mother of a nation's name.
 

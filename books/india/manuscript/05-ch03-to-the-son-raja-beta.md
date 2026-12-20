@@ -18,11 +18,11 @@ There's a story some men in our country believe, though they would never say it 
 
 Let me tell you about two of the greatest heroes our tradition ever produced.
 
-The first is Bhima, the second of the Pandava brothers. He was the strongest man in the Mahabharata, strong enough to tear a demon apart with his bare hands and to lift an elephant and hurl it across the battlefield. He killed Duryodhana with his mace. Wherever there was danger, Bhima stood in front.
+The first is Bhima, the second of the Pandava brothers. He was the strongest man in the Mahabharata, strong enough to tear a demon apart with his bare hands and to lift an elephant and hurl it across the battlefield. He struck down Duryodhana with his mace. Wherever there was danger, Bhima stood in front.
 
 And when the Pandavas had to spend a year in disguise in the court of King Virata, do you know what role Bhima chose? He became the royal *cook*. He called himself Ballava and spent a year in the palace kitchens, and he was famous for his food.
 
-The second hero is Nala, the king who loved Damayanti, one of the great love stories of our epics. Nala was a warrior and a king, a master of horses and a man of extraordinary beauty. To this day, in many Indian languages, an exceptional dish is praised as *Nala-pakam*, "cooked by Nala", because he was remembered above all as the finest cook in the world.
+The second hero is Nala, the king who loved Damayanti, one of the great love stories of our epics. Nala was a warrior and a king, a master of horses and a man of extraordinary beauty. To this day, especially in the languages of the South, an exceptional dish is praised as *Nala-pakam*, "cooked by Nala", because he was remembered as a peerless cook.
 
 So the strongest man in our epics was a cook, and one of our most romantic kings was a cook. Our ancestors saw no contradiction between strength and the kitchen at all. Only we, in our laziness, invented one.
 

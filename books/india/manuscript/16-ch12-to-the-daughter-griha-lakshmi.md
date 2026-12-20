@@ -70,7 +70,7 @@ But I want to warn you about a temptation that comes with earning, especially fo
 
 A marriage where each person guards their own money is two flatmates sharing rent. A marriage where everything is shared, discussed and decided together is a household where Lakshmi stays. Whatever you earn, bring it into the home with an open hand. That isn't a sacrifice of your independence. It's an act of trust, and trust, given generously, tends to be returned.
 
-And when children come, make your decisions about work together, with open eyes and open hearts, without pride and without guilt. If you choose to stay home with them for a season, know that you're doing work of incalculable worth, work that no salary measures. If you choose to keep working, make sure your home is not left without love. Either path can be dharma. Neither should be chosen out of fear of what people will say.
+And when children come, make your decisions about work together, with open eyes and open hearts, without pride and without guilt. If you choose to stay home with them for a season, know that you're doing work of incalculable worth, work that no salary measures. If you both keep working, make sure, together, that your home is not left without love. Either path can be dharma. Neither should be chosen out of fear of what people will say.
 
 ---
 

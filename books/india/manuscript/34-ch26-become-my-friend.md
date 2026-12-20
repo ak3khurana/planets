@@ -10,7 +10,7 @@ With seven steps, become my friend.
 
 In some recitations, the groom continues: *May I be worthy of your friendship. May I never be cut off from it. May you never be cut off from mine.*
 
-Think about how extraordinary that is. One of the oldest continuously practised marriage rites in the world, carried down through something like three thousand years, doesn't end with a vow of love, or obedience, or duty, or even of faithfulness. It ends with *friendship*. After everything else has been promised, the food and the strength and the wealth and the children and all six seasons, the last word, the crown of the whole ceremony, is *sakha*. Friend.
+Think about how extraordinary that is. One of the oldest continuously practised marriage rites in the world, carried down through well over two thousand years, doesn't end with a vow of love, or obedience, or duty, or even of faithfulness. It ends with *friendship*. After everything else has been promised, the food and the strength and the wealth and the children and all six seasons, the last word, the crown of the whole ceremony, is *sakha*. Friend.
 
 Why?
 
@@ -26,7 +26,7 @@ Our tradition has many stories of friendship. Two of them, both involving Krishn
 
 The first is about Krishna and Draupadi. They weren't husband and wife. Draupadi was married to the five Pandava brothers, and Krishna was their cousin and counsellor. But she called him her *sakha*, and he called her his *sakhi*, and theirs is perhaps the most celebrated friendship between a man and a woman in all of Indian literature.
 
-There's a story about them, told across India and not found in every version of the epic, but loved everywhere. One day Krishna cut his finger, and it bled. While others ran for bandages, Draupadi, without a moment's hesitation, tore a strip from the edge of her own silk sari and bound his wound. Krishna looked at the bandage and said: *I will repay every thread of this.*
+There's a story about them, told across India, not found in the Mahabharata itself, but loved everywhere. One day Krishna cut his finger, and it bled. While others ran for bandages, Draupadi, without a moment's hesitation, tore a strip from the edge of her own silk sari and bound his wound. Krishna looked at the bandage and said: *I will repay every thread of this.*
 
 Years later, in the great hall of Hastinapura, the Pandavas lost everything in a rigged game of dice, including Draupadi herself. Dushasana dragged her into the assembly by her hair and began to pull off her sari, in front of the elders and the kings, while her husbands sat helpless and the great men of the court looked at the floor. Draupadi, abandoned by everyone, called out to Krishna. And as Dushasana pulled, the sari kept coming, and coming, and coming, yard after yard of cloth, endless, until he collapsed exhausted on a mountain of silk and she stood there still clothed.
 

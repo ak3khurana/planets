@@ -87,9 +87,9 @@ There's an older Sanskrit teaching about speech, often quoted, that goes further
 *Satyam bruyat, priyam bruyat, na bruyat satyam apriyam;*
 *priyam cha nanritam bruyat.*
 
-Speak the truth, and speak it pleasingly. Do not speak truth in a way that wounds; do not speak pleasant falsehoods.
+Speak the truth; speak what is pleasing. Do not speak a truth that is unpleasant; do not speak a pleasing falsehood.
 
-Notice how hard this is. It doesn't say *only say nice things*. It forbids pleasant lies. In a marriage you'll often have to say hard truths: *You hurt me. You spent too much. Your mother was unfair to me. You're drinking more than you should.* But it asks you to find a way of saying even the hard truth that doesn't wound unnecessarily. **The art of marriage is the art of saying true things kindly.**
+Taken literally, the third clause seems to say: keep hard truths to yourself. But the wise have long read the whole verse as a teaching on *how* and *when* to say difficult things, not on whether to say them, and the last line shuts the door on the easy way out. Notice how hard this is. It doesn't say *only say nice things*. It forbids pleasant lies. In a marriage you'll often have to say hard truths: *You hurt me. You spent too much. Your mother was unfair to me. You're drinking more than you should.* But it asks you to find a way of saying even the hard truth that doesn't wound unnecessarily. **The art of marriage is the art of saying true things kindly.**
 
 In the story, a retired nurse in Pune offers a perfect model of this when she apologises to the young woman lodging in her house: *I'm sorry for how I said it. I'm not sorry for what I said.* She doesn't take back the truth. She takes responsibility for the temperature.
 
@@ -97,7 +97,7 @@ In the story, a retired nurse in Pune offers a perfect model of this when she ap
 
 ### The four horsemen, in Indian clothes
 
-For several decades, an American psychologist named John Gottman has studied couples in remarkable detail: filming their conversations, measuring their heart rates, and following them for years to see which marriages lasted and which didn't. Over time he identified four patterns of communication that predicted, with startling accuracy, which couples would eventually split up. He called them the Four Horsemen.
+For several decades, an American psychologist named John Gottman has studied couples in remarkable detail: filming their conversations, measuring their heart rates, and following them for years to see which marriages lasted and which didn't. Over time he identified four patterns of communication that predicted, with high accuracy in his studies, which couples would eventually split up. He called them the Four Horsemen.
 
 They're worth knowing, and you'll recognise every one of them from Indian family life.
 

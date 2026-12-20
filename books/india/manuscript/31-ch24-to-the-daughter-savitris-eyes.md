@@ -78,7 +78,7 @@ I've asked you to be patient, steady and loyal through the hard seasons. I mean 
 
 **Patience is for seasons. It isn't for cruelty.**
 
-If your husband hits you, that isn't a season. If he humiliates you, controls every rupee, cuts you off from your family, threatens you or frightens you, that isn't a winter to be endured with Savitri's patience. It's danger, and you must leave it. Savitri followed her husband into the forest to save his life. She didn't follow a man who was destroying hers. No vow, no tradition, no family honour asks that of you. Go home, get safe and get help, and know that you've done nothing wrong.
+If your husband hits you, that isn't a season. If he forces himself on you, humiliates you, controls every rupee, harasses you over dowry, cuts you off from your family, threatens you or frightens you, that isn't a winter to be endured with Savitri's patience. It's danger, and you must leave it. Savitri followed her husband into the forest to save his life. She didn't follow a man who was destroying hers. No vow, no tradition, no family honour asks that of you. Come to us, or to whoever and wherever is safe. Call 181, the Women Helpline, or 112 in an emergency. Get safe, get help, and know that you've done nothing wrong.
 
 ---
 

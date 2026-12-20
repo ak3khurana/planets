@@ -14,7 +14,7 @@ The monsoon came to Lucknow in the first week of July, all at once, the way it a
 
 Kabir had been living at home for a month.
 
-It was harder than he'd expected. Not the work, which was dull and decent and paid on time. Not the money, which was finally beginning to make sense, line by line, in the blue exercise book. What was hard was the house itself: the four walls of his childhood, which he had left at seventeen and come back to at twenty-nine, and which seemed to have been waiting all that time to turn him back into a boy.
+It was harder than he'd expected. Not the work, which was dull and decent and paid on time. Not the money, which was finally beginning to make sense, line by line, in the blue exercise book. What was hard was the house itself: the four walls of his childhood, which he had left at eighteen and come back to at twenty-nine, and which seemed to have been waiting all that time to turn him back into a boy.
 
 His mother had begun again with the biodatas.
 
@@ -244,7 +244,7 @@ They sat on the verandah swing afterwards, with the rain coming down beyond the 
 
 She was quiet for a moment.
 
-"Forty-four years," she said. "We broke that rule perhaps three times. Perhaps four." She looked through the doorway, toward the dark room where her husband was sleeping. "And now he doesn't remember my name. But every night when I put him to bed, I still say something to him before I close the door. Every night. I don't know if he hears it. That's not the point. The point is, the door's never closed."
+"Forty-four years," she said. "We broke that rule perhaps three times. Perhaps four." She looked through the doorway, toward the dark room where her husband was sleeping. "And now there are evenings he doesn't know who I am. But every night when I put him to bed, I still say something to him before I close the door. Every night. I don't know if he hears it. That's not the point. The point is, the door's never closed."
 
 ---
 
@@ -260,7 +260,7 @@ Meera let her cry. She made soothing sounds. She waited.
 
 And then Tanvi said something, much later, when the crying had worn itself out and her voice had gone flat and hoarse, that Meera wrote down afterwards in her notebook, under *I'm not giving pieces of myself to people who don't want the whole*, because it was one of the truest things she'd ever heard.
 
-"You know what's funny?" Tanvi said. "We had a hundred and forty photos on that account. A hundred and forty. Engagement shoot, pre-wedding shoot, Maldives, Goa, Udaipur. Matching outfits. Captions about soulmates." She laughed, a horrible small laugh. "And I just realised, sitting here, that in two years we never once had a real fight and fixed it. Not once. We either pretended everything was perfect, or one of us went silent until the other one gave up. We had a hundred and forty photos, Meera, and not one real conversation."
+"You know what's funny?" Tanvi said. "We had two hundred photos on that account. Two hundred. Engagement shoot, pre-wedding shoot, Maldives, Goa, Udaipur. Matching outfits. Captions about soulmates." She laughed, a horrible small laugh. "And I just realised, sitting here, that in two years we never once had a real fight and fixed it. Not once. We either pretended everything was perfect, or one of us went silent until the other one gave up. We had a hundred and forty photos, Meera, and not one real conversation."
 
 Meera sat on her bed after the call ended and looked out at the dark, dripping mango tree for a long time.
 

@@ -64,7 +64,7 @@ It is a reasonable question, and later in this book we'll spend real time on how
 
 There's no column in the biodata for "can apologise". There's no filter on the website for "handles anger without frightening anyone". No kundli tells you whether a man will hide his credit card debt, or whether a woman will go silent for three days when she's hurt and expect to be begged back. Character isn't written on any form. We spend all our energy screening the other person and almost none preparing ourselves.
 
-Over many years of watching marriages, mostly other people's, I have come to believe this:
+Watching marriages, the ones around us and the ones in our stories, I have come to believe this:
 
 **Most marriages do not fail because two people married the wrong person. They fail because the two people who married were not yet the right people.**
 
@@ -130,7 +130,7 @@ And it states clearly, here at the beginning, a conviction you will find repeate
 
 ### The seven steps
 
-In most Hindu weddings, at the heart of the ceremony, the bride and groom take seven steps together. Often these are taken while circling the sacred fire, with the ends of their garments knotted together. This is the *Saptapadi*. Some families do it in the small hours of the morning, when the guests have gone home and only those who truly love the couple are still awake, yawning and teary beside the dying flames. With each step a mantra is spoken, ancient words preserved in the Grihya Sutras for something like three thousand years:
+In most Hindu weddings, at the heart of the ceremony, the bride and groom take seven steps together. Often these are taken while circling the sacred fire, with the ends of their garments knotted together. This is the *Saptapadi*. Some families do it in the small hours of the morning, when the guests have gone home and only those who truly love the couple are still awake, yawning and teary beside the dying flames. With each step a mantra is spoken, ancient words preserved in the Grihya Sutras for well over two thousand years:
 
 *Isha ekapadi bhava.* Take the first step, for nourishment.
 *Urje dvipadi bhava.* The second, for strength.
