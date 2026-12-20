@@ -12,7 +12,7 @@ Paul has answered all of it — the cross, the body, marriage, worship, the hymn
 
 A wide door. Many adversaries. That is the situation of every man who has ever tried to live faithfully in a fallen world.
 
-And then, before the final greetings, before he takes the pen into his own hand to sign his name (1 Cor 16:21), Paul does something unexpected. He stops being a pastor for a moment and becomes a commander. In the Greek, the sentence is five short, hard orders, like a general's last words to his troops before they go over the wall:
+And then, before the final greetings, before he takes the pen into his own hand to sign his name (1 Cor 16:21), Paul does something unexpected. He stops being a pastor for a moment and becomes a commander. In the Greek, verse 13 is four short, hard orders, like a general's last words to his troops before they go over the wall:
 
 *Be watchful. Stand firm in the faith. Act like men. Be strong.*
 
@@ -20,19 +20,17 @@ And then a fifth command that gathers up the other four and sets them inside som
 
 *Let all that you do be done in love.*
 
-If you remember nothing else from this book, remember those five commands. They are a portrait of manhood in twenty words. We will take them one at a time, and then I will let you go.
+If you remember nothing else from this book, remember those five commands. They are a portrait of manhood in two short verses. We will take them one at a time, and then I will let you go.
 
 ## Be Watchful
 
 The first command is *grēgoreite*: stay awake. Keep watch. Do not fall asleep at your post.
 
-It is a word with a history. On the night before he died, Jesus took three of his closest friends into the garden of Gethsemane and asked them for one thing. "My soul is very sorrowful, even to death; remain here, and watch with me" (Matt 26:38). Then he went a little farther and fell on his face and prayed. When he came back, he found them sleeping. "So, could you not watch with me one hour? Watch and pray that you may not enter into temptation. The spirit indeed is willing, but the flesh is weak" (Matt 26:40–41).
-
-Three times he came back, and three times they were asleep. And within the hour the soldiers came, and the men who had not watched were scattered in the dark.
+It is a word with a history. On the night before he died, Jesus took three of his closest friends into the garden of Gethsemane and asked them for one thing: to stay awake and keep watch with him. It is the same verb (Matt 26:38). Three times he came back from his prayer, and three times they were asleep (26:40–45). Within the hour the soldiers came, and the men who had not watched were scattered in the dark.
 
 Go back further, to the first garden. A serpent spoke, and a man stood beside his wife and said nothing. He was not asleep in his body. He was asleep in his soul.
 
-The Brute is never watchful; he is too busy taking what he wants. The Boy is never watchful; he is too comfortable to notice the danger. But the man God made is a watchman. Ezekiel was told, "Son of man, I have made you a watchman for the house of Israel" (Ezek 3:17), and warned that if the watchman sees the sword coming and does not blow the trumpet, the blood of the people will be required at his hand (Ezek 33:6). Peter, who had slept in Gethsemane and never forgot it, wrote years later: "Be sober-minded; be watchful. Your adversary the devil prowls around like a roaring lion, seeking someone to devour" (1 Pet 5:8).
+The Brute is never watchful; he is too busy taking what he wants. The Boy is never watchful; he is too comfortable to notice the danger. But the man God made is a watchman. Ezekiel was told, "Son of man, I have made you a watchman for the house of Israel" (Ezek 3:17), and warned that if the watchman sees the sword coming and does not blow the trumpet, the blood of the people will be required at his hand (Ezek 33:6). Peter, who had slept in Gethsemane, wrote years later: "Be sober-minded; be watchful. Your adversary the devil prowls around like a roaring lion, seeking someone to devour" (1 Pet 5:8).
 
 To be watchful is to live awake. It is to notice the lion in the grass — the slow drift of your marriage toward coldness, the new silence in your teenage son, the screen habit that is becoming a chain. It is to pray, as Jesus did, before the crisis instead of during it. It is to stand guard over your own heart, "for from it flow the springs of life" (Prov 4:23).
 
@@ -46,7 +44,7 @@ The second command is *stēkete en tē pistei*: stand firm in the faith. Hold yo
 
 Notice that the faith here is not merely a feeling. It is "the faith" — the body of truth "once for all delivered to the saints" (Jude 3), the gospel Paul has just spent fifteen chapters defending. A man stands firm in it the way a soldier stands firm in a position he has been ordered to hold.
 
-There is a story buried in the list of David's mighty men that I love more than almost any other in the Old Testament. The Philistines had gathered for battle "where there was a plot of ground full of lentils," and the men of Israel fled. One man did not. His name was Shammah, the son of Agee. "But he took his stand in the midst of the plot and defended it and struck down the Philistines, and the LORD worked a great victory" (2 Sam 23:11–12).
+There is a story buried in the list of David's mighty men that deserves to be far better known. The Philistines had gathered for battle "where there was a plot of ground full of lentils," and the men of Israel fled. One man did not. His name was Shammah, the son of Agee. "But he took his stand in the midst of the plot and defended it and struck down the Philistines, and the LORD worked a great victory" (2 Sam 23:11–12).
 
 A field of lentils. Not a fortress, not a palace, not a holy mountain. A patch of beans. But it was Israel's patch of beans, and the enemy wanted it, and everyone else ran, and Shammah planted his feet and would not move. And God worked a great victory through one man who would not run.
 
@@ -64,7 +62,7 @@ But Paul did not invent it. He knew his Greek Old Testament, the Septuagint, and
 
 So when Paul writes "act like men, be strong," he is not reaching for a locker-room slogan. He is echoing the commissioning of Joshua at the Jordan. He is telling the Corinthians — and us — that they stand where Israel stood, on the edge of a land God has promised, with giants in it, and that the only way forward is the way of courage.
 
-It is worth being honest about something here. Paul wrote these words to the whole church in Corinth, women as well as men. Courage is not a virtue reserved for one sex; the women at the foot of the cross showed more of it that day than the apostles did. And yet it is not an accident that the word for courage in this verse is built on the word for *man*. Across languages and cultures, humanity has associated courage with manhood, and the Spirit who inspired Scripture did not scrub that association away. Every Christian must be brave. But men, in a particular way, are summoned to go first into the danger, to set the pace of courage for their homes and their churches, to model what it looks like to fear God more than anything else.
+It is worth being honest about something here. Paul wrote these words to the whole church in Corinth, women as well as men. Courage is not a virtue reserved for one sex; the women at the foot of the cross showed more of it that day than most of the apostles did. And yet it is not an accident that the word for courage in this verse is built on the word for *man*. Across languages and cultures, humanity has associated courage with manhood, and the Spirit who inspired Scripture did not scrub that association away. Every Christian must be brave. But men, in a particular way, are summoned to go first into the danger, to set the pace of courage for their homes and their churches, to model what it looks like to fear God more than anything else.
 
 What does it mean to act like a man? Every chapter of this book has been an answer. It means to work and to keep. To guard and to fight. To lead in the shape of the cross. To love one woman with the whole of yourself, or to give yourself wholly to God in chastity. To father sons and daughters, natural and spiritual. To stand with your brothers. To submit yourself to the forge.
 
@@ -80,7 +78,7 @@ The fourth command is *krataiousthe*: be strong. And here something subtle happe
 
 That is the secret of Christian manhood, and it is the thing the Brute never learns. The Brute thinks strength is something he generates, and so it fails him, sooner or later, because every man's strength fails. The body weakens. The money runs out. The bravado cracks at three in the morning in a hospital corridor.
 
-The strength Paul commands is a strength received. "Finally, be strong in the Lord and in the strength of his might" (Eph 6:10). "You then, my child, be strengthened by the grace that is in Christ Jesus" (2 Tim 2:1). And most astonishing of all, from the Lord himself to Paul, who had begged three times to have his weakness taken away: "My grace is sufficient for you, for my power is made perfect in weakness" (2 Cor 12:9). To which Paul answered, "Therefore I will boast all the more gladly of my weaknesses, so that the power of Christ may rest upon me… For when I am weak, then I am strong" (2 Cor 12:9–10).
+The strength Paul commands is a strength received. "Finally, be strong in the Lord and in the strength of his might" (Eph 6:10). "You then, my child, be strengthened by the grace that is in Christ Jesus" (2 Tim 2:1). And most astonishing of all, from the Lord himself to Paul, who had begged three times to have his thorn in the flesh taken away: "My grace is sufficient for you, for my power is made perfect in weakness" (2 Cor 12:9). To which Paul answered, "Therefore I will boast all the more gladly of my weaknesses, so that the power of Christ may rest upon me… For when I am weak, then I am strong" (2 Cor 12:9–10).
 
 When I am weak, then I am strong. That sentence would make no sense to the Brute. It is the whole of the gospel to a man who has been broken in the forge.
 
@@ -98,7 +96,7 @@ But love without the other four is not love either. It is sentiment. It cannot p
 
 Love is the reason for the sword. Love is what the sword is *for*. A man's strength exists for the sake of what lies behind him — his wife and children, his brothers and sisters, the weak and the poor and the unborn, the church of God and the honor of Christ's name. The sword is never the point. The people it guards are the point.
 
-In January 1956, five young American missionaries landed a small plane on a sandbar of the Curaray River in the jungle of Ecuador, hoping to bring the gospel to a people who had never heard it and who had killed every outsider who came near. Within days all five men were dead, speared on the beach. One of them was a twenty-eight-year-old named Jim Elliot. Years earlier, as a college student, he had written in his journal a sentence that the world would later read:
+In January 1956, five young American missionaries landed a small plane on a sandbar of the Curaray River in the jungle of Ecuador, hoping to bring the gospel to a people who had never heard it and who were feared for killing outsiders. Within days all five men were dead, speared on the beach. One of them was a twenty-eight-year-old named Jim Elliot. Years earlier, at twenty-two, he had written in his journal a sentence the world would later read:
 
 > "He is no fool who gives what he cannot keep to gain that which he cannot lose."[^e-4]
 
@@ -132,7 +130,7 @@ So let me leave you where a man belongs: on the wall.
 
 It is night. The city sleeps behind you — the people you love, the people you have been given to guard. The darkness in front of you is real; there are adversaries in it. You stand your watch. Your sword is in its sheath at your side, not because you are afraid to draw it, but because you know that its use is for love and not for pride, and that the battle is the Lord's. Your feet are planted. Your eyes are on the horizon. You are tired, and you are not alone, for there are brothers on the wall beside you, and the Captain of the host walks its length in the dark, and he knows your name.
 
-And in the east, faint but unmistakable, the sky is beginning to grey. "The night is far gone; the day is at hand" (Rom 13:12). The psalmist said that his soul waited for the Lord "more than watchmen for the morning, more than watchmen for the morning" (Ps 130:6). The morning is coming. The King is coming. And when he comes, the watch will be over, and the sword will be laid down for good, and the man who stood faithful through the night will hear his name called in the light.
+And in the east, faint but unmistakable, the sky is beginning to gray. "The night is far gone; the day is at hand" (Rom 13:12). The psalmist said that his soul waited for the Lord "more than watchmen for the morning, more than watchmen for the morning" (Ps 130:6). The morning is coming. The King is coming. And when he comes, the watch will be over, and the sword will be laid down for good, and the man who stood faithful through the night will hear his name called in the light.
 
 Until then — stand.
 
@@ -156,4 +154,4 @@ Let all that you do be done in love.
 [^e-2]: In the Septuagint, the verb *andrizomai* is frequently paired with the command to be strong, e.g., Deut 31:6–7, 23; Josh 1:6–7, 9, 18; Ps 27:14 (LXX 26:14); Ps 31:24 (LXX 30:25). First Corinthians 16:13 is its only occurrence in the New Testament.
 [^e-3]: Theodore Roosevelt, "Citizenship in a Republic," address delivered at the Sorbonne, Paris, April 23, 1910; printed in Theodore Roosevelt, *African and European Addresses* (G. P. Putnam's Sons, 1910).
 [^e-4]: Jim Elliot, journal entry of October 28, 1949, in *The Journals of Jim Elliot*, ed. Elisabeth Elliot (Revell, 1978).
-[^e-5]: Elisabeth Elliot, *Through Gates of Splendor* (Harper & Brothers, 1957), tells the story of the five missionaries' deaths in January 1956.
+[^e-5]: Elisabeth Elliot, *Through Gates of Splendor* (Harper & Brothers, 1957), tells the story of the five missionaries' deaths in January 1956; her *The Savage My Kinsman* (Harper, 1961) recounts her life among the Waorani (then called "Auca") who had killed them.

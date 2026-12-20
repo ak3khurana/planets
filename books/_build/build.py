@@ -22,6 +22,7 @@ BOOKS = {
         "series": "Image & Likeness · Book One",
         "accent": "#7a2e22",
         "slug": "formed",
+        "accent_dark": "#e0917a",
     },
     "2-built": {
         "title": "Built",
@@ -29,6 +30,7 @@ BOOKS = {
         "series": "Image & Likeness · Book Two",
         "accent": "#2f5560",
         "slug": "built",
+        "accent_dark": "#8cc3cf",
     },
     "3-the-profound-mystery": {
         "title": "The Profound Mystery",
@@ -36,6 +38,7 @@ BOOKS = {
         "series": "Image & Likeness · Book Three",
         "accent": "#8a6a1f",
         "slug": "the-profound-mystery",
+        "accent_dark": "#d9b45f",
     },
 }
 
@@ -65,7 +68,7 @@ def font_faces(embed: bool) -> str:
 
 
 CSS = r"""
-:root { --accent: ACCENT; --ink: #1f1b16; --paper: #fbf7ef; --muted: #6d6358; --rule: #d9cfbf; }
+:root { --accent: ACCENT; --ink: #1f1b16; --soft: #3a332b; --paper: #fbf7ef; --muted: #6d6358; --rule: #d9cfbf; }
 * { box-sizing: border-box; }
 html { font-size: 20px; }
 body { margin: 0; background: var(--paper); color: var(--ink);
@@ -87,7 +90,7 @@ section.level1 > h1::after { content: ""; display: block; width: 3.2rem; height:
 h2 { font-size: 1.12rem; margin: 2.6rem 0 1rem; text-align: center; font-weight: 600;
   letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 h3 { font-size: 1.05rem; margin: 2rem 0 .6rem; font-style: italic; font-weight: 400; }
-blockquote { margin: 1.2rem 1.6rem; font-style: italic; color: #3a332b; }
+blockquote { margin: 1.2rem 1.6rem; font-style: italic; color: var(--soft); }
 blockquote p { text-align: left; text-indent: 0 !important; }
 blockquote p + p { margin-top: .5rem; }
 blockquote em { font-style: normal; }
@@ -108,7 +111,7 @@ hr::after { content: "❧"; color: var(--accent); font-size: 1.2rem; }
 a { color: var(--accent); text-decoration: none; }
 a.footnote-ref sup, sup { font-size: .62em; line-height: 0; }
 section.footnotes, aside.footnotes { break-before: avoid; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule);
-  font-size: .78rem; line-height: 1.45; color: #3f382f; }
+  font-size: .78rem; line-height: 1.45; color: var(--soft); }
 section.footnotes hr, aside.footnotes hr { display: none; }
 section.footnotes p, aside.footnotes p { text-align: left; text-indent: 0 !important; }
 section.footnotes ol, aside.footnotes ol { padding-left: 1.6rem; }
@@ -131,7 +134,7 @@ a.footnote-back { margin-left: .3em; }
 .front-epigraph { margin: 5rem 0; }
 .front-epigraph blockquote { text-align: center; }
 .front-epigraph blockquote p { text-align: center; }
-.note-on-sources { margin: 5rem 0 2rem; font-size: .84rem; color: #3f382f; }
+.note-on-sources { margin: 5rem 0 2rem; font-size: .84rem; color: var(--soft); }
 .note-on-sources h2 { font-size: .82rem; }
 nav#TOC { margin: 5rem 0 2rem; }
 nav#TOC::before { content: "Contents"; display: block; text-align: center; font-size: .9rem;
@@ -163,6 +166,19 @@ section.part > blockquote + p::first-letter { float: none; font-size: inherit; c
   nav#TOC a { color: inherit; }
 }
 @page { size: 6in 9in; margin: .8in .75in .85in; }
+"""
+
+DARK_CSS = r"""
+@media screen {
+  :root { color-scheme: light dark; }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; --accent: ACCENT_DARK; --ink: #e8e0d2; --soft: #cfc5b6;
+    --paper: #17140f; --muted: #a3978a; --rule: #3b342c; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { --accent: ACCENT_DARK; --ink: #e8e0d2; --soft: #cfc5b6;
+    --paper: #17140f; --muted: #a3978a; --rule: #3b342c; }
+}
 """
 
 TEMPLATE = """<!DOCTYPE html>
@@ -247,7 +263,8 @@ def build(book_key: str):
         return f"{m.group(1)}<p{cls}>{m.group(2)}</p>"
     body = re.sub(r"(</blockquote>\s*)<p>(.*?)</p>", mark_short, body, flags=re.S)
     html = (TEMPLATE.replace("$pagetitle$", f"{meta['title']} — {meta['subtitle']}")
-            .replace("$fonts$", font_faces(embed=True)).replace("$css$", css).replace("$body$", body))
+            .replace("$fonts$", font_faces(embed=True))
+            .replace("$css$", css + DARK_CSS.replace("ACCENT_DARK", meta["accent_dark"])).replace("$body$", body))
     html = postprocess_html(html, meta)
     colophon = ('<div class="colophon"><p>' + meta["series"] + "</p>"
                 "<p>Set in EB Garamond (SIL Open Font License).</p></div>")
