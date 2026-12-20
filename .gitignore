@@ -1,4 +1,6 @@
 books/_build/template.html
 books/_build/toc-only.html
 books/_build/epub-*.css
-books/dist/
+# Intermediate build outputs; the finished editions (PDF, EPUB, web site) are kept.
+books/dist/*.md
+books/dist/*.html

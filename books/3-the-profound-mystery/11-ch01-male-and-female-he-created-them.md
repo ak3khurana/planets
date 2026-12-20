@@ -128,7 +128,7 @@ What can each now do? Take Barth's four marks of real encounter and let them bec
 
 *Speak and listen.* He may need to find words he has never used, and she may need to give him room to find them. She may need to say plainly what she has been hoping he would guess, and he may need to ask the second question instead of offering the first answer.
 
-*Help one another.* Let him help in the ways he knows, and receive it as love. Let her help in the ways she knows, and receive it as strength. Remember that *ʿezer*, the word Genesis uses for her, is a word Scripture uses most often for God himself.
+*Help one another.* Let him help in the ways he knows, and receive it as love. Let her help in the ways she knows, and receive it as strength. Remember that *ʿezer*, the word Genesis uses for her, is used in Scripture most often of God himself.
 
 *Gladly.* This is the mark we forget. Love that keeps every rule but never delights is a cold imitation of the Trinity. The Father does not merely tolerate the Son; over the waters of the Jordan he says, "This is my beloved Son, with whom I am well pleased" (Matt 3:17). Let the other know you are glad they exist, and glad they are not you.
 

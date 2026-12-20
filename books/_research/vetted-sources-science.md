@@ -779,7 +779,7 @@
 **Suicide, 2024 final data:** NCHS Data Brief No. 572, "Changes in Suicide Rates in the United States From 2023 to 2024" (September 2026). https://www.cdc.gov/nchs/products/databriefs/db572.htm
 - Overall age-adjusted rate: **13.7 per 100,000**.
 - From 2014 to 2024, the male rate was about **3 to 4 times** the female rate. CDC's suicide statistics page says males' 2024 rate was "nearly four times" females'.
-- Sex-specific 2024 rates, as reported from NCHS data by the American Foundation for Suicide Prevention: **males ≈ 22.2 and females ≈ 5.6 per 100,000** (≈ 4:1). KFF reports 22.3 vs 5.6.
+- Sex-specific 2024 rates, as reported from NCHS data by the American Foundation for Suicide Prevention: **males ≈ 22.2 and females ≈ 5.6 per 100,000** (≈ 4:1). KFF reports 22.3 vs 5.6. **Update (final QA):** the NCHS brief itself gives the age-adjusted male rate as 22.3 (down from 22.7 in 2023) and the female rate as 5.6; the books use 22.3.
 - Firearms, poisoning, and suffocation accounted for 92% of male and 90% of female suicides (2023–2024).
 - Pull the exact male and female figures from the Data Brief's Figure 1 before print.
 

@@ -64,7 +64,7 @@ That is what she remembers. That is why she says *Come*.
 
 Two of these books ended at night.
 
-*Formed* left a man on the wall with his sword sheathed, watching the eastern sky for morning. *Built* left a woman tending her lamp through the dark, listening for the midnight cry. Each stood alone on the last page. Each was waiting.
+*Formed* left a man on the wall with his sword sheathed, watching the eastern sky for morning. *Built* left a woman tending her lamp through the dark, listening for the midnight cry. Each kept a separate post on the last page. Each was waiting.
 
 Now you can see what neither could see alone: they were waiting for the same Person. The watchman longs for the morning, and the Bridegroom calls himself the bright morning star. The sentry and the bride were keeping one vigil from two posts, and the dawn that ends his watch is the arrival that ends her waiting.
 
@@ -80,7 +80,7 @@ The last *Behold* in the Bible belongs to the Bridegroom himself: "Behold, I am 
 
 ## Through His Eyes
 
-If you want to understand the man in your life at the end of this long road, whether husband, father, son, brother, or friend, picture him on that wall at first light.
+Picture the man in your life, whether husband, father, son, brother, or friend, standing on that wall at first light.
 
 Many men live on watch inwardly even when nothing looks dangerous. A man was formed to go out, to the field and the frontier and the fight, and many men find going out far easier than coming in. He knows how to give. He knows how to guard. What he often does not know is how to be received. When he sits in the truck in the driveway for ten minutes before he comes inside, he is often not avoiding you. He is still on the wall, and he does not know how to come down.
 
@@ -94,7 +94,7 @@ And when he finally lays the sword down, let him find you at the door.
 
 ## Through Her Eyes
 
-If you want to understand the woman in your life at the end of the story, whether wife, mother, daughter, sister, or friend, listen for the word *come* in her voice.
+Now listen for the word *come* in the voice of the woman in your life, whether wife, mother, daughter, sister, or friend.
 
 Many women know that word from the inside: it is the word of waiting. She has waited for a husband who did not come, or for one who came home every night and was never quite there. She has waited at a bedside, at a window for a prodigal, through month after month of an empty cradle. The Song of Songs ends with the woman calling, "Make haste, my beloved" (Song 8:14), and the Bible closes with the Bride saying *Come*. It is no accident that Scripture gives the last word of longing to a bride.
 
@@ -132,7 +132,7 @@ If you are a man, he calls you not to prove yourself but to come thirsty and be 
 
 And if you have read these books and never come to Christ at all — if you have stood at the edge of the story, admiring it, perhaps wishing it were true — the last invitation in the Bible is addressed to you. "Let the one who desires take the water of life without price." You cannot buy it, and you do not need to make yourself clean first. The price was paid outside Jerusalem by the Man who wore the crown of thorns, who rose on the first day of the week and is coming again. Turn from your sin. Trust him. Tell him so. "Everyone who calls on the name of the Lord will be saved" (Rom 10:13). "Behold, now is the day of salvation" (2 Cor 6:2).
 
-Three books end here, and the story does not. As at the close of Lewis's Narnia, all of this has been only the cover and the title page.[^e-5] There is a place in the Great Story with your name.
+C. S. Lewis ended his chronicles of Narnia with the children at a beginning: all their life in this world and all their adventures in Narnia, the narrator says, had been only the cover and the title page, and now they were beginning Chapter One of the Great Story, in which every chapter is better than the one before.[^e-5] Three books end here. The story does not. There is a place in it with your name.
 
 Come back, one last time, to the island. The old man has finished. He lays down his pen. Out over the dark water, low in the east, a single star is burning, bright and steady, the last light before the dawn. And all over the world, in every tongue, a Bride made of every kind of man and woman is lifting one voice with the Spirit.
 

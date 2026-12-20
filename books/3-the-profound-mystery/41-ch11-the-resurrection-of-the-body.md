@@ -126,7 +126,7 @@ What does she hope for? Many women would tell you: to be fully known and wholly 
 
 ## Together
 
-Set the two views side by side and something comes into focus. He fears his manhood will expire when his usefulness does. She fears her womanhood will expire when her youth does. Both have been told, in different accents, that their sex is a phase: a function to be performed, or a bloom to be enjoyed and lost. The resurrection tells them both the same thing. *You are a man forever. You are a woman forever. What God made, he will raise.*
+Hold the two views together and something comes into focus. He fears his manhood will expire when his usefulness does. She fears her womanhood will expire when her youth does. Both have been told, in different accents, that their sex is a phase: a function to be performed, or a bloom to be enjoyed and lost. The resurrection tells them both the same thing. *You are a man forever. You are a woman forever. What God made, he will raise.*
 
 That changes how a man and a woman can look at each other now. Peter calls husband and wife "heirs with you of the grace of life" (1 Pet 3:7), co-heirs who will come into the inheritance together. C. S. Lewis, preaching in Oxford in the dark days of the war, said there are no ordinary people. The dullest person you will meet today, he said, may one day be a creature so glorious that if you saw it now you would be tempted to worship it.[^c11-12] The man across your breakfast table, the woman beside you in the pew, is such a person. Honor him as a king in waiting. Cherish her as a queen on her way home.
 
@@ -154,7 +154,7 @@ He who created both sexes will restore both. The God of Abraham and Sarah is the
 
 ## For Conversation
 
-1. Before reading this chapter, did you picture eternity as bodily or bodiless? Where did that picture come from, and what has changed?
+1. When you imagine eternity, do you picture it as bodily or bodiless? Where did that picture come from, and what has changed?
 2. For him: Where do you most feel that your manhood depends on what you can do? What would it mean to believe that you will be a man forever, even when there is nothing left to fix?
 3. For her: Where have you felt the world telling you that your womanhood is fading? What would it mean to believe that you will rise a woman, "sown in dishonor… raised in glory"?
 4. Jesus kept his wounds in his risen body. What scars, of body or of heart, do you most hope God will redeem rather than simply erase?

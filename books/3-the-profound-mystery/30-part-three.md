@@ -4,8 +4,8 @@
 >
 > — 1 Corinthians 11:11–12
 
-A mystery, in the biblical sense, is not a puzzle to be solved and set aside. It is a truth once hidden and now revealed — a truth so large that, the more you understand it, the more there is to understand. You do not finish a mystery. You live inside it.
+Paul had just written several hard verses about order in worship when he paused, as if afraid of being misheard. *Nevertheless.* Neither is independent of the other. The first woman came from a man, and every man since has come from a woman. And all things come from God.
 
-The four chapters of this part are about living inside the mystery of man and woman: in the one-flesh union of marriage, where eros and covenant meet; in the home, where a father and a mother together give a child what neither could give alone; in the church and the world, where men and women who are not married to one another live as brothers and sisters, friends and co-laborers; and in the hard places where the design has been broken — by sin, by suffering, by loss — and where grace is waiting to rebuild.
+That *nevertheless* is where most of life is lived. Truth about men and women is easy to hold at arm's length, in books and in debates. It is harder to hold at six in the morning beside a crying child, or across the table from a husband who has gone quiet, or next to a friend whose marriage has just ended, or alone in an apartment on a holiday. A truth that cannot survive those places was never the whole truth.
 
-This is where the vision of the first two books meets the kitchen table, the bedroom, the nursery, the pew, and the hospital room. It is where the mystery becomes a life.
+So this part comes home. It follows the mystery into the marriage bed and the nursery, into the friendships and fellowships of the church, and into the rooms where the design has been broken and grace has come to rebuild.

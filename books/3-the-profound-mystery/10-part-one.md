@@ -1,13 +1,11 @@
 # Part One: The Mystery Revealed
 
-> But from the beginning of creation, "God made them male and female."
+> Male and female he created them, and he blessed them and named them Man when they were created.
 >
-> — Mark 10:6
+> — Genesis 5:2
 
-There are truths you can only see with two eyes.
+The first part of *Formed* opened with a scene from the Gospels: Jesus, tested with a question about divorce, reaching past Moses to the beginning. Look again at what he did when he got there. He quoted two texts in a single breath. "From the beginning of creation, 'God made them male and female,'" he said, in words from the first chapter of Genesis; and then at once, from the second: "'Therefore a man shall leave his father and mother and hold fast to his wife, and the two shall become one flesh'" (Mark 10:6–8).
 
-Close one eye and the world flattens: you can still see shapes and colors, but depth disappears. Open both, and the two slightly different images fuse into a third thing neither eye could produce alone — a world with distance and dimension, a world you can reach into.
+Two chapters told in two registers, one wide and stately, the other close and earthy, and Jesus set them side by side as if they had always belonged together. The image of God and the union of the two. The making of humanity and the meeting of a man and a woman. Neither text alone was his answer. Both together were.
 
-Man and woman are like that. Each sees truly, but partially. The first two books in this series looked through one eye at a time, asking what a man is and what a woman is. This book opens both.
-
-We begin, again, at the beginning. In the three chapters of this part, we will see why the image of God is borne by humanity as male *and* female, and what that reveals about the God who is himself a communion of persons. We will read the creation account of Genesis 2 stereoscopically, setting the forming of the man beside the building of the woman until a single picture emerges. And we will face honestly the war that broke out between the sexes in the hour of the Fall — and the peace that only the cross can make.
+That is the method of this part, and of this book. The first chapter asks why God, who is neither male nor female, set his image in a humanity that is both. The second lays the two stories of *Formed* and *Built* side by side, the dust and the side, until they become one story. The third looks at what broke between the man and the woman in the hour of the fall, and at the One who made peace "by the blood of his cross" (Col 1:20).

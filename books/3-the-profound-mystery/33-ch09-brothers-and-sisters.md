@@ -92,7 +92,7 @@ That is where the single person belongs in the household of God. Jesus and Paul,
 
 Yet churches often seat their single members at the margins. Sam Allberry, writing as a single pastor, counts among the myths about singleness the idea that it means having no family; in the church, he insists, it must mean the very opposite.[^c09-11]
 
-The stakes are high. Between 1990 and 2021 the share of American adults who said they had no close friends at all quadrupled.[^c09-12] *Formed* and *Built* each traced the loneliness of its own sex. Set the two accounts side by side and you see a whole society slowly emptying its tables.
+The stakes are high. Between 1990 and 2021 the share of American adults who said they had no close friends at all quadrupled.[^c09-12] *Formed* and *Built* each traced the loneliness of its own sex. Put the two accounts together and you see a whole society slowly emptying its tables.
 
 The church's first answer is a people, not a program. Dietrich Bonhoeffer, who wrote *Life Together* out of his years leading an outlawed seminary and who did not live to marry the woman he loved, insisted that Christian community is not an ideal we must build but a reality God has already created in Christ, which we are invited to enter. Those who love their dream of community more than the community God actually gives them, he warned, will end by destroying it.[^c09-13] The family already exists. Our task is to live in it. Rosaria Butterfield calls the practice radically ordinary hospitality: an open door and a long table, not as a special event but as the shape of an ordinary week.[^c09-14]
 
@@ -100,9 +100,9 @@ If you have been wounded in this family, by a brother who used you, by sisters w
 
 ## Through His Eyes
 
-If you want to understand how the men around you experience the household of God, begin here: many of them are lonelier than they look.
+Begin with this, if you would know how the men around you experience the household of God: many of them are lonelier than they look.
 
-He may have colleagues and a fantasy league and a wife he loves, and still have no one he could call at two in the morning. Men often find friendship shoulder to shoulder, on a crew or a team, more readily than face to face, and Roy Baumeister and Kristin Sommer have proposed that men tend to seek belonging in larger groups more than in close pairs.[^c09-15] When the crew disbands or the team scatters, his friendships can quietly dissolve with it, and he may not know how to begin again. If he is married, you may be the only person he truly confides in. That is an honor, and a weight no one person was meant to carry alone. When you urge him to find brothers, you are not pushing him away. You are helping him breathe.
+He may have colleagues and a fantasy league and a wife he loves, and still have no one he could call at two in the morning. Many men find their friends in a common task, on a crew or a team, more readily than across a table, and Roy Baumeister and Kristin Sommer have proposed that men tend to seek belonging in larger groups more than in close pairs.[^c09-15] When the crew disbands or the team scatters, his friendships can quietly dissolve with it, and he may not know how to begin again. If he is married, you may be the only person he truly confides in. That is an honor, and a weight no one person was meant to carry alone. When you urge him to find brothers, you are not pushing him away. You are helping him breathe.
 
 Now consider how he experiences you, his sister in Christ.
 
@@ -118,7 +118,7 @@ And understand what he needs from his sisters. He needs your honesty. A sister c
 
 ## Through Her Eyes
 
-If you want to understand how the women around you experience the household of God, begin here: many of them walk into church reading the room.
+Begin with this, if you would know how the women around you experience the household of God: many of them walk into church reading the room.
 
 She notices who is sitting alone, who looks tired, who has been absent for three weeks, whose marriage seems strained. That attentiveness to persons is one of the great gifts women bring to any family; it is the gift that wove the village *Built* described. But it cuts both ways. She notices when someone is left out, and she notices when that someone is her.
 

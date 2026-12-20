@@ -4,8 +4,8 @@
 >
 > — Revelation 19:7
 
-Every story is understood from its ending.
+Every story is understood from its ending. Read a great novel a second time and it becomes a different book: details that seemed incidental turn out to have been pointing toward the last page all along.
 
-The story of man and woman does not end at the altar, nor at the graveside. It ends at a wedding feast at the end of the world, where the Bridegroom who gave himself for his Bride finally receives her, radiant and without blemish, and the whole creation is made new.
+Scripture is like that. It opens with a wedding in a garden and closes with a wedding in a city. Read from its final chapters, the long story of man and woman, with all its tenderness and all its wreckage, turns out to have been leading somewhere. The God who brought the woman to the man at the beginning has been preparing another wedding all along.
 
-In the two chapters of this final part, we will look forward to that ending — and discover that it changes everything about the present. We will ask what becomes of our manhood and womanhood in the resurrection, and why the married and the single alike are living signs of what is to come. And we will see the whole sweep of Scripture, from the garden of Genesis to the city of Revelation, as one great love story, in which every human marriage is a parable and every human heart is invited to the feast.
+The last two chapters of this book look toward that ending. They ask what becomes of manhood and womanhood when the dead are raised, and why the married and the single alike are signs of the world to come. Then they trace the line of Scripture from the first wedding to the last, to the feast where the Bride stands ready at last, and every guest, married or single, wounded or whole, is welcomed in.

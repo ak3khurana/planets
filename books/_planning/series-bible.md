@@ -361,7 +361,7 @@ Follow `_research/vetted-sources-science.md` exactly, especially its REJECTED / 
 - **Gilmore:** he concludes the manhood pattern is cultural rather than innate — represent him accurately (we may read his data as testimony to a design he does not himself affirm).
 - **Hrdy:** argues against a simple automatic "maternal instinct" — don't cite her for one.
 - **Klein & Flanagan 2016:** say "males and females differ in immune responses, contributing to sex differences in autoimmune disease, infection, and vaccine response"; do not assert direction from this source alone. (It is common medical knowledge that women have far higher rates of autoimmune disease; that may be stated.)
-- **CDC:** 2024 suicide rate males ≈ 22.2 vs females ≈ 5.6 per 100,000 (nearly 4:1; NCHS Data Brief 572); life expectancy 2024 males 76.5, females 81.4 (NCHS Data Brief 548).
+- **CDC:** 2024 suicide rate males 22.3 vs females 5.6 per 100,000 (nearly 4:1; NCHS Data Brief 572); life expectancy 2024 males 76.5, females 81.4 (NCHS Data Brief 548).
 - **Lassek & Gaulin 2009:** "summarize" men as having ~61% more total muscle, ~75% more arm muscle, ~90% greater upper-body strength.
 - **Leyk 2007:** "90% of females produced less force than 95% of males"; elite female athletes averaged the 25th percentile of men.
 - **Wilcox 2004:** 2.8% (regularly attending evangelical husbands) vs 7.2% (nominal) reported domestic violence; cite with Ellison & Anderson 2001; key variable is attendance.

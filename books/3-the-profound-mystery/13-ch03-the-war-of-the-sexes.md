@@ -100,7 +100,7 @@ The Danvers Statement follows its diagnosis with a promise: "Redemption in Chris
 
 ## Through His Eyes
 
-If you want to understand the war from his side, begin here: underneath both of his characteristic sins, there is usually fear.
+To see the war from his side, begin here: underneath both of his characteristic sins, there is usually fear.
 
 The curse struck the man where he works and builds: the ground, the field, the task that will now fight him (Gen 3:17–19). So the deepest dread in many men is the dread of failing, of coming up short in front of the one person whose opinion matters most. When he goes silent in an argument, it is often not contempt, though it can look exactly like it. For many men a rising quarrel feels like a flood: the words come faster than he can sort them, and somewhere inside a decision forms that he would never say aloud: *If I can't win, at least I won't lose. I'll stop playing.* That is Adam beside the tree. It is passivity, and it is sin. But it is also, very often, a frightened man hiding behind the only fig leaf he has.
 
@@ -116,7 +116,7 @@ What can you do? You can decline to fill every vacuum he leaves, so that he has 
 
 ## Through Her Eyes
 
-If you want to understand the war from her side, begin in the same place: underneath both of her characteristic temptations, there is usually fear.
+To see the war from her side, begin in the same place: underneath both of her characteristic temptations, there is usually fear.
 
 The curse struck the woman where she gives life and seeks communion (Gen 3:16). So the deepest dread in many women is the dread of being unprotected or unheard: left to carry everything alone, or overrun by the very person who should have stood beside her. When she seizes the wheel, it is rarely because she craves power for its own sake. More often she has felt the vacuum you left and is frightened of what will happen if no one fills it. The bills are late. The children are drifting. And a voice inside her says, *If I don't do it, nobody will.* That is grasping, and it is sin. But it is also, very often, a frightened woman holding on with both hands because she does not believe anyone will catch her if she lets go.
 
@@ -124,7 +124,7 @@ Her criticism can be the same thing in disguise. The sharp words that make you g
 
 Then there is the other temptation, the one that looks like peace. Some women, after enough storms, simply go small. They stop offering opinions. They agree too quickly. Their yes is not the free, intelligent gift Scripture asks of a wife but a surrender to fear. Peter tells Christian wives that they are Sarah's children "if you do good and do not fear anything that is frightening" (1 Pet 3:6). A wife who has gone silent out of fear is not more submissive than one who speaks. She is more afraid.
 
-You also need to understand something about her body that few men stop to consider. The average gap in strength between the sexes is large. In one study of more than two thousand young German adults, nine women in ten gripped more weakly than ninety-five percent of the men.[^c03-17] Many women carry an awareness of this that most men never need: on a dark street, in an empty parking garage, in an elevator with a stranger. That awareness does not switch off at home. When you raise your voice, stand over her, or slam a door, you may know you would never lay a hand on her. Her body may not know it. What feels to you like passion may feel to her like threat. And if a man ever uses his strength, his voice, his money, or his position to control or frighten her, let it be said plainly: that is not headship. It is abuse, and it is sin. God never asks a woman to submit to it (Acts 5:29). She should seek safety, and a faithful church must stand with her.
+You also need to understand something about her body that few men stop to consider. The average gap in strength between the sexes is large. In one study of more than two thousand young German adults, nine women in ten gripped more weakly than nineteen men in twenty.[^c03-17] Many women carry an awareness of this that most men never need: on a dark street, in an empty parking garage, in an elevator with a stranger. That awareness does not switch off at home. When you raise your voice, stand over her, or slam a door, you may know you would never lay a hand on her. Her body may not know it. What feels to you like passion may feel to her like threat. And if a man ever uses his strength, his voice, his money, or his position to control or frighten her, let it be said plainly: that is not headship. It is abuse, and it is sin. God never asks a woman to submit to it (Acts 5:29). She should seek safety, and a faithful church must stand with her.
 
 If you know a woman who has embraced the angriest forms of feminism, try to see her through this lens as well. Many such women have been badly hurt, by fathers who left or by men who used them and moved on. The anger is very often grief with armor on. Do not answer her armor with your own.
 

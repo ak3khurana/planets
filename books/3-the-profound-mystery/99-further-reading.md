@@ -20,7 +20,7 @@
 - Dietrich Bonhoeffer, "A Wedding Sermon from a Prison Cell" (May 1943), in *Letters and Papers from Prison*.
 - C. S. Lewis, *The Four Loves* (Geoffrey Bles, 1960), and the chapter "Christian Marriage" in *Mere Christianity* (1952).
 - John Paul II, *Man and Woman He Created Them: A Theology of the Body*, trans. Michael Waldstein (Pauline Books & Media, 2006), and *Familiaris Consortio* (apostolic exhortation, 1981).
-- Leon R. Kass and Amy A. Kass, eds., *Wing to Wing, Oar to Oar: Readings on Courting and Marrying* (University of Notre Dame Press, 2000).
+- Amy A. Kass and Leon R. Kass, eds., *Wing to Wing, Oar to Oar: Readings on Courting and Marrying* (University of Notre Dame Press, 2000).
 
 ## Scripture in Depth
 
@@ -33,7 +33,7 @@
 
 - John M. Gottman and Nan Silver, *The Seven Principles for Making Marriage Work*, rev. ed. (Harmony, 2015).
 - Sue Johnson, *Hold Me Tight: Seven Conversations for a Lifetime of Love* (Little, Brown, 2008).
-- Joyce F. Benenson, *Warriors and Worriers: The Survival of the Sexes* (Oxford University Press, 2014).
+- Joyce F. Benenson with Henry Markovits, *Warriors and Worriers: The Survival of the Sexes* (Oxford University Press, 2014).
 - Steven E. Rhoads, *Taking Sex Differences Seriously* (Encounter Books, 2004).
 
 ## The Family of God: Singleness, Friendship, and Hospitality

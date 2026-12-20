@@ -26,7 +26,7 @@ She realizes, then, that she does not know how he was made either. She did not e
 
 Only one Person was present at both makings. Only he saw the dust rise and the side opened, the clay breathed upon and the woman built. If either of them wants to understand the other, they will have to listen to each other, and they will have to ask him.
 
-That is where every man and woman still stands. You did not watch the other sex being made. You were not there when God shaped the person across the table from you, when that frame was "being made in secret, intricately woven in the depths of the earth" (Ps 139:15). You know the other by what they can tell you and by what God has said. This chapter tries to listen to both. We will read Genesis 2 one more time, but with both eyes open, setting the forming of the man beside the building of the woman until the two fuse into a single picture with depth.
+That is where every man and woman still stands. You did not watch the other sex being made. You were not there when God shaped the person across the table from you, when that frame was "being made in secret, intricately woven in the depths of the earth" (Ps 139:15). You know the other by what they can tell you and by what God has said. This chapter tries to listen to both. We will read Genesis 2 one more time, but with both eyes open: the man's forming in one eye, the woman's building in the other, until the two fuse into a single picture with depth.
 
 ## Two Pictures, One Depth
 

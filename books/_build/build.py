@@ -164,6 +164,9 @@ section.part > blockquote + p::first-letter { float: none; font-size: inherit; c
   section.level1 > h1::after { }
   a { color: inherit; }
   nav#TOC a { color: inherit; }
+  nav#TOC { margin-top: 1.2rem; }
+  nav#TOC li { margin: .2rem 0; }
+  nav#TOC li.part { margin-top: .8rem; }
 }
 @page { size: 6in 9in; margin: .8in .75in .85in; }
 """
