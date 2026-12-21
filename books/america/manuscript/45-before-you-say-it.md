@@ -36,7 +36,7 @@ Some days you'll miss. You'll pick up the phone at one in the morning. You'll sa
 
 But notice where the vow begins.
 
-Not with *love*, and not with *forever*. It begins with the smallest word in the language: *I*. One letter, standing up straight at the front of the sentence, carrying everything that comes after it.
+Not with *love*, and not with *forever*. It begins with one of the smallest words in the language: *I*. One letter, standing up straight at the front of the sentence, carrying everything that comes after it.
 
 Every phrase you will ever say at that altar depends on there being someone there to say it. Not a mood. Not a performance. Not a person who will "figure it out." A self, built slowly and on purpose, that can be handed to someone else and trusted to stay in their hands.
 

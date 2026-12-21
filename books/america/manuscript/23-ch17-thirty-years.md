@@ -218,7 +218,7 @@ Calvin sat in the front row with his arms crossed, like a man waiting to be sent
 
 Somebody read something. The room said a prayer Wes half remembered. Then the woman leading the meeting smiled and said, "We've got a birthday tonight." The room broke into applause, and Calvin stood up and turned around with an expression of acute suffering.
 
-"Calvin's sponsor for twenty-four years was Lester Haines, who a lot of you remember," the woman said. "Lester's been gone six years. So Calvin asked the man he sponsors to give him his medallion."
+"Calvin's sponsor for twenty-four years was Lester H., who a lot of you remember," the woman said. "Lester's been gone six years. So Calvin asked the man he sponsors to give him his medallion."
 
 A man stood up in the third row and walked to the front.
 
@@ -278,7 +278,7 @@ He pushed himself up with a grunt and stood a moment in his good suit, looking d
 
 ---
 
-Wes didn't go up to the apartment. He walked the three blocks to the Silverado and drove without deciding where, and at twenty to midnight he was parked on Wooster Street with the engine off, looking at his mother's porch light. It had burned every night for years now, ever since she screwed a bulb back in "so my kids can find the door". He looked at it until the yellow circle swam.
+Wes didn't go up to the apartment. He walked the three blocks to the Silverado and drove without deciding where, and at twenty to midnight he was parked on Wooster Street with the engine off, looking at his mother's porch light. It had burned every night for years now, ever since she screwed a bulb back in "so my kids can find the door." He looked at it until the yellow circle swam.
 
 He let himself in and went up the stairs in his socks. In his old room he set the hard hat on the bed, then sat on the carpet with the shoebox in his lap and lifted the lid.
 

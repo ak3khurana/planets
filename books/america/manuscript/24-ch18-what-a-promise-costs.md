@@ -28,7 +28,7 @@ The wedding is the same story on a bigger stage. Industry surveys put the averag
 
 There's nothing wrong with a party. Jesus performed his first miracle, John tells us, at a wedding in Cana where the wine ran out, which ought to settle whether heaven objects to a good reception. A feast is a fine way to begin a marriage. A debt is a terrible one. So here is a simple rule, for brides and grooms and their parents alike: don't start a covenant owing money to impress people who will have forgotten the centerpieces by Tuesday.
 
-And remember what the vow itself costs. A license from the county courthouse, a pastor or a judge, and two witnesses. The ninety seconds are nearly free. It's the fifty years after them that are expensive, and that's where the money ought to go.
+And remember what the vow itself costs. A license from the county courthouse, a pastor or a judge, and in some states a witness or two. The ninety seconds are nearly free. It's the fifty years after them that are expensive, and that's where the money ought to go.
 
 ### The chain
 
@@ -54,7 +54,7 @@ That brings us to an old and unfashionable word: *provision*.
 
 Sons, here it is plainly. Before you ask a woman to marry you, become a man whose work can carry weight. That doesn't mean you must earn more than she does. It means you can be counted on. You show up at six-twenty, you pay what you owe, and you aren't waiting for her to rescue you. Scripture is blunt about this, and it's talking to everybody: "if any provide not for his own, and specially for those of his own house, he hath denied the faith, and is worse than an infidel" (1 Timothy 5:8). And provision is more than a check. A father who mails money and never comes home has provided something, and not nearly enough. Provision is a roof, and someone under it you can count on.
 
-Daughters, your work is honored here too, and not grudgingly. The woman of Proverbs 31, held up for three thousand years as the picture of a good wife, "considereth a field, and buyeth it: with the fruit of her hands she planteth a vineyard" (Proverbs 31:16). She's in real estate and agriculture. A woman who earns well is no threat to a good man. When Hannah told Caleb what she made, he didn't say *a lot of money*. He said *a lot of work*. That's the response to look for. And a woman who sets her paycheck aside to raise small children at home is not "not working." Ask anyone who has tried it.
+Daughters, your work is honored here too, and not grudgingly. The woman of Proverbs 31, held up for well over two thousand years as the picture of a good wife, "considereth a field, and buyeth it: with the fruit of her hands she planteth a vineyard" (Proverbs 31:16). She's in real estate and agriculture. A woman who earns well is no threat to a good man. When Hannah told Caleb what she made, he didn't say *a lot of money*. He said *a lot of work*. That's the response to look for. And a woman who sets her paycheck aside to raise small children at home is not "not working." Ask anyone who has tried it.
 
 ### One pot
 
@@ -64,7 +64,7 @@ The old prayer book gave the groom a sentence to say as he put the ring on, one 
 
 Compare it with how Hannah and Ryan lived for four years: separate accounts, and Venmo requests for half the eggs, split to the penny. It looked fair. It looked modern. But two people who keep everything apart, just in case, aren't building one household. They're two tenants with a plan to leave. Some couples keep a little spending money each, for sensible reasons. But ask yourself honestly why you want the wall. If the answer is *in case this doesn't work*, you've built an exit into the vow before you've said it. And the one holding the exit is sometimes the one who has been hurt. For ten years Hannah's own savings account carried a nickname two letters long: *IF.*
 
-There is one exception, and it matters. If someone controls your money in order to control you (takes your paycheck, hides the accounts, puts you on an allowance and demands receipts, keeps you from working), that isn't provision, and it certainly isn't headship. It's abuse. Putting money aside to get yourself and your children somewhere safe is a safety plan, and you should make one. The National Domestic Violence Hotline at 1-800-799-7233 can help.
+There is one exception, and it matters. If someone controls your money in order to control you (takes your paycheck, hides the accounts, puts you on an allowance and demands receipts, keeps you from working), that isn't provision, and it certainly isn't headship. It's abuse. Putting money aside to get yourself and your children somewhere safe is a safety plan, and you should make one. The National Domestic Violence Hotline at 1-800-799-7233 (or text START to 88788) can help, and in an emergency, call 911.
 
 For everyone else, the rule is simple: full disclosure before engagement. Everything goes on the table. What you earn. What you owe, to the dollar, and to whom. Your credit score, your loans, your medical bills, any child support or back taxes. Any history with betting. What you give away. Then the harder part: your family's money story. Who paid the bills in the house you grew up in? Was money a secret? A weapon? A worry that never stopped? You'll carry that house into yours whether you mean to or not.
 
@@ -92,7 +92,7 @@ That's the kind of rich the vow has in mind. It's the only kind that lasts.
 
 1. **Make the card.** Write every debt you have on an index card, with the amount, who it's owed to and the interest rate. Carry it in your wallet. Start killing the smallest one this month.
 
-2. **Close one door.** Delete the betting app, the buy-now-pay-later app or the store app that knows your size, today. If a credit card is the problem, try the old trick of freezing it in a block of ice, so that buying anything takes long enough to think.
+2. **Close one door.** Delete the betting app, the buy-now-pay-later app or the store app that knows your size, today. If you've tried to quit betting and can't, call the National Problem Gambling Helpline at 1-800-GAMBLER. If a credit card is the problem, try the old trick of freezing it in a block of ice, so that buying anything takes long enough to think.
 
 3. **Read your own report.** Get your free credit reports (the official site is AnnualCreditReport.com) and write one page about your family's money story. If you're seriously dating someone, choose the night you'll put both on the table, before there's a ring.
 

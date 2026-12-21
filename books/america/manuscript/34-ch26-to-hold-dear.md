@@ -46,7 +46,7 @@ Notice what makes them work. They're daily. They're unasked. And above all, they
 
 This is the quiet secret of cherishing. Love that's general is cheap. Anyone can love "you" in the abstract. It costs something to know that she takes two sugars and a little milk, and to carry her cup in with both hands because yours shake now, and turn the handle toward her right hand. It costs something to notice that the ground felt like it was breathing on Tuesday and to write that down for her because you know she'll understand. Attention is the coin cherishing is paid in. When you spend it on a person, you're telling them, in the only language that can't be faked, that they're dear to you.
 
-The opposite of cherishing isn't hatred. Most marriages that fail don't fail from hatred. They fail from inattention: a slow, mutual forgetting that the other person is there. The phone gets the evening. The job gets the best hours. The spouse gets what's left, which is a tired person who says "fine" when asked how the day went. Nobody decided to stop cherishing. They just stopped paying for it.
+The opposite of cherishing isn't hatred. Many marriages that fail don't fail from hatred. They fail from inattention: a slow, mutual forgetting that the other person is there. The phone gets the evening. The job gets the best hours. The spouse gets what's left, which is a tired person who says "fine" when asked how the day went. Nobody decided to stop cherishing. They just stopped paying for it.
 
 ### My dearest friend
 

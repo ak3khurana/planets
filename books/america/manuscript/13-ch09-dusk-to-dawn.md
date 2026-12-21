@@ -346,7 +346,7 @@ Leah had left a key under the mat for the outside basement door, with a note. *P
 
 The labels in the panel were in three handwritings, none of them recent, and the breaker marked PORCH was not the porch. He knew because he tested: tester on a live outlet, then the fixture, then the outlet again. *The wire doesn't care what the label says.* The porch was on a breaker marked BATH 2. There was no bath two.
 
-The old wires came out of the wall in cloth insulation that crumbled when he touched it. He cut them back to bright copper and made up the connections clean and tight. He had bought a black lantern with a dusk-to-dawn sensor, a little photocell eye on its underside that would switch it on when the daylight went and off when it came back. It had cost thirty-nine dollars, two and a half hours of pulling wire, and he had paid it without thinking much about it, which was new.
+The old wires came out of the wall in cloth insulation that crumbled when he touched it. He cut them back until he reached insulation that held, made up the connections clean and tight, and left the landlord a note that the whole run needed replacing. He had bought a black lantern with a dusk-to-dawn sensor, a little photocell eye on its underside that would switch it on when the daylight went and off when it came back. It had cost thirty-nine dollars, two and a half hours of pulling wire, and he had paid it without thinking much about it, which was new.
 
 Halfway through, he felt someone watching him.
 

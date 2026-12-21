@@ -38,7 +38,7 @@ So hear this plainly: get help. A good counselor is a gift, and therapy is good.
 
 Men need to hear this most. In America, men die by suicide at roughly four times the rate of women, and many of them never told anybody they were struggling. Keeping it to yourself isn't strength. If you're thinking about ending your life, call or text **988**, the Suicide and Crisis Lifeline, today. If someone you love is, call with them, and stay.
 
-Then comes the harder half. Illness explains a great deal, but it doesn't excuse everything. Character still matters. Depression may make you tired and short with people, but it doesn't license contempt. Anxiety may make you need reassurance, but it doesn't give you the right to control where your wife goes or whom your husband sees. A diagnosis is a reason to get help, not a permission slip. Your illness isn't your fault, but your treatment is your responsibility. A depressed husband who goes to the doctor, takes the medicine, tells his wife the truth and keeps getting up for work is keeping his vow while he's sick. A wife who refuses help for years and makes her family absorb her moods isn't keeping hers, however real her pain is. Most of us will spend a season somewhere between those two. Be the one who goes and gets help.
+Then comes the harder half. Illness explains a great deal, but it doesn't excuse everything. Character still matters. Depression may make you tired and short with people, but it doesn't license contempt. Anxiety may make you need reassurance, but it doesn't give you the right to control where your wife goes or whom your husband sees. A diagnosis is a reason to get help, not a permission slip. Your illness isn't your fault, but your treatment is your responsibility. A depressed husband who goes to the doctor, takes the medicine, tells his wife the truth and keeps getting up for work is keeping his vow while he's sick. A spouse who refuses help for years and makes the family absorb every mood isn't keeping the vow, however real the pain is. Most of us will spend a season somewhere between those two. Be the one who goes and gets help.
 
 ### Long roads
 
@@ -72,9 +72,9 @@ A marriage is more than a way to get children, and a childless marriage is still
 
 ### When the sickness lies
 
-Addiction is a sickness that breaks vows from the inside, and the Mercers have lived with it for three generations. Walt Mercer came home from Vietnam and drank. His son Dan drank his way out of a marriage. And in the Ohio Valley, where the pain pills came first and heroin and fentanyl came after them, few families haven't buried somebody.
+Addiction is a sickness that breaks vows from the inside, and the Mercers have lived with it for three generations. Walt Mercer came home from Vietnam and drank. His son Dan drank his way out of a marriage. And in the Ohio Valley, where the pain pills came first and heroin and fentanyl came after them, a great many families have buried somebody.
 
-Addiction is a sickness in a real sense. It changes the brain, it runs in families, and willpower alone rarely cures it. But it's a sickness that makes the sick person lie, and that is what makes loving an addict so confusing. You want to care for them the way you'd care for anyone who's ill, and the care keeps getting spent on the disease.
+Addiction is a sickness in a real sense. It changes the brain, it runs in families, and willpower alone rarely cures it. But it's a sickness that so often pushes the sick person to lie, and that is what makes loving someone with an addiction so confusing. You want to care for them the way you'd care for anyone who's ill, and the care keeps getting spent on the disease.
 
 Al-Anon, the fellowship for families of alcoholics, was started in 1951 by Lois Wilson, whose husband had cofounded Alcoholics Anonymous, together with a friend, because the people who loved drinkers needed help too. Families there learn what they call the three Cs. *You didn't cause it. You can't control it. You can't cure it.*
 
@@ -89,7 +89,7 @@ And here a line has to be drawn as clearly as anything in this book. *In sicknes
 You can't prepare for every diagnosis. You can prepare to be the kind of person who stays in the room.
 
 1. **Learn CPR.** Take a class this year through the Red Cross, the American Heart Association, a hospital or the fire department. Most cardiac arrests outside a hospital happen at home, so the person most likely to need you is someone you love. If an adult collapses and isn't breathing normally, call 911 and push hard and fast in the center of the chest, about two pushes a second, until help comes.
-2. **Write down your family's health history.** Ask your parents and grandparents about heart disease, diabetes, cancer, depression, addiction, miscarriages and anything that "ran in the family". Thanksgiving works, since everybody is at one table. Write it down. The person you marry has a right to know it, and so will your children's doctors.
+2. **Write down your family's health history.** Ask your parents and grandparents about heart disease, diabetes, cancer, depression, addiction, miscarriages and anything that "ran in the family." Thanksgiving works, since everybody is at one table. Write it down. The person you marry has a right to know it, and so will your children's doctors.
 3. **Take care of your own body.** Get a physical. See the dentist (Leah Sutter would want me to mention it). Sleep. Move. You're going to give this body to someone. Give them one you've looked after.
 4. **Tell the truth about your own sickness.** If you've been living with anxiety, depression, a drink you depend on or a habit you hide, make one appointment this month and tell one person you made it.
 

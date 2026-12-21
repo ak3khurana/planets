@@ -14,7 +14,7 @@ So the first thing you can do for your children's marriages is to tend your own.
 
 ### If you broke your vow
 
-Some of you are reading this with a knot in your stomach, because the textbook you gave your children has a chapter torn out. You divorced. Maybe it was your doing and maybe it wasn't. Maybe it was the only way to be safe, and no vow ever required you to stay in danger. Whatever the story, you're afraid you've disqualified yourself from saying anything to your children about marriage.
+Some of you are reading this with a knot in your stomach, because the textbook you gave your children has a chapter torn out. You divorced. Maybe it was your doing and maybe it wasn't. Maybe it was the only way to be safe. If so, you didn't break your vow; whoever made the home dangerous broke it, and no vow ever required you to stay in danger. Whatever the story, you're afraid you've disqualified yourself from saying anything to your children about marriage.
 
 You haven't. If you broke your vow, you can still help them keep theirs.
 
@@ -30,7 +30,7 @@ To the single mothers and single fathers: you did the work of two people, and no
 
 Diane Mercer drove a school bus, waited tables at night on Route 7, worked the front desk of a dental office for twenty-two years, and raised twins on what she had. Leah Sutter came back to church with a baby on her hip, made her rules ("Nobody meets Eli until I know he's staying"), and kept them when it would have been far easier not to. Women like them, and the fathers who have done the same, hold up a good part of this country without anyone noticing.
 
-A conservative book should say this plainly, because conservatives are sometimes heard to say only the other thing: that children do best with a mother and a father who stay. That is true, and this book believes it with its whole heart. But the single parent is rarely the one who walked away from that truth. More often she's the one who stayed when someone else didn't. Honor her. Help her. Fix her porch light. Take her kids for a Saturday so she can sleep. A church that preaches about the family and overlooks the woman in the back pew raising one alone has not understood its own sermon.
+A conservative book should say this plainly, because conservatives are sometimes heard to say only the other thing: that children do best with a mother and a father who stay. That is true, and this book believes it with its whole heart. But the single parent is very often not the one who walked away from that truth. Often she's the one who stayed when someone else didn't, or who left to keep her children safe. Honor her. Help her. Fix her porch light. Take her kids for a Saturday so she can sleep. A church that preaches about the family and overlooks the woman in the back pew raising one alone has not understood its own sermon.
 
 ### Come home
 
@@ -44,7 +44,7 @@ Your children don't need you to be impressive. They need you to be honest, and t
 
 The Old Testament closes with a promise that Elijah will come and "turn the heart of the fathers to the children, and the heart of the children to their fathers." Notice which hearts turn first.
 
-Come home, if it is safe for everyone that you come. Come the right way: with the truth, without demands, ready to wait as long as it takes. Write the first letter. Pay what you owe. If drinking or betting is what took you, deal with that before anything else, or you'll only leave again.
+Come home, if it is safe for everyone that you come and no court order forbids it. If one does, honor it, and let a lawyer and the court be the door. Come the right way: with the truth, without demands, ready to wait as long as it takes. Write the first letter. Pay what you owe. If drinking or betting is what took you, deal with that before anything else, or you'll only leave again.
 
 ### Hard talks and real work
 

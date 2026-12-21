@@ -90,7 +90,7 @@ You'll probably never be asked to forgive what she forgave. But you'll be asked 
 
 1. **Take a leaving inventory.** On one page, write three headings: *emotional*, *financial* and *loyalty*. Under each, write honestly where you still live at home. Whom do you call first? What do your parents still pay for? Whose side would you take? Choose one item and set a date to change it.
 
-2. **Get off the family plan.** If your parents still pay for something of yours, such as the phone, the insurance or the rent, make a plan to take it over. Then tell them, with thanks.
+2. **Get off the family plan.** If your parents still pay for something of yours, such as the phone, the car insurance or the rent, make a plan to take it over. (Keep your health coverage until you have your own.) Then tell them, with thanks.
 
 3. **Clean the archive.** Give it one evening. Delete the old threads, unfollow the accounts you check at midnight, and move the photographs you mean to keep somewhere you won't scroll.
 

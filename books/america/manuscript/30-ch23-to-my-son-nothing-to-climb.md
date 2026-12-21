@@ -6,7 +6,7 @@ Wes,
 
 You texted me your address Thursday, so this is the first letter that won't go through your mother's house. A street and a number. It felt like somebody handing me a key.
 
-I want to tell you about the phone first. Since I moved back up here I've kept it on the nightstand every night, charged, with the ringer all the way up. When it rang at four that morning, I thought somebody had died. Then you said four words, and I sat on the edge of the bed in the dark and couldn't find my pants.
+I want to tell you about the phone first. Since I moved back up here I've kept it on the nightstand every night, charged, with the ringer all the way up. When it rang at four that morning, I thought somebody had died. Then you said three words, and I sat on the edge of the bed in the dark and couldn't find my pants.
 
 I didn't say much in that garage. Your mother would tell you that's a first.
 

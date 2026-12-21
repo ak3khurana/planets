@@ -56,7 +56,7 @@ He took a yellow tester the size of a fat pen from his shirt pocket. "Test befor
 
 "Why again?"
 
-"Because batteries die. And when batteries die, people die." He held it out. "Every time. When you're tired. When you're sure. Especially when you're sure."
+"Because batteries die. And when batteries die, people die." He held it out. "Every time. When you're tired. When you're sure. Especially when you're sure." He tapped the pen. "And this thing only tells you where to look. Before your hands go in a box, you prove it dead with the meter."
 
 Wes tested the old wire. Silence. He tested the work light. It shrieked.
 

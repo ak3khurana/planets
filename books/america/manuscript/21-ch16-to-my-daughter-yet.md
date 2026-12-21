@@ -36,7 +36,7 @@ Now I need to say something plain, and I want you to hear it from your father, e
 
 There's *worse*, and there's *dangerous*. Worse is a man who's tired and short with you, who forgets things, who sulks, who says something stupid and has to come back and apologize. Every marriage has worse. You can work with worse.
 
-Dangerous is something else. If a man ever puts his hands on you, you leave. Not after he cries. Not after he promises, or after you've worked out what you did to set him off. You didn't do anything. You leave that night, and you call 911 if you need to, and you don't go back to see if he's sorry. He will be sorry. Sorry doesn't count.
+Dangerous is something else. If a man ever puts his hands on you, you leave. Not after he cries. Not after he promises, or after you've worked out what you did to set him off. You didn't do anything. You leave, that night if you can do it safely, and you call 911 if you need to, or the hotline, 1-800-799-7233, and let them help you plan it. And you don't go back to see if he's sorry. He will be sorry. Sorry doesn't count.
 
 If a man puts his fist through a wall near you, that's the same thing. He's showing you where the next one goes. I know, because I'm the man who did it. Your brother's getting a letter about the wall in the upstairs hall. You were nine. I hope you slept through it.
 

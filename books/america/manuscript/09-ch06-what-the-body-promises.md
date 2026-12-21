@@ -90,7 +90,7 @@ For a man, chastity may be the strongest thing he can offer a woman: proof, in h
 
 And if you're reading this with a history, which most readers are, hear this clearly. Shame says *you are dirty*. Conviction says *you are worth more than this*. Only one of those will get you out of bed at six in the morning. Nobody gets the past back. But the next phrase of the vow is *from this day forward*, and that day can be any day. Today will do. Your gums heal in two weeks. Lembke writes that for many of her patients, about a month away from the drug is enough for the seesaw to begin leveling. The body tells on you, and then, if you show up, it gives you another chance.
 
-If what happened in your past was done *to* you, it isn't yours to repent of. It's yours to heal from, and you deserve real help doing it.
+If what happened in your past was done *to* you, it isn't yours to repent of. It's yours to heal from, and you deserve real help doing it. The National Sexual Assault Hotline answers around the clock at 1-800-656-4673.
 
 ### Start here
 

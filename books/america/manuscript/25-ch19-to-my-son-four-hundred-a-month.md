@@ -32,7 +32,7 @@ I was proud of my hooks. A lineman's climbing hooks have to be filed just right,
 
 People talk about providing like it means the size of the check. I used to think so too. The best thing I ever provided for you two cost about a dollar a day: a sandwich in a brown paper bag with your name on it in my handwriting. The provision wasn't the sandwich. It was a man there in the morning to write the name.
 
-Your mother provided for you for eighteen years with two jobs and no help from me. If you ever want to know what the word means, don't look at me. Look at her.
+Your mother provided for you after I left, with two jobs and next to no help from me. If you ever want to know what the word means, don't look at me. Look at her.
 
 Here's my hope, and then I'll quit. I hope you learn your trade all the way down and keep your tools sharp. I hope you never owe anybody a dollar you can't look them in the eye about. And I hope someday a woman stands in front of you and says *for richer, for poorer*, and you can hear it without flinching, because by then you'll have been a little of both and you'll know you can show up for either one.
 

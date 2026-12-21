@@ -42,7 +42,7 @@ He sat back on his heels.
 
 "You've been lucky," he said. "Don't plug anything into this again."
 
-He switched off the breaker in the kitchen and hung one of the shop's padlocks on it with a tag. Then he touched his tester to the wires before he touched them with his hands. The tester stayed dark. *Test before you touch.* He did every step the way Calvin had drilled him since November, slow and boring and right, and put in a new receptacle from the bin in his truck. He told her to run the heater off the outlet by the closet, which had its own circuit, and wrote down the landlord's name for Calvin, who had a voice that landlords answered.
+He switched off the breaker in the kitchen, clipped a breaker lockout onto the handle and hung one of the shop's padlocks through it with a tag. Then he put his meter on a live outlet, then on the wires, then on the live outlet again, before he touched anything with his hands. On the wires it read zero. *Test before you touch.* He did every step the way Calvin had drilled him since November, slow and boring and right, and put in a new receptacle from the bin in his truck. He told her to run the heater off the outlet by the closet, which had its own circuit, and wrote down the landlord's name for Calvin, who had a voice that landlords answered.
 
 When he finished, she made coffee without asking if he wanted any, and they sat at her kitchen table, which had crayons on it, and talked for twenty minutes about nothing much. Grandma Pat's war with the assisted-living kitchen over the salt. The Bengals. Leah kept her mug between them like a small fence. But she laughed twice, and the second time she looked surprised at herself.
 
@@ -214,7 +214,7 @@ Calvin was quiet for a long time. Down in the basement the furnace kicked on, an
 
 "No. But I'm the one who's here."
 
-He drove Wes to the emergency room and sat beside the bed for three hours while a nurse ran an EKG, found it normal, dressed the hand and told Wes he was a lucky young man. He didn't speak on the drive back to the shop, with the gospel station turned off, until Wes had his hand on the door.
+He drove Wes to the emergency room and sat beside the bed for three hours while a nurse ran an EKG, the doctor read it as normal, and the nurse dressed the hand and told Wes he was a lucky young man. He didn't speak on the drive back to the shop, with the gospel station turned off, until Wes had his hand on the door.
 
 "Go home," Calvin said. "Don't come back until you can tell me what happened. Not what went wrong. What *happened*."
 
@@ -222,7 +222,7 @@ He drove Wes to the emergency room and sat beside the bed for three hours while 
 
 On the third night, at 3:40 in the morning, Dale Hartwig's heart went into ventricular fibrillation.
 
-Hannah was charting when the alarm went off: the high, unbroken tone that ICU nurses go on hearing in their sleep for years. She was in the room before she had decided to move. Dale's eyes had rolled back, his big body gone slack, the green line on the monitor a scribble. She hit the code button, flattened the bed and put the heels of her hands on his sternum and pushed. Two inches down, all the way up, hard and fast, the way she'd done it more times than she wanted to count.
+Hannah was charting when the alarm went off: the high, urgent, repeating tone that ICU nurses go on hearing in their sleep for years. She was in the room before she had decided to move. Dale's eyes had rolled back, his big body gone slack, the green line on the monitor a scribble. She hit the code button, flattened the bed and put the heels of her hands on his sternum and pushed. Two inches down, all the way up, hard and fast, the way she'd done it more times than she wanted to count.
 
 The room filled: Priya with the pads, the resident, a respiratory therapist, a pharmacist with the cart. "Charging. Clear." Every hand came off him. The shock lifted Dale off the mattress, and Hannah went straight back onto his chest. Two minutes is a long time when you count it in compressions. Then the resident said "Hold," and they all looked at the monitor together, and there it was: a rhythm, fast and ugly and then less fast, and a pulse under the resident's fingers at his neck.
 

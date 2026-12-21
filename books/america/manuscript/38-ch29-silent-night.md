@@ -38,7 +38,7 @@ In the top drawer of Wes's dresser on Second Street there was a bank envelope wi
 
 ---
 
-The studio on Capitol Hill was half in boxes. Hannah had numbered and labeled them the way she labeled everything, in black marker on two sides, so that the stack against the radiator read like a chart. In the second week of January she would start nights in the ICU at the regional hospital in Sterling, an hour from the Hartwig place, and live in a one-bedroom apartment she had rented on the strength of eleven photographs Caleb had taken for her, one of which was of the water heater.
+The studio on Capitol Hill was half in boxes. Hannah had numbered and labeled them the way she labeled everything, in black marker on two sides, so that the stack against the radiator read like a chart. On the second of January she would start nights in the ICU at the regional hospital in Sterling, an hour from the Hartwig place, and live in a one-bedroom apartment she had rented on the strength of eleven photographs Caleb had taken for her, one of which was of the water heater.
 
 Caleb was sitting on the floor with the tape gun. He had driven in after chores to help her pack, and he had been quiet for twenty minutes, which with Caleb meant nothing, and then he set the tape gun down, which meant something.
 

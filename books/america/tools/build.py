@@ -72,6 +72,12 @@ def clean_body(md, target):
         elif target == "docx" and line.strip() == "---":
             line = SCENE_BREAK_DOCX
         tagged.append(line)
+    if target == "html":
+        # keep a letter's signature (and anything under it) on the page with the last paragraph
+        body = [l for l in tagged if l.strip()]
+        if "Dad" in body[-3:]:
+            k = max(i for i, l in enumerate(tagged) if l.strip() == "Dad")
+            tagged = tagged[:k] + ["::: sig", *tagged[k:], ":::"]
     return "\n".join(tagged).strip() + "\n"
 
 
@@ -107,7 +113,7 @@ FRONT_HTML = """
 </section>
 <section class="epigraph-page vow-page">
   <blockquote>
-    <p><em>I take thee to my wedded wife, to have and to hold from this day forward, for better, for worse, for richer, for poorer, in sickness and in health, to love and to cherish, till death us do part, according to God&rsquo;s holy ordinance; and thereto I plight thee my troth.</em></p>
+    <p><em>I take thee to my wedded wife, to have and to hold from this day forward, for better for worse, for richer for poorer, in sickness and in health, to love and to cherish, till death us do part, according to God&rsquo;s holy ordinance; and thereto I plight thee my troth.</em></p>
     <p class="attr">&mdash; The Book of Common Prayer</p>
   </blockquote>
 </section>
@@ -354,8 +360,8 @@ def build_epub():
              "> *If ever two were one, then surely we.  \n> If ever man were loved by wife, then thee.*  \n"
              "> — Anne Bradstreet, \"To My Dear and Loving Husband\" (1678)\n\n"
              "> *Many waters cannot quench love, neither can the floods drown it.*  \n> — Song of Songs 8:7\n\n"
-             "> *I take thee to my wedded wife, to have and to hold from this day forward, for better, for worse, "
-             "for richer, for poorer, in sickness and in health, to love and to cherish, till death us do part, "
+             "> *I take thee to my wedded wife, to have and to hold from this day forward, for better for worse, "
+             "for richer for poorer, in sickness and in health, to love and to cherish, till death us do part, "
              "according to God's holy ordinance; and thereto I plight thee my troth.*  \n"
              "> — The Book of Common Prayer\n\n")
     path = OUT / f"{SLUG}.epub"

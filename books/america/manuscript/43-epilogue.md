@@ -32,7 +32,7 @@ Diane turned with the towel in her hands and looked at her daughter, barefoot in
 
 ---
 
-The dress hung on the closet door of Anna's old bedroom under the eaves. It was plain ivory with long sleeves, bought at a shop in Denver for less than Hannah used to spend on a weekend in Breckenridge. Priya, who had flown in with Dev and a suitcase that was mostly shoes, had pronounced it "devastatingly simple" and then cried.
+The dress hung on the closet door of Anna's old bedroom under the eaves. It was plain ivory with long sleeves, bought at a shop in Denver for less than Hannah used to spend on a weekend in Breckenridge. Priya, who had driven out from Denver with Dev and a suitcase that was mostly shoes, had pronounced it "devastatingly simple" and then cried.
 
 Diane came up with the veil and a mouthful of bobby pins and stood behind her at the mirror. She worked the way she had once braided Hannah's hair for school: fast, firm, a little too tight.
 
@@ -72,7 +72,7 @@ Eli was seven now, freckled and solemn in a small gray suit, carrying a ring pil
 
 "Okay," said Eli, satisfied.
 
-Up in the choir loft, Wes set his phone on a tripod, aimed it at the altar, and texted his Aunt Carol. Twelve hundred miles away, in the common room of an assisted-living home in Marietta, Carol sat beside Grandma Pat in front of a large television. Grandma Pat, at eighty-two, was too frail to fly and furious about it. She had dressed anyway: lipstick, her good blue cardigan, pearls.
+Up in the choir loft, Wes set Leah's old phone on a tripod, aimed it at the altar, and texted his Aunt Carol. Twelve hundred miles away, in the common room of an assisted-living home in Marietta, Carol sat beside Grandma Pat in front of a large television. Grandma Pat, at eighty-two, was too frail to fly and furious about it. She had dressed anyway: lipstick, her good blue cardigan, pearls.
 
 *She says she can see the altar*, Carol texted. *She says the flowers are too yellow.*
 
@@ -148,7 +148,7 @@ In the front pew, Wes heard the *I* and thought, without meaning to, of a shoebo
 
 "…to have and to hold…"
 
-Hannah looked at Caleb's hands holding hers: big, rough, a white scar across one knuckle from baler twine when he was fourteen. She thought about a night in October on the porch of this same farm, when she had leaned toward him and he had held her face very gently and said *not yet*. She had thought, *No one has ever wanted me enough to wait.*
+Hannah looked at Caleb's hands holding hers: big, rough, a white scar across one knuckle from baler twine when he was fourteen. She thought about an evening last fall on the tailgate of his truck at the edge of the north quarter, when she had leaned toward him and he had taken her hand and said he wanted to wait. She had said it out loud before she could stop herself: *No one has ever wanted me enough to wait.*
 
 "…from this day forward…"
 
@@ -240,7 +240,7 @@ After a while somebody came and stood beside him. He knew without looking who it
 
 "You did fine, Danny," said Diane.
 
-She hadn't called him that in twenty years.
+She hadn't said it that gently in twenty years.
 
 He didn't trust himself to answer. He nodded once at the dark. She stood beside him a moment longer, then went back in to help Joan with the coffee urn, and he stayed out there alone until the lightning in the east had gone.
 
@@ -278,7 +278,7 @@ Wes said the whole vow without the card. He had known the words for a long time.
 
 ---
 
-The house was on Third Street, four blocks from the river: an 1890s brick two-story with tall windows, a sagging porch, and wiring in the walls that would have made Calvin Briggs say a word he did not say in church. Wes and Leah had bought it in May with a down payment that came, every dollar, from Wes's half of a savings account his mother had kept for eight years and never touched: four hundred dollars a month, in a lineman's block capitals, with interest. All summer, evenings after his apprenticeship classes, Wes rewired it himself, room by room, with Calvin coming by on Saturdays to inspect his work and find nothing to criticize, which annoyed Calvin terribly. He tore out every inch of the old knob-and-tube. He labeled every breaker in neat block capitals.
+The house was on Third Street, four blocks from the river: an 1890s brick two-story with tall windows, a sagging porch, and wiring in the walls that would have made Calvin Briggs say a word he did not say in church. Wes and Leah had bought it in May with a down payment that came, every dollar, from Wes's half of a savings account his mother had kept for eight years and never touched: four hundred dollars a month, in a lineman's block capitals, with interest. All summer, evenings after his apprenticeship classes, Wes rewired it himself under a permit, room by room, with Calvin coming by on Saturdays to check his work before the city inspector did and find nothing to criticize, which annoyed Calvin terribly. He tore out every inch of the old knob-and-tube. He labeled every breaker in neat block capitals.
 
 The last thing he installed was the porch light: a black lantern on a dusk-to-dawn sensor.
 

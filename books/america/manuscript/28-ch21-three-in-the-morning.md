@@ -68,7 +68,7 @@ She reached across the gearshift and put her hand over his, and left it there al
 
 ---
 
-The hail came to the Hartwig place on the last Saturday in June, a little before three in the afternoon. Hannah was in Denver, asleep after a night shift, and when she woke and saw Caleb's name on her phone at six, she knew from the hour that something was wrong. Caleb called at nine-thirty, after the cattle. He didn't call at six.
+The hail came to the Hartwig place on the last Saturday in June, a little before three in the afternoon. Hannah was in Denver, asleep after a night shift, and when she woke and saw Caleb's name on her phone at six, she knew from the hour that something was wrong. Caleb always called at nine-thirty, after the cattle. He never called at six.
 
 "We got hailed on," he said. "Everybody's fine. It came out of the southwest. Green sky. You could hear it coming across the pasture like a train. About ten minutes."
 
@@ -256,7 +256,7 @@ It wasn't forgiveness. Wes didn't know what it was. It was two men in a parking 
 
 The child died on Hannah's unit on the third of August, at eight minutes to five in the morning, and Hannah wrote the date down, because she always did.
 
-She was seven. She had gone under at a reservoir in the foothills on a family picnic, and the ambulance had brought her to Front Range because it was closest. The emergency department got her heart going again after a long, long time. Every pediatric intensive care bed in the city was full that night, so while the transport team worked on finding one, the girl came up to the corner room of Hannah's unit, and Hannah was her nurse. For five hours she did everything there was to do. When the girl's heart stopped again, Hannah did compressions in her turn, counting out loud, until the doctor looked at the clock and said the time and everyone stepped back from the bed.
+She was seven. She had gone under at a reservoir east of the city on a family picnic, and the ambulance had brought her to Front Range because it was closest. The emergency department got her heart going again after a long, long time. Every pediatric intensive care bed in the city was full that night, so while the transport team worked on finding one, the girl came up to the corner room of Hannah's unit, and Hannah was her nurse. For five hours she did everything there was to do. When the girl's heart stopped again, Hannah did compressions in her turn, counting out loud, until the doctor looked at the clock and said the time and everyone stepped back from the bed.
 
 Hannah saw death most weeks. It was part of the work, and she was good at the work. What she wasn't ready for was the sound the girl's mother made in the hallway when they told her. It wasn't a word. It was lower than a word. Hannah had heard that sound exactly once before, when she was eleven, with a telephone receiver pressed to her ear.
 

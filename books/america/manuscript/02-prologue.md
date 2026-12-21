@@ -96,7 +96,7 @@ Hannah didn't write those things down. She had a feeling that if she wrote them 
 
 ---
 
-The hurricane came ashore near Pensacola at two in the morning on a Tuesday. On television it looked like the end of the world: palm trees bent flat, a roof peeling off a motel like the lid of a can, a reporter in a yellow slicker shouting into the wind. Their mother let them stay up to watch, and when the cameras cut to the staging yards, the rows and rows of bucket trucks lined up in the dark waiting to roll, Wes stood up and pointed at the screen.
+The hurricane came ashore near Pensacola at two in the morning on a Wednesday. On television it looked like the end of the world: palm trees bent flat, a roof peeling off a motel like the lid of a can, a reporter in a yellow slicker shouting into the wind. Their mother let them stay up to watch, and when the cameras cut to the staging yards, the rows and rows of bucket trucks lined up in the dark waiting to roll, Wes stood up and pointed at the screen.
 
 "That's Dad's crew!"
 
@@ -218,7 +218,7 @@ People say that children are resilient, and it's true. They grow. They go to sch
 
 But children also make decisions, in the dark, that they don't know they're making. They make them in one night, sitting on the edge of a bed or standing halfway down a staircase, and then they live inside those decisions for years, the way you'd live in a house you didn't know you'd built.
 
-Hannah made hers on the edge of her parents' bed, with the dead telephone in her hand. She decided that she would never need anyone the way her mother had needed her father. That she would never sit on a kitchen floor with a phone in her lap. That she would be the one who turned off the oven, the one who opened the window, the one who brought the water, always, and never the one who needed it. It would be many years before she understood that she had made a decision at all. By then she was very good at it. She had made a whole life out of it.
+Hannah made hers on the edge of her parents' bed, with her hands in her lap. She decided that she would never need anyone the way her mother had needed her father. That she would never sit on a kitchen floor with a phone in her lap. That she would be the one who turned off the oven, the one who opened the window, the one who brought the water, always, and never the one who needed it. It would be many years before she understood that she had made a decision at all. By then she was very good at it. She had made a whole life out of it.
 
 Wes decided nothing. That was what he did. He simply stopped expecting things: from his father, from his future, from himself. He drifted through high school on charm and decent grades and a good jump shot, drifted into college and out of it again, drifted into a job and a rented room and a phone full of distractions that kept the evenings from being quiet. A boy who expects nothing can't be disappointed. A man who expects nothing can't fail. And both of them can drift a very long way before anyone notices that they've stopped steering. It turned out that deciding nothing was a decision too. It was the one his father had made.
 

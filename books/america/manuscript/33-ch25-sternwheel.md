@@ -80,7 +80,7 @@ The stone went skittering across the dark water, four, five, six, and sank.
 
 "Nine," said Eli reverently, and threw his own stone straight down into the river with a tremendous splash and declared it a success.
 
-The fireworks went up from a barge in the middle of the river, and the booms came back off the West Virginia hills a half-second late, so that every burst had an echo. By the tenth volley Eli was asleep on Wes's shoulders, his cheek against the top of Wes's head and Biscuit the stuffed dog crushed between them. Wes stood very still and felt a small, steady weight he had never carried before and didn't want to put down. Leah leaned against his arm. Red and gold light came down over the river and lay on the water and went out.
+The fireworks went up from a barge in the middle of the river, and the booms came back off the West Virginia hills a few seconds late, so that every burst had an echo. By the tenth volley Eli was asleep on Wes's shoulders, his cheek against the top of Wes's head and Biscuit the stuffed dog crushed between them. Wes stood very still and felt a small, steady weight he had never carried before and didn't want to put down. Leah leaned against his arm. Red and gold light came down over the river and lay on the water and went out.
 
 At 3:10 that morning his phone buzzed on the nightstand in the apartment on Second Street. When he lived in Grove City, a phone buzzing at three in the morning had meant a text from Kayla that said *u up?* Now it meant a six-year-old's blood sugar was dropping. *71*, and a slanting arrow. He was texting before he was fully awake.
 
@@ -216,7 +216,7 @@ The next day Hannah saw the other thing.
 
 It was Sunday dinner at the farmhouse, at the long kitchen table under the window that looked out on the shelterbelt Caleb's great-grandfather had planted against the wind. Dale was mostly himself again, eight months after the heart attack, grayer and thinner and forbidden to lift anything over forty pounds, a rule he broke daily.
 
-"We'll put the Haley quarter back in wheat next fall," he said, buttering a roll. "And when Caleb gets married, he can take the trailer. It's a good trailer. Your mother and I lived in it eleven years."
+"We'll put the home quarter back in wheat next fall," he said, buttering a roll. "And when Caleb gets married, he can take the trailer. It's a good trailer. Your mother and I lived in it eleven years."
 
 Hannah, who had not been asked anything by anyone, looked at her plate. And Caleb, who had deferred to his father at this table for thirty-three years, set down his fork.
 
@@ -314,7 +314,7 @@ Hannah called her mother from the car in the parking lot, with the wind rocking 
 
 "You're not even engaged," her mother said finally. "You've known him nine months. You're giving up one of the best hospitals in the country to go work in some little town for a man who hasn't even—" She stopped. When she spoke again her voice had dropped into the register Hannah had known all her life, low and flat, the one that came from the kitchen floor. "You're giving up everything for a man. I raised you so you'd never have to."
 
-Hannah looked out at the grain elevator and the long road running east toward the farm.
+Hannah looked out at the grain elevator and the long road running south toward the farm.
 
 "No, Mom. I'm giving everything to one." She swallowed. "There's a difference. I'm just starting to learn what it is."
 
