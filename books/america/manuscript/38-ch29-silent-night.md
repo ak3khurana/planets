@@ -10,7 +10,7 @@
 
 # 29. Silent Night
 
-The phone buzzed while Wes was flat on his back in a crawl space under an old house on Harmar Hill, with eighteen inches of clearance and a flashlight in his teeth, cutting out the last run of knob-and-tube wiring that had been carrying current through those joists since roughly the Taft administration. He let it buzz. Calvin had a rule about phones in crawl spaces, and it was the same as most of Calvin's rules, which was *no*.
+The phone buzzed while Wes was flat on his back in a crawl space under an old house on Harmar Hill, with eighteen inches of clearance and a flashlight in his teeth, cutting out the last run of knob-and-tube wiring that had been carrying current through those joists since roughly the Taft administration. He let it buzz. Since August, Calvin had let him keep it on him for Eli's numbers and nothing else, and his rule about answering it in a crawl space was the same as most of Calvin's rules, which was *no*.
 
 At lunch, on the back step of the van, he looked. A Colorado number, and a text: *Wes its Caleb Hartwig. Have you got five minutes tonight. Man to man.*
 
@@ -220,7 +220,7 @@ He made a sound that wasn't a word. Then he was quiet again, and she waited, and
 
 "Boss," he said.
 
-It was the first time in eighteen years she had heard it said aloud.
+It was the first time in eighteen years she had heard him say it aloud.
 
 He wiped his face with the heel of his hand. "I don't have anything big enough. Whatever I say right now is going to be too small, and you'll remember it the rest of your life, because you remember everything." He breathed. "Let me write it. Can I write it?"
 

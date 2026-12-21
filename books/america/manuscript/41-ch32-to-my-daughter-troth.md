@@ -8,7 +8,7 @@ I said I'd write it. It's taken me three weeks and most of a notebook, and it's 
 
 In my first letter I wrote that I hoped you'd been spared the worst of it, that all you knew at eleven was that your dad went south on a storm and didn't come back. I wrote that like a man hoping the house didn't burn while he sat in the truck and watched. You weren't spared anything. You had it first. You had it before your mother had finished hearing it.
 
-Here's the part you couldn't know from upstairs. I called from a pay phone at a gas station outside Pensacola. I'd drunk most of the night before to work up to it, and I called on a Sunday after church because I knew you'd all be home and I'd only have to do it once. That's the kind of figuring I did then. In eighteen years I never once pictured anybody on that line but your mother. I pictured you and your brother hearing it later, gently, from her, at the kitchen table. I'd arranged it so I'd never have to see it. I didn't know you were lying on my side of the bed with a library book, holding your breath.
+You know where I called from, because I told you in November: a pay phone outside a gas station in Pensacola, on a Sunday after church. Here's the part I left out. I'd drunk most of the night before to work up to it, and I picked that hour because I knew you'd all be home and I'd only have to do it once. That's the kind of figuring I did then. In eighteen years I never once pictured anybody on that line but your mother. I pictured you and your brother hearing it later, gently, from her, at the kitchen table. I'd arranged it so I'd never have to see it. I didn't know you were lying on my side of the bed with a library book, holding your breath.
 
 So here is my answer, as near as I can get to one. You were eleven, and you did right with every minute that came after. You hung up so quiet nobody heard the click. You went downstairs and turned off the oven. And then you carried it by yourself for eighteen years so nobody else would have to. That was never a child's load. It was mine. I left it lying on the kitchen floor, and you picked it up because you were the only one standing there. Set it down, Boss. I'll carry it from here. It was always mine.
 
@@ -18,7 +18,7 @@ I've stood behind a hardware counter long enough to know you can tell a man by h
 
 Then I told him some things, and he said he'd leave them for me to tell you. I told him you'd test him, and to let you, because a woman who's been left tests the floor before she'll stand on it. I told him you'd never once ask him to carry anything, so he'd have to notice what you were carrying and take it without being asked. I told him you remember everything, so he'd better keep his word in small things. And I told him that if he ever left you sitting on a kitchen floor with a phone in your lap, he'd find out what an old lineman with a bad back can still do. He didn't smile. He said, "Yes, sir. Understood." That's how I knew what kind of man he is.
 
-He's going to ask you. I didn't ask when, and he didn't say. But he's a farmer, and a farmer doesn't plant till the ground is ready.
+He's going to ask you. He said in the spring, and I didn't ask him for more than that. But he's a farmer, and a farmer doesn't plant till the ground is ready.
 
 There's a question in the old wedding service that a lot of churches leave out now. I read the whole service at the library, and that's the line I sat with longest. The preacher asks, *Who gives this woman to be married to this man?*
 

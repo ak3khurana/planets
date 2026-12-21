@@ -6,7 +6,7 @@ Hannah,
 
 I don't expect you to read this. If anybody in the family has earned the right not to, it's you. But you were always the one who finished things, so if anybody reads to the end, I figure that'll be you too.
 
-I'm fifty-seven. I live in Parkersburg, across the river, and I work at a hardware store. I've been sober six years. In the program you make a list of the people you've harmed and go make it right where you can, and you and your brother have been at the top of mine since the first day. I can't make this right. Some things you can't fix. But I've owed you the truth for eighteen years, and the least I can do is put it in writing and let you decide what to do with it.
+I'm fifty-seven. I've lived in Parkersburg, across the river, for two years now, and I work at a hardware store. I've been sober six years. In the program you make a list of the people you've harmed and go make it right where you can, and you and your brother have been at the top of mine since the first day. I can't make this right. Some things you can't fix. But I've owed you the truth for eighteen years, and the least I can do is put it in writing and let you decide what to do with it.
 
 A while back, on the computer at the library, I found your picture from when you finished nursing school. Ohio University. You were standing up straight and not smiling all the way, like somebody keeping an eye on the exits. I looked at it for a long time. I printed it out. I hope that's all right.
 

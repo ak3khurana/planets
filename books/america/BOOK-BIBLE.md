@@ -329,3 +329,8 @@ The writers recorded every new named detail, date, figure and quoted line as the
 - **Leah's line** "I'm not doing it the way I did it last time…" comes at the end of their **second** date, in Wes's truck outside her house on Sixth Street.
 - **Hannah and Caleb's home** after the wedding is the **new house on the north quarter** that Caleb promised in Part Seven, finished three weeks before the wedding.
 - Caleb is the **fourth** generation on the Hartwig place.
+- **Part Two letters** are dated **November 9** (not the 16th), so that they can be forwarded and arrive before Thanksgiving.
+- Dan's call came from **a pay phone outside a gas station in Pensacola**, on a Sunday after church.
+- Ryan tells Hannah about Seattle on **Tuesday, October 10**. The parlay Sunday was October 8.
+- The porch light on Wooster Street is the **old fixture**; Diane only put a bulb back in it. Dan's December letter to Hannah carries his address on the back of the envelope, which is where she sends her January reply.
+- Dan was born in late 1966. His father Walt was drafted in 1967, when Dan was a baby.

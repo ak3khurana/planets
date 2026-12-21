@@ -10,7 +10,7 @@
 
 2. **Begin one repair.** Choose the item you most hoped nobody would notice and take one concrete step on it within seven days: the appointment, the budget, the account closed, the conversation you've been putting off. Tell one person you did it, and ask them to check on you in a month.
 
-3. **Interview a long marriage.** Find a couple who have been married forty years or more. Ask them what nearly ended it, what kept it, and what they wish someone had told them at the start. Write down their answers, with the date, and keep the page somewhere you'll find it again.
+3. **Find your dead-end.** Name the one promise in your life right now that everything else hangs on, the way a dead-end pole takes the whole pull of the line. If you can't name one, write that down. Write down your answer, with the date, and keep the page somewhere you'll find it again.
 
 **Ask yourself**
 

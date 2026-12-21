@@ -1,6 +1,6 @@
 # 7. To My Son: Whatever You Feed
 
-*Parkersburg, West Virginia. November 16.*
+*Parkersburg, West Virginia. November 9.*
 
 Wes,
 

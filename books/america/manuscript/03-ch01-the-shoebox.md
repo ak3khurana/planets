@@ -60,7 +60,7 @@ He knew those capitals the way he knew his own face. For six years of school mor
 
 He stood in the kitchen with the refrigerator humming and didn't open it.
 
-After a while he took it upstairs to his room, which was the smallest of the three and smelled of energy drinks and laundry he'd been meaning to do. He knelt down at the closet and pulled out an old shoebox from under a pile of hoodies. It had held a pair of basketball shoes his senior year, when he'd been All-District and briefly, for one season, somebody people in Marietta stopped on the street. Now it held what he hadn't thrown away: a few photographs, a varsity letter, a speeding ticket he'd paid, the program from his grandfather's funeral, and a Christmas card with a Florida postmark that said *LOVE YOU BOTH. DAD.* in the same block capitals, which he had taken out of his mother's kitchen drawer when he was eleven and never given back.
+After a while he took it upstairs to his room, which was the smallest of the three and smelled of energy drinks and laundry he'd been meaning to do. He knelt down at the closet and pulled out an old shoebox from under a pile of hoodies. It had held a pair of basketball shoes his senior year, when he'd been All-District and briefly, for one season, somebody people in Marietta stopped on the street. Now it held what he hadn't thrown away: a few photographs, a varsity letter, a speeding ticket he'd paid, the program from his grandfather's funeral, and a Christmas card with a Florida postmark that said *LOVE YOU BOTH. DAD.* in the same block capitals, which he had taken out of the drawer in his mother's hutch when he was eleven and never given back.
 
 He put the envelope in the box, on top of the card, and put the lid on, and pushed the box back under the hoodies.
 
@@ -208,7 +208,7 @@ Ryan smiled, the smile that had made her stay at the climbing gym an extra hour 
 
 Then he took Moose for his walk.
 
-Hannah sat alone at the island and opened her phone and, out of an old habit she had never been able to break, typed a note to herself: *Oct 14. Seattle.* Then, for no reason she could have explained, she opened the Venmo app and scrolled back through four years of transactions between herself and the man she lived with. *Groceries $43.17. Groceries $61.08. Half of electric $38.50. Moose vet $112.00. Groceries $52.90.* It went on and on, all the way down, four years of a life split carefully in half to the penny.
+Hannah sat alone at the island and opened her phone and, out of an old habit she had never been able to break, typed a note to herself: *Oct 10. Seattle.* Then, for no reason she could have explained, she opened the Venmo app and scrolled back through four years of transactions between herself and the man she lived with. *Groceries $43.17. Groceries $61.08. Half of electric $38.50. Moose vet $112.00. Groceries $52.90.* It went on and on, all the way down, four years of a life split carefully in half to the penny.
 
 She closed the app. She went into the bedroom and opened the drawer of her nightstand and looked at the folded sheet of notebook paper under the phone charger.
 
@@ -224,7 +224,7 @@ He came over the last hill into Marietta at dusk, down past the college and the 
 
 The porch light was on.
 
-He sat in the truck at the curb with the engine running and looked at it. A plain fixture, newer than the old one, throwing a yellow circle over the porch swing and the steps and the two pumpkins his mother had set out. It was on. It had been on, he realized, every time he'd come home in the last ten years, at Christmas and on the odd weekend, and he'd never once let himself look at it.
+He sat in the truck at the curb with the engine running and looked at it. The same old fixture, throwing a yellow circle over the porch swing and the steps and the two pumpkins his mother had set out. It was on. It had been on, he realized, every time he'd come home in the last ten years, at Christmas and on the odd weekend, and he'd never once let himself look at it.
 
 His mother came out the front door and stood at the top of the steps with her arms crossed against the cold. She didn't come down. She waited. He turned off the truck and got out and walked up the walk, and she looked at him, at his face and his clothes and the truck behind him with its blue tarp, and he saw her decide not to say any of the things she could have said.
 

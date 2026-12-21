@@ -62,7 +62,7 @@ Eli gave this the seriousness he gave to everything. "That's not far," he said. 
 
 In the truck afterward, with Eli asleep in his booster seat, Leah watched Wes's face. "Where'd you go?" she said quietly. "Back there, at the swings."
 
-"Twelve miles," he said. "Two years he's been twelve miles away, and I've known since Thanksgiving." He shook his head. "A six-year-old worked it out quicker than I did."
+"Twelve miles," he said. "Going on three years he's been twelve miles away, and I've known since Thanksgiving." He shook his head. "A six-year-old worked it out quicker than I did."
 
 She reached across the gearshift and put her hand over his, and left it there all the way to Sixth Street.
 
@@ -296,7 +296,7 @@ Caleb was quiet a while.
 
 He left at seven, for the cattle. She didn't cancel the appointment that morning. But for the first time since she'd made it, she didn't feel she had to keep it.
 
-She wrote to her father at the kitchen counter before she could think better of it. She had written to him twice before: one line in the winter, and a letter in the spring about Ryan that she had rewritten five times. This one came out all at once.
+She wrote to her father at the kitchen counter before she could think better of it. She had written to him twice before: one line in the winter, and six pages in the spring about Ryan. This one came out all at once.
 
 *I had a panic attack last night. On the floor. A man drove two hours in the dark to bring me a glass of water. I don't know why I'm telling you this, except that I think you might be the only person I know who understands what it is to fall apart all at once after holding it together for years.*
 

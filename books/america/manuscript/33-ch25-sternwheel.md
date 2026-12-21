@@ -244,7 +244,7 @@ The letter came on the second Tuesday of October, and Wes read the first line th
 
 *We are pleased to inform you that you have successfully completed the aptitude assessment.*
 
-He had studied since March, in the van at lunch and at Leah's kitchen table after Eli went to bed. Once, in the spring, Eli had looked over from his kindergarten worksheet at Wes's page full of *x*'s and said, with deep sympathy, "Is that hard?" "Real hard, buddy." "You can do it," Eli said, exactly the way his teacher said it to him.
+He had studied since March, in the van at lunch and at Leah's kitchen table after Eli went to bed. Once, in the summer, Eli had looked over from his coloring book at Wes's page full of *x*'s and said, with deep sympathy, "Is that hard?" "Real hard, buddy." "You can do it," Eli said, exactly the way his teacher said it to him.
 
 There was still an interview the next week, in his one good shirt, and the acceptance came before the month was out: a place in the class that started in January. But the test had been the wall, and he was over it. Ahead were five years of classroom nights and hours on the job, and at the end of them, a journeyman's card.
 
@@ -324,6 +324,6 @@ Her mother didn't answer. But she didn't hang up, either. They sat on the phone 
 
 "He's good to everybody, Mom," said Hannah. "That's how I knew."
 
-That night, in the studio on Capitol Hill, she sat down at the desk between the two stacks of letters and took out two sheets of paper. She had never written a letter by hand in her adult life. She wrote two: one to the man who was learning, at fifty-eight, how to keep his word, and one to the man who had never yet broken his. Her own handwriting turned out to be neither block capitals nor cursive but something small and upright in between, and she told them both the same news.
+That night, in the studio on Capitol Hill, she sat down at the desk between the two stacks of letters and took out two sheets of paper. She had only ever written by hand to one man. Tonight she wrote two letters: one to the man who was learning, at fifty-eight, how to keep his word, and one to the man who had never yet broken his. Her own handwriting turned out to be neither block capitals nor cursive but something small and upright in between, and she told them both the same news.
 
 Then she stamped the envelopes, set them by the door and turned off the lamp.

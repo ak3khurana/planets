@@ -1,6 +1,6 @@
 # 8. To My Daughter: The Man from Kentucky
 
-*Parkersburg, West Virginia. November 16.*
+*Parkersburg, West Virginia. November 9.*
 
 Hannah,
 
@@ -24,7 +24,7 @@ Here's what I'm most afraid I taught you. I'm afraid that when I didn't come hom
 
 You probably don't remember this, Boss, but I called home from the staging yard before that storm hit and told you about a fellow from Kentucky with a cooler full of nothing but bologna. His name was Roy Tackett, from up a hollow outside Hazard. What I didn't tell you is that every night at nine o'clock Roy walked out to the pay phone by the gate and called his wife. Every night for three weeks, no matter how tired he was. The younger guys ragged him about it. He didn't care. When they released us, he drove eleven hours straight through to get home to her and didn't stop except for gas.
 
-I watched him make those calls. Some nights I stood in line behind him, waiting on the same phone, working out what I was going to say to your mother and what I wasn't.
+I watched him make those calls. Twice I stood in line behind him, waiting on the same phone, working out what I was going to say to your mother and what I wasn't.
 
 Most of the men in that yard went home, Hannah. Most of the men I worked with in twenty years went home. I was the one who didn't. Don't make me the rule. I was the exception, and you're the one who paid for it.
 

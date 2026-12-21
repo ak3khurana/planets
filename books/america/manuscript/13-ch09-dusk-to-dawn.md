@@ -32,7 +32,7 @@ The fellowship hall smelled like coffee, onions and floor wax. Lorraine Briggs r
 
 "Every one, baby. God made them. We cook them."
 
-He peeled for two hours. Then he hauled roasters, forty turkeys cooked overnight all over the congregation and carried in under foil like the ark of the covenant, and scrubbed pans in a sink so hot it stung the split knuckles a month of stripping wire had given him.
+He peeled for two hours. Then he hauled roasters, forty turkeys cooked overnight all over the congregation and carried in under foil like the ark of the covenant, and scrubbed pans in a sink so hot it stung the split knuckles three weeks of stripping wire had given him.
 
 At ten the Methodists came with the pies. Mount Zion cooked, Fourth Street Methodist brought dessert, and everyone agreed not to say whose pies were better. They came in the side door in a line, women in good coats with pie boxes stacked three high, and the fourth woman in the line was Leah Sutter.
 
@@ -40,7 +40,7 @@ He knew the ponytail before he knew anything else. Behind her, holding a single 
 
 Wes was at the sink, elbow-deep in gray water. Leah saw him. There was a moment, about as long as it takes a breaker to trip, when neither of them did anything. Then she gave him the small nod of a woman who has seen your molars, and he nodded back with his wet hands in the air like a surgeon, and she went on into the hall.
 
-A few weeks ago, in the parking lot of Riverside Family Dentistry, she had told him kindly that she didn't date men who still lived with their mothers. He still lived with his mother. There wasn't much more to say about it.
+A week ago, in the parking lot of Riverside Family Dentistry, she had told him kindly that she didn't date men who still lived with their mothers. He still lived with his mother. There wasn't much more to say about it.
 
 Lorraine sent him for the last of the tables. He carried them in two at a time, one under each arm, and every time he came back through the side door the ponytail was somewhere at the edge of the room.
 
@@ -108,7 +108,7 @@ Grandma Pat, who was eighty and about the size of a twelve-year-old, ignored the
 
 Wes came in at ten past two with a foil plate and the smell of dish soap, and Hannah did what she did to everyone who came through a door. She assessed him.
 
-Color good. Weight down, maybe ten pounds, most of it from his face. Eyes clear; he'd had the eyes of somebody up too late for ten years, and they were gone. His hands were a mess: knuckles split and scabbed, a blood blister going black under one thumbnail, a dozen small cuts in various stages of healing, *consistent with occupation*, as she would have charted it. He hugged her, hard and brief, and said, "Hey, Boss," which nobody had called her in eighteen years, and then looked startled, as if someone else had said it.
+Color good. Weight down, maybe ten pounds, most of it from his face. Eyes clear; he'd had the eyes of somebody up too late for ten years, and they were gone. His hands were a mess: knuckles split and scabbed, a blood blister going black under one thumbnail, a dozen small cuts in various stages of healing, *consistent with occupation*, as she would have charted it. He hugged her, hard and brief, and said, "Hey, Boss," which nobody had called her out loud in eighteen years, and then looked startled, as if someone else had said it.
 
 They ate at three-thirty at the dining room table with the leaf in, on the good dishes with the thin silver rims that had been a wedding present, which nobody ever mentioned. There were sweet potatoes with marshmallows browned almost black at the edges, the way their mother always made them. Hannah had never once seen her mother eat them.
 

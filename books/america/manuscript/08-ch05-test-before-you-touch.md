@@ -90,7 +90,7 @@ They had met five years ago at a climbing gym on the east side. He'd belayed her
 
 "Han." He said it gently. "We've talked about this. Why do we need a piece of paper?"
 
-"If it's just a piece of paper," said Hannah, "why won't you sign it?"
+"You asked me that in October," said Hannah. "You still haven't told me why you won't sign it."
 
 He came around the counter and crouched beside her chair. He was good at this. He had the right face for it, open and sorry. "You know how I feel about you. I'm not saying never. I'm just saying that with the move and the new job, it's complicated right now. Let's get out there, get settled, and figure it out."
 
@@ -206,7 +206,7 @@ He laughed, as if she'd made a joke. Then he saw that she hadn't. "Seriously?"
 
 Something in his face switched off, as cleanly as a screen going dark. "Okay," he said. "Your loss." He was looking at his phone before he reached the corner.
 
-Hannah climbed three flights, let herself in, locked the door and slid down it until she was sitting on the floor with her back against the wood. The radiator knocked. Her phone was in her lap. On its screen the app was cheerfully asking her how the date went, with five little stars to choose from.
+Hannah climbed two flights, let herself in, locked the door and slid down it until she was sitting on the floor with her back against the wood. The radiator knocked. Her phone was in her lap. On its screen the app was cheerfully asking her how the date went, with five little stars to choose from.
 
 It took her a long moment to understand what was wrong, and then she understood it all at once. She was a woman sitting on a floor with a phone in her lap. She had built her whole life, every careful brick of it, so that she would never be that woman. And here she was, and there wasn't even anyone on the line.
 
@@ -304,7 +304,7 @@ She had never noticed they were two different verbs. Everybody she knew wanted t
 
 She found herself hoping, absurdly and with her whole chest, that the two strangers whose names were printed on it would make it.
 
-At home she opened the drawer of her nightstand. The October envelope was there, where it had been since she read its first line. Beside it was a second one, which had come Friday, forwarded from Wooster Street with a yellow sticky note in her mother's handwriting: *Another one. Your call. —Mom.*
+At home she opened the drawer of her nightstand. The first envelope was there, where it had been since she read its first line. Beside it was a second one, which had come Friday, forwarded from Wooster Street with a yellow sticky note in her mother's handwriting: *Another one. Your call. —Mom.*
 
 She read the first letter. All of it. She read it the way he had said she would, like a nurse reads a chart, fast the first time for the vital signs and slowly the second for what was wrong, and she resented that he'd known she would. She looked a long while at the dateline. She had seen it in October and refused to let it mean anything. She let it now. *Parkersburg, West Virginia.* Twelve miles from Wooster Street. One bridge.
 
@@ -318,7 +318,7 @@ The second envelope came to Wooster Street on a Wednesday. His mother propped it
 
 *WES*, in block capitals that leaned a little to the right.
 
-He took it upstairs and reached past the hard hat for the shoebox that had once held his high-school basketball shoes. The October letter was inside, unopened. He laid the new one beside it, unopened, and put the lid on and the box back on the shelf, under the hat. He did it fast, the way you'd pull a splinter.
+He took it upstairs and reached past the hard hat for the shoebox that had once held his high-school basketball shoes. The first letter was inside, unopened. He laid the new one beside it, unopened, and put the lid on and the box back on the shelf, under the hat. He did it fast, the way you'd pull a splinter.
 
 Then he went back down and plugged his phone into the charger by the toaster, face-down, and left it there, and went to bed at ten with an old windup alarm clock he'd found in the junk drawer ticking on the nightstand like a small, stubborn heart.
 

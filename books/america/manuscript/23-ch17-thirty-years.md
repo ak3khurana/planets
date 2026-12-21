@@ -230,7 +230,7 @@ Wes knew the voice before he knew anything else. It came up through the floor an
 
 The man at the front was thinner than he should have been, gray and stooped through the shoulders. His face was lined deep around the eyes, the way a face gets from weather and worse. But when he turned to Calvin he smiled, wide and crooked, and there was no mistaking that smile in the world.
 
-"Two years ago I walked down those stairs," Dan said, "and this man was standing about where that urn is, and he looked at me like he knew exactly what I was. Turned out he did." A ripple of laughter went through the room. "The first week he told me, *You can't fix what you broke by hating yourself. You fix it one board at a time.* I've been nailing boards ever since. Some of them are even straight." He held up a bronze medallion. "I don't have thirty of anything, Calvin. But I know what one costs. So I know what thirty cost. Thank you for every one."
+"Two and a half years ago I walked down those stairs," Dan said, "and this man was standing about where that urn is, and he looked at me like he knew exactly what I was. Turned out he did." A ripple of laughter went through the room. "The first week he told me, *You can't fix what you broke by hating yourself. You fix it one board at a time.* I've been nailing boards ever since. Some of them are even straight." He held up a bronze medallion. "I don't have thirty of anything, Calvin. But I know what one costs. So I know what thirty cost. Thank you for every one."
 
 He pressed it into Calvin's hand. Calvin pulled him into the big, back-slapping hug of two men who don't hug, and the room applauded. Dan stepped back, wiping his eyes with the heel of his hand, turned toward his seat and looked out over the room.
 

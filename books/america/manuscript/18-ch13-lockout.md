@@ -24,7 +24,7 @@ Gary looked him over the way you'd look over a used truck with a suspicious odom
 
 "I said he shows up," said Calvin, without looking up. "Honest is your department."
 
-So that evening after supper Wes drove to the little brick house on Sixth Street with the heater on the passenger seat. The porch light came on as he pulled up to the curb. It was the black lantern he had hung in December on the dusk-to-dawn sensor, and it made a warm yellow circle on the steps and the snow. He felt something, seeing it, that he didn't have a name for.
+So that evening after supper Wes drove to the little brick house on Sixth Street with the heater on the passenger seat. The porch light was already burning when he pulled up to the curb. It was the black lantern he had hung in December on the dusk-to-dawn sensor, and it made a warm yellow circle on the steps and the snow. He felt something, seeing it, that he didn't have a name for.
 
 Leah opened the door in sweatpants and a Belpre High School hoodie, her hair down for once. She seemed to realize it as he noticed, and twisted it into a knot with a pencil.
 
@@ -334,6 +334,6 @@ In the end she tore a single sheet from the back of her notebook, the one with t
 
 *I read them. I don't know what I think yet. — H.*
 
-She folded it in thirds, addressed it to a man who lived above a laundromat in Parkersburg, West Virginia, walked it down to the lobby and dropped it through the brass mail slot before she could change her mind.
+She folded it in thirds, addressed it to the address he had written on the back of his last envelope, in Parkersburg, West Virginia, walked it down to the lobby and dropped it through the brass mail slot before she could change her mind.
 
 Then she went back upstairs and wrote the date in her notebook, under everything else. *January 27.* It looked like nothing at all.

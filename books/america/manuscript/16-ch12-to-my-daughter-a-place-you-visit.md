@@ -4,7 +4,7 @@
 
 Hannah,
 
-No letter has come back, and I didn't expect one. I'm writing anyway, about once a month, the way I said I would. If you're reading these, I figure you read them the way you'd read anything you didn't ask for: once fast, standing up, and once slow, later, when nobody's around.
+No letter has come back, and I didn't expect one. I've put my address on the back of this envelope, in case. I'm writing anyway, about once a month, the way I said I would. If you're reading these, I figure you read them the way you'd read anything you didn't ask for: once fast, standing up, and once slow, later, when nobody's around.
 
 This one is about your mother, which is a strange thing for me to write, since you know her and I don't anymore. But there's one thing I know that you might not.
 

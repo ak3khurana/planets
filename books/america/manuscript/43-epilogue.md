@@ -76,7 +76,7 @@ Up in the choir loft, Wes set Leah's old phone on a tripod, aimed it at the alta
 
 *She says she can see the altar*, Carol texted. *She says the flowers are too yellow.*
 
-Calvin and Lorraine Briggs had driven out, two days in the Buick, because nobody could talk Calvin onto an airplane. ("I don't trust a machine I can't rewire.") Lorraine wore a hat that made two Lutheran farm wives turn around in frank admiration. Across the aisle sat Henry and Ilse Hartwig, holding hands, the way they had sat in that church every Sunday for sixty-seven years. Leah came in with Priya and Dev and was soon, Wes saw, deep in conversation with Ilse about canning.
+Calvin and Lorraine Briggs had driven out, two days in Lorraine's Buick, because nobody could talk Calvin onto an airplane. ("I don't trust a machine I can't rewire.") Lorraine wore a hat that made two Lutheran farm wives turn around in frank admiration. Across the aisle sat Henry and Ilse Hartwig, holding hands, the way they had sat in that church every Sunday for sixty-seven years. Leah came in with Priya and Dev and was soon, Wes saw, deep in conversation with Ilse about canning.
 
 And in the narthex, in a rented charcoal suit, alone, stood Dan Mercer.
 
@@ -156,7 +156,7 @@ Diane felt her ex-husband's shoulder beside hers. She thought about Christmas Da
 
 "…for better, for worse…"
 
-Calvin Briggs, who did not believe in looking anywhere but straight ahead in church, found himself looking at the back of Wes Mercer's head, and remembering a boy with a bandaged hand in a gravel lot at twenty past six, apologizing without a single *but*.
+Calvin Briggs, who did not believe in looking anywhere but straight ahead in church, found himself looking at the back of Wes Mercer's head, and remembering a boy with a bandaged hand in the shop at twenty past six, apologizing without a single *but*.
 
 "…for richer, for poorer…"
 
@@ -172,7 +172,7 @@ Henry Hartwig, who was ninety, reached over and took his wife's hand without loo
 
 "…till death us do part, according to God's holy ordinance…"
 
-And Dan Mercer closed his eyes. He had promised *till death* once, in a church not so different from this one, and broken it with one phone call from a gas station outside Pensacola, and spent twenty years finding out what it costs to break a word like that, and who pays.
+And Dan Mercer closed his eyes. He had promised *till death* once, in a church not so different from this one, and broken it with one phone call from a gas station in Pensacola, and spent twenty years finding out what it costs to break a word like that, and who pays.
 
 "…and thereto I plight thee my troth."
 
@@ -186,7 +186,7 @@ When Pastor Lindquist said *You may kiss the bride*, Rook, shut in Caleb's truck
 
 The machine shed had been emptied, swept, and hosed out, and the combine was parked along the windbreak like a retired guest. The Hartwig cousins had strung lights from every rafter, so that when the sun went down the shed glowed in the dark fields like a lantern somebody had set on the ground. There was hotdish, and brisket, and a coffee urn the size of a water heater that the church women ran with military discipline. And there were two men by the iced-tea tub, one Black and one white, one nearly seventy and one nearly sixty, both sober, talking about grounding conductors as if nothing in the world could be more interesting.
 
-After the first dances, a country DJ from Yuma with a beard down to his belt buckle announced the dollar dance.
+After the first dances, and one slow turn around the floor by Henry and Ilse Hartwig that the whole shed clapped through, a country DJ from Yuma with a beard down to his belt buckle announced the dollar dance.
 
 Leah had never seen one. "They *pay* to dance with her?"
 
@@ -256,7 +256,7 @@ In October, on the Saturday of the first frost, at Fourth Street Methodist in Ma
 
 Pastor Ruth Ellison did the service. Gary Sutter walked his daughter up the aisle with his jaw set like a man carrying something precious across ice, and when he handed her over he held on to Wes's hand an extra second, looked at him hard, and nodded. Grandma Pat sat in the front row in a wheelchair, in her good blue cardigan, and was heard to say during the processional, "*Now* the flowers are right."
 
-Standing beside Wes, in the same charcoal suit, was his father.
+Standing beside Wes, in a charcoal suit he had bought this time instead of renting, was his father.
 
 Wes had asked him in August, down at the old brick levee at the bottom of Front Street, where they had gone one evening after work without either of them saying why. Dan's back didn't let him throw much anymore, so he had found the stones, turning them over in his scarred fingers for the flat ones, and handed them to his son. Wes threw one. It went skittering across the brown water toward West Virginia, and neither of them counted.
 

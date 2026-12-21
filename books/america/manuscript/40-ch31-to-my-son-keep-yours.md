@@ -12,7 +12,7 @@ So here's the last thing I've got to say about the vow. It's short.
 
 Till death. I broke it. Keep yours.
 
-I said those words at Fourth Street Methodist when I was twenty-four, with Gene Dunn in the front pew looking at me like a cable he didn't trust. *Till death us do part.* Death never got the chance. I parted us myself, on a Sunday afternoon, from a pay phone outside Pensacola with the trucks going by. I set it down by the side of the road and drove off.
+I said those words at Fourth Street Methodist when I was twenty-four, with Gene Dunn in the front pew looking at me like a cable he didn't trust. *Till death us do part.* Death never got the chance. I parted us myself, on a Sunday afternoon, from a pay phone outside a gas station in Pensacola with the trucks going by. I set it down by the side of the road and drove off.
 
 On a line crew there's a pole we call a dead-end. It sits at the end of a run, where the whole pull of the wire comes to rest. Every other pole just holds the line up. The dead-end holds it back. It's guyed to an anchor set deep in the ground, so that in an ice storm it won't come over. You can have the best poles in the county down the middle of the run, but if the dead-end lets go, every span comes down like a zipper.
 

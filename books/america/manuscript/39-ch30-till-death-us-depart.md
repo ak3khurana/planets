@@ -110,6 +110,6 @@ Expect findings. Every house has them. The goal isn't a flawless house. It's a s
 
 1. **Do the Inspection on yourself this week.** One page, in pencil. Don't rate any system Satisfactory that you haven't actually tested.
 2. **Start one repair before closing.** Pick the item you most hoped nobody would see. Make the appointment, close the account or have the conversation within seven days.
-3. **Ask a long marriage.** Find a couple who've been married forty years or more and ask them what nearly ended it and what kept it. Then mostly listen.
+3. **Walk a country cemetery.** Find a stone with two names and one blank date. Read both names out loud, and ask yourself what the one still living has kept that you haven't yet learned to keep.
 4. **If you're seriously courting, trade reports.** Do it with a third person in the room, someone who loves you both and won't flatter either of you.
 5. **Read the vow out loud, slowly, all the way through.** Stop at *till death us do part* and let it sit. Then ask whether you're becoming someone who could say it and keep it.

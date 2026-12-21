@@ -10,7 +10,7 @@ I hear you're still at Briggs. That's all I know.
 
 I want to tell you about your grandfather. I don't think anybody ever has.
 
-His name was Walter Mercer. Walt to everybody but the Army. He was drafted in 1967 and sent to Vietnam, and he came home before I was born, so I never met the man who went. I only knew the one who came back.
+His name was Walter Mercer. Walt to everybody but the Army. He was drafted in 1967 and sent to Vietnam when I was a baby, so I never knew the man who went. I only knew the one who came back.
 
 He worked the same shift at the same plant for twenty-nine years and never missed a day. He could fix anything with a motor in it. He paid off his house. He also kept a pint in the glove box, a case in the garage and a bottle in the cabinet over the refrigerator that my mother pretended not to see. He didn't fall down drunk. He just went somewhere every night, and the house stayed quiet so he could go.
 
