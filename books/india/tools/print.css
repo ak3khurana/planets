@@ -1,9 +1,9 @@
 @font-face { font-family: "Book"; src: local("EB Garamond"); }
 
-@page { size: 6in 9in; margin: 0.66in 0.66in 0.76in 0.66in; }
+@page { size: 6in 9in; margin: 0.64in 0.62in 0.74in 0.62in; }
 
 html { font-family: "EB Garamond", "Book", Georgia, serif; font-size: 10.5pt; color: #1b1b1b; }
-body { margin: 0; line-height: 1.3; text-rendering: optimizeLegibility; font-kerning: normal;
+body { margin: 0; line-height: 1.28; text-rendering: optimizeLegibility; font-kerning: normal;
        font-variant-ligatures: common-ligatures; hyphens: auto; -webkit-hyphens: auto; }
 
 p { margin: 0; text-align: justify; orphans: 2; widows: 2; }

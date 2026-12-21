@@ -13,7 +13,7 @@ The book is built on the Saptapadi, the seven steps of the Hindu wedding. Each o
 3. **To the Son** and **To the Daughter.** Two letters written in a parent's voice.
 4. **The Mirror.** Seven questions for the reader.
 
-An Introduction and Prologue open the book. An Epilogue, *A Word to Parents* and *Your First Step* close it. In total it runs to about 95,000 words, or 258 pages at 6 × 9 in.
+An Introduction and Prologue open the book. An Epilogue, *A Word to Parents* and *Your First Step* close it. In total it runs to about 95,000 words, or 249 pages at 6 × 9 in.
 
 - `india/manuscript/` holds the source chapters in Markdown, in reading order.
 - `india/BOOK-BIBLE.md` holds the canon: thesis, voice rules, characters, timeline and continuity notes.
