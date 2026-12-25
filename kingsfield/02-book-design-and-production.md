@@ -112,4 +112,4 @@ Every book is planned on this four-part grid before a single page is scripted.
 
 Scripts use the standard comic format: **PAGE → PANEL → description / CAPTION / DIALOGUE / SFX**.
 Every script page carries a margin note listing the ROOT, STEM, any Scripture quoted, and any Garden
-Fence flags. See `series/01-bhindi-tales/book-01-sample-script.md` for the model.
+Fence flags. See `series/01-bhindi-tales/book-01-script/` (the complete script for Book 1) for the model.
