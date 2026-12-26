@@ -92,6 +92,7 @@
     function finishTask(res = {}) {
       if (!alive || ctx.finished) return;
       ctx.finished = true;
+      if (SH.coach && ctx.step && ctx.step.task) SH.coach.fromTask(ctx.step.task, res);
       nextBtn.classList.add('glow');
       nextBtn.innerHTML = (stepsDone() ? 'Finish ' : 'Next ') + U.icon.next;
       const text = res.say || SH.voice.praise();
@@ -207,10 +208,11 @@
         <p class="crumb"><a href="#journey">The journey</a></p>
         <p class="lvnum">Level ${L.level}</p><h1>${esc(L.title)}</h1><p class="sub">${esc(L.subtitle || '')}</p>
         ${L.verse ? `<blockquote class="verse">${esc(L.verse.text)}<cite>${esc(L.verse.ref)}</cite></blockquote>` : ''}
-        <div class="lvprog"><div class="meter"><i style="width:${(done / L.lessons.length) * 100}%"></i></div><span>${done} of ${L.lessons.length} lessons</span></div>
+        <div class="lvprog"><div class="meter"><i style="width:${(done / L.lessons.length) * 100}%"></i></div><span>${done} of ${L.lessons.length} lessons</span>${done === L.lessons.length ? `<button class="btn gold" data-cert="${L.level}">${U.icon.star} Your certificate</button>` : ''}</div>
       </div></section>
       <section class="wrap prose levelintro">${L.intro || ''}</section>
       <section class="wrap"><h2>Lessons</h2><ol class="lessonlist">${L.lessons.map((l) => `<li class="${P.done[l.id] ? 'done' : ''}"><a href="#lesson-${esc(l.id)}"><span class="lid">${esc(l.id)}</span><span class="lt">${esc(l.title)}</span><span class="lm muted">${l.minutes || 10} min</span>${P.done[l.id] ? `<span class="tick">${U.icon.check}</span>` : ''}</a></li>`).join('')}</ol></section>`;
+    root.addEventListener('click', (e) => { const c = e.target.closest('[data-cert]'); if (c && SH.leader) SH.leader.certificate(c.dataset.cert); });
     return () => {};
   }
 

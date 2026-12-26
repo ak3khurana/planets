@@ -22,6 +22,11 @@
     [/^song-([a-z0-9-]+)$/, (r, m) => SH.studio.player(r, m[1])],
     [/^mysong$/, (r) => SH.studio.mySong(r)],
     [/^practice$/, (r) => SH.practice.hub(r)],
+    [/^coach$/, (r) => SH.coach.page(r)],
+    [/^sight$/, (r) => SH.sight.page(r)],
+    [/^technique$/, (r) => SH.technique.page(r)],
+    [/^leader$/, (r) => SH.leader.page(r)],
+    [/^placement$/, (r) => SH.leader.placement(r)],
     [/^(play|ear|reading|rhythm|scales|chords|taal|transpose|journal)$/, (r, m) => SH.practice[m[1]](r)],
     [/^book$/, (r) => book(r)],
     [/^options$/, (r) => options(r)],
@@ -44,16 +49,38 @@
     document.body.dataset.view = h.split('-')[0] || 'home';
     if (!/^lesson-/.test(h)) app.state.tab = null;
   }
-  const navOf = (h) => (/^(lesson|level|journey)/.test(h) ? 'journey' : /^(studio|song|mysong)/.test(h) ? 'studio' : /^(practice|play|ear|reading|rhythm|scales|chords|taal|transpose|journal)/.test(h) ? 'practice' : /^book/.test(h) ? 'book' : h ? '' : 'home');
+  const navOf = (h) => (/^(lesson|level|journey|placement)/.test(h) ? 'journey' : /^coach/.test(h) ? 'coach' : /^(studio|song|mysong)/.test(h) ? 'studio' : /^(practice|play|ear|reading|rhythm|scales|chords|taal|transpose|journal|sight|technique|leader)/.test(h) ? 'practice' : /^book/.test(h) ? 'book' : h ? '' : 'home');
 
   // ---------- home ----------
+  function easterDate(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(y, month - 1, day);
+  }
+  // the church year: which songs to suggest today
+  function churchSeason(d = new Date()) {
+    const y = d.getFullYear(), day = (x) => Math.round((x - new Date(y, 0, 1)) / 864e5);
+    const t = day(d), E = day(easterDate(y)), mo = d.getMonth(), dt = d.getDate();
+    if (mo === 11 && dt <= 24) return { id: 'advent', seasons: ['advent', 'christmas'], title: 'Advent and Christmas', ref: 'Luke 2:11', text: 'For unto you is born this day in the city of David a Saviour, which is Christ the Lord.' };
+    if ((mo === 11 && dt >= 25) || (mo === 0 && dt <= 6)) return { id: 'christmas', seasons: ['christmas'], title: 'Christmas', ref: 'Luke 2:11', text: 'For unto you is born this day in the city of David a Saviour, which is Christ the Lord.' };
+    if (t >= E - 46 && t < E) return { id: 'lent', seasons: ['lent', 'palm'], title: t >= E - 7 ? 'Holy Week' : 'Lent', ref: 'Isaiah 53:5', text: 'But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.' };
+    if (t >= E && t < E + 49) return { id: 'easter', seasons: ['easter'], title: 'Easter', ref: 'Matthew 28:6', text: 'He is not here: for he is risen, as he said. Come, see the place where the Lord lay.' };
+    if (t >= E + 49 && t < E + 56) return { id: 'pentecost', seasons: ['pentecost'], title: 'Pentecost', ref: 'Acts 2:4', text: 'And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance.' };
+    if ((mo === 8 && dt >= 15) || mo === 9 || mo === 10) return { id: 'harvest', seasons: ['harvest'], title: 'Harvest and thanksgiving', ref: 'Psalm 65:11', text: 'Thou crownest the year with thy goodness; and thy paths drop fatness.' };
+    return null;
+  }
+  app.churchSeason = churchSeason;
+
   function home(root) {
     const nx = U.nextLesson();
     const levels = U.levels();
     const doneN = Object.keys(P.done).length, total = U.allLessons().length;
-    const d = new Date();
-    const christmas = d.getMonth() === 11 && d.getDate() >= 1 || (d.getMonth() === 0 && d.getDate() <= 6);
-    const season = christmas ? U.allSongs().filter((s) => s.season === 'christmas') : [];
+    const cs = churchSeason();
+    const season = cs ? U.allSongs().filter((s) => cs.seasons.includes(s.season)).sort((a, b) => (a.level ?? 9) - (b.level ?? 9)) : [];
+    const [vref, vtext] = SH.coach ? SH.coach.verseOfDay() : ['Psalm 33:3', 'Sing unto him a new song; play skilfully with a loud noise.'];
+    const coachDone = ((P.coach && P.coach.sessions) || []).some((x) => x.d === U.today());
+    const tkey = SH.technique ? SH.technique.keyOfTheDay() : 'C';
     root.innerHTML = `
       <section class="hero">
         <div class="wrap herogrid">
@@ -63,20 +90,32 @@
             <blockquote class="verse">“Sing unto him a new song; play skilfully with a loud noise.”<cite>Psalm 33:3</cite></blockquote>
             <div class="row">
               ${nx ? `<a class="btn gold big" href="#lesson-${esc(nx.lesson.id)}">${U.icon.play} ${doneN ? 'Continue' : 'Begin'}: ${esc(nx.lesson.title)}</a>` : ''}
+              <a class="btn light" href="#coach">${U.icon.star} Daily coach</a>
               <a class="btn light" href="#studio">${U.icon.note} Hymns &amp; songs</a>
             </div>
+            ${doneN ? '' : '<p class="small"><a class="herolink" href="#placement">Already play a little? Find your level →</a></p>'}
             <p class="small herostat">${doneN} of ${total} lessons · ${P.talents} talents · ${U.streak()} day streak</p>
           </div>
         </div>
         <div class="wrap-wide herokb"><div class="kbh homekb"></div><p class="small kbcap">Try it: touch the keys, use your computer keyboard (A S D F G H J K), or plug in a MIDI keyboard.</p></div>
       </section>
-      ${season.length ? `<section class="wrap seasonal"><h2>Christmas carols</h2><p>Learn the songs of the season. “For unto you is born this day in the city of David a Saviour, which is Christ the Lord” (Luke 2:11).</p><div class="songrow">${season.map((s) => `<a class="songcard" href="#song-${esc(s.id)}"><b>${esc(s.title)}</b><span class="meta">Level ${s.level ?? '–'} · ${esc(T.pretty(s.key))} · ${esc(s.time)}</span></a>`).join('')}</div></section>` : ''}
+      <section class="wrap coachband">
+        <div class="cbtext">
+          <h2>Today’s practice</h2>
+          <blockquote class="verse">${esc(vtext)}<cite>${esc(vref)} (KJV)</cite></blockquote>
+          <p>${coachDone ? 'You have practised today — well done! Come back tomorrow, or practise again.' : 'Your coach has planned twenty minutes for you: a warm-up in the key of ' + esc(T.pretty(tkey.replace(/m$/, ' minor'))) + ', reading, ear training and a hymn to learn or review.'}</p>
+          <div class="row"><a class="btn primary big" href="#coach">${U.icon.play} ${coachDone ? 'Practise again' : 'Start today’s practice'}</a>${nx ? `<a class="btn" href="#lesson-${esc(nx.lesson.id)}">${U.icon.hand} Lesson ${esc(nx.lesson.id)}: ${esc(nx.lesson.title)}</a>` : ''}</div>
+        </div>
+        <div class="cbdash">${SH.coach ? SH.coach.dashboard() : ''}</div>
+      </section>
+      ${season.length ? `<section class="wrap seasonal"><h2>Songs for ${esc(cs.title)}</h2><p>“${esc(cs.text)}” (${esc(cs.ref)})</p><div class="songrow">${season.map((s) => `<a class="songcard" href="#song-${esc(s.id)}"><b>${esc(s.title)}</b><span class="meta">Level ${s.level ?? '–'} · ${esc(T.pretty(s.key))} · ${esc(s.time)}</span></a>`).join('')}</div></section>` : ''}
       <section class="wrap">
-        <h2>Today’s practice</h2>
+        <h2>Grow every skill</h2>
         <div class="today">
-          ${nx ? `<a class="tcard" href="#lesson-${esc(nx.lesson.id)}">${U.icon.hand}<b>Lesson ${esc(nx.lesson.id)}</b><span>${esc(nx.lesson.title)} · ${nx.lesson.minutes || 10} min</span></a>` : ''}
-          <a class="tcard" href="#reading">${U.icon.book}<b>Note reading</b><span>3 minutes against the clock</span></a>
-          <a class="tcard" href="#ear">${U.icon.ear}<b>Ear trainer</b><span>10 questions</span></a>
+          <a class="tcard" href="#sight">${U.icon.book}<b>Sight-reading</b><span>A brand-new piece at your grade</span></a>
+          <a class="tcard" href="#technique">${U.icon.hand}<b>Technique in all keys</b><span>Key of the day: ${esc(T.pretty(tkey.replace(/m$/, ' minor')))}</span></a>
+          <a class="tcard" href="#ear">${U.icon.ear}<b>Ear trainer</b><span>Intervals, chords, scale degrees</span></a>
+          <a class="tcard" href="#leader">${U.icon.heart}<b>Worship leader’s toolkit</b><span>Introductions, key changes, endings</span></a>
           <a class="tcard" href="#${favSong()}">${U.icon.note}<b>Play a hymn</b><span>Learn mode, hands separately</span></a>
         </div>
       </section>
@@ -96,11 +135,12 @@
   const favSong = () => { const ids = Object.keys(P.songs); return 'song-' + (ids.length ? ids[ids.length - 1] : 'joyful-joyful'); };
   function levelRow(L) {
     const n = L.lessons.length, done = L.lessons.filter((l) => P.done[l.id]).length;
-    return `<li class="${done === n ? 'done' : done ? 'part' : ''}"><a href="#level-${L.level}"><span class="ln">${L.level}</span><span class="lt"><b>${esc(L.title)}</b><small>${esc(L.subtitle || '')}</small></span><span class="lp"><span class="meter"><i style="width:${(done / n) * 100}%"></i></span><small>${done}/${n}</small></span></a></li>`;
+    return `<li class="${done === n ? 'done' : done ? 'part' : ''}"><a href="#level-${L.level}"><span class="ln">${L.level}</span><span class="lt"><b>${esc(L.title)}</b><small>${esc(L.subtitle || '')}</small></span><span class="lp"><span class="meter"><i style="width:${(done / n) * 100}%"></i></span><small>${done === n ? U.icon.star + ' ' : ''}${done}/${n}</small></span></a></li>`;
   }
 
   function journey(root) {
-    root.innerHTML = `<section class="band"><div class="wrap"><h1>The journey</h1><p class="sub">From “where is middle C?” to playing hymns in four parts, accompanying a congregation, playing Indian worship music, and improvising. Go in order; every level builds on the one before.</p></div></section>
+    root.innerHTML = `<section class="band"><div class="wrap"><h1>The journey</h1><p class="sub">From “where is middle C?” to playing hymns in four parts, accompanying a congregation, playing Indian worship music, and improvising. Go in order; every level builds on the one before. Finish a level to receive its certificate.</p>
+        <div class="row"><a class="btn light" href="#placement">Already play? Find your level</a><a class="btn light" href="#book">${U.icon.book} Read the whole book</a></div></div></section>
       <section class="wrap"><ol class="journey big">${U.levels().map(levelRow).join('')}</ol></section>`;
     return () => {};
   }

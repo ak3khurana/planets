@@ -120,7 +120,7 @@ label.full{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin
 .journey .lt small{color:var(--muted);font-size:14px}
 .journey .lp{display:flex;flex-direction:column;gap:3px;align-items:flex-end;font-size:13px;color:var(--muted)}
 @media(max-width:520px){.journey a{grid-template-columns:44px minmax(0,1fr)}.journey .lp{display:none}}
-.meter{height:8px;background:var(--line);border-radius:5px;overflow:hidden;width:100%}
+.meter{display:block;height:8px;background:var(--line);border-radius:5px;overflow:hidden;width:100%}
 .meter i{display:block;height:100%;background:var(--gold);border-radius:5px;transition:width .3s}
 .levelhero{background:light-dark(#7d1d2f,#2a1219);color:#fff;padding:24px 0}
 .levelhero a{color:#f6e7c8}
@@ -257,8 +257,8 @@ body.sustain .keys{box-shadow:0 3px 0 var(--gold)}
 .readcard{background:#fff;border-radius:14px;border:1px solid var(--line);padding:4px;color:#1b1418}
 .readcard svg{display:block;max-width:100%;height:auto}
 .letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:400px}
-.lt{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px var(--serif);cursor:pointer}
-.lt:hover{border-color:var(--wine)}
+.letters .lt{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px var(--serif);cursor:pointer}
+.letters .lt:hover{border-color:var(--wine)}
 @media(max-width:560px){.readwrap{grid-template-columns:1fr}}
 .rline{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:12px 0;padding:12px;border-radius:12px;background:var(--soft)}
 .rn{display:flex;flex-direction:column;align-items:center;font:34px 'Noto Music',serif;min-width:34px;line-height:1.1;border-radius:8px;padding:2px 4px}
@@ -421,3 +421,101 @@ body[data-view=lesson] .caption{display:none}
 .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(20,10,14,.5);padding:16px}
 .modal .card{max-width:480px;width:100%;padding:20px;border-radius:16px;background:var(--bg);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .modal h2{margin-top:0}
+
+/* ===== Daily coach, dashboard ===== */
+.coachband{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}
+.coachband h2{margin-top:.6em}
+.coachband .verse{font-family:var(--serif);font-size:19px;border-left:3px solid var(--gold);margin:6px 0 10px;padding:.1em 0 .1em 14px}
+.coachband .verse cite,.devot cite{display:block;font:14px var(--sans);color:var(--muted);font-style:normal;margin-top:4px}
+@media(max-width:860px){.coachband{grid-template-columns:1fr}}
+.dash{display:grid;gap:14px}
+.dstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dstats div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.dstats b{display:block;font:700 24px var(--serif);color:var(--wine)}
+.dstats b small{font-size:14px;color:var(--muted);font-weight:500}
+.dstats span{font-size:12px;color:var(--muted)}
+@media(max-width:560px){.dstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.skillbars{display:grid;gap:10px}
+.skill .skillt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.skill small{display:block;margin-top:2px}
+.rank{font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.rank.r2,.rank.r3{color:var(--rh);border-color:color-mix(in srgb,var(--rh) 40%,transparent)}
+.rank.r4,.rank.r5{color:var(--wine);border-color:color-mix(in srgb,var(--wine) 40%,transparent)}
+.rank.r6{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.coachstart{align-items:center;gap:12px}
+.planlist{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:pl}
+.planlist li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.planlist li .ic{grid-row:span 2;width:24px;height:24px;color:var(--wine);margin-top:2px}
+.coachsteps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.coachsteps span{font-size:13px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+.coachsteps span.cur{border-color:var(--wine);color:var(--wine);font-weight:700}
+.coachsteps span.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.coachrun .lessonhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.coachrun .lessonhead .teacher{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--muted)}
+.coachrun .lessonhead .bubble{min-height:60px}
+.coachtask{margin-bottom:12px}
+.devot blockquote{font-family:var(--serif);font-size:21px;margin:4px 0 10px;padding-left:14px;border-left:3px solid var(--gold)}
+.devot .prayer{font-style:italic;color:var(--muted)}
+
+/* ===== Sight-reading ===== */
+.sightctl{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.sightctl select{min-height:40px}
+.sighthead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:4px 0 8px}
+.gradechip{font-weight:700;color:var(--wine);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:3px 12px}
+.study{background:var(--soft);border-radius:12px;padding:8px 14px;margin-bottom:10px;border-left:4px solid var(--gold)}
+.study h4{margin:2px 0 4px;font-size:15px}
+.study ul{margin:0;padding-left:18px;columns:2 280px;column-gap:24px;font-size:14px}
+.sightsheet{max-height:none}
+.sightbtns{margin:10px 0}
+.sightresult:empty{display:none}
+.sightresult{font-size:17px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.sightresult b{font:700 22px var(--serif);color:var(--wine);margin-right:4px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin:24px auto 40px}
+.spark{display:flex;align-items:flex-end;gap:3px;height:80px;padding:6px;background:var(--soft);border-radius:10px}
+.spark i{flex:1;max-width:16px;border-radius:3px 3px 0 0;background:var(--line)}
+.spark i.ok{background:var(--ok)}.spark i.mid{background:var(--gold)}.spark i.low{background:var(--bad)}
+
+/* ===== Technique grid ===== */
+.techtop{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.techgrid{overflow-x:auto;margin:6px 0 14px}
+.tgridtbl{border-collapse:separate;border-spacing:3px;font-size:14px;min-width:620px;width:100%}
+.tgridtbl th{font-weight:600;color:var(--muted);text-align:center;padding:2px 4px}
+.tgridtbl thead tr:first-child th{color:var(--ink)}
+.tgridtbl tr.sub th{font-size:11px;font-weight:500}
+.tgridtbl tbody th{text-align:left;color:var(--ink);font-family:var(--serif);font-size:16px;white-space:nowrap}
+.tgridtbl td{text-align:center}
+.tgridtbl td .meter{min-width:60px;display:inline-block;vertical-align:middle}
+.tcell{width:100%;min-width:38px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px var(--sans);cursor:pointer}
+.tcell:hover{border-color:var(--wine)}
+.tcell.tried{background:color-mix(in srgb,var(--rh) 12%,var(--card))}
+.tcell.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.techrun{margin:6px auto 10px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.techhead h2{margin:.2em 0}
+
+/* ===== Worship leader toolkit ===== */
+.tools2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.toolcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.toolcard h2{margin-top:.1em}
+.toolcard label{display:inline-flex;gap:6px;align-items:center}
+.toolcard select{min-height:40px;max-width:100%}
+.toolcard .row{flex-wrap:wrap;gap:8px 12px;align-items:center}
+.chordrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.cchip{display:inline-flex;flex-direction:column;align-items:center;min-width:52px;padding:6px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.cchip b{font:700 18px var(--serif)}
+.cchip small{font-size:11px;color:var(--muted)}
+.chordrow .arrow{color:var(--muted)}
+.endrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.endrow .chordrow{margin:4px 0}
+.leadrun{margin:10px auto}
+
+/* ===== Certificates and placement ===== */
+.certwrap{display:grid;gap:10px}
+.certwrap input{min-height:40px;font-size:16px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.certprev svg{width:100%;height:auto;border-radius:8px;box-shadow:0 2px 10px rgb(0 0 0 / .12)}
+.modal .card:has(.certwrap){max-width:760px;width:96vw}
+.lvprog .btn{margin-left:10px}
+.pstage{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:12px}
+.pstage h2{margin-top:.2em}
+.herolink{color:#fff;opacity:.9}
+.songcount{margin:6px 0}
+.songinfo .verse.small{font-size:17px}

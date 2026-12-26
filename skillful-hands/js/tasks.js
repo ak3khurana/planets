@@ -104,17 +104,18 @@
     const reps = opts.reps || 1;
     const hand = opts.hand || 'R';
     let i = 0, rep = 0, errors = 0, held = new Set();
+    const times = [];
     const total = seq.length * reps;
-    ctx.host.innerHTML = `<p class="ask">${esc(opts.prompt || 'Play the glowing keys in order.')}${reps > 1 ? ` <span class="muted">${reps} times</span>` : ''}</p><div class="seqline">${seq.map((e, k) => `<span data-k="${k}">${e.midis.map(pcName).join('')}${e.finger ? `<sub>${e.finger}</sub>` : ''}</span>`).join('')}</div><div class="meter"><i style="width:0%"></i></div>`;
+    ctx.host.innerHTML = `<p class="ask">${esc(opts.prompt || 'Play the glowing keys in order.')}${reps > 1 ? ` <span class="muted">${reps} times</span>` : ''}</p><div class="seqline">${seq.map((e, k) => `<span data-k="${k}">${e.label ? esc(e.label) : e.midis.map(pcName).join('')}${e.finger && !e.label ? `<sub>${e.finger}</sub>` : ''}</span>`).join('')}</div><div class="meter"><i style="width:0%"></i></div>`;
     const spans = [...ctx.host.querySelectorAll('.seqline span')];
     const meter = ctx.host.querySelector('.meter i');
     const showNext = () => {
       const e = seq[i], nx = seq[i + 1];
-      const list = e.midis.map((m, j) => ({ midi: m, finger: j === 0 ? e.finger : null, hand, cls: 'next' }));
-      if (nx && !opts.noPreview) nx.midis.forEach((m) => { if (!e.midis.includes(m)) list.push({ midi: m, hand, cls: 'later' }); });
+      const list = e.midis.map((m, j) => ({ midi: m, finger: e.fingersArr ? e.fingersArr[j] : j === 0 ? e.finger : null, hand: e.hands ? e.hands[j] : hand, cls: 'next' }));
+      if (nx && !opts.noPreview) nx.midis.forEach((m, j) => { if (!e.midis.includes(m)) list.push({ midi: m, hand: nx.hands ? nx.hands[j] : hand, cls: 'later' }); });
       if (!opts.hidden) ctx.kb.show(list, { center: true });
       else ctx.kb.clear();
-      if (!opts.hidden && e.finger && e.midis.length === 1) ctx.kb.ghost(SH.fingering.handPosition(e.midis[0], e.finger, hand), hand);
+      if (!opts.hidden && e.finger && e.midis.length === 1 && !e.hands) ctx.kb.ghost(SH.fingering.handPosition(e.midis[0], e.finger, hand), hand);
       spans.forEach((s, k) => s.classList.toggle('cur', k === i));
     };
     showNext();
@@ -125,11 +126,12 @@
           held.add(m);
           if (e.midis.every((x) => held.has(x) || SH.input.held.has(x))) {
             spans[i].classList.add('ok'); held = new Set();
+            times.push(performance.now());
             i++;
             meter.style.width = ((rep * seq.length + i) / total) * 100 + '%';
             if (i >= seq.length) {
               rep++; i = 0;
-              if (rep >= reps) { off(); ctx.kb.clear(); ctx.done({ ok: true, errors }); return; }
+              if (rep >= reps) { off(); ctx.kb.clear(); ctx.done({ ok: true, errors, times, notes: total, score: total / (total + errors) }); return; }
               spans.forEach((s) => s.classList.remove('ok'));
               ctx.hint(`Good. Again — ${reps - rep} more.`);
             }
@@ -144,6 +146,7 @@
     });
     return { destroy: () => { off(); ctx.kb.clearGhost(); }, reveal: () => { opts.hidden = false; showNext(); } };
   }
+  R.seqraw = (task, ctx) => runSequence(task.seq, ctx, { reps: task.reps || 1, hand: task.hand || 'R', prompt: task.prompt });
   R.sequence = (task, ctx) => runSequence(seqOf(task.notes, task.fingers), ctx, { reps: task.reps || 1, hand: task.hand || 'R' });
 
   // ---------- scale ----------
@@ -511,7 +514,7 @@
 
   // ---------- song (wait mode) ----------
   R.song = (task, ctx) => {
-    const song = U.song(task.id);
+    const song = task.song || U.song(task.id);
     if (!song) { ctx.host.innerHTML = '<p>Song not found.</p>'; ctx.done({ ok: true }); return { destroy() {} }; }
     const hands = task.hand === 'both' ? ['R', 'L'] : [task.hand || 'R'];
     const parsed = SH.song.parse(song, { acc: song.parts || song.lh ? 0 : (task.acc ?? 0) });
@@ -552,7 +555,7 @@
       const g = new Map();
       this.mine.forEach((n) => { const k = n.t.toFixed(4); if (!g.has(k)) g.set(k, { t: n.t, notes: [] }); g.get(k).notes.push(n); });
       this.groups = [...g.values()].sort((a, b) => a.t - b.t);
-      this.errors = 0; this.idx = 0; this.pos = this.o.from; this.target = this.o.from; this.got = new Set();
+      this.errors = 0; this.clean = 0; this.groupErr = 0; this.idx = 0; this.pos = this.o.from; this.target = this.o.from; this.got = new Set();
       this.otherIdx = 0; this.raf = 0;
     }
     spq() { return 60 / (this.o.tempo * this.p.meter.pulse); }
@@ -577,11 +580,12 @@
       if (this.o.kb) { this.o.kb.clear(); this.o.kb.clearGhost(); this.o.kb.host.classList.remove('rolling'); }
       if (this.o.roll) this.o.roll.follow(null);
     }
-    moveTo(t) { this.moveFrom = this.pos; this.target = t; this.moveStart = performance.now(); this.moveDur = Math.max(0.05, (t - this.pos) * this.spq()) * 1000; this.show(); }
+    moveTo(t) { this.moveFrom = this.pos; this.target = t; this.moveStart = performance.now(); this.moveDur = Math.max(0.05, (t - this.pos) * this.spq()) * 1000; if (this.idx >= this.groups.length) this.moveDur = Math.min(this.moveDur, 1400); this.show(); }
     show() {
       const kb = this.o.kb; if (!kb) return;
       const grp = this.groups[this.idx], nx = this.groups[this.idx + 1];
       if (!grp) { kb.clear(); return; }
+      if (this.o.hideTargets && !this.revealed) { kb.clearGhost(); kb.show(grp.notes.filter((n) => this.got.has(n.midi)).map((n) => ({ midi: n.midi, hand: n.hand, cls: 'target' })), { center: false }); return; }
       const list = grp.notes.map((n) => ({ midi: n.midi, finger: n.finger, hand: n.hand, cls: this.got.has(n.midi) ? 'target' : 'next' }));
       if (nx) nx.notes.forEach((n) => { if (!grp.notes.some((x) => x.midi === n.midi)) list.push({ midi: n.midi, hand: n.hand, cls: 'later' }); });
       kb.show(list, { center: true });
@@ -613,7 +617,7 @@
       if (this.idx >= this.groups.length && this.pos >= this.target - 1e-6 && !this.finished) {
         this.finished = true; this.playOthers(this.pos, this.o.to, true);
         cancelAnimationFrame(this.raf);
-        setTimeout(() => { this.stop(); if (this.o.onDone) this.o.onDone({ errors: this.errors, notes: this.mine.length }); }, 400);
+        setTimeout(() => { this.stop(); if (this.o.onDone) this.o.onDone({ errors: this.errors, notes: this.mine.length, groups: this.groups.length, clean: this.clean, accuracy: this.groups.length ? this.clean / this.groups.length : 1 }); }, 400);
       }
     }
     press(m) {
@@ -626,12 +630,14 @@
           this.pos = Math.max(this.pos, grp.t);
           this.playOthers(grp.t - 1e-4, grp.t, true);
           if (this.o.roll) grp.notes.forEach((n) => this.rollNotes.forEach((r) => { if (r === n) this.o.roll.hit.add(r); }));
-          this.got = new Set(); this.idx++;
+          if (!this.groupErr) this.clean++;
+          this.got = new Set(); this.idx++; this.groupErr = 0; this.revealed = false;
           const nt = this.groups[this.idx] ? this.groups[this.idx].t : this.o.to;
           this.moveTo(nt);
         } else this.show();
       } else {
-        this.errors++; if (this.o.kb) this.o.kb.flash(m, 'bad');
+        this.errors++; this.groupErr = (this.groupErr || 0) + 1; if (this.o.kb) this.o.kb.flash(m, 'bad');
+        if (this.o.hideTargets && this.groupErr >= (this.o.revealAfter || 2) && !this.revealed) { this.revealed = true; this.show(); }
         if (this.o.onWrong) this.o.onWrong(m, want);
       }
     }

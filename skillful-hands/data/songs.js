@@ -40,10 +40,10 @@
   S.push({
     id: 'still-waters', title: 'Still Waters (Psalm 23)', lang: 'en', category: 'scripture', level: 5, key: 'C', time: '4/4', tempo: 72,
     credits: 'Words: Psalm 23:1–2 (KJV). Music: original for Skillful Hands.', origin: 'original',
-    notes: 'Sing the melody with a smooth legato — connect every note. The left hand holds whole-note chords: C (C–E–G), F (C–F–A) and G (B–D–G). Only one or two fingers move between chords.',
+    notes: 'Sing the melody with a smooth legato — connect every note. The left hand holds close chords that barely move: C (C–E–G), F (C–F–A), G (B–D–G), G7 (B–D–F) and A minor (C–E–A). Keep the thumb or little finger on its key whenever the next chord shares that note.',
     rh: 'E4q | G4q G4q A4q G4q | E4h. E4q | D4q E4q F4h | Rq E4q F4q G4q | A4q A4q G4q E4q | F4q E4q D4q C4q | Rq E4q F4q G4q | A4h Rq G4q | A4q G4q E4q D4q | C4h.',
-    lh: 'Rq | [C3E3G3]w | [C3E3G3]w | [B2D3G3]w | [C3E3G3]w | [C3F3A3]h [C3E3G3]h | [C3F3A3]h [B2D3G3]q [C3E3G3]q | [C3E3G3]w | [C3F3A3]h [C3E3G3]h | [C3F3A3]q [C3E3G3]q [B2D3G3]h | [C3E3G3]h.',
-    chords: 'N | C | C | G | C | F C | F G:1 C:1 | C | F C | F:1 C:1 G:2 | C',
+    lh: 'Rq | [C3E3G3]h [C3F3A3]q [C3E3G3]q | [C3E3G3]w | [B2D3G3]h [B2D3F3]h | [C3E3G3]h [B2D3F3]q [C3E3G3]q | [C3F3A3]h [C3E3G3]h | [C3F3A3]h [B2D3G3]q [C3E3G3]q | [C3E3G3]h [B2D3F3]q [C3E3G3]q | [C3F3A3]h [C3E3G3]h | [C3F3A3]q [C3E3G3]q [C3E3A3]q [B2D3G3]q | [C3E3G3]h.',
+    chords: 'N | C:2 F:1 C:1 | C | G:2 G7:2 | C:2 G7:1 C:1 | F C | F G:1 C:1 | C:2 G7:1 C:1 | F C | F:1 C:1 Am:1 G:1 | C',
     verses: ['The Lord is my Shep-herd, I shall not want; He mak-eth me to lie down in green pas-tures: He lead-eth me be-side the still wa-ters.']
   });
   S.push({
@@ -136,7 +136,7 @@
     native: 'यीशु मेरा चरवाहा, यीशु मेरा चरवाहा। यहोवा मेरा चरवाहा है, मुझे कुछ घटी न होगी। हल्लेलूय्याह, हल्लेलूय्याह! यीशु मेरा चरवाहा, यीशु मेरा चरवाहा।',
     notes: 'Sa = C (Safed 1). Raag Yaman uses tivra Ma — F sharp — instead of F. Its signature ending is Ni (low B) – Re – Sa. Two bars make one cycle of Keherwa: dha ge na ti | na ka dhi na. The left hand holds a drone of Sa and Pa (C and G), like a harmonium.',
     rh: 'G4q G4q F#4q G4q | A4q G4q E4h | E4q F#4q E4q D4q | B3q D4q C4h | G4q A4q B4q C5q | C5e B4e A4q G4q A4q | G4q F#4q G4q A4q | G4q E4q D4q C4q | C5q B4q A4q G4q | F#4q E4q D4q C4q | G4q G4q F#4q G4q | A4q G4q E4h | E4q F#4q E4q D4q | B3q D4q C4h',
-    chords: 'C | Am C | D G | G C | Em Am | Am G | G D | Em:1 C:1 G:1 C:1 | Am Em | D:2 G:1 C:1 | C | Am C | D G | G C',
+    chords: 'C:2 D:1 C:1 | Am C | Em:3 D:1 | G C | C:2 G:2 | Am G | G:2 C:2 | Em:1 C:1 G:1 C:1 | Am:2 D:2 | D:2 G:1 C:1 | C:2 D:1 C:1 | Am C | Em:3 D:1 | G C',
     verses: ['Ye-shu me-ra char-wa-ha, Ye-shu me-ra char-wa-ha. Ya-ho-wa me-ra char-wa-ha hai, mu-jhe kuchh gha-ti na ho-gi. Hal-le-lu-jah, Hal-le-lu-jah! Ye-shu me-ra char-wa-ha, Ye-shu me-ra char-wa-ha.']
   });
   S.push({

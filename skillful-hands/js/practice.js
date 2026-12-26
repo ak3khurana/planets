@@ -6,6 +6,10 @@
   const esc = U.esc;
 
   const TRAINERS = [
+    { id: 'coach', t: 'Daily coach', d: 'Today’s personal practice plan: technique, reading, ear and a hymn to review.', ic: 'star' },
+    { id: 'sight', t: 'Sight-reading', d: 'A brand-new piece every time, in ten grades from five notes to four-part hymns.', ic: 'book' },
+    { id: 'technique', t: 'Technique in all keys', d: 'Scales, arpeggios, inversions and cadences in 24 keys, with an evenness meter.', ic: 'hand' },
+    { id: 'leader', t: 'Worship leader’s toolkit', d: 'Change key, introduce a hymn, end well, link two hymns, play under prayer.', ic: 'heart' },
     { id: 'play', t: 'Free play', d: 'All 61 keys, any sound, sustain pedal, metronome and a recorder.', ic: 'note' },
     { id: 'ear', t: 'Ear trainer', d: 'High or low, steps and skips, intervals, chords, scale degrees.', ic: 'ear' },
     { id: 'reading', t: 'Note reading', d: 'Treble, bass and grand staff: landmarks to ledger lines, against the clock.', ic: 'book' },
@@ -39,7 +43,7 @@
     area.innerHTML = '';
     const host = document.createElement('div'); host.className = 'taskin'; area.appendChild(host);
     let ready; const pr = new Promise((r) => (ready = r));
-    const ctx = { host, kb, say: (t) => SH.voice.say(t), hint: (t) => { U.toast(t); }, done: (r) => { if (ctx.fin) return; ctx.fin = true; const s = r.say || SH.voice.praise(); SH.voice.say(s); U.addTalents(r.ok ? 3 : 1); host.insertAdjacentHTML('beforeend', `<div class="result"><b>${esc(s)}</b><button class="btn primary" data-a="again">${U.icon.again} Again</button></div>`); if (onDone) onDone(r); }, ready: pr, uid: Date.now(), step: {} };
+    const ctx = { host, kb, say: (t) => SH.voice.say(t), hint: (t) => { U.toast(t); }, done: (r) => { if (ctx.fin) return; ctx.fin = true; if (SH.coach) SH.coach.fromTask(task, r); const s = r.say || SH.voice.praise(); SH.voice.say(s); U.addTalents(r.ok ? 3 : 1); host.insertAdjacentHTML('beforeend', `<div class="result"><b>${esc(s)}</b><button class="btn primary" data-a="again">${U.icon.again} Again</button></div>`); if (onDone) onDone(r); }, ready: pr, uid: Date.now(), step: {} };
     const run = SH.tasks.run(task, ctx);
     ready();
     return run;

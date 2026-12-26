@@ -6,11 +6,12 @@
   const U = SH.ui, T = SH.T, P = SH.progress, A = SH.audio;
   const esc = U.esc;
   const LANG = { en: 'English', hi: 'Hindi', te: 'Telugu', kn: 'Kannada', pa: 'Punjabi', de: 'German' };
-  const CAT = { kids: 'First songs', exercise: 'Exercises', scripture: 'Scripture songs', hymn: 'Hymns', carol: 'Carols', satb: 'Four-part chorales', indian: 'Indian worship', mine: 'My songs' };
+  const CAT = { hymn: 'Great hymns', gospel: 'Gospel songs', spiritual: 'Spirituals', carol: 'Carols', psalm: 'Psalms', classic: 'Sacred classics', satb: 'Four-part chorales', indian: 'Indian worship', kids: 'First songs', scripture: 'Scripture songs', exercise: 'Exercises', mine: 'My songs' };
+  const SEASON = { advent: 'Advent', christmas: 'Christmas', lent: 'Lent & Passion', palm: 'Palm Sunday', easter: 'Easter', pentecost: 'Pentecost', harvest: 'Harvest & thanksgiving' };
 
   // ---------- library ----------
   function library(root, state = {}) {
-    const f = Object.assign({ q: '', cat: '', lang: '' }, state);
+    const f = Object.assign({ q: '', cat: '', lang: '', season: '' }, state);
     root.innerHTML = `<section class="band"><div class="wrap">
         <h1>Hymns &amp; songs</h1>
         <p class="sub">Every song teaches with fingers, falling notes and sheet music. Choose how much to play: right hand, left hand or both, from one finger up to full four-part harmony.</p>
@@ -19,8 +20,10 @@
         <div class="filters">
           <input type="search" id="songq" placeholder="Search title, tune or language" value="${esc(f.q)}" aria-label="Search songs">
           <div class="chips" data-k="cat"><button data-v="">All</button>${Object.entries(CAT).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join('')}</div>
+          <div class="chips" data-k="season"><button data-v="">Any season</button>${Object.entries(SEASON).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join('')}</div>
           <div class="chips" data-k="lang"><button data-v="">Every language</button>${['en', 'hi', 'te', 'kn', 'pa'].map((k) => `<button data-v="${k}">${LANG[k]}</button>`).join('')}</div>
         </div>
+        <p class="muted small songcount"></p>
         <div class="songgrid"></div>
         <div class="addown"><h2>Add a song from your own hymnbook</h2><p>Type the melody in letters (C D E…) or sargam (S R G m P D N), the way many Indian hymnbooks print it, and the app will finger it, harmonise it and teach it to you.</p><a class="btn primary" href="#mysong">Add your own song</a></div>
       </section>`;
@@ -29,14 +32,16 @@
       root.querySelectorAll('.chips').forEach((c) => c.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === f[c.dataset.k])));
       const q = f.q.toLowerCase();
       const list = U.allSongs().filter((s) => (!f.cat || (s.category || 'mine') === f.cat || (f.cat === 'carol' && s.season === 'christmas')) && (!f.lang || s.lang === f.lang)
-        && (!q || [s.title, s.titleNative, s.tune, LANG[s.lang], s.category].join(' ').toLowerCase().includes(q)))
+        && (!f.season || s.season === f.season || (f.season === 'lent' && s.season === 'palm'))
+        && (!q || [s.title, s.titleNative, s.tune, LANG[s.lang], s.category, s.credits, s.story].join(' ').toLowerCase().includes(q)))
         .sort((a, b) => (a.level ?? 9) - (b.level ?? 9));
       grid.innerHTML = list.map((s) => `<a class="songcard" href="#song-${esc(s.id)}">
           <span class="lvl">Level ${s.level ?? '–'}</span>
           <b>${esc(s.title)}</b>${s.titleNative && s.titleNative !== s.title ? `<span class="native" lang="${esc(s.lang)}">${esc(s.titleNative)}</span>` : ''}
-          <span class="meta">${esc(LANG[s.lang] || '')} · ${esc(T.pretty(s.key))} · ${esc(s.time)}${s.parts ? ' · SATB' : ''}${s.raga ? ' · Raag ' + esc(s.raga) : ''}</span>
+          <span class="meta">${esc(CAT[s.category] || '')} · ${esc(T.pretty(s.key))} · ${esc(s.time)}${s.lang !== 'en' ? ' · ' + esc(LANG[s.lang] || '') : ''}${s.parts ? ' · SATB' : ''}${s.raga ? ' · Raag ' + esc(s.raga) : ''}</span>
           ${P.songs[s.id] ? `<span class="best">${U.icon.star} ${P.songs[s.id].best || 0}%</span>` : ''}
         </a>`).join('') || '<p class="muted">No songs match.</p>';
+      root.querySelector('.songcount').textContent = `${list.length} song${list.length === 1 ? '' : 's'}`;
       SH.app.remember({ lib: f });
     };
     root.addEventListener('click', (e) => { const b = e.target.closest('.chips button'); if (!b) return; f[b.closest('.chips').dataset.k] = b.dataset.v; render(); });
@@ -89,7 +94,10 @@
         <div class="cols">
           <div>
             <h2>About this song</h2>
-            ${song.notes ? `<p>${esc(song.notes)}</p>` : ''}
+            ${song.scripture ? `<blockquote class="verse small">${esc(song.scripture.text)}<cite>${esc(song.scripture.ref)}</cite></blockquote>` : ''}
+            ${song.notes ? `<p><b>At the keyboard:</b> ${esc(song.notes)}</p>` : ''}
+            ${song.story ? `<p><b>The story:</b> ${esc(song.story)}</p>` : ''}
+            ${song.tune ? `<p class="muted small">Tune: ${esc(song.tune)}</p>` : ''}
             ${song.meaning ? `<p><b>Meaning:</b> ${esc(song.meaning)}</p>` : ''}
             ${song.raga ? ragaBox(song.raga) : ''}
             <p class="muted small">${esc(song.credits || '')}</p>
@@ -194,7 +202,7 @@
           onDone: (r) => {
             const acc = Math.round(100 * r.notes / Math.max(1, r.notes + r.errors));
             $('.score').textContent = `${r.notes} notes · ${r.errors} slips · ${acc}%`;
-            record(acc); wp = null; $('[data-a="play"]').innerHTML = U.icon.play + ' Play';
+            record(acc, true); wp = null; $('[data-a="play"]').innerHTML = U.icon.play + ' Play';
             if (prefs.loopOn) setTimeout(() => alive && play(), 900);
             else SH.voice.say(r.errors === 0 ? 'Perfect! Not one slip.' : `Well done. ${r.errors} slips. Try once more.`);
           } });
@@ -237,9 +245,10 @@
       record(acc);
       SH.voice.say(acc >= 90 ? 'Excellent! Ready for a faster tempo.' : acc >= 70 ? 'Good. Loop the hard bars and play it again.' : 'Slow the tempo down, and use Learn mode for the hard parts.');
     }
-    function record(acc) {
+    function record(acc, learnMode) {
       const s = P.songs[id] = P.songs[id] || {};
-      s.plays = (s.plays || 0) + 1; s.best = Math.max(s.best || 0, acc); s.last = U.today();
+      s.plays = (s.plays || 0) + 1; s.best = Math.max(s.best || 0, learnMode ? Math.min(acc, 79) : acc); s.last = U.today();
+      if (SH.coach) { if (learnMode) SH.coach.skill('repertoire', acc / 100, 3); else SH.coach.reviewSong(id, acc / 100); }
       U.saveProgress(); U.addTalents(acc >= 90 ? 5 : 2, 'song practised');
     }
 
