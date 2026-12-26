@@ -318,6 +318,41 @@
       return { roman: roman[i], symbol: sp + qual[i], degree: i + 1 };
     });
   }
+  // Roman-numeral analysis of a chord symbol in a key: ('G','D7') → 'V7', ('G','C/E') → 'IV⁶',
+  // ('C','D7') → 'V7/V', ('C','C#dim7') → 'vii°7/ii', ('Am','E7') → 'V7'. '' when it cannot be named.
+  function romanOf(sym, key) {
+    const ch = parseChord(sym); if (!ch || !key) return '';
+    const minor = /m$/.test(key), tonic = parsePc(key.replace(/m$/, ''));
+    const deg = pcOf(ch.rootPc - tonic), q = ch.quality;
+    const NUM = ['I', '♭II', 'II', '♭III', 'III', 'IV', '♯IV', 'V', '♭VI', 'VI', '♭VII', 'VII'];
+    const NUM_MIN = ['I', '♭II', 'II', 'III', '♯III', 'IV', '♯IV', 'V', 'VI', '♮VI', 'VII', 'VII'];
+    const isMin = /^m(?!aj)/.test(q), isDim = /dim|m7b5/.test(q), isAug = /aug|\+/.test(q);
+    const isMaj = !isMin && !isDim && !isAug && !/^sus|^5$/.test(q);
+    // diatonic triad qualities: major key I ii iii IV V vi vii°, minor key i ii° III iv V VI vii°
+    const DIA = minor ? { 0: 'm', 2: 'dim', 3: '', 5: 'm', 7: '', 8: '', 10: '', 11: 'dim' } : { 0: '', 2: 'm', 4: 'm', 5: '', 7: '', 9: 'm', 11: 'dim' };
+    const romanBase = (d, lower) => { const r = (minor ? NUM_MIN : NUM)[d]; return lower ? r.replace(/[IV]+/, (x) => x.toLowerCase()) : r; };
+    const suffix = (q === '7' || q === 'm7') ? '7' : q === 'maj7' ? 'maj7' : q === 'dim7' ? '°7' : q === 'm7b5' ? 'ø7' : q === 'dim' ? '°' : isAug ? '+' : /sus/.test(q) ? q.replace('7sus4', '7sus4') : q === '6' || q === 'm6' ? '6' : q === '9' || q === 'm9' ? '9' : q === 'add9' || q === 'madd9' ? 'add9' : '';
+    // inversion figures
+    let fig = '';
+    if (ch.bass && ch.bassPc !== ch.rootPc) {
+      const bi = ch.tones.findIndex((t) => t.pc === ch.bassPc);
+      const seventh = ch.tones.length >= 4;
+      fig = bi === 1 ? (seventh ? '⁶₅' : '⁶') : bi === 2 ? (seventh ? '⁴₃' : '⁶₄') : bi === 3 ? '⁴₂' : '';
+      if (bi < 0) fig = '';
+    }
+    if (minor && deg === 0 && q === '') return 'I' + fig; // the Picardy third: a major chord to end a minor hymn
+    const target = (d) => { const tq = DIA[d]; if (tq == null || tq === 'dim') return null; return romanBase(d, tq === 'm'); };
+    // secondary dominants and leading-tone chords
+    if (isMaj && (q === '' || q === '7') && !(DIA[deg] === '' && !(deg === 0 && q === '7')) && !(minor && deg === 7)) {
+      const t = target(pcOf(deg + 5));
+      if (t && pcOf(deg + 5) !== 0) return 'V' + (q === '7' ? (fig ? '' : '7') : '') + fig + '/' + t;
+      if (deg === 0 && q === '7') return 'V' + (fig ? '' : '7') + fig + '/IV';
+    }
+    if (isDim && DIA[deg] !== 'dim') { const t = target(pcOf(deg + 1)); if (t) return 'vii' + (q === 'dim7' ? '°7' : q === 'm7b5' ? 'ø7' : '°') + '/' + t; }
+    const base = romanBase(deg, isMin || isDim);
+    if (/[°ø]/.test(suffix) || suffix === '+') return base + suffix + fig;
+    return base + (fig && suffix === '7' ? '' : suffix) + fig;
+  }
   // Nashville number → chord symbol in key, e.g. ('G','4') → 'C', ('G','6m') → 'Em', ('G','5/7') → 'D/F#'
   function numberToChord(key, num) {
     const m = /^([b#]?)([1-7])([^/]*)(?:\/([b#]?)([1-7]))?$/.exec(num.trim());
@@ -361,6 +396,6 @@
     IV, IV_LONG, IV_SONGS, intervalName, spellAbove, CHORD_Q, Q_NAME, parseChord, voiceChord, voiceLead, identifyChord,
     SCALES, RAGAS, scaleNotes, scaleFingering, MAJOR_FINGERING,
     SOLFEGE, SOLFEGE_FLAT, SARGAM_SHORT, SARGAM_LONG, SARGAM_LABEL, SARGAM_DEV, NUMBERS, SAFED_KALI, SAFED_KALI_HI,
-    sargamOf, solfegeOf, keyLabel, diatonicChords, numberToChord, chordToNumber, transposeChord, transposeKey
+    sargamOf, solfegeOf, keyLabel, diatonicChords, romanOf, numberToChord, chordToNumber, transposeChord, transposeKey
   };
 })();

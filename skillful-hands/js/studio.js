@@ -78,6 +78,7 @@
           <label>Accompaniment <select id="acc" ${hasLH ? 'disabled' : ''}>${SH.song.ACC_OPTIONS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
           <label>Rhythm <select id="style"><option value="">None</option>${Object.entries(A.STYLES).map(([k, s]) => `<option value="${k}">${esc(s.name)}</option>`).join('')}</select></label>
           <label>Sound <select id="voice"><option value="piano">Grand piano</option><option value="organ">Church organ</option><option value="harmonium">Harmonium</option><option value="strings">Strings</option><option value="epiano">Electric piano</option></select></label>
+          <label class="tog" title="Roman numerals under the music: I, IV, V7 …"><input type="checkbox" id="romans" ${prefs.romans ? 'checked' : ''}> Harmony (I–IV–V)</label>
           <label class="tog"><input type="checkbox" id="metro" ${prefs.metro ? 'checked' : ''}> Metronome</label>
           <label class="tog"><input type="checkbox" id="countin" ${prefs.countIn ? 'checked' : ''}> Count-in</label>
           <label class="tog"><input type="checkbox" id="loopon" ${prefs.loopOn ? 'checked' : ''}> Loop bars <input type="number" id="loopa" min="1" value="${prefs.loop[0]}"> – <input type="number" id="loopb" min="1" value="${prefs.loop[1]}"></label>
@@ -144,7 +145,7 @@
       sheet.hidden = prefs.view !== 'sheet'; words.hidden = prefs.view !== 'words';
       kb.host.classList.toggle('rolling', prefs.view === 'notes');
       if (prefs.view === 'sheet') {
-        sc = SH.staff.score(sheet, parsed, { width: Math.min(sheet.clientWidth || 900, 1100), fingers: prefs.fingers, scroller: sheet, g: (sheet.clientWidth || 900) < 560 ? 7 : 8.5 });
+        sc = SH.staff.score(sheet, parsed, { width: Math.min(sheet.clientWidth || 900, 1100), fingers: prefs.fingers, romans: prefs.romans, scroller: sheet, g: (sheet.clientWidth || 900) < 560 ? 7 : 8.5 });
       } else sc = null;
       if (prefs.view === 'words') {
         const verses = (song.verses || []).map((v, i) => `<div class="verse"><span class="vn">${i + 1}</span><p>${esc(v.replace(/-(?=\S)/g, '').replace(/\s_\s|_/g, ' ').replace(/\s+/g, ' '))}</p></div>`).join('');
@@ -268,6 +269,7 @@
       if (t.id === 'acc') { prefs.acc = t.value === 'satb' || t.value === 'drone' ? t.value : +t.value; rebuild(); }
       if (t.id === 'style') { prefs.style = t.value; save(); }
       if (t.id === 'voice') { prefs.voice = t.value; A.voice = t.value; save(); }
+      if (t.id === 'romans') { prefs.romans = t.checked; if (!t.checked || prefs.view === 'sheet') renderView(); else { prefs.view = 'sheet'; rebuild(); } save(); }
       if (t.id === 'metro') { prefs.metro = t.checked; if (pl) pl.o.metronome = t.checked; save(); }
       if (t.id === 'countin') { prefs.countIn = t.checked; save(); }
       if (t.id === 'loopon' || t.id === 'loopa' || t.id === 'loopb') { prefs.loopOn = $('#loopon').checked; prefs.loop = [+$('#loopa').value || 1, +$('#loopb').value || 1]; save(); }

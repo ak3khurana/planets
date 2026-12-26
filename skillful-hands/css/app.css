@@ -346,6 +346,8 @@ body.sustain .keys{box-shadow:0 3px 0 var(--gold)}
 .staffsvg .lyr{fill:#1b1418;font-family:var(--sans)}
 .staffsvg .vn{fill:#b8860b;font-weight:700;font-family:var(--sans)}
 .staffsvg .chsym{fill:#7d1d2f;font-family:var(--sans)}
+.staffsvg .roman{fill:#3d2a8a;font-family:var(--serif)}
+.staffsvg .rkey{fill:#1b1418}
 .staffsvg .bn{fill:#8a7d83;font-family:var(--sans)}
 .staffsvg .fing{fill:#1f6feb;font-family:var(--sans)}
 .staffsvg .cursor{fill:#b8860b;fill-opacity:.2}

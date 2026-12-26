@@ -111,6 +111,30 @@
     return { stem: true, flags: 2 };
   }
 
+  // name the chord sounding on each beat of a four-part score (passing notes are simply skipped)
+  function analyseHarmony(parsed) {
+    const key = parsed.key, pulse = parsed.meter.pulse, pk = parsed.pickup || 0, out = [];
+    const nm = (pc) => T.spellInKey(60 + pc, key.replace(/m$/, '')).name.replace(/-?\d+$/, '');
+    const name = (midis) => {
+      const pcs = [...new Set(midis.map(T.pcOf))], bass = T.pcOf(Math.min(...midis));
+      if (pcs.length < 2) return null;
+      const full = T.identifyChord(midis);
+      if (full && !/5$|sus|add|6|9/.test(full.split('/')[0])) return full;
+      for (const r of pcs) for (const q of ['', 'm', '7', 'm7', 'maj7']) {
+        const set = T.CHORD_Q[q].map((iv) => T.pcOf(r + T.IV[iv][0])), fifth = T.pcOf(r + 7);
+        if (pcs.every((x) => set.includes(x)) && set.filter((x) => !pcs.includes(x)).every((x) => x === fifth) && pcs.includes(set[1])) return nm(r) + q + (bass !== r ? '/' + nm(bass) : '');
+      }
+      return null;
+    };
+    const times = [...new Set(parsed.notes.map((n) => +n.t.toFixed(4)))].filter((t) => Math.abs(((t - pk) / pulse) - Math.round((t - pk) / pulse)) < 1e-3 || parsed.notes.some((n) => n.part === 'B' && Math.abs(n.t - t) < 1e-4)).sort((a, b) => a - b);
+    let prev = '';
+    times.forEach((t) => {
+      const sounding = parsed.notes.filter((n) => n.t <= t + 1e-4 && t < n.t + n.d - 1e-4).map((n) => n.midi);
+      const sym = name(sounding);
+      if (sym && sym !== prev) { out.push({ t, sym }); prev = sym; }
+    });
+    return out;
+  }
   function score(host, parsed, opt = {}) {
     const g = opt.g || 8.5;
     const width = Math.max(300, opt.width || host.clientWidth || 700);
@@ -166,6 +190,8 @@
 
     // columns (onsets) per bar
     const chords = (parsed.chords || []).filter((c) => c.sym && c.sym !== 'N');
+    // four-part music has no chord symbols: analyse the sounding voices on each beat instead
+    const analysed = opt.romans && !chords.length && parsed.notes.some((n) => n.part === 'B') ? analyseHarmony(parsed) : [];
     const colSet = bars.slice(0, -1).map(() => new Set());
     pieces.forEach((pc) => colSet[pc.bar].add(+pc.t.toFixed(4)));
     rests.forEach((r) => colSet[r.bar].add(+r.t.toFixed(4)));
@@ -218,7 +244,8 @@
     const belowLast = Math.max(0, (TOP[lastClef] - 8) - (lastClef === 'treble' ? tLo : bLo)) * g / 2;
     const topPad = g * 2.4 + chordH + aboveFirst + fingH;
     const midGap = Math.max(g * 5.5, belowT + lyricH + g * 2.4 + aboveB);
-    const botPad = g * 2.6 + belowLast + fingH + (clefs.length === 1 ? lyricH + g * 1.5 : 0);
+    const romH = opt.romans && (chords.length || analysed.length) ? g * 2.6 : 0;
+    const botPad = g * 2.6 + belowLast + fingH + (clefs.length === 1 ? lyricH + g * 1.5 : 0) + romH;
     const sysH = topPad + 4 * g + (clefs.length === 2 ? midGap + 4 * g : 0) + botPad;
     const p = new Pen();
     const xMap = []; // {t, x, sys}
@@ -260,6 +287,12 @@
 
     // chord symbols
     chords.forEach((c) => { const col = colX(c.t); if (!col) return; const s = systems[col.sys]; p.text(col.x - g * 0.6, s.ys[clefs[0]] - aboveFirst - fingH - g * 1.6, c.sym, g * 1.45, { cls: 'chsym', weight: 600 }); });
+    // Roman-numeral analysis under the lowest staff (for harmony study)
+    if (romH) {
+      const ry = (sy) => sy.yBottom + belowLast + fingH + (clefs.length === 1 ? lyricH + g * 1.5 : 0) + g * 2.6;
+      systems.forEach((sy, si) => { if (si === 0) p.text(sy.x1, ry(sy), T.pretty(key.replace(/m$/, ' minor')) + ':', g * 1.25, { cls: 'roman rkey', weight: 700 }); });
+      (chords.length ? chords : analysed).forEach((c) => { const col = colX(c.t); if (!col) return; const r = T.romanOf(c.sym, key); if (r) p.text(col.x - g * 0.6, ry(systems[col.sys]), r, g * 1.4, { cls: 'roman', weight: 600 }); });
+    }
     // fermatas
     (parsed.fermatas || []).forEach((t) => { const col = colX(t); if (!col) return; const s = systems[col.sys]; p.text(col.x, s.ys[clefs[0]] - g * 0.9, '𝄐', g * 2.6, { anchor: 'middle', font: MUSIC, cls: 'glyph' }); });
 
