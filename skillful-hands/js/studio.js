@@ -61,7 +61,7 @@
         <p class="crumb"><a href="#studio">Hymns &amp; songs</a></p>
         <h1>${esc(song.title)}</h1>
         ${song.titleNative && song.titleNative !== song.title ? `<p class="native big" lang="${esc(song.lang)}">${esc(song.titleNative)}</p>` : ''}
-        <p class="meta"><span class="keyname"></span> · ${esc(song.time)} · ${esc(LANG[song.lang] || '')}${song.tune ? ' · Tune: ' + esc(song.tune) : ''}</p>
+        <p class="meta"><span class="keyname"></span> · ${esc(song.time)}${(song.verses || []).length ? ' · ' + esc(LANG[song.lang] || '') : ''}${song.tune ? ' · Tune: ' + esc(song.tune) : ''}</p>
       </section>
       <section class="wrap-wide stage">
         <div class="toolbar" role="toolbar" aria-label="Player controls">
