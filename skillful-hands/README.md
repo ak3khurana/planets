@@ -47,7 +47,14 @@ Skillful Hands is a complete, self-teaching course for the 61-key keyboard (C2 t
   - hymn introductions, endings (Amen, perfect, minor plagal, grand), links from one hymn to the next, and a prayer pad;
   - ten habits of a good church musician.
 - **Certificates and placement**: finish a level to download its certificate. Players who already play a little can take a short placement check to find where to begin.
-- **Hymns & songs**: public-domain hymns in English, plus songs in Hindi, Telugu, Kannada and Punjabi. It also includes Bach chorales in four parts (SATB).
+- **Hymns & songs**: 58 songs. Every tune was checked note by note against a published score.
+  - Great hymns: Holy, Holy, Holy; Praise to the Lord, the Almighty; Guide Me, O Thou Great Jehovah; Glorious Things; Come, Thou Fount; All Creatures of Our God and King; When I Survey and All Hail the Power (in four parts); The Church's One Foundation; Amazing Grace; the Doxology; Joyful, Joyful.
+  - Gospel songs: Blessed Assurance, It Is Well with My Soul, I Surrender All.
+  - Carols and seasonal hymns, from Advent (O Come, O Come, Emmanuel) through Christmas and Epiphany to Easter (Thine Be the Glory) and harvest.
+  - Sacred classics with both hands written out: Bach chorales, Canon in D, Bach's Prelude in C, Minuet in G and Ode to Joy, plus two original etudes.
+  - Bach chorales in four parts (SATB).
+  - Songs in Hindi, Telugu, Kannada and Punjabi.
+  - First songs for children, and scripture songs.
   - Modes: Listen, Learn (the music waits for you to play the right note), and Play along (scored).
   - Views: falling notes, sheet music (grand staff with fingering, chords and every verse), or words.
   - Harmony: switch on Roman numerals (I, IV, V7, V⁶₅, V7/V …) under the music. Four-part chorales are analysed beat by beat.
