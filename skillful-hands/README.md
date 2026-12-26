@@ -28,6 +28,25 @@ Skillful Hands is a complete, self-teaching course for the 61-key keyboard (C2 t
   | 11 | Worship accompaniment and playing by ear |
   | 12 | Mastery and ministry |
 
+- **Daily coach**: Teacher Asaph plans a 10, 20 or 30-minute session every day:
+  - prayer and posture, a warm-up in the key of the day, technique, note reading, sight-reading, ear and rhythm training, harmony, and a hymn to learn or review;
+  - seven skills, each with a rank from Beginning to Master;
+  - spaced review, which brings every hymn back just before it would be forgotten (after 1, 2, 4, 8 … 64 days).
+- **Master a hymn, phrase by phrase**: from any song page, Teacher Asaph splits the hymn into its lines. Each line goes through these steps:
+  - listen and sing;
+  - right hand alone, then left hand alone;
+  - hands together, while the music waits for you;
+  - a steady run with the metronome;
+  - joining it to the line before.
+
+  The whole hymn then climbs a tempo ladder (70%, 85%, then full tempo), and finally you play it from memory.
+- **Sight-reading**: a brand-new piece every time, in ten adaptive grades from "first reading" to four-part hymn style. Each piece comes with "study it first" notes on key, time, range and shape.
+- **Technique in all 24 keys**: five-finger patterns, scales, arpeggios, inversions, cadences and Hanon. Every run measures accuracy and evenness, and a mastery grid fills in key by key.
+- **Worship leader's toolkit**:
+  - key changes by pivot chord, by direct modulation, or as a last-verse lift;
+  - hymn introductions, endings (Amen, perfect, minor plagal, grand), links from one hymn to the next, and a prayer pad;
+  - ten habits of a good church musician.
+- **Certificates and placement**: finish a level to download its certificate. Players who already play a little can take a short placement check to find where to begin.
 - **Hymns & songs**: public-domain hymns in English, plus songs in Hindi, Telugu, Kannada and Punjabi. It also includes Bach chorales in four parts (SATB).
   - Modes: Listen, Learn (the music waits for you to play the right note), and Play along (scored).
   - Views: falling notes, sheet music (grand staff with fingering, chords and every verse), or words.
@@ -44,7 +63,7 @@ Skillful Hands is a complete, self-teaching course for the 61-key keyboard (C2 t
 
 - Touch the on-screen keys. They support glissando, and velocity depends on where you touch the key.
 - On a computer keyboard: A S D F G H J K are the white keys and W E T Y U the black keys. Z and X change octave, and Shift is the sustain pedal.
-- Any USB or Bluetooth MIDI keyboard also works (Web MIDI), as does a microphone for singing or an acoustic piano.
+- Any USB or Bluetooth MIDI keyboard also works (Web MIDI). When you open the file directly in a browser, a microphone can also hear singing or an acoustic piano; the claude.ai page does not allow the microphone.
 
 ## Running it
 
