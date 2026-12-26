@@ -77,7 +77,7 @@
 | Bhaiya Bhains (buffalo) | p. 7 (background), p. 71 | Deacon; lantern on his horn |
 | Twistcoil (bindweed) | p. 20 (first flower), p. 38 (first words) | Beautiful first, then cold |
 | The Old Serpent | pp. 56, 74 | **Ember eyes and a scarred hood only. No lines.** |
-| Fox kit | p. 92 | Shadow and tail only. The Foxlings are introduced in Book 2 |
+| Fox kit | p. 92 | Shadow and tail only. **Bengal fox: big ears, black-tipped tail.** The Foxlings are introduced in Book 2 |
 
 ## Scripture index (for proofing)
 
@@ -151,6 +151,7 @@ Paraphrased in dialogue (not in Scripture lettering): Colossians 1:16 (p. 87).
 | The Serpent's ember eyes | 56, 74 | Book 10, *The Siege of Bhindi Hill* |
 | Mustard sprout between the cedar's roots | 36, 92 | The Mustard Seed Clock → Series 10 |
 | Mr. Ridgely: "Maybe I'll come hear some sermons again." | 82, 90 | He is in the Meeting House in Book 2 |
+| Ancient date palm beside the Meeting House door | 21 | Elder Palmer, introduced in Book 2 |
 | Hidden mustard seed (search-and-find) | 13 | Answer printed on p. 102 |
 
 ## Open items for the editorial team

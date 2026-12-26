@@ -17,7 +17,8 @@
 ### PAGE 21 · *Chapter title page*
 
 **PANEL 1 (full page).** Noon at the top of the hill. The great **CEDAR** spreads its branches like a roof over a
-plain wooden Meeting House built among its roots. In the cedar's shade a small crowd of young creatures sits on
+plain wooden Meeting House built among its roots. Beside the Meeting House door leans an ancient **date palm** (Elder
+Palmer, background only; he is introduced in Book 2). In the cedar's shade a small crowd of young creatures sits on
 the moss: okra children, a few squirrels, two young langurs hanging upside down from a low branch, and at the
 very edge, half hidden behind a fern, a shy spotted fawn. Nani sits on a smooth root with the Book on her knees.
 

@@ -356,7 +356,7 @@ on its wooden stand.
 
 > CAPTION: That night, in the Hillside Meeting, everything was quiet…
 
-**PANEL 4.** A small shadow creeps across the moonlit floor: pointed ears, and a bushy tail with a white tip.
+**PANEL 4.** A small shadow creeps across the moonlit floor: pointed ears, and a bushy tail with a black tip.
 
 **PANEL 5.** Close on the open Book. A small paw grips the edge of a page.
 

@@ -56,10 +56,12 @@ God's Word cannot be destroyed.
 2. **Just Old Leaves.** Whispers spread that the Book is merely old writings. Lady makes a clue chart. Chikoo
    "investigates" by burying the evidence.
 3. **Tracks in the Mango Grove.** The trail leads to the Foxlings, who are shredding pages to line their den
-   for Twistcoil, who pays them in sweet sap. Tumble the langur mocks them from the branches.
+   for Twistcoil, who pays them in nectar. In the chase the pages are flung into the river. Tumble the langur
+   mocks them from the branches, then "accidentally" drops a mango on one.
 4. **The Memory-Keepers.** The church is grieving the lost pages. Then **Grandmother Gajra** the elephant
-   stands and begins to recite Psalm 119 from memory, then Nani, then Elder Palmer. Together they restore
-   every word. Okie realizes he has memorized almost nothing.
+   stands and begins to recite the Psalms from memory, then Nani, then Elder Palmer, then the whole church.
+   Together they write every psalm out again, and Bhaiya Bhains swims to Greenhaven for their Book so the copy
+   can be checked word by word. Okie realizes he has memorized almost nothing.
 5. **The First Ridge.** Nani shows Okie the first ridge of his pod: *Scripture Alone*. "Thieves can steal paper.
    They can never steal God's Word." Okie begins memorizing.
 
@@ -223,7 +225,7 @@ are the ones in your own heart.
 
 **Chapters**
 1. **Spoiled Pods.** Ruined pods are found every morning. Lady leads an investigation with charts.
-2. **Fib, Grumble, Snooze and Whisper.** The Foxlings are identified. Each sneaks in through a small sin:
+2. **Fib, Grumble, Snooze and Whisper.** The Foxlings from Book 2 are back. Each sneaks in through a small sin:
    a fib to Mama, complaining at chores, laziness at the gate, a whispered rumor.
 3. **Okie's Foxes.** Okie, now a young believer, still finds his temper and boasting. He learns that the
    Christian life is a fight, and that God fights for him (Phil 2:12–13).

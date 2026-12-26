@@ -34,7 +34,8 @@ among the roots of a great cedar.
   patient and fearless. "The righteous… grow like a cedar in Lebanon. They are planted in the house of
   the LORD" (Ps 92:12–13; Psalm 92 is "A Song for the Sabbath").
 - **Elder Palmer**, an ancient **Date Palm** who "still bears fruit in old age" (Ps 92:14). He is gentle,
-  funny and wise, and he visits every sick creature.
+  funny and wise. Rooted beside the Meeting House door, he greets every creature by name and sends word to
+  every sick one.
 - **Deacon Bhains**, called **Bhaiya Bhains** by the children, is a **Water Buffalo** who carries burdens,
   ferries little ones across the river and serves the widows (Acts 6; Gal 6:2).
 - **Brother Bulbul**, a **Bulbul** songbird, leads the singing of the psalms.
