@@ -50,6 +50,7 @@ Skillful Hands is a complete, self-teaching course for the 61-key keyboard (C2 t
 - **Hymns & songs**: public-domain hymns in English, plus songs in Hindi, Telugu, Kannada and Punjabi. It also includes Bach chorales in four parts (SATB).
   - Modes: Listen, Learn (the music waits for you to play the right note), and Play along (scored).
   - Views: falling notes, sheet music (grand staff with fingering, chords and every verse), or words.
+  - Harmony: switch on Roman numerals (I, IV, V7, V⁶₅, V7/V …) under the music. Four-part chorales are analysed beat by beat.
   - Controls: tempo, transpose, auto-accompaniment, Indian and Western rhythm styles (keherwa, dadra, rupak, teentaal, bhajani, chaal, ballad, waltz, gospel and more), sound (piano, organ, harmonium, strings, electric piano), metronome, count-in and loop.
 - **Practice room**:
   - Trainers: ear trainer, note reading, rhythm tapping, scales and ragas, and chords (finder, inversions, the chords of each key, circle of fifths and live chord naming).
