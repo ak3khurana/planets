@@ -21,6 +21,7 @@
     [/^studio$/, (r) => SH.studio.library(r, app.state.lib)],
     [/^song-([a-z0-9-]+)$/, (r, m) => SH.studio.player(r, m[1])],
     [/^mysong$/, (r) => SH.studio.mySong(r)],
+    [/^master-([a-z0-9-]+)$/, (r, m) => SH.mastery.page(r, m[1])],
     [/^practice$/, (r) => SH.practice.hub(r)],
     [/^coach$/, (r) => SH.coach.page(r)],
     [/^sight$/, (r) => SH.sight.page(r)],
@@ -49,7 +50,7 @@
     document.body.dataset.view = h.split('-')[0] || 'home';
     if (!/^lesson-/.test(h)) app.state.tab = null;
   }
-  const navOf = (h) => (/^(lesson|level|journey|placement)/.test(h) ? 'journey' : /^coach/.test(h) ? 'coach' : /^(studio|song|mysong)/.test(h) ? 'studio' : /^(practice|play|ear|reading|rhythm|scales|chords|taal|transpose|journal|sight|technique|leader)/.test(h) ? 'practice' : /^book/.test(h) ? 'book' : h ? '' : 'home');
+  const navOf = (h) => (/^(lesson|level|journey|placement)/.test(h) ? 'journey' : /^coach/.test(h) ? 'coach' : /^(studio|song|mysong|master)/.test(h) ? 'studio' : /^(practice|play|ear|reading|rhythm|scales|chords|taal|transpose|journal|sight|technique|leader)/.test(h) ? 'practice' : /^book/.test(h) ? 'book' : h ? '' : 'home');
 
   // ---------- home ----------
   function easterDate(y) {

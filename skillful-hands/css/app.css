@@ -519,3 +519,27 @@ body[data-view=lesson] .caption{display:none}
 .herolink{color:#fff;opacity:.9}
 .songcount{margin:6px 0}
 .songinfo .verse.small{font-size:17px}
+
+/* guided mastery */
+.mastery .mhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.mastery .mhead label{display:flex;gap:8px;align-items:center}
+.mastery .mhead .btn.small{margin-left:auto}
+.mmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:0 0 14px}
+.mph{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;gap:4px 10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.mph:hover{border-color:var(--wine)}
+.mph.cur{border-color:var(--wine);box-shadow:0 0 0 2px color-mix(in srgb,var(--wine) 25%,transparent)}
+.mph .mphn{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--serif);background:var(--soft);color:var(--wine);border:2px solid var(--line)}
+.mph .mphn svg{width:16px;height:16px}
+.mph.done .mphn{background:var(--wine);color:#fff;border-color:var(--wine)}
+.mph.whole .mphn{border-color:var(--gold)}
+.mph .mpht b{display:block;font-size:14px}
+.mph .mpht small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mph .meter{grid-column:2;height:5px}
+.mstage{padding:16px 18px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.mstage .msteps span{cursor:pointer}
+.mstage h2{margin:4px 0 6px}
+.mstage .mwords{font:italic 18px var(--serif);color:var(--wine);margin:6px 0 10px}
+.mstage .mresult{min-height:1.4em;margin:10px 0 0}
+.method ul{padding-left:1.2em}
+.method li{margin:6px 0}
+.masterbtn{margin:4px 0 8px}

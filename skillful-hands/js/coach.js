@@ -161,7 +161,7 @@
     if (sg) {
       const song = U.song(sg.id);
       const hands = S >= 7 && (song.lh || song.parts) ? 'both' : 'R';
-      blocks.push({ id: 'song', title: (sg.why === 'review' ? 'Review: ' : 'New hymn: ') + song.title, icon: 'note', why: sg.why === 'review' ? 'Hymns come back for review just before you would forget them, so they stay in your hands for life.' : 'Every week, a new hymn joins your repertoire. Learn it phrase by phrase in Learn mode.', kind: 'task', task: { type: 'song', id: sg.id, hand: hands, bars: minutes >= 20 ? null : [1, 4] }, skill: 'repertoire', songId: sg.id });
+      blocks.push({ id: 'song', title: (sg.why === 'review' ? 'Review: ' : 'New hymn: ') + song.title, icon: 'note', why: sg.why === 'review' ? 'Hymns come back for review just before you would forget them, so they stay in your hands for life.' : 'Every week, a new hymn joins your repertoire. Today, a first look; then learn it phrase by phrase with Teacher Asaph.', kind: 'task', task: { type: 'song', id: sg.id, hand: hands, bars: minutes >= 20 ? null : [1, 4] }, skill: 'repertoire', songId: sg.id });
     }
     if (minutes >= 20) blocks.push({ id: 'close', title: 'Play for joy', icon: 'heart', why: 'End by simply playing — a hymn you love, slowly, as a prayer. This is why we practise.', kind: 'task', task: { type: 'free', prompt: 'Play a hymn or melody you love, slowly and with feeling, as a prayer of thanks.', seconds: 60 } });
     return { minutes, stage: S, key, blocks };
@@ -202,7 +202,7 @@
       <section class="wrap"><h2>Your musicianship</h2>${dashboard()}</section>`;
     const renderPlan = () => {
       const pl = plan(C.minutes);
-      root.querySelector('.coachplan').innerHTML = `<h2>Today’s plan · ${pl.minutes} minutes</h2><ol class="planlist">${pl.blocks.map((b) => `<li>${U.icon[b.icon] || ''}<b>${esc(b.title)}</b><span class="muted small">${esc(b.why)}</span></li>`).join('')}</ol>`;
+      root.querySelector('.coachplan').innerHTML = `<h2>Today’s plan · ${pl.minutes} minutes</h2><ol class="planlist">${pl.blocks.map((b) => `<li>${U.icon[b.icon] || ''}<b>${esc(b.title)}</b><span class="muted small">${esc(b.why)}${b.songId ? ` <a href="#master-${esc(b.songId)}">Learn it step by step →</a>` : ''}</span></li>`).join('')}</ol>`;
     };
     renderPlan();
     root.addEventListener('click', (e) => {
