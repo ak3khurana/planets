@@ -139,8 +139,8 @@ until the King returns.
 | 9 | **Nani's Last Harvest** | Death, heaven, and the resurrection of the body | 1 Corinthians 15:42–43 |
 | 10 | **The Siege of Bhindi Hill** | Spiritual warfare; the Word; the LORD's victory | James 4:7 |
 
-Full outlines are in [`book-outlines.md`](book-outlines.md). The complete scripts for Book 1 and Book 2 are in
-[`book-01-script/`](book-01-script/) and [`book-02-script/`](book-02-script/).
+Full outlines are in [`book-outlines.md`](book-outlines.md). The complete scripts for Books 1–3 are in
+[`book-01-script/`](book-01-script/), [`book-02-script/`](book-02-script/) and [`book-03-script/`](book-03-script/).
 
 ## 6. Signature visual moments for the series
 

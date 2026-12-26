@@ -98,7 +98,7 @@ finger. The four characters appear small at several points along the trail, foll
 
 > TUMBLE (off-panel): Ooooh, look! It's the *Pickle Patrol*!
 
-**PANEL 2.** **TUMBLE** hangs by his tail from a branch, eating a mango.
+**PANEL 2.** **TUMBLE** hangs upside down by his feet from a branch, eating a mango.
 
 > TUMBLE: Looking for the page-eaters, pickles? I know where they sleep.
 

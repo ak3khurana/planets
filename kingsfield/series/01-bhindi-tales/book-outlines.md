@@ -86,15 +86,16 @@ show-off langur named Tumble, is caught and condemned, the last thing anyone exp
 
 **Chapters**
 1. **The Bare Branches.** Old Mango, the grandfather tree, is stripped. The langur troop accuses the Bhindis.
-2. **Okie's Revenge Plan.** Okie and Chikoo set a trap and catch **Tumble**, the troop's best acrobat. Okie
+2. **Okie's Revenge Plan.** Okie's basket trap fails, but Baby Bud spots a trail of ants carrying mango. It
+   leads to a cave on the Monsoon Cliffs, where the troop catches **Tumble**, the troop's best acrobat. Okie
    wants him punished *badly*.
-3. **The Debt.** By troop law Tumble must repay a hundred baskets of mangoes, more than a langur could gather
-   in a lifetime. He is to be banished from the Grove. Lady says, "He deserves it."
-4. **Paid in Full.** Papa Bhindi quietly goes to the troop elders and pays the whole debt from the family's
-   seed-store, the savings of years. Tumble is stunned: "Why would you do that for *me*?" Papa: "Because
+3. **The Debt.** By troop law Tumble must repay a hundred baskets, more than a langur could gather in a
+   lifetime. He is to be banished from the Grove. Lady says, "He deserves it."
+4. **Paid in Full.** Papa Bhindi comes to the banishment and pays the whole debt from the family's store
+   for the rains, the savings of years. Tumble is stunned: "Why would you do that for *me*?" Papa: "Because
    someone paid a far greater debt for me." He tells of Christ. The art includes a careful caption: *"This was
    only a small shadow of what Jesus did."*
-5. **Fourfold.** Tumble is changed. He returns fourfold what he stole and comes to the Meeting House. Okie
+5. **Fourfold.** Tumble, changed by grace under the preaching of Ephesians 2, returns fourfold what he stole. Okie
    learns to forgive. Lady sulks like the elder brother in Luke 15, and the seed of her own story is planted.
 
 **Scripture Story:** Zacchaeus, the tax collector who climbed a tree (Luke 19:1–10). Children will notice the tree!

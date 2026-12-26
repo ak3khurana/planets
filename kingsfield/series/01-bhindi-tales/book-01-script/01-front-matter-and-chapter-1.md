@@ -402,7 +402,7 @@ face in the bark, **OLD MANGO**) and plucks a ripe mango without asking.
 
 > OKIE: Hey! That's not yours!
 
-**PANEL 3.** Tumble, hanging by his tail, takes a huge bite and grins.
+**PANEL 3.** Tumble, hanging upside down by his feet, takes a huge bite and grins. *(Langurs can't hang by their tails. Feet and hands only.)*
 
 > TUMBLE: Finders keepers, little pickle!
 > OKIE: I'm not a PICKLE!
