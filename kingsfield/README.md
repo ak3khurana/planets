@@ -43,7 +43,7 @@ sky. So every book in Kingsfield has one aim: **to make children point up.**
 | [`01-world-of-kingsfield.md`](01-world-of-kingsfield.md) | The world bible: map and regions, the church of Kingsfield, recurring characters, the villain hierarchy, the visual language, and the threads that run across all 100 books |
 | [`02-book-design-and-production.md`](02-book-design-and-production.md) | The anatomy of every book (Root–Stem–Leaf–Fruit), page counts, back matter, the engagement mechanics that keep children reading, art direction, and the production roadmap |
 | [`03-scope-and-sequence.md`](03-scope-and-sequence.md) | All 100 titles at a glance, with doctrine, confession chapter and memory verse. This is the curriculum map for pastors and parents |
-| [`series/01-bhindi-tales/`](series/01-bhindi-tales/) | **Series 1, Bhindi Tales**, worked out in full: series bible, detailed outlines for all 10 books, and **the complete scripts for Books 1–3** |
+| [`series/01-bhindi-tales/`](series/01-bhindi-tales/) | **Series 1, Bhindi Tales**, worked out in full: series bible, detailed outlines for all 10 books, and **the complete scripts for Books 1–4** |
 | [`series/02-…` to `series/10-…`](series/) | Series bibles for the other nine series: concept, cast, villains, doctrine, art direction, and all 10 book loglines |
 
 ## The ten series

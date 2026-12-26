@@ -132,7 +132,7 @@ it himself. But some rivers can't be crossed by trying harder, only by resting y
 
 **Scripture Story:** Peter walking on the water and sinking (Matt 14:22–33), told with the disciples in
 silhouette, the waves, and the words "O you of little faith, why did you doubt?" Christ is not shown. The
-art focuses on Peter, the waves, and his outstretched hand.
+art focuses on Peter, the waves, and Peter's own outstretched hand. We never see the hand that catches him.
 **Worship Spread:** the monsoon storm in full power, lightning over the river, and Ps 29 lettered across
 the clouds: "The voice of the LORD is over the waters."
 **Field Notes:** water buffalo are superb swimmers; how chital and langurs warn each other of danger.
