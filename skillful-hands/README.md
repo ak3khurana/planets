@@ -47,7 +47,7 @@ Skillful Hands is a complete, self-teaching course for the 61-key keyboard (C2 t
   - hymn introductions, endings (Amen, perfect, minor plagal, grand), links from one hymn to the next, and a prayer pad;
   - ten habits of a good church musician.
 - **Certificates and placement**: finish a level to download its certificate. Players who already play a little can take a short placement check to find where to begin.
-- **Hymns & songs**: 58 songs. Every tune was checked note by note against a published score.
+- **Hymns & songs**: 58 songs. Each traditional tune added in the second release was checked note by note against a published score (see each song's credits).
   - Great hymns: Holy, Holy, Holy; Praise to the Lord, the Almighty; Guide Me, O Thou Great Jehovah; Glorious Things; Come, Thou Fount; All Creatures of Our God and King; When I Survey and All Hail the Power (in four parts); The Church's One Foundation; Amazing Grace; the Doxology; Joyful, Joyful.
   - Gospel songs: Blessed Assurance, It Is Well with My Soul, I Surrender All.
   - Carols and seasonal hymns, from Advent (O Come, O Come, Emmanuel) through Christmas and Epiphany to Easter (Thine Be the Glory) and harvest.
