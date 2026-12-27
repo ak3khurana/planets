@@ -43,6 +43,7 @@
     <div class="hero-side">
       <h1>Play skilfully, serve faithfully</h1>
       <p class="lead">A complete course for the RockJam RJTTED02 — from holding the sticks for the first time to leading the time of a whole congregation. Tap a pad to hear it.</p>
+      <p class="hero-note" id="heroKitNote"></p>
       <div id="heroProgress"></div>
       <div class="row">
         <a class="btn primary" id="continueBtn" href="#course">Start the course</a>
@@ -154,8 +155,23 @@
       <div id="kitBig"></div>
       <div class="kit-side">
         <h1>Kit &amp; MIDI</h1>
-        <p>Tap the pads, or use the keys shown. Connect the RJTTED02 by USB (Chrome or Edge) and the app will hear your real pads — for the timing lab, MIDI learn and optional app sounds.</p>
-        <div class="row"><button class="btn primary" id="midiBtn">Connect USB MIDI</button></div>
+        <p class="layout-badge" id="layoutBadge"></p>
+        <div class="finder">
+          <h2>Pad finder</h2>
+          <p>Teach the app your own kit — no drum names needed. A pad glows on the drawing: hit that pad on your kit. The app works out each sound by itself, then every drawing and lesson matches your kit.</p>
+          <div class="row">
+            <button class="btn primary" id="pfMidi">Find with the USB cable</button>
+            <button class="btn" id="pfMic">Find by listening</button>
+            <button class="btn" id="pfNone" hidden>Nothing happened</button>
+            <button class="btn" id="pfCancel" hidden>Cancel</button>
+          </div>
+          <p class="pf-step" id="pfStep" aria-live="polite"></p>
+          <div id="pfResult"></div>
+          <p class="note"><b>USB cable</b> (exact): connect the kit’s USB-C cable to a computer or Android phone and use Chrome or Edge. <b>Listening</b>: unplug headphones from the kit, set its volume to about half, and allow the microphone. Both work when the app file is opened directly in the browser.</p>
+        </div>
+        <h2 class="sub2">Live MIDI</h2>
+        <p>Your pads can also drive the timing lab, MIDI learn and optional app sounds.</p>
+        <div class="row"><button class="btn" id="midiBtn">Connect USB MIDI</button></div>
         <p class="note" id="midiStatus">MIDI not connected.</p>
         <label class="chk"><input type="checkbox" id="midiSound"> Play app sounds for MIDI notes</label>
         <div class="monitor" id="midiMon" aria-live="polite"></div>
@@ -166,7 +182,7 @@
     <div class="wrap grid2">
       <div>
         <h2>Pad layout</h2>
-        <p>Confirm what each physical pad plays on Kit 1 of your unit. The drawing updates to match.</p>
+        <p>The Pad finder fills this in for you. You can also set it by hand: choose what each pad plays on Kit 1. The drawing updates to match.</p>
         <div id="layoutEd"></div>
       </div>
       <div>
@@ -323,6 +339,7 @@
 <script src="js/course-4.js"></script>
 <script src="js/figures.js"></script>
 <script src="js/render-html.js"></script>
+<script src="js/padfind.js"></script>
 <script src="js/app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

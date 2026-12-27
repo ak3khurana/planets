@@ -386,7 +386,12 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
 [ ] Mentor a beginner through Level 1.` },
     { id: 'aI', title: 'Appendix I — Workbook Pages', md: `Copy these pages, or use the editable Word version. The web app’s journal and service planner keep the same information digitally.
 
+### My pad map
+
+@figure wb-pads
+
 ### Kit catalogue
+
 @figure wb-kits
 
 ### Song catalogue

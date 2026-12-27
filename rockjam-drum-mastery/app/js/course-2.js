@@ -166,9 +166,11 @@ A **groove** is a repeating pattern that gives a song its pulse and feel. Your f
 - **Right hand — the timekeeper.** Plays the hi-hat (later the crash, toms or ride patterns). Steady and even.
 - **Left hand — the backbeat.** Plays the snare, usually on beats 2 and 4.
 - **Right foot — the foundation.** Plays the kick drum, usually locking with the bass line.
-- **Left foot — the anchor.** Controls the hi-hat and can keep a quiet pulse.
+- **Left foot — the anchor.** Holds the hi-hat pedal down so the hi-hat sounds closed (on the RJTTED02 it rings open while the pedal is up), and lifts only for open notes.
 
-On this kit the hi-hat pad is at the lower left. Right-handed drummers usually cross the right hand over the left to play it, so that the left hand stays free for the snare — just as on a full kit. If crossing feels awkward on the tabletop, you may play the hi-hat with the left hand and the snare with the right ("open-handed"). Choose one approach and be consistent.
+Find your hi-hat pad with the app’s Pad finder (Chapter 2). If it is on your left, right-handed drummers usually cross the right hand over the left to play it, so that the left hand stays free for the snare — just as on a full kit. If crossing feels awkward on the tabletop, you may play the hi-hat with the left hand and the snare with the right ("open-handed"). If it is on your right, simply play it with the right hand. Choose one approach and be consistent.
+
+@church Keep the hi-hat pedal pressed for nearly all hymn and worship grooves: a ringing open hi-hat is far too busy under a congregation.
 
 ## The layering method
 
@@ -387,14 +389,14 @@ The left foot completes the drummer. On a full kit it opens and closes the hi-ha
 
 ## How your hi-hat pedal works
 
-Test on Kit 1:
+The maker’s guide describes it simply: with the pedal **not pressed**, the hi-hat pad plays an **open** hi-hat; with the pedal **pressed**, it plays a **closed** hi-hat. Check it on Kit 1:
 
-1. Hold the pedal down and strike the hi-hat pad. (Usually: a tight **closed** sound.)
-2. Lift your foot and strike the pad. (Usually: a ringing **open** sound.)
-3. Press the pedal without striking a pad. (Many kits: a soft **foot "chick"**.)
-4. Strike the pad open, then press the pedal. Does the ringing stop?
+1. Hold the pedal down and strike the hi-hat pad — a tight, short **closed** sound.
+2. Lift your foot and strike the pad — a ringing **open** sound.
+3. Press the pedal without striking a pad. Do you hear a soft foot “chick”, or nothing? (Units differ.)
+4. Strike the pad with the foot up, then press the pedal. Does the ringing stop?
 
-Write the results in your journal. The exercises below assume the most common behaviour; adapt them if yours differs.
+Write the results in your journal. If the hi-hat always sounds open, check that the pedal is plugged into the hi-hat jack — not the kick jack — before you switch on.
 
 ## Open hi-hat
 

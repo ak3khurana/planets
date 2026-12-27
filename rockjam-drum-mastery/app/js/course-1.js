@@ -138,27 +138,36 @@ Begin each session with a short prayer. Here is one you may use or adapt:
 
   C({ id: 'c02', part: 'Part II — Level 0: Orientation', level: 0, title: 'Meet Your RJTTED02',
     summary: 'Every pad, pedal, button and connection on the kit, the honest strengths and limits of a tabletop kit, and your first power-on.',
-    checks: ['Complete the first power-on checklist', 'Complete the pad discovery exercise and confirm your pad map', 'Audition all 12 kits and fill in the kit catalogue', 'Listen to all 10 demo songs and fill in the song catalogue', 'Record yourself and play it back'],
+    checks: ['Complete the first power-on checklist', 'Run the Pad finder and write your pad map in this chapter', 'Audition all 12 kits and fill in the kit catalogue', 'Listen to all 10 demo songs and fill in the song catalogue', 'Record yourself and play it back'],
     md: `
 The RockJam RJTTED02 is a seven-piece electronic drum kit in tabletop form: five velocity-sensitive pads, a bass-drum (kick) pedal and a hi-hat pedal, with its own speakers, metronome, recorder and USB MIDI. "Velocity-sensitive" means the harder you strike, the louder the sound — which means you can play with real dynamics.
 
-## The layout from the drummer's seat
+## The sounds of your kit
+
+If you have never played drums, here is what each sound is — in plain words. Tap each pad on the drawing in the web app to hear the app’s version.
+
+| Sound | What you hear | What it is for |
+| --- | --- | --- |
+| Hi-hat | A short “tss” or “tick” cymbal | Keeps the steady beat — the clock of the band |
+| Snare | A sharp “crack” | The strong beats 2 and 4 (the backbeat) |
+| Crash | A big “pshhh” that rings a long time | Marks the start of a new verse or chorus |
+| Mid tom (Tom 1) | A round, higher “dum” | Fills — short phrases between sections |
+| Low tom (Tom 2) | A deep “doom” | Fills, endings and big moments |
+| Kick (bass drum) | A deep “thump” from a pedal | The foundation under the beat |
+
+## Which pad is which on your kit
+
+The maker’s user guide numbers the five pads like this: **1 — open/close hi-hat, 2 — snare, 3 — low tom, 4 — crash, 5 — mid tom**, with two pedals: the **bass drum (kick)** and the **open/close hi-hat** pedal. Where each number sits is shown in the guide’s drawing of the front panel.
 
 @figure kitmap
 
-Sit with the control panel nearest to you and the RockJam logo at the far edge. The usual layout of this design is:
+You do not need to recognise the sounds to find them. Use the web app’s **Pad finder** (Kit & MIDI page): one pad glows on the screen, you hit that pad on your kit, and the app works out which sound it is — exactly, from the note your kit sends over its USB-C cable, or by listening through the microphone. It takes about a minute. From then on every drawing and lesson in the app shows your own kit. Write the result here, in pencil:
 
-| Position | Pad | Played by (right-handed set-up) |
-| --- | --- | --- |
-| Lower left | Hi-hat | Right hand (crossing over) or left hand |
-| Upper left | Crash cymbal | Either hand, usually right |
-| Centre | Snare drum | Left hand for backbeats; both hands for fills |
-| Upper right | Tom 1 (higher) | Either hand |
-| Lower right | Tom 2 (lower, "floor tom") | Right hand |
-| Right foot | Kick (bass drum) pedal | Right foot |
-| Left foot | Hi-hat pedal | Left foot |
+@figure wb-pads
 
-@key **Pad discovery:** pad sounds can differ between units and between kits. Select Kit 1, strike each pad and write down what you hear. If your layout differs from the table, adjust the pad map in the app (Kit tab → Pad map) so that everything in this course matches your instrument.
+@key **Your feet:** the kick pedal goes under your right foot and the hi-hat pedal under your left (the other way round if you play left-handed). The Pad finder also checks this and tells you if the pedals are swapped.
+
+**Which hand plays which pad?** Right-handed drummers keep time with the right hand on the hi-hat and play the snare with the left. If your hi-hat pad is on your left, cross the right hand over the left to reach it, as on a full kit — or play it with the left hand ("open-handed") if crossing feels awkward on the tabletop. If it is on your right, play it with the right hand without crossing. Choose one way and keep to it.
 
 ## The control panel
 
@@ -346,7 +355,7 @@ Because the pads are velocity-sensitive, **height is volume**. Consistent height
 
 Because tabletop pedals are triggers rather than full pedals, experiment with how lightly yours responds. Aim for a short, relaxed motion — not a stamp.
 
-**Hi-hat pedal.** Rest the heel on the floor and control the pedal with the ball of the foot. On kits of this design, holding the pedal down usually gives a closed hi-hat sound from the pad, lifting it gives an open sound, and pressing it by itself may give a foot "chick". Test yours now and note the result in your journal.
+**Hi-hat pedal.** Rest the heel on the floor and control the pedal with the ball of the foot. On the RJTTED02 the maker’s guide says the hi-hat pad plays an **open** (ringing) hi-hat while the pedal is **not** pressed, and a **closed** (short) hi-hat while it **is** pressed. Most grooves use the closed sound, so get used to keeping the hi-hat pedal held down, and lift the foot only for open notes. Test yours now and note the result in your journal.
 
 ## First exercises
 

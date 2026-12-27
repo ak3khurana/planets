@@ -10,7 +10,7 @@
 
   /* ------------------------------ storage ------------------------------ */
   const KEY = 'rjdm.v1';
-  const defaults = () => ({ checks: {}, journal: [], services: [], noteMap: null, layout: null, settings: { latency: 0, midiSound: false }, timing: [], last: 'c00', player: 'L1-05', rud: 'R01', svc: 0 });
+  const defaults = () => ({ checks: {}, journal: [], services: [], noteMap: null, layout: null, layoutInfo: null, pedals: null, settings: { latency: 0, midiSound: false }, timing: [], last: 'c00', player: 'L1-05', rud: 'R01', svc: 0 });
   let S = defaults();
   try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
@@ -36,7 +36,16 @@
   function claim(owner) { if (active && active !== owner) stopAll(); active = owner; $('#stopAll').hidden = false; }
 
   /* ------------------------------ Pattern player ------------------------------ */
-  const INSTN = { HH: 'Hi-hat', CR: 'Crash', SN: 'Snare', T1: 'Tom 1', T2: 'Tom 2', BD: 'Kick', HP: 'HH foot' };
+  const INSTN = { HH: 'Hi-hat', CR: 'Crash', SN: 'Snare', T1: 'Mid tom', T2: 'Low tom', BD: 'Kick', HP: 'HH foot' };
+  // Plain-language descriptions, for players who do not yet know the names of the drums.
+  const DESC = {
+    HH: '<b>Hi-hat</b> — a short “tss” cymbal that keeps the steady beat. On the RJTTED02 it rings open unless you hold the hi-hat pedal down.',
+    SN: '<b>Snare</b> — the sharp “crack” you play on beats 2 and 4.',
+    CR: '<b>Crash</b> — the big splashing cymbal that rings a long time; it marks the start of a new section.',
+    T1: '<b>Mid tom</b> (Tom 1) — a round “dum”, the higher of the two toms.',
+    T2: '<b>Low tom</b> (Tom 2) — a deep “doom”, the lower of the two toms.',
+  };
+  const DEFAULT_LAYOUT = { UL: 'CR', LL: 'HH', C: 'SN', UR: 'T1', LR: 'T2' };
   class Player {
     constructor(el, p, opt) {
       this.el = el; this.p = p; this.opt = opt || {};
@@ -201,6 +210,7 @@
     if (h.startsWith('lesson-')) { arg = h.slice(7); h = 'lesson'; }
     if (!VIEWS.includes(h)) h = 'today';
     if (active && !(active.keep && h === active.keep)) stopAll();
+    if (finder && h !== 'kit') pfStop('');
     $$('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + h));
     $$('.tabs a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + (h === 'lesson' ? 'course' : h) ? 'page' : 'false'));
     const fn = { today: initToday, course: initCourse, lesson: () => showLesson(arg), player: initPlayer, metronome: initMetro, rudiments: initRud, kit: initKit, timing: initTiming, practice: initPractice, journal: initJournal, service: initService, quiz: initQuiz, reference: initRef }[h];
@@ -212,7 +222,7 @@
 
   /* ------------------------------ Today ------------------------------ */
   let heroLayout = null;
-  function kitSVG(keys) { return DM.figure('kitmap', { layout: S.layout || undefined, keys }).svg; }
+  function kitSVG(keys) { return DM.figure('kitmap', { layout: S.layout || DEFAULT_LAYOUT, keys, pedals: S.pedals || undefined }).svg; }
   function bindPads(root) {
     $$('.pad', root).forEach((g) => {
       const hit = (e) => {
@@ -234,7 +244,9 @@
     $$(`.pad[data-k="${k === 'HO' ? 'HH' : k}"]`).forEach((g) => { g.classList.add('hit'); setTimeout(() => g.classList.remove('hit'), 110); });
   }
   function initToday(first) {
-    if (first || heroLayout !== JSON.stringify(S.layout)) { $('#heroKit').innerHTML = kitSVG(); bindPads($('#heroKit')); heroLayout = JSON.stringify(S.layout); }
+    const lk = JSON.stringify([S.layout, S.pedals]);
+    if (first || heroLayout !== lk) { $('#heroKit').innerHTML = kitSVG(); bindPads($('#heroKit')); heroLayout = lk; }
+    $('#heroKitNote').innerHTML = S.layoutInfo ? '' : 'The pad labels are a guess until the app learns your kit. <a href="#kit">Run the Pad finder</a> — it takes about a minute and needs no drum knowledge.';
     const lv = currentLevel();
     const tot = CHAPTERS.reduce((a, c) => a + chapProgress(c).n, 0), dn = CHAPTERS.reduce((a, c) => a + chapProgress(c).d, 0);
     $('#heroProgress').innerHTML = `<div class="prog">${DM.LEVELS.map((l) => `<i title="Level ${l.n}"><b style="width:${Math.round(levelProgress(l.n) * 100)}%"></b></i>`).join('')}</div><div class="progtxt">You are working on <b>Level ${lv} — ${esc(DM.LEVELS[lv].name)}</b> · ${dn} of ${tot} checklist items mastered</div>`;
@@ -273,7 +285,7 @@
     const blocks = DM.md.parse(c.md);
     const body = DM.html.blocksToHTML(blocks, {
       pattern: (pid, kind) => `<div data-pattern="${esc(pid)}" data-kind="${kind}"></div>`,
-      figure: (name, fig) => (name === 'kitmap' ? `<figure class="fig"><div class="kitfig">${kitSVG()}</div><figcaption>${esc(fig.caption)}</figcaption></figure>` : null),
+      figure: (name) => (name === 'kitmap' ? `<figure class="fig"><div class="kitfig">${kitSVG()}</div><figcaption>${S.layoutInfo ? 'Your RJTTED02 seen from the drummer’s seat, as the Pad finder found it.' : 'The labels are a guess until you run the <a href="#kit">Pad finder</a>, which learns your own kit.'}</figcaption></figure>` : null),
     });
     const i = ALLDOCS.indexOf(c);
     const prev = ALLDOCS[i - 1], next = ALLDOCS[i + 1];
@@ -450,6 +462,7 @@
   function midiMsg(e) {
     const [st, n, v] = e.data;
     if ((st & 0xf0) !== 0x90 || !v) return;
+    if (finder && finder.mode === 'midi') { pfMidiNote(n, e.timeStamp); return; }
     if (learnFor) {
       const m = JSON.parse(JSON.stringify(noteMap()));
       for (const k in m) m[k] = m[k].filter((x) => x !== n);
@@ -488,19 +501,174 @@
       $('#midiSound').checked = !!S.settings.midiSound;
       $('#midiSound').addEventListener('change', (e) => { S.settings.midiSound = e.target.checked; save(); });
       $('#mapReset').addEventListener('click', () => { S.noteMap = null; save(); drawNoteMap(); });
+      $('#pfMidi').addEventListener('click', pfStartMidi);
+      $('#pfMic').addEventListener('click', pfStartMic);
+      $('#pfCancel').addEventListener('click', () => pfStop('Pad finder stopped.'));
+      $('#pfNone').addEventListener('click', pfNothing);
     }
     const lay = S.layout || { UL: 'CR', LL: 'HH', C: 'SN', UR: 'T1', LR: 'T2' };
-    $('#layoutEd').innerHTML = Object.keys(POSN).map((pos) => `<div class="layrow"><b>${POSN[pos]}</b><select data-pos="${pos}" aria-label="${POSN[pos]} pad">${['CR', 'HH', 'SN', 'T1', 'T2'].map((k) => `<option value="${k}" ${lay[pos] === k ? 'selected' : ''}>${INSTN[k]}</option>`).join('')}</select></div>`).join('') + '<button class="btn small" id="layReset">Reset layout</button>';
-    $$('[data-pos]').forEach((s) => s.addEventListener('change', () => { const l = Object.assign({}, S.layout || lay); l[s.dataset.pos] = s.value; S.layout = l; save(); initKit(false); }));
-    $('#layReset').addEventListener('click', () => { S.layout = null; save(); initKit(false); });
+    drawBadge();
+    $('#layoutEd').innerHTML = Object.keys(POSN).map((pos) => `<div class="layrow"><b>${POSN[pos]}</b><select data-lpos="${pos}" aria-label="${POSN[pos]} pad">${['CR', 'HH', 'SN', 'T1', 'T2'].map((k) => `<option value="${k}" ${lay[pos] === k ? 'selected' : ''}>${INSTN[k]}</option>`).join('')}</select></div>`).join('') + '<button class="btn small" id="layReset">Reset layout</button>';
+    $$('[data-lpos]').forEach((s) => s.addEventListener('change', () => { const l = Object.assign({}, S.layout || lay); l[s.dataset.lpos] = s.value; S.layout = l; S.layoutInfo = { how: 'hand', date: today() }; save(); initKit(false); }));
+    $('#layReset').addEventListener('click', () => { S.layout = null; S.layoutInfo = null; S.pedals = null; save(); $('#pfResult').innerHTML = ''; initKit(false); });
     drawNoteMap();
   }
   function drawNoteMap() {
     const m = noteMap();
-    const parts = [['HH', 'Hi-hat closed'], ['HO', 'Hi-hat open'], ['HP', 'Hi-hat pedal'], ['SN', 'Snare'], ['T1', 'Tom 1'], ['T2', 'Tom 2'], ['CR', 'Crash'], ['BD', 'Kick']];
+    const parts = [['HH', 'Hi-hat closed'], ['HO', 'Hi-hat open'], ['HP', 'Hi-hat pedal'], ['SN', 'Snare'], ['T1', 'Mid tom (Tom 1)'], ['T2', 'Low tom (Tom 2)'], ['CR', 'Crash'], ['BD', 'Kick']];
     $('#noteMap').innerHTML = parts.map(([k, l]) => `<div class="maprow"><b>${l}</b><input aria-label="${l} MIDI notes" data-map="${k}" value="${(m[k] || []).join(', ')}"><button class="btn small ${learnFor === k ? 'learning' : ''}" data-learn="${k}">${learnFor === k ? 'Strike pad…' : 'Learn'}</button></div>`).join('');
     $$('[data-map]').forEach((i) => i.addEventListener('change', () => { const mm = JSON.parse(JSON.stringify(noteMap())); mm[i.dataset.map] = i.value.split(/[,\s]+/).map(Number).filter((x) => x >= 0 && x < 128); S.noteMap = mm; save(); }));
     $$('[data-learn]').forEach((b) => b.addEventListener('click', () => { learnFor = learnFor === b.dataset.learn ? null : b.dataset.learn; if (!midiAccess) connectMidi(); drawNoteMap(); }));
+  }
+
+
+  /* ------------------------------ Pad finder ------------------------------ */
+  const PF_STEPS = ['UL', 'LL', 'C', 'UR', 'LR', 'PL', 'PR'];
+  const PF_NAME = { UL: 'upper-left', LL: 'lower-left', C: 'centre', UR: 'upper-right', LR: 'lower-right', PL: 'pedal under your LEFT foot', PR: 'pedal under your RIGHT foot' };
+  let finder = null;
+  function drawBadge() {
+    const i = S.layoutInfo, b = $('#layoutBadge');
+    b.className = 'layout-badge' + (i ? ' ok' : '');
+    b.textContent = i ? `Pad labels: ${i.how === 'midi' ? 'read from your kit’s MIDI notes' : i.how === 'mic' ? 'found by listening to your kit' : 'set by hand'} (${i.date})` : 'Pad labels: a guess — run the Pad finder';
+  }
+  function pfTarget(pos) { $$('#kitBig .pad').forEach((g) => g.classList.toggle('target', g.dataset.pos === pos)); }
+  function pfShow() {
+    const f = finder, st = PF_STEPS[f.i], pedal = st[0] === 'P';
+    pfTarget(st);
+    $('#pfNone').hidden = !pedal;
+    $('#pfStep').innerHTML = `Step ${f.i + 1} of 7: ` + (pedal ? `press the <b>${PF_NAME[st]}</b> once.` : `hit the glowing <b>${PF_NAME[st]}</b> pad${f.mode === 'mic' ? ` (hit ${f.hits + 1} of 2)` : ''}.`);
+  }
+  function pfStop(msg) {
+    if (finder && finder.stopAudio) finder.stopAudio();
+    finder = null;
+    pfTarget(null);
+    $('#pfNone').hidden = true; $('#pfCancel').hidden = true;
+    $('#pfMidi').disabled = false; $('#pfMic').disabled = false;
+    if (msg != null) $('#pfStep').textContent = msg;
+  }
+  function pfBegin(f) {
+    finder = f;
+    $('#pfResult').innerHTML = '';
+    $('#pfMidi').disabled = true; $('#pfMic').disabled = true; $('#pfCancel').hidden = false;
+    $('#kitBig').scrollIntoView({ block: 'nearest' });
+  }
+  function pfNext() {
+    finder.i++;
+    if (finder.i >= PF_STEPS.length) pfFinish(); else pfShow();
+  }
+  function pfNothing() {
+    const f = finder; if (!f) return;
+    const st = PF_STEPS[f.i];
+    if (f.mode === 'midi') f.notes[st] = null; else f.pedals[st] = null;
+    pfNext();
+  }
+  async function pfStartMidi() {
+    pfStop('');
+    if (!midiAccess) await connectMidi();
+    let n = 0;
+    if (midiAccess) midiAccess.inputs.forEach(() => n++);
+    if (!n) { $('#pfStep').textContent = 'No kit found over USB. Connect the kit’s USB-C cable, switch the kit on and open the app file directly in Chrome or Edge — or use “Find by listening”.'; return; }
+    pfBegin({ mode: 'midi', i: 0, notes: {}, last: -1e9 });
+    pfShow();
+  }
+  function pfMidiNote(n, ts) {
+    const f = finder, st = PF_STEPS[f.i];
+    if (ts - f.last < 300) return; // one hit can send more than one note
+    const fam = DM.padfind.gmFamily(n);
+    if (st[0] !== 'P' && (fam === 'BD' || n === 44)) { $('#pfStep').innerHTML = 'That was a pedal. Hit the <b>glowing pad</b> with a stick.'; return; }
+    f.notes[st] = n; f.last = ts;
+    pfNext();
+  }
+  async function pfStartMic() {
+    pfStop('');
+    const ctx = E.ensure();
+    if (!ctx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('#pfStep').textContent = 'This browser cannot listen here. Open the app file directly in Chrome, Edge, Firefox or Safari — or use the USB cable.'; return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (err) { $('#pfStep').textContent = 'The microphone is blocked here. Open the app file directly in your browser and allow the microphone — or use the USB cable.'; return; }
+    const src = ctx.createMediaStreamSource(stream);
+    const proc = ctx.createScriptProcessor(2048, 1, 1);
+    const mute = ctx.createGain(); mute.gain.value = 0;
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+    const sr = ctx.sampleRate;
+    pfBegin({ mode: 'mic', i: 0, hits: 0, feats: {}, pedals: {}, state: 'calib', noise: [], prev: null,
+      stopAudio: () => { proc.onaudioprocess = null; proc.disconnect(); src.disconnect(); stream.getTracks().forEach((t) => t.stop()); } });
+    $('#pfStep').textContent = 'Listening to the room — stay quiet for two seconds…';
+    proc.onaudioprocess = (ev) => {
+      const f = finder;
+      if (!f || f.mode !== 'mic') return;
+      const blk = new Float32Array(ev.inputBuffer.getChannelData(0));
+      let sum = 0;
+      for (let i = 0; i < blk.length; i++) sum += blk[i] * blk[i];
+      const rms = Math.sqrt(sum / blk.length), now = performance.now();
+      if (f.state === 'calib') {
+        f.noise.push(rms);
+        if (f.noise.length * blk.length / sr > 1.8) { const nz = f.noise.slice().sort((a, b) => a - b)[Math.floor(f.noise.length / 2)]; f.thr = Math.max(nz * 8, 0.006); f.state = 'armed'; pfShow(); }
+        f.prev = blk;
+      } else if (f.state === 'armed') {
+        if (rms > f.thr) { f.cap = f.prev ? [f.prev, blk] : [blk]; f.len = f.cap.reduce((a, c) => a + c.length, 0); f.state = 'cap'; }
+        else f.prev = blk;
+      } else if (f.state === 'cap') {
+        f.cap.push(blk); f.len += blk.length;
+        if (f.len >= sr * 1.3) {
+          const all = new Float32Array(f.len); let o = 0;
+          for (const c of f.cap) { all.set(c, o); o += c.length; }
+          f.state = 'cool'; f.coolAt = now; f.quiet = 0;
+          $('#pfStep').textContent = 'Heard it — let it ring…';
+          pfMicHit(DM.padfind.features(all, sr));
+        }
+      } else if (f.state === 'cool') {
+        f.quiet = rms < f.thr * 1.2 ? f.quiet + 1 : 0;
+        if (now - f.coolAt > 500 && (f.quiet >= 4 || now - f.coolAt > 2600)) { f.state = 'armed'; f.prev = blk; if (finder) pfShow(); }
+      }
+    };
+  }
+  function pfMicHit(ft) {
+    const f = finder, st = PF_STEPS[f.i];
+    if (st[0] === 'P') { f.pedals[st] = ft; f.i++; if (f.i >= PF_STEPS.length) pfFinish(); return; }
+    (f.feats[st] = f.feats[st] || []).push(ft);
+    f.hits++;
+    if (f.hits >= 2) { f.hits = 0; f.i++; if (f.i >= PF_STEPS.length) pfFinish(); }
+  }
+  function pfFinish() {
+    const f = finder;
+    let r, pedals = 'normal';
+    if (f.mode === 'midi') {
+      r = DM.padfind.classifyMidi(f.notes);
+      const fam = (n) => (n == null ? null : DM.padfind.gmFamily(n));
+      if (fam(f.notes.PL) === 'BD' && fam(f.notes.PR) !== 'BD') pedals = 'swapped';
+    } else {
+      r = DM.padfind.classifyMic(f.feats);
+      pedals = DM.padfind.classifyPedals(f.pedals) || 'normal';
+    }
+    const how = f.mode;
+    pfStop('');
+    if (!r.ok) {
+      const pn = { UL: 'upper-left', LL: 'lower-left', C: 'centre', UR: 'upper-right', LR: 'lower-right' };
+      $('#pfStep').textContent = r.problem.replace(/\b(UL|LL|C|UR|LR)\b/g, (m) => pn[m]) + ' Try again, or use “Find by listening”.';
+      return;
+    }
+    S.layout = r.layout;
+    S.pedals = pedals === 'swapped' ? 'swapped' : null;
+    S.layoutInfo = { how, date: today(), unsure: r.unsure || [] };
+    if (how === 'midi') { // teach the note map the notes this kit really sends
+      const m = JSON.parse(JSON.stringify(noteMap()));
+      for (const pos of DM.padfind.POS) {
+        const k = r.layout[pos], n = f.notes[pos];
+        if (k === 'HH') continue; // 42 closed / 46 open stay as they are
+        for (const x in m) m[x] = m[x].filter((v) => v !== n);
+        m[k] = [n].concat(m[k] || []);
+      }
+      S.noteMap = m;
+    }
+    save();
+    initKit(false);
+    const un = (r.unsure || []).map((u) => ({ cymbals: 'the two cymbals', snare: 'the snare', toms: 'the two toms' }[u]));
+    $('#pfStep').innerHTML = '<b>Done.</b> Here is your kit:';
+    $('#pfResult').innerHTML = `<ul class="pf-res">${DM.padfind.POS.map((pos) => `<li><b>${POSN[pos]}:</b> ${DESC[r.layout[pos]]}</li>`).join('')}
+      <li><b>Pedals:</b> ${pedals === 'swapped' ? 'your kick pedal is under your <b>left</b> foot. For the usual set-up, swap the two pedals so the kick is under your right foot (left foot only if you play left-handed).' : 'kick under your right foot, hi-hat pedal under your left — the usual set-up.'}</li></ul>
+      ${un.length ? `<p class="note">I was less sure about ${un.join(' and ')}. Run the finder again with firm, even hits — or use the USB cable for an exact answer.</p>` : ''}
+      <p class="note">Every drawing and lesson in the app now uses this layout. Tap a pad on the drawing to hear the app’s version of that sound.</p>`;
   }
 
   /* ------------------------------ Timing lab ------------------------------ */

@@ -14,10 +14,12 @@
   function kitmap(opt) {
     opt = opt || {};
     const POS = { UL: [218, 214, 74], LL: [158, 452, 76], C: [388, 360, 78], UR: [500, 178, 76], LR: [640, 380, 78] };
+    // With opt.layout ({UL:'CR',...}) each pad is labelled with its sound; without it, with its position
+    // (the book cannot know a reader's unit); opt.blank draws no labels (cover art).
     const layout = opt.layout || { UL: 'CR', LL: 'HH', C: 'SN', UR: 'T1', LR: 'T2' };
-    const pads = {};
-    for (const pos in POS) pads[layout[pos]] = POS[pos];
-    const names = { CR: 'Crash', HH: 'Hi-hat', SN: 'Snare', T1: 'Tom 1', T2: 'Tom 2' };
+    const names = { CR: 'Crash', HH: 'Hi-hat', SN: 'Snare', T1: 'Mid tom', T2: 'Low tom' };
+    const subs = { T1: 'Tom 1 · higher', T2: 'Tom 2 · deeper' };
+    const posNames = { UL: ['Upper', 'left'], LL: ['Lower', 'left'], C: ['Centre', ''], UR: ['Upper', 'right'], LR: ['Lower', 'right'] };
     const keys = opt.keys || {};
     let s = '';
     // shadow + body
@@ -53,25 +55,36 @@
     });
     s += `<rect x="378" y="570" width="44" height="16" rx="2" fill="#0d0d0f"/><text x="400" y="583" font-family="monospace" font-size="13" font-weight="700" fill="#ff4d3a" text-anchor="middle">888</text>`;
     // pads
-    for (const k in pads) {
-      const [x, y, r] = pads[k];
-      s += `<g class="pad" data-k="${k}" tabindex="0" role="button" aria-label="${names[k]}">`;
+    for (const pos in POS) {
+      const k = layout[pos];
+      const [x, y, r] = POS[pos];
+      const lab = opt.layout ? names[k] : posNames[pos].join(' ');
+      s += `<g class="pad" data-k="${k}" data-pos="${pos}" tabindex="0" role="button" aria-label="${lab}">`;
+      s += `<circle class="pad-ring" cx="${x}" cy="${y}" r="${r + 14}" fill="none" stroke="#ec6a2c" stroke-width="5" opacity="0"/>`;
       s += `<circle cx="${x}" cy="${y + 4}" r="${r + 8}" fill="#000" opacity="0.35"/>`;
       s += `<circle cx="${x}" cy="${y}" r="${r + 8}" fill="#111214"/>`;
       s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#ec6a2c"/>`;
       s += `<circle cx="${x}" cy="${y}" r="${r - 5}" fill="#f6f4ef"/>`;
       s += `<circle class="pad-face" cx="${x}" cy="${y}" r="${r - 8}" fill="#1d1e21"/>`;
       s += `<circle cx="${x - r * 0.3}" cy="${y - r * 0.35}" r="${r * 0.45}" fill="#fff" opacity="0.035"/>`;
-      s += T(x, y + 2, names[k], { size: 20, weight: 700, fill: '#f6f4ef', cond: 1 });
-      if (keys[k]) s += T(x, y + 24, keys[k], { size: 13, weight: 600, fill: '#ec6a2c' });
+      if (opt.blank) { /* artwork only */ }
+      else if (opt.layout) {
+        s += T(x, y + 2, names[k], { size: 20, weight: 700, fill: '#f6f4ef', cond: 1 });
+        if (subs[k]) s += T(x, y + 20, subs[k], { size: 11, weight: 500, fill: '#c9c6bf' });
+        if (keys[k]) s += T(x, y + (subs[k] ? 38 : 24), keys[k], { size: 13, weight: 600, fill: '#ec6a2c' });
+      } else {
+        s += T(x, y - 2, posNames[pos][0], { size: 18, weight: 700, fill: '#f6f4ef', cond: 1 });
+        if (posNames[pos][1]) s += T(x, y + 18, posNames[pos][1], { size: 18, weight: 700, fill: '#f6f4ef', cond: 1 });
+      }
       s += `</g>`;
     }
     // pedals
-    const pedal = (x, k, lab, key) => `<g class="pad" data-k="${k}" tabindex="0" role="button" aria-label="${lab}"><rect x="${x}" y="618" width="120" height="50" rx="10" fill="#1b1c1f" stroke="#ec6a2c" stroke-width="2"/>` + T(x + 60, 640, lab, { size: 15, weight: 700, fill: '#f6f4ef', cond: 1 }) + (key ? T(x + 60, 659, key, { size: 12, weight: 600, fill: '#ec6a2c' }) : T(x + 60, 659, k === 'HP' ? 'left foot' : 'right foot', { size: 12, fill: '#c9c6bf' })) + `</g>`;
-    s += pedal(190, 'HP', 'Hi-hat pedal', keys.HP);
-    s += pedal(490, 'BD', 'Kick pedal', keys.BD);
+    const kickLeft = opt.pedals === 'swapped';
+    const pedal = (x, k, lab, key, side) => `<g class="pad" data-k="${k}" data-pos="${side}" tabindex="0" role="button" aria-label="${lab}"><rect class="pad-ring" x="${x - 6}" y="612" width="132" height="62" rx="13" fill="none" stroke="#ec6a2c" stroke-width="4" opacity="0"/><rect x="${x}" y="618" width="120" height="50" rx="10" fill="#1b1c1f" stroke="#ec6a2c" stroke-width="2"/>` + T(x + 60, 640, opt.blank ? '' : lab, { size: 15, weight: 700, fill: '#f6f4ef', cond: 1 }) + (key ? T(x + 60, 659, key, { size: 12, weight: 600, fill: '#ec6a2c' }) : T(x + 60, 659, side === 'PL' ? 'left foot' : 'right foot', { size: 12, fill: '#c9c6bf' })) + `</g>`;
+    s += kickLeft ? pedal(190, 'BD', 'Kick pedal', keys.BD, 'PL') : pedal(190, 'HP', 'Hi-hat pedal', keys.HP, 'PL');
+    s += kickLeft ? pedal(490, 'HP', 'Hi-hat pedal', keys.HP, 'PR') : pedal(490, 'BD', 'Kick pedal', keys.BD, 'PR');
     const W = 800, H = 676;
-    return { kind: 'svg', w: W, h: H, svg: `<svg xmlns="http://www.w3.org/2000/svg" class="dm-kitmap" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>RJTTED02 seen from the drummer’s seat</title>${s}</svg>`, caption: 'The RJTTED02 seen from the drummer’s seat (usual layout; confirm on Kit 1).' };
+    return { kind: 'svg', w: W, h: H, svg: `<svg xmlns="http://www.w3.org/2000/svg" class="dm-kitmap" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>RJTTED02 seen from the drummer’s seat</title>${s}</svg>`, caption: opt.layout ? 'Your RJTTED02 seen from the drummer’s seat.' : 'The five pad positions as seen from the drummer’s seat. The app’s Pad finder tells you which sound each one plays on your unit.' };
   }
 
   /* --------------------------- Note values --------------------------- */
@@ -174,6 +187,7 @@
       case 'trouble': return table(['Problem', 'Try this'], DM.TROUBLE, [30, 70]);
       case 'glossary': return table(['Term', 'Meaning'], DM.GLOSSARY, [24, 76]);
       case 'verses': return table(['Reference', 'Text (KJV)'], DM.VERSES, [20, 80]);
+      case 'wb-pads': return table(['Position (from the drummer’s seat)', 'Sound on my kit (Pad finder)', 'I play it with'], ['Upper left', 'Lower left', 'Centre', 'Upper right', 'Lower right', 'Pedal under left foot', 'Pedal under right foot'].map((x) => [x, '', '']), [34, 38, 28]);
       case 'wb-kits': return table(['#', 'Character of the sound', 'Crash (gentle/harsh)', 'Best use', 'Reverb'], blank(12, ['#', '', '', '', '']), [6, 38, 18, 24, 14]);
       case 'wb-songs': return table(['#', 'Style', 'Tempo', 'Meter', 'Play-along notes'], blank(10, ['#', '', '', '', '']), [6, 24, 12, 12, 46]);
       case 'wb-log': return table(['Date', 'Minutes', 'Focus', 'Tempos reached', 'Notes / prayer'], blank(14, ['', '', '', '', '']), [14, 10, 26, 18, 32]);

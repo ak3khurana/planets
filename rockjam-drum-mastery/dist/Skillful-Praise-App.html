@@ -286,6 +286,27 @@ th{font:700 15px var(--head);background:var(--panel)}
 .ex.full .ex-nt svg{height:auto}
 .monitor:empty::before{content:'Strike a pad: its MIDI note appears here.';opacity:.6}
 
+.finder{border:1px solid #3a3b40;border-radius:14px;padding:16px 18px;margin:14px 0 22px;background:#26272b}
+.finder h2{margin-top:0}
+.pf-step{font:600 20px/1.35 var(--head);color:#fff;min-height:1.4em;margin:12px 0 6px}
+.pf-step b{color:var(--acc)}
+.pf-res{list-style:none;padding:0;margin:8px 0}
+.pf-res li{padding:7px 0;border-bottom:1px solid #3a3b40}
+.pf-res b{color:#fff}
+.layout-badge{display:inline-block;font-size:14px;padding:4px 10px;border-radius:999px;background:#3a3b40;color:#f1efea;margin:0}
+.layout-badge.ok{background:#1f5133}
+.hero-note{font-size:15px;color:#d8d5ce}
+.hero-note a{color:#fff}
+.sub2{margin-top:8px}
+.pad .pad-ring{transition:opacity .2s}
+.pad.target .pad-ring{opacity:1;animation:pfpulse 1s ease-in-out infinite}
+@keyframes pfpulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pad.target .pad-ring{animation:none}}
+
+[hidden]{display:none!important}
+.kitwrap{align-items:start}
+@media (min-width:900px){#kitBig{position:sticky;top:120px}}
+
 </style>
 </head>
 <body>
@@ -321,6 +342,7 @@ th{font:700 15px var(--head);background:var(--panel)}
     <div class="hero-side">
       <h1>Play skilfully, serve faithfully</h1>
       <p class="lead">A complete course for the RockJam RJTTED02 — from holding the sticks for the first time to leading the time of a whole congregation. Tap a pad to hear it.</p>
+      <p class="hero-note" id="heroKitNote"></p>
       <div id="heroProgress"></div>
       <div class="row">
         <a class="btn primary" id="continueBtn" href="#course">Start the course</a>
@@ -432,8 +454,23 @@ th{font:700 15px var(--head);background:var(--panel)}
       <div id="kitBig"></div>
       <div class="kit-side">
         <h1>Kit &amp; MIDI</h1>
-        <p>Tap the pads, or use the keys shown. Connect the RJTTED02 by USB (Chrome or Edge) and the app will hear your real pads — for the timing lab, MIDI learn and optional app sounds.</p>
-        <div class="row"><button class="btn primary" id="midiBtn">Connect USB MIDI</button></div>
+        <p class="layout-badge" id="layoutBadge"></p>
+        <div class="finder">
+          <h2>Pad finder</h2>
+          <p>Teach the app your own kit — no drum names needed. A pad glows on the drawing: hit that pad on your kit. The app works out each sound by itself, then every drawing and lesson matches your kit.</p>
+          <div class="row">
+            <button class="btn primary" id="pfMidi">Find with the USB cable</button>
+            <button class="btn" id="pfMic">Find by listening</button>
+            <button class="btn" id="pfNone" hidden>Nothing happened</button>
+            <button class="btn" id="pfCancel" hidden>Cancel</button>
+          </div>
+          <p class="pf-step" id="pfStep" aria-live="polite"></p>
+          <div id="pfResult"></div>
+          <p class="note"><b>USB cable</b> (exact): connect the kit’s USB-C cable to a computer or Android phone and use Chrome or Edge. <b>Listening</b>: unplug headphones from the kit, set its volume to about half, and allow the microphone. Both work when the app file is opened directly in the browser.</p>
+        </div>
+        <h2 class="sub2">Live MIDI</h2>
+        <p>Your pads can also drive the timing lab, MIDI learn and optional app sounds.</p>
+        <div class="row"><button class="btn" id="midiBtn">Connect USB MIDI</button></div>
         <p class="note" id="midiStatus">MIDI not connected.</p>
         <label class="chk"><input type="checkbox" id="midiSound"> Play app sounds for MIDI notes</label>
         <div class="monitor" id="midiMon" aria-live="polite"></div>
@@ -444,7 +481,7 @@ th{font:700 15px var(--head);background:var(--panel)}
     <div class="wrap grid2">
       <div>
         <h2>Pad layout</h2>
-        <p>Confirm what each physical pad plays on Kit 1 of your unit. The drawing updates to match.</p>
+        <p>The Pad finder fills this in for you. You can also set it by hand: choose what each pad plays on Kit 1. The drawing updates to match.</p>
         <div id="layoutEd"></div>
       </div>
       <div>
@@ -1891,18 +1928,18 @@ th{font:700 15px var(--head);background:var(--panel)}
     { key: 'DC in / charging', what: 'Charges the built-in rechargeable battery (listed at up to about 10 hours of play) and powers the kit.' },
     { key: 'Headphone output', what: 'Private practice; also the usual line feed to an amplifier, PA or recorder (via an adapter or DI box).' },
     { key: 'AUX input', what: 'Plays music from a phone or computer through the kit so you can play along with recordings.' },
-    { key: 'USB MIDI', what: 'Sends your pad hits to a computer or tablet. The web app in this course can listen to it, and music software can play richer drum sounds from it.' },
-    { key: 'Pedal jacks', what: 'Connect the bass-drum (kick) pedal and the hi-hat pedal.' },
-    { key: 'Bluetooth MIDI', what: 'Some listings and the maker’s guide describe Bluetooth MIDI on this model; check your unit and its leaflet.' },
+    { key: 'USB MIDI (USB-C)', what: 'Wired MIDI over the included USB-C cable. Sends your pad hits to a computer, tablet or phone. The web app uses it for the exact Pad finder and the timing lab; music software can play richer drum sounds from it.' },
+    { key: 'Pedal jacks', what: 'Connect the bass-drum (kick) pedal and the open/close hi-hat pedal. Plug them in before switching on.' },
+    { key: 'Wireless (Bluetooth) MIDI', what: 'The box and the maker’s guide list wireless MIDI. In your music app’s Bluetooth MIDI settings, search for “RockJam BT MIDI”.' },
   ];
 
-  /* Default pad layout as seen from the drummer's seat (verify on Kit 1). */
+  /* Keyboard keys for each sound in the web app. Pad positions come from the Pad finder. */
   DM.PADS = [
-    { k: 'CR', label: 'Crash', pos: 'upper left', key: 'U' },
-    { k: 'HH', label: 'Hi-hat', pos: 'lower left', key: 'F' },
-    { k: 'SN', label: 'Snare', pos: 'centre', key: 'J' },
-    { k: 'T1', label: 'Tom 1', pos: 'upper right', key: 'K' },
-    { k: 'T2', label: 'Tom 2', pos: 'lower right', key: 'L' },
+    { k: 'CR', label: 'Crash', manual: 4, key: 'U' },
+    { k: 'HH', label: 'Hi-hat (open/close)', manual: 1, key: 'F' },
+    { k: 'SN', label: 'Snare', manual: 2, key: 'J' },
+    { k: 'T1', label: 'Mid tom (Tom 1)', manual: 5, key: 'K' },
+    { k: 'T2', label: 'Low tom (Tom 2)', manual: 3, key: 'L' },
     { k: 'BD', label: 'Kick pedal', pos: 'right foot', key: 'Space' },
     { k: 'HP', label: 'Hi-hat pedal', pos: 'left foot', key: 'V' },
   ];
@@ -2013,7 +2050,7 @@ th{font:700 15px var(--head);background:var(--panel)}
     ['One pad is silent or weak', 'Strike the centre of the pad; try another kit (KIT+) to confirm; power off and on again. If it persists, contact the retailer or RockJam support.'],
     ['A pad double-triggers or sounds when another is struck', 'Place the kit on a solid, flat surface on a non-slip mat; avoid resting arms or wrists on the body; play from the centre of each pad.'],
     ['Pedal does nothing', 'Push each pedal plug fully into the correct jack (kick vs hi-hat); power off before re-connecting, then power on with the pedals already connected.'],
-    ['Hi-hat stays open or closed', 'Check the hi-hat pedal is connected before power-up and that your foot is not resting on it.'],
+    ['Hi-hat always rings open', 'That is normal with the pedal up: the hi-hat pad plays open until the hi-hat pedal is pressed. Hold the pedal down for a closed sound. If pressing it changes nothing, check it is in the hi-hat jack and was plugged in before power-up.'],
     ['Click and song tempo are not what you set', 'TEMPO adjusts both; press TEMPO−/+ while the click or song is running and read the display.'],
     ['Hum or buzz through a PA', 'Use a DI box from the headphone output; try a ground-lift on the DI; keep audio cables away from power cables.'],
     ['Computer does not see the kit over USB', 'Use a data-capable USB cable; try another port; in a browser, use Chrome or Edge and allow MIDI access; close other programs that may be using the device.'],
@@ -2240,27 +2277,36 @@ Begin each session with a short prayer. Here is one you may use or adapt:
 
   C({ id: 'c02', part: 'Part II — Level 0: Orientation', level: 0, title: 'Meet Your RJTTED02',
     summary: 'Every pad, pedal, button and connection on the kit, the honest strengths and limits of a tabletop kit, and your first power-on.',
-    checks: ['Complete the first power-on checklist', 'Complete the pad discovery exercise and confirm your pad map', 'Audition all 12 kits and fill in the kit catalogue', 'Listen to all 10 demo songs and fill in the song catalogue', 'Record yourself and play it back'],
+    checks: ['Complete the first power-on checklist', 'Run the Pad finder and write your pad map in this chapter', 'Audition all 12 kits and fill in the kit catalogue', 'Listen to all 10 demo songs and fill in the song catalogue', 'Record yourself and play it back'],
     md: `
 The RockJam RJTTED02 is a seven-piece electronic drum kit in tabletop form: five velocity-sensitive pads, a bass-drum (kick) pedal and a hi-hat pedal, with its own speakers, metronome, recorder and USB MIDI. "Velocity-sensitive" means the harder you strike, the louder the sound — which means you can play with real dynamics.
 
-## The layout from the drummer's seat
+## The sounds of your kit
+
+If you have never played drums, here is what each sound is — in plain words. Tap each pad on the drawing in the web app to hear the app’s version.
+
+| Sound | What you hear | What it is for |
+| --- | --- | --- |
+| Hi-hat | A short “tss” or “tick” cymbal | Keeps the steady beat — the clock of the band |
+| Snare | A sharp “crack” | The strong beats 2 and 4 (the backbeat) |
+| Crash | A big “pshhh” that rings a long time | Marks the start of a new verse or chorus |
+| Mid tom (Tom 1) | A round, higher “dum” | Fills — short phrases between sections |
+| Low tom (Tom 2) | A deep “doom” | Fills, endings and big moments |
+| Kick (bass drum) | A deep “thump” from a pedal | The foundation under the beat |
+
+## Which pad is which on your kit
+
+The maker’s user guide numbers the five pads like this: **1 — open/close hi-hat, 2 — snare, 3 — low tom, 4 — crash, 5 — mid tom**, with two pedals: the **bass drum (kick)** and the **open/close hi-hat** pedal. Where each number sits is shown in the guide’s drawing of the front panel.
 
 @figure kitmap
 
-Sit with the control panel nearest to you and the RockJam logo at the far edge. The usual layout of this design is:
+You do not need to recognise the sounds to find them. Use the web app’s **Pad finder** (Kit & MIDI page): one pad glows on the screen, you hit that pad on your kit, and the app works out which sound it is — exactly, from the note your kit sends over its USB-C cable, or by listening through the microphone. It takes about a minute. From then on every drawing and lesson in the app shows your own kit. Write the result here, in pencil:
 
-| Position | Pad | Played by (right-handed set-up) |
-| --- | --- | --- |
-| Lower left | Hi-hat | Right hand (crossing over) or left hand |
-| Upper left | Crash cymbal | Either hand, usually right |
-| Centre | Snare drum | Left hand for backbeats; both hands for fills |
-| Upper right | Tom 1 (higher) | Either hand |
-| Lower right | Tom 2 (lower, "floor tom") | Right hand |
-| Right foot | Kick (bass drum) pedal | Right foot |
-| Left foot | Hi-hat pedal | Left foot |
+@figure wb-pads
 
-@key **Pad discovery:** pad sounds can differ between units and between kits. Select Kit 1, strike each pad and write down what you hear. If your layout differs from the table, adjust the pad map in the app (Kit tab → Pad map) so that everything in this course matches your instrument.
+@key **Your feet:** the kick pedal goes under your right foot and the hi-hat pedal under your left (the other way round if you play left-handed). The Pad finder also checks this and tells you if the pedals are swapped.
+
+**Which hand plays which pad?** Right-handed drummers keep time with the right hand on the hi-hat and play the snare with the left. If your hi-hat pad is on your left, cross the right hand over the left to reach it, as on a full kit — or play it with the left hand ("open-handed") if crossing feels awkward on the tabletop. If it is on your right, play it with the right hand without crossing. Choose one way and keep to it.
 
 ## The control panel
 
@@ -2448,7 +2494,7 @@ Because the pads are velocity-sensitive, **height is volume**. Consistent height
 
 Because tabletop pedals are triggers rather than full pedals, experiment with how lightly yours responds. Aim for a short, relaxed motion — not a stamp.
 
-**Hi-hat pedal.** Rest the heel on the floor and control the pedal with the ball of the foot. On kits of this design, holding the pedal down usually gives a closed hi-hat sound from the pad, lifting it gives an open sound, and pressing it by itself may give a foot "chick". Test yours now and note the result in your journal.
+**Hi-hat pedal.** Rest the heel on the floor and control the pedal with the ball of the foot. On the RJTTED02 the maker’s guide says the hi-hat pad plays an **open** (ringing) hi-hat while the pedal is **not** pressed, and a **closed** (short) hi-hat while it **is** pressed. Most grooves use the closed sound, so get used to keeping the hi-hat pedal held down, and lift the foot only for open notes. Test yours now and note the result in your journal.
 
 ## First exercises
 
@@ -2630,9 +2676,11 @@ A **groove** is a repeating pattern that gives a song its pulse and feel. Your f
 - **Right hand — the timekeeper.** Plays the hi-hat (later the crash, toms or ride patterns). Steady and even.
 - **Left hand — the backbeat.** Plays the snare, usually on beats 2 and 4.
 - **Right foot — the foundation.** Plays the kick drum, usually locking with the bass line.
-- **Left foot — the anchor.** Controls the hi-hat and can keep a quiet pulse.
+- **Left foot — the anchor.** Holds the hi-hat pedal down so the hi-hat sounds closed (on the RJTTED02 it rings open while the pedal is up), and lifts only for open notes.
 
-On this kit the hi-hat pad is at the lower left. Right-handed drummers usually cross the right hand over the left to play it, so that the left hand stays free for the snare — just as on a full kit. If crossing feels awkward on the tabletop, you may play the hi-hat with the left hand and the snare with the right ("open-handed"). Choose one approach and be consistent.
+Find your hi-hat pad with the app’s Pad finder (Chapter 2). If it is on your left, right-handed drummers usually cross the right hand over the left to play it, so that the left hand stays free for the snare — just as on a full kit. If crossing feels awkward on the tabletop, you may play the hi-hat with the left hand and the snare with the right ("open-handed"). If it is on your right, simply play it with the right hand. Choose one approach and be consistent.
+
+@church Keep the hi-hat pedal pressed for nearly all hymn and worship grooves: a ringing open hi-hat is far too busy under a congregation.
 
 ## The layering method
 
@@ -2851,14 +2899,14 @@ The left foot completes the drummer. On a full kit it opens and closes the hi-ha
 
 ## How your hi-hat pedal works
 
-Test on Kit 1:
+The maker’s guide describes it simply: with the pedal **not pressed**, the hi-hat pad plays an **open** hi-hat; with the pedal **pressed**, it plays a **closed** hi-hat. Check it on Kit 1:
 
-1. Hold the pedal down and strike the hi-hat pad. (Usually: a tight **closed** sound.)
-2. Lift your foot and strike the pad. (Usually: a ringing **open** sound.)
-3. Press the pedal without striking a pad. (Many kits: a soft **foot "chick"**.)
-4. Strike the pad open, then press the pedal. Does the ringing stop?
+1. Hold the pedal down and strike the hi-hat pad — a tight, short **closed** sound.
+2. Lift your foot and strike the pad — a ringing **open** sound.
+3. Press the pedal without striking a pad. Do you hear a soft foot “chick”, or nothing? (Units differ.)
+4. Strike the pad with the foot up, then press the pedal. Does the ringing stop?
 
-Write the results in your journal. The exercises below assume the most common behaviour; adapt them if yours differs.
+Write the results in your journal. If the hi-hat always sounds open, check that the pedal is plugged into the hi-hat jack — not the kick jack — before you switch on.
 
 ## Open hi-hat
 
@@ -3781,7 +3829,12 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
 [ ] Mentor a beginner through Level 1.` },
     { id: 'aI', title: 'Appendix I — Workbook Pages', md: `Copy these pages, or use the editable Word version. The web app’s journal and service planner keep the same information digitally.
 
+### My pad map
+
+@figure wb-pads
+
 ### Kit catalogue
+
 @figure wb-kits
 
 ### Song catalogue
@@ -3814,10 +3867,12 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
   function kitmap(opt) {
     opt = opt || {};
     const POS = { UL: [218, 214, 74], LL: [158, 452, 76], C: [388, 360, 78], UR: [500, 178, 76], LR: [640, 380, 78] };
+    // With opt.layout ({UL:'CR',...}) each pad is labelled with its sound; without it, with its position
+    // (the book cannot know a reader's unit); opt.blank draws no labels (cover art).
     const layout = opt.layout || { UL: 'CR', LL: 'HH', C: 'SN', UR: 'T1', LR: 'T2' };
-    const pads = {};
-    for (const pos in POS) pads[layout[pos]] = POS[pos];
-    const names = { CR: 'Crash', HH: 'Hi-hat', SN: 'Snare', T1: 'Tom 1', T2: 'Tom 2' };
+    const names = { CR: 'Crash', HH: 'Hi-hat', SN: 'Snare', T1: 'Mid tom', T2: 'Low tom' };
+    const subs = { T1: 'Tom 1 · higher', T2: 'Tom 2 · deeper' };
+    const posNames = { UL: ['Upper', 'left'], LL: ['Lower', 'left'], C: ['Centre', ''], UR: ['Upper', 'right'], LR: ['Lower', 'right'] };
     const keys = opt.keys || {};
     let s = '';
     // shadow + body
@@ -3853,25 +3908,36 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
     });
     s += `<rect x="378" y="570" width="44" height="16" rx="2" fill="#0d0d0f"/><text x="400" y="583" font-family="monospace" font-size="13" font-weight="700" fill="#ff4d3a" text-anchor="middle">888</text>`;
     // pads
-    for (const k in pads) {
-      const [x, y, r] = pads[k];
-      s += `<g class="pad" data-k="${k}" tabindex="0" role="button" aria-label="${names[k]}">`;
+    for (const pos in POS) {
+      const k = layout[pos];
+      const [x, y, r] = POS[pos];
+      const lab = opt.layout ? names[k] : posNames[pos].join(' ');
+      s += `<g class="pad" data-k="${k}" data-pos="${pos}" tabindex="0" role="button" aria-label="${lab}">`;
+      s += `<circle class="pad-ring" cx="${x}" cy="${y}" r="${r + 14}" fill="none" stroke="#ec6a2c" stroke-width="5" opacity="0"/>`;
       s += `<circle cx="${x}" cy="${y + 4}" r="${r + 8}" fill="#000" opacity="0.35"/>`;
       s += `<circle cx="${x}" cy="${y}" r="${r + 8}" fill="#111214"/>`;
       s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#ec6a2c"/>`;
       s += `<circle cx="${x}" cy="${y}" r="${r - 5}" fill="#f6f4ef"/>`;
       s += `<circle class="pad-face" cx="${x}" cy="${y}" r="${r - 8}" fill="#1d1e21"/>`;
       s += `<circle cx="${x - r * 0.3}" cy="${y - r * 0.35}" r="${r * 0.45}" fill="#fff" opacity="0.035"/>`;
-      s += T(x, y + 2, names[k], { size: 20, weight: 700, fill: '#f6f4ef', cond: 1 });
-      if (keys[k]) s += T(x, y + 24, keys[k], { size: 13, weight: 600, fill: '#ec6a2c' });
+      if (opt.blank) { /* artwork only */ }
+      else if (opt.layout) {
+        s += T(x, y + 2, names[k], { size: 20, weight: 700, fill: '#f6f4ef', cond: 1 });
+        if (subs[k]) s += T(x, y + 20, subs[k], { size: 11, weight: 500, fill: '#c9c6bf' });
+        if (keys[k]) s += T(x, y + (subs[k] ? 38 : 24), keys[k], { size: 13, weight: 600, fill: '#ec6a2c' });
+      } else {
+        s += T(x, y - 2, posNames[pos][0], { size: 18, weight: 700, fill: '#f6f4ef', cond: 1 });
+        if (posNames[pos][1]) s += T(x, y + 18, posNames[pos][1], { size: 18, weight: 700, fill: '#f6f4ef', cond: 1 });
+      }
       s += `</g>`;
     }
     // pedals
-    const pedal = (x, k, lab, key) => `<g class="pad" data-k="${k}" tabindex="0" role="button" aria-label="${lab}"><rect x="${x}" y="618" width="120" height="50" rx="10" fill="#1b1c1f" stroke="#ec6a2c" stroke-width="2"/>` + T(x + 60, 640, lab, { size: 15, weight: 700, fill: '#f6f4ef', cond: 1 }) + (key ? T(x + 60, 659, key, { size: 12, weight: 600, fill: '#ec6a2c' }) : T(x + 60, 659, k === 'HP' ? 'left foot' : 'right foot', { size: 12, fill: '#c9c6bf' })) + `</g>`;
-    s += pedal(190, 'HP', 'Hi-hat pedal', keys.HP);
-    s += pedal(490, 'BD', 'Kick pedal', keys.BD);
+    const kickLeft = opt.pedals === 'swapped';
+    const pedal = (x, k, lab, key, side) => `<g class="pad" data-k="${k}" data-pos="${side}" tabindex="0" role="button" aria-label="${lab}"><rect class="pad-ring" x="${x - 6}" y="612" width="132" height="62" rx="13" fill="none" stroke="#ec6a2c" stroke-width="4" opacity="0"/><rect x="${x}" y="618" width="120" height="50" rx="10" fill="#1b1c1f" stroke="#ec6a2c" stroke-width="2"/>` + T(x + 60, 640, opt.blank ? '' : lab, { size: 15, weight: 700, fill: '#f6f4ef', cond: 1 }) + (key ? T(x + 60, 659, key, { size: 12, weight: 600, fill: '#ec6a2c' }) : T(x + 60, 659, side === 'PL' ? 'left foot' : 'right foot', { size: 12, fill: '#c9c6bf' })) + `</g>`;
+    s += kickLeft ? pedal(190, 'BD', 'Kick pedal', keys.BD, 'PL') : pedal(190, 'HP', 'Hi-hat pedal', keys.HP, 'PL');
+    s += kickLeft ? pedal(490, 'HP', 'Hi-hat pedal', keys.HP, 'PR') : pedal(490, 'BD', 'Kick pedal', keys.BD, 'PR');
     const W = 800, H = 676;
-    return { kind: 'svg', w: W, h: H, svg: `<svg xmlns="http://www.w3.org/2000/svg" class="dm-kitmap" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>RJTTED02 seen from the drummer’s seat</title>${s}</svg>`, caption: 'The RJTTED02 seen from the drummer’s seat (usual layout; confirm on Kit 1).' };
+    return { kind: 'svg', w: W, h: H, svg: `<svg xmlns="http://www.w3.org/2000/svg" class="dm-kitmap" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"><title>RJTTED02 seen from the drummer’s seat</title>${s}</svg>`, caption: opt.layout ? 'Your RJTTED02 seen from the drummer’s seat.' : 'The five pad positions as seen from the drummer’s seat. The app’s Pad finder tells you which sound each one plays on your unit.' };
   }
 
   /* --------------------------- Note values --------------------------- */
@@ -3974,6 +4040,7 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
       case 'trouble': return table(['Problem', 'Try this'], DM.TROUBLE, [30, 70]);
       case 'glossary': return table(['Term', 'Meaning'], DM.GLOSSARY, [24, 76]);
       case 'verses': return table(['Reference', 'Text (KJV)'], DM.VERSES, [20, 80]);
+      case 'wb-pads': return table(['Position (from the drummer’s seat)', 'Sound on my kit (Pad finder)', 'I play it with'], ['Upper left', 'Lower left', 'Centre', 'Upper right', 'Lower right', 'Pedal under left foot', 'Pedal under right foot'].map((x) => [x, '', '']), [34, 38, 28]);
       case 'wb-kits': return table(['#', 'Character of the sound', 'Crash (gentle/harsh)', 'Best use', 'Reverb'], blank(12, ['#', '', '', '', '']), [6, 38, 18, 24, 14]);
       case 'wb-songs': return table(['#', 'Style', 'Tempo', 'Meter', 'Play-along notes'], blank(10, ['#', '', '', '', '']), [6, 24, 12, 12, 46]);
       case 'wb-log': return table(['Date', 'Minutes', 'Focus', 'Tempos reached', 'Notes / prayer'], blank(14, ['', '', '', '', '']), [14, 10, 26, 18, 32]);
@@ -4039,6 +4106,163 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
 
 </script>
 <script>
+/* Pad finder: works out which sound each pad of the user's own kit plays.
+   - From MIDI: the RJTTED02 sends a note number for each hit; General MIDI note numbers name the sound.
+   - From the microphone: each pad is struck while the app listens. The five recordings are compared
+     with each other: the two brightest are the cymbals (the one that rings longer is the crash, the other
+     the hi-hat), the brightest of the other three is the snare, and of the last two the higher-pitched
+     is the mid tom (Tom 1) and the lower the low tom (Tom 2).
+   Pure functions only; the app supplies the audio and the user interface. */
+(function (G) {
+  'use strict';
+  const DM = (G.DM = G.DM || {});
+  const POS = ['UL', 'LL', 'C', 'UR', 'LR'];
+
+  /* ---------------- MIDI ---------------- */
+  const GM = {
+    HH: [42, 44, 46, 22, 26], SN: [38, 40, 37, 39], CR: [49, 57, 55, 52, 51, 59, 53],
+    TOM: [41, 43, 45, 47, 48, 50], BD: [35, 36],
+  };
+  function gmFamily(n) { for (const k in GM) if (GM[k].includes(n)) return k; return null; }
+
+  // notes: {UL: n, LL: n, C: n, UR: n, LR: n} -> {ok, layout, problem}
+  function classifyMidi(notes) {
+    const layout = {}, toms = [];
+    const seen = {};
+    for (const pos of POS) {
+      const n = notes[pos];
+      const fam = gmFamily(n);
+      if (n == null) return { ok: false, problem: 'No note was received for one of the pads.' };
+      if (!fam || fam === 'BD') return { ok: false, problem: `The pad at ${pos} sent note ${n}, which is not a General MIDI pad sound.` };
+      if (fam === 'TOM') { toms.push([pos, n]); continue; }
+      if (seen[fam]) return { ok: false, problem: `Two pads sent ${fam === 'HH' ? 'hi-hat' : fam === 'SN' ? 'snare' : 'crash'} notes. Hit each glowing pad once, cleanly.` };
+      seen[fam] = 1;
+      layout[pos] = fam;
+    }
+    if (toms.length !== 2 || !seen.HH || !seen.SN || !seen.CR) return { ok: false, problem: 'The notes did not include one hi-hat, one snare, one crash and two toms.' };
+    if (toms[0][1] === toms[1][1]) return { ok: false, problem: 'Both tom pads sent the same note.' };
+    toms.sort((a, b) => b[1] - a[1]); // higher note = higher-pitched tom
+    layout[toms[0][0]] = 'T1';
+    layout[toms[1][0]] = 'T2';
+    return { ok: true, layout };
+  }
+
+  /* ---------------- audio analysis ---------------- */
+  function fft(re, im) { // in place, length must be a power of two
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const a = (-2 * Math.PI) / len, wr = Math.cos(a), wi = Math.sin(a);
+      for (let i = 0; i < n; i += len) {
+        let cr = 1, ci = 0;
+        for (let k = 0; k < len / 2; k++) {
+          const ur = re[i + k], ui = im[i + k];
+          const vr = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci;
+          const vi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+          re[i + k] = ur + vr; im[i + k] = ui + vi;
+          re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi;
+          const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t;
+        }
+      }
+    }
+  }
+  function spectrum(x, start, size) {
+    const re = new Float64Array(size), im = new Float64Array(size);
+    for (let i = 0; i < size; i++) {
+      const v = x[start + i] || 0;
+      re[i] = v * (0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (size - 1)));
+    }
+    fft(re, im);
+    const mag = new Float64Array(size / 2);
+    for (let i = 0; i < size / 2; i++) mag[i] = Math.hypot(re[i], im[i]);
+    return mag;
+  }
+
+  // x: samples starting a few ms before the hit; sr: sample rate.
+  function features(x, sr) {
+    const frame = Math.round(sr * 0.01);
+    const env = [];
+    for (let i = 0; i + frame <= x.length; i += frame) {
+      let s = 0;
+      for (let j = 0; j < frame; j++) s += x[i + j] * x[i + j];
+      env.push(Math.sqrt(s / frame));
+    }
+    let pk = 0;
+    for (let i = 1; i < env.length; i++) if (env[i] > env[pk]) pk = i;
+    let end = env.length;
+    for (let i = pk; i < env.length; i++) if (env[i] < env[pk] * 0.1) { end = i; break; }
+    const decay = (end - pk) * 0.01; // seconds to fall 20 dB
+    const onset = Math.max(0, pk * frame - frame);
+    // brightness of the attack (about 90 ms)
+    const N1 = 4096, sp = spectrum(x, onset, N1), bin = sr / N1;
+    let tot = 0, cen = 0, hi = 0, lo = 0;
+    for (let i = 1; i < sp.length; i++) {
+      const e = sp[i] * sp[i], f = i * bin;
+      tot += e; cen += f * e;
+      if (f > 4000) hi += e;
+      if (f < 150) lo += e;
+    }
+    // pitch of the body (about 180 ms), strongest peak between 50 and 600 Hz
+    const N2 = 8192, sp2 = spectrum(x, onset + Math.round(sr * 0.01), N2), b2 = sr / N2;
+    let best = 0, f0 = 0;
+    for (let i = Math.floor(50 / b2); i <= Math.ceil(600 / b2); i++) if (sp2[i] > best) { best = sp2[i]; f0 = i * b2; }
+    return { decay, centroid: tot ? cen / tot : 0, hf: tot ? hi / tot : 0, low: tot ? lo / tot : 0, f0, peak: env[pk] || 0 };
+  }
+
+  const avg = (list) => {
+    const o = {};
+    for (const k of Object.keys(list[0])) o[k] = list.reduce((a, f) => a + f[k], 0) / list.length;
+    // pitch: median is steadier than mean
+    const fs = list.map((f) => f.f0).sort((a, b) => a - b);
+    o.f0 = fs[Math.floor(fs.length / 2)];
+    return o;
+  };
+
+  // feats: {UL: [features...], ...} -> {ok, layout, unsure: [..]}
+  function classifyMic(feats) {
+    const F = POS.map((p) => Object.assign({ pos: p }, avg(feats[p])));
+    const bright = (f) => f.centroid * (0.5 + f.hf);
+    const byBright = F.slice().sort((a, b) => bright(b) - bright(a));
+    const cymbals = byBright.slice(0, 2), drums = byBright.slice(2);
+    const unsure = [];
+    // cymbals: the crash rings clearly longer; otherwise the brighter one is the hi-hat
+    let [c1, c2] = cymbals;
+    let crash, hat;
+    const ratio = Math.max(c1.decay, c2.decay) / Math.max(0.01, Math.min(c1.decay, c2.decay));
+    if (ratio > 1.25) { crash = c1.decay > c2.decay ? c1 : c2; hat = crash === c1 ? c2 : c1; }
+    else { hat = bright(c1) >= bright(c2) ? c1 : c2; crash = hat === c1 ? c2 : c1; unsure.push('cymbals'); }
+    // drums: the snare is the brightest; of the two toms, the higher pitch is the mid tom
+    const snare = drums[0];
+    if (bright(drums[0]) < bright(drums[1]) * 1.15) unsure.push('snare');
+    let [t1, t2] = [drums[1], drums[2]];
+    if (Math.abs(t1.f0 - t2.f0) / Math.max(t1.f0, t2.f0, 1) > 0.06) { if (t2.f0 > t1.f0) [t1, t2] = [t2, t1]; }
+    else { if (t2.centroid > t1.centroid) [t1, t2] = [t2, t1]; unsure.push('toms'); }
+    // a cymbal should be much brighter than the snare
+    if (bright(cymbals[1]) < bright(snare) * 1.1) unsure.push('cymbals');
+    const layout = {};
+    layout[crash.pos] = 'CR'; layout[hat.pos] = 'HH'; layout[snare.pos] = 'SN'; layout[t1.pos] = 'T1'; layout[t2.pos] = 'T2';
+    return { ok: true, layout, unsure: Array.from(new Set(unsure)) };
+  }
+
+  // pedals: {PL: features|null, PR: features|null} -> 'normal' (kick under right foot) | 'swapped'
+  function classifyPedals(p) {
+    if (!p.PL && p.PR) return 'normal';
+    if (p.PL && !p.PR) return 'swapped';
+    if (!p.PL && !p.PR) return null;
+    const kickness = (f) => f.low * 2 + 1 / Math.max(200, f.centroid) * 1000;
+    return kickness(p.PR) >= kickness(p.PL) ? 'normal' : 'swapped';
+  }
+
+  DM.padfind = { POS, GM, gmFamily, classifyMidi, features, classifyMic, classifyPedals, fft };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Skillful Praise — web app for the RJTTED02 course. */
 {
   const DM = window.DM;
@@ -4051,7 +4275,7 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
 
   /* ------------------------------ storage ------------------------------ */
   const KEY = 'rjdm.v1';
-  const defaults = () => ({ checks: {}, journal: [], services: [], noteMap: null, layout: null, settings: { latency: 0, midiSound: false }, timing: [], last: 'c00', player: 'L1-05', rud: 'R01', svc: 0 });
+  const defaults = () => ({ checks: {}, journal: [], services: [], noteMap: null, layout: null, layoutInfo: null, pedals: null, settings: { latency: 0, midiSound: false }, timing: [], last: 'c00', player: 'L1-05', rud: 'R01', svc: 0 });
   let S = defaults();
   try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
@@ -4077,7 +4301,16 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
   function claim(owner) { if (active && active !== owner) stopAll(); active = owner; $('#stopAll').hidden = false; }
 
   /* ------------------------------ Pattern player ------------------------------ */
-  const INSTN = { HH: 'Hi-hat', CR: 'Crash', SN: 'Snare', T1: 'Tom 1', T2: 'Tom 2', BD: 'Kick', HP: 'HH foot' };
+  const INSTN = { HH: 'Hi-hat', CR: 'Crash', SN: 'Snare', T1: 'Mid tom', T2: 'Low tom', BD: 'Kick', HP: 'HH foot' };
+  // Plain-language descriptions, for players who do not yet know the names of the drums.
+  const DESC = {
+    HH: '<b>Hi-hat</b> — a short “tss” cymbal that keeps the steady beat. On the RJTTED02 it rings open unless you hold the hi-hat pedal down.',
+    SN: '<b>Snare</b> — the sharp “crack” you play on beats 2 and 4.',
+    CR: '<b>Crash</b> — the big splashing cymbal that rings a long time; it marks the start of a new section.',
+    T1: '<b>Mid tom</b> (Tom 1) — a round “dum”, the higher of the two toms.',
+    T2: '<b>Low tom</b> (Tom 2) — a deep “doom”, the lower of the two toms.',
+  };
+  const DEFAULT_LAYOUT = { UL: 'CR', LL: 'HH', C: 'SN', UR: 'T1', LR: 'T2' };
   class Player {
     constructor(el, p, opt) {
       this.el = el; this.p = p; this.opt = opt || {};
@@ -4242,6 +4475,7 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
     if (h.startsWith('lesson-')) { arg = h.slice(7); h = 'lesson'; }
     if (!VIEWS.includes(h)) h = 'today';
     if (active && !(active.keep && h === active.keep)) stopAll();
+    if (finder && h !== 'kit') pfStop('');
     $$('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + h));
     $$('.tabs a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + (h === 'lesson' ? 'course' : h) ? 'page' : 'false'));
     const fn = { today: initToday, course: initCourse, lesson: () => showLesson(arg), player: initPlayer, metronome: initMetro, rudiments: initRud, kit: initKit, timing: initTiming, practice: initPractice, journal: initJournal, service: initService, quiz: initQuiz, reference: initRef }[h];
@@ -4253,7 +4487,7 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
 
   /* ------------------------------ Today ------------------------------ */
   let heroLayout = null;
-  function kitSVG(keys) { return DM.figure('kitmap', { layout: S.layout || undefined, keys }).svg; }
+  function kitSVG(keys) { return DM.figure('kitmap', { layout: S.layout || DEFAULT_LAYOUT, keys, pedals: S.pedals || undefined }).svg; }
   function bindPads(root) {
     $$('.pad', root).forEach((g) => {
       const hit = (e) => {
@@ -4275,7 +4509,9 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
     $$(`.pad[data-k="${k === 'HO' ? 'HH' : k}"]`).forEach((g) => { g.classList.add('hit'); setTimeout(() => g.classList.remove('hit'), 110); });
   }
   function initToday(first) {
-    if (first || heroLayout !== JSON.stringify(S.layout)) { $('#heroKit').innerHTML = kitSVG(); bindPads($('#heroKit')); heroLayout = JSON.stringify(S.layout); }
+    const lk = JSON.stringify([S.layout, S.pedals]);
+    if (first || heroLayout !== lk) { $('#heroKit').innerHTML = kitSVG(); bindPads($('#heroKit')); heroLayout = lk; }
+    $('#heroKitNote').innerHTML = S.layoutInfo ? '' : 'The pad labels are a guess until the app learns your kit. <a href="#kit">Run the Pad finder</a> — it takes about a minute and needs no drum knowledge.';
     const lv = currentLevel();
     const tot = CHAPTERS.reduce((a, c) => a + chapProgress(c).n, 0), dn = CHAPTERS.reduce((a, c) => a + chapProgress(c).d, 0);
     $('#heroProgress').innerHTML = `<div class="prog">${DM.LEVELS.map((l) => `<i title="Level ${l.n}"><b style="width:${Math.round(levelProgress(l.n) * 100)}%"></b></i>`).join('')}</div><div class="progtxt">You are working on <b>Level ${lv} — ${esc(DM.LEVELS[lv].name)}</b> · ${dn} of ${tot} checklist items mastered</div>`;
@@ -4314,7 +4550,7 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
     const blocks = DM.md.parse(c.md);
     const body = DM.html.blocksToHTML(blocks, {
       pattern: (pid, kind) => `<div data-pattern="${esc(pid)}" data-kind="${kind}"></div>`,
-      figure: (name, fig) => (name === 'kitmap' ? `<figure class="fig"><div class="kitfig">${kitSVG()}</div><figcaption>${esc(fig.caption)}</figcaption></figure>` : null),
+      figure: (name) => (name === 'kitmap' ? `<figure class="fig"><div class="kitfig">${kitSVG()}</div><figcaption>${S.layoutInfo ? 'Your RJTTED02 seen from the drummer’s seat, as the Pad finder found it.' : 'The labels are a guess until you run the <a href="#kit">Pad finder</a>, which learns your own kit.'}</figcaption></figure>` : null),
     });
     const i = ALLDOCS.indexOf(c);
     const prev = ALLDOCS[i - 1], next = ALLDOCS[i + 1];
@@ -4491,6 +4727,7 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
   function midiMsg(e) {
     const [st, n, v] = e.data;
     if ((st & 0xf0) !== 0x90 || !v) return;
+    if (finder && finder.mode === 'midi') { pfMidiNote(n, e.timeStamp); return; }
     if (learnFor) {
       const m = JSON.parse(JSON.stringify(noteMap()));
       for (const k in m) m[k] = m[k].filter((x) => x !== n);
@@ -4529,19 +4766,174 @@ Year two and beyond: complete Level 4, then the Level 5 chapters through real se
       $('#midiSound').checked = !!S.settings.midiSound;
       $('#midiSound').addEventListener('change', (e) => { S.settings.midiSound = e.target.checked; save(); });
       $('#mapReset').addEventListener('click', () => { S.noteMap = null; save(); drawNoteMap(); });
+      $('#pfMidi').addEventListener('click', pfStartMidi);
+      $('#pfMic').addEventListener('click', pfStartMic);
+      $('#pfCancel').addEventListener('click', () => pfStop('Pad finder stopped.'));
+      $('#pfNone').addEventListener('click', pfNothing);
     }
     const lay = S.layout || { UL: 'CR', LL: 'HH', C: 'SN', UR: 'T1', LR: 'T2' };
-    $('#layoutEd').innerHTML = Object.keys(POSN).map((pos) => `<div class="layrow"><b>${POSN[pos]}</b><select data-pos="${pos}" aria-label="${POSN[pos]} pad">${['CR', 'HH', 'SN', 'T1', 'T2'].map((k) => `<option value="${k}" ${lay[pos] === k ? 'selected' : ''}>${INSTN[k]}</option>`).join('')}</select></div>`).join('') + '<button class="btn small" id="layReset">Reset layout</button>';
-    $$('[data-pos]').forEach((s) => s.addEventListener('change', () => { const l = Object.assign({}, S.layout || lay); l[s.dataset.pos] = s.value; S.layout = l; save(); initKit(false); }));
-    $('#layReset').addEventListener('click', () => { S.layout = null; save(); initKit(false); });
+    drawBadge();
+    $('#layoutEd').innerHTML = Object.keys(POSN).map((pos) => `<div class="layrow"><b>${POSN[pos]}</b><select data-lpos="${pos}" aria-label="${POSN[pos]} pad">${['CR', 'HH', 'SN', 'T1', 'T2'].map((k) => `<option value="${k}" ${lay[pos] === k ? 'selected' : ''}>${INSTN[k]}</option>`).join('')}</select></div>`).join('') + '<button class="btn small" id="layReset">Reset layout</button>';
+    $$('[data-lpos]').forEach((s) => s.addEventListener('change', () => { const l = Object.assign({}, S.layout || lay); l[s.dataset.lpos] = s.value; S.layout = l; S.layoutInfo = { how: 'hand', date: today() }; save(); initKit(false); }));
+    $('#layReset').addEventListener('click', () => { S.layout = null; S.layoutInfo = null; S.pedals = null; save(); $('#pfResult').innerHTML = ''; initKit(false); });
     drawNoteMap();
   }
   function drawNoteMap() {
     const m = noteMap();
-    const parts = [['HH', 'Hi-hat closed'], ['HO', 'Hi-hat open'], ['HP', 'Hi-hat pedal'], ['SN', 'Snare'], ['T1', 'Tom 1'], ['T2', 'Tom 2'], ['CR', 'Crash'], ['BD', 'Kick']];
+    const parts = [['HH', 'Hi-hat closed'], ['HO', 'Hi-hat open'], ['HP', 'Hi-hat pedal'], ['SN', 'Snare'], ['T1', 'Mid tom (Tom 1)'], ['T2', 'Low tom (Tom 2)'], ['CR', 'Crash'], ['BD', 'Kick']];
     $('#noteMap').innerHTML = parts.map(([k, l]) => `<div class="maprow"><b>${l}</b><input aria-label="${l} MIDI notes" data-map="${k}" value="${(m[k] || []).join(', ')}"><button class="btn small ${learnFor === k ? 'learning' : ''}" data-learn="${k}">${learnFor === k ? 'Strike pad…' : 'Learn'}</button></div>`).join('');
     $$('[data-map]').forEach((i) => i.addEventListener('change', () => { const mm = JSON.parse(JSON.stringify(noteMap())); mm[i.dataset.map] = i.value.split(/[,\s]+/).map(Number).filter((x) => x >= 0 && x < 128); S.noteMap = mm; save(); }));
     $$('[data-learn]').forEach((b) => b.addEventListener('click', () => { learnFor = learnFor === b.dataset.learn ? null : b.dataset.learn; if (!midiAccess) connectMidi(); drawNoteMap(); }));
+  }
+
+
+  /* ------------------------------ Pad finder ------------------------------ */
+  const PF_STEPS = ['UL', 'LL', 'C', 'UR', 'LR', 'PL', 'PR'];
+  const PF_NAME = { UL: 'upper-left', LL: 'lower-left', C: 'centre', UR: 'upper-right', LR: 'lower-right', PL: 'pedal under your LEFT foot', PR: 'pedal under your RIGHT foot' };
+  let finder = null;
+  function drawBadge() {
+    const i = S.layoutInfo, b = $('#layoutBadge');
+    b.className = 'layout-badge' + (i ? ' ok' : '');
+    b.textContent = i ? `Pad labels: ${i.how === 'midi' ? 'read from your kit’s MIDI notes' : i.how === 'mic' ? 'found by listening to your kit' : 'set by hand'} (${i.date})` : 'Pad labels: a guess — run the Pad finder';
+  }
+  function pfTarget(pos) { $$('#kitBig .pad').forEach((g) => g.classList.toggle('target', g.dataset.pos === pos)); }
+  function pfShow() {
+    const f = finder, st = PF_STEPS[f.i], pedal = st[0] === 'P';
+    pfTarget(st);
+    $('#pfNone').hidden = !pedal;
+    $('#pfStep').innerHTML = `Step ${f.i + 1} of 7: ` + (pedal ? `press the <b>${PF_NAME[st]}</b> once.` : `hit the glowing <b>${PF_NAME[st]}</b> pad${f.mode === 'mic' ? ` (hit ${f.hits + 1} of 2)` : ''}.`);
+  }
+  function pfStop(msg) {
+    if (finder && finder.stopAudio) finder.stopAudio();
+    finder = null;
+    pfTarget(null);
+    $('#pfNone').hidden = true; $('#pfCancel').hidden = true;
+    $('#pfMidi').disabled = false; $('#pfMic').disabled = false;
+    if (msg != null) $('#pfStep').textContent = msg;
+  }
+  function pfBegin(f) {
+    finder = f;
+    $('#pfResult').innerHTML = '';
+    $('#pfMidi').disabled = true; $('#pfMic').disabled = true; $('#pfCancel').hidden = false;
+    $('#kitBig').scrollIntoView({ block: 'nearest' });
+  }
+  function pfNext() {
+    finder.i++;
+    if (finder.i >= PF_STEPS.length) pfFinish(); else pfShow();
+  }
+  function pfNothing() {
+    const f = finder; if (!f) return;
+    const st = PF_STEPS[f.i];
+    if (f.mode === 'midi') f.notes[st] = null; else f.pedals[st] = null;
+    pfNext();
+  }
+  async function pfStartMidi() {
+    pfStop('');
+    if (!midiAccess) await connectMidi();
+    let n = 0;
+    if (midiAccess) midiAccess.inputs.forEach(() => n++);
+    if (!n) { $('#pfStep').textContent = 'No kit found over USB. Connect the kit’s USB-C cable, switch the kit on and open the app file directly in Chrome or Edge — or use “Find by listening”.'; return; }
+    pfBegin({ mode: 'midi', i: 0, notes: {}, last: -1e9 });
+    pfShow();
+  }
+  function pfMidiNote(n, ts) {
+    const f = finder, st = PF_STEPS[f.i];
+    if (ts - f.last < 300) return; // one hit can send more than one note
+    const fam = DM.padfind.gmFamily(n);
+    if (st[0] !== 'P' && (fam === 'BD' || n === 44)) { $('#pfStep').innerHTML = 'That was a pedal. Hit the <b>glowing pad</b> with a stick.'; return; }
+    f.notes[st] = n; f.last = ts;
+    pfNext();
+  }
+  async function pfStartMic() {
+    pfStop('');
+    const ctx = E.ensure();
+    if (!ctx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('#pfStep').textContent = 'This browser cannot listen here. Open the app file directly in Chrome, Edge, Firefox or Safari — or use the USB cable.'; return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (err) { $('#pfStep').textContent = 'The microphone is blocked here. Open the app file directly in your browser and allow the microphone — or use the USB cable.'; return; }
+    const src = ctx.createMediaStreamSource(stream);
+    const proc = ctx.createScriptProcessor(2048, 1, 1);
+    const mute = ctx.createGain(); mute.gain.value = 0;
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+    const sr = ctx.sampleRate;
+    pfBegin({ mode: 'mic', i: 0, hits: 0, feats: {}, pedals: {}, state: 'calib', noise: [], prev: null,
+      stopAudio: () => { proc.onaudioprocess = null; proc.disconnect(); src.disconnect(); stream.getTracks().forEach((t) => t.stop()); } });
+    $('#pfStep').textContent = 'Listening to the room — stay quiet for two seconds…';
+    proc.onaudioprocess = (ev) => {
+      const f = finder;
+      if (!f || f.mode !== 'mic') return;
+      const blk = new Float32Array(ev.inputBuffer.getChannelData(0));
+      let sum = 0;
+      for (let i = 0; i < blk.length; i++) sum += blk[i] * blk[i];
+      const rms = Math.sqrt(sum / blk.length), now = performance.now();
+      if (f.state === 'calib') {
+        f.noise.push(rms);
+        if (f.noise.length * blk.length / sr > 1.8) { const nz = f.noise.slice().sort((a, b) => a - b)[Math.floor(f.noise.length / 2)]; f.thr = Math.max(nz * 8, 0.006); f.state = 'armed'; pfShow(); }
+        f.prev = blk;
+      } else if (f.state === 'armed') {
+        if (rms > f.thr) { f.cap = f.prev ? [f.prev, blk] : [blk]; f.len = f.cap.reduce((a, c) => a + c.length, 0); f.state = 'cap'; }
+        else f.prev = blk;
+      } else if (f.state === 'cap') {
+        f.cap.push(blk); f.len += blk.length;
+        if (f.len >= sr * 1.3) {
+          const all = new Float32Array(f.len); let o = 0;
+          for (const c of f.cap) { all.set(c, o); o += c.length; }
+          f.state = 'cool'; f.coolAt = now; f.quiet = 0;
+          $('#pfStep').textContent = 'Heard it — let it ring…';
+          pfMicHit(DM.padfind.features(all, sr));
+        }
+      } else if (f.state === 'cool') {
+        f.quiet = rms < f.thr * 1.2 ? f.quiet + 1 : 0;
+        if (now - f.coolAt > 500 && (f.quiet >= 4 || now - f.coolAt > 2600)) { f.state = 'armed'; f.prev = blk; if (finder) pfShow(); }
+      }
+    };
+  }
+  function pfMicHit(ft) {
+    const f = finder, st = PF_STEPS[f.i];
+    if (st[0] === 'P') { f.pedals[st] = ft; f.i++; if (f.i >= PF_STEPS.length) pfFinish(); return; }
+    (f.feats[st] = f.feats[st] || []).push(ft);
+    f.hits++;
+    if (f.hits >= 2) { f.hits = 0; f.i++; if (f.i >= PF_STEPS.length) pfFinish(); }
+  }
+  function pfFinish() {
+    const f = finder;
+    let r, pedals = 'normal';
+    if (f.mode === 'midi') {
+      r = DM.padfind.classifyMidi(f.notes);
+      const fam = (n) => (n == null ? null : DM.padfind.gmFamily(n));
+      if (fam(f.notes.PL) === 'BD' && fam(f.notes.PR) !== 'BD') pedals = 'swapped';
+    } else {
+      r = DM.padfind.classifyMic(f.feats);
+      pedals = DM.padfind.classifyPedals(f.pedals) || 'normal';
+    }
+    const how = f.mode;
+    pfStop('');
+    if (!r.ok) {
+      const pn = { UL: 'upper-left', LL: 'lower-left', C: 'centre', UR: 'upper-right', LR: 'lower-right' };
+      $('#pfStep').textContent = r.problem.replace(/\b(UL|LL|C|UR|LR)\b/g, (m) => pn[m]) + ' Try again, or use “Find by listening”.';
+      return;
+    }
+    S.layout = r.layout;
+    S.pedals = pedals === 'swapped' ? 'swapped' : null;
+    S.layoutInfo = { how, date: today(), unsure: r.unsure || [] };
+    if (how === 'midi') { // teach the note map the notes this kit really sends
+      const m = JSON.parse(JSON.stringify(noteMap()));
+      for (const pos of DM.padfind.POS) {
+        const k = r.layout[pos], n = f.notes[pos];
+        if (k === 'HH') continue; // 42 closed / 46 open stay as they are
+        for (const x in m) m[x] = m[x].filter((v) => v !== n);
+        m[k] = [n].concat(m[k] || []);
+      }
+      S.noteMap = m;
+    }
+    save();
+    initKit(false);
+    const un = (r.unsure || []).map((u) => ({ cymbals: 'the two cymbals', snare: 'the snare', toms: 'the two toms' }[u]));
+    $('#pfStep').innerHTML = '<b>Done.</b> Here is your kit:';
+    $('#pfResult').innerHTML = `<ul class="pf-res">${DM.padfind.POS.map((pos) => `<li><b>${POSN[pos]}:</b> ${DESC[r.layout[pos]]}</li>`).join('')}
+      <li><b>Pedals:</b> ${pedals === 'swapped' ? 'your kick pedal is under your <b>left</b> foot. For the usual set-up, swap the two pedals so the kick is under your right foot (left foot only if you play left-handed).' : 'kick under your right foot, hi-hat pedal under your left — the usual set-up.'}</li></ul>
+      ${un.length ? `<p class="note">I was less sure about ${un.join(' and ')}. Run the finder again with firm, even hits — or use the USB cable for an exact answer.</p>` : ''}
+      <p class="note">Every drawing and lesson in the app now uses this layout. Tap a pad on the drawing to hear the app’s version of that sound.</p>`;
   }
 
   /* ------------------------------ Timing lab ------------------------------ */

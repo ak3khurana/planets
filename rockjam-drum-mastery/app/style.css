@@ -274,3 +274,24 @@ th{font:700 15px var(--head);background:var(--panel)}
 
 .ex.full .ex-nt svg{height:auto}
 .monitor:empty::before{content:'Strike a pad: its MIDI note appears here.';opacity:.6}
+
+.finder{border:1px solid #3a3b40;border-radius:14px;padding:16px 18px;margin:14px 0 22px;background:#26272b}
+.finder h2{margin-top:0}
+.pf-step{font:600 20px/1.35 var(--head);color:#fff;min-height:1.4em;margin:12px 0 6px}
+.pf-step b{color:var(--acc)}
+.pf-res{list-style:none;padding:0;margin:8px 0}
+.pf-res li{padding:7px 0;border-bottom:1px solid #3a3b40}
+.pf-res b{color:#fff}
+.layout-badge{display:inline-block;font-size:14px;padding:4px 10px;border-radius:999px;background:#3a3b40;color:#f1efea;margin:0}
+.layout-badge.ok{background:#1f5133}
+.hero-note{font-size:15px;color:#d8d5ce}
+.hero-note a{color:#fff}
+.sub2{margin-top:8px}
+.pad .pad-ring{transition:opacity .2s}
+.pad.target .pad-ring{opacity:1;animation:pfpulse 1s ease-in-out infinite}
+@keyframes pfpulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pad.target .pad-ring{animation:none}}
+
+[hidden]{display:none!important}
+.kitwrap{align-items:start}
+@media (min-width:900px){#kitBig{position:sticky;top:120px}}

@@ -99,7 +99,7 @@ function about(mark) {
   <h2>Using the book with the web app</h2>
   <p>Open <kbd>app/index.html</kbd> in Chrome, Edge, Firefox or Safari (on a computer, tablet or phone). Every exercise in this book carries an ID such as <kbd>L2-08</kbd>. Type the ID in the app’s Player search to hear it, watch a cursor move through the notation, slow it down, mute the parts you play yourself, and raise the tempo step by step. Connect the RJTTED02 to a computer by USB, and the app’s Timing lab can measure your real strokes.</p>
   <h2>A note on your kit</h2>
-  <p>This course was written for the RJTTED02’s five velocity-sensitive pads (snare, two toms, crash and hi-hat), its kick and hi-hat pedals, its built-in kits, demo songs, metronome and recorder. Button names and the exact pad layout can differ between production runs: confirm them on your own unit (Chapter 2 shows how), and keep the manual that came in the box.</p>
+  <p>This course was written for the RJTTED02’s five velocity-sensitive pads (snare, two toms, crash and hi-hat), its kick and hi-hat pedals, its built-in kits, demo songs, metronome and recorder. The maker’s guide numbers the pads 1 — open/close hi-hat, 2 — snare, 3 — low tom, 4 — crash, 5 — mid tom; the hi-hat plays open unless the hi-hat pedal is pressed. To learn which pad is which on your own unit, without needing to recognise the sounds, use the web app’s Pad finder (Chapter 2). Keep the guide that came in the box.</p>
   <h2>Notes</h2>
   <p class="small">Scripture quotations are from the King James Version. Hymn titles and tune names refer to public-domain hymns; tempos are typical ranges, not rules — always follow your pastor, music director and congregation. RockJam is a trademark of its owner; this independent course is not affiliated with or endorsed by the manufacturer. Hearing is precious: keep the volume moderate, and take breaks.</p>
   <blockquote class="scripture"><p>Sing unto him a new song; play skilfully with a loud noise.</p><cite>Psalm 33:3 (KJV)</cite></blockquote>
@@ -207,7 +207,7 @@ function bookHTML(pages, mark) {
 }
 
 function coverHTML() {
-  const kit = DM.figure('kitmap').svg;
+  const kit = DM.figure('kitmap', { blank: true }).svg;
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
   @import url('../fonts/fonts.css');
   @page{size:Letter;margin:0}

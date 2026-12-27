@@ -35,18 +35,18 @@
     { key: 'DC in / charging', what: 'Charges the built-in rechargeable battery (listed at up to about 10 hours of play) and powers the kit.' },
     { key: 'Headphone output', what: 'Private practice; also the usual line feed to an amplifier, PA or recorder (via an adapter or DI box).' },
     { key: 'AUX input', what: 'Plays music from a phone or computer through the kit so you can play along with recordings.' },
-    { key: 'USB MIDI', what: 'Sends your pad hits to a computer or tablet. The web app in this course can listen to it, and music software can play richer drum sounds from it.' },
-    { key: 'Pedal jacks', what: 'Connect the bass-drum (kick) pedal and the hi-hat pedal.' },
-    { key: 'Bluetooth MIDI', what: 'Some listings and the maker’s guide describe Bluetooth MIDI on this model; check your unit and its leaflet.' },
+    { key: 'USB MIDI (USB-C)', what: 'Wired MIDI over the included USB-C cable. Sends your pad hits to a computer, tablet or phone. The web app uses it for the exact Pad finder and the timing lab; music software can play richer drum sounds from it.' },
+    { key: 'Pedal jacks', what: 'Connect the bass-drum (kick) pedal and the open/close hi-hat pedal. Plug them in before switching on.' },
+    { key: 'Wireless (Bluetooth) MIDI', what: 'The box and the maker’s guide list wireless MIDI. In your music app’s Bluetooth MIDI settings, search for “RockJam BT MIDI”.' },
   ];
 
-  /* Default pad layout as seen from the drummer's seat (verify on Kit 1). */
+  /* Keyboard keys for each sound in the web app. Pad positions come from the Pad finder. */
   DM.PADS = [
-    { k: 'CR', label: 'Crash', pos: 'upper left', key: 'U' },
-    { k: 'HH', label: 'Hi-hat', pos: 'lower left', key: 'F' },
-    { k: 'SN', label: 'Snare', pos: 'centre', key: 'J' },
-    { k: 'T1', label: 'Tom 1', pos: 'upper right', key: 'K' },
-    { k: 'T2', label: 'Tom 2', pos: 'lower right', key: 'L' },
+    { k: 'CR', label: 'Crash', manual: 4, key: 'U' },
+    { k: 'HH', label: 'Hi-hat (open/close)', manual: 1, key: 'F' },
+    { k: 'SN', label: 'Snare', manual: 2, key: 'J' },
+    { k: 'T1', label: 'Mid tom (Tom 1)', manual: 5, key: 'K' },
+    { k: 'T2', label: 'Low tom (Tom 2)', manual: 3, key: 'L' },
     { k: 'BD', label: 'Kick pedal', pos: 'right foot', key: 'Space' },
     { k: 'HP', label: 'Hi-hat pedal', pos: 'left foot', key: 'V' },
   ];
@@ -157,7 +157,7 @@
     ['One pad is silent or weak', 'Strike the centre of the pad; try another kit (KIT+) to confirm; power off and on again. If it persists, contact the retailer or RockJam support.'],
     ['A pad double-triggers or sounds when another is struck', 'Place the kit on a solid, flat surface on a non-slip mat; avoid resting arms or wrists on the body; play from the centre of each pad.'],
     ['Pedal does nothing', 'Push each pedal plug fully into the correct jack (kick vs hi-hat); power off before re-connecting, then power on with the pedals already connected.'],
-    ['Hi-hat stays open or closed', 'Check the hi-hat pedal is connected before power-up and that your foot is not resting on it.'],
+    ['Hi-hat always rings open', 'That is normal with the pedal up: the hi-hat pad plays open until the hi-hat pedal is pressed. Hold the pedal down for a closed sound. If pressing it changes nothing, check it is in the hi-hat jack and was plugged in before power-up.'],
     ['Click and song tempo are not what you set', 'TEMPO adjusts both; press TEMPO−/+ while the click or song is running and read the display.'],
     ['Hum or buzz through a PA', 'Use a DI box from the headphone output; try a ground-lift on the DI; keep audio cables away from power cables.'],
     ['Computer does not see the kit over USB', 'Use a data-capable USB cable; try another port; in a browser, use Chrome or Edge and allow MIDI access; close other programs that may be using the device.'],
