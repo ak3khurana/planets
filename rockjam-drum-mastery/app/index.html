@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skillful Praise drum course</title>
+<meta name="claude:search" content="An interactive drum course for the RockJam RJTTED02 tabletop electronic drum kit, from first stroke to expert, with a Christian worship focus. Learners follow levelled lessons, play exercises with moving notation, use a metronome, rudiment trainer, timing lab, practice planner, journal and worship service planner. Charcoal kit drawing with orange pad rings; also called a drum tutor, drum method book or practice app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a href="#today" class="logo" aria-label="Home">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1d1e21" stroke="#e8591d" stroke-width="3"/><circle cx="20" cy="20" r="13" fill="none" stroke="#f6f4ef" stroke-width="1.5"/><path d="M12 30 L27 9" stroke="#f6f4ef" stroke-width="2.6" stroke-linecap="round"/><path d="M15 31 L30 12" stroke="#e8591d" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span><b>Skillful Praise</b><small>RJTTED02 drum course · first stroke to faithful service</small></span>
+    </a>
+    <button id="stopAll" class="stopall" hidden>Stop sound</button>
+  </div>
+  <nav class="tabs scroll" aria-label="Sections">
+    <a href="#today">Today</a>
+    <a href="#course">Course</a>
+    <a href="#player">Player</a>
+    <a href="#metronome">Metronome</a>
+    <a href="#rudiments">Rudiments</a>
+    <a href="#kit">Kit &amp; MIDI</a>
+    <a href="#timing">Timing lab</a>
+    <a href="#practice">Practice plan</a>
+    <a href="#journal">Journal</a>
+    <a href="#service">Service planner</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#reference">Reference</a>
+  </nav>
+</header>
+
+<main>
+<!-- TODAY -->
+<section id="v-today" class="view">
+  <div class="hero band">
+    <div class="hero-kit" id="heroKit"></div>
+    <div class="hero-side">
+      <h1>Play skilfully, serve faithfully</h1>
+      <p class="lead">A complete course for the RockJam RJTTED02 — from holding the sticks for the first time to leading the time of a whole congregation. Tap a pad to hear it.</p>
+      <div id="heroProgress"></div>
+      <div class="row">
+        <a class="btn primary" id="continueBtn" href="#course">Start the course</a>
+        <a class="btn" href="#practice">Today’s practice plan</a>
+      </div>
+      <blockquote class="scripture small" id="verseDay"></blockquote>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap grid3" id="todayCards"></div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <h2>The six levels</h2>
+      <div id="levelBars" class="levelbars"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section id="v-course" class="view">
+  <div class="band">
+    <div class="wrap">
+      <h1>The course</h1>
+      <p class="lead">Twenty-nine chapters in seven parts, then the appendices. Work in order; tick each checklist item only when it meets the mastery standard.</p>
+      <div id="courseList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON -->
+<section id="v-lesson" class="view">
+  <div class="band">
+    <article class="wrap lesson" id="lesson"></article>
+  </div>
+</section>
+
+<!-- PLAYER -->
+<section id="v-player" class="view">
+  <div class="band">
+    <div class="wrap">
+      <h1>Groove player</h1>
+      <p class="lead">Every exercise in the course. Choose one, set the tempo, mute the parts you will play yourself, and let the tempo ladder raise the speed as you improve.</p>
+      <div class="filters">
+        <label>Search <input id="pSearch" type="search" placeholder="e.g. shuffle, 6/8, fill"></label>
+        <label>Level <select id="pLevel"><option value="">All</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Type <select id="pCat"><option value="">All</option></select></label>
+      </div>
+      <div class="split">
+        <div class="plist" id="pList"></div>
+        <div id="playerMain"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRONOME -->
+<section id="v-metronome" class="view">
+  <div class="band">
+    <div class="wrap metro">
+      <h1>Metronome</h1>
+      <div class="metro-face">
+        <div class="bpm-big"><button class="round" id="mMinus" aria-label="Slower">−</button><output id="mBpmOut">80</output><button class="round" id="mPlus" aria-label="Faster">+</button></div>
+        <input type="range" id="mBpm" min="20" max="300" value="80" aria-label="Tempo">
+        <div class="beats" id="mBeats"></div>
+        <div class="row center"><button class="btn primary big" id="mStart">Start</button><button class="btn" id="mTap">Tap tempo</button></div>
+      </div>
+      <div class="metro-opts">
+        <label>Meter <select id="mTs"></select></label>
+        <label>Subdivision <select id="mSub"></select></label>
+        <label class="chk"><input type="checkbox" id="mAccent" checked> Accent beat 1</label>
+        <label>Click volume <input type="range" id="mVol" min="0" max="1" step="0.05" value="0.9"></label>
+        <fieldset><legend>Gap click</legend>
+          <label class="chk"><input type="checkbox" id="mGap"> On</label>
+          <label>Bars on <input type="number" id="mGapOn" min="1" max="16" value="2"></label>
+          <label>Bars off <input type="number" id="mGapOff" min="1" max="16" value="2"></label>
+        </fieldset>
+        <fieldset><legend>Speed trainer</legend>
+          <label class="chk"><input type="checkbox" id="mSpeed"> On</label>
+          <label>+BPM <input type="number" id="mSpeedInc" min="1" max="20" value="4"></label>
+          <label>every bars <input type="number" id="mSpeedEvery" min="1" max="32" value="8"></label>
+          <label>up to <input type="number" id="mSpeedMax" min="30" max="300" value="120"></label>
+        </fieldset>
+        <div class="presets" id="mPresets"></div>
+        <p class="note" id="mStatus"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RUDIMENTS -->
+<section id="v-rudiments" class="view">
+  <div class="band">
+    <div class="wrap">
+      <h1>Rudiment trainer</h1>
+      <p class="lead">Right-hand notes play in your right ear and left-hand notes in your left, so you can hear correct sticking. Use “slow–fast–slow” to climb to the goal tempo and back down.</p>
+      <div class="split">
+        <div class="plist" id="rList"></div>
+        <div id="rudMain"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT & MIDI -->
+<section id="v-kit" class="view">
+  <div class="band dark">
+    <div class="wrap kitwrap">
+      <div id="kitBig"></div>
+      <div class="kit-side">
+        <h1>Kit &amp; MIDI</h1>
+        <p>Tap the pads, or use the keys shown. Connect the RJTTED02 by USB (Chrome or Edge) and the app will hear your real pads — for the timing lab, MIDI learn and optional app sounds.</p>
+        <div class="row"><button class="btn primary" id="midiBtn">Connect USB MIDI</button></div>
+        <p class="note" id="midiStatus">MIDI not connected.</p>
+        <label class="chk"><input type="checkbox" id="midiSound"> Play app sounds for MIDI notes</label>
+        <div class="monitor" id="midiMon" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap grid2">
+      <div>
+        <h2>Pad layout</h2>
+        <p>Confirm what each physical pad plays on Kit 1 of your unit. The drawing updates to match.</p>
+        <div id="layoutEd"></div>
+      </div>
+      <div>
+        <h2>MIDI note map</h2>
+        <p>Press “Learn”, then strike the pad. Several notes can share one part (comma-separated).</p>
+        <div id="noteMap"></div>
+        <button class="btn" id="mapReset">Reset to General MIDI defaults</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMING LAB -->
+<section id="v-timing" class="view">
+  <div class="band">
+    <div class="wrap">
+      <h1>Timing lab</h1>
+      <p class="lead">Play with the click and see, in milliseconds, how early or late each stroke lands — and how consistent you are. Use your real pads over USB MIDI, the keyboard (any key), or the big button.</p>
+      <div class="timing">
+        <div class="t-controls">
+          <label>Tempo <input type="number" id="tBpm" min="30" max="240" value="80"></label>
+          <label>Play on <select id="tSub"><option value="1">Quarter notes</option><option value="2">Eighth notes</option><option value="4">Sixteenth notes</option></select></label>
+          <label>Length <select id="tBars"><option>8</option><option selected>16</option><option>32</option></select> bars</label>
+          <label>Latency offset <input type="number" id="tLat" min="-200" max="300" value="0"> ms</label>
+          <div class="row"><button class="btn primary" id="tStart">Start test</button><button class="btn" id="tCal">Calibrate</button></div>
+          <button class="tap-pad" id="tPad">Tap here in time</button>
+          <p class="note" id="tStatus">Calibrate once per device: tap 16 quarter notes along with the click and the lab will learn your system’s delay.</p>
+        </div>
+        <div class="t-results">
+          <div class="stats" id="tStats"></div>
+          <svg id="tPlot" class="tplot" role="img" aria-label="Offsets of each stroke"></svg>
+          <div id="tHist" class="hist"></div>
+          <h3>History</h3>
+          <div id="tHistory"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE PLAN -->
+<section id="v-practice" class="view">
+  <div class="band">
+    <div class="wrap">
+      <h1>Practice plan</h1>
+      <p class="lead">Choose how long you have and what you are preparing for. The plan is built from the exercises at your level and changes every day.</p>
+      <div class="filters">
+        <label>Minutes <input type="number" id="prMin" min="10" max="180" value="30"></label>
+        <label>Level <select id="prLevel"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+        <label>Focus <select id="prFocus"><option value="balanced">Balanced growth</option><option value="technique">Technique</option><option value="service">Preparing for a service</option><option value="concert">Preparing for a concert</option></select></label>
+        <button class="btn" id="prNew">Another plan</button>
+      </div>
+      <div class="session" id="prSession"></div>
+      <ol class="plan" id="prPlan"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="v-journal" class="view">
+  <div class="band">
+    <div class="wrap grid2">
+      <div>
+        <h1>Practice journal</h1>
+        <form id="jForm" class="form">
+          <label>Date <input type="date" id="jDate" required></label>
+          <label>Minutes <input type="number" id="jMin" min="1" max="600" value="30" required></label>
+          <label>Focus <input type="text" id="jFocus" placeholder="e.g. paradiddles, 6/8 ballad"></label>
+          <label>Tempos reached <input type="text" id="jTempo" placeholder="e.g. L1-05 at 104"></label>
+          <label>What improved, what to do tomorrow <textarea id="jNotes" rows="3"></textarea></label>
+          <label>Reflection or prayer <textarea id="jPrayer" rows="2"></textarea></label>
+          <button class="btn primary" type="submit">Save entry</button>
+        </form>
+        <div class="row"><button class="btn" id="jExport">Download backup</button><button class="btn" id="jCopy">Copy backup</button><label class="btn filebtn">Restore backup<input type="file" id="jImport" accept=".json,application/json"></label></div>
+        <p class="note" id="jMsg"></p>
+      </div>
+      <div>
+        <div class="stats" id="jStats"></div>
+        <h3>Last 30 days</h3>
+        <div class="bars30" id="jBars"></div>
+        <h3>Entries</h3>
+        <div id="jList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE PLANNER -->
+<section id="v-service" class="view">
+  <div class="band">
+    <div class="wrap">
+      <h1>Service planner</h1>
+      <p class="lead">Plan each service or concert: meter, tempo, feel, dynamics and ending for every song. Check each tempo with a count-in in your headphones before you play.</p>
+      <div class="filters">
+        <label>Service <select id="sSel"></select></label>
+        <button class="btn" id="sNew">New service</button>
+        <button class="btn" id="sCopy">Copy as text</button>
+        <button class="btn" id="sPrint">Print</button>
+        <button class="btn danger" id="sDel">Delete service</button>
+      </div>
+      <div class="svc-head" id="sHead"></div>
+      <div id="sItems"></div>
+      <div class="addrow">
+        <label>Add a hymn <input type="search" id="sHymn" list="hymnList" placeholder="Start typing a hymn title"></label>
+        <datalist id="hymnList"></datalist>
+        <button class="btn" id="sAddHymn">Add hymn</button>
+        <button class="btn" id="sAddBlank">Add other song</button>
+      </div>
+      <p class="note" id="sMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="v-quiz" class="view">
+  <div class="band">
+    <div class="wrap quiz">
+      <h1>Quiz</h1>
+      <div class="filters">
+        <label>Topic <select id="qCat"><option value="">All topics</option><option>Reading</option><option>Technique</option><option>Time</option><option>Instrument</option><option>Ministry</option><option>Musicianship</option><option value="nota">Read the notation</option></select></label>
+        <button class="btn primary" id="qStart">New quiz (10 questions)</button>
+      </div>
+      <div id="qBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section id="v-reference" class="view">
+  <div class="band">
+    <div class="wrap">
+      <h1>Reference</h1>
+      <nav class="scroll subnav" id="refNav"></nav>
+      <div id="refBody"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot band">
+  <div class="wrap">
+    <p>Skillful Praise — a course for the RockJam RJTTED02. Scripture quotations from the King James Version. RockJam is a trademark of its owner; this independent course is not affiliated with the manufacturer. Your progress, journal and plans are stored only in this browser; use Journal → Download backup to keep a copy.</p>
+  </div>
+</footer>
+
+<script src="js/notation.js"></script>
+<script src="js/md.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/data-patterns.js"></script>
+<script src="js/data-ref.js"></script>
+<script src="js/course-1.js"></script>
+<script src="js/course-2.js"></script>
+<script src="js/course-3.js"></script>
+<script src="js/course-4.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/render-html.js"></script>
+<script src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
