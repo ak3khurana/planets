@@ -239,7 +239,8 @@ are the ones in your own heart.
 5. **Catching Foxes.** The family seals the gates together: confessing to one another, memorizing, and praying
    at sunset. The Foxlings are driven out. Twistcoil hisses that "little" sins were always his favorite.
 
-**Scripture Story:** the Pharisee and the tax collector (Luke 18:9–14).
+**Scripture Story:** Nathan and King David: "You are the man!" (2 Sam 12:1–13). *(The Pharisee and the tax
+collector, first planned here, is already preached and pictured in Book 5, pp. 23–24 and 66–68.)*
 **Worship Spread:** a moonlit garden at peace with the gates sealed, and Ps 139:23–24 "Search me, O God."
 **Field Notes:** foxes and how they hunt; how farmers protect fields.
 **Catechism:** what sanctification is; what repentance unto life is.
