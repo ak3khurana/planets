@@ -107,7 +107,7 @@
           <div>
             <h2>How to learn it</h2>
             <a class="btn primary masterbtn" href="#master-${esc(id)}">${U.icon.hand} ${(P.songs[id] || {}).master ? ((P.songs[id].master.done ? 'Mastered · ' : 'Continue · ') + 'step by step with Teacher Asaph') : 'Learn it step by step with Teacher Asaph'}</a>
-            <p class="muted small">Phrase by phrase, each hand, then together, then steady, then the tempo ladder and from memory. Or follow these steps yourself:</p>
+            <p class="muted small">Phrase by phrase, each hand, then together, then steady, then the tempo ladder and from memory. <a href="#byear-${esc(id)}">Or learn the tune by ear →</a> Or follow these steps yourself:</p>
             <ol class="howto">
               <li><b>Listen</b> two or three times. Sing along with the words.</li>
               <li><b>Learn</b> the right hand alone. The music waits until you find each note, and the finger numbers show which finger to use.</li>

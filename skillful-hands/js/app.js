@@ -8,6 +8,7 @@
   const app = { state: {} };
   app.savePrefs = () => U.save('sh.prefs', SH.prefs);
   app.remember = (o) => { Object.assign(app.state, o); };
+  app.reload = () => route();
   SH.app = app;
 
   const main = () => document.getElementById('main');
@@ -23,6 +24,11 @@
     [/^mysong$/, (r) => SH.studio.mySong(r)],
     [/^master-([a-z0-9-]+)$/, (r, m) => SH.mastery.page(r, m[1])],
     [/^chorales$/, (r) => SH.choraleBook.page(r)],
+    [/^exam$/, (r) => SH.exam.list(r)],
+    [/^exam-(\d)$/, (r, m) => SH.exam.exam(r, +m[1])],
+    [/^byear$/, (r) => SH.byear.list(r)],
+    [/^byear-([a-z0-9-]+)$/, (r, m) => SH.byear.page(r, m[1])],
+    [/^report$/, (r) => SH.report.page(r)],
     [/^practice$/, (r) => SH.practice.hub(r)],
     [/^coach$/, (r) => SH.coach.page(r)],
     [/^sight$/, (r) => SH.sight.page(r)],
@@ -51,7 +57,7 @@
     document.body.dataset.view = h.split('-')[0] || 'home';
     if (!/^lesson-/.test(h)) app.state.tab = null;
   }
-  const navOf = (h) => (/^(lesson|level|journey|placement)/.test(h) ? 'journey' : /^coach/.test(h) ? 'coach' : /^(studio|song|mysong|master|chorales)/.test(h) ? 'studio' : /^(practice|play|ear|reading|rhythm|scales|chords|taal|transpose|journal|sight|technique|leader)/.test(h) ? 'practice' : /^book/.test(h) ? 'book' : h ? '' : 'home');
+  const navOf = (h) => (/^(lesson|level|journey|placement)/.test(h) ? 'journey' : /^coach/.test(h) ? 'coach' : /^(studio|song|mysong|master|chorales)/.test(h) ? 'studio' : /^(practice|play|ear|reading|rhythm|scales|chords|taal|transpose|journal|sight|technique|leader|exam|byear|report)/.test(h) ? 'practice' : /^book/.test(h) ? 'book' : h ? '' : 'home');
 
   // ---------- home ----------
   function easterDate(y) {
@@ -119,6 +125,9 @@
           <a class="tcard" href="#technique">${U.icon.hand}<b>Technique in all keys</b><span>Key of the day: ${esc(T.pretty(tkey.replace(/m$/, ' minor')))}</span></a>
           <a class="tcard" href="#ear">${U.icon.ear}<b>Ear trainer</b><span>Intervals, chords, scale degrees</span></a>
           <a class="tcard" href="#leader">${U.icon.heart}<b>Worship leader’s toolkit</b><span>Introductions, key changes, endings</span></a>
+          <a class="tcard" href="#chorales">${U.icon.note}<b>The Chorale Book</b><span>Bach’s four-part hymns, voice by voice</span></a>
+          <a class="tcard" href="#exam">${U.icon.star}<b>Graded exams</b><span>Grades 1–8, marked, with certificates</span></a>
+          <a class="tcard" href="#byear">${U.icon.ear}<b>Hymns by ear</b><span>Hear a phrase, find it on the keys</span></a>
           <a class="tcard" href="#${favSong()}">${U.icon.note}<b>Play a hymn</b><span>Learn mode, hands separately</span></a>
         </div>
       </section>

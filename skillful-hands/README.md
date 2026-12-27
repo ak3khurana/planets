@@ -46,13 +46,29 @@ Skillful Hands is a complete, self-teaching course for the 61-key keyboard (C2 t
   - key changes by pivot chord, by direct modulation, or as a last-verse lift;
   - hymn introductions, endings (Amen, perfect, minor plagal, grand), links from one hymn to the next, and a prayer pad;
   - ten habits of a good church musician.
+- **The Chorale Book**: 41 of J. S. Bach's four-part chorales arranged through the Christian year (Advent, Christmas, Passion, Easter, Pentecost, praise, the Word, trust, the catechism hymns and evening), each section opened by a verse of Scripture. 32 of them were added from Bach's own harmonizations in the music21 corpus, with their history, the cadence at the end of every line, and English words where a public-domain translation fits the tune. Each chorale is learned voice by voice, line by line:
+  - listen;
+  - soprano alone (right hand), then bass alone (left hand);
+  - soprano and bass together, the frame of the harmony;
+  - all of the right hand, all of the left hand, then all four voices;
+  - a steady run, then joining each line to the one before.
+- **Graded exams, Grades 1 to 8**: each exam is marked out of 100, like a real music exam:
+  - technique (20): scales, arpeggios and cadences for the grade, measured for accuracy and evenness;
+  - two pieces of your choice (30), played with the metronome;
+  - sight-reading (20) of a piece you have never seen;
+  - aural (15): play back a tune you hear, then an ear test;
+  - theory (15): note values, keys, intervals, chords, Roman numerals and cadences, from questions that change every time.
+
+  The result is Distinction (90 or more), Merit (80), Pass (66) or "Not yet", with advice on what to practise and a certificate to download.
+- **Hymns by ear**: hear one phrase of a hymn, get only its first note, and find the rest with your ear. Nothing lights up until you have tried twice, and the harmony sounds underneath each right note. Phrase by phrase, then the whole tune, then the same tune in other keys.
+- **Progress report for parents and teachers**: one page with practice days on a calendar, the journey through the lessons, the seven skills, every hymn (best score, learned step by step or by ear, when it is due for review), technique key by key, sight-reading, exams, journal notes and what to work on next. Print it, or download it as a single file to send to a teacher, with space for the teacher's and parent's comments.
 - **Certificates and placement**: finish a level to download its certificate. Players who already play a little can take a short placement check to find where to begin.
-- **Hymns & songs**: 58 songs. Each traditional tune added in the second release was checked note by note against a published score (see each song's credits).
+- **Hymns & songs**: 90 songs. Each traditional tune added in the second release was checked note by note against a published score (see each song's credits).
   - Great hymns: Holy, Holy, Holy; Praise to the Lord, the Almighty; Guide Me, O Thou Great Jehovah; Glorious Things; Come, Thou Fount; All Creatures of Our God and King; When I Survey and All Hail the Power (in four parts); The Church's One Foundation; Amazing Grace; the Doxology; Joyful, Joyful.
   - Gospel songs: Blessed Assurance, It Is Well with My Soul, I Surrender All.
   - Carols and seasonal hymns, from Advent (O Come, O Come, Emmanuel) through Christmas and Epiphany to Easter (Thine Be the Glory) and harvest.
   - Sacred classics with both hands written out: Bach chorales, Canon in D, Bach's Prelude in C, Minuet in G and Ode to Joy, plus two original etudes.
-  - Bach chorales in four parts (SATB).
+  - Bach chorales in four parts (SATB), gathered in the Chorale Book.
   - Songs in Hindi, Telugu, Kannada and Punjabi.
   - First songs for children, and scripture songs.
   - Modes: Listen, Learn (the music waits for you to play the right note), and Play along (scored).
@@ -85,6 +101,7 @@ Open `index.html` in any modern browser. No build step and no server are needed.
   - The Kannada and Punjabi songs use words written for this app. Their pages say so.
   - The Hindi and Telugu Psalm 23 lines are believed to be accurate but have not been verified.
   - Please have a native speaker check all of them before teaching them in church.
+- The Bach chorales were taken from the music21 corpus (Bach's harmonizations, public domain). Their English words are 18th- and 19th-century translations (Catherine Winkworth, William M. Reynolds, J. C. Jacobi and August Crull), placed under the notes by a script; check the underlay before singing them with a choir.
 - Scripture quotations are from the King James Version.
 
 *Soli Deo gloria.*

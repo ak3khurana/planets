@@ -9,6 +9,9 @@
     { id: 'coach', t: 'Daily coach', d: 'Today’s personal practice plan: technique, reading, ear and a hymn to review.', ic: 'star' },
     { id: 'sight', t: 'Sight-reading', d: 'A brand-new piece every time, in ten grades from five notes to four-part hymns.', ic: 'book' },
     { id: 'technique', t: 'Technique in all keys', d: 'Scales, arpeggios, inversions and cadences in 24 keys, with an evenness meter.', ic: 'hand' },
+    { id: 'exam', t: 'Graded exams', d: 'Grades 1 to 8: scales, pieces, sight-reading, aural and theory, marked out of 100, with a certificate.', ic: 'star' },
+    { id: 'byear', t: 'Hymns by ear', d: 'Hear a phrase of a hymn and find it on the keys with your ear alone, the way church musicians have always learned.', ic: 'ear' },
+    { id: 'chorales', t: 'The Chorale Book', d: 'Bach’s four-part hymns through the Christian year, learned voice by voice.', ic: 'note' },
     { id: 'leader', t: 'Worship leader’s toolkit', d: 'Change key, introduce a hymn, end well, link two hymns, play under prayer.', ic: 'heart' },
     { id: 'play', t: 'Free play', d: 'All 61 keys, any sound, sustain pedal, metronome and a recorder.', ic: 'note' },
     { id: 'ear', t: 'Ear trainer', d: 'High or low, steps and skips, intervals, chords, scale degrees.', ic: 'ear' },
@@ -18,6 +21,7 @@
     { id: 'chords', t: 'Chords & ragas', d: 'Build any chord, see the diatonic chords and numbers of any key, explore ragas.', ic: 'tools' },
     { id: 'taal', t: 'Taal & grooves', d: 'Keherwa, Dadra, Rupak, Teentaal, Bhajani, Chaal and church grooves.', ic: 'metro' },
     { id: 'transpose', t: 'Transposer', d: 'Move chords to any key; see safed and kali numbers for harmonium players.', ic: 'loop' },
+    { id: 'report', t: 'Progress report', d: 'Everything so far on one page for parents and teachers: practice days, lessons, skills, hymns, exams. Print or download it.', ic: 'book' },
     { id: 'journal', t: 'Practice journal', d: 'Timer, streak, minutes per day, notes to yourself, backup.', ic: 'heart' }
   ];
 
@@ -280,6 +284,7 @@
           <div class="row"><input id="jn" placeholder="What did you practise? What will you fix tomorrow?" maxlength="300"><button class="btn" data-a="add">Add</button></div>
           <ul class="jlist">${P.journal.slice().reverse().slice(0, 40).map((j) => `<li><span class="muted">${esc(j.date)}${j.min ? ' · ' + j.min + ' min' : ''}</span> ${esc(j.note || '')}</li>`).join('')}</ul>
           <h2>Back up your progress</h2>
+          <p><a href="#report">Make a progress report for a parent or teacher →</a></p>
           <p class="muted">Progress is kept in this browser only. Save a backup file to move it to another device.</p>
           <div class="row"><button class="btn" data-a="export">Download backup</button><label class="btn">Restore from file <input type="file" id="jimp" accept=".json,application/json" hidden></label></div>
         </section>`;
