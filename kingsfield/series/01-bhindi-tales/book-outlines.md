@@ -162,12 +162,15 @@ real problem is not the vine. It is his own heart.
 4. **In the Dark.** Alone, Okie remembers the verses he resisted memorizing. He sees that he loved the
    lies because his heart loved itself (Jer 17:9). He cries out, "God, be merciful to me, a sinner!"
    (Luke 18:13). There is no magic and no cords falling. The art shows a gentle wind moving through the
-   field, with John 3:8 beneath it: something has changed *inside* him.
-5. **Free Indeed.** Meanwhile the church has been praying all night. Dart, Tumble, Chikoo and Bhaiya Bhains
-   follow his trail and cut him free. At home Okie confesses everything, and his family forgives him. Nani
-   shows the fourth ridge, *Christ Alone*, and explains Gen 3:15, the cross, and the grain of wheat (John 12:24).
-   **Okie's conversion.** The Truth Behind the Tale says plainly to the reader: "The cords of sin are real,
-   and only Jesus can set you free."
+   wood, with John 3:8 beneath it: something has changed *inside* him. Meanwhile Lady finds his bed empty and
+   tells Papa, the church gathers to pray all night, and Dart, Tumble, Chikoo, Bhaiya Bhains and Papa follow
+   his trail into the Tanglewood. At dawn: "Found him."
+5. **Free Indeed.** The rescuers cut him free. At home Okie confesses everything, and his family forgives him. Nani
+   asks, "Who cut you free? And who *set* you free?", tells the cross and the empty tomb, and shows the fourth
+   ridge, *Christ Alone*, explaining Gen 3:15 (the Serpent's scar) and the grain of wheat (John 12:24).
+   **Okie's conversion**, which happened in the dark, is told and rejoiced over: "I'm not holding the paddle
+   anymore." The Truth Behind the Tale says plainly to the reader: "The cords of sin are real, and only Jesus
+   can set you free."
 
 **Scripture Story:** the crucifixion and empty tomb (John 19–20). The cross is shown on a distant hill with
 darkness over the land, then the stone rolled away and the tomb empty at dawn. Christ is never drawn.
