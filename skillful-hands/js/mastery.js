@@ -33,9 +33,22 @@
       if (length - c < parsed.meter.barLen * 1.5) break;
       cuts.push(c);
     }
+    // four-part chorales: each line ends with a fermata, so the lines are the phrases
+    const ferm = (parsed.fermatas || []).filter((f) => f < length - parsed.meter.barLen);
+    if (ferm.length && parsed.song && parsed.song.parts) {
+      const onsets = [...new Set(mel.map((n) => +n.t.toFixed(4)))];
+      const fc = [];
+      ferm.forEach((f) => {
+        const held = mel.find((n) => Math.abs(n.t - f) < 1e-3) || mel.filter((n) => n.t <= f + EPS).pop();
+        if (!held) return;
+        const at = onsets.find((t) => t >= held.t + held.d - EPS);
+        if (at != null && at < length - EPS && (!fc.length || at > fc[fc.length - 1] + EPS)) fc.push(at);
+      });
+      if (fc.length) cuts.splice(0, cuts.length, ...fc);
+    }
     // songs with words: hymn lines end at punctuation, and the next line starts with its own pickup
     const lyr = parsed.lyrics[0] || [];
-    if (lyr.length >= 8) {
+    if (lyr.length >= 8 && !(ferm.length && parsed.song && parsed.song.parts)) {
       const onsets = [...new Set(mel.map((n) => +n.t.toFixed(4)))];
       const count = (a, b) => onsets.filter((t) => t >= a - EPS && t < b - EPS).length;
       const lc = [];
@@ -62,7 +75,8 @@
     const cnt = (a, b) => mel.filter((n) => n.t >= a - EPS && n.t < b - EPS).length;
     for (let k = 0; k < cuts.length; k++) {
       const a = k ? cuts[k - 1] : 0, b = cuts[k], c = k + 1 < cuts.length ? cuts[k + 1] : length;
-      if (cnt(a, b) < 6 || cnt(b, c) < 6) { cuts.splice(k, 1); k--; }
+      const min = parsed.song && parsed.song.parts && ferm.length ? 4 : 6;
+      if (cnt(a, b) < min || cnt(b, c) < min) { cuts.splice(k, 1); k--; }
     }
     const edges = [0].concat(cuts, [length]);
     const barNo = (t) => Math.max(1, starts.filter((s) => s <= t + EPS).length);
@@ -94,6 +108,18 @@
     { id: 'steady', short: 'Steady', name: 'Keep going with the metronome' },
     { id: 'join', short: 'Join', name: 'Join it to the phrase before' }
   ];
+  // four voices: the way organists and choir directors learn a chorale
+  const SATB_STEPS = [
+    { id: 'listen', short: 'Listen', name: 'Listen and sing the tune' },
+    { id: 'S', short: 'Tune', name: 'The tune (soprano), right hand', hands: ['R'], parts: ['S'] },
+    { id: 'B', short: 'Bass', name: 'The bass, left hand', hands: ['L'], parts: ['B'] },
+    { id: 'SB', short: 'Tune + bass', name: 'Tune and bass together', hands: ['R', 'L'], parts: ['S', 'B'] },
+    { id: 'R', short: 'Right hand', name: 'Right hand: soprano and alto', hands: ['R'] },
+    { id: 'L', short: 'Left hand', name: 'Left hand: tenor and bass', hands: ['L'] },
+    { id: 'both', short: 'All four', name: 'All four voices, slowly' },
+    { id: 'steady', short: 'Steady', name: 'Keep going with the metronome' },
+    { id: 'join', short: 'Join', name: 'Join it to the line before' }
+  ];
   const WSTEPS = [
     { id: 'w70', short: '70%', name: 'The whole hymn at 70% tempo', f: 0.7, pass: 0.85 },
     { id: 'w85', short: '85%', name: 'The whole hymn at 85% tempo', f: 0.85, pass: 0.88 },
@@ -113,8 +139,8 @@
 
     root.innerHTML = `<section class="band"><div class="wrap">
         <p class="crumb"><a href="#song-${esc(id)}">${U.icon.back} ${esc(song.title)}</a></p>
-        <h1>Master it, phrase by phrase</h1>
-        <p class="sub">Teacher Asaph takes “${esc(song.title)}” apart into small phrases. You learn each one with each hand, then together, then steadily, and join it to the one before. Then the whole hymn climbs to full tempo, and last of all you play it from memory.</p>
+        <h1>${song.parts ? 'Master it, line by line' : 'Master it, phrase by phrase'}</h1>
+        <p class="sub">${song.parts ? `Teacher Asaph takes “${esc(song.title)}” apart line by line, where the fermatas fall. You learn each line voice by voice: the tune, the bass, the two together, each hand, then all four voices, steadily, joined to the line before. Then the whole chorale climbs to full tempo, and last of all you play it from memory.` : `Teacher Asaph takes “${esc(song.title)}” apart into small phrases. You learn each one with each hand, then together, then steadily, and join it to the one before. Then the whole hymn climbs to full tempo, and last of all you play it from memory.`}</p>
       </div></section>
       <section class="wrap mastery">
         <div class="mhead">
@@ -158,12 +184,14 @@
     if (!hasLH) $('#macc').value = String(M.acc);
 
     const handsIn = (p) => ['R', 'L'].filter((h) => p.notes.some((n) => n.hand === h));
+    const satb = !!song.parts;
     const stepsFor = (i) => {
+      if (satb) return SATB_STEPS.filter((x) => x.id !== 'join' || i > 0);
       const s = slice(parsed, PH[i].a, PH[i].b), hs = handsIn(s);
       return PSTEPS.filter((x) => (x.id === 'R' || x.id === 'L' || x.id === 'both' ? hs.length > 1 : x.id === 'join' ? i > 0 : true));
     };
     // with only one hand in a phrase, "both" becomes "that hand, the music waits"
-    const solo = (i) => { const hs = handsIn(slice(parsed, PH[i].a, PH[i].b)); return hs.length === 1 ? hs[0] : null; };
+    const solo = (i) => { if (satb) return null; const hs = handsIn(slice(parsed, PH[i].a, PH[i].b)); return hs.length === 1 ? hs[0] : null; };
     const allSteps = (i) => {
       const st = stepsFor(i);
       const sh = solo(i);
@@ -180,7 +208,7 @@
       parsed = SH.song.parse(song, { acc: acc === 'drone' ? 'drone' : +acc, transpose: tr });
       PH = phrases(parsed);
       if (M.cur.p >= PH.length && M.cur.p !== 'w') M.cur = { p: 0, s: 'listen' };
-      $('.mkey').textContent = `Key of ${T.pretty(parsed.key)} · ${song.time} · ${PH.length} phrase${PH.length > 1 ? 's' : ''}`;
+      $('.mkey').textContent = `Key of ${T.pretty(parsed.key)} · ${song.time} · ${PH.length} ${satb ? 'line' : 'phrase'}${PH.length > 1 ? 's' : ''}`;
       const ms = parsed.notes.map((n) => n.midi); if (ms.length) kb.center(Math.min(...ms), Math.max(...ms));
       kb.setLabels(SH.prefs.labels, { tonicPc: T.parsePc(parsed.key.replace(/m$/, '')), key: parsed.key });
       render();
@@ -193,7 +221,7 @@
         const st = allSteps(i), n = st.filter((x) => passed(i).includes(x.id)).length;
         return `<button class="mph${cur.p === i ? ' cur' : ''}${n === st.length ? ' done' : ''}" data-p="${i}" role="listitem">
           <span class="mphn">${n === st.length ? U.icon.check : i + 1}</span>
-          <span class="mpht"><b>Phrase ${i + 1}</b><small>${ph.words ? '“' + esc(ph.words.length > 34 ? ph.words.slice(0, 32) + '…' : ph.words) + '”' : (ph.from === ph.to ? `Bar ${ph.from}` : `Bars ${ph.from}–${ph.to}`)}</small></span>
+          <span class="mpht"><b>${satb ? 'Line' : 'Phrase'} ${i + 1}</b><small>${ph.words ? '“' + esc(ph.words.length > 34 ? ph.words.slice(0, 32) + '…' : ph.words) + '”' : (ph.from === ph.to ? `Bar ${ph.from}` : `Bars ${ph.from}–${ph.to}`)}</small></span>
           <span class="meter"><i style="width:${Math.round((n / st.length) * 100)}%"></i></span></button>`;
       }).join('') + (() => { const n = WSTEPS.filter((x) => M.whole.includes(x.id)).length; return `<button class="mph whole${cur.p === 'w' ? ' cur' : ''}${n === WSTEPS.length ? ' done' : ''}" data-p="w" role="listitem">
           <span class="mphn">${n === WSTEPS.length ? U.icon.star : U.icon.note}</span><span class="mpht"><b>The whole hymn</b><small>Tempo ladder, then from memory</small></span>
@@ -203,7 +231,7 @@
       const done = cur.p === 'w' ? M.whole : passed(cur.p);
       $('.msteps').innerHTML = steps.map((x) => `<span data-s="${x.id}" class="${x.id === cur.s ? 'cur' : ''} ${done.includes(x.id) ? 'ok' : ''}" role="button" tabindex="0">${done.includes(x.id) ? '✓ ' : ''}${esc(x.short)}</span>`).join('');
       const step = steps.find((x) => x.id === cur.s);
-      $('.mtitle').textContent = cur.p === 'w' ? step.name : `Phrase ${cur.p + 1} · ${step.name}`;
+      $('.mtitle').textContent = cur.p === 'w' ? step.name : `${satb ? 'Line' : 'Phrase'} ${cur.p + 1} · ${step.name}`;
       $('.mtext').innerHTML = explain(cur.p, step);
       const w = cur.p === 'w' ? '' : PH[cur.p].words;
       $('.mwords').hidden = !w; $('.mwords').textContent = w ? '“' + w + '”' : '';
@@ -220,12 +248,18 @@
       const where = ph ? (ph.from === ph.to ? `bar ${ph.from}` : `bars ${ph.from}–${ph.to}`) : '';
       const lhDesc = hasLH ? 'the left-hand part as written' : `the left hand (${esc((SH.song.ACC_OPTIONS.find(([v]) => String(v) === String(M.acc)) || [, ''])[1].replace(/^\d · /, '').toLowerCase())})`;
       switch (step.id) {
-        case 'listen': return `Listen to phrase ${p + 1} (${where}). Sing the words or hum along. Notice where the tune climbs and falls, and where it rests. Then press <b>Next</b>.`;
-        case 'R': return `${step.name.includes('waits') ? 'Play this phrase.' : 'Right hand alone; the other hand plays for you.'} The music waits for each right note, and the numbers show the fingers. Say the finger numbers aloud if it helps. Aim for no slips at all: 85% clean passes.`;
-        case 'L': return `Now ${lhDesc}, alone. Keep the wrist level and the fingers close to the keys. The music waits. 85% clean passes.`;
-        case 'both': return 'Both hands together. The music still waits. Before each note, look ahead and let both hands find their keys. Slowly and right is the whole secret. 85% clean passes.';
+        case 'listen': return satb ? `Listen to line ${p + 1} (${where}) in four parts. Sing the tune, then listen again and follow the bass. The line ends with a fermata: a held chord and a breath. Then press <b>Next</b>.` : `Listen to phrase ${p + 1} (${where}). Sing the words or hum along. Notice where the tune climbs and falls, and where it rests. Then press <b>Next</b>.`;
+        case 'S': return 'Only the tune, as the people sing it. The other three voices play for you as you go, so you hear the harmony under your melody. The music waits for each note. 85% clean passes.';
+        case 'B': return 'Only the bass, the foundation of the harmony. Bach’s basses walk and leap with purpose: notice where it falls to the home note at the end of the line. The other voices play for you. 85% clean passes.';
+        case 'SB': return 'Tune and bass together, the frame of every hymn. Watch them move: often in opposite directions. The alto and tenor fill in for you. If you can play these two lines, you can already accompany a congregation. 85% clean passes.';
+        case 'R': if (satb) return 'Right hand: soprano and alto together. Keep the top note singing and the alto lighter beneath it. Hold common notes instead of striking them again where the score ties them. 85% clean passes.';
+          return `${step.name.includes('waits') ? 'Play this phrase.' : 'Right hand alone; the other hand plays for you.'} The music waits for each right note, and the numbers show the fingers. Say the finger numbers aloud if it helps. Aim for no slips at all: 85% clean passes.`;
+        case 'L': if (satb) return 'Left hand: tenor and bass. The tenor is the voice players most often neglect; give it its own line. Keep the bass firm. 85% clean passes.';
+          return `Now ${lhDesc}, alone. Keep the wrist level and the fingers close to the keys. The music waits. 85% clean passes.`;
+        case 'both': if (satb) return 'All four voices, as Bach wrote them. Look ahead to each chord and let both hands find it before you play. Hold the fermata at the end of the line, and breathe. 85% clean passes.';
+          return 'Both hands together. The music still waits. Before each note, look ahead and let both hands find their keys. Slowly and right is the whole secret. 85% clean passes.';
         case 'steady': return `Now keep going without stopping, with the metronome at ${pct(0.7)} beats a minute (70%). One bar counts you in. Do not stop for slips: keep the beat, as you would in church. 85% in time passes.`;
-        case 'join': return `Join phrase ${p} to phrase ${p + 1}, from bar ${PH[p - 1].from} to bar ${ph.to}, at ${pct(0.75)}. The seam between phrases is where hymns fall apart, so make it smooth. 85% passes.`;
+        case 'join': return `Join ${satb ? 'line' : 'phrase'} ${p} to ${satb ? 'line' : 'phrase'} ${p + 1}, from bar ${PH[p - 1].from} to bar ${ph.to}, at ${pct(0.75)}. The seam between phrases is where hymns fall apart, so make it smooth. 85% passes.`;
         case 'memory': return 'Play the whole hymn from memory. The keys do not light up; after two slips on one note, the right key is shown. The music waits for you. 90% clean passes.';
         default: return `${step.name}: ${pct(step.f)} beats a minute, with the metronome and a bar of count-in. Keep going whatever happens. ${Math.round(step.pass * 100)}% in time passes.${step.id === 'w100' ? ' This is your performance: play it as an offering.' : ''}`;
       }
@@ -237,6 +271,8 @@
       const ph = PH[c.p];
       if (c.s === 'join') return { p: slice(parsed, PH[c.p - 1].a, ph.b), hands: handsIn(parsed) };
       const p = slice(parsed, ph.a, ph.b), hs = handsIn(p);
+      const st = satb && SATB_STEPS.find((x) => x.id === c.s);
+      if (st && st.parts) return { p, hands: st.hands, parts: st.parts };
       return { p, hands: c.s === 'R' ? ['R'] : c.s === 'L' ? ['L'] : hs };
     }
 
@@ -266,12 +302,12 @@
       A.unlock();
       const s = M.cur.s;
       if (s === 'listen') { hear(() => pass(1, 'Good. Did you sing it? Now let your hands learn it.')); return; }
-      const { p, hands } = piece();
+      const { p, hands, parts } = piece();
       $('[data-a="go"]').innerHTML = `${U.icon.stop} Stop`;
-      if (['R', 'L', 'both', 'memory'].includes(s)) {
+      if (['R', 'L', 'both', 'memory', 'S', 'B', 'SB'].includes(s)) {
         const memory = s === 'memory';
         $('.mresult').textContent = memory ? 'From memory now. Take your time.' : 'Take your time. The music waits for the right note.';
-        wp = new SH.WaitPlayer(p, { hands, kb, roll, tempo: pct(0.8), hideTargets: memory, revealAfter: 2,
+        wp = new SH.WaitPlayer(p, { hands, parts, kb, roll, tempo: pct(0.8), hideTargets: memory, revealAfter: 2,
           onDone: (r) => {
             if (!alive) return; wp = null; stop();
             // clean notes, but every extra slip also counts: six wrong keys on one note is not "nearly perfect"
@@ -332,7 +368,7 @@
       if (nx) { c.s = nx.id; nextText = `Next: ${c.p === 'w' ? nx.name.replace(/^The whole/, 'the whole') : nx.short.toLowerCase()}.`; }
       else if (c.p !== 'w') {
         const np = PH.findIndex((_, i) => !phraseDone(i));
-        if (np >= 0) { M.cur = { p: np, s: allSteps(np)[0].id }; nextText = `Phrase ${c.p + 1} is yours. On to phrase ${np + 1}.`; }
+        if (np >= 0) { M.cur = { p: np, s: allSteps(np)[0].id }; nextText = satb ? `Line ${c.p + 1} is yours. On to line ${np + 1}.` : `Phrase ${c.p + 1} is yours. On to phrase ${np + 1}.`; }
         else { M.cur = { p: 'w', s: WSTEPS.find((x) => !M.whole.includes(x.id)) ? WSTEPS.find((x) => !M.whole.includes(x.id)).id : 'w70' }; nextText = 'Every phrase is learned. Now the whole hymn.'; }
       } else {
         M.done = M.done || U.today();

@@ -22,6 +22,7 @@
     [/^song-([a-z0-9-]+)$/, (r, m) => SH.studio.player(r, m[1])],
     [/^mysong$/, (r) => SH.studio.mySong(r)],
     [/^master-([a-z0-9-]+)$/, (r, m) => SH.mastery.page(r, m[1])],
+    [/^chorales$/, (r) => SH.choraleBook.page(r)],
     [/^practice$/, (r) => SH.practice.hub(r)],
     [/^coach$/, (r) => SH.coach.page(r)],
     [/^sight$/, (r) => SH.sight.page(r)],
@@ -50,7 +51,7 @@
     document.body.dataset.view = h.split('-')[0] || 'home';
     if (!/^lesson-/.test(h)) app.state.tab = null;
   }
-  const navOf = (h) => (/^(lesson|level|journey|placement)/.test(h) ? 'journey' : /^coach/.test(h) ? 'coach' : /^(studio|song|mysong|master)/.test(h) ? 'studio' : /^(practice|play|ear|reading|rhythm|scales|chords|taal|transpose|journal|sight|technique|leader)/.test(h) ? 'practice' : /^book/.test(h) ? 'book' : h ? '' : 'home');
+  const navOf = (h) => (/^(lesson|level|journey|placement)/.test(h) ? 'journey' : /^coach/.test(h) ? 'coach' : /^(studio|song|mysong|master|chorales)/.test(h) ? 'studio' : /^(practice|play|ear|reading|rhythm|scales|chords|taal|transpose|journal|sight|technique|leader)/.test(h) ? 'practice' : /^book/.test(h) ? 'book' : h ? '' : 'home');
 
   // ---------- home ----------
   function easterDate(y) {
@@ -78,7 +79,8 @@
     const levels = U.levels();
     const doneN = Object.keys(P.done).length, total = U.allLessons().length;
     const cs = churchSeason();
-    const season = cs ? U.allSongs().filter((s) => cs.seasons.includes(s.season)).sort((a, b) => (a.level ?? 9) - (b.level ?? 9)) : [];
+    const seasonAll = cs ? U.allSongs().filter((s) => cs.seasons.includes(s.season)).sort((a, b) => (a.level ?? 9) - (b.level ?? 9)) : [];
+    const season = seasonAll.filter((s) => !s.book).slice(0, 8).concat(seasonAll.filter((s) => s.book).slice(0, 2));
     const [vref, vtext] = SH.coach ? SH.coach.verseOfDay() : ['Psalm 33:3', 'Sing unto him a new song; play skilfully with a loud noise.'];
     const coachDone = ((P.coach && P.coach.sessions) || []).some((x) => x.d === U.today());
     const tkey = SH.technique ? SH.technique.keyOfTheDay() : 'C';
@@ -109,7 +111,7 @@
         </div>
         <div class="cbdash">${SH.coach ? SH.coach.dashboard() : ''}</div>
       </section>
-      ${season.length ? `<section class="wrap seasonal"><h2>Songs for ${esc(cs.title)}</h2><p>“${esc(cs.text)}” (${esc(cs.ref)})</p><div class="songrow">${season.map((s) => `<a class="songcard" href="#song-${esc(s.id)}"><b>${esc(s.title)}</b><span class="meta">Level ${s.level ?? '–'} · ${esc(T.pretty(s.key))} · ${esc(s.time)}</span></a>`).join('')}</div></section>` : ''}
+      ${season.length ? `<section class="wrap seasonal"><h2>Songs for ${esc(cs.title)}</h2><p>“${esc(cs.text)}” (${esc(cs.ref)})</p><div class="songrow">${season.map((s) => `<a class="songcard" href="#song-${esc(s.id)}"><b>${esc(s.title)}</b><span class="meta">Level ${s.level ?? '–'} · ${esc(T.pretty(s.key))} · ${esc(s.time)}${s.parts ? ' · SATB' : ''}</span></a>`).join('')}</div>${seasonAll.length > season.length ? `<p class="small"><a href="#studio" data-season="${esc(cs.seasons[0])}">All ${seasonAll.length} songs for ${esc(cs.title)} →</a> · <a href="#chorales">The Chorale Book →</a></p>` : ''}</section>` : ''}
       <section class="wrap">
         <h2>Grow every skill</h2>
         <div class="today">
@@ -131,6 +133,7 @@
       </section>`;
     const kb = new SH.Keyboard(root.querySelector('.homekb'), { labels: SH.prefs.labels });
     setTimeout(() => kb.center(55, 72), 50);
+    root.addEventListener('click', (e) => { const a = e.target.closest('[data-season]'); if (a) app.remember({ lib: { q: '', cat: '', lang: '', season: a.dataset.season } }); });
     return () => kb.destroy();
   }
   const favSong = () => { const ids = Object.keys(P.songs); return 'song-' + (ids.length ? ids[ids.length - 1] : 'joyful-joyful'); };

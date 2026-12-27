@@ -545,3 +545,28 @@ body[data-view=lesson] .caption{display:none}
 .method ul{padding-left:1.2em}
 .method li{margin:6px 0}
 .masterbtn{margin:4px 0 8px}
+
+/* ---------- the Chorale Book ---------- */
+.chbanner{display:flex;flex-direction:column;gap:2px;margin:14px 0 4px;padding:14px 18px;border-radius:14px;background:linear-gradient(120deg,#2b1d5e,#4a3191);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(43,29,94,.18)}
+.chbanner b{font-family:var(--serif);font-size:1.2rem}
+.chbanner span{opacity:.9}
+.chbanner:hover{filter:brightness(1.08)}
+.chorbook .chtop{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:18px 0}
+.chorbook .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:var(--muted);margin:0}
+.chorbook .chtoday h2{margin:.2em 0 0}
+.chorbook .chprog .big{font-size:1.3rem;margin:.3em 0}
+.chorbook .steps{padding-left:1.3em}
+.chorbook .steps li{margin:.35em 0}
+.chsec{margin:26px 0}
+.chsec h2 small{font-size:.9rem;font-weight:400}
+.chsec cite{font-style:normal;color:var(--muted)}
+.chlist{display:grid;gap:8px}
+.chcard{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.chcard.done{border-color:#c9a227;background:linear-gradient(90deg,rgba(201,162,39,.10),transparent 60%)}
+.chcard .chmain{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-width:0}
+.chcard .chmain b{font-family:var(--serif);font-size:1.05rem}
+.chcard .native{font-style:italic;color:var(--muted);font-size:.92rem}
+.chcard .meta{font-size:.82rem;color:var(--muted)}
+.chcard .chst{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.chcard.done .chst{color:light-dark(#8a6d0b,#e3c25a);font-weight:600}
+@media (max-width:700px){.chorbook .chtop{grid-template-columns:1fr}.chcard{grid-template-columns:1fr auto}.chcard .chst{display:none}}

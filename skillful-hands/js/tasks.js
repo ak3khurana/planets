@@ -550,8 +550,11 @@
     constructor(parsed, o) {
       this.p = parsed; this.o = Object.assign({ hands: ['R'], from: 0, to: parsed.length, tempo: parsed.song.tempo || 80, sound: true }, o);
       const inRange = (n) => n.t >= this.o.from - 1e-6 && n.t < this.o.to - 1e-6;
-      this.mine = parsed.notes.filter((n) => inRange(n) && this.o.hands.includes(n.hand));
-      this.others = parsed.notes.filter((n) => inRange(n) && !this.o.hands.includes(n.hand));
+      // `parts` narrows what you play to some voices of a four-part score (S, A, T, B); the rest plays for you
+      const isMine = (n) => this.o.hands.includes(n.hand) && (!this.o.parts || this.o.parts.includes(n.part));
+      this.mine = parsed.notes.filter((n) => inRange(n) && isMine(n));
+      this.others = parsed.notes.filter((n) => inRange(n) && !isMine(n));
+      this.others.forEach((n) => { delete n._played; });
       const g = new Map();
       this.mine.forEach((n) => { const k = n.t.toFixed(4); if (!g.has(k)) g.set(k, { t: n.t, notes: [] }); g.get(k).notes.push(n); });
       this.groups = [...g.values()].sort((a, b) => a.t - b.t);

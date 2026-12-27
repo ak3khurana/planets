@@ -23,6 +23,7 @@
           <div class="chips" data-k="season"><button data-v="">Any season</button>${Object.entries(SEASON).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join('')}</div>
           <div class="chips" data-k="lang"><button data-v="">Every language</button>${['en', 'hi', 'te', 'kn', 'pa'].map((k) => `<button data-v="${k}">${LANG[k]}</button>`).join('')}</div>
         </div>
+        <a class="chbanner" href="#chorales"><b>The Chorale Book</b><span>Bach’s four-part hymns through the Christian year, learned voice by voice: tune, bass, then all four.</span></a>
         <p class="muted small songcount"></p>
         <div class="songgrid"></div>
         <div class="addown"><h2>Add a song from your own hymnbook</h2><p>Type the melody in letters (C D E…) or sargam (S R G m P D N), the way many Indian hymnbooks print it, and the app will finger it, harmonise it and teach it to you.</p><a class="btn primary" href="#mysong">Add your own song</a></div>
