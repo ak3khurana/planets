@@ -294,6 +294,13 @@ def make_reference_docx():
     fms.base_style = by_id["BodyText"]
     fms.paragraph_format.first_line_indent = Inches(0)
     fms.paragraph_format.space_before = Pt(5)
+    ep = doc.styles.add_style("Epigraph", WD_STYLE_TYPE.PARAGRAPH)
+    ep.base_style = by_id["BodyText"]
+    ep.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    ep.paragraph_format.first_line_indent = Inches(0)
+    ep.paragraph_format.space_before = Pt(4)
+    ep.paragraph_format.space_after = Pt(4)
+    ep.font.size = Pt(10)
     sb = doc.styles.add_style("Scene Break", WD_STYLE_TYPE.PARAGRAPH)
     sb.base_style = by_id["BodyText"]
     sb.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER

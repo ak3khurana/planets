@@ -4,6 +4,14 @@
 
 ### Take the fifth step, for the generations to come.
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Matri devo bhava. Pitri devo bhava.*
+
+Let your mother be a god to you. Let your father be a god to you.
+
+— Taittiriya Upanishad 1.11
+:::
+
 &nbsp;
 
 ---

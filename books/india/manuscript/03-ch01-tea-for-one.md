@@ -4,6 +4,14 @@
 
 ### Take the first step, for nourishment.
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Annam na nindyat. Tad vratam.*
+
+Do not speak ill of food. That is the vow.
+
+— Taittiriya Upanishad 3.7
+:::
+
 &nbsp;
 
 ---

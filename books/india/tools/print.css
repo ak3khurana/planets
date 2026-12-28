@@ -76,3 +76,7 @@ section.contents-page .contents-title { font-size: 18pt; font-weight: 400; text-
 .toc-part .gloss::before { content: "("; } .toc-part .gloss::after { content: ")"; }
 .toc-sub .n { display: inline-block; width: 1.9em; padding-left: 0.4em; color: #8a2b1c; font-variant-numeric: oldstyle-nums; }
 main > h1:first-child { break-before: auto; }
+/* epigraph on a Part's title page */
+.part-epigraph { margin: 0.75in 0.45in 0; text-align: center; color: #3a3a3a; font-size: 10pt; }
+.part-epigraph p { text-align: center; text-indent: 0 !important; line-height: 1.45; margin: 0 0 0.09in; }
+.part-epigraph p:last-child { font-size: 9pt; color: #666; letter-spacing: 0.02em; margin-top: 0.12in; }

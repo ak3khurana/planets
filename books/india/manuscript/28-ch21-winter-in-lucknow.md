@@ -4,6 +4,15 @@
 
 ### Take the sixth step, for the seasons.
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Matrasparshas tu kaunteya shitoshna sukha duhkha dah,\
+agamapayino’nityas tams titikshasva bharata.*
+
+Cold and heat, pleasure and pain: they come and they go, and none of them lasts. Bear them patiently.
+
+— Bhagavad Gita 2.14
+:::
+
 &nbsp;
 
 ---

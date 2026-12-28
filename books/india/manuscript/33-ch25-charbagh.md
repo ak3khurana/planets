@@ -4,6 +4,15 @@
 
 ### Take the seventh step, and become my friend.
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Udukkai izhandhavan kaipola aange\
+idukkan kalaivadham natpu.*
+
+As the hand flies to a slipping garment before anyone asks, so friendship flies to a friend in trouble.
+
+— Tirukkural 788
+:::
+
 &nbsp;
 
 ---

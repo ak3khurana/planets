@@ -82,3 +82,7 @@ section.vow-page p { line-height: 1.6; }
 .sig { break-before: avoid; break-inside: avoid; margin-top: 0.1in; }
 .sig p { text-indent: 0 !important; }
 p:has(+ .sig) { break-after: avoid; }
+/* epigraph on a Part's title page */
+.part-epigraph { margin: 0.75in 0.45in 0; text-align: center; color: #3a3a3a; font-size: 10pt; }
+.part-epigraph p { text-align: center; text-indent: 0 !important; line-height: 1.45; margin: 0 0 0.09in; }
+.part-epigraph p:last-child { font-size: 9pt; color: #666; letter-spacing: 0.02em; margin-top: 0.12in; }

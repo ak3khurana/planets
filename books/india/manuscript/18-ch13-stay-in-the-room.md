@@ -4,6 +4,16 @@
 
 ### Take the fourth step, for joy.
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Aisi vani boliye, man ka aapa khoye;\
+auran ko sheetal kare, aapahu sheetal hoye.*
+
+Speak words that let the ego fall away:\
+words that cool the one who hears them, and cool you too.
+
+— Kabir
+:::
+
 &nbsp;
 
 ---

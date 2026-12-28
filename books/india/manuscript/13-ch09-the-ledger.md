@@ -4,6 +4,14 @@
 
 ### Take the third step, for prosperity.
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Tena tyaktena bhunjitha, ma gridhah kasyasvid dhanam.*
+
+Enjoy what is given by letting it go. Do not covet anyone’s wealth.
+
+— Isha Upanishad 1
+:::
+
 &nbsp;
 
 ---

@@ -4,6 +4,15 @@
 
 ### Take the second step, for strength.
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Yada samharate chayam kurmo’nganiva sarvashah,\
+indriyanindriyarthebhyas tasya prajna pratishthita.*
+
+As a tortoise draws in its limbs, so the one who can draw in his senses from what they crave: his wisdom stands firm.
+
+— Bhagavad Gita 2.58
+:::
+
 &nbsp;
 
 ---
