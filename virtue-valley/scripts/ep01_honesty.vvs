@@ -1,0 +1,266 @@
+EPISODE: 1
+VIRTUE: Honesty
+TITLE: The Cracked Honey Pot
+MANTRA: Tell the truth, set your heart free!
+LOGLINE: When curious Gigi the goat cracks Mama Clover's treasured honey pot and lets sleepy Benny take the blame, a heavy grey stone of guilt follows her everywhere, until she discovers the bravest words a little goat can say.
+THUMB_TEXT: WHO BROKE IT?
+THUMB_CHAR: gigi
+THUMB_EMOTION: scared
+THUMB_PROP: honeypot_cracked
+THUMB_SETTING: bakery
+
+# ---------------------------------------------------------------- HOOK (open loop)
+=== COLD_OPEN | setting=bakery | time=day | music=tension
+@cast gigi 0.45 scared facing=right
+@prop honeypot_cracked 0.6
+@sfx heartbeat
+NARRATOR (slow): This is Gigi. And this... is a very big problem.
+GIGI (scared, tremble, sweat): Uh-oh. Uh-oh... UH-OH.
+NARRATOR: That cracked blue pot belongs to Mama Clover. It was her grandmother's. And Mama Clover is coming back... right now.
+@sfx knock
+GIGI (scared, shake, exclaim, look=camera, shot=close): Leaping lettuce! What do I do?!
+NARRATOR: Gigi is about to make a tiny choice that will grow bigger, and bigger, and BIGGER. How did it all begin?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast bo 0.5 happy
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! I'm Grandpa Bo, keeper of the Great Virtue Tree.
+BO (thinking): Long ago, its Golden Blossom kept our valley warm and kind. Then the blossom faded.
+BO (happy, point): But the legend says when ten virtues are truly LIVED here, ten Virtue Fruits will glow, and the Golden Blossom will bloom again!
+NARRATOR: Right now, zero fruits are glowing. Which virtue will light up first?
+BO (thinking, look=camera): Today's virtue is Honesty. Here's my question: is honesty just not telling lies? Or is it something more? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1
+=== STORY | setting=bakery | time=day | music=playful | chapter="Honey Cake Morning"
+@cast clover 0.7 happy
+@cast benny 0.14 sleepy
+@prop banana_peel 0.24
+@prop honey_cakes 0.52 y=table
+@prop honeypot 0.33 y=shelf
+@sfx birds
+@enter gigi 0.56 from=right excited
+GIGI (excited, bounce): Good morning, Mama Clover! Ooh! Do I smell... HONEY CAKES?
+CLOVER (happy, nod): Good morning, Gigi! They need ten minutes to cool.
+GIGI (surprised): TEN minutes? That's like a hundred years!
+CLOVER (loving, point): Patience, little one. And no climbing my shelves today. That blue honey pot was my grandmother's. It's my most precious treasure.
+GIGI (happy, nod): I won't climb. I promise!
+BENNY (sleepy, zzz): Mmm... honey cakes... five more minutes...
+@sfx snore
+CLOVER (happy): That sleepy Benny! I'm off to deliver the milk. Back soon!
+@exit clover to=right
+NARRATOR: Now Gigi was alone with the honey cakes. Then she spotted honey drizzle on the very top shelf.
+GIGI (excited, idea): The perfect topping! One teeny climb. Goats are GREAT climbers!
+NARRATOR: Wait! What did Gigi just promise? Do you remember?
+@move gigi 0.36 y=high
+@sfx boing
+GIGI (joyful): Almost... got it...
+@sfx crash
+@fx screen_shake
+@unprop honeypot
+@prop honeypot_cracked 0.4
+@move gigi 0.46 y=ground
+GIGI (scared, exclaim, shot=close): Oh no. Oh no, no, no!
+@pause 0.8
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: What would YOU do if you were Gigi?
+A: Tell Mama Clover the truth
+B: Say "the wind did it"
+C: Hide the pot and say nothing
+NARRATOR: Thump, thump, thump goes Gigi's heart. What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Hmm. It's not so easy, is it? Let's see what Gigi does.
+
+# ---------------------------------------------------------------- ACT 2
+=== STORY | setting=bakery | time=day | music=tension | chapter="The Wind Did It?"
+@cast gigi 0.46 scared
+@cast benny 0.14 sleepy
+@prop banana_peel 0.24
+@prop honeypot_cracked 0.4
+@prop honey_cakes 0.52 y=table
+@enter clover 0.68 from=right happy
+CLOVER (happy): I'm back! Now, who wants...
+@pause 0.5
+CLOVER (surprised, exclaim): Oh, my stars and butter. My grandmother's honey pot!
+@music sad
+CLOVER (sad): It's cracked. Gigi, dear... what happened?
+@emotion gigi guilty
+NARRATOR (whisper): This is the moment. The choice.
+GIGI (guilty, look=camera): I... um... maybe... the wind did it?
+@fx stone gigi
+@sfx gulp
+NARRATOR: Look! A grey stone appeared next to Gigi. Hiding the truth can feel like carrying a heavy stone.
+CLOVER (thinking): The wind? But the windows are closed.
+@enter cody 0.86 from=right excited
+CODY (surprised, point): Whoa! Your pot! And look, a banana peel by the shelf! I know who did it!
+@emote benny question
+BENNY (surprised): Huh? Who did what?
+CODY (point, look=benny): You slipped on your peel and bumped the shelf, Benny!
+BENNY (worried, headshake): Me? No! I was asleep!
+@fx stone_grow
+@sfx heartbeat
+NARRATOR: Did you see? The stone grew bigger.
+CLOVER (sad): Benny, dear... maybe you should go home for a while.
+BENNY (sad, sigh): But... I didn't... okay.
+@exit benny to=left
+NARRATOR: Gigi opened her mouth... and then she closed it again.
+@pause 1
+
+# ---------------------------------------------------------------- ACT 2b
+=== STORY | setting=meadow | time=sunset | music=sad | chapter="The Heavy Stone"
+@cast gigi 0.32 sad
+@fx stone gigi
+@fx stone_grow
+NARRATOR: All afternoon, the stone followed Gigi. When she hopped, it hopped. And it grew heavier.
+@enter shelly 0.66 from=right happy
+SHELLY (happy, wave): Gigi! Want to play leap-frog? You're the best leaper in the valley!
+GIGI (sad, headshake): Not today, Shelly. My legs feel... heavy.
+SHELLY (thinking, look=gigi): You haven't smiled all day. And Benny's sitting all alone. He says nobody believes him.
+@fx stone_grow
+@sfx heartbeat
+GIGI (sad, tear): The stone is SO heavy now.
+@exit shelly to=right
+NARRATOR: Have YOU ever felt heavy inside after hiding something? That feeling is trying to tell you something. What is it saying?
+@pause 1.5
+GIGI (determined): I need to talk to Grandpa Bo.
+@run gigi 0.95
+
+# ---------------------------------------------------------------- ACT 3 — MENTOR
+=== STORY | setting=virtue_tree | time=sunset | music=warm | chapter="The Snowball on the Hill"
+@cast bo 0.64 happy
+@enter gigi 0.36 from=left sad
+@fx stone gigi
+@fx stone_grow
+BO (happy): Hmm-hmm. Little Gigi. You're walking like you're carrying a mountain.
+GIGI (sad): Grandpa Bo... what if somebody told a teeny, tiny lie?
+BO (thinking, nod): Hmm-hmm. Once, on a snowy mountain, a tiny snowball began to roll. Small enough to hold in one hoof.
+@sfx whoosh
+BO (surprised): But it rolled, and rolled, and grew... until at the bottom it was as big as a barn! Nobody could stop it.
+GIGI (surprised, exclaim): A lie is like that snowball! It keeps getting bigger!
+BO (loving, nod): Hmm-hmm. And the sooner you stop a snowball, the easier it is.
+GIGI (scared, tremble): But I'm scared. What if Mama Clover doesn't love me anymore?
+BO (loving): A mistake is something you DID. It is not who you ARE. And you can make a new choice right now.
+NARRATOR: Remember the question in your pocket? Listen...
+BO (happy, look=camera, shot=close): Honesty is letting the truth come out, even when it's hard. Especially when it's hard.
+BO (happy): When the truth feels stuck, take a Brave Breath. Let's do it together.
+NARRATOR (slow): Breathe in... two... three... four.
+@pause 2.5
+NARRATOR (slow): And breathe out... two... three... four.
+@pause 2.5
+GIGI (determined, nod): I want to be an honest goat. Not just a goat who doesn't lie. An HONEST goat.
+BO (proud): Hmm-hmm. Then go, little one. Roots first, then fruits.
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: What will Gigi do now?
+A: Tell Mama Clover and Benny the truth
+B: Keep the secret forever
+C: Run away to the mountains
+NARRATOR: Gigi is at the bakery door. What do YOU think she will do?
+@countdown
+NARRATOR: Let's find out together.
+
+# ---------------------------------------------------------------- CLIMAX / REPAIR
+=== STORY | setting=bakery | time=sunset | music=tension | chapter="The Bravest Words"
+@cast clover 0.64 sad
+@cast benny 0.84 sad
+@prop honeypot_cracked 0.52 y=table
+@enter gigi 0.34 from=left guilty
+@fx stone gigi
+@fx stone_grow
+GIGI (guilty, slow): Mama Clover? Benny? I need to tell you something.
+@action gigi sigh
+@pause 1
+GIGI (guilty, look=clover, shot=close): It wasn't the wind. And it wasn't Benny. It was me. I climbed the shelf and broke your pot.
+GIGI (sad, tear): Then I got scared, and Benny got blamed. I'm so, so sorry.
+NARRATOR (whisper): What do you think Mama Clover will say?
+@pause 1.5
+@music warm
+@emotion clover loving
+CLOVER (loving): Oh, Gigi. Come here.
+@move gigi 0.5
+@action clover hug
+CLOVER (loving): I'm sad about the pot. But I'm so proud of you for telling me. A pot can be mended. Trust is harder to mend, and you kept ours whole.
+@fx stone_crumble
+@sfx sparkle
+NARRATOR: Look! The heavy stone is crumbling into sparkles!
+GIGI (joyful, jump): It's gone! I feel light as a dandelion fluff!
+GIGI (shy, look=benny): Benny, I'm sorry you got blamed. That wasn't fair.
+BENNY (happy, nod): Thanks, Gigi. That was brave. I'm just a sleepy banana! That's bananas!
+@action benny wiggle
+GIGI (determined): Mama Clover, how can I help fix it?
+CLOVER (happy, idea): My grandmother's trick! We fill the cracks with golden honey-wax.
+@fx sparkles
+@sfx magic
+@swap honeypot_cracked honeypot_golden
+CLOVER (joyful): Look! The golden lines show where it broke... and where it was mended with love.
+GIGI (joyful, cheer, look=camera): Just like the truth! It fixed what was broken!
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Gigi learned something so important, let's make it a chant!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=sunset | music=wonder
+@cast bo 0.5 happy
+@cast gigi 0.3 happy
+@cast shelly 0.16 happy
+@cast clover 0.72 happy
+@cast benny 0.86 happy
+BO (happy): Hmm-hmm. Gigi carried a heavy stone today, and bravely put it down.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The very first Virtue Fruit is glowing! Golden like honey. Golden like the truth.
+ALL (joyful, cheer): Wooooow!
+BO (happy, look=camera): The Fruit of Honesty. One fruit glows... nine more to go. Which virtue will light up next?
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: When Gigi hid the truth, what followed her everywhere?
+A: A fluffy white cloud
+B: A heavy grey stone
+C: A friendly butterfly
+ANSWER: B
+WHY: Hiding the truth feels heavy, and it gets heavier the longer we carry it.
+Q: Grandpa Bo said a lie is like a...
+A: Snowball rolling down a hill
+B: Balloon floating away
+C: Flower growing in the sun
+ANSWER: A
+WHY: A lie starts small, then grows bigger. Stop it early!
+Q: What were Gigi's bravest words?
+A: "It wasn't me!"
+B: "The wind did it!"
+C: "It was me. I'm sorry. How can I help?"
+ANSWER: C
+WHY: Own it, say sorry, help fix it. The bravest words of all!
+
+=== MISSION
+TEXT: When I make a mistake, I will take a Brave Breath and say: "It was me. I'm sorry. How can I help?"
+NARRATOR: Your Honesty Mission! If you make a mistake this week, take a Brave Breath and say the bravest words. Feel how light your heart becomes!
+
+=== GROWNUPS
+POINT: Children hide mistakes mostly out of fear. A calm first reaction makes truth safe to tell.
+POINT: Praise the confession first: "Thank you for telling me. Now let's fix it together."
+POINT: Separate the act from the child: "You made a mistake," never "You are a liar."
+HOST: Welcome to the Grown-Ups' Corner. Research shows that stories where honesty is praised make children more truthful; stories about punishing lies do not. So Mama Clover thanks Gigi first.
+HOST: Tonight, ask: when is telling the truth hard for you? Then share a time it was hard for you, too.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 2
+=== TEASER | setting=fair | time=day | music=mystery
+@cast ruby 0.5 determined
+NARRATOR: Next time on Virtue Valley... the Great Riddle Race! And Ruby REALLY wants to win.
+RUBY (determined, point): First place, here I come. Core-rect!
+@sfx whoosh
+@prop scroll 0.62
+NARRATOR: But when a scroll full of secret answers rolls right to her feet...
+@emotion ruby sneaky
+RUBY (sneaky, whisper, look=camera, shot=close): Nobody's watching. Nobody would ever know...
+NARRATOR: What will Ruby do? Find out in... Shiny on the Outside!
+
+=== OUTRO

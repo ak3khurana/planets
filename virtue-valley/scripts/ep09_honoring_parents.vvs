@@ -1,0 +1,292 @@
+EPISODE: 9
+VIRTUE: Honoring Parents
+TITLE: The Apple and the Old Tree
+MANTRA: Honor your roots — they help you grow.
+LOGLINE: When clever Ruby the apple wins a golden invitation to the City Fruit Show and answers her mother tree's loving advice with hurtful words, a hot, lost afternoon helps her remember every hidden root of love that helped her grow.
+THUMB_TEXT: JUST AN OLD TREE?
+THUMB_CHAR: ruby
+THUMB_EMOTION: guilty
+THUMB_PROP: invitation
+THUMB_SETTING: orchard
+
+# ---------------------------------------------------------------- HOOK (open loop: can fallen leaves grow back?)
+=== COLD_OPEN | setting=orchard | time=day | music=tension
+@cast applewood 0.72 loving
+@cast ruby 0.4 angry facing=right
+@prop invitation 0.4
+@give invitation ruby
+@sfx wind
+NARRATOR (slow): Some words fall like leaves... and you can't put them back.
+RUBY (angry, shout, look=applewood): You're just an old tree! You can't even move — you don't understand anything!
+@fx leaves_fall
+@music none
+@emotion applewood hurt
+@pause 2
+NARRATOR (whisper): Even the birds stopped singing.
+APPLEWOOD (hurt, slow): Oh... my little apple.
+@emotion ruby guilty
+RUBY (guilty, look=camera, shot=close): Did I... really just say that?
+NARRATOR: This is Ruby. And that old tree... is her mother. Can fallen leaves ever grow back?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (open loop)
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast bo 0.6 happy
+@cast shelly 0.36 happy
+@prop lantern 0.36
+@give lantern shelly
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Eight Virtue Fruits are glowing!
+SHELLY (proud, point): The newest is crimson, like my storm lantern the night we found you in the mud!
+BO (happy, nod): Hmm-hmm. I'm still washing it off my hooves.
+NARRATOR: Honesty, integrity, compassion, kindness, hard work, punctuality, careful work, and courage. Only two to go!
+BO (thinking, look=camera): Today's virtue is Honoring Parents. Is it just doing what they say? Or something deeper... as deep as roots?
+BO (happy): Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1
+=== STORY | setting=orchard | time=day | music=playful | chapter="The Golden Invitation"
+@cast applewood 0.72 happy
+@cast ruby 0.52 happy
+@cast gigi 0.26 happy
+@prop water_jug 0.62
+@sfx birds
+GIGI (excited, point): Mother Applewood, your big branch is SO twisty! Why?
+APPLEWOOD (loving): Ah. That's a story even Ruby has never heard.
+RUBY (happy): Because she's old, Gigi. Everybody knows that.
+NARRATOR: A secret story? Keep your eye on that crooked branch!
+@sfx whoosh
+@enter cody 0.39 from=left excited
+CODY (excited, shout): Special delivery! From the fastest mail-carrot in the valley!
+@prop invitation 0.46
+@give invitation ruby
+@sfx sparkle
+RUBY (surprised, exclaim): A golden invitation... for ME? To the City Fruit Show!
+GIGI (excited, bounce): Leaping lettuce! Where the shiniest fruits in the land go!
+RUBY (proud, spin): Well, I AM the shiniest apple around. Core-rect!
+APPLEWOOD (proud): I'm so proud of you! But the road is hot. Go in the cool morning, carry water, and stay with your friends.
+CODY (happy, nod): We'll all go at sunrise! I'll even be early this time!
+@music think
+@action ruby sigh
+RUBY (proud): Mama, I'm not a baby blossom! I'll go at noon, when the sun makes me sparkle.
+APPLEWOOD (worried): Noon is too hot, dear. I've seen many summers. Please listen.
+@music tension
+NARRATOR (whisper): Uh-oh. Ruby rolled her eyes. Remember those words from the beginning?
+@face ruby right
+RUBY (angry, shout, shot=close): You're just an old tree! You can't even move — you don't understand anything!
+@fx leaves_fall
+@music none
+@emotion applewood hurt
+@emote gigi exclaim
+@emotion cody surprised
+@pause 2
+NARRATOR (whisper): Every unkind word... another leaf falls.
+@emotion ruby guilty
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: What would YOU do if you were Ruby right now?
+A: Say "I'm sorry, Mama"
+B: Grab the invitation and stomp off
+C: Pretend nothing happened
+NARRATOR: What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Sorry is hard when you feel proud, isn't it? Let's see.
+
+# ---------------------------------------------------------------- ACT 2
+=== STORY | setting=meadow | time=day | music=tension | chapter="Lost Under the Hot Sun"
+@caption High noon...
+@enter ruby 0.36 from=left proud
+@prop invitation 0.36
+@give invitation ruby
+NARRATOR: Ruby's heart whispered A. But her pride shouted B. At high noon, she marched off alone. No friends. No water.
+NARRATOR (whisper): As she left, her mother whispered, "Go safely, my little apple."
+NARRATOR: But the sun got hotter... and hotter... and HOTTER.
+@emotion ruby tired
+@emote ruby sweat
+RUBY (tired): Phew! I'm turning into a baked apple!
+@move ruby 0.62
+@face ruby left
+RUBY (worried, question): This way? That way? Gigi? Cody?
+@sfx wind
+NARRATOR: Only the wind answered. Ruby was hot, thirsty, and lost.
+@music sad
+@action ruby shrink
+RUBY (sad, tear): I wish I had some shade... like Mama's shade.
+NARRATOR: Moms and dads do so much for us that we never see. Can you think of one thing?
+@pause 2.5
+NARRATOR (slow): Ruby closed her eyes... and a memory floated back.
+
+# ---------------------------------------------------------------- ACT 3 — MEMORY (pays off the crooked branch)
+=== STORY | setting=orchard | time=night | weather=storm | music=storm | chapter="The Crooked Branch"
+@memory on
+@cast applewood 0.72 worried
+@cast ruby 0.55 scared y=high
+@fx rain_on
+NARRATOR: Long ago, Ruby was a tiny green apple on her mother's branch. Then came a hailstorm.
+@sfx thunder
+@fx lightning
+RUBY (scared, tremble): Mama! The sky is throwing ice!
+@sfx knock
+NARRATOR: Tap, tap, TAP!
+APPLEWOOD (determined, lean): Hush now. Mama's here. I've got you.
+@sfx rustle
+NARRATOR: Mother Applewood bent her strongest branch over her baby. It twisted. It ached. But she held it there all night long.
+@pause 1
+NARRATOR (whisper): Remember the crooked branch? Now you know its secret.
+@fx rain_off
+@music warm
+@fx timelapse
+NARRATOR: And every day after, deep underground where no one could see, her roots drank water and her leaves caught sunshine. All for her apple.
+@fx glow applewood
+APPLEWOOD (loving, shot=close): Grow, my little apple. Every bit of me is for you.
+@pause 0.8
+@memory off
+
+# ---------------------------------------------------------------- ACT 4
+=== STORY | setting=meadow | time=sunset | music=sad | chapter="A Mother Finds a Way"
+@cast ruby 0.4 sad
+RUBY (sad, tear, shot=close): Mama kept me safe all night... and I said she doesn't understand anything.
+@sfx birds
+@enter clover 0.66 from=right worried
+CLOVER (surprised, exclaim): Oh, my stars and butter! There you are!
+@music warm
+@prop water_jug 0.66
+@give water_jug clover
+CLOVER (loving): Here's your water jug. Small sips, sweetheart.
+@move ruby 0.52
+@give water_jug ruby
+@sfx gulp
+RUBY (surprised, question): How did you find me?
+CLOVER (happy): Your mother can't take a single step... but she sent every bird to find me!
+RUBY (guilty): She can't even move... but she still found a way. I'm a bad apple.
+CLOVER (loving, headshake): No, dear. You're a good apple who said unkind words. That's what you DID, not who you ARE.
+RUBY (worried): What if Mama won't forgive me?
+CLOVER (loving): I'm a mama too. A mama's heart has a door that never, ever locks.
+RUBY (determined, nod): Then I'm going home.
+@exit ruby to=left
+@exit clover to=left
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: What will Mother Applewood say when Ruby comes home?
+A: "I told you so!"
+B: "Welcome home. I love you."
+C: "Go away, grumpy apple!"
+NARRATOR: Ruby is home. What do YOU think her mother will say?
+@countdown
+NARRATOR: Let's listen closely.
+
+# ---------------------------------------------------------------- CLIMAX / REPAIR / ROOTS DAY
+=== STORY | setting=orchard | time=sunset | music=tension | chapter="Roots Day"
+@cast applewood 0.72 sad
+@enter clover 0.13 from=left loving
+@enter ruby 0.52 from=left guilty
+@prop water_jug 0.52
+@give water_jug ruby
+RUBY (guilty, slow): Mama?
+@pause 1
+RUBY (guilty, look=applewood, shot=close): I'm sorry I said you don't understand anything. That was unkind, and untrue. You were right.
+RUBY (sad, tear): I remembered the hailstorm. Thank you for bending your branch for me, Mama.
+@pause 1.5
+@music warm
+@emotion applewood loving
+APPLEWOOD (loving, lean, shot=close): Oh, my little apple. Your words hurt, but I forgave you before you reached the gate.
+@fx bloom
+@sfx magic
+NARRATOR: Remember our first question? Fallen leaves can't climb back... but look! Love grows brand-new blossoms!
+@move ruby 0.55
+@action ruby hug
+@fx hearts ruby
+RUBY (determined, look=camera): I want to be an apple who honors her roots. Next time, I'll say, "Thank you, Mama. I'll listen."
+NARRATOR: And the question in your pocket? Honoring parents means listening, obeying with a happy heart, saying thank you, helping, and speaking kindly.
+CLOVER (joyful, idea): Moo-velous! Let's make today Roots Day, to thank the ones who help us grow!
+@caption A little later...
+@enter gigi 0.26 from=left excited
+@enter cody 0.39 from=left excited
+@prop flower 0.26
+@give flower gigi
+GIGI (loving, look=clover): Mama Clover, thank you for feeding me, teaching me, and forgiving me about the honey pot!
+@give flower clover
+@emote clover heart
+@action clover hug
+CODY (excited, jump): Roots Day? Root-tastic! I'm a carrot. I'm practically ALL root!
+@sfx boing
+RUBY (loving, look=applewood): Mama, your roots gave me water my whole life. Now I'll water YOUR roots.
+@sfx splash
+@fx sparkles applewood
+RUBY (happy): When you're old and creaky, I'll bring you water every day.
+APPLEWOOD (happy): Little one... I'm ALREADY old and creaky!
+RUBY (joyful, jump): Then I'll start today!
+RUBY (happy): And next year's Fruit Show? Cool morning, water, friends... and your blessing?
+APPLEWOOD (proud): With all my heart. Core-rect!
+RUBY (surprised, exclaim): Hey! That's MY line!
+APPLEWOOD (joyful): Well, the apple doesn't fall far from the tree!
+@fx hearts
+APPLEWOOD (loving, look=camera): Every apple remembers its tree. Honor your roots — they help you grow.
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Let's say Ruby's chant together, nice and strong!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=sunset | music=wonder
+@cast shelly 0.14 happy
+@cast gigi 0.27 happy
+@cast ruby 0.4 happy
+@cast bo 0.55 happy
+@cast clover 0.72 happy
+@cast cody 0.86 happy
+BO (happy): Hmm-hmm. The deepest love is often the kind you never see... like roots.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The ninth Virtue Fruit is glowing! Spring lime, fresh as a brand-new leaf.
+ALL (joyful, cheer): Wooooow!
+RUBY (proud, look=camera): Honor your roots — they help you grow!
+BO (happy, look=camera): Nine fruits glow... only ONE to go!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: When Ruby said unkind words, what did her mother's leaves do?
+A: They fell down silently
+B: They turned purple
+C: They sang a song
+ANSWER: A
+WHY: Unkind words hurt, even when the other person stays quiet.
+Q: Why was Mother Applewood's branch so crooked?
+A: She forgot to stand up straight
+B: She bent it to shield baby Ruby from hail
+C: A goat climbed on it
+ANSWER: B
+WHY: Parents often protect us in ways we never even see.
+Q: What can you say when your parent gives you advice?
+A: "You don't understand anything!"
+B: "Whatever. I know better."
+C: "Thank you, Mama. I'll listen."
+ANSWER: C
+WHY: Listening kindly is a beautiful way to honor your parents.
+
+=== MISSION
+TEXT: When I see my mom or dad tonight, I will thank them for one thing they do for me that no one sees.
+NARRATOR: Your Roots Mission! Tonight, spot one hidden thing your grown-up does for you, like cooking or tucking you in. Then say, "Thank you for that."
+
+=== GROWNUPS
+POINT: Make the invisible visible: calmly tell children about the "root work" you do.
+POINT: Warm and firm works best: clear guidance, steady love, and no "I told you so."
+POINT: Children copy what they see: let them watch you honor your own parents.
+HOST: Welcome to the Grown-Ups' Corner. Mother Applewood models authoritative parenting: warm and firm together. Research since Diana Baumrind's classic studies links it with confident, cooperative children.
+HOST: Gratitude research, like Robert Emmons's, finds counting blessings lifts well-being. Tonight, share one "root" your parents gave you, and ask your child to name one of yours.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 10 (series finale)
+=== TEASER | setting=virtue_tree | time=sunset | music=mystery
+@cast bo 0.5 sad
+NARRATOR: Next time on Virtue Valley... the series finale! Nine fruits glow, but the last is the hardest of all.
+@caption Harvest Night: 3 days away
+@sfx bell
+NARRATOR: Harvest Night is three days away. So why is Grandpa Bo sitting all alone?
+@action bo sigh
+BO (sad, slow, shot=close): Hmm-hmm... Maybe an old buffalo is just too slow.
+NARRATOR: Find out in... The Golden Blossom!
+
+=== OUTRO

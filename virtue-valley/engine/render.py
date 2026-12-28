@@ -1,0 +1,922 @@
+"""Frame renderer: stage simulation, camera, effects, overlays; pipes frames to ffmpeg."""
+import bisect
+import math
+import random
+import subprocess
+
+import numpy as np
+import skia
+
+import cards
+from art import (H, W, clamp, draw_text, ease, ease_out, ease_out_back, fill, font, glow, hexc, lerp, lin,
+                 oval_path, poly, rad, rrect_path, shade, stroke, wrap, with_alpha)
+from characters import CAST, EMO, INK, Pose, star
+from props import draw_prop
+from settings import GROUND_Y, PAD_X, PAD_Y, PARALLAX, build
+from timeline import FPS, VIRTUE_COLORS
+import fxlib
+
+SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
+YOFF = {"ground": 0, "mid": -150, "high": -240}
+ACTION_DUR = {"jump": 0.65, "hop": 0.45, "bounce": 1.2, "shake": 0.7, "tremble": 1.6, "nod": 0.8, "headshake": 0.9,
+              "shrink": 1.6, "spin": 0.6, "wiggle": 1.0, "lean": 1.3, "wave": 1.5, "cheer": 1.3, "point": 1.6,
+              "sigh": 1.5, "bow": 1.4, "hug": 2.0}
+STRONG = {"scared", "sad", "surprised", "guilty", "joyful", "angry", "hurt", "excited", "loving"}
+
+_scene_cache = {}
+
+
+def get_scene(setting, time, weather, bridge="whole"):
+    key = (setting, time, weather, bridge)
+    if key not in _scene_cache:
+        if len(_scene_cache) > 5:
+            _scene_cache.pop(next(iter(_scene_cache)))
+        _scene_cache[key] = build(setting, time, weather, bridge)
+    return _scene_cache[key]
+
+
+def wx(x):
+    return 160 + float(x) * 1600
+
+
+# ------------------------------------------------------------------ actors
+class Actor:
+    def __init__(self, cid, x, emotion="neutral", facing=None, y="ground"):
+        self.id = cid
+        self.ch = CAST[cid]
+        self.x = wx(x)
+        self.yo = YOFF.get(y, 0)
+        self.emotion = emotion or "neutral"
+        self.facing = -1 if facing == "left" else 1
+        self.facing_locked = facing is not None
+        self.visible = True
+        self.move = None
+        self.action = None
+        self.action_t = -9
+        self.emote = None
+        self.emote_t = -9
+        self.holding = None
+        self.glow = False
+        self.glow_t = -9
+        self.spots = False
+        self.exit_after = None
+        rnd = random.Random(hash(cid) % 9999)
+        self.phase = rnd.uniform(0, 6.28)
+        self.next_blink = rnd.uniform(0.5, 3.0)
+        self.blink_t = -9
+        self.rnd = rnd
+        self.bloom = 0.0
+        self.bloom_t = None
+
+    def start_move(self, t, x, y=None, run=False, exit_dir=None):
+        x0, y0 = self.x, self.yo
+        x1 = x
+        y1 = YOFF.get(y, self.yo) if y else self.yo
+        speed = 620 if run else 300
+        dur = max(0.45, abs(x1 - x0) / speed)
+        if y1 != y0:
+            dur = max(dur, 0.7)
+        self.move = (t, t + dur, x0, x1, y0, y1, run)
+        if abs(x1 - x0) > 4:
+            self.facing = 1 if x1 > x0 else -1
+        self.exit_after = t + dur if exit_dir else None
+
+    def update(self, t):
+        if self.move:
+            t0, t1, x0, x1, y0, y1, run = self.move
+            if t >= t1:
+                self.x, self.yo = x1, y1
+                self.move = None
+                if self.exit_after is not None:
+                    self.visible = False
+            else:
+                u = (t - t0) / (t1 - t0)
+                e = ease(u)
+                self.x = x0 + (x1 - x0) * e
+                self.yo = y0 + (y1 - y0) * e - (90 * math.sin(math.pi * u) if y1 != y0 else 0)
+        if self.bloom_t is not None:
+            self.bloom = clamp((t - self.bloom_t) / 1.2, 0, 1)
+
+    def walking(self, t):
+        if not self.move:
+            return 0.0, False
+        t0, t1, *_ , run = self.move
+        return (t - t0), run
+
+    def pose(self, t, mouth, speaking, look):
+        p = Pose(t=t, emotion=self.emotion, mouth=mouth, speaking=speaking, seed=0)
+        p.spots = self.spots
+        p.look = look
+        dx = dy = rot = 0.0
+        br = math.sin(2 * math.pi * t / 2.8 + self.phase)
+        p.sy = 1 + 0.014 * br
+        p.sx = 1 - 0.008 * br
+        e = EMO.get(self.emotion, {})
+        base_arm = {"happy": 16, "joyful": 30, "excited": 34, "sad": 6, "scared": 34, "proud": 26, "sleepy": 6,
+                    "worried": 20, "surprised": 40, "angry": 22, "tired": 4, "guilty": 8}.get(self.emotion, 12)
+        p.arm_l = p.arm_r = base_arm + 4 * math.sin(t * 1.3 + self.phase)
+        if self.emotion in ("scared",):
+            dx += 1.6 * math.sin(t * 40)
+        # blink
+        if t >= self.next_blink:
+            self.blink_t = t
+            self.next_blink = t + self.rnd.uniform(2.0, 5.0)
+        bt = t - self.blink_t
+        if 0 <= bt < 0.16:
+            p.blink = 1 - abs(2 * bt / 0.16 - 1)
+        # walking
+        wt, run = self.walking(t)
+        if self.move:
+            f = 3.6 if run else 2.3
+            ph = 2 * math.pi * f * wt
+            dy -= abs(math.sin(ph)) * (18 if run else 10)
+            p.leg_l = 24 * math.sin(ph)
+            p.leg_r = -24 * math.sin(ph)
+            p.arm_l = 20 + 20 * math.sin(ph)
+            p.arm_r = 20 - 20 * math.sin(ph)
+            rot += (8 if run else 3) * self.facing
+        # speaking gesture
+        if speaking:
+            p.head_dy -= 3.5 * mouth
+            p.arm_r += 10 * mouth + 6 * math.sin(t * 2.2)
+        if e.get("chin"):
+            p.head_rot -= 4
+        if self.emotion in ("sad", "guilty", "tired"):
+            p.head_dy += 4
+            p.head_rot += 3
+        # actions
+        if self.action:
+            T = ACTION_DUR.get(self.action, 1.0)
+            tau = t - self.action_t
+            u = tau / T
+            if 0 <= u <= 1:
+                a = self.action
+                if a == "jump":
+                    if u < 0.15:
+                        p.sy *= 1 - 0.12 * (u / 0.15); p.sx *= 1 + 0.08 * (u / 0.15)
+                    else:
+                        v = (u - 0.15) / 0.85
+                        dy -= 120 * 4 * v * (1 - v)
+                        p.sy *= 1 + 0.08 * math.sin(math.pi * v)
+                        p.arm_l = p.arm_r = 140
+                elif a in ("hop", "cheer"):
+                    dy -= 50 * 4 * u * (1 - u)
+                    if a == "cheer":
+                        p.arm_l = p.arm_r = 155 + 10 * math.sin(t * 14)
+                elif a == "bounce":
+                    v = (u * 3) % 1
+                    dy -= 32 * 4 * v * (1 - v)
+                elif a == "shake":
+                    dx += 11 * math.sin(2 * math.pi * 11 * tau) * (1 - u)
+                elif a == "tremble":
+                    dx += 3.5 * math.sin(2 * math.pi * 19 * tau)
+                elif a == "nod":
+                    p.head_dy += 9 * math.sin(math.pi * 2 * u) ** 2
+                elif a == "headshake":
+                    p.head_rot += 9 * math.sin(2 * math.pi * 3 * u) * (1 - u)
+                elif a == "shrink":
+                    k = math.sin(math.pi * u)
+                    p.sy *= 1 - 0.08 * k; p.sx *= 1 + 0.03 * k; p.head_dy += 6 * k
+                elif a == "spin":
+                    p.sx *= math.cos(2 * math.pi * u)
+                elif a == "wiggle":
+                    rot += 7 * math.sin(2 * math.pi * 3 * u) * (1 - u)
+                elif a == "lean":
+                    rot += 9 * math.sin(math.pi * u) * self.facing
+                elif a == "wave":
+                    p.arm_r = 150 + 24 * math.sin(2 * math.pi * 3 * u)
+                elif a == "point":
+                    p.arm_r = 88 * min(1, u * 5) if u < 0.85 else 88 * (1 - (u - 0.85) / 0.15)
+                elif a == "sigh":
+                    k = math.sin(math.pi * u)
+                    p.sy *= 1 - 0.05 * k; p.head_dy += 9 * k
+                elif a == "bow":
+                    rot += 16 * math.sin(math.pi * u) * self.facing
+                elif a == "hug":
+                    k = math.sin(math.pi * u)
+                    p.arm_l = p.arm_r = 30 + 60 * k
+                    rot += 6 * k * self.facing
+            else:
+                self.action = None
+        if self.emote == "tear" and t - self.emote_t < 6.0:
+            p.tears = ((t - self.emote_t) % 1.4) / 1.4
+        if self.holding:
+            p.arm_r = max(p.arm_r, 55)
+        p.bloom = self.bloom
+        return p, dx, dy, rot
+
+
+# ------------------------------------------------------------------ stage (scene segment state)
+class Stage:
+    def __init__(self, renderer, plan, ep_num):
+        self.r = renderer
+        self.plan = plan
+        p = plan.params
+        self.setting = p.get("setting", "meadow")
+        self.time = p.get("time", "day")
+        self.weather = p.get("weather", "clear")
+        self.bridge = p.get("bridge", "whole")
+        self.scene = get_scene(self.setting, self.time, self.weather, self.bridge)
+        self.actors = {}
+        self.order = []
+        self.props = []
+        self.ev_i = 0
+        self.events = sorted(plan.events, key=lambda e: e[0])
+        self.particles = fxlib.Particles()
+        self.stone = None
+        self.rain = self.weather in ("rain", "storm")
+        self.fireflies = False
+        self.dim = 0.0
+        self.dim_target = 0.0
+        self.memory = 0.0
+        self.memory_target = 0.0
+        self.flash = 0.0
+        self.shake_until = -1
+        self.captions = []
+        self.ripples = []
+        self.lanterns_t = None
+        self.timelapse_t = None
+        self.lightning = []
+        self.ep = ep_num
+        seed_idx = next((p.index for p in renderer.plan.segments if p.type == "SEED"), 99)
+        after_seed = plan.index > seed_idx
+        self.fruits_lit = ep_num if after_seed else ep_num - 1
+        self.seed_t = None
+        self.blossom_t = -100 if (ep_num == 10 and after_seed) else None
+        self.lines = plan.lines
+        self.line_i = 0
+        self.cam_line = None
+        self.last_cut = -9
+        self.last_speaker = None
+        self.music = None
+
+    # ---- props
+    def prop_y(self, y):
+        sc = self.scene
+        if y == "table":
+            return sc.table_y or GROUND_Y
+        if y == "shelf":
+            return sc.shelf_y or (GROUND_Y - 300)
+        if y == "high":
+            return GROUND_Y - 260
+        return GROUND_Y + 6
+
+    def add_prop(self, pid, x, y="ground", scale=1.0, t=0):
+        self.props.append({"id": pid, "x": wx(x), "y": self.prop_y(y), "scale": float(scale), "holder": None, "t": t})
+
+    def find_prop(self, pid):
+        for pr in self.props:
+            if pr["id"] == pid:
+                return pr
+        return None
+
+    def clear_x(self, cid, x, y=None):
+        """Nudge a destination so a character doesn't hide a raised (table/shelf) prop."""
+        if y in ("mid", "high"):
+            return x
+        for pr in self.props:
+            if pr["holder"] is None and pr["y"] < GROUND_Y - 60 and abs(pr["x"] - x) < 95:
+                others = [o.x for o in self.actors.values() if o.id != cid and o.visible]
+                cand = [pr["x"] - 110, pr["x"] + 110]
+                cand.sort(key=lambda v: (min([abs(v - o) for o in others] or [999]) < 120, abs(v - x)))
+                return cand[0]
+        return x
+
+    # ---- events
+    def apply(self, t, d):
+        n, a, kw = d.name, d.args, d.kw
+        if n == "cast":
+            emo_ = next((x for x in a[2:]), "neutral")
+            self.actors[a[0]] = Actor(a[0], a[1], emo_, kw.get("facing"), kw.get("y", "ground"))
+            if a[0] not in self.order:
+                self.order.append(a[0])
+        elif n == "enter":
+            emo_ = next((x for x in a[2:]), "neutral")
+            side = kw.get("from", "left" if float(a[1]) < 0.5 else "right")
+            start = -0.12 if side == "left" else 1.12
+            act = Actor(a[0], start, emo_)
+            self.actors[a[0]] = act
+            if a[0] not in self.order:
+                self.order.append(a[0])
+            act.start_move(t, wx(a[1]))
+        elif n == "exit":
+            act = self.actors.get(a[0])
+            if act:
+                side = kw.get("to", "right" if act.x > 960 else "left")
+                act.start_move(t, wx(-0.15 if side == "left" else 1.15), exit_dir=side)
+        elif n in ("move", "run"):
+            act = self.actors.get(a[0])
+            if act:
+                act.start_move(t, self.clear_x(a[0], wx(a[1]), kw.get("y")), kw.get("y"), run=(n == "run"))
+        elif n == "face":
+            act = self.actors.get(a[0])
+            if act:
+                act.facing = -1 if a[1] == "left" else 1
+                act.facing_locked = True
+        elif n == "emotion":
+            act = self.actors.get(a[0])
+            if act:
+                act.emotion = a[1]
+        elif n == "action":
+            act = self.actors.get(a[0])
+            if act:
+                act.action, act.action_t = a[1], t
+        elif n == "emote":
+            act = self.actors.get(a[0])
+            if act:
+                act.emote, act.emote_t = a[1], t
+        elif n == "prop":
+            self.add_prop(a[0], a[1], kw.get("y", "ground"), kw.get("scale", 1.0), t)
+            if t > self.plan.start + 0.3:
+                self.particles.puff(wx(a[1]), self.prop_y(kw.get("y", "ground")) - 30, t)
+        elif n == "unprop":
+            pr = self.find_prop(a[0])
+            if pr:
+                self.props.remove(pr)
+        elif n == "swap":
+            pr = self.find_prop(a[0])
+            if pr:
+                pr["id"] = a[1]
+                self.particles.sparkle(pr["x"], pr["y"] - 50, t, "#ffe27a", 14)
+        elif n == "give":
+            pr = self.find_prop(a[0])
+            if not pr:
+                self.add_prop(a[0], 0.5)
+                pr = self.props[-1]
+            pr["holder"] = a[1]
+            act = self.actors.get(a[1])
+            if act:
+                act.holding = a[0]
+        elif n == "drop":
+            pr = self.find_prop(a[0])
+            if pr and pr["holder"]:
+                act = self.actors.get(pr["holder"])
+                if act:
+                    act.holding = None
+                    pr["x"] = act.x + 70 * act.facing
+                    pr["y"] = GROUND_Y + 6
+                pr["holder"] = None
+        elif n == "caption":
+            self.captions.append((t, a[0]))
+        elif n == "memory":
+            self.memory_target = 1.0 if a[0] == "on" else 0.0
+        elif n == "fx":
+            self.apply_fx(t, a[0], a[1] if len(a) > 1 else None)
+
+    def apply_fx(self, t, name, target):
+        act = self.actors.get(target) if target else None
+        cx, cy = (act.x, GROUND_Y - act.ch.height * 0.6 + act.yo) if act else (960, 500)
+        P = self.particles
+        if name == "flash":
+            self.flash = 1.0
+        elif name == "lightning":
+            self.lightning.append(t)
+        elif name == "screen_shake":
+            self.shake_until = t + 0.6
+        elif name == "sparkles":
+            P.sparkle(cx, cy, t, "#fff1a6", 26)
+        elif name == "hearts":
+            P.hearts(cx, cy - 40, t)
+        elif name == "confetti":
+            P.confetti(t)
+        elif name == "ripple":
+            w = self.scene.water or (600, 700, 1300, 800)
+            self.ripples.append((t, (w[0] + w[2]) / 2, (w[1] + w[3]) / 2))
+        elif name == "seed_glow":
+            self.seed_t = t
+        elif name == "rain_on":
+            self.rain = True
+        elif name == "rain_off":
+            self.rain = False
+        elif name == "fireflies_on":
+            self.fireflies = True
+        elif name == "fireflies_off":
+            self.fireflies = False
+        elif name == "stone":
+            if act and (self.stone is None or self.stone["owner"] != target or self.stone.get("gone")):
+                s0 = self.r.stone_start.get(self.plan.index, {}).get(target, 1.0)
+                self.stone = {"owner": target, "size": s0, "target": s0, "t": t, "x": act.x - 90 * act.facing, "gone": False}
+        elif name == "stone_grow":
+            if self.stone:
+                self.stone["target"] = min(2.6, self.stone["target"] * 1.3)
+                self.stone["grow_t"] = t
+        elif name == "stone_crumble":
+            if self.stone:
+                s = self.stone
+                P.crumble(s["x"], GROUND_Y - 40 * s["size"], s["size"], t)
+                s["gone"] = True
+        elif name == "glow":
+            if act:
+                act.glow, act.glow_t = True, t
+        elif name == "unglow":
+            if act:
+                act.glow = False
+        elif name == "spots":
+            if act:
+                act.spots = True
+                P.puff(cx, cy, t, col="#c79a5a")
+        elif name == "bloom":
+            for a_ in self.actors.values():
+                if a_.id == "applewood":
+                    a_.bloom_t = t
+            P.petals(t)
+        elif name == "golden_blossom":
+            if self.blossom_t is None:
+                self.blossom_t = t
+        elif name == "lanterns":
+            self.lanterns_t = t
+        elif name == "leaves_fall":
+            P.leaves(t)
+        elif name == "timelapse":
+            self.timelapse_t = t
+        elif name == "splash":
+            if self.scene.water:
+                w = self.scene.water
+                x, y = (960, 735) if self.setting == "river" else ((w[0] + w[2]) / 2, (w[1] + w[3]) / 2)
+            else:
+                x, y = 960, GROUND_Y - 20
+            P.splash(x, y, t)
+        elif name == "dim":
+            self.dim_target = 1.0
+        elif name == "undim":
+            self.dim_target = 0.0
+
+    def advance(self, t, dt):
+        while self.ev_i < len(self.events) and self.events[self.ev_i][0] <= t + 1e-6:
+            self.apply(self.events[self.ev_i][0], self.events[self.ev_i][1])
+            self.ev_i += 1
+        while self.line_i < len(self.lines) and self.lines[self.line_i].start <= t + 1e-6:
+            le = self.lines[self.line_i]
+            m = le.mods
+            if m is not None:
+                for cid in le.actors:
+                    act = self.actors.get(cid)
+                    if not act:
+                        continue
+                    if m.emotion:
+                        act.emotion = m.emotion
+                    if m.action:
+                        act.action, act.action_t = m.action, le.start
+                    if m.emote:
+                        act.emote, act.emote_t = m.emote, le.start
+            self.line_i += 1
+        for a in self.actors.values():
+            a.update(t)
+        k = 1 - math.exp(-dt / 0.5)
+        self.dim += (self.dim_target - self.dim) * k
+        self.memory += (self.memory_target - self.memory) * (1 - math.exp(-dt / 0.35))
+        self.flash *= math.exp(-dt / 0.12)
+        if self.stone and not self.stone.get("gone"):
+            s = self.stone
+            s["size"] += (s["target"] - s["size"]) * (1 - math.exp(-dt / 0.35))
+            own = self.actors.get(s["owner"])
+            if own:
+                tx = own.x - 92 * own.facing * (0.9 + 0.25 * s["size"])
+                s["x"] += (tx - s["x"]) * (1 - math.exp(-dt / 0.4))
+
+
+# ------------------------------------------------------------------ camera
+class Camera:
+    def __init__(self):
+        self.cx, self.cy, self.z = 960.0, 540.0, 1.0
+        self.tx, self.ty, self.tz = 960.0, 540.0, 1.0
+
+    def snap(self):
+        self.cx, self.cy, self.z = self.tx, self.ty, self.tz
+
+    def update(self, dt, tau=0.5):
+        k = 1 - math.exp(-dt / tau)
+        self.cx += (self.tx - self.cx) * k
+        self.cy += (self.ty - self.cy) * k
+        self.z += (self.tz - self.z) * k
+
+    def set(self, cx, cy, z):
+        z = clamp(z, 1.0, 2.0)
+        hw, hh = 960 / z, 540 / z
+        cx = clamp(cx, hw - PAD_X * 0.8, 1920 - hw + PAD_X * 0.8)
+        cy = clamp(cy, hh - PAD_Y * 0.7, 1080 - hh + PAD_Y * 0.7)
+        self.tx, self.ty, self.tz = cx, cy, z
+
+
+def ground_cy(z):
+    return 540 + (GROUND_Y - 540) * (1 - 1 / z) * 0.78
+
+
+# ------------------------------------------------------------------ renderer
+class Renderer:
+    def __init__(self, plan, ep_num):
+        self.plan = plan
+        self.ep = ep_num
+        self.surf = skia.Surface(W, H)
+        self.seed_done = False
+        self.blossom_done = False
+        self.subs = plan.subtitles
+        self.sub_starts = [s[0] for s in self.subs]
+        self.color = VIRTUE_COLORS[ep_num - 1]
+        self.header = plan.ep.header
+        self.vignette = self._vignette()
+        self.card_bg_cache = {}
+        # guilt-stone size carried across segments
+        self.stone_start = {}
+        size = {}
+        for sp in plan.segments:
+            self.stone_start[sp.index] = dict(size)
+            for (_, d) in sorted(sp.events, key=lambda e: e[0]):
+                if d.name != "fx":
+                    continue
+                if d.args[0] == "stone" and len(d.args) > 1:
+                    owner = d.args[1]
+                    size.setdefault(owner, 1.0)
+                    cur = owner
+                elif d.args[0] == "stone_grow":
+                    for k in size:
+                        size[k] = min(2.6, size[k] * 1.3)
+                elif d.args[0] == "stone_crumble":
+                    size = {}
+
+    def _vignette(self):
+        s = skia.Surface(W, H)
+        c = s.getCanvas()
+        c.clear(skia.ColorTRANSPARENT)
+        p = skia.Paint()
+        p.setShader(skia.GradientShader.MakeRadial(skia.Point(960, 560), 1250, [hexc("#000000", 0), hexc("#000000", 0), hexc("#120818", 0.42)], [0, 0.55, 1]))
+        c.drawPaint(p)
+        return s.makeImageSnapshot()
+
+    # ------------------------------------------------ helpers
+    def line_at(self, plan, t):
+        cur = None
+        for le in plan.lines:
+            if le.start <= t < le.end:
+                return le
+            if le.start <= t:
+                cur = le
+        return None
+
+    def last_line(self, plan, t):
+        cur = None
+        for le in plan.lines:
+            if le.start <= t:
+                cur = le
+        return cur
+
+    # ------------------------------------------------ world drawing
+    def draw_layer(self, c, img, p, cam):
+        lz = 1 + (cam.z - 1) * p
+        lcx = 960 + (cam.cx - 960) * p
+        lcy = 540 + (cam.cy - 540) * p
+        c.save()
+        c.translate(960, 540)
+        c.scale(lz, lz)
+        c.translate(-lcx, -lcy)
+        c.drawImage(img, -PAD_X, -PAD_Y, SAMPLING)
+        c.restore()
+
+    def world(self, c, cam):
+        c.translate(960, 540)
+        c.scale(cam.z, cam.z)
+        c.translate(-cam.cx, -cam.cy)
+
+    def draw_stage(self, c, st, t, cam, le):
+        sc = st.scene
+        c.clear(skia.ColorBLACK)
+        # sky + clouds
+        self.draw_layer(c, sc.layers["sky"], PARALLAX["sky"], cam)
+        if sc.clouds:
+            c.save()
+            p = PARALLAX["sky"] * 2
+            lz = 1 + (cam.z - 1) * p
+            c.translate(960, 540); c.scale(lz, lz); c.translate(-(960 + (cam.cx - 960) * p), -(540 + (cam.cy - 540) * p))
+            for (img, x, y, sp) in sc.clouds:
+                xx = (x + sp * t + 600) % 2700 - 600
+                c.drawImage(img, xx, y, SAMPLING)
+            c.restore()
+        self.draw_layer(c, sc.layers["far"], PARALLAX["far"], cam)
+        # graded block
+        c.saveLayer(None, None)
+        self.draw_layer(c, sc.layers["near"], PARALLAX["near"], cam)
+        c.save()
+        self.world(c, cam)
+        fxlib.draw_fire(c, sc, t)
+        fxlib.draw_water(c, sc, t)
+        for (rt, rx_, ry_) in st.ripples:
+            fxlib.draw_ripple(c, rx_, ry_, t - rt)
+        if st.setting == "virtue_tree" or sc.fruits:
+            fxlib.draw_fruit_buds(c, sc, st.fruits_lit, st.seed_t, t)
+        # props (not held)
+        for pr in st.props:
+            if pr["holder"] is None:
+                c.save()
+                c.translate(pr["x"], pr["y"])
+                s = pr["scale"] * min(1.0, 0.6 + (t - pr["t"]) * 4) if t - pr["t"] < 0.1 else pr["scale"]
+                c.scale(s, s)
+                if pr["id"] not in ("balloon",):
+                    fxlib.prop_shadow(c, pr["id"])
+                draw_prop(c, pr["id"], t)
+                c.restore()
+        # actors
+        speaking = set(le.actors) if le else set()
+        mouth = 0.0
+        if le:
+            fi = int((t - le.start) * FPS)
+            mouth = float(le.env[fi]) if 0 <= fi < len(le.env) else 0.0
+        spk_x = None
+        if le and le.actors:
+            a0 = st.actors.get(le.actors[0])
+            spk_x = a0.x if a0 else None
+        actors = [st.actors[k] for k in st.order if k in st.actors and st.actors[k].visible]
+        actors.sort(key=lambda a: (0 if a.id == "applewood" else 1, a.yo))
+        # stone behind?
+        if st.stone and not st.stone.get("gone"):
+            fxlib.draw_stone(c, st.stone, t)
+        for a in actors:
+            self.draw_actor(c, st, a, t, a.id in speaking, mouth if a.id in speaking else 0.0, spk_x, le)
+        c.restore()
+        # grade (time of day / weather / dim / timelapse)
+        gr = list(sc.grade)
+        if st.dim > 0.01:
+            gr = [g * (1 - 0.35 * st.dim) for g in gr]
+        if st.timelapse_t is not None and 0 <= t - st.timelapse_t <= 3.0:
+            u = (t - st.timelapse_t) / 3.0
+            k = 0.62 + 0.38 * math.cos(2 * math.pi * 2 * u)
+            gr = [g * k for g in gr]
+        if gr != [1.0, 1.0, 1.0]:
+            p = skia.Paint()
+            p.setColor4f(skia.Color4f(gr[0], gr[1], gr[2], 1.0))
+            p.setBlendMode(skia.BlendMode.kModulate)
+            c.drawPaint(p)
+        c.restore()
+        # foreground
+        self.draw_layer(c, sc.layers["fg"], PARALLAX["fg"], cam)
+        # lights & glows (screen blend)
+        c.save()
+        self.world(c, cam)
+        night = st.time in ("night", "sunset", "dawn") or st.weather in ("storm", "rain") or sc.interior
+        for (lx, ly, lr, lc, flick) in sc.lights:
+            f = 0.85 + 0.15 * math.sin(t * 9 + lx) * math.sin(t * 5.3) if flick else 1.0
+            glow(c, lx, ly, lr * f, lc, (0.55 if night else 0.25) * f)
+        if sc.fruits:
+            fxlib.draw_fruit_glow(c, sc, st.fruits_lit, st.seed_t, t, self.ep)
+            if st.blossom_t is not None:
+                fxlib.draw_golden_blossom(c, sc, t - st.blossom_t)
+        for a in actors:
+            if a.glow:
+                k = clamp((t - a.glow_t) / 0.6, 0, 1)
+                glow(c, a.x, GROUND_Y + a.yo - a.ch.height * 0.5, a.ch.height * 0.9 * (1 + 0.05 * math.sin(t * 4)), "#ffe27a", 0.55 * k)
+        for pr in st.props:
+            if pr["id"] == "lantern" and night:
+                x, y = self.prop_pos(st, pr, t)
+                glow(c, x, y - 46, 260, "#ffc861", 0.5)
+        if st.fireflies:
+            fxlib.draw_fireflies(c, t)
+        if st.lanterns_t is not None:
+            fxlib.draw_sky_lanterns(c, t - st.lanterns_t)
+        st.particles.draw(c, t)
+        c.restore()
+        if st.rain:
+            fxlib.draw_rain(c, t, heavy=st.weather == "storm")
+        for lt in st.lightning:
+            if 0 <= t - lt < 0.5:
+                u = (t - lt) / 0.5
+                a = (1 - u) * (0.75 if u > 0.15 or int(t * 30) % 2 else 0.3)
+                c.drawPaint(fill("#e8f0ff", alpha=a))
+
+    def prop_pos(self, st, pr, t):
+        if pr["holder"] and pr["holder"] in st.actors:
+            a = st.actors[pr["holder"]]
+            hx, hy = a.ch.hand(Pose())
+            return a.x + hx * a.facing, GROUND_Y + a.yo + hy + 30
+        return pr["x"], pr["y"]
+
+    def draw_actor(self, c, st, a, t, speaking, mouth, spk_x, le):
+        ch = a.ch
+        # gaze / facing
+        look = (0.3, 0.0)
+        target_x = None
+        if le and le.mods is not None and speaking and le.mods.look:
+            if le.mods.look == "camera":
+                target_x = "camera"
+            elif le.mods.look in st.actors:
+                target_x = st.actors[le.mods.look].x
+        elif speaking:
+            others = [o.x for o in st.actors.values() if o.visible and o.id != a.id]
+            if st.last_speaker and st.last_speaker in st.actors and st.last_speaker != a.id:
+                target_x = st.actors[st.last_speaker].x
+            elif others:
+                target_x = min(others, key=lambda ox: abs(ox - a.x))
+        elif spk_x is not None and abs(spk_x - a.x) > 5:
+            target_x = spk_x
+        if not a.move and not a.facing_locked and target_x not in (None, "camera") and a.id != "applewood":
+            if abs(target_x - a.x) > 30:
+                a.facing = 1 if target_x > a.x else -1
+        if target_x == "camera":
+            look = (0.0, 0.05)
+        elif target_x is not None:
+            look = (0.45 if (target_x - a.x) * a.facing > 0 else -0.45, 0.0)
+        if a.id == "applewood":
+            a.facing = 1
+        pose, dx, dy, rot = a.pose(t, mouth, speaking, look)
+        x = a.x + dx
+        y = GROUND_Y + a.yo + dy
+        from art import soft_shadow
+        if a.yo > -20:
+            soft_shadow(c, a.x, GROUND_Y + a.yo + 4, ch.width * 0.42 * (1 + dy / 300), 12, 0.28)
+        c.save()
+        c.translate(x, y)
+        c.rotate(rot)
+        if a.facing < 0:
+            c.scale(-1, 1)
+        ch.draw(c, pose)
+        if a.holding:
+            hx, hy = ch.hand(pose)
+            c.save()
+            c.translate(hx, hy + 34)
+            c.scale(0.62, 0.62)
+            if a.facing < 0:
+                c.scale(-1, 1)
+            draw_prop(c, a.holding, t)
+            c.restore()
+        c.restore()
+        if a.emote and a.emote != "tear" and t - a.emote_t < 2.2:
+            fxlib.draw_emote(c, a.emote, a.x + 30 * a.facing, y + ch.head_top() + 10, t - a.emote_t)
+
+    # ------------------------------------------------ camera direction
+    def shot_for(self, st, le):
+        """Decide shot type for a line: wide / medium / close."""
+        if le is None or le.speaker in ("NARRATOR", "HOST", "ALL") or not le.actors:
+            return "wide"
+        m = le.mods
+        if m is not None and m.shot:
+            return m.shot
+        idx = next((i for i, l in enumerate(st.lines) if l is le), 0)
+        first_char = next((i for i, l in enumerate(st.lines) if l.actors and l.speaker not in ("ALL",)), 0)
+        if idx == first_char:
+            return "wide"
+        h = (le.start * 7.31 + idx * 3.7) % 1.0
+        strong = m is not None and (m.emotion in STRONG or m.action is not None)
+        if strong:
+            return "medium" if h < 0.75 else "wide"
+        return "medium" if h < 0.5 else "wide"
+
+    def direct(self, st, cam, t, le, plan):
+        """Set camera target; returns (smoothing tau, cut?)."""
+        acts = [a for a in st.actors.values() if a.visible]
+        if st.seed_t is not None and 0 <= t - st.seed_t < 3.8:
+            fx_, fy_ = st.scene.fruits[min(self.ep, 10) - 1]
+            cam.set(fx_, fy_ + 30, 1.45)
+            return 0.8, False
+        if st.blossom_t is not None and 0 <= t - st.blossom_t < 5.5 and st.scene.blossom:
+            bx, by = st.scene.blossom
+            cam.set(bx, by + 300, 1.25)
+            return 0.9, False
+        xs = [a.x for a in acts if -60 < a.x < 1980]
+        if not xs:
+            cam.set(960, 540, 1.0)
+            return 0.8, False
+        lo, hi = min(xs), max(xs)
+        props_x = [pr["x"] for pr in st.props if pr["holder"] is None and abs(pr["x"] - (lo + hi) / 2) < 500]
+        if props_x:
+            lo, hi = min(lo, min(props_x)), max(hi, max(props_x))
+        span = hi - lo + 700
+        zw = clamp(1920 / span, 1.0, 1.15 if len(xs) > 1 else 1.3)
+        moving = any(a.move for a in acts)
+        shot = "wide" if moving else self.shot_for(st, le)
+        target = None
+        if shot != "wide" and le is not None and le.actors:
+            a = st.actors.get(le.actors[0])
+            if a is not None and a.visible:
+                h = a.ch.height
+                if a.id == "applewood":
+                    target = (a.x, GROUND_Y - 400, 1.22)
+                elif shot == "close":
+                    z = clamp(540 * 0.95 / (h * 0.78), 1.35, 1.8)
+                    target = (a.x + 50 * a.facing, GROUND_Y + a.yo - h * 0.56, z)
+                else:
+                    others = [o for o in acts if o.id != a.id and o.id != "applewood"]
+                    if others:
+                        o = min(others, key=lambda o: abs(o.x - a.x))
+                        cxm = a.x * 0.7 + o.x * 0.3 if abs(o.x - a.x) < 700 else a.x + 120 * a.facing
+                    else:
+                        cxm = a.x + 80 * a.facing
+                    z = 1.32 if h < 380 else 1.24
+                    target = (cxm, ground_cy(z) + a.yo * 0.8, z)
+        if target is None:
+            target = ((lo + hi) / 2 + 12 * math.sin(t * 0.17), ground_cy(zw), zw + 0.012 * math.sin(t * 0.11))
+        cam.set(*target)
+        cut = False
+        if le is not None and le is not st.cam_line and not moving:
+            st.cam_line = le
+            if abs(cam.tz - cam.z) > 0.08 or abs(cam.tx - cam.cx) > 220:
+                if t - st.last_cut > 1.4:
+                    cut = True
+                    st.last_cut = t
+        return (0.9 if moving else 0.6), cut
+
+    # ------------------------------------------------ overlays
+    def draw_subtitle(self, c, t, skip_text=None):
+        i = bisect.bisect_right(self.sub_starts, t) - 1
+        if i < 0:
+            return
+        s, e, spk, text, typ = self.subs[i]
+        if not (s <= t < e):
+            return
+        if skip_text and text.strip(" .!?,") in skip_text:
+            return
+        cards.subtitle(c, text, spk, clamp((t - s) / 0.12, 0, 1) * clamp((e - t) / 0.12, 0, 1))
+
+    def render_scene_frame(self, st, cam, t, dt, plan, first):
+        c = self.surf.getCanvas()
+        st.advance(t, dt)
+        le = self.line_at(plan, t)
+        ll = self.last_line(plan, t)
+        if ll is not None and ll.actors:
+            st.last_speaker = ll.actors[0] if ll is not le else st.last_speaker
+        tau, cut = self.direct(st, cam, t, le if le else ll, plan)
+        if first or cut:
+            cam.snap()
+        else:
+            cam.update(dt, tau)
+        shake = (8 * math.sin(t * 61), 6 * math.cos(t * 47)) if t < st.shake_until else (0, 0)
+        drift = (3 * math.sin(t * 0.7), 2 * math.cos(t * 0.53))
+        cam2 = Camera()
+        cam2.cx, cam2.cy, cam2.z = cam.cx + shake[0] + drift[0], cam.cy + shake[1] + drift[1], cam.z
+        c.save()
+        if st.memory > 0.01:
+            m = st.memory
+            sep = [0.393, 0.769, 0.189, 0, 0, 0.349, 0.686, 0.168, 0, 0, 0.272, 0.534, 0.131, 0, 0, 0, 0, 0, 1, 0]
+            ident = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]
+            mat = [ident[k] + (sep[k] - ident[k]) * m for k in range(20)]
+            p = skia.Paint()
+            p.setColorFilter(skia.ColorFilters.Matrix(mat))
+            c.saveLayer(None, p)
+        self.draw_stage(c, st, t, cam2, le)
+        if st.memory > 0.01:
+            c.restore()
+            c.drawImage(self.vignette, 0, 0)
+            c.drawImage(self.vignette, 0, 0)
+        c.restore()
+        c.drawImage(self.vignette, 0, 0)
+        if st.flash > 0.02:
+            c.drawPaint(fill("#ffffff", alpha=st.flash))
+        # overlays
+        rel = t - plan.start
+        if plan.type == "COLD_OPEN":
+            cards.letterbox(c, ease(rel / 0.8) * ease((plan.end - t) / 0.5 + 0.0))
+        if plan.type == "TEASER":
+            cards.teaser_banner(c, rel)
+        if plan.chapter:
+            cards.chapter_card(c, rel, plan.chapter[0], plan.chapter[1], self.color)
+        for (ct, txt) in st.captions:
+            if 0 <= t - ct < 3.2:
+                cards.caption(c, txt, t - ct)
+        if st.seed_t is not None and t >= st.seed_t + 1.0:
+            cards.fruit_counter(c, self.ep, t - st.seed_t - 1.0, self.header["VIRTUE"], big=True)
+        elif plan.index == 2 and plan.type == "STORY":
+            cards.fruit_counter(c, self.ep - 1, rel, None, big=False)
+        self.draw_subtitle(c, t)
+        if plan.index == 0:
+            cards.fade(c, rel * 0.5, plan.end - t + 1.0)
+            cards.iris(c, 9, plan.end - t)
+        else:
+            cards.iris(c, rel, plan.end - t)
+
+    # ------------------------------------------------ segment loop
+    def render_segment(self, plan, out_path, preview_times=None):
+        n0 = round(plan.start * FPS)
+        n1 = round(plan.end * FPS)
+        frames = range(n0, n1)
+        if preview_times is not None:
+            frames = [round(x * FPS) for x in preview_times]
+        proc = None
+        if out_path and preview_times is None:
+            proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
+                                     "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
+                                     "-crf", "19", "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
+                                     out_path], stdin=subprocess.PIPE)
+        scene_types = ("COLD_OPEN", "STORY", "SEED", "TEASER")
+        st = Stage(self, plan, self.ep) if plan.type in scene_types else None
+        cam = Camera()
+        state = {}
+        images = []
+        prev_t = None
+        all_frames = list(range(n0, n1))
+        targets = set(frames)
+        for fi in all_frames:
+            t = fi / FPS
+            dt = 1 / FPS if prev_t is None else t - prev_t
+            if st is not None:
+                self.render_scene_frame(st, cam, t, dt, plan, prev_t is None)
+            else:
+                cards.render_card(self, plan, t, dt, state)
+            prev_t = t
+            if fi in targets:
+                if proc:
+                    proc.stdin.write(self.surf.makeImageSnapshot().tobytes())
+                else:
+                    images.append((t, self.surf.makeImageSnapshot()))
+            if preview_times is not None and fi > max(targets):
+                break
+        if proc:
+            proc.stdin.close()
+            proc.wait()
+        return images

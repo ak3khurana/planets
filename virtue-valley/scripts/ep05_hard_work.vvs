@@ -1,0 +1,300 @@
+EPISODE: 5
+VIRTUE: Hard Work
+TITLE: Benny's Shortcut Garden
+MANTRA: Little by little, day by day — hard work grows the sweetest fruit.
+LOGLINE: When shortcut-loving Benny the banana floods his Harvest Garden Contest plot into a puddle of mud, a butter churn, a patient little stream and ten tiny minutes a day teach him that the sweetest things are grown, not rushed.
+THUMB_TEXT: TOO MUCH WATER?!
+THUMB_CHAR: benny
+THUMB_EMOTION: surprised
+THUMB_PROP: mud
+THUMB_SETTING: garden
+
+# ---------------------------------------------------------------- HOOK (open loop 1: how did it happen? can he ever grow something?)
+=== COLD_OPEN | setting=garden | time=day | music=tension
+@cast benny 0.42 surprised facing=right
+@prop watering_can 0.26
+@prop mud 0.6 scale=1.4
+@sfx splash
+@fx splash
+@pause 0.8
+BENNY (surprised, sweat, shot=close): Okay... maybe that was too much water.
+NARRATOR: This is Benny. One minute ago, this was his garden. Now it's... mud soup.
+@sfx gulp
+BENNY (embarrassed, look=camera): In my defense... it was a really GOOD shortcut.
+NARRATOR: How does a banana flood his own garden? And could he ever grow something truly his own?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (open loop 2)
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast bo 0.5 happy
+BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones!
+@fx sparkles
+@sfx chime
+BO (proud, point): Look! Four fruits glow. Gold for honesty. Blue for integrity. Pink for compassion. Green for kindness.
+BO (loving): Remember the pond? One kind deed, and the ripples traveled far.
+NARRATOR: Six to go! Which one lights up today?
+BO (thinking, look=camera): Today's virtue is Hard Work. Is it about being the biggest and strongest? Or something else? Keep that question in your pocket.
+@sfx snore
+@enter benny 0.78 from=right sleepy
+BENNY (sleepy, zzz): Did somebody say... hard work? I'll pass.
+BO (happy, nod): Hmm-hmm. We'll see, Benny. We'll see.
+
+# ---------------------------------------------------------------- ACT 1 — SETUP & SHORTCUT ONE (open loop 3: who wins?)
+=== STORY | setting=garden | time=day | music=playful | chapter="Thirty Days to Grow"
+@cast benny 0.16 sleepy
+@cast brij 0.36 happy
+@cast bo 0.52 happy
+@cast ruby 0.68 excited
+@cast cody 0.84 excited
+@prop seed_bag 0.44
+@prop checklist 0.3
+@sfx birds
+@caption Day 1 of 30
+BO (happy, point): Hmm-hmm. Welcome to the Harvest Garden Contest! Every friend gets a plot, seeds, and thirty days to grow.
+CODY (excited, jump): Thirty days? I'll grow the fastest garden ever! Root-tastic!
+RUBY (determined): And mine will be the best. Core-rect!
+@give checklist brij
+BRIJ (happy, nod): I made a schedule. Water at eight, weeding at nine.
+BENNY (sleepy, look=camera): I'll win by doing... nothing. Work smarter, not harder!
+@exit bo to=right
+NARRATOR: Who will win the contest? The answer might surprise you.
+@sfx rustle
+NARRATOR: Ruby dug neat holes. Cody watered. Brij measured. And Benny?
+BENNY (excited, idea): Why dig thirty holes? All the seeds in ONE hole! Shortcut number one!
+@sfx pop
+BRIJ (worried, look=benny): Benny, seeds need space. Like friends on a picnic blanket.
+BENNY (happy, wave): They're friends. They'll share! Nap time.
+@emotion benny sleepy
+@emote benny zzz
+@sfx snore
+NARRATOR: Hmm. Do seeds like being squished together?
+@caption One hour later...
+BENNY (surprised, exclaim): It's been a WHOLE hour! Why isn't anything growing?
+BENNY (excited, idea, look=camera): MORE water means FASTER plants! Shortcut number two!
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: Benny wants his seeds to grow faster. What would YOU do?
+A: Water a little bit every day
+B: Pour ALL the water at once
+C: Take another nap
+NARRATOR: What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Hmm. Benny's choice is about to make a BIG splash.
+
+# ---------------------------------------------------------------- ACT 2 — THE FLOOD (cold open caught up) & MAMA CLOVER
+=== STORY | setting=garden | time=day | music=playful | chapter="The Great Banana Flood"
+@cast benny 0.3 excited
+@cast brij 0.5 happy
+@cast cody 0.7 happy
+@prop watering_can 0.18
+@prop water_jug 0.38 scale=1.3
+@give water_jug benny
+BENNY (excited, shout): Operation Super Splash! Grow, seeds, GROW!
+BRIJ (worried, exclaim): Benny, wait! That's a whole week of water!
+@sfx whoosh
+@sfx splash
+@fx splash
+@fx screen_shake
+@unprop water_jug
+@prop mud 0.38 scale=1.4
+CODY (surprised, shake, look=camera): Hey! I'm a carrot, not a mud pie!
+@music sad
+@pause 1
+BENNY (surprised, sweat, shot=close): Okay... maybe that was too much water.
+NARRATOR: So THAT'S how it happened!
+BENNY (embarrassed, look=cody): Sorry, Cody.
+CODY (happy, nod): It's okay! Mud is good for my roots.
+@exit cody to=right
+@exit brij to=right
+BENNY (sad, sigh): My garden's gone. I'm just not a garden banana. I quit.
+@enter clover 0.72 from=right worried
+CLOVER (surprised, exclaim): Oh, my stars and butter! What happened?
+BENNY (embarrassed): I tried shortcuts. One hole. All the water.
+@emotion clover loving
+@move clover 0.48
+CLOVER (loving): Oh, sweet pea. A muddy mistake is something you did. Not who you are.
+@music warm
+CLOVER (happy, look=benny): I don't make butter with one giant churn. It's churn, churn, churn, until the cream turns to butter.
+BENNY (surprised): No butter shortcuts?
+CLOVER (happy, headshake): Not one! And remember your brown spots? Sweetness takes time.
+CLOVER (thinking, point): Go see Grandpa Bo. He has a surprising story about water.
+NARRATOR: A story about water? After THIS? Have YOU ever wanted to quit after a mistake?
+@pause 1
+
+# ---------------------------------------------------------------- ACT 3 — MENTOR PARABLE (pays off open loop 2)
+=== STORY | setting=river | time=sunset | bridge=whole | music=warm | chapter="The Stream and the Mountain"
+@cast bo 0.64 happy
+@enter benny 0.4 from=left sad
+@sfx birds
+BO (happy): Hmm-hmm. Benny! You look like you wrestled a puddle... and the puddle won.
+BENNY (sad): I wanted my garden to grow fast.
+@fx ripple
+BO (thinking, point): See this little brook? Long ago, a mountain of hard rock stood in its way.
+BO (happy): So it kept flowing. Drop by drop. Day by day. For a thousand years.
+@sfx magic
+BO (surprised, point): Until it carved a canyon right through the mountain!
+BENNY (surprised, exclaim): Through a MOUNTAIN? It's just a little stream!
+BO (loving, nod): It wasn't strong water. It was steady water.
+NARRATOR: Remember the question in your pocket? Listen...
+BO (happy, look=camera, shot=close): Hard work isn't one giant splash. It's a little, every day. Little by little, day by day — hard work grows the sweetest fruit.
+@emote benny idea
+BENNY (thinking): I used ALL the water at once. The stream used a little, every day!
+BENNY (excited, bounce): Ten Tiny Minutes a day! And a sun sticker on a chart, every time!
+BENNY (determined, look=camera): I want to be a hard worker. A little-every-day banana!
+@prop seed_bag 0.52
+@give seed_bag benny
+BO (proud): Then plant these sunflower seeds. Roots first, then fruits.
+
+# ---------------------------------------------------------------- ACT 4 — TEN TINY MINUTES & THE DIP
+=== STORY | setting=garden | time=dawn | music=pastoral | chapter="Ten Tiny Minutes"
+@cast benny 0.3 determined
+@cast brij 0.5 happy
+@prop chart 0.68
+@prop watering_can 0.16
+@caption Day 2
+BENNY (determined, look=camera): Ten Tiny Minutes... GO!
+@sfx tick
+BRIJ (happy, point): One seed per hole, a hand apart. Measure twice, plant once!
+NARRATOR: Dig. Drop. Pat. A little water, not a flood. Then...
+@sfx ding
+@fx sparkles benny
+BENNY (joyful, jump): My first sun sticker!
+@exit brij to=right
+@fx timelapse
+@sfx ding
+NARRATOR: Day three, ding! Day four, ding! Day five... tiny green sprouts!
+BENNY (excited, look=camera): Little by little! Are you counting with me?
+@fx timelapse
+@caption Day 9
+@music sad
+@fx rain_on
+@fx dim
+@emotion benny tired
+BENNY (tired, sigh): My arms are sore. Weeds everywhere. And Ruby's garden is bigger than mine.
+@emote benny storm
+NARRATOR: Look. A little storm cloud over Benny's head.
+BENNY (sad, shot=close): Twenty-one more days? That's bananas! Maybe I'm not a hard worker. Maybe I'll quit.
+@pause 1
+NARRATOR: This is called the dip: the muddy middle, when the finish feels far away. Every hard worker meets the dip.
+
+# ---------------------------------------------------------------- PREDICT QUESTION (open loop 4: special words)
+=== QUESTION | kind=predict | seconds=5
+Q: What will Benny do on Day 9?
+A: Quit and take a nap
+B: Do just ten tiny minutes
+C: Flood it with water again
+NARRATOR: Benny is in the dip. What do YOU think he'll do?
+@countdown
+NARRATOR: Let's find out. And listen for some very special words.
+
+# ---------------------------------------------------------------- ACT 5 — EFFORT PRAISE, HARVEST, EARNED PRIDE (peak)
+=== STORY | setting=garden | time=day | music=sad | chapter="Small but Mine"
+@cast benny 0.28 sad
+@prop chart 0.14
+@fx dim
+@emote benny storm
+@enter ruby 0.44 from=right happy
+@enter cody 0.58 from=right happy
+@enter brij 0.72 from=right happy
+BENNY (sad, headshake): I'm just not good at gardening. You're all naturals.
+RUBY (surprised, headshake): Naturals? My arms were sore too! I just kept going.
+CODY (excited, point): Look at all those suns! You kept going even when it was hard!
+BRIJ (proud, nod): And Ten Tiny Minutes is a smart plan!
+BENNY (thinking): So I'm not bad at it... I'm just not good at it YET?
+RUBY (joyful, jump): Core-rect!
+@fx undim
+@music warm
+@emotion benny determined
+BENNY (determined, nod): Okay. Just ten tiny minutes.
+@sfx rustle
+@sfx ding
+NARRATOR: Did you hear the special words? "You kept going even when it was hard!" Try saying them to a friend!
+@fx timelapse
+@caption Day 30: Harvest Day!
+@music triumph
+@unprop chart
+@prop sunflowers 0.14 scale=0.8
+@enter bo 0.86 from=right happy
+BO (happy, point): Hmm-hmm. Harvest Day! The prize goes to... Brij's perfect rows!
+@sfx applause
+@prop trophy 0.78
+@give trophy brij
+BENNY (joyful, cheer): Hooray, Brij! You earned it!
+BO (loving, look=benny): Benny, you didn't win. How do you feel?
+@music warm
+BENNY (proud, shot=close): From mud soup... to sunflowers. They're small. But they're MINE. I grew them, ten tiny minutes at a time.
+@fx glow benny
+@sfx sparkle
+NARRATOR: See that glow? That's earned pride. Nobody can give it to you. You grow it.
+BO (proud): Hmm-hmm. A trophy stays on a shelf. Earned pride goes everywhere with you.
+BENNY (joyful, wiggle, look=camera): Sweetest feeling ever. And I'm a banana. I KNOW sweet!
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Big things grow from little steps. Let's chant it together!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=sunset | music=wonder
+@cast shelly 0.14 happy
+@cast gigi 0.27 happy
+@cast benny 0.4 proud
+@cast bo 0.56 happy
+@cast ruby 0.72 happy
+@cast cody 0.86 happy
+BO (happy): Hmm-hmm. Benny took the steady road. A true hard worker!
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The fifth Virtue Fruit is glowing! Orange, like the sunrise.
+ALL (joyful, cheer): Wooooow!
+GIGI (excited, jump): Leaping lettuce! Benny's fruit!
+BENNY (proud, look=camera): Little by little, day by day — hard work grows the sweetest fruit!
+BO (happy, look=camera): The Fruit of Hard Work. Five fruits glow... halfway there! Five to go.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What did Benny's giant splash do?
+A: Made his seeds grow super fast
+B: Washed his garden away
+C: Grew a giant banana tree
+ANSWER: B
+WHY: Too much at once makes a mess. Good things grow little by little.
+Q: How did the stream cut through the mountain?
+A: With one giant wave
+B: By pushing hard, once
+C: Drop by drop, day by day
+ANSWER: C
+WHY: Steady beats strong! Small steps every day add up to big things.
+Q: When Benny wanted to quit, what did his friends say?
+A: "You kept going even when it was hard!"
+B: "You're just naturally great!"
+C: "Gardening is too hard for you."
+ANSWER: A
+WHY: Praising effort helps us keep trying, even in the muddy middle.
+
+=== MISSION
+TEXT: When a job feels big or hard, I will say "Ten Tiny Minutes!" and do a little bit every day.
+NARRATOR: Your Hard Work Mission! Pick one hard thing, like tidying up or reading practice. Say "Ten Tiny Minutes!" and do a little every day!
+
+=== GROWNUPS
+POINT: Praise effort and strategy, not talent: "You kept going even when it was hard!"
+POINT: Break big goals into tiny daily steps. Each small win builds a child's confidence.
+POINT: Expect the dip. Struggle in the middle is a normal part of learning.
+HOST: Welcome to the Grown-Ups' Corner. In Carol Dweck's research, children praised for effort chose harder challenges and kept trying longer after setbacks than children praised for being smart.
+HOST: Tonight, ask: what feels hard for you right now? Then do ten tiny minutes on it, together.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 6
+=== TEASER | setting=hilltop | time=day | music=mystery
+@cast cody 0.58 excited
+@sfx bell
+NARRATOR: Next time on Virtue Valley... the Sunrise Balloon leaves when the Bell Tower rings nine. Not one minute later!
+@enter benny 0.32 from=left happy
+BENNY (happy, wave): I'll be early! Ten tiny minutes early!
+CODY (proud, point, look=camera, shot=close): Pfft! I'm the fastest carrot around. I'll leave at five to nine! Me, late? Never!
+@sfx tick
+NARRATOR: Fastest carrot... or famous last words? Find out in... The Balloon Leaves at Nine!
+
+=== OUTRO

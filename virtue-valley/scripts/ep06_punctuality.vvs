@@ -1,0 +1,302 @@
+EPISODE: 6
+VIRTUE: Punctuality
+TITLE: The Balloon Leaves at Nine
+MANTRA: Plan ahead, leave early — being on time shows I care.
+LOGLINE: Speedy Cody the carrot is sure the fastest runner in the valley can never be late, until his "just one more thing" morning grounds the once-a-year Sunrise Balloon and he learns that being on time is how we show friends they matter.
+THUMB_TEXT: FASTEST BUT LATE?!
+THUMB_CHAR: cody
+THUMB_EMOTION: worried
+THUMB_PROP: balloon
+THUMB_SETTING: hilltop
+
+# ---------------------------------------------------------------- HOOK (open loop)
+=== COLD_OPEN | setting=hilltop | time=day | music=tension
+@cast benny 0.3 excited
+@cast brij 0.5 worried
+@cast bo 0.68 worried
+@prop balloon 0.84 scale=1.3
+@caption 9:00
+@sfx bell
+NARRATOR (slow): Bong! Nine o'clock! Once a year, the Sunrise Balloon flies at nine.
+BENNY (excited, bounce): Up, up and away! Wait... where is Cody?!
+@enter gigi 0.16 from=left surprised
+GIGI (surprised, exclaim): He's not here?! He said he'd beat me!
+BRIJ (worried, look=bo): Cody has the map. No map... no flight.
+@sfx wind
+BO (worried, look=camera, shot=close): Hmm-hmm. And the morning wind will not wait.
+NARRATOR: The fastest carrot in the valley... is late. How can the FASTEST be the LATEST?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION
+=== STORY | setting=virtue_tree | time=day | music=wonder
+@cast bo 0.5 happy
+BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones! Look up at the Great Virtue Tree.
+BO (proud, point): Honesty. Integrity. Compassion. Kindness. And Benny's Hard Work!
+@fx sparkles
+NARRATOR: Five fruits glowing! We're HALFWAY to the Golden Blossom!
+BO (happy): And Benny's sunflowers are still blooming. Little by little!
+BO (thinking, look=camera): Today's virtue: Punctuality, being on time. Here's my question: what does being on time have to do with caring? Keep it in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — THE PLANNING FALLACY
+=== STORY | setting=garden | time=day | music=playful | chapter="Five to Nine"
+@caption That morning... 8:30
+@cast cody 0.4 proud
+@prop trophy 0.26
+@prop map 0.52
+@sfx birds
+CODY (proud, spin): Shine, shine, little trophy! Fastest Runner in the Valley. That's ME! Root-tastic!
+@enter clover 0.7 from=right happy
+@prop basket 0.6
+CLOVER (happy, wave): Moo-velous morning, Cody! The picnic basket, with honey cakes. And don't forget Bo's map!
+@give basket cody
+CLOVER (loving): Remember, the balloon leaves at nine sharp. When will you leave?
+CODY (proud, look=camera): I'm the fastest! The hilltop is two minutes away. I can leave at five to nine!
+CLOVER (thinking, question): Two minutes? Uphill? With a heavy basket?
+CLOVER (loving): Things often take longer than we think, sweet root.
+@exit clover to=right
+NARRATOR: Two minutes? Hmm. Do YOU think so? We'll find out!
+@drop basket
+CODY (happy, idea): Plenty of time for one more polish!
+@sfx sparkle
+@caption 8:45
+@sfx tick
+NARRATOR: Tick... tock... quarter to nine.
+CODY (proud, wiggle): Just... one... more... shine.
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: It's quarter to nine. What would YOU do?
+A: Leave now, nice and early
+B: Polish the trophy a bit longer
+C: Take a quick nap first
+NARRATOR: Tick, tock! What would YOU do? Say A, B, or C!
+@countdown
+NARRATOR: Fun things are SO hard to stop! Let's see.
+
+# ---------------------------------------------------------------- ACT 2 — JUST ONE MORE THING
+=== STORY | setting=river | bridge=whole | time=day | music=playful | chapter="The Shortcut That Wasn't"
+@cast gigi 0.7 happy
+@caption 8:57
+@enter cody 0.3 from=left excited
+@prop basket 0.3
+@give basket cody
+NARRATOR: Cody polished till five to nine. Then a butterfly fluttered by... and Cody HAD to race it.
+CODY (proud, cheer): I beat that butterfly! Mostly.
+GIGI (surprised, exclaim): Cody! It's almost nine!
+CODY (excited, look=gigi): Wait, Gigi! Watch my brand-new super-sprint!
+@run cody 0.14
+@sfx whoosh
+@run cody 0.5
+@sfx whoosh
+GIGI (excited, hop): Leaping lettuce, that's fast! But I'm going NOW. Come on!
+@exit gigi to=right
+CODY (proud, look=camera): Go ahead! I'll hop the stepping stones. Shortcut! I'll still beat you!
+NARRATOR: A shortcut? Have YOU ever tried a shortcut that turned out... long?
+@move cody 0.62
+@sfx boing
+@sfx splash
+@fx splash
+CODY (surprised, shake): Whoa! Soggy roots!
+NARRATOR: The basket stayed dry. But in the tall reeds, Cody went round and round and round.
+@sfx rustle
+@caption 9:00
+@sfx bell
+CODY (scared, exclaim, shot=close): The bell?! That's not root-tastic. That's root-TRAGIC!
+@exit cody to=right
+
+# ---------------------------------------------------------------- ACT 3 — THE COST OF LATE
+=== STORY | setting=hilltop | time=day | music=sad | chapter="Twenty Minutes Times Four"
+@cast benny 0.3 sad
+@cast gigi 0.44 worried
+@cast brij 0.58 worried
+@cast bo 0.72 sad
+@prop balloon 0.85 scale=1.3
+@caption 9:10
+@sfx wind
+NARRATOR: Ten past nine. The morning wind blew... and blew... and stopped.
+BO (sad, sigh): Hmm-hmm. The wind is gone. No flight today.
+NARRATOR: The balloon just bobbed in place. Up... and down.
+BENNY (sad, look=bo): I set three alarms. I came ten tiny minutes early!
+BENNY (sad, tear, shot=close): I just wanted to see my sunflowers from the sky.
+@caption 9:20
+@enter cody 0.15 from=left excited
+CODY (excited, jump): I'm here! Let's fly!
+@pause 1
+@emotion cody surprised
+CODY (embarrassed, sweat): It wasn't my fault! The shortcut was... a long-cut.
+GIGI (sad, headshake): We waited and waited, Cody.
+@fx leaves_fall
+NARRATOR (slow): See the falling leaves? Each one is a minute of waiting nobody gets back.
+NARRATOR: Twenty minutes for Grandpa Bo. Twenty for Brij. Twenty for Gigi. Twenty for Benny.
+@caption 20 minutes x 4 friends = 80 minutes
+NARRATOR: That's eighty minutes of waiting!
+BO (loving, look=cody): Hmm-hmm. Cody. Walk a mile in Benny's peel.
+@emotion cody guilty
+@pause 1
+CODY (guilty, shot=close): When I'm late... I spend everyone's time. Not just mine.
+CODY (sad, shrink): I'm a terrible carrot.
+BO (loving): Hmm-hmm. No, little root. You're a good carrot who made a late choice. Choices can change.
+CODY (guilty, look=benny): Benny... everyone... I'm sorry I was late. I made you wait. Next time, I'll plan ahead.
+BENNY (sad): That really hurt, Cody.
+@pause 0.8
+BENNY (neutral, nod): But thanks for saying sorry.
+CODY (determined): How can I make it up to you?
+BENNY (thinking, idea): Bring the lanterns to the Sunset Lantern Launch. Six o'clock. On time!
+CODY (worried): But I always THINK I have time!
+BRIJ (happy, idea): Then you need my trick. Backwards Planning!
+NARRATOR: Backwards planning? What's THAT? Let's find out!
+
+# ---------------------------------------------------------------- ACT 4 — THE MENTOR'S TOOL
+=== STORY | setting=meadow | time=day | music=think | chapter="Backwards Planning"
+@caption That afternoon...
+@cast cody 0.36 determined
+@cast brij 0.56 happy
+@prop checklist 0.46
+@give checklist brij
+BRIJ (happy, point): Backwards Planning! First: what time must you arrive?
+CODY (thinking): Lanterns go up at six. I'll come early to help. Quarter to six!
+BRIJ (happy, nod): Now, how long is the walk uphill, with a basket?
+CODY (proud): Two minutes! Zoom!
+BRIJ (thinking): I measured it. Fifteen minutes.
+CODY (surprised, exclaim): FIFTEEN?! But I'm so fast!
+@enter bo 0.74 from=right happy
+BO (happy, nod): Hmm-hmm. Everyone thinks things take less time than they really do.
+BO (thinking): I once planned to fix my roof in one afternoon. That was three summers ago.
+@action cody wiggle
+CODY (thinking): So... quarter to six, count back fifteen... half past five!
+BRIJ (happy, idea): Now add a Cushion of Time: fifteen extra minutes. A soft pillow for surprises!
+CODY (excited, jump): Quarter past five! That's when I leave!
+@give checklist cody
+@sfx ding
+NARRATOR: Say it with me! Arrival time. Count back. Add a cushion. GO!
+BO (loving, look=camera, shot=close): Remember your pocket question? Being on time says, "You matter to me. Your time matters too."
+BO (happy, nod): Plan ahead, leave early. Being on time shows I care.
+CODY (determined, nod): I want to be a carrot friends can count on!
+@exit bo to=right
+@exit brij to=right
+@caption 5:15
+@sfx tick
+@prop basket 0.36
+@give basket cody
+CODY (determined, point): Quarter past five! Lantern basket, check. GO!
+@enter gigi 0.18 from=left excited
+GIGI (excited, bounce): Cody! Show me your super-sprint again! Pleeease?
+@emote cody dots
+NARRATOR: Uh-oh. Right when it's time to go!
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: What will Cody do now?
+A: Show Gigi the super-sprint first
+B: Say "Later!" and leave on time
+C: Race a butterfly instead
+NARRATOR: Gigi wants a sprint. A butterfly flutters by. The checklist says GO. What will Cody do?
+@countdown
+NARRATOR: Let's zoom to the hilltop!
+
+# ---------------------------------------------------------------- CLIMAX / REPAIR / PEAK
+=== STORY | setting=hilltop | time=sunset | music=warm | chapter="Quarter to Six"
+@cast bo 0.73 thinking
+@prop balloon 0.86 scale=1.3
+@caption 5:45
+@enter cody 0.32 from=left proud
+@prop basket 0.4
+CODY (proud, cheer): Lantern basket, here! Ready to help!
+BO (surprised, exclaim): Cody? EARLY? Hmm-hmm. My spectacles must be fooling me.
+CODY (happy, point): They're on your head, Grandpa Bo.
+CODY (happy, look=camera): Gigi asked to see my sprint. I said, "I'd love to... later! I'm on my way!"
+CODY (excited): Then my basket strap snapped! But my Cushion of Time saved me!
+NARRATOR: Did you hear? The cushion caught the surprise! Then Cody calmly set out every lantern.
+@music playful
+@prop lantern 0.5
+@caption 5:55
+@enter benny 0.18 from=left happy
+BENNY (surprised, exclaim): Early bird Benny is here! Wait... Cody beat me? That's bananas!
+@enter gigi 0.46 from=right excited
+@enter brij 0.59 from=right happy
+GIGI (excited, hop): He really said, "Later, Gigi!" and ZOOM!
+BRIJ (proud, nod): Backwards planning works!
+CODY (shy, look=benny): Benny, will you send up the first lantern? For your sunflowers.
+@give lantern benny
+BENNY (loving, hug): Thanks, Cody.
+@caption 6:00
+@sfx bell
+BO (joyful, point): Six o'clock! Here comes the evening breeze!
+@sfx wind
+@music wonder
+@fx lanterns
+ALL (joyful, cheer): Wooooow!
+NARRATOR (slow): This morning, Cody's late minutes fell like leaves. Tonight, his early minutes rose like lanterns.
+BENNY (joyful, jump): Look! The lanterns are lighting up my sunflowers!
+@fx glow cody
+CODY (loving, look=camera, shot=close): Being fast feels good. But being on time for my friends? That feels like sunshine inside.
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Let's chant Cody's plan together!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=night | music=wonder
+@cast shelly 0.14 happy
+@cast benny 0.28 happy
+@cast cody 0.42 proud
+@cast bo 0.56 happy
+@cast gigi 0.7 happy
+@cast brij 0.84 happy
+BO (happy): Hmm-hmm. This morning, Cody spent everyone's time. Tonight, he gave his time as a gift.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The sixth Virtue Fruit is glowing! Sky cyan, like a clear morning sky.
+ALL (joyful, cheer): Wooooow!
+CODY (determined, look=camera): Next year's balloon? Quarter to nine. With a cushion!
+BO (happy, look=camera): The Fruit of Punctuality. Six fruits glow… four to go.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: When Cody was late, whose time did he spend?
+A: Only his own time
+B: Everyone's time
+C: Nobody's time
+ANSWER: B
+WHY: When we're late, everyone who waits for us loses time too.
+Q: In Backwards Planning, where do you start?
+A: The time you must arrive
+B: The time you wake up
+C: Whenever you feel like it
+ANSWER: A
+WHY: Start with the arrival time, then count back each step.
+Q: What is a Cushion of Time?
+A: A pillow for naps
+B: Extra minutes for surprises
+C: A super-fast shortcut
+ANSWER: B
+WHY: Extra minutes catch surprises, like Cody's snapped basket strap!
+
+=== MISSION
+TEXT: When I need to be somewhere, I will plan backwards, add a cushion of time, and leave early.
+NARRATOR: Your mission! Next time you need to be somewhere, plan backwards, add a cushion, and leave early. Be a friend people can count on!
+
+=== GROWNUPS
+POINT: The planning fallacy: we tend to underestimate how long our own tasks take (Kahneman & Tversky).
+POINT: Plan backwards together from the arrival time, then add a buffer for surprises.
+POINT: Name the impact, not the child: "Your friends waited," never "You're hopeless."
+HOST: Welcome to the Grown-Ups' Corner. Kahneman and Tversky called it the planning fallacy: we picture the best case and forget surprises. Children's sense of time is still growing.
+HOST: Tonight, plan tomorrow morning backwards together. Ask, "How long did it really take last time?" Then add a cushion.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 7
+=== TEASER | setting=river | bridge=broken | time=day | weather=rain | music=mystery
+@cast gigi 0.36 surprised
+@cast brij 0.6 worried
+@fx rain_on
+NARRATOR: Next time on Virtue Valley... a rainy, rushing brook, and...
+@sfx crash
+@fx splash
+NARRATOR: The old bridge has washed away, and festival guests cross tomorrow!
+GIGI (excited, jump): No problem! We'll build a new one by lunchtime. Easy-peasy!
+BRIJ (worried, look=camera, shot=close): Not so fast...
+NARRATOR: Can a bridge built in a hurry hold steady? Find out in... The Wobbly Bridge!
+
+=== OUTRO

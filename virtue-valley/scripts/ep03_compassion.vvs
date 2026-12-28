@@ -1,0 +1,303 @@
+EPISODE: 3
+VIRTUE: Compassion
+TITLE: Benny's Brown Spots
+MANTRA: I see you, I feel with you, I'm here for you.
+LOGLINE: When Benny the banana wakes up covered in brown spots and Cody's teasing sends him hiding in the river reeds, gentle Shelly shows the valley what it means to feel WITH someone, and Cody learns to walk a mile in his friend's peel.
+THUMB_TEXT: IS BENNY GOING BAD?
+THUMB_CHAR: benny
+THUMB_EMOTION: worried
+THUMB_PROP: none
+THUMB_SETTING: river
+
+# ---------------------------------------------------------------- HOOK (open loops: who said it? will his sunshine come back?)
+=== COLD_OPEN | setting=river | time=day | bridge=whole | music=sad
+@cast benny 0.42 sad facing=right
+@fx spots benny
+@sfx rustle
+NARRATOR (whisper): Shhh. Somebody is hiding in the reeds.
+BENNY (sad, shrink, look=camera, shot=close): Please don't look at me. I'm going bad!
+NARRATOR: This is Benny. Yesterday he was the sunniest banana in Virtue Valley. Today he's covered in brown spots, and he won't come out.
+@sfx heartbeat
+NARRATOR: Just two little words sent him here. Who said them? And can anyone bring back Benny's sunshine?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast bo 0.5 happy
+BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones! Look at our Virtue Tree.
+@fx sparkles
+@sfx chime
+BO (proud, point): Two fruits glow now! Gold for Honesty, when Gigi told the truth.
+@give wax_apple bo
+BO (happy): And sapphire blue for Integrity. Remember Ruby's shiny wax apple, hollow inside? Ruby chose to be true to the core.
+NARRATOR: Two fruits glowing... eight to go. Which one will light up today?
+BO (thinking, look=camera): Today's virtue is Compassion. My question: is compassion just feeling sorry for someone? Or is it something more? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — THE HURT
+=== STORY | setting=meadow | time=day | music=playful | chapter="Spotty Morning"
+@caption The morning of the Big Picnic...
+@cast benny 0.32 sleepy
+@fx glow benny
+@sfx birds
+@sfx snore
+NARRATOR: Benny the banana loved jokes, snacks, and naps in the sun. He was so cheerful, he seemed to glow!
+NARRATOR: Today he napped in the sun for hours. All that sunshine... remember it. It's a clue!
+@fx spots benny
+@sfx pop
+BENNY (sleepy, zzz): Mmm... banana pancakes...
+@action benny wiggle
+@pause 0.8
+BENNY (surprised, exclaim, shot=close): Wait. Brown spots? All over ME?
+BENNY (scared, tremble): Old bananas get spots. I'm going bad!
+@sfx whoosh
+@enter cody 0.6 from=right excited
+CODY (excited, cheer): Root-tastic! Fastest carrot in the valley! Ready for the picnic, Ben...
+@pause 0.5
+CODY (happy, point, exclaim): Ha! SPOTTY BENNY! You look like a chocolate-chip cookie!
+@enter gigi 0.76 from=right happy
+GIGI (happy, bounce): Hee hee! Spotty Benny!
+@enter shelly 0.16 from=left worried
+@emotion benny hurt
+@fx unglow benny
+@music sad
+@sfx heartbeat
+NARRATOR (slow): Uh-oh. Did you see? Benny's sunshine went out.
+BENNY (hurt, shrink, whisper): I'm not coming to the picnic.
+@exit benny to=left
+CODY (happy): Aw, come on! It was just a joke!
+SHELLY (worried, look=cody): I noticed something. Benny wasn't laughing.
+GIGI (guilty, look=camera): My tummy feels heavy, like that grey stone again.
+CODY (excited): He'll be fine! Race you to the picnic!
+@sfx whoosh
+@exit cody to=right
+@exit gigi to=right
+@pause 0.8
+SHELLY (worried, look=camera, shot=close): Benny never misses a picnic.
+
+# ---------------------------------------------------------------- CHOICE QUESTION (pity vs compassion seeded)
+=== QUESTION | kind=choice | seconds=6
+Q: Benny ran off sad. What would YOU do?
+A: Laugh and go to the picnic
+B: Say "Poor Benny!" and go play
+C: Go and sit with Benny
+NARRATOR: Benny is all alone. What would YOU do? Say A, B, or C!
+@countdown
+NARRATOR: Saying "poor Benny" is easy. Going to him is harder. Let's watch Shelly.
+
+# ---------------------------------------------------------------- ACT 2 — THE MODEL (show first, name later)
+=== STORY | setting=river | time=day | bridge=whole | music=sad | chapter="Alone in the Reeds"
+@cast benny 0.32 sad facing=right
+@fx spots benny
+@fx dim
+@sfx rustle
+NARRATOR: Down by Babbling Brook, Benny hid in the tallest reeds. Far away, the picnic began without him.
+BENNY (sad, sigh): Nobody wants a spotty banana at a picnic.
+@pause 1
+@enter shelly 0.62 from=right shy
+SHELLY (shy, whisper): Hi, Benny. It's just me.
+BENNY (hurt, look=shelly): Go ahead. Laugh. Everybody else did.
+@move shelly 0.46
+NARRATOR: Shelly didn't laugh. She didn't say "Cheer up!" She didn't give a speech. She just sat down beside him.
+@pause 1.5
+SHELLY (loving): Do you want to talk? Or should I just sit with you?
+BENNY (sad, tear): I'm going bad. Can you make my spots go away?
+SHELLY (loving, headshake): That sounds scary. I can't make them go away. But I can stay right here.
+@fx ripple
+@fx undim
+@music warm
+@pause 1.5
+@emotion benny shy
+@action benny lean
+SHELLY (loving, shot=close): I don't know much about spots, Benny. But I know you.
+NARRATOR: Benny was still sad... but not alone. What Shelly did has a special name. We'll find out soon!
+
+# ---------------------------------------------------------------- ACT 3 — MENTOR + MEMORY (perspective-taking)
+=== STORY | setting=pond | time=day | music=think | chapter="Walk a Mile in His Peel"
+@caption Meanwhile, at the picnic...
+@cast gigi 0.42 guilty
+@cast cody 0.62 happy
+@prop basket 0.52
+@sfx birds
+@enter bo 0.2 from=left thinking
+BO (thinking): Hmm-hmm. I see an empty spot at our picnic.
+GIGI (guilty, look=bo): Cody called Benny "Spotty Benny." And I giggled.
+@emotion cody embarrassed
+BO (loving): Gigi, please fetch Mama Clover. She knows a secret about spots.
+@exit gigi to=right
+BO (happy, look=cody): Cody, walk a mile in his peel.
+CODY (surprised, question): But bananas don't lend out their peels!
+BO (happy): Hmm-hmm. Imagine you ARE Benny. Close your eyes. Remember last summer?
+@memory on
+@music sad
+NARRATOR: On the hottest day of summer, Cody's leafy top wilted. Floop! Everyone laughed. "Floppy-Top!"
+@action cody shrink
+CODY (hurt, shot=close): I laughed too, so nobody would see me cry. Inside, I felt so small.
+@emote cody tear
+@memory off
+@sfx heartbeat
+CODY (sad, look=bo): Grandpa Bo... that's how Benny feels right now.
+BO (loving, nod): Hmm-hmm. Now you're walking in his peel.
+NARRATOR: Remember the question in your pocket? Listen...
+@music warm
+BO (loving, look=camera, shot=close): Compassion isn't just feeling sorry FOR someone. That's pity. Pity stays far away and says, "Poor you."
+BO (loving): Compassion comes close and feels WITH you. It wants to ease your hurt.
+BO (happy, point): Three steps. See it. Feel it. Help it.
+CODY (thinking, idea): That's what Shelly did! She saw it, felt it, and went to Benny!
+CODY (guilty): But I hurt him. Am I a bad carrot?
+BO (loving): That was something you DID. It's not who you ARE.
+BO (happy, look=camera): When someone hurts, say: I see you, I feel with you, I'm here for you.
+CODY (determined, nod): I want to be a noticer, like Shelly!
+BO (proud): Hmm-hmm. Go, little noticer.
+@sfx whoosh
+@exit cody to=right
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: What will Cody say to Benny?
+A: "It was just a joke!"
+B: "I'm sorry. That was unkind."
+C: "Race you to the picnic!"
+NARRATOR: What will Cody say? What does a REAL sorry sound like?
+@countdown
+NARRATOR: Let's listen.
+
+# ---------------------------------------------------------------- CLIMAX / REPAIR
+=== STORY | setting=river | time=sunset | bridge=whole | music=tension | chapter="Where the Sunshine Stayed"
+@cast benny 0.3 shy
+@cast shelly 0.44 loving
+@fx spots benny
+@sfx whoosh
+@enter cody 0.6 from=right worried
+NARRATOR: Cody skidded to a stop... and took a Brave Breath, just like Gigi.
+@pause 2
+CODY (guilty, look=benny, shot=close): Benny, I'm sorry I laughed and called you Spotty Benny. That was unkind. How can I make it better?
+CODY (sad): I know how much it hurts. It happened to me.
+@pause 1
+@music warm
+BENNY (shy, look=cody): You really know?
+CODY (loving, nod): I do. I see you. I feel with you. I'm here for you.
+BENNY (happy): I forgive you, Cody.
+@fx hearts
+NARRATOR: That's a REAL sorry! It says what you did, and asks how to help.
+@enter gigi 0.74 from=right guilty
+@enter clover 0.88 from=right worried
+GIGI (guilty): I'm sorry I giggled, Benny. That wasn't kind.
+BENNY (happy): Thanks, Gigi.
+CLOVER (surprised): Oh, my stars and butter! Benny, dear, you think you're going BAD?
+BENNY (worried, nod): Old bananas get spots. Don't they?
+CLOVER (happy, headshake): Bless your peel! Every baker knows spotty bananas are the sweetest.
+CLOVER (loving, shot=close): Spots are where the sunshine stayed. They mean you've grown sweeter.
+NARRATOR: Remember the clue? All that sunshine! Benny wasn't going bad. He was growing sweeter!
+@fx glow benny
+@fx sparkles benny
+@sfx sparkle
+BENNY (joyful, jump, look=camera): My sunshine's back! I'm not going bad... I'm going SWEETER!
+CODY (excited, idea): Then everybody needs sunshine spots! SPOT PARTY!
+CLOVER (joyful): Moo-velous!
+
+# ---------------------------------------------------------------- JOYFUL RESOLUTION (peak)
+=== STORY | setting=meadow | time=sunset | music=triumph | chapter="The Spot Party"
+@caption A little later...
+@cast gigi 0.18 excited
+@cast shelly 0.34 happy
+@cast benny 0.5 joyful
+@cast cody 0.66 excited
+@fx spots benny
+@fx glow benny
+@prop paint_pot 0.42
+@give paintbrush cody
+@enter ruby 0.82 from=right happy
+NARRATOR: Welcome to the spottiest party in Virtue Valley!
+CODY (happy, look=gigi): Dot, dot, dot! Root-tastic!
+@fx spots gigi
+@sfx pop
+GIGI (joyful, bounce): Leaping lettuce! I'm a spotty goat!
+@fx spots cody
+@sfx pop
+@fx spots shelly
+@sfx pop
+RUBY (happy, point): Spotty on the outside, sweet on the inside. Core-rect!
+@fx spots ruby
+@fx confetti
+@sfx tada
+BENNY (joyful, wiggle): Spots for everybody! That's bananas!
+SHELLY (shy, look=benny): Your sunshine is back, Benny.
+BENNY (loving, hug, look=shelly): Thanks for staying with me, Shelly.
+@fx hearts benny
+NARRATOR: Nobody won a prize today. Nobody needed one. Can you feel that warm glow inside? That's compassion.
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Hand on your heart! Let's say Grandpa Bo's words together!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=night | music=wonder
+@cast cody 0.14 happy
+@cast gigi 0.28 happy
+@cast shelly 0.42 happy
+@cast bo 0.58 happy
+@cast benny 0.72 joyful
+@cast brij 0.86 happy
+@fx spots cody
+@fx spots gigi
+@fx spots shelly
+@fx spots benny
+@fx fireflies_on
+BO (happy): Hmm-hmm. See it, feel it, help it. Shelly did all three. And today, so did Cody.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The third Virtue Fruit is glowing! Rose pink, like a tender heart.
+ALL (joyful, cheer): Wooooow!
+BRIJ (happy, nod): Measure twice, cut once... and count twice! Three fruits!
+BO (happy, look=camera): The Fruit of Compassion. Three fruits glow... seven to go. Roots first, then fruits!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What did Shelly do when Benny hid?
+A: Laughed at his spots
+B: Sat with him and listened
+C: Said "Cheer up!" and left
+ANSWER: B
+WHY: Compassion means being WITH someone in their hurt.
+Q: "Walk a mile in his peel" means...
+A: Borrow a peel
+B: Take a long walk
+C: Imagine how he feels
+ANSWER: C
+WHY: Cody remembered his own hurt, so he felt what Benny felt.
+Q: What are the three steps of compassion?
+A: See it, feel it, help it
+B: Look, laugh, leave
+C: Run, jump, hide
+ANSWER: A
+WHY: Notice the hurt, feel it with them, then help, even by staying.
+
+=== MISSION
+TEXT: When I see someone sad or left out, I will sit beside them and say, "I see you, I feel with you, I'm here for you."
+NARRATOR: Your Compassion Mission! When someone is sad or left out, be a noticer. Sit beside them and say, "I see you, I feel with you, I'm here for you."
+
+=== GROWNUPS
+POINT: Point out feelings: "Look at Benny's face. How might he feel?" It grows empathy.
+POINT: Be with before fixing: sit close, name the feeling, listen, then help.
+POINT: Pity looks down from afar. Compassion comes alongside and helps.
+HOST: Welcome to the Grown-Ups' Corner. Psychologist Martin Hoffman found that gently pointing out how a child's actions affect others helps empathy grow. So Bo asks Cody to walk in Benny's peel.
+HOST: Tonight, ask: when did someone sit with you when you were sad? Then share your own story.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 4
+=== TEASER | setting=meadow | time=dawn | music=mystery
+@cast benny 0.36 surprised
+@cast gigi 0.62 thinking
+@prop wagon 0.18
+@prop wool_thread 0.5
+NARRATOR: Next time on Virtue Valley... secret kind deeds appear in the night!
+BENNY (surprised, point): My broken wagon... it's FIXED!
+NARRATOR: But who did it? Somebody left a clue...
+@emote gigi exclaim
+@give wool_thread gigi
+GIGI (excited, look=camera, shot=close): Leaping lettuce! A tiny white thread! Detective Gigi is on the case!
+NARRATOR: Who is the secret helper? Find out in... The Secret Kindness Keeper!
+
+=== OUTRO

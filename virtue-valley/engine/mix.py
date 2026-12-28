@@ -1,0 +1,177 @@
+"""Episode audio mix: dialogue + ducked score + SFX + ambience, loudness-normalised."""
+import json
+import os
+import subprocess
+
+import numpy as np
+
+import music
+import sfx
+
+SR = 48000
+DIALOGUE_RMS = 0.085
+MUSIC_BED = 0.36       # music gain with no speech
+MUSIC_DUCK = 0.13      # music gain under speech
+XFADE = 1.6
+
+AMBIENCE = {("meadow", "day"): "birds", ("virtue_tree", "day"): "birds", ("virtue_tree", "dawn"): "birds",
+            ("garden", "day"): "birds", ("orchard", "day"): "birds", ("hilltop", "day"): "wind", ("river", None): "water",
+            ("pond", None): "water", ("bakery", None): "fire", ("cottage", None): "fire", ("forest", "day"): "birds"}
+
+
+def _place(buf, x, t, gain=1.0):
+    i = int(round(t * SR))
+    if i >= len(buf) or i + len(x) <= 0:
+        return
+    if i < 0:
+        x = x[-i:]
+        i = 0
+    n = min(len(x), len(buf) - i)
+    if buf.ndim == 2 and x.ndim == 1:
+        buf[i:i + n] += (x[:n] * gain)[:, None]
+    else:
+        buf[i:i + n] += x[:n] * gain
+
+
+def _smooth(env, att, rel):
+    out = np.empty_like(env)
+    a_up = 1 - np.exp(-1 / (att * SR / 64))
+    a_dn = 1 - np.exp(-1 / (rel * SR / 64))
+    # work at 64-sample hop for speed
+    hop = 64
+    m = env[::hop]
+    o = np.empty_like(m)
+    v = 0.0
+    for i, x in enumerate(m):
+        v += (x - v) * (a_up if x > v else a_dn)
+        o[i] = v
+    out = np.repeat(o, hop)[:len(env)]
+    if len(out) < len(env):
+        out = np.pad(out, (0, len(env) - len(out)), mode="edge")
+    return out
+
+
+def build_audio(plan, out_wav):
+    dur = plan.duration + 0.5
+    n = int(dur * SR)
+    dlg = np.zeros(n, np.float32)
+    speech = np.zeros(n, np.float32)
+    for sp in plan.segments:
+        for le in sp.lines:
+            a = le.clip.audio
+            rms = np.sqrt(np.mean(a ** 2)) + 1e-9
+            g = min(DIALOGUE_RMS / rms, 4.0)
+            x = a * g
+            pk = np.abs(x).max()
+            if pk > 0.95:
+                x = x * (0.95 / pk)
+            _place(dlg, x, le.start)
+            i = int(le.start * SR)
+            speech[i:i + len(a)] = 1.0
+    # ---------------- music: global cue timeline
+    cues = []
+    for sp in plan.segments:
+        for (t, cue) in sp.music:
+            cues.append((t, cue))
+    cues.sort(key=lambda c: c[0])
+    merged = []
+    for t, cue in cues:
+        if merged and merged[-1][1] == cue:
+            continue
+        if merged and abs(merged[-1][0] - t) < 0.05:
+            merged[-1] = (t, cue)
+            continue
+        merged.append((t, cue))
+    mus = np.zeros((n, 2), np.float32)
+    for i, (t0, cue) in enumerate(merged):
+        t1 = merged[i + 1][0] if i + 1 < len(merged) else dur
+        if cue == "none":
+            continue
+        src = music.render_cue(cue)
+        L = int((t1 - t0 + XFADE) * SR)
+        reps = int(np.ceil(L / len(src))) + 1
+        loop = np.concatenate([src] * reps, axis=0)[:L]
+        fi = int(0.6 * SR) if i > 0 else int(0.05 * SR)
+        fo = int(XFADE * SR)
+        env = np.ones(L, np.float32)
+        env[:fi] = np.linspace(0, 1, fi)
+        env[-fo:] = np.linspace(1, 0, fo)
+        _place(mus, loop * env[:, None], t0)
+    # final fade out
+    fo = int(3.0 * SR)
+    mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
+    duck = _smooth(speech, 0.06, 0.45)
+    mg = MUSIC_BED - (MUSIC_BED - MUSIC_DUCK) * duck
+    mus *= mg[:, None]
+    # ---------------- sfx
+    fxb = np.zeros(n, np.float32)
+    for sp in plan.segments:
+        for (t, name) in sp.sfx:
+            try:
+                a = sfx.get(name)
+            except ValueError:
+                continue
+            _place(fxb, a, t, sfx.GAIN.get(name, 0.6))
+        # fx-driven sounds
+        for (t, d) in sp.events:
+            if d.name != "fx":
+                continue
+            nm = {"lightning": "thunder", "splash": "splash", "stone": "gulp", "stone_crumble": "sparkle", "confetti": "tada",
+                  "sparkles": "sparkle", "hearts": "chime", "bloom": "magic", "spots": "pop", "screen_shake": None,
+                  "leaves_fall": "rustle", "timelapse": "whoosh", "lanterns": "chime", "ripple": "splash"}.get(d.args[0])
+            if nm and not any(abs(t2 - t) < 0.3 and n2 == nm for (t2, n2) in sp.sfx):
+                _place(fxb, sfx.get(nm), t, sfx.GAIN.get(nm, 0.5) * (0.5 if nm in ("splash",) and d.args[0] == "ripple" else 1.0))
+        # transitions: a soft whoosh into each story chapter
+        if sp.chapter:
+            _place(fxb, sfx.get("whoosh"), sp.start + 0.15, 0.3)
+            _place(fxb, sfx.get("chime"), sp.start + 0.45, 0.25)
+        if sp.type == "QUESTION" or sp.type == "QUIZ":
+            pass
+        # option reveal pops on cards
+        if sp.type == "QUESTION" and sp.card.get("options_at") is None:
+            pass
+    # ---------------- ambience
+    amb = np.zeros(n, np.float32)
+    for sp in plan.segments:
+        if sp.type not in ("COLD_OPEN", "STORY", "SEED", "TEASER"):
+            continue
+        st, tm, wt = sp.params.get("setting", "meadow"), sp.params.get("time", "day"), sp.params.get("weather", "clear")
+        kind = None
+        if wt in ("rain", "storm"):
+            kind = "rain"
+        elif tm == "night" and st not in ("bakery", "cottage"):
+            kind = "night"
+        else:
+            kind = AMBIENCE.get((st, tm)) or AMBIENCE.get((st, None))
+        if not kind:
+            continue
+        d = sp.end - sp.start
+        a = sfx.ambience(kind, d)
+        rms = np.sqrt(np.mean(a ** 2)) + 1e-9
+        a = a / rms * 0.018
+        L = len(a)
+        e = np.ones(L, np.float32)
+        f = min(int(0.6 * SR), L // 2)
+        e[:f] = np.linspace(0, 1, f)
+        e[-f:] = np.linspace(1, 0, f)
+        _place(amb, a * e, sp.start)
+    mono = dlg + fxb + amb
+    mix = mus + mono[:, None]
+    # gentle limiter
+    pk = np.abs(mix).max()
+    if pk > 0.98:
+        mix *= 0.98 / pk
+    raw = out_wav + ".f32"
+    mix.astype(np.float32).tofile(raw)
+    # loudness normalise to -14 LUFS (two-pass not needed for our consistent material)
+    inp = ["-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw]
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y"] + inp +
+                       ["-af", "loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True, check=True)
+    js = r.stderr[r.stderr.rindex("{"): r.stderr.rindex("}") + 1]
+    m = json.loads(js)
+    af = ("loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
+          "measured_thresh={input_thresh}:offset={target_offset}:linear=true").format(**m)
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", out_wav], check=True)
+    os.remove(raw)
+    return out_wav
