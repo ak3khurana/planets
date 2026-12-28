@@ -28,7 +28,7 @@ def check(path: pathlib.Path):
     issues = []
     name = path.name
     first = t.lstrip().splitlines()[0] if t.strip() else ""
-    if not first.startswith("# "):
+    if not first.startswith("# ") and not name.startswith("00-"):  # front matter opens with a title page
         issues.append("does not start with H1")
     is_chapter = "-ch" in name
     is_epi = name.startswith("90-")

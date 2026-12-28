@@ -8,7 +8,7 @@ The garden is quiet in the heat of the day.
 
 Somewhere near its center stand two trees, and beside one of them stands a woman, and coiled in the branches or on the ground before her is a creature unlike any other beast of the field. It is speaking. Its voice is smooth and reasonable, the voice of someone who only wants to help. "Did God actually say, 'You shall not eat of any tree in the garden'?" (Gen 3:1).
 
-The question is a lie dressed as curiosity. God said nothing of the kind. He had said the opposite: *every* tree, except one. But the serpent has turned the feast into a famine with a single phrase, and now the woman is answering, trying to set the record straight, and in her answer the word of God is already beginning to blur. "We may eat of the fruit of the trees in the garden, but God said, 'You shall not eat of the fruit of the tree that is in the midst of the garden, neither shall you touch it, lest you die'" (Gen 3:2–3). *Neither shall you touch it* — God had not said that either. The fence is growing higher in her telling; the gift is growing smaller.
+The question is a lie dressed as curiosity. God said nothing of the kind. He had said the opposite: *every* tree, except one. But the serpent has turned the feast into a famine with a single phrase, and now the woman is answering, trying to set the record straight, and in her answer the word of God is already beginning to blur. "We may eat of the fruit of the trees in the garden, but God said, 'You shall not eat of the fruit of the tree that is in the midst of the garden, neither shall you touch it, lest you die'" (Gen 3:2–3). *Neither shall you touch it.* God had not said that either. The fence is growing higher in her telling; the gift is growing smaller.
 
 The serpent presses in. "You will not surely die. For God knows that when you eat of it your eyes will be opened, and you will be like God, knowing good and evil" (Gen 3:4–5). Now the lie is naked: God is not good, God is holding out on you, God is afraid of what you might become.
 
@@ -97,7 +97,7 @@ Every man must hear that question addressed to himself. Where are you in your ma
 
 The man's answer is a confession wrapped in an excuse. "I heard the sound of you in the garden, and I was afraid, because I was naked, and I hid myself" (Gen 3:10). Here, at least, is honesty: fear, shame, hiding. These are the three companions of every fallen man. He is afraid of being found out. He is ashamed of what he is. And so he hides behind achievements, behind anger, behind humor, behind silence, behind a carefully maintained image.
 
-But when God presses the question — "Have you eaten of the tree of which I commanded you not to eat?" — the man's honesty runs out. "The woman whom you gave to be with me, she gave me fruit of the tree, and I ate" (Gen 3:11–12).
+But when God presses the question, "Have you eaten of the tree of which I commanded you not to eat?" the man's honesty runs out. "The woman whom you gave to be with me, she gave me fruit of the tree, and I ate" (Gen 3:11–12).
 
 Notice the shape of that sentence. It takes three steps before it arrives at the truth. *The woman*: it's her fault. *Whom you gave to be with me*: it's your fault, God; you gave her to me. *She gave me fruit*: I was only receiving. And then, finally, at the very end, three small words: *and I ate.*
 
@@ -135,7 +135,7 @@ If the story ended there, it would be the darkest tragedy ever written. It does 
 
 Even in the hour of judgment, grace keeps breaking through. God's first words of sentence are not spoken to the man or the woman at all, but to the serpent, and they contain a promise: the offspring of the woman will one day crush the serpent's head, though the serpent will strike his heel (Gen 3:15). The companion volume will explore that promise in depth. For now it is enough to notice that before God says a word about thorns and sweat, he has already announced that the war will be won.
 
-Then something remarkable happens. The man, who a few moments earlier had blamed his wife before God, turns to her and gives her a new name: "The man called his wife's name Eve, because she was the mother of all living" (Gen 3:20). He has just heard the sentence of death. And his response is to name his wife *Life*. It is the first act of faith after the Fall — a man believing God's promise that from this woman, life would still come, and through her offspring, victory. Adam's voice, silent at the tree and treacherous at the judgment seat, now speaks again, and what it speaks is hope.
+Then something remarkable happens. The man, who a few moments earlier had blamed his wife before God, turns to her and gives her a new name: "The man called his wife's name Eve, because she was the mother of all living" (Gen 3:20). He has just heard the sentence of death. And his response is to name his wife *Life*. It is the first act of faith after the Fall: a man believing God's promise that from this woman, life would still come, and through her offspring, victory. Adam's voice, silent at the tree and treacherous at the judgment seat, now speaks again, and what it speaks is hope.
 
 And then God does the most surprising thing of all. "And the LORD God made for Adam and for his wife garments of skins and clothed them" (Gen 3:21).
 
@@ -167,10 +167,10 @@ Step forward. Speak. Guard what is holy. Lay down your strength for those you lo
 
 ## For Reflection
 
-1. Where in your life have you been "the man who was with her" — present, aware, and silent? What made silence easier than speaking?
+1. Where in your life have you been "the man who was with her," present, aware, and silent? What made silence easier than speaking?
 2. Which do you see more in yourself: the passivity of Adam or the domination of Lamech? How have you seen the two feed each other?
 3. Read Adam's answer in Genesis 3:12. What are the excuses you reach for most often? What would it sound like to end the sentence with "and I ate"?
-4. What are your fig leaves — the achievements, images, or hiding places you use to cover shame? What would it mean to let God clothe you instead?
+4. What are your fig leaves: the achievements, images, or hiding places you use to cover shame? What would it mean to let God clothe you instead?
 5. God's question to Adam was "Where are you?" Answer it honestly, in each of the main areas of your life: with God, at home, at work, among your friends.
 
 ## A Prayer

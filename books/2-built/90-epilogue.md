@@ -38,7 +38,7 @@ Mary stoops to look into the tomb, and she sees two angels in white "sitting whe
 
 They ask her a question: "Woman, why are you weeping?"
 
-She answers with the same grief she carried to Peter: "They have taken away my Lord, and I do not know where they have laid him" (20:13).
+She answers with the same grief she carried to Peter: "They have taken away my Lord, and I do not know where they have laid him" (John 20:13).
 
 Then she turns around.
 
@@ -136,7 +136,7 @@ The Bridegroom is coming.
 
 ## For Reflection
 
-1. Mary Magdalene stayed at the tomb when others went home. Where in your life is God asking you to stay — to remain faithful when it would be easier to leave?
+1. Mary Magdalene stayed at the tomb when others went home. Where in your life is God asking you to stay, to remain faithful when it would be easier to leave?
 2. Jesus asked Mary, "Whom are you seeking?" How would you answer that question honestly today?
 3. Read again the reversals between Eden and the garden of the resurrection. Which one speaks most deeply to you, and why?
 4. What tears are you carrying right now? What would it mean to hear the risen Christ speak your name in the midst of them?

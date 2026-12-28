@@ -10,7 +10,7 @@ One is old, and her face has the look of a field after hail. Some ten years ago 
 
 The town sees them coming. In a village, everyone sees everything. The text says that "the whole town was stirred because of them," and then it tells us who speaks first. Not the elders at the gate. Not the men in the fields. "The women said, 'Is this Naomi?'" (Ruth 1:19).
 
-You can hear it in the question: the recognition, the shock, the hand pressed to the mouth. *Is this Naomi?* The name means "pleasant." She does not want it anymore. "Do not call me Naomi," she tells them; "call me Mara" — *bitter* — "for the Almighty has dealt very bitterly with me. I went away full, and the LORD has brought me back empty" (Ruth 1:20–21).
+You can hear it in the question: the recognition, the shock, the hand pressed to the mouth. *Is this Naomi?* The name means "pleasant." She does not want it anymore. "Do not call me Naomi," she tells them; "call me Mara" (*bitter*) "for the Almighty has dealt very bitterly with me. I went away full, and the LORD has brought me back empty" (Ruth 1:20–21).
 
 The women of Bethlehem do not argue with her. They do not offer platitudes. They simply receive her back.
 
@@ -36,7 +36,7 @@ The anthropologist David Gilmore, whose cross-cultural survey of manhood is expl
 
 This can be misunderstood. It does not mean that a girl becomes a woman of character automatically, by biology alone. The apostle Paul tells Titus that older women are to "train the young women" (Titus 2:4), and the word suggests a deliberate formation in wisdom, self-control, and love. A woman's body may announce her womanhood, but her soul must still be shaped. The point is rather that the shaping of women has always happened in community, in the company of mothers and grandmothers, aunts and older sisters, neighbors and midwives, gathered around the fire at the center of the home.
 
-And here is the deeper truth beneath the anthropology. The woman who keeps the hearth is not merely doing a job that happened to fall to her. She is living out something of her design. God *built* the first woman, as we saw in the first chapter, using the verb for houses and temples. "The wisest of women builds her house" (Prov 14:1). There is a fittingness — not a rule, not a cage, but a deep fittingness — in the woman as the one who makes a place where life can be received, nourished, and held together.
+And here is the deeper truth beneath the anthropology. The woman who keeps the hearth is not merely doing a job that happened to fall to her. She is living out something of her design. God *built* the first woman, as we saw in the first chapter, using the verb for houses and temples. "The wisest of women builds her house" (Prov 14:1). There is a fittingness, not a rule, not a cage, but a deep fittingness, in the woman as the one who makes a place where life can be received, nourished, and held together.
 
 ## Warriors and Worriers
 

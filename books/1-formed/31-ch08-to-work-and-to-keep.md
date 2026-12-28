@@ -120,7 +120,7 @@ The thorns will not have the last word. In the end, the curse of Genesis 3 is re
 
 So go to work tomorrow as a free man.
 
-Go out, as the psalmist says, to your work and to your labor until the evening. Go out as a servant of the Lord Christ, not a slave of Pharaoh. Make good tables, whatever your tables are. Be honest when no one is watching. Provide for your household — bread and presence and the Word of God. Give generously. Refuse both the sluggard's couch and the idolater's altar. When the seventh day comes, lay down your tools and rest, and let God be God.
+Go out, as the psalmist says, to your work and to your labor until the evening. Go out as a servant of the Lord Christ, not a slave of Pharaoh. Make good tables, whatever your tables are. Be honest when no one is watching. Provide for your household: bread and presence and the Word of God. Give generously. Refuse both the sluggard's couch and the idolater's altar. When the seventh day comes, lay down your tools and rest, and let God be God.
 
 And when the work is hard, as it will be, when the ground fights you and the thorns tear your hands and the sweat runs into your eyes, remember the carpenter. He knows the weight of a beam. He knows the ache of a long day. He finished his work, and because he did, yours is not in vain.
 

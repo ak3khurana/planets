@@ -6,6 +6,7 @@ Run after build.py. Writes dist/site/{index,formed,built,the-profound-mystery}.h
 import html as H
 import pathlib
 import re
+import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
@@ -155,6 +156,7 @@ def index_page():
 <section class="book" id="{b['slug']}" style="--c:{b['color']};--cd:{b['dark']}">
   <div class="wrap book-grid">
     <div class="book-head">
+      <img class="cover" src="covers/{b['slug']}.jpg" width="1600" height="2560" alt="Cover of {b['title']}" loading="lazy">
       <p class="n">{b['n']}</p>
       <h2>{b['title']}</h2>
       <p class="sub">{b['subtitle']}</p>
@@ -194,6 +196,8 @@ header .tag{{font-style:italic;color:var(--muted);font-size:clamp(19px,2.4vw,23p
 .lead p{{margin:.6rem 0}}
 .book{{background:var(--c);color:#fff;padding:56px 0}}
 .book-grid{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:start}}
+.cover{{float:right;width:150px;height:auto;margin:4px 0 18px 26px;border-radius:2px;
+  box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35)}}
 .n{{margin:0;font-style:italic;opacity:.85}}
 .book h2{{font-weight:400;font-size:clamp(38px,5.4vw,52px);line-height:1.05;margin:.1rem 0 .2rem}}
 .sub{{margin:0 0 1.2rem;font-style:italic;font-size:22px;opacity:.92}}
@@ -219,7 +223,8 @@ footer.wrap{{border-top:1px solid var(--rule);padding:24px 20px 40px;color:var(-
 footer p{{margin:.3rem 0;max-width:52rem}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme=light]) .book{{background:color-mix(in srgb,var(--c) 70%,#000)}}}}
 :root[data-theme=dark] .book{{background:color-mix(in srgb,var(--c) 70%,#000)}}
-@media (max-width:760px){{.book-grid,.steps{{grid-template-columns:minmax(0,1fr)}}.book{{padding:40px 0}}}}
+@media (max-width:760px){{.book-grid,.steps{{grid-template-columns:minmax(0,1fr)}}.book{{padding:40px 0}}
+  .cover{{width:104px;margin-left:16px}}}}
 </style>
 </head>
 <body>
@@ -264,4 +269,7 @@ if __name__ == "__main__":
     for b in BOOKS:
         book_page(b)
     index_page()
+    (SITE / "covers").mkdir(exist_ok=True)
+    for b in BOOKS:
+        shutil.copy(SITE.parent / "covers" / f"{b['slug']}.jpg", SITE / "covers" / f"{b['slug']}.jpg")
     print("site written to", SITE)

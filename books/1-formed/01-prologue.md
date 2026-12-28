@@ -86,7 +86,7 @@ We will handle that evidence honestly. Men and women differ in some respects onl
 
 The third light is *the wisdom of the ages*: the long memory of the church and the accumulated experience of the human race. The church fathers and the Reformers, poets and philosophers, anthropologists who have studied manhood among the peoples of the earth: they are a great cloud of witnesses, and we are fools if we think we have nothing to learn from people who lived before electricity.
 
-Where these three lights converge — Scripture, nature, and wisdom — we can stand with confidence.
+Where these three lights converge (Scripture, nature, and wisdom), we can stand with confidence.
 
 ## The Shape of the Road
 
@@ -110,7 +110,7 @@ Perhaps your father was a Brute, and the word *man* still makes your shoulders t
 
 Hear this before you go any further: this book is not a ladder for the strong to climb. It is a road for the broken to walk. The Man we will behold is the One who was himself broken — flogged, crowned with thorns, mocked, stripped, pierced — so that men like us could be made whole. He does not wait at the top of the mountain for you to arrive. He comes down to the place where you have fallen and kneels in the dust beside you, the way God once knelt in the dust to form the first man.
 
-And some of you reading this are women. You may have picked up this book because you love a man — a husband, a son, a father, a brother, a friend — and you want to understand him. Or because men have wounded you, and you want to know whether there is such a thing as a good one. You are very welcome here. The companion volume to this book, *Built*, is about you: what it means to be a woman. But I hope that in these pages you will glimpse what the men in your life are made for, what they are fighting against, and what you can call out of them. And I hope you will see that the masculinity God designed is not a threat to you. It was made, in part, *for* you — as your femininity was made, in part, for him. The third book in this series will bring the two together. For now, listen in. You may understand him better by the end than he understands himself.
+And some of you reading this are women. You may have picked up this book because you love a man (a husband, a son, a father, a brother, a friend) and you want to understand him. Or because men have wounded you, and you want to know whether there is such a thing as a good one. You are very welcome here. The companion volume to this book, *Built*, is about you: what it means to be a woman. But I hope that in these pages you will glimpse what the men in your life are made for, what they are fighting against, and what you can call out of them. And I hope you will see that the masculinity God designed is not a threat to you. It was made, in part, *for* you, as your femininity was made, in part, for him. The third book in this series will bring the two together. For now, listen in. You may understand him better by the end than he understands himself.
 
 ## Behold
 
@@ -118,7 +118,7 @@ Let us go back to the courtyard.
 
 The chief priests and the crowd do not see what Pilate is showing them. They see a failed messiah, a beaten troublemaker, a man who did not even defend himself. "Crucify him!" they shout. They do not know that they are looking at the strongest man who ever lived.
 
-Consider what he is doing as he stands there. He is not being overpowered; he is laying his power down. A few hours ago, in another garden, he told the soldiers who came to arrest him, "I am he," and they drew back and fell to the ground (John 18:6). He could have walked away. Instead he said, "If you seek me, let these men go" (John 18:8) — and he stepped forward so that his friends could step back. He is standing in a purple cloak and a crown of thorns because he has chosen to stand there, in the place of others, absorbing in his own body the violence meant for them.
+Consider what he is doing as he stands there. He is not being overpowered; he is laying his power down. A few hours ago, in another garden, he told the soldiers who came to arrest him, "I am he," and they drew back and fell to the ground (John 18:6). He could have walked away. Instead he said, "If you seek me, let these men go" (John 18:8), and he stepped forward so that his friends could step back. He is standing in a purple cloak and a crown of thorns because he has chosen to stand there, in the place of others, absorbing in his own body the violence meant for them.
 
 That is strength. Not the Brute's strength, which takes, but a strength so great it can give everything. And that is goodness. Not the Boy's harmless niceness, which risks nothing, but a goodness so fierce it walks into the jaws of death for the sake of a bride.
 
@@ -137,13 +137,13 @@ Come. Let us begin where God began — in the dust.
 ## For Reflection
 
 1. When did you first ask, consciously or not, "What is a man?" Who or what gave you your first answer?
-2. In which of the two counterfeits — the Brute or the Boy — do you most recognize yourself? Where have you seen each in the men around you?
+2. In which of the two counterfeits, the Brute or the Boy, do you most recognize yourself? Where have you seen each in the men around you?
 3. What wounds or questions do you bring to this book? Name them honestly before God.
 4. What do you think it means that the clearest picture of manhood in history is a man wearing a crown of thorns?
 
 ## A Prayer
 
-*Father, you formed the first man from the dust and breathed into him your own breath, and you know my frame; you remember that I am dust. I come to you with my questions and my confusion, my wounds and my sins. I have been the Brute; I have been the Boy. Forgive me. Open my eyes to behold the Man you sent — your Son, crowned with thorns, who gave himself for his bride. Make me like him. Teach me what I am for. Give me his courage and his tenderness, his strength and his surrender. Form me again with your own hands, and breathe into me again by your Spirit, until I become the man you had in mind when you made me. In the name of Jesus Christ, the true Man, Amen.*
+*Father, you formed the first man from the dust and breathed into him your own breath, and you know my frame; you remember that I am dust. I come to you with my questions and my confusion, my wounds and my sins. I have been the Brute; I have been the Boy. Forgive me. Open my eyes to behold the Man you sent, your Son, crowned with thorns, who gave himself for his bride. Make me like him. Teach me what I am for. Give me his courage and his tenderness, his strength and his surrender. Form me again with your own hands, and breathe into me again by your Spirit, until I become the man you had in mind when you made me. In the name of Jesus Christ, the true Man, Amen.*
 
 [^p-1]: David D. Gilmore, *Manhood in the Making: Cultural Concepts of Masculinity* (Yale University Press, 1990).
 [^p-2]: Daniel A. Cox, "The State of American Friendship: Change, Challenges, and Loss," Survey Center on American Life, American Enterprise Institute, June 2021.

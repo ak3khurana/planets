@@ -14,6 +14,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent  # books/
 BUILD = ROOT / "_build"
 DIST = ROOT / "dist"
 FONTS = BUILD / "fonts"
+sys.path.insert(0, str(BUILD))
+import scripture  # noqa: E402
+import covers  # noqa: E402
 
 BOOKS = {
     "1-formed": {
@@ -150,6 +153,22 @@ section.part > h1 { font-size: 1.7rem; }
 section.part > blockquote + p::first-letter { float: none; font-size: inherit; color: inherit; padding: 0; }
 .colophon { margin-top: 6rem; text-align: center; font-size: .75rem; color: var(--muted); }
 .colophon p { text-align: center; text-indent: 0 !important; }
+/* Index of Scripture */
+section.scripture-index p.index-note { text-align: center; text-indent: 0 !important; font-size: .78rem;
+  font-style: italic; color: var(--muted); margin: -1rem auto 1.4rem; max-width: 26rem; }
+section.scripture-index h2.testament { margin: 2rem 0 1rem; font-size: .86rem; }
+section.scripture-index h3.sbook { font-size: .8rem; font-style: normal; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent); margin: 1rem 0 .3rem; break-after: avoid; }
+.index-cols > h3.sbook:first-child { margin-top: 0; }
+ul.sindex, .sindex ul { list-style: none; padding: 0; margin: 0; font-size: .8rem; line-height: 1.42; }
+ul.sindex li, .sindex li { margin: 0; padding-left: 1.5em; text-indent: -1.5em; break-inside: avoid; }
+ul.sindex .sv, .sindex .sv { font-variant-numeric: lining-nums; margin-right: .4em; }
+ul.sindex .sl, .sindex li a { color: var(--soft); }
+ul.sindex .sl a { color: inherit; border-bottom: 1px dotted var(--rule); }
+span.sref { scroll-margin-top: 30vh; }
+span.sref:target { background: color-mix(in srgb, var(--accent) 20%, transparent); border-radius: 2px;
+  box-shadow: 0 0 0 .14em color-mix(in srgb, var(--accent) 20%, transparent); }
+@media screen and (min-width: 640px) { .index-cols { columns: 2; column-gap: 2rem; } }
 @media (max-width: 600px) { html { font-size: 18px; } main { padding: 2rem 1.1rem 4rem; }
   .titlepage .book-title { font-size: 2.6rem; } p { text-align: left; } }
 @media print {
@@ -167,6 +186,10 @@ section.part > blockquote + p::first-letter { float: none; font-size: inherit; c
   nav#TOC { margin-top: 1.2rem; }
   nav#TOC li { margin: .2rem 0; }
   nav#TOC li.part { margin-top: .8rem; }
+  .index-cols { columns: 2; column-gap: .3in; }
+  ul.sindex { font-size: .74rem; line-height: 1.36; }
+  ul.sindex .sl a { border-bottom: 0; }
+  section.scripture-index h2.testament { break-before: auto; }
 }
 @page { size: 6in 9in; margin: .8in .75in .85in; }
 """
@@ -270,6 +293,28 @@ def fix_outline(pdf_path: pathlib.Path, html: str):
     w.write(str(pdf_path))
 
 
+def citation_pages(pdf_path: pathlib.Path) -> dict:
+    """Page number of every linked citation (span id sr-N), from Chromium's named destinations."""
+    from pypdf import PdfReader
+    r = PdfReader(str(pdf_path))
+    pages = {}
+    for name, dest in r.named_destinations.items():
+        n = str(name).lstrip("/")
+        if n.startswith("sr-"):
+            pages[n] = r.get_destination_page_number(dest) + 1
+    return pages
+
+
+def pandoc_anchors(md_path: pathlib.Path) -> dict:
+    """Heading text -> the id pandoc gives each level-1 section of the combined book."""
+    out = subprocess.run(["pandoc", str(md_path), "-f", "markdown+smart", "--wrap=none", "-t", "html5",
+                          "--section-divs"], check=True, capture_output=True, text=True).stdout
+    anchors = {}
+    for m in re.finditer(r'<section id="([^"]+)" class="level1[^"]*">\s*<h1>(.*?)</h1>', out, re.S):
+        anchors[re.sub(r"<[^>]+>", "", m.group(2)).strip()] = m.group(1)
+    return anchors
+
+
 def build(book_key: str):
     meta = BOOKS[book_key]
     book_dir = ROOT / book_key
@@ -296,9 +341,12 @@ def build(book_key: str):
         m = re.search(r'<section id="([^"]+)" class="level1">\s*<h1>(.*?)</h1>', frag, re.S)
         if m:
             toc_items.append((m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()))
+    labels = {i: scripture.short_label(t) for i, t in toc_items}
+    indexed = [(i, t) for i, t in toc_items if not t.startswith("For Further Reading")]
+    toc_all = toc_items + [("index-of-scripture", "Index of Scripture")]
     toc_html = '<nav id="TOC" role="doc-toc">\n<ul>\n' + "\n".join(
         f'<li{" class=\"part\"" if t.startswith("Part ") else ""}><a href="#{i}">{t}</a></li>'
-        for i, t in toc_items) + "\n</ul>\n</nav>\n"
+        for i, t in toc_all) + "\n</ul>\n</nav>\n"
     body = fragments[0] + "\n" + toc_html + "\n".join(fragments[1:])
     body = re.sub(r'<section id="(f[1-4]0-[^"]*)" class="level1">', r'<section id="\1" class="level1 part">', body)
     def mark_short(m):
@@ -306,31 +354,61 @@ def build(book_key: str):
         cls = ' class="opening-short"' if len(text) < 220 else ""
         return f"{m.group(1)}<p{cls}>{m.group(2)}</p>"
     body = re.sub(r"(</blockquote>\s*)<p>(.*?)</p>", mark_short, body, flags=re.S)
-    html = (TEMPLATE.replace("$pagetitle$", f"{meta['title']} — {meta['subtitle']}")
-            .replace("$fonts$", font_faces(embed=True))
-            .replace("$css$", css + DARK_CSS.replace("ACCENT_DARK", meta["accent_dark"])).replace("$body$", body))
-    html = postprocess_html(html, meta)
+    body, citations = scripture.annotate(body, indexed)
     colophon = ('<div class="colophon"><p>' + meta["series"] + "</p>"
                 "<p>Set in EB Garamond (SIL Open Font License).</p></div>")
-    html = html.replace("</main>", colophon + "\n</main>")
+
+    def page(index_section: str) -> str:
+        html = (TEMPLATE.replace("$pagetitle$", f"{meta['title']} — {meta['subtitle']}")
+                .replace("$fonts$", font_faces(embed=True))
+                .replace("$css$", css + DARK_CSS.replace("ACCENT_DARK", meta["accent_dark"]))
+                .replace("$body$", body + "\n" + index_section))
+        html = postprocess_html(html, meta)
+        return html.replace("</main>", colophon + "\n</main>")
+
+    html = page(scripture.index_html(citations, labels))
     (DIST / f"{meta['slug']}.html").write_text(html, encoding="utf-8")
 
-    # EPUB
+    # EPUB: the same index, with chapter locators linked to pandoc's own heading ids.
+    by_text = pandoc_anchors(md_path)
+    anchors = {i: by_text[t] for i, t in toc_items if t in by_text}
+    md_path.write_text(md + "\n" + scripture.index_markdown(
+        citations, {i: l for i, l in labels.items() if i in anchors}, anchors), encoding="utf-8")
     epub_css = BUILD / f"epub-{meta['slug']}.css"
-    epub_css.write_text(font_faces(embed=False).replace("url(fonts/", "url(../fonts/") + css, encoding="utf-8")
+    epub_css.write_text(font_faces(embed=False).replace("url(fonts/", "url(../fonts/") + css
+                        + "\n.index-cols { columns: auto !important; }\n", encoding="utf-8")
     font_args = []
     for f in sorted(FONTS.glob("*.woff2")):
         font_args += ["--epub-embed-font", str(f)]
     subprocess.run(common + ["-t", "epub3", "--toc", "--toc-depth=1", "--split-level=1",
                              "--css", str(epub_css), *font_args,
+                             "--epub-cover-image", str(covers.make(meta["slug"])),
                              "--metadata", f"title={meta['title']}",
                              "--metadata", f"subtitle={meta['subtitle']}",
                              "--metadata", "lang=en-US",
                              "-o", str(DIST / f"{meta['slug']}.epub")], check=True)
-    # PDF via headless Chromium
-    subprocess.run(["node", str(BUILD / "pdf.js"), str(DIST / f"{meta['slug']}.html"),
-                    str(DIST / f"{meta['slug']}.pdf"), meta["title"]], check=True)
-    fix_outline(DIST / f"{meta['slug']}.pdf", html)
+
+    # PDF via headless Chromium, in two passes. The first links every citation from the
+    # index, so that Chromium records the page of each; the second prints those pages.
+    pdf_path = DIST / f"{meta['slug']}.pdf"
+    print_path = DIST / f"{meta['slug']}.print.html"
+    render = lambda: subprocess.run(["node", str(BUILD / "pdf.js"), str(print_path), str(pdf_path),
+                                     meta["title"]], check=True)
+    print_path.write_text(page(scripture.index_html(citations, labels, placeholder=True)), encoding="utf-8")
+    render()
+    pages = citation_pages(pdf_path)
+    missing = {sid for sid, *_ in citations} - set(pages)
+    if missing:
+        print(f"warning: {len(missing)} citations without a page, e.g. {sorted(missing)[:5]}")
+    print_html = page(scripture.index_html(citations, labels, pages=pages))
+    print_path.write_text(print_html, encoding="utf-8")
+    render()
+    moved = {k: (v, pages[k]) for k, v in citation_pages(pdf_path).items() if pages.get(k) != v}
+    if moved:
+        print(f"warning: {len(moved)} citations changed page between passes, e.g. {list(moved.items())[:5]}")
+    fix_outline(pdf_path, print_html)
+    entries = len({(b, d) for _, b, _, d, _ in citations})
+    print(f"index: {len(citations)} citations, {entries} entries")
     print(f"built {meta['slug']}: html, epub, pdf")
 
 

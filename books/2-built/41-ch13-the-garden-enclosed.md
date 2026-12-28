@@ -163,15 +163,15 @@ He will come. He always does. *I came to my garden, my sister, my bride.*
 
 ## For Reflection
 
-1. What does the interior "garden" of your soul look like right now — well tended, overgrown, parched, or barely planted? Be honest.
+1. What does the interior "garden" of your soul look like right now: well tended, overgrown, parched, or barely planted? Be honest.
 2. Are you more like Martha or Mary? Where does your service come from: rest in the Lord's presence, or anxiety? What would it mean for you to sit before you serve?
-3. Which of the four weeds — fear, comparison, shame, or bitterness — has the deepest roots in your heart? What would it look like to invite the Lord into that part of the garden?
+3. Which of the four weeds (fear, comparison, shame, or bitterness) has the deepest roots in your heart? What would it look like to invite the Lord into that part of the garden?
 4. What season of life are you in? What fruit might God want to grow in you in *this* season, rather than the one you wish you were in?
 5. Which one practice from the rule of life will you plant this week?
 
 ## A Prayer
 
-*Lord Jesus, you are the gardener of my soul. You see the hidden places in me that no one else sees — the springs you placed there, and the weeds that have grown up around them. Forgive me for living on the surface, for serving from anxiety, for letting fear and comparison and shame and bitterness take root. Teach me to sit at your feet before I rise to serve. Guard the gate of my heart, and water it with your Spirit until it becomes a garden fountain, a well of living water. In every season of my life, make me fruitful. And when I open the gate, come in, my Beloved, and make my garden your own. Amen.*
+*Lord Jesus, you are the gardener of my soul. You see the hidden places in me that no one else sees: the springs you placed there, and the weeds that have grown up around them. Forgive me for living on the surface, for serving from anxiety, for letting fear and comparison and shame and bitterness take root. Teach me to sit at your feet before I rise to serve. Guard the gate of my heart, and water it with your Spirit until it becomes a garden fountain, a well of living water. In every season of my life, make me fruitful. And when I open the gate, come in, my Beloved, and make my garden your own. Amen.*
 
 [^c13-1]: The Hebrew *pardes* appears in Song 4:13, Ecclesiastes 2:5, and Nehemiah 2:8. It is a loanword from Old Persian for an enclosed park or garden; through the Greek *paradeisos*, used in the Septuagint for the garden of Eden, it became the English "paradise."
 [^c13-2]: Edith Stein, "Fundamental Principles of Women's Education" (1930), in *Essays on Woman*, trans. Freda Mary Oben, 2nd rev. ed., The Collected Works of Edith Stein 2 (ICS Publications, 1996). The phrases in quotation marks follow Oben's translation; the rest of the passage is paraphrased. The epigraph to this chapter is from the same essay.

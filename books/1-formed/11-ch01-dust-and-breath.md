@@ -126,7 +126,7 @@ Notice that the first work God gave the man beyond tending the garden was *intel
 
 Dominion, then, does not begin with domination. It begins with attention. A man who wants to lead his home, his work, or his church must learn this first lesson of Eden: you cannot rightly govern what you have not first carefully understood.
 
-But as the parade of creatures goes on, something else is happening in the man. With every pair that passes before him — the ram and the ewe, the stag and the doe, the eagle and his mate — a question is forming in his mind that he may not yet be able to put into words. Each of them has another like itself. Each of them has a counterpart. And Genesis tells us, with heartbreaking simplicity, what he discovered when the procession ended: "But for Adam there was not found a helper fit for him" (Gen 2:20).
+But as the parade of creatures goes on, something else is happening in the man. With every pair that passes before him (the ram and the ewe, the stag and the doe, the eagle and his mate), a question is forming in his mind that he may not yet be able to put into words. Each of them has another like itself. Each of them has a counterpart. And Genesis tells us, with heartbreaking simplicity, what he discovered when the procession ended: "But for Adam there was not found a helper fit for him" (Gen 2:20).
 
 ## Not Good
 
@@ -134,7 +134,7 @@ The work of naming ends in a revelation, and the revelation is loneliness.
 
 We are told, in fact, that God knew it before the man did. Even before the animals were brought, God had already spoken the sentence: "It is not good that the man should be alone; I will make him a helper fit for him" (Gen 2:18).
 
-Read that sentence slowly. Through the whole first chapter of Genesis, God has looked at what he made and pronounced it good — good, good, good, and at the end, "very good" (Gen 1:31). Now, for the first time in the Bible, God looks at something in his creation and says it is *not* good. And what is it? It is not sin; there is no sin yet. It is not the absence of God; God is right there, walking with the man in the garden. It is not idleness; the man has work to do. It is that the man is *alone*.
+Read that sentence slowly. Through the whole first chapter of Genesis, God has looked at what he made and pronounced it good: good, good, good, and at the end, "very good" (Gen 1:31). Now, for the first time in the Bible, God looks at something in his creation and says it is *not* good. And what is it? It is not sin; there is no sin yet. It is not the absence of God; God is right there, walking with the man in the garden. It is not idleness; the man has work to do. It is that the man is *alone*.
 
 Here is a truth every man must reckon with: you were not made to be enough by yourself. Even in paradise, with meaningful work and unbroken fellowship with God himself, a man alone was incomplete, because God had made him for communion with others who bear his image.
 
@@ -146,7 +146,7 @@ Second, notice how God gives it. "So the LORD God caused a deep sleep to fall up
 
 Men need to hear this, because so many of us believe that everything good must be seized, built, or won by our own strength. There is a time for building and winning. But at the root of a man's life are gifts he cannot make, only receive: his breath, his place, his work, the word of God, the companionship he longs for, and at last the grace that saves him. A man who cannot receive is not strong; he is merely proud.
 
-The ache many men carry — the sense of being surrounded by people and known by none of them — is not a sign that something is wrong with them as men. It is a sign that they are men. God himself named it "not good." The question is not whether a man will feel it, but what he will do with it.
+The ache many men carry, the sense of being surrounded by people and known by none of them, is not a sign that something is wrong with them as men. It is a sign that they are men. God himself named it "not good." The question is not whether a man will feel it, but what he will do with it.
 
 And here a word must be said to the man who is not married, and may never be. The answer to Adam's solitude in Genesis 2 is the first marriage, God's good and ordinary design for most men. But marriage is not the only answer Scripture gives to a man's aloneness. "God settles the solitary in a home," says the psalm (Ps 68:6). The Lord Jesus never married, and he lived his life in the midst of friends whom he called his brothers. The apostle Paul, single by calling, was surrounded by a family of spiritual sons and daughters. A single man is not a half-man waiting for his life to begin. But he, too, was not made to be alone. He needs brothers, fathers, sons, and sisters in the household of God, and he needs to be given to them as much as they need to be given to him.
 
@@ -164,11 +164,11 @@ You are dust. So kneel. Remember that you will die and that every breath in your
 
 You are breath. So stand up. You bear the image of the King and the breath of the Almighty. Stop believing the voices that told you that you were worthless. The God of heaven bent his face to yours and breathed.
 
-You were placed. So take up your field — whatever desk, workbench, or patch of ground — and work it and keep it, as worship, before the face of God.
+You were placed. So take up your field, whatever desk, workbench, or patch of ground it may be, and work it and keep it, as worship, before the face of God.
 
 You were given a word. So keep it. Learn the Scriptures until they live in you, and do not be silent when someone asks, "Did God actually say...?"
 
-And you were not made to be alone. So stop trying to be enough. Receive the gifts you cannot make. Let God give you brothers, and — if he wills — a wife. Let him do for you in your sleep what you could never do with all your striving.
+And you were not made to be alone. So stop trying to be enough. Receive the gifts you cannot make. Let God give you brothers and, if he wills, a wife. Let him do for you in your sleep what you could never do with all your striving.
 
 Paul would write that "the first man was from the earth, a man of dust" (1 Cor 15:47). He was describing every one of us. But he went on to speak of a second Man, from heaven, who would carry the dust of our humanity through death and out the other side. The God who knelt in the dust of Eden would one day kneel in the dust of a garden called Gethsemane.
 
@@ -180,7 +180,7 @@ But first, the dust would fall. And it would fall in silence.
 2. If Eden was the first sanctuary and Adam its first priest-guardian, how does that change the way you see your own work? What is the "garden" God has placed you in to work and to keep?
 3. God gave the man his word before anything else. How well do you know God's word? What would it take for Scripture to "dwell richly" in you?
 4. What does it mean to you that the first thing God called "not good" was a man's aloneness? Where do you feel that ache, and what have you done with it?
-5. What gifts in your life have come to you the way Adam's greatest gift came — not by your striving, but while you "slept"?
+5. What gifts in your life have come to you the way Adam's greatest gift came: not by your striving, but while you "slept"?
 
 ## A Prayer
 

@@ -8,7 +8,7 @@ The prophet walks into the market with silver in his hand.
 
 It is the eighth century before Christ, in the northern kingdom of Israel, and the land is rich and rotten. Altars to Baal smoke on the hilltops. The rich lie on ivory beds while the poor are sold for a pair of sandals. And somewhere in that kingdom, in a place where human beings can be bought, a woman is standing who once was a prophet's wife.
 
-Her name is Gomer. Years ago the word of the LORD came to a man named Hosea with a command no one could have expected: *Go, take a wife* — knowing that she would be unfaithful to him. He obeyed. She bore children, and then she left him for other lovers, and the lovers used her up, and now she has come to this: a woman for sale.
+Her name is Gomer. Years ago the word of the LORD came to a man named Hosea with a command no one could have expected: *Go, take a wife*, knowing that she would be unfaithful to him. He obeyed. She bore children, and then she left him for other lovers, and the lovers used her up, and now she has come to this: a woman for sale.
 
 And the word of the LORD comes to Hosea again: "Go again, love a woman who is loved by another man and is an adulteress, even as the LORD loves the children of Israel, though they turn to other gods" (Hos 3:1).
 
@@ -26,11 +26,11 @@ Listen to the words God speaks through the prophet about his faithless people:
 
 "And in that day, declares the LORD, you will call me 'My Husband,' and no longer will you call me 'My Baal'" (Hos 2:16).
 
-*My Husband.* Not "my master." Not "my owner." The God of heaven and earth wants to be known by his people the way a faithful husband is known by his wife. And he speaks of his people — every one of them, men and women together — as his bride.
+*My Husband.* Not "my master." Not "my owner." The God of heaven and earth wants to be known by his people the way a faithful husband is known by his wife. And he speaks of his people, every one of them, men and women together, as his bride.
 
 ## A Love Story from Beginning to End
 
-Once you see it in Hosea, you begin to see it everywhere. The Bible, from its first pages to its last, is a love story — and its central image is a wedding.
+Once you see it in Hosea, you begin to see it everywhere. The Bible, from its first pages to its last, is a love story, and its central image is a wedding.
 
 It opens with one. In Eden, God himself brings the woman to the man, and the man breaks into poetry, and the narrator draws the conclusion: "Therefore a man shall leave his father and his mother and hold fast to his wife, and they shall become one flesh" (Gen 2:24). The first human relationship in Scripture is a marriage.
 
@@ -48,7 +48,7 @@ From Genesis to Revelation, from garden to city, the story of God and his people
 
 ## We Are All Feminine Before God
 
-Here is the question this raises — and it is one of the most important questions in this book.
+Here is the question this raises, and it is one of the most important questions in this book.
 
 If the people of God are the Bride, then every believer is part of the Bride. The men of Israel were part of the faithless wife in Hosea. The men of Corinth were part of the virgin Paul longed to present to Christ. Every Christian man who has ever lived is a member of the Bride of the Lamb.
 
@@ -58,7 +58,7 @@ C. S. Lewis explored the question in his novel *That Hideous Strength*. In one s
 
 > "The male you could have escaped, for it exists only on the biological level. But the masculine none of us can escape. What is above and beyond all things is so masculine that we are all feminine in relation to it."[^c04-3]
 
-Lewis is not saying that God is male, or that men are somehow less manly for being Christians. He is saying something about the fundamental relationship between every creature and the Creator. God initiates; we respond. God gives; we receive. God speaks; we listen. God loves first; we love in return. "We love because he first loved us" (1 John 4:19). Before God, every soul — male or female — stands in a posture that Scripture and the long tradition of the church have called *bridal*.
+Lewis is not saying that God is male, or that men are somehow less manly for being Christians. He is saying something about the fundamental relationship between every creature and the Creator. God initiates; we respond. God gives; we receive. God speaks; we listen. God loves first; we love in return. "We love because he first loved us" (1 John 4:19). Before God, every soul, male or female, stands in a posture that Scripture and the long tradition of the church have called *bridal*.
 
 Think about what salvation is. No one saves himself. The gospel is an invitation to receive before it is a summons to achieve. "What do you have that you did not receive?" Paul asks (1 Cor 4:7). Faith brings nothing to the bargain; it simply receives. Grace is poured in from outside. The new life of the Christian is not manufactured but conceived: "born, not of blood nor of the will of the flesh nor of the will of man, but of God" (John 1:13). In this deepest sense the whole church, men and women together, is the receiving, responding, life-bearing Bride.
 
@@ -68,7 +68,7 @@ The companion volume to this book, *Formed*, explores how the man images somethi
 
 The Orthodox theologian Paul Evdokimov devoted a book to this theme. He argued that woman carries a particular charism, a gift meant for the whole church, rooted in receptivity to God and expressed in spiritual motherhood.[^c04-4] Whatever one makes of the details of his argument, he saw something true. A church without the feminine posture of receptivity becomes a machine. A church that has learned to receive becomes a bride.
 
-We must be careful here. Receptivity is not passivity, any more than a bride on her wedding day is passive. Look at the Bride in Revelation: "his Bride has made herself ready; it was granted her to clothe herself with fine linen, bright and pure" (Rev 19:7–8). She is granted the linen — it is a gift. And she clothes herself with it — she acts. John adds that "the fine linen is the righteous deeds of the saints" (Rev 19:8). The bride's readiness is received grace that becomes active love. That is exactly what we saw in Mary in the last chapter: a woman who received the Word with her whole self and then rose and hastened into the hill country.
+We must be careful here. Receptivity is not passivity, any more than a bride on her wedding day is passive. Look at the Bride in Revelation: "his Bride has made herself ready; it was granted her to clothe herself with fine linen, bright and pure" (Rev 19:7–8). She is granted the linen: it is a gift. And she clothes herself with it: she acts. John adds that "the fine linen is the righteous deeds of the saints" (Rev 19:8). The bride's readiness is received grace that becomes active love. That is exactly what we saw in Mary in the last chapter: a woman who received the Word with her whole self and then rose and hastened into the hill country.
 
 Nor does any of this diminish men. A man who learns to receive from God does not become weaker; he becomes stronger, because his strength is no longer his own. Watch Peter on the night before the cross, drawing back his feet as Jesus kneels with the basin: "You shall never wash my feet." And Jesus answers, "If I do not wash you, you have no share with me" (John 13:8). The boldest of the Twelve had to learn the bridal lesson first: let yourself be served, cleansed, and loved, or you cannot belong to him at all.
 
@@ -84,7 +84,7 @@ Scripture consistently names God with masculine language: Father, King, Husband,
 
 And yet the same Scripture, again and again, reaches for *feminine* images to describe the heart of God. It never makes them names or titles; it uses them as comparisons and metaphors, most often with an "as" or a "like." But they are there, and they are breathtaking.
 
-"Can a woman forget her nursing child, that she should have no compassion on the son of her womb? Even these may forget, yet I will not forget you" (Isa 49:15). God compares his faithfulness to the most tenacious love on earth — a nursing mother's — and then says his own love is stronger still.
+"Can a woman forget her nursing child, that she should have no compassion on the son of her womb? Even these may forget, yet I will not forget you" (Isa 49:15). God compares his faithfulness to the most tenacious love on earth, a nursing mother's, and then says his own love is stronger still.
 
 "As one whom his mother comforts, so I will comfort you" (Isa 66:13).
 
@@ -140,13 +140,13 @@ That is how God loves his Bride. Ezekiel's foundling did not wash herself before
 
 So what does the Bride do while she waits?
 
-She makes herself ready. Not by earning the Bridegroom's love — that was settled at the cross — but by receiving it and letting it transform her. She trims her lamp and keeps it burning, like the wise young women in Jesus' parable, so that when the cry goes up at midnight, "Here is the bridegroom! Come out to meet him," she is awake (Matt 25:6). Proverbs says of the woman of valor, "Her lamp does not go out at night" (Prov 31:18). Every soul that waits for Christ is called to keep that kind of light. She clothes herself in the fine linen she has been given: the righteous deeds that grace makes possible. She listens for his voice. She keeps herself for him. She longs for his coming.
+She makes herself ready. Not by earning the Bridegroom's love (that was settled at the cross) but by receiving it and letting it transform her. She trims her lamp and keeps it burning, like the wise young women in Jesus' parable, so that when the cry goes up at midnight, "Here is the bridegroom! Come out to meet him," she is awake (Matt 25:6). Proverbs says of the woman of valor, "Her lamp does not go out at night" (Prov 31:18). Every soul that waits for Christ is called to keep that kind of light. She clothes herself in the fine linen she has been given: the righteous deeds that grace makes possible. She listens for his voice. She keeps herself for him. She longs for his coming.
 
 This is the calling of the whole church. But it is written with special clarity in the life of a woman who knows whose she is. A woman who has heard the Bridegroom's voice carries herself differently. She no longer has to earn her worth from men, from mirrors, or from the marketplace, because she has been bought at a price far greater than fifteen shekels and a measure of barley. She no longer has to grasp for love, because she is loved already. She can give herself freely: to God, to her husband if she has one, to her children, to her friends, to the poor, to the church — because she is not empty. She has been filled.
 
 And one day, at the end of all things, the doors will open and the Bride will come out to meet him, radiant, "prepared as a bride adorned for her husband" (Rev 21:2). Every faithful man and every faithful woman will be part of her. Every tear will be wiped away. And the Bridegroom will receive her as his own.
 
-Until that day, listen. Beneath the noise of a world that tells you your worth is your usefulness, your appearance, or your achievements, there is another voice — the voice of the One who bought you back from the marketplace. It is the voice of the Song of Songs, and it is speaking to you:
+Until that day, listen. Beneath the noise of a world that tells you your worth is your usefulness, your appearance, or your achievements, there is another voice: the voice of the One who bought you back from the marketplace. It is the voice of the Song of Songs, and it is speaking to you:
 
 "Arise, my love, my beautiful one, and come away" (Song 2:10).
 
@@ -154,9 +154,9 @@ Until that day, listen. Beneath the noise of a world that tells you your worth i
 
 1. Hosea's marriage to Gomer was meant to show Israel what God's love is like. What does it reveal to you about how God loves you?
 2. In Lewis's novel, Ransom says that "we are all feminine" in relation to what is above all things. How does it change your view of womanhood to see it as a living picture of every soul's relationship to God?
-3. Which of the feminine images of God in Scripture — the nursing mother, the comforting mother, the hen gathering her chicks, the mother bear — speaks most powerfully to you? Why?
+3. Which of the feminine images of God in Scripture (the nursing mother, the comforting mother, the hen gathering her chicks, the mother bear) speaks most powerfully to you? Why?
 4. If you are single, how might your life be a sign of the Bridegroom's love? If you are married, in what ways have you expected your husband to be what only Christ can be?
-5. The Bride in Revelation "made herself ready." What would it look like for you to make yourself ready for Christ — not to earn his love, but in response to it?
+5. The Bride in Revelation "made herself ready." What would it look like for you to make yourself ready for Christ, not to earn his love, but in response to it?
 
 ## A Prayer
 

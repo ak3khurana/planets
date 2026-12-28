@@ -34,7 +34,7 @@ And in the Gospel of John, those two men meet in a garden.
 
 Set the two scenes side by side and let your eye move slowly from one to the other.
 
-In the first garden, a man was surrounded by every good thing — "every tree that is pleasant to the sight and good for food" (Gen 2:9) — and given a single limit. In the second garden, a man was surrounded by darkness and handed a single cup, filled to the brim with the wrath that sin deserves.
+In the first garden, a man was surrounded by every good thing, "every tree that is pleasant to the sight and good for food" (Gen 2:9), and given a single limit. In the second garden, a man was surrounded by darkness and handed a single cup, filled to the brim with the wrath that sin deserves.
 
 In the first garden, the man said to God, in effect, *Not your will, but mine.* He reached for the fruit his wife held out and took it, and the whole creation groaned. In the second garden, the man said to God, "Not as I will, but as you will," and reached for the cup his Father held out, and the whole creation began to be healed.
 
@@ -42,7 +42,7 @@ In the first garden, when the enemy came, the man stood by and said nothing. The
 
 In the first garden, after the sin, the man hid. "The man and his wife hid themselves from the presence of the LORD God among the trees of the garden" (Gen 3:8). In the second garden, the man came out from among the trees and gave himself up.
 
-In the first garden, when God asked what had happened, the man pointed at the woman. *She gave it to me.* He offered her up to save himself. In the second garden, the man pointed at himself — *I am he* — and offered himself up to save his friends. "If you seek me, let these men go." John, writing decades later, still marvels at it, and adds a comment that is easy to read past: "This was to fulfill the word that he had spoken: 'Of those whom you gave me I have lost not one'" (John 18:9).
+In the first garden, when God asked what had happened, the man pointed at the woman. *She gave it to me.* He offered her up to save himself. In the second garden, the man pointed at himself. *I am he.* He offered himself up to save his friends. "If you seek me, let these men go." John, writing decades later, still marvels at it, and adds a comment that is easy to read past: "This was to fulfill the word that he had spoken: 'Of those whom you gave me I have lost not one'" (John 18:9).
 
 Here is something worth slowing down for. When Jesus spoke that word earlier the same night, praying for his disciples, he used a particular verb. "While I was with them, I kept them in your name... I have *guarded* them, and not one of them has been lost except the son of destruction" (John 17:12). Judas had gone out into the night of his own will; of those who stayed, not one would be lost. The Greek verb is *phylassō*. It is the same verb the ancient Greek translation of the Old Testament, the Bible most of the early church read, used for the charge God gave the first man in Eden, to "work it and *keep* it" (Gen 2:15).[^c03-2] We saw in the first chapter that the Hebrew word behind it, *shamar*, means to guard, to watch, to keep safe, and that many scholars hear in that verse the language of priests guarding a sanctuary.[^c03-3] Adam was given a garden and a bride to guard, and he guarded neither. Jesus was given a band of frightened men to guard, and on the night of his arrest he could say to his Father: *I guarded them. I did not lose one.*
 
@@ -58,7 +58,7 @@ He will not wield the sword. He has come to walk under it. The flaming blade tha
 
 Follow him from the first garden to the cross, and from the cross to the second garden, and you will find that the parallels are not finished.
 
-Genesis tells us how the first woman came to be. "So the LORD God caused a deep sleep to fall upon the man, and while he slept took one of his ribs and closed up its place with flesh" (Gen 2:21). The companion volume to this book, *Built*, lingers over the wonder of what God did next — how he *built* a woman from what he had taken from the man's side. Here we need only notice the pattern: a man falls into a deep sleep; his side is opened; and from his side comes his bride.
+Genesis tells us how the first woman came to be. "So the LORD God caused a deep sleep to fall upon the man, and while he slept took one of his ribs and closed up its place with flesh" (Gen 2:21). The companion volume to this book, *Built*, lingers over the wonder of what God did next: how he *built* a woman from what he had taken from the man's side. Here we need only notice the pattern: a man falls into a deep sleep; his side is opened; and from his side comes his bride.
 
 Now go to Golgotha. Jesus has hung for six hours. He has prayed for the men who crucified him, promised paradise to a thief, given his mother into the care of his friend. He has cried out in the dark. He has said, "It is finished," and "he bowed his head and gave up his spirit" (John 19:30). The soldiers come to break the legs of the crucified men, to hasten their deaths before the Sabbath. Finding Jesus already dead, they do not break his legs. "But one of the soldiers pierced his side with a spear, and at once there came out blood and water" (John 19:34).
 
@@ -130,7 +130,7 @@ If Jesus is merely an example, that sinking feeling is the right one. An example
 
 But the New Testament never presents Jesus as merely an example. It presents him as a *new head* for the human race, and it offers you a place in him. "If anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come" (2 Cor 5:17). Paul does not say "If anyone imitates Christ." He says "in Christ": joined to him, united with him the way a branch is joined to a vine, the way a body is joined to its head. And the union runs both ways. Paul calls it a mystery hidden for ages: "Christ in you, the hope of glory" (Col 1:27). "It is no longer I who live," he says of himself, "but Christ who lives in me" (Gal 2:20).
 
-This is the secret of Christian manhood: it is not a technique to be mastered but a life to be received. You do not become a man by trying very hard to be like Jesus. You become a man by being joined to Jesus, so that his life begins — slowly, painfully, really — to become your life. God's purpose, Paul says, is that those he calls would be "conformed to the image of his Son, in order that he might be the firstborn among many brothers" (Rom 8:29). The second Adam is not a lonely hero standing on a pedestal. He is an elder brother at the head of a great company of men and women being remade in his likeness. When Paul describes the goal of the whole church, men and women together, he uses a striking phrase: that we would all attain "to mature manhood, to the measure of the stature of the fullness of Christ" (Eph 4:13). The Greek speaks of a complete, full-grown man.[^c03-9] The whole people of God is growing up into the stature of the one true Man.
+This is the secret of Christian manhood: it is not a technique to be mastered but a life to be received. You do not become a man by trying very hard to be like Jesus. You become a man by being joined to Jesus, so that his life begins, slowly, painfully, really, to become your life. God's purpose, Paul says, is that those he calls would be "conformed to the image of his Son, in order that he might be the firstborn among many brothers" (Rom 8:29). The second Adam is not a lonely hero standing on a pedestal. He is an elder brother at the head of a great company of men and women being remade in his likeness. When Paul describes the goal of the whole church, men and women together, he uses a striking phrase: that we would all attain "to mature manhood, to the measure of the stature of the fullness of Christ" (Eph 4:13). The Greek speaks of a complete, full-grown man.[^c03-9] The whole people of God is growing up into the stature of the one true Man.
 
 And because this is grace and not achievement, there is hope for every man reading this.
 
@@ -158,9 +158,9 @@ Behold the man. Then go and become, by his grace, what you have beheld.
 
 ## For Reflection
 
-1. Read the two garden scenes — Genesis 3:1–13 and John 18:1–11 — side by side. Which contrast between the first Adam and the second strikes you most, and why?
+1. Read the two garden scenes (Genesis 3:1–13 and John 18:1–11) side by side. Which contrast between the first Adam and the second strikes you most, and why?
 2. "A man is most himself when his side is opened for another." Where in your life is God calling you to give of yourself so that someone else may live and flourish?
-3. Which quality of Christ's manhood — courage, zeal, tenderness, authority, self-control, friendship, prayer, obedience — is most lacking in you? Which comes most naturally?
+3. Which quality of Christ's manhood (courage, zeal, tenderness, authority, self-control, friendship, prayer, obedience) is most lacking in you? Which comes most naturally?
 4. Have you treated Jesus mainly as an example to imitate, or as a head to be united with? What difference would the second make in your daily battles?
 5. Like Peter, is there a failure you have never brought to the charcoal fire? What would it mean to let Jesus restore you there?
 

@@ -18,13 +18,15 @@ The finished editions are in `dist/`:
 - `dist/formed.pdf`, `dist/built.pdf`, `dist/the-profound-mystery.pdf`: print editions, 6 × 9 in, with page-numbered contents and bookmarks.
 - `dist/*.epub`: e-book editions for Apple Books, Kobo, and other EPUB readers.
 
+Each book ends with an Index of Scripture. In the PDF it gives page numbers, and each number is a link to the place where the passage is cited; on the web it gives chapters, each linked to the exact citation, which is highlighted on arrival; in the EPUB it gives chapters, linked to their openings. The e-books and the web edition carry covers drawn from the series emblem, the broken token of the landing page.
+
 ## Layout
 
 - `1-formed/`, `2-built/`, `3-the-profound-mystery/`: the manuscripts, one Markdown file per section, in reading order. Footnotes sit at the end of each file.
 - `_planning/series-bible.md`: the governing document. It sets out the theology, scholarly standards, voice, chapter structure, recurring motifs, and the binding corrections from the fact-check.
 - `_planning/book3-brief.md`, `_planning/qa-brief.md`: the briefs for the Book Three writers and for the editors.
 - `_research/vetted-quotations.md`, `_research/vetted-sources-science.md`: the fact-check registers. Every non-biblical quotation and scientific claim in the books was checked against these.
-- `_build/`: the build scripts.
+- `_build/`: the build scripts. `scripture.py` finds the Scripture references and builds the index (a bare reference such as "(2:11)" always continues the book last named); `covers.py` draws the covers.
 
 ## Build
 

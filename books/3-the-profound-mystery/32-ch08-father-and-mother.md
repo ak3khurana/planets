@@ -18,7 +18,7 @@ He motions for a writing tablet. The room goes still as he presses four words in
 
 And everyone marvels, because the father and the mother have said the same thing. Somehow, perhaps on a tablet like this one, perhaps by the Spirit who had already filled her (1:41), Elizabeth knew what the angel had said. Now her voice and his hand tell one truth. In *Formed* we stood in Isaac's tent and heard a blind father murmur, "The voice is Jacob's voice, but the hands are the hands of Esau" (Gen 27:22): a voice and a pair of hands at odds, a family split by deceit. Here a voice and a hand belong to two people, and they agree.
 
-In that instant Zechariah's mouth is opened, and the first thing out of it is praise. Then, filled with the Holy Spirit, he sings over his son: "And you, child, will be called the prophet of the Most High; for you will go before the Lord to prepare his ways" (1:76). It is a father's blessing, poured out over an infant who cannot yet hold up his head.
+In that instant Zechariah's mouth is opened, and the first thing out of it is praise. Then, filled with the Holy Spirit, he sings over his son: "And you, child, will be called the prophet of the Most High; for you will go before the Lord to prepare his ways" (Luke 1:76). It is a father's blessing, poured out over an infant who cannot yet hold up his head.
 
 The neighbors go home whispering, "What then will this child be?" (1:66). Luke has already told us. The angel had promised that this boy would go out "in the spirit and power of Elijah, to turn the hearts of the fathers to the children" (1:17). The child sent to turn the hearts of fathers was born into a home where a father's heart and a mother's heart had first been turned toward God, and toward each other.
 

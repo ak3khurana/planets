@@ -76,7 +76,7 @@ Consider what her yes cost. She was betrothed, legally bound to Joseph though no
 
 This is courage. It is not the courage of a drawn sword. It is the courage of an opened life: the willingness to let God in, whatever it costs. Women have shown this kind of courage in ten thousand hidden places: carrying a child against every pressure, keeping faith when it would be easier to let go, saying a quiet yes to a calling no one else will ever see. Mary stands at their head.
 
-There is something here, too, about the particular genius of a woman, her remarkable capacity to make room for another: to receive another life within her own body, to welcome, to attend, to shelter. Part Two will explore that capacity more fully. Mary is its supreme example. She made room for God. Every woman who makes room — for a child, for a guest, for a stranger, for a grief, for a calling from God she did not choose — walks in her footsteps.
+There is something here, too, about the particular genius of a woman, her remarkable capacity to make room for another: to receive another life within her own body, to welcome, to attend, to shelter. Part Two will explore that capacity more fully. Mary is its supreme example. She made room for God. Every woman who makes room, for a child, for a guest, for a stranger, for a grief, for a calling from God she did not choose, walks in her footsteps.
 
 ## A Song in Her Mouth
 
@@ -93,7 +93,7 @@ And then Mary sings.
 > | for he who is mighty has done great things for me,
 > | and holy is his name. (Luke 1:46–49)
 
-The song rolls on — through God's mercy "from generation to generation," through his mighty arm scattering the proud, until it reaches its astonishing reversal:
+The song rolls on, through God's mercy "from generation to generation," through his mighty arm scattering the proud, until it reaches its astonishing reversal:
 
 > | he has brought down the mighty from their thrones
 > | and exalted those of humble estate;
@@ -118,7 +118,7 @@ The word translated *pondering* carries the sense of putting things together: la
 
 This is the contemplative heart, one of the treasures of the feminine soul. It is not a matter of temperament; it is a way of holding life: receiving it deeply, carrying it within, letting it ripen in the dark the way a seed does, or a child. Our hurried, distracted age has almost forgotten how. Mary shows the way.
 
-Her pondering was not always peaceful. When she and Joseph brought the infant Jesus to the temple, an old man named Simeon took him in his arms and blessed God, and then turned to Mary with a word she would carry for some thirty years: "and a sword will pierce through your own soul also" (Luke 2:35). When the boy went missing in Jerusalem for three days, she spoke with the raw honesty of every frightened mother: "Son, why have you treated us so? Behold, your father and I have been searching for you in great distress." His answer — "Did you not know that I must be in my Father's house?" — did not comfort her, and Luke says plainly that "they did not understand the saying" (Luke 2:48–50). And yet, in the very next verse, she treasures it. Here is faith that does not yet understand and keeps trusting anyway.
+Her pondering was not always peaceful. When she and Joseph brought the infant Jesus to the temple, an old man named Simeon took him in his arms and blessed God, and then turned to Mary with a word she would carry for some thirty years: "and a sword will pierce through your own soul also" (Luke 2:35). When the boy went missing in Jerusalem for three days, she spoke with the raw honesty of every frightened mother: "Son, why have you treated us so? Behold, your father and I have been searching for you in great distress." His answer, "Did you not know that I must be in my Father's house?" did not comfort her, and Luke says plainly that "they did not understand the saying" (Luke 2:48–50). And yet, in the very next verse, she treasures it. Here is faith that does not yet understand and keeps trusting anyway.
 
 At a wedding in Cana, years later, we see another side of her. The wine has run out, in that culture a real humiliation for the bridegroom's family. Mary notices. That, too, is part of a woman's genius: an eye for the need of persons, for the small catastrophe at the edge of the room. She brings it to her son. "They have no wine." His reply sounds abrupt to us: "Woman, what does this have to do with me? My hour has not yet come" (John 2:3–4). But "Woman" was a respectful form of address in his world; he will use it again in tenderness. And Mary seems to understand him perfectly. She turns to the servants and speaks the last words of hers that the Gospels record:
 
@@ -164,13 +164,13 @@ Mary's yes was not resignation. It was not the shrug of a woman who has stopped 
 
 Notice, too, what her yes was *not*. It was not a yes to everyone. It was a yes to the word of God. Mary did not say "let it be to me" to the expectations of Nazareth or to the opinions of her neighbors, and her surrender gave no one license to use her. If you are a woman who has been told that a godly woman says yes to every demand and every person, hear this clearly: the handmaid of the Lord belongs to the Lord. Her yes to God was the very thing that made her free.
 
-If you are single, see that Mary's first and defining yes was given not to a husband but to God. Your life, too, is first of all a response to him. If you are married, see that even Mary's marriage was held within that larger yes. And if you are a woman whose yes was once taken from you — whose consent was ignored, overridden, or stolen — look again at Nazareth. God did not seize this woman. He sent a messenger to speak with her, he answered her question, and he received her yes. The Lord of heaven and earth treated a young woman's will as something precious. That is how he regards yours.
+If you are single, see that Mary's first and defining yes was given not to a husband but to God. Your life, too, is first of all a response to him. If you are married, see that even Mary's marriage was held within that larger yes. And if you are a woman whose yes was once taken from you, whose consent was ignored, overridden, or stolen, look again at Nazareth. God did not seize this woman. He sent a messenger to speak with her, he answered her question, and he received her yes. The Lord of heaven and earth treated a young woman's will as something precious. That is how he regards yours.
 
 The angel departed, and Mary was alone again — except that she was not alone, and never would be again. No one in Nazareth knew. The greatest event in the history of the world had begun in secret, hidden in a woman's body, in a village that did not matter, because a woman said yes.
 
 Your yes may be hidden, too. No one may ever know what it cost you. But heaven notices. And through the hidden yes of ordinary women, God is still bringing Christ into the world.
 
-So when your annunciation comes — and it will — may you answer as she did.
+So when your annunciation comes, and it will, may you answer as she did.
 
 *Behold the handmaid of the Lord. Be it unto me according to thy word.*
 
@@ -180,7 +180,7 @@ So when your annunciation comes — and it will — may you answer as she did.
 2. What is the difference between *passivity* and *receptivity*? Where in your life is God inviting you to receive rather than to grasp?
 3. Mary's mind was so full of Scripture that her joy overflowed in the language of the Psalms and prophets. What would it take for God's Word to fill your mind like that?
 4. Mary "treasured up all these things, pondering them in her heart." What experiences in your life are you still pondering, waiting for their meaning to unfold?
-5. Which of the women who encountered Jesus — the Samaritan woman, the woman who touched his garment, the woman who wept at his feet, Martha, Mary of Bethany — do you most identify with, and why?
+5. Which of the women who encountered Jesus (the Samaritan woman, the woman who touched his garment, the woman who wept at his feet, Martha, Mary of Bethany) do you most identify with, and why?
 6. What annunciation is God bringing into your life right now? What would it look like to say yes?
 
 ## A Prayer

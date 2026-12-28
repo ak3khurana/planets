@@ -146,7 +146,7 @@ So lift your eyes from the mirror. Gaze upon the beauty of the Lord. Let your fa
 2. Rebekah's beauty was both visible and invisible. Which kind of beauty do you spend more time and energy cultivating? What would it look like to reorder that?
 3. Leah moved from "now my husband will love me" to "this time I will praise the LORD." Where are you still waiting to be chosen by someone other than God?
 4. How would you explain modesty to a young woman as the guarding of a gift rather than a response to shame?
-5. Is there a wound in your sexual history — something done to you or something you have done — that you have never brought into the light of Christ's grace? What would it mean to do so?
+5. Is there a wound in your sexual history, something done to you or something you have done, that you have never brought into the light of Christ's grace? What would it mean to do so?
 
 ## A Prayer
 
