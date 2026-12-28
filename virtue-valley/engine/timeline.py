@@ -326,7 +326,7 @@ def compile_episode(ep, onstage_lookup=None):
                          clip_of(auto["cta2b" if end else "cta1b"]), actors=[other]) + 0.9
         elif seg.type == "TITLE":
             seen_title = True
-            plan.music.append((t, "theme"))
+            plan.music.append((t, "intro"))
             c = clip_of(auto["title"])
             add_line(plan, t + 6.2, "NARRATOR", f"Virtue Valley! Episode {NUM[num].title()}: {title}.", c)
             t = max(t + 13.5, t + 6.2 + c.duration + 2.0)
@@ -422,7 +422,6 @@ def compile_episode(ep, onstage_lookup=None):
                     last = it.speaker
             t += 1.2
         elif seg.type == "OUTRO":
-            plan.music.append((t, "theme"))
             chapters.append((plan.start, "Goodbye!"))
             t += 1.2
             o1 = clip_of(auto["outro1"])
@@ -435,6 +434,8 @@ def compile_episode(ep, onstage_lookup=None):
             bc = clip_of(auto["bye"])
             t = add_line(plan, t, "ALL", "Bye-bye!", bc, actors=list(KIDS)) + 3.5
         plan.end = snap(t + 0.4)
+        if seg.type == "OUTRO":
+            plan.music.append((plan.start, f"outro@{plan.end - plan.start:.3f}"))
         T = plan.end
         plans.append(plan)
 

@@ -9,7 +9,9 @@ Built for kids' attention on a phone-sized tile:
     sticker outline and a burst behind it;
   * one to three chunky 3-D words that complement (not repeat) the video title;
   * the same branding spot every episode (fruit badge + virtue, top-left; logo,
-    bottom-left), and nothing important bottom-right, where YouTube shows the duration.
+    bottom-left), and nothing important bottom-right, where YouTube shows the duration;
+  * a LIKE / SUBSCRIBE / SHARE button column on the right edge, the way kids see the
+    buttons beside a phone video.
 """
 import glob
 import math
@@ -323,6 +325,101 @@ EP = {
 }
 
 
+# ------------------------------------------------------------------ like / subscribe / share rail
+RAIL_X = 1790          # centre of the right-hand button column (1920-wide canvas)
+
+
+def _play(c, r):
+    tri = skia.Path()
+    tri.moveTo(-r * 0.32, -r * 0.42)
+    tri.lineTo(r * 0.5, 0)
+    tri.lineTo(-r * 0.32, r * 0.42)
+    tri.close()
+    c.drawPath(tri, fill("#ffffff"))
+    c.drawPath(tri, stroke("#ffffff", r * 0.14))   # rounds the corners
+
+
+def _share_arrow(c, r):
+    """Curved 'share' arrow (shaft sweeping up-right into a big head)."""
+    k = r / 60.0
+    c.save()
+    c.scale(k, k)
+    shaft = skia.Path()
+    shaft.moveTo(-36, 34)
+    shaft.cubicTo(-34, -6, -8, -16, 16, -16)
+    c.drawPath(shaft, stroke("#ffffff", 17))
+    head = poly([(8, -44), (44, -14), (8, 16)])
+    c.drawPath(head, fill("#ffffff"))
+    c.drawPath(head, stroke("#ffffff", 8))
+    c.restore()
+
+
+def _bell(c, x, y, s):
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    body = skia.Path()
+    body.moveTo(-22, 14)
+    body.cubicTo(-20, -4, -20, -26, 0, -28)
+    body.cubicTo(20, -26, 20, -4, 22, 14)
+    body.close()
+    c.drawCircle(0, 0, 34, fill(INK))
+    c.drawCircle(0, 0, 29, fill("#ffd23f"))
+    c.drawPath(body, fill(INK))
+    c.drawCircle(0, 19, 6, fill(INK))
+    c.drawLine(-26, 15, 26, 15, stroke(INK, 6))
+    c.restore()
+
+
+def _round_button(c, x, y, r, col, icon):
+    c.drawCircle(x + 5, y + 12, r + 9, fill("#000000", alpha=0.35, blur=10))
+    c.drawCircle(x, y, r + 12, fill(INK))
+    c.drawCircle(x, y, r + 6, fill("#ffffff"))
+    c.drawCircle(x, y, r, fill(shader=lin(x, y - r, x, y + r, [mix(col, "#ffffff", 0.3), col, shade(col, -0.25)])))
+    gl = skia.Path()
+    gl.addOval(skia.Rect.MakeLTRB(x - r * 0.62, y - r * 0.86, x + r * 0.62, y - r * 0.3))
+    c.drawPath(gl, fill("#ffffff", alpha=0.28))
+    c.save()
+    c.translate(x, y)
+    icon(c, r)
+    c.restore()
+
+
+def _label(c, text, x, y, size, col):
+    f = font("title", size)
+    tw = f.measureText(text)
+    ph = size * 1.25
+    rr = skia.Path()
+    rr.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - tw / 2 - 20, y - ph / 2, tw + 40, ph), ph / 2, ph / 2))
+    c.save()
+    c.translate(4, 7)
+    c.drawPath(rr, fill("#000000", alpha=0.3, blur=6))
+    c.restore()
+    c.drawPath(rr, fill(INK))
+    inner = skia.Path()
+    inner.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - tw / 2 - 14, y - ph / 2 + 6, tw + 28, ph - 12),
+                                         ph / 2 - 6, ph / 2 - 6))
+    c.drawPath(inner, fill(col))
+    draw_text(c, text, x, y + size * 0.36, f, "#ffffff", "center", outline_color=INK, outline_w=8)
+
+
+def action_rail(c):
+    """LIKE / SUBSCRIBE / SHARE stacked on the right edge, like the buttons beside a phone video.
+
+    Kept above y~960 so YouTube's duration stamp (bottom-right) never covers them."""
+    x = RAIL_X
+    _round_button(c, x, 160, 78, "#2f7cff",
+                  lambda k, r: cards.thumbs_up(k, -2, 6, r / 52, "#ffffff", ink="#1b3f8f"))
+    _label(c, "LIKE", x, 278, 46, "#2f7cff")
+    # subscribe: the biggest, with a bell and sparkles
+    _round_button(c, x, 462, 98, "#ff2626", _play)
+    _bell(c, x + 78, 386, 1.05)
+    sparkles(c, [(x - 108, 375, 26), (x - 96, 540, 18)])
+    _label(c, "SUBSCRIBE", x - 14, 602, 44, "#ff2626")
+    _round_button(c, x, 776, 78, "#1fbf5b", _share_arrow)
+    _label(c, "SHARE", x, 894, 46, "#1fbf5b")
+
+
 def hero_and_props(c, num, accent):
     """Draw the episode's characters and story objects. Returns the hero head position."""
     if num == 1:
@@ -347,8 +444,8 @@ def hero_and_props(c, num, accent):
         emote(c, "exclaim", 790, 200)
         return 600, 380
     if num == 4:
-        mystery(c, 1450, 1060, 1.55)
-        sticker(c, lambda k: (glow(k, 1650, 830, 120, "#ffd36b", 0.9), prop(k, "lantern", 1650, 900, 2.0)), outer=10, inner=6)
+        mystery(c, 1390, 1060, 1.55)
+        sticker(c, lambda k: (glow(k, 1570, 830, 120, "#ffd36b", 0.9), prop(k, "lantern", 1570, 900, 2.0)), outer=10, inner=6)
         sticker(c, lambda k: char(k, "gigi", 600, 1170, 3.35, "surprised", arms=(58, 58),
                                   look=(0.8, -0.1), shock=0.9))
         emote(c, "question", 830, 250)
@@ -361,7 +458,7 @@ def hero_and_props(c, num, accent):
         emote(c, "sweat", 780, 200)
         return 600, 380
     if num == 6:
-        sticker(c, lambda k: prop(k, "balloon", 1500, 1010, 0.82, rot=6), outer=12, inner=7)
+        sticker(c, lambda k: prop(k, "balloon", 1420, 1010, 0.82, rot=6), outer=12, inner=7)
         motion_lines(c, 440, 640, 4, 200, 90)
         sticker(c, lambda k: char(k, "cody", 640, 1150, 2.95, "worried", arms=(150, 40), legs=(28, -24),
                                   rot=-7, look=(0.9, -0.2), shock=0.9))
@@ -386,7 +483,7 @@ def hero_and_props(c, num, accent):
         emote(c, "sweat", 830, 230)
         return 640, 420
     if num == 8:
-        lightning(c, 1530, 470, 1.25)
+        lightning(c, 1490, 480, 1.2)
         sticker(c, lambda k: char(k, "shelly", 620, 1180, 3.35, "scared", arms=(40, 52),
                                   look=(0.6, -0.3), holding="lantern", hold_s=1.25, shock=0.85))
         glow(c, 860, 760, 260, "#ffd36b", 0.55)
@@ -399,17 +496,18 @@ def hero_and_props(c, num, accent):
         emote(c, "heart", 830, 260)
         return 600, 430
     if num == 10:
-        sc = type("S", (), {"blossom": (1420, 760)})()
-        glow(c, 1420, 820, 420, "#fff1a6", 0.55)
+        bx, by = 1330, 820
+        sc = type("S", (), {"blossom": (bx, by - 60)})()
+        glow(c, bx, by, 400, "#fff1a6", 0.55)
         c.save()
-        c.translate(1420, 820)
-        c.scale(2.2, 2.2)
-        c.translate(-1420, -820)
+        c.translate(bx, by)
+        c.scale(2.1, 2.1)
+        c.translate(-bx, -by)
         fxlib.draw_golden_blossom(c, sc, 1.25)
         c.restore()
         for i, col in enumerate(VIRTUE_COLORS):
             a = math.pi * (1.06 + 0.88 * i / 9)
-            fxlib.fruit_shape(c, 1420 + math.cos(a) * 400, 820 + math.sin(a) * 300 + 200, 40, col, True)
+            fxlib.fruit_shape(c, bx + math.cos(a) * 330, by + math.sin(a) * 280 + 200, 40, col, True)
         sticker(c, lambda k: char(k, "bo", 600, 1150, 2.45, "surprised", arms=(60, 60),
                                   look=(0.8, -0.4), shock=0.8))
         return 600, 360
@@ -449,13 +547,16 @@ def thumbnail(path, out_dir):
     # 3. characters + story objects
     hero_and_props(c, num, accent)
     # 4. words
-    big_text(c, cfg["text"], 1390, 300 if num != 6 else 280, accent)
+    tx = {7: 1275}.get(num, 1235)
+    big_text(c, cfg["text"], tx, 290 if num != 6 else 270, accent, maxw=690 if num != 7 else 640, max_size=235)
     # 5. branding (top-left badge, bottom-left logo; bottom-right left clear for the duration stamp)
     badge(c, num, h["VIRTUE"].upper(), accent)
     c.save()
     c.translate(0, 0)
     cards.logo(c, 205, 955, 0.48, 9.0, 0.0, tagline=False)
     c.restore()
+    # 6. like / subscribe / share column on the right edge
+    action_rail(c)
     img = surf.makeImageSnapshot()
     small = skia.Surface(1280, 720)
     sc = small.getCanvas()

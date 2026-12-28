@@ -12,6 +12,7 @@ SR = 48000
 DIALOGUE_RMS = 0.085
 MUSIC_BED = 0.36       # music gain with no speech
 MUSIC_DUCK = 0.13      # music gain under speech
+JINGLE_BED = 1.15      # intro / outro jingle with no speech: up front, a few dB under dialogue
 XFADE = 1.6
 
 AMBIENCE = {("meadow", "day"): "birds", ("virtue_tree", "day"): "birds", ("virtue_tree", "dawn"): "birds",
@@ -92,26 +93,46 @@ def build_audio(plan, out_wav):
             continue
         merged.append((t, cue))
     mus = np.zeros((n, 2), np.float32)
+    bed = np.full(n, MUSIC_BED, np.float32)
+
+    def is_jingle(cue):
+        return cue == "intro" or cue.startswith("outro@")
+
     for i, (t0, cue) in enumerate(merged):
         t1 = merged[i + 1][0] if i + 1 < len(merged) else dur
         if cue == "none":
             continue
         src = music.render_cue(cue)
-        L = int((t1 - t0 + XFADE) * SR)
-        reps = int(np.ceil(L / len(src))) + 1
-        loop = np.concatenate([src] * reps, axis=0)[:L]
-        fi = int(0.6 * SR) if i > 0 else int(0.05 * SR)
-        fo = int(XFADE * SR)
+        nxt_j = i + 1 < len(merged) and is_jingle(merged[i + 1][1])
+        xf = 0.3 if nxt_j else XFADE          # get out of the way quickly for the jingle's first hit
+        L = int((t1 - t0 + xf) * SR)
+        if is_jingle(cue):                    # jingles play once, never loop
+            loop = np.zeros((L, 2), np.float32)
+            m = min(L, len(src))
+            loop[:m] = src[:m]
+            fi = int(0.01 * SR)
+            a, b = int(t0 * SR), min(n, int(t1 * SR))
+            bed[a:b] = JINGLE_BED
+        else:
+            reps = int(np.ceil(L / len(src))) + 1
+            loop = np.concatenate([src] * reps, axis=0)[:L]
+            fi = int(0.6 * SR) if i > 0 else int(0.05 * SR)
+        fo = int(xf * SR)
         env = np.ones(L, np.float32)
         env[:fi] = np.linspace(0, 1, fi)
         env[-fo:] = np.linspace(1, 0, fo)
         _place(mus, loop * env[:, None], t0)
-    # final fade out
-    fo = int(3.0 * SR)
+    # final fade out (short: the outro jingle ends on its own button)
+    fo = int(1.0 * SR)
     mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
     duck = _smooth(speech, 0.06, 0.45)
-    mg = MUSIC_BED - (MUSIC_BED - MUSIC_DUCK) * duck
+    mg = bed - (bed - MUSIC_DUCK) * duck
     mus *= mg[:, None]
+    # soft knee on music peaks (jingle hits) so the global limiter never pulls the dialogue down
+    k = 0.7
+    ab = np.abs(mus)
+    hot = ab > k
+    mus[hot] = np.sign(mus[hot]) * (k + (1 - k) * np.tanh((ab[hot] - k) / (1 - k)))
     # ---------------- sfx
     fxb = np.zeros(n, np.float32)
     for sp in plan.segments:

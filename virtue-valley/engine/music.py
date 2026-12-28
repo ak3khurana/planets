@@ -430,6 +430,215 @@ def compose(cue):
     raise ValueError(cue)
 
 
+# ------------------------------------------------------------------ the Virtue Valley jingle
+# One hand-written hook used as the intro and the outro, so children learn it:
+#   "Vir-tue! (clap) Val-ley! (clap)"  ...  "HEY!"
+# I-V-vi-IV in C, 128 BPM, glockenspiel + whistle lead, ukulele-style strums, bouncy bass, claps.
+G4, A4, B4, C5, D5, E5, F5, G5, A5, B5, C6, D6, E6, G6, A6 = 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86, 88, 91, 93
+VOX_KIDS = ["gigi", "shelly", "ruby", "benny", "cody", "brij"]
+
+
+def _jingle_band(s):
+    s.inst(0, 9, 100, 70, 50)       # glockenspiel lead
+    s.inst(1, 78, 74, 58, 50)       # whistle doubling
+    s.inst(2, 24, 84, 40, 40)       # nylon "ukulele" strums
+    s.inst(3, 33, 100, 64, 20)      # bouncy bass
+    s.inst(4, 61, 96, 64, 50)       # brass stabs
+    s.inst(5, 13, 92, 84, 50)       # xylophone sparkles
+    s.inst(6, 48, 70, 64, 70)       # strings (hits + ring)
+    s.inst(7, 46, 80, 40, 70)       # harp gliss
+    s.inst(9, 0, 100, 64, 30)
+
+
+def _strum(s, beat, c, vel=62, dur=0.3):
+    v = voicing(c, [67, 72, 76], 64, 79)
+    for k, n in enumerate(v):
+        s.note(2, beat + 0.012 * k, dur, n, vel - 4 * k)
+
+
+def _groove(s, b0, b1, chords, full=True):
+    """chords: list of (beat, chord) changes. Drums, bass and strums between b0 and b1."""
+    def chord_at(b):
+        cur = chords[0][1]
+        for cb, c in chords:
+            if cb <= b + 1e-6:
+                cur = c
+        return cur
+    b = b0
+    while b < b1 - 1e-6:
+        c = chord_at(b)
+        beat_in_bar = (b - b0) % 4
+        root = near(c["bass"], 42)
+        # bass: root - octave bounce on eighths
+        s.note(3, b, 0.42, root, 92 if beat_in_bar == 0 else 80)
+        s.note(3, b + 0.5, 0.3, root + 12, 66)
+        # strums on the off-beats, a fuller strum on 1
+        if beat_in_bar == 0:
+            _strum(s, b, c, 66, 0.4)
+        _strum(s, b + 0.5, c, 58 if full else 48, 0.25)
+        # drums
+        if beat_in_bar in (0, 2):
+            s.note(9, b, 0.2, 36, 96 if full else 70)
+        if full and beat_in_bar in (1, 3):
+            s.note(9, b, 0.2, 39, 92)            # clap
+            s.note(9, b, 0.2, 38, 62)            # snare under it
+        if full and beat_in_bar == 2:
+            s.note(9, b + 0.5, 0.2, 36, 72)
+        s.note(9, b, 0.1, 54, 52 if full else 40)            # tambourine
+        s.note(9, b + 0.5, 0.1, 54, 40 if full else 30)
+        for q in (0.25, 0.75):
+            s.note(9, b + q, 0.1, 82, 34)                    # shaker
+        b += 1
+
+
+def _chant(s, b, notes):
+    """'Vir-tue! (clap) Val-ley! (clap)' - one bar from beat b; notes = 4 melody pitches."""
+    for (off, n) in zip((0, 0.5, 2, 2.5), notes):
+        s.note(0, b + off, 0.45, n, 104)
+        s.note(1, b + off, 0.42, n, 84)
+    for off in (1, 3):
+        s.note(9, b + off, 0.2, 39, 112)
+        s.note(9, b + off + 0.02, 0.2, 39, 90)
+    s.vox += [(b - 0.03, "Virtue!"), (b + 1.97, "Valley!")]
+
+
+def _hey(s, b, chord_notes, crash=True):
+    for n in chord_notes:
+        s.note(4, b, 0.9, n, 110)
+        s.note(6, b, 2.5, n, 90)
+    s.note(9, b, 0.4, 36, 120)
+    if crash:
+        s.note(9, b, 2.0, 49, 112)
+    s.vox.append((b - 0.03, "Hey!"))
+
+
+def compose_intro():
+    s = Song(128)
+    s.vox = []
+    _jingle_band(s)
+    C, G, Am, F = chord("C"), chord("G"), chord("Am"), chord("F")
+    spb = 60 / 128
+    # flash: big C hit + harp gliss
+    for n in (48, 55, 60, 64, 67, 72):
+        s.note(4, 0, 1.2, n, 108)
+        s.note(6, 0, 3.0, n, 84)
+    s.note(9, 0, 2, 49, 115)
+    s.note(9, 0, 0.3, 36, 120)
+    for k, n in enumerate([60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84, 86]):
+        s.note(7, 0.02 + k * 0.06, 0.6, n, 70 + k * 2)
+    # logo letters land one by one: a rising xylophone run in sync
+    for k, n in enumerate([G4, A4, C5, D5, E5, G5, A5, C6, D6, E6, G6, A6]):
+        s.note(5, (0.6 + 0.07 * k) / spb, 0.5, n, 84 + k)
+    # drum fill into the groove
+    for k in range(4):
+        s.note(9, 3 + k * 0.25, 0.1, 38, 70 + k * 12)
+    # bar 1-2: chant + answer while the friends pop in
+    _groove(s, 4, 12, [(4, C), (8, G)])
+    _chant(s, 4, [G5, E5, A5, G5])
+    for off, n, d in ((0, G5, 0.5), (0.5, F5, 0.5), (1, E5, 0.5), (1.5, D5, 0.5), (2, B4, 0.9)):
+        s.note(0, 8 + off, d, n, 96)
+        s.note(1, 8 + off, d, n, 76)
+    _hey(s, 11, [55, 59, 62, 67, 71])
+    # badge pops (5.7 s): crash; then a lighter groove under the narrator
+    s.note(9, 12, 2, 49, 100)
+    _groove(s, 12, 24, [(12, Am), (16, F), (20, C)], full=False)
+    for bb, (a, b_, c_) in ((12, (A5, E5, C6)), (16, (A5, F5, C6)), (20, (G5, E5, C6))):
+        for off, n in ((0, a), (0.5, b_), (2, c_), (2.5, a)):
+            s.note(0, bb + off, 0.4, n, 64)
+    # big finish: chant over IV-V, then HEY! on the tonic
+    _groove(s, 24, 28, [(24, F), (26, G)])
+    _chant(s, 24, [A5, F5, B5, D6])
+    for k in range(4):
+        s.note(9, 27 + k * 0.25, 0.1, 38, 76 + k * 12)
+    _hey(s, 28, [48, 60, 64, 67, 72, 76])
+    for n in (C6, E6):
+        s.note(0, 28, 1.5, n, 108)
+        s.note(1, 28, 1.5, n, 88)
+    s.note(9, 32, 0.1, 81, 1)   # keep the ring-out in the render
+    return s
+
+
+def compose_outro(dur):
+    """Goodbye arrangement of the hook. The final HEY! lands 1.5 s before the episode ends."""
+    stab_t = dur - 1.5
+    n_beats = max(16, 4 * round(stab_t / (60 / 128) / 4))
+    s = Song(n_beats * 60 / stab_t)
+    s.vox = []
+    _jingle_band(s)
+    C, G, Am, F = chord("C"), chord("G"), chord("Am"), chord("F")
+    for n in (48, 60, 64, 67):
+        s.note(4, 0, 0.6, n, 96)
+        s.note(6, 0, 2.0, n, 70)
+    s.note(9, 0, 2, 49, 96)
+    loop = [C, G, Am, F]
+    body_end = n_beats - 4
+    changes = [(b, loop[(b // 4) % 4]) for b in range(0, body_end, 4)]
+    _groove(s, 0, body_end, changes, full=False)
+    hook = {0: (G5, E5, A5, G5), 1: (G5, D5, B5, G5), 2: (A5, E5, C6, A5), 3: (A5, F5, C6, A5)}
+    for b in range(0, body_end, 4):
+        for off, n in zip((0, 0.5, 2, 2.5), hook[(b // 4) % 4]):
+            s.note(0, b + off, 0.4, n, 66)
+    _groove(s, body_end, n_beats, [(body_end, F), (body_end + 2, G)])
+    _chant(s, body_end, [A5, F5, B5, D6])
+    for k in range(4):
+        s.note(9, n_beats - 1 + k * 0.25, 0.1, 38, 76 + k * 12)
+    _hey(s, n_beats, [48, 60, 64, 67, 72, 76])
+    for n in (C6, E6):
+        s.note(0, n_beats, 1.5, n, 108)
+        s.note(1, n_beats, 1.5, n, 88)
+    s.note(9, n_beats + 3, 0.1, 81, 1)
+    return s
+
+
+def _vox_word(word, rng):
+    """A small chorus of the kid characters shouting one word, as stereo float32."""
+    import tts
+    reqs = [(word, k, "excited", "shout") for k in VOX_KIDS]
+    clips = tts.synth_many(reqs)
+    target = {"Virtue!": 0.43, "Valley!": 0.43, "Hey!": 0.42}[word]
+    parts = []
+    for cl in clips:
+        a = cl.audio.astype(np.float32)
+        pk = np.abs(a).max() + 1e-9
+        on = np.where(np.abs(a) > 0.06 * pk)[0]
+        if len(on) == 0:
+            continue
+        a = a[max(0, on[0] - int(0.01 * SR)): on[-1] + int(0.03 * SR)]
+        if len(a) / SR > target:
+            try:
+                import pedalboard as pb
+                a = pb.time_stretch(a[None, :], SR, stretch_factor=(len(a) / SR) / target)[0].astype(np.float32)
+            except Exception:
+                a = a[: int(target * SR)]
+        parts.append(a / (np.abs(a).max() + 1e-9))
+    n = max(len(p) for p in parts) + int(0.04 * SR)
+    out = np.zeros((n, 2), np.float32)
+    for i, a in enumerate(parts):
+        off = int(rng.uniform(0, 0.022) * SR)
+        pan = 0.25 + 0.5 * (i / max(1, len(parts) - 1))
+        out[off:off + len(a), 0] += a * (1 - pan) * 1.1
+        out[off:off + len(a), 1] += a * pan * 1.1
+    return out / (np.abs(out).max() + 1e-9)
+
+
+def add_vox(audio, song):
+    rng = np.random.default_rng(7)
+    cache = {}
+    spb = 60 / song.bpm
+    for beat, word in getattr(song, "vox", []):
+        if word not in cache:
+            cache[word] = _vox_word(word, rng)
+        v = cache[word]
+        i0 = int(beat * spb * SR)
+        if i0 >= len(audio):
+            continue
+        i1 = min(len(audio), i0 + len(v))
+        audio[i0:i1] += v[: i1 - i0] * 0.62
+    return audio
+
+
+JINGLES = ("intro", "outro")
+
 CUES = ["theme", "pastoral", "playful", "tension", "sad", "wonder", "triumph", "night", "think", "storm", "warm", "mystery"]
 
 
@@ -439,7 +648,12 @@ def render_cue(cue, force=False):
     npy = os.path.join(CACHE, f"{cue}.npy")
     if os.path.exists(npy) and not force:
         return np.load(npy)
-    song = compose(cue)
+    if cue == "intro":
+        song = compose_intro()
+    elif cue.startswith("outro@"):
+        song = compose_outro(float(cue.split("@")[1]))
+    else:
+        song = compose(cue)
     mid = os.path.join(CACHE, f"{cue}.mid")
     song.save(mid)
     subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.5", "-r", str(SR), "-F", wav, SF2, mid], check=True,
@@ -447,6 +661,9 @@ def render_cue(cue, force=False):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
     a = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).copy()
+    if getattr(song, "vox", None):
+        a = a * (0.12 / (np.sqrt(np.mean(a ** 2)) + 1e-9))
+        a = add_vox(a, song)
     # trim trailing silence (keep reverb tail short) and normalise loudness
     mag = np.abs(a).max(axis=1)
     idx = np.where(mag > 1e-3)[0]

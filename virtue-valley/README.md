@@ -19,13 +19,13 @@ A 10-episode animated series (English, 1080p, ~10½ minutes each) that teaches t
 
 Each episode follows the same structure. The structure is built on learning-science principles, explained in `docs/SERIES_BIBLE.md` and `docs/PARENT_TEACHER_GUIDE.md`:
 
-cold-open hook → **Like & Subscribe** card (two friends tap the buttons with the viewer) → title → the Virtue Tree's "Big Question" → story chapters → **"What would YOU do?"** pause with a countdown → mentor moment → prediction question → resolution → **chant** (said three times, then by the child alone) → **Virtue Fruit** lights up (N/10) → **3-question quiz** → **mission** for the week → **Grown-Ups' Corner** → **"Next time…"** teaser → **Like & Subscribe** card → goodbye.
+cold-open hook → **Like & Subscribe** card (two friends tap the buttons with the viewer) → title with the **"Virtue! Valley! HEY!"** theme jingle → the Virtue Tree's "Big Question" → story chapters → **"What would YOU do?"** pause with a countdown → mentor moment → prediction question → resolution → **chant** (said three times, then by the child alone) → **Virtue Fruit** lights up (N/10) → **3-question quiz** → **mission** for the week → **Grown-Ups' Corner** → **"Next time…"** teaser → **Like & Subscribe** card → goodbye with the outro jingle, timed so its last "HEY!" lands on the final frame.
 
 ## Deliverables (`output/`)
 
 - `Virtue_Valley_EpNN_<Title>.mp4`: H.264 1080p24 with AAC stereo audio at −15 LUFS. Subtitles are burned in. MP4s are not committed to git because of their size.
 - `Virtue_Valley_EpNN_<Title>.en.srt`: a separate English subtitle track for YouTube.
-- `Virtue_Valley_EpNN_thumbnail.jpg` / `.png`: 1280×720 thumbnails.
+- `Virtue_Valley_EpNN_thumbnail.jpg` / `.png`: 1280×720 thumbnails with a Like / Subscribe / Share button column on the right edge (the bottom-right corner stays clear for YouTube's duration stamp).
 - `Virtue_Valley_EpNN_youtube.md`: YouTube title, description with chapters, tags and upload settings.
 - `EPISODE_INDEX.md` and `docs/PARENT_TEACHER_GUIDE.md`.
 
@@ -40,7 +40,7 @@ cold-open hook → **Like & Subscribe** card (two friends tap the buttons with t
   - `cards.py`: title, question, chant, quiz, mission, grown-ups and outro cards, plus subtitles.
   - `tts.py`: [Kokoro-82M](https://github.com/thewh1teagle/kokoro-onnx) neural voices (Apache-2.0, run locally with ONNX). Each character has a blended voice, cartoon pitch and formant shaping, emotion-aware pacing, a studio voice chain, word timings for karaoke subtitles, and a mouth-shape signal for lip-sync.
   - `timeline.py`: turns a script into a frame-accurate timeline.
-  - `music.py`: a procedural orchestral score with 12 cues, rendered by FluidSynth.
+  - `music.py`: a procedural orchestral score with 12 cues, rendered by FluidSynth, plus the intro and outro theme jingles: a 128 BPM I–V–vi–IV pop hook (glockenspiel and whistle lead, nylon-guitar strums, bass, brass stabs, claps and tambourine) with a kids' chorus chanting "Virtue! Valley! HEY!", sung by the show's own character voices. The intro is synced to the title card (a hit on the flash, a xylophone note per logo letter, the chant as the friends pop in), and the outro's tempo is fitted to each episode's goodbye.
   - `sfx.py`: sound effects.
   - `mix.py`: the final mix (dialogue with a light room reverb, ducked music, SFX and ambience) with two-pass loudness normalisation.
 - `tools/`
