@@ -18,13 +18,13 @@ You know your mother and I fought. You probably remember more of it than I'd lik
 
 Your mother and I never learned to fight. We only learned to wound.
 
-I could do an impression of every foreman in the Ohio Valley. I could do your mother, too. One Fourth of July at the company picnic, with the whole crew and their wives there, she asked me in front of everybody how many I'd had. So I did her. The hands on the hips, the voice. *Daniel, where have you been.* Everybody laughed. Your mother smiled like it was nothing and didn't say one word to me the whole way home, and I told myself she couldn't take a joke.
+I could do an impression of every foreman in the Ohio Valley. I could do your mother, too. One Fourth of July at the company picnic, with the whole crew and their wives there, she asked me in front of everybody how many I'd had. So I did her. The hands on the hips, the voice. *Daniel, where have you been.* Everybody laughed. Your mother smiled like it was nothing. She held the potato salad in her lap the whole way home and didn't say one word to me, and I told myself she couldn't take a joke.
 
 It wasn't a joke. It was contempt dressed up as one. I took the woman who was holding our house together and made her small in front of the men I worked with, because she'd asked me a fair question I didn't want to answer. After that she quit asking out loud. She asked with her face, and I answered with my back and went out to the garage. I made her feel stupid for asking where I'd been. I did it for years.
 
 She learned to give it back. She could take the hide off a man in eleven words, and Lord knows I handed her the knife. But I started it, and I want that on the record.
 
-Here's why I'm telling you. You had my mouth, Boss. At seven you could cut your brother down to size in one sentence, and I laughed, because it was mine. I shouldn't have. A quick tongue is a good tool. I'd guess in your work it has saved somebody, telling a doctor he's wrong in time to matter. But it'll come home with you, and at home it'll want to win. You'll be tempted to spend your patience on strangers and your sharp edge on the people who are yours, because you figure they can't leave.
+You had my mouth, Boss. At seven you told your brother, in front of his whole Little League team, that he ran like a mailbox, and I laughed so hard I had to sit down on the cooler, because that mouth was mine. I shouldn't have. A quick tongue is a good tool. I'd guess in your work it has saved somebody, telling a doctor he's wrong in time to matter. But it'll come home with you, and at home it'll want to win. You'll be tempted to spend your patience on strangers and your sharp edge on the people who are yours, because you figure they can't leave.
 
 On the line, most fires I saw started at a loose connection, not a big fault: a little resistance in one spot, heating up every time the load went through, until one night the whole thing let go. Contempt works like that. The eye roll, the sigh, the little impression. None of it looks like much. It heats up every time.
 

@@ -4,13 +4,20 @@
 
 ### The promise that doesn't expire
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Love alters not with his brief hours and weeks,\
+But bears it out even to the edge of doom.*
+
+— William Shakespeare, Sonnet 116
+:::
+
 &nbsp;
 
 ---
 
 # 29. Silent Night
 
-The phone buzzed while Wes was flat on his back in a crawl space under an old house on Harmar Hill, with eighteen inches of clearance and a flashlight in his teeth, cutting out the last run of knob-and-tube wiring that had been carrying current through those joists since roughly the Taft administration. He let it buzz. Since August, Calvin had let him keep it on him for Eli's numbers and nothing else, and his rule about answering it in a crawl space was the same as most of Calvin's rules, which was *no*.
+The phone buzzed while Wes was flat on his back in a crawl space under an old house on Harmar Hill, with eighteen inches of clearance and a flashlight in his teeth, cutting out the last run of knob-and-tube wiring that had been carrying current through those joists since roughly the Taft administration. It wasn't the double chirp of Eli's alarm, so he let it buzz. Calvin allowed the phone on the job for Eli's numbers and nothing else.
 
 At lunch, on the back step of the van, he looked. A Colorado number, and a text: *Wes its Caleb Hartwig. Have you got five minutes tonight. Man to man.*
 
@@ -38,15 +45,15 @@ In the top drawer of Wes's dresser on Second Street there was a bank envelope wi
 
 ---
 
-The studio on Capitol Hill was half in boxes. Hannah had numbered and labeled them the way she labeled everything, in black marker on two sides, so that the stack against the radiator read like a chart. On the second of January she would start nights in the ICU at the regional hospital in Sterling, an hour from the Hartwig place, and live in a one-bedroom apartment she had rented on the strength of eleven photographs Caleb had taken for her, one of which was of the water heater.
+The studio on Capitol Hill was half in boxes. Hannah had numbered and labeled them the way she labeled everything, in black marker on two sides, so that the stack against the radiator read like a chart. On the second of January she would start nights in the ICU in Sterling, an hour from the Hartwig place. She had rented a one-bedroom there on the strength of eleven photographs Caleb took for her, one of them of the water heater.
 
-Caleb was sitting on the floor with the tape gun. He had driven in after chores to help her pack, and he had been quiet for twenty minutes, which with Caleb meant nothing, and then he set the tape gun down, which meant something.
+Caleb had driven in after chores to help her pack. He sat on the floor with the tape gun and was quiet for twenty minutes, which with Caleb meant nothing, and then he set the tape gun down, which meant something.
 
 "I bought a ticket to Columbus," he said. "For the twenty-first. Wes is picking me up." He paused. "I'm going to go see your father. I'm going to ask for his blessing."
 
 She was wrapping a mug in newspaper. She stopped.
 
-For a moment she honestly didn't understand him. Then she did, and something went through her that was hot and fast and old, older than Caleb, older than Denver, so old it had a smell, and the smell was pot roast burning.
+For a moment she didn't understand him. Then she did, and something went through her so old it had a smell, and the smell was pot roast burning.
 
 "He gave up that right."
 
@@ -58,7 +65,7 @@ Caleb didn't flinch. He let a sentence stand before he answered it, the way he l
 
 "*Needs.*" She set the mug down so she wouldn't throw it. "Do you know what I needed? I needed him to come home. I needed him to call on my birthday after I turned thirteen. I needed—"
 
-She stopped, because her voice had done something she didn't allow it to do.
+She stopped. The next thing on the list was something she had never said out loud to anyone, and her voice had already started toward it.
 
 "I know," said Caleb.
 
@@ -74,9 +81,9 @@ She stood there with newsprint on her fingers.
 
 Hannah laughed. She didn't mean to, and it came out wet, and she turned and faced the boxes until it was over.
 
-After he left she packed until two in the morning, because work was what she did with a feeling she didn't want. In the bottom of the box marked *11, PAPERS: school*, under her nursing diploma, she found a blue drugstore diary with a little brass lock. The key had been gone for years. The diary had traveled from Wooster Street to Athens to Denver in one box after another, never opened and never thrown away.
+After he left she packed until two in the morning. In the bottom of the box marked *11, PAPERS: school*, under her nursing diploma, she found a blue drugstore diary with a little brass lock. The key had been gone for years. The diary had traveled from Wooster Street to Athens to Denver in one box after another, never opened and never thrown away.
 
-She held it a while. Then she put it in the box marked *STERLING: KEEP* and opened the notes on her phone, where she still wrote down the date of everything.
+She held it a while. Then she put it in the box marked *STERLING: KEEP* and opened the notes on her phone.
 
 *December 12. Caleb bought a ticket.*
 
@@ -84,7 +91,7 @@ She held it a while. Then she put it in the box marked *STERLING: KEEP* and open
 
 Kessler's Hardware stood on Market Street in Parkersburg, a narrow brick building with a green awning and a bell over the door, where nails still came by the pound out of wooden bins. The wood floor dipped in front of the counter, worn down by ninety years of people standing there explaining what was broken.
 
-Caleb went in first, took off his seed cap, and stood still a moment, looking.
+Caleb went in first and took off his seed cap.
 
 Wes's father was behind the front counter in a green Kessler's vest with a name tag that said *DAN*, reading glasses down his nose, cutting a key for a woman in a church-choir sweatshirt. He blew the brass dust off it and handed it across.
 
@@ -124,9 +131,11 @@ And then he broke.
 
 It didn't happen all at once. He set the reading glasses down on the counter, carefully, the way you set down something you've been told not to drop. He put both hands flat on either side of them. His head went down. Then his shoulders went, and a sound came out of him that Wes had never once heard him make. Wes had heard his father laugh and swear and sing along to Bob Seger with the windows down. He had never heard this.
 
+Wes's hand found the edge of the paint counter and held on. Part of him wanted to go up that aisle, and he could not have said whether it was to hold his father up or to make him stop.
+
 Caleb didn't move. He didn't look away and he didn't reach out. He stood there in his canvas coat and waited, the way Wes imagined he had waited out the hail last summer: because it was weather, and weather passes, and somebody ought to be standing there when it does.
 
-When his father could stand up straight again, he came around the end of the counter, and he and Caleb stood close by the key machine and talked for a long time, low. Wes couldn't hear a word and didn't try. He watched his father take Caleb's right hand in both of his and hold it, not shake it, just hold it, the way the old men at Mount Zion held your hand at the door after a funeral. Then his father looked down the aisle at Wes and lifted his chin, once: the nod a lineman gives from the top of a pole when the job is done and he's coming down.
+When his father could stand up straight again, he came around the counter, and he and Caleb stood by the key machine and talked a long time, low. Wes couldn't hear a word and didn't try. He watched his father take Caleb's right hand in both of his and hold it, not shake it, just hold it, the way the old men at Mount Zion held your hand at the door after a funeral. Then his father looked down the aisle at Wes and lifted his chin, once: the nod a lineman gives from the top of a pole when the job is done and he's coming down.
 
 They crossed back over the river at Belpre with the heater roaring. Caleb didn't say anything until the bridge was behind them.
 
@@ -140,13 +149,13 @@ They crossed back over the river at Belpre with the heater roaring. Caleb didn't
 
 "That's what he said."
 
-Somewhere along Route 7, with Caleb gone quiet against the window, it came to Wes plainly, the way the answer to a wiring problem sometimes came on the drive home. He would go back to Gary. But there was somebody he had to ask before Gary.
+Somewhere along Route 7 it came to Wes plainly, the way the answer to a wiring problem sometimes came on the drive home. He would go back to Gary. But there was somebody he had to ask before Gary.
 
 Somebody who was six, and would be seven in March, and slept with a stuffed dog named Biscuit.
 
 ---
 
-Hannah flew in on the twenty-third, slept fourteen hours in her old room on Wooster Street, and did not ask Caleb what her father had said. She was afraid to know.
+Hannah flew in on the twenty-third, slept fourteen hours in her old room on Wooster Street, and did not ask Caleb what her father had said. Twice she got as far as his name, and asked him something else.
 
 The eleven o'clock service at Fourth Street Methodist was the way it had always been: poinsettias banked on the chancel steps, the Advent wreath with its four candles burned to four different heights and the white Christ candle tall in the middle, the smell of pine and radiator heat and wet wool. Her mother stood in the second row of the altos, where she had stood for twenty-five years. Hannah sat halfway up on the pulpit side with the whole family, Wes on the aisle.
 
@@ -156,7 +165,7 @@ Pastor Ruth Ellison, a small woman with cropped white hair and a voice that reac
 
 Hannah saw him during the Gospel. She had turned to pass Eli a pencil for his bulletin, and her eyes went over the back of the church the way they went over a unit full of monitors, without asking her permission, and stopped.
 
-Back pew. Far end, by the wall. Gray hair cut short. A good wool coat, not new. Alone.
+Back pew. Far end, by the wall. Gray hair cut short. A good wool coat, not new. Sitting forward, the way men sit who have hurt their backs. Alone.
 
 She faced forward. *And she brought forth her firstborn son.* She knew it by heart and didn't hear a word of it.
 
@@ -190,15 +199,15 @@ He started to get up when he saw her. "Hannah. I'll go. I just…"
 
 "Sit down," she said. "You'll fall."
 
-He sat. She sat down beside him, not close. It was the nearest she had been to her father since she was eleven years old. The stone was cold through her dress. Behind them the doors opened and closed, and people came out saying Merry Christmas and went carefully around the two of them on the steps, the way people in a small town go around something they have decided not to see.
+He sat. She sat down beside him, not close. It was the nearest she had been to him since he knelt on the bottom stair at home with his duffel bag and kissed the top of her head. The stone was cold through her dress. Behind them the doors opened and closed, and people came out saying Merry Christmas and went carefully around the two of them on the steps, the way people in a small town go around something they have decided not to see.
 
 "I need to tell you something," she said. "And I need you not to say anything until I'm done."
 
 He nodded.
 
-She looked out at the snow falling through the streetlight, and she told it the way she would give report to the day shift at seven in the morning: in order, with times, leaving nothing out.
+She had kept it eighteen years to spare her mother, then Wes, and then because it was the one part of that afternoon that belonged to nobody but her. She looked out at the snow falling through the streetlight, and she told it the way she would give report to the day shift at seven in the morning: in order, with times, leaving nothing out.
 
-"September fourteenth. A Sunday. A little after one. Mom had a pot roast in. Wes was out back throwing a tennis ball at the garage. I was lying on your bed reading, because the light was better in there. When the phone rang I picked up the extension on your nightstand. I used to do that when you called from storms. I never said anything. I just liked to hear your voice." She stopped. She went on. "I heard you say it. *I'm not coming home. There's someone. Down here.* Then I put the phone back very slowly so it wouldn't click, and I went to my room and wrote it in my diary. And then I went downstairs and turned off the oven."
+"September fourteenth. A Sunday. A little after one. Mom had a pot roast in. Wes was out back throwing a tennis ball at the garage. I was lying on your bed reading, because the light was better in there. When the phone rang I picked up the extension on your nightstand. I used to do that when you called from storms. I never said anything. I just liked to hear your voice." She stopped. She went on. "I heard you say it. *I'm not coming home. There's someone. Down here.* Then I put the phone back very slowly so it wouldn't click, and I went to my room and wrote it in my diary. Then I went downstairs. Mom was on the kitchen floor with the phone in her lap. I turned off the oven. I got her a glass of water."
 
 Snow landed on the backs of her hands and didn't melt right away.
 
@@ -236,7 +245,7 @@ On Christmas Day the house was full. Caleb peeled potatoes at the counter, becau
 
 At twenty past four his mother dried her hands, walked to the front hall and turned on the porch light.
 
-Wes saw her do it from the dining room. She turned it on at dark as a rule, when she drew the front curtains, the way some people wind a clock. It wasn't dark. There was still gray daylight in the street, and the sky over the roofs across Wooster was the color of a nickel.
+Wes saw her do it from the dining room. It was the same switch he had found every night one fall, in his socks, by feel. She turned it on at dark as a rule, when she drew the front curtains, the way some people wind a clock. It wasn't dark. There was still gray daylight in the street, and the sky over the roofs across Wooster was the color of a nickel.
 
 She turned and saw him looking.
 
@@ -246,7 +255,7 @@ She turned and saw him looking.
 
 "It will be." She went back to the kitchen.
 
-Wes went to the front window. A pickup was parked at the corner of Seventh Street with its engine running and its headlights off. It had been there since four. At four twenty-nine it pulled out, came slowly up Wooster and stopped at the curb, and his father got out holding a grocery-store pecan pie under a plastic dome and stood on the sidewalk a moment, looking up at the light.
+Wes went to the front window. A pickup was parked at the corner of Seventh Street, where he had once watched a pair of brake lights go red and disappear, with its engine running and its headlights off. He had first noticed it at four and said nothing. At four twenty-nine it pulled out, came slowly up Wooster and stopped at the curb, and his father got out holding a grocery-store pecan pie under a plastic dome and stood on the sidewalk a moment, looking up at the light.
 
 Then he came up the walk.
 
@@ -296,7 +305,7 @@ Hannah opened the door. Wes was behind her; she hadn't heard him come. They step
 
 "I know what I sent."
 
-"I didn't spend it." She said it flatly, the way she told patients their balance at the front desk. "Not one dime. I put every check in a savings account at the Marietta Savings Bank the day it came. I swore I would never need a man's money again as long as I lived, and I haven't." She glanced at Hannah, briefly. "But I wasn't going to tear it up, either. It wasn't mine. It was theirs." She handed one envelope to Wes and one to Hannah. "Thirty-eight thousand and some, with the interest. Half each. It's from your father."
+"I didn't spend it." She said it flatly, the way she told patients their balance at the front desk. "Not one dime. I put every check in a savings account the day it came. I swore I would never need a man's money again as long as I lived, and I haven't." She glanced at Hannah, briefly. "But I wasn't going to tear it up, either. It wasn't mine. It was theirs." She handed one envelope to Wes and one to Hannah. "Thirty-eight thousand and some, with the interest. Half each." She stopped, and Hannah watched her decide to say the rest. "It's from your father."
 
 Nobody said anything. Their father sat down on the porch swing as if somebody had pushed him. The chains creaked.
 
@@ -322,7 +331,7 @@ At five-thirty their father looked at his watch and stood.
 
 He went down the steps. At the bottom he stopped on the walk and turned and looked up, not at any of them, at the light. Then he went out to his truck.
 
-Their mother went inside. She left the light on. She always did now.
+Their mother went inside. She left the light on.
 
 ---
 
@@ -352,7 +361,7 @@ Eli weighed this against everything else and found it acceptable. "Can Biscuit c
 
 "Biscuit can come."
 
-He asked Gary on the second Saturday in January, in Gary's garage in Belpre, where Gary was rebuilding a lawnmower carburetor under a shop light. Gary listened without looking up. When Wes was done, Gary set the screwdriver down.
+He asked Gary on the second Saturday in January, in the garage in Belpre, over a lawnmower carburetor. Gary listened without looking up. When Wes was done, he set the screwdriver down.
 
 "You ask the boy?"
 
@@ -360,7 +369,7 @@ He asked Gary on the second Saturday in January, in Gary's garage in Belpre, whe
 
 Gary nodded slowly. "That's the right order." He wiped his hands on a red rag for a long time, longer than they needed. "Her mother's going to cry," he said. "Go on in the house and let her."
 
-He asked Leah at the end of January, on her porch, a little before twenty to six. He knew when the light came on; he had watched it from the street for a year. Eli knew too, and was at the front window with Biscuit, where he had once stood watching a stranger on a ladder, his nose pressed flat against the glass, trying very hard not to wave.
+He asked Leah at the end of January, on her porch, a little before twenty to six. He knew to the minute when the light came on. Eli knew too, and was at the front window with Biscuit, where he had once stood watching a stranger on a ladder, his nose pressed flat against the glass, trying very hard not to wave.
 
 The ring had come out of the envelope marked *L*, not a cent of it from the bank. Wes had wanted it paid for with his own Fridays.
 
@@ -382,11 +391,11 @@ They set the date for October, at Fourth Street Methodist. Pastor Ruth listened 
 
 ---
 
-Caleb picked her up in Sterling at a quarter to six on the first day of spring, in the dark, with Rook in the back seat and a thermos of coffee between them, and didn't say where they were going. He didn't have to. She had known since January, when a letter in block capitals told her what her father had said to a man in a hardware store, and that he knew what kind of man it was. She hadn't said a word to Caleb. She had been surprised by how much she wanted to let him surprise her.
+Caleb picked her up in Sterling at a quarter to six on the first day of spring, in the dark, with Rook in the back seat and a thermos of coffee between them, and didn't say where they were going. He didn't have to. She had known since January, when a letter in block capitals told her what her father had said to a man in a hardware store, and what the man had said back. She hadn't said a word to Caleb. She had been surprised by how much she wanted to let him surprise her.
 
-They drove out past Akron in the dark, turned in at the Hartwig place, and walked out into the east pasture with flashlights, frost crunching under their boots, Rook running ahead and circling back. He had shown her the place once in the fall: a low rectangle of grassed-over ridges in the buffalo grass, maybe sixteen feet by twenty, where the walls of a sod house had slumped back into the ground they had been cut from more than a century ago.
+They drove out past Akron and walked into the east pasture of the Hartwig place with flashlights, frost crunching under their boots, Rook running ahead and circling back. He had shown her the place once in the fall: a low rectangle of grassed-over ridges in the buffalo grass, maybe sixteen feet by twenty, where the walls of a sod house had slumped back into the ground they had been cut from more than a century ago.
 
-Caleb stepped inside the outline where the door must have been and turned off his flashlight. So did she. The sky in the east had gone from black to gray to a long seam of rose along the edge of the world. Out on the fence line a meadowlark started up, the first she had heard all year.
+Caleb stepped inside the outline where the door must have been and turned off his flashlight. So did she. The sky in the east had gone from black to gray to a long seam of rose. Out on the fence line a meadowlark started up, the first she had heard all year.
 
 "My great-grandfather brought his wife out here in 1912," Caleb said. "One room. Dirt floor. The first winter the snow came in through the roof. Nobody gave them much of a chance." He looked down at the outline under their feet. "They stayed."
 
@@ -402,7 +411,7 @@ He looked up at her. "I wasn't done."
 
 That night, at the kitchen table in her apartment in Sterling, she took the blue diary out of the box marked *KEEP*. In his January letter her father had asked her for one thing, and she had read that page so many times the fold had gone soft. The brass lock gave to a bobby pin in about four seconds. It had only ever been a lock against a brother.
 
-She didn't read the old pages. She turned past the last entry without looking at it, though she could have recited it, and on the first clean page, in careful cursive, she wrote:
+She didn't read the old pages. She turned past the last entry without looking at it, though she could have recited it, and on the first clean page, in careful cursive, the way she had written at eleven, she wrote:
 
 *March 20. Sunrise, at the sod house. Caleb asked me to marry him. I said yes before he finished.*
 

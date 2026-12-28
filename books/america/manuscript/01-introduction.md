@@ -12,37 +12,43 @@ And in almost every one of those places, in some version or other, they'll say t
 
 It takes about ninety seconds.
 
-Think about everything that will have gone into the day by the time those ninety seconds arrive. The venue was booked fourteen months ago. The photographer was booked eleven months ago, after interviews. There was a tasting for the cake, a tasting for the dinner, a tasting for the late-night tacos. Someone made a spreadsheet of who sits where, and someone else made a second spreadsheet of who must not, under any circumstances, sit near whom. There's a hashtag. There's a drone. There's a Pinterest board with four hundred pins, and a bride who has rewatched her first-dance song so many times that she can no longer hear it. Somewhere a father has quietly written a check that would have bought a used truck, and somewhere a groom has practiced the dance in the kitchen with the lights off.
+Think about everything that goes into the day before those ninety seconds arrive. The venue was booked fourteen months ago. There was a tasting for the cake, a tasting for the dinner, a tasting for the late-night tacos. Someone made a spreadsheet of who must not, under any circumstances, sit near whom. There's a hashtag, a drone, and a bride who has played her first-dance song so many times she can no longer hear it. Somewhere a father has quietly written a check that would have bought a used truck, and somewhere a groom has practiced the dance in the kitchen with the lights off.
 
 All of that, every bit of it, is for the ninety seconds and the party after.
 
-And here is the question that nobody, in all those months, thought to ask the two people standing at the front:
+And here is the question nobody, in all those months, thought to ask the two people at the front:
 
 *Can you keep it?*
 
-Not *do you mean it*. Of course they mean it. People almost always mean it. Nobody stands up in front of their grandmother intending to lie.
+Not *do you mean it*. Of course they mean it. Nobody stands up in front of their grandmother intending to lie.
 
-The question is whether they can. Whether the person making the promise has the strength to carry what the promise weighs. Because every one of those phrases is a weight, and most of them are heavy, and the weight doesn't arrive on the wedding day. It arrives later, without warning, on an ordinary Tuesday, when the photographer has gone home and the drone has been returned and nobody is watching at all.
+But meaning it is a feeling, and a feeling belongs to the day it's felt. Keeping it is a fact, and it will be settled on days nobody can see yet, by a version of you that you haven't met.
+
+So the question is whether they can. Whether the person making the promise has the strength to carry what it weighs. Every phrase in the vow is a weight, and the weight doesn't arrive on the wedding day. It arrives later, without warning, on an ordinary Tuesday, when the photographer has gone home and the drone has been returned and nobody is watching at all.
+
+Some of you know this better than anyone at the wedding. You grew up in a house where those words were said, and meant, and not kept. You know that a child can live for years in the gap between the two.
 
 We spend a year preparing for ninety seconds, and almost no time preparing for the fifty years that follow.
 
-This book is about the fifty years. More exactly, it's about the years *before* the ninety seconds, the years when you're still becoming the person who will one day say those words. Because whether you can keep them will be decided long before you say them.
+This book is about the fifty years. More exactly, it's about the years *before* the ninety seconds, when you're still becoming the person who will one day say those words. Whether you can keep them is being decided now, long before you say them.
 
 ---
 
 ### Marriage finds out
 
-There's an idea, never quite spoken but everywhere believed, that marriage will make you a grown-up. That you'll stand up at the front a boy and sit down a man, walk up the aisle a girl and walk back down a woman. The ring will do it. The vows will do it. The mortgage and the baby will do it.
+There's an idea, never quite spoken but everywhere believed, that marriage will make you a grown-up. That you'll stand up at the front a boy and sit down a man, walk up the aisle a girl and walk back down a woman. The ring will do it, or the mortgage, or the baby.
 
 They won't.
 
 **Marriage doesn't make you a grown-up. It finds out whether you are.**
 
-It finds out the first time the truck breaks down and the account is empty, and you learn whether your husband handles bad news by making a plan or by going quiet for three days. It finds out the first time the baby won't stop crying at two in the morning, and you learn which of you gets up. It finds out the first Christmas at his mother's, and the first time her father is in the hospital, and the first time one of you loses a job, and the first time one of you is tempted by someone else and has to decide, in the privacy of your own head, what kind of person you are.
+It finds out the first time the truck breaks down and the account is empty, and you learn whether your husband handles bad news by making a plan or by going quiet for three days. It finds out at two in the morning when the baby won't stop crying, and you learn which of you gets up. It finds out the first Christmas at his mother's, the first lost job, and the first time one of you is tempted by someone else and has to decide, in the privacy of your own head, what kind of person you are.
 
 None of these is a disaster. They're just ordinary married life. But every one of them is an exam, and marriage doesn't give you the questions in advance. It just hands you the paper.
 
-The good news is that you can prepare for this exam. Not by memorizing answers, because there aren't any. By *becoming* someone. By building, now, in the years when nobody is depending on you yet, the kind of character that holds weight. You can learn to keep small promises before you make the biggest one. You can learn to tell yourself no before anyone else has to live with your yes. You can learn to handle money, anger, desire, disappointment and other people's needs while the stakes are still small enough that your failures hurt mainly you.
+Why does marriage find out what dating never did? Because until then you can manage almost any weakness by managing your exits: you leave the room, the job, the town, the relationship, and the weakness leaves with you, unexamined. A vow closes the exits on purpose. In a room you've promised not to leave, sooner or later, you meet everything you carried in.
+
+The good news is that you can prepare for this exam. Not by memorizing answers, because there aren't any, but by *becoming* someone: building now, while nobody depends on you yet, a character that holds weight. You can learn to keep small promises before you make the biggest one. You can learn to tell yourself no before anyone else has to live with your yes. You can practice on money, anger and desire while your failures still hurt mainly you.
 
 That's what this book is for.
 
@@ -52,31 +58,29 @@ That's what this book is for.
 
 There was a time, not so long ago, when a young American didn't have to invent adulthood alone.
 
-A boy grew up working beside his father in a shop or a field, or apprenticed to a man in a trade who taught him to show up at six and to measure twice, and who would tell him to his face when he was being a fool. A girl grew up in a kitchen full of aunts and a church full of women who had seen every kind of marriage and weren't shy about commenting on yours. When a young man was interested in a young woman, he *called on* her. That was the phrase. He came to her house, sat on her porch or in her parents' front room, and was looked over by her father and her mother and very possibly her grandmother, all of whom knew his family, his job and his habits. Couples "went steady" and everyone knew it. The whole town was a kind of chaperone. It was nosy and slow and sometimes suffocating. But it was also a scaffold: a structure around young people while they were still being built, holding them up, keeping them from falling.
+A boy grew up working beside his father in a shop or a field, or apprenticed to a tradesman who taught him to show up at six and measure twice, and who told him to his face when he was being a fool. A girl grew up in a kitchen full of aunts and a church full of women who had seen every kind of marriage and weren't shy about commenting on yours. A young man who was interested in a young woman *called on* her. He sat in her parents' front room and was looked over by her father, her mother and very possibly her grandmother, all of whom knew his family, his job and his habits. The town was a chaperone: nosy, slow, sometimes suffocating. But it was also a scaffold, standing around young people while they were still being built. A scaffold is meant to come down someday. You take it down when the building can stand.
 
-I don't want to make that world sound better than it was. It had its own cruelties. It could trap a woman in a marriage that was killing her, shame a girl for a pregnancy while excusing the boy, shut people out because of their color or their family's name, and cover up sins behind a lace curtain because the neighbors mattered more than the truth. There's no going back to it, and no honest person should want to go back to all of it.
+I don't want to make that world sound better than it was. It could trap a woman in a marriage that was killing her, shame a girl for a pregnancy while excusing the boy, shut people out for their color or their family's name, and hide sins behind a lace curtain because the neighbors mattered more than the truth. No honest person should want all of it back.
 
-But here's what we did. Instead of repairing the scaffold, we took it down. Piece by piece, over about fifty years, we removed nearly every structure that used to surround young people on the way to marriage, and we put almost nothing in its place.
+But we didn't repair the scaffold, and we didn't wait for the building to stand. Over about fifty years we took down nearly every structure that surrounded young people on the way to marriage, and put almost nothing in its place.
 
-G. K. Chesterton once told a parable about a fence. A reformer comes across a fence standing in the middle of a road for no reason he can see, and says, "I don't see the use of this; let us clear it away." A wiser man answers: then go away and find out why it was put there. When you can tell me what it was for, I may let you take it down.
+G. K. Chesterton told a parable about a fence built across a road. A reformer comes upon it and says, "I don't see the use of this; let us clear it away." The wiser man answers that if he can't see the use of it, he certainly may not clear it away. Go and find out why it was put there. Then come back and tell me, and I may let you take it down.
 
-The old customs around courtship and marriage were fences. The slowness. The involvement of families. Marrying among people who knew you. Keeping sex inside marriage. The expectation that a man would be able to support a household before he asked a woman to share one. We tore most of them down without asking what they were for. Many of them were there for good reasons. They protected women from being used and discarded. They protected children from being born into chaos. They protected young men from drifting through their twenties without anyone requiring anything of them. They kept two people from making the most important decision of their lives in the dark.
+The old customs of courtship were fences: the slowness, the involvement of families, marrying among people who knew you, keeping sex inside marriage, expecting a man to be able to support a household before he asked a woman to share one. We tore most of them down without asking what they were for. They protected women from being used and discarded, and children from being born into chaos. They kept young men from drifting through their twenties with no one requiring anything of them. They kept two people from making the most important decision of their lives in the dark.
 
-What replaced them? Look around.
+What replaced them? An app that trains you to believe someone slightly better is always one swipe away. A hookup culture that promises freedom and delivers, far more often than anyone admits, loneliness. A phone that holds every ex you've ever had. Pornography that teaches boys what women are before any woman has had the chance. A betting app that buzzes a young man at one in the morning. The situationship: all of the intimacy and none of the promises. Moving in together "to see if it works," which often means sliding into a life you never decided on. A vocabulary borrowed from therapy that can name every injury and has very few words for duty. And a career that has become, for many, not a job but a self.
 
-An app that offers you an endless scroll of faces and trains you to believe there is always someone slightly better one swipe away. A culture of hooking up that promises freedom and delivers, far more often than anyone admits, loneliness. A phone that holds every ex you've ever had. Pornography that teaches boys what women are before any woman has had a chance to. A betting app that sends a young man a push notification at one in the morning. A situationship: a relationship with all of the intimacy and none of the promises. Moving in together "to see if it works," which, as we'll see, often means sliding into a life you never actually decided on. A vocabulary borrowed from therapy that can name every injury but has very few words for duty. And a career that, for many young people, has become not just a job but an identity, a self, the thing they are actually married to.
+Listen to that list and you'll hear one offer, made over and over: you can *have* without having to *hold*. It's a sweet offer, and a false one. Nobody can be known who won't stay put long enough to be found.
 
-And we've developed a new theory of marriage to match. Sociologists call it the *capstone* model. Marriage used to be a cornerstone: the thing you laid first, early, and then built your adult life on top of, together. Now it's a capstone: the decorative stone at the top of a finished building, the reward you give yourself once everything else is in place. The degree, the career, the condo, the travel, the "finding yourself." Then, if there's still time, the marriage.
+We built a theory of marriage to match. Sociologists call it the *capstone* model. Marriage used to be a cornerstone, the first stone you laid and built a life on together. Now it's a capstone, set on top of a finished building as a reward: first the degree, the career, the condo and the "finding yourself," then, if there's still time, the marriage. Many people now drift past marriage altogether, not because they weighed it and rejected it, but because they were waiting to feel ready.
 
-The result is what you'd expect. Americans are marrying later than ever. The median age at first marriage is now around thirty for men and the late twenties for women. Many aren't marrying at all, not because they've weighed marriage and rejected it, but because they've drifted past it while waiting to feel ready. And for all our freedom, many surveys suggest young Americans are lonelier and more anxious than the generations before them, and less confident about love and marriage.
-
-This book doesn't argue for marrying as early as possible. It also doesn't argue for waiting until you're finished, because you'll never be finished. It argues for something older than either: **becoming formed**. Becoming, as early as you can, the kind of person who could keep a vow if you made one. Then, when the right person comes along, you'll be ready. And if you're honest, you may find that becoming that person is the best way to recognize the right one when they come.
+This book doesn't argue for marrying as early as possible, or for waiting until you're finished, because you'll never be finished. It argues for something older than either: **becoming formed**. Becoming, as early as you can, the kind of person who could keep a vow if you made one. Readiness isn't a feeling that arrives one morning. It's a shape you grow into, and growing into it is the best way to recognize the right person when they come.
 
 ---
 
 ### What maturity is
 
-The word *maturity* gets thrown around until it means almost nothing, so let me tell you exactly what I mean by it.
+*Maturity* is a word we use loosely, so let me be exact.
 
 **Maturity is the ability to make a promise and keep it when it costs you.**
 
@@ -86,13 +90,17 @@ Now look at the wedding vow again. It's built almost entirely out of costs. *For
 
 So the question this book asks of every reader is simple: *Are you becoming someone who keeps promises when they cost something?*
 
-There are three common counterfeits of maturity. You'll meet all three in this book, and if you're like most of us, you'll recognize a little of yourself in each.
+There are three common counterfeits of maturity. You'll meet all three in this book, and if you're like most of us, you'll recognize a little of yourself in each. From a distance, each looks like a virtue. Up close, each is a fear wearing a costume.
 
-**The Drifter** never quite commits to anything. Not to a job, a city, a church, a plan, a person or even a decision. He (and it is often, though not always, a he) keeps every option open, and so he owns nothing. He's usually likable. He's often funny. He's frequently in his late twenties, living in a room he rents from someone else, working a job he says is temporary, with a girlfriend he says is "not that serious." Life isn't something he steers. It's something that happens to him. The Drifter's motto is *we'll see*.
+**The Drifter** never quite commits to anything: not a job, a city, a person, or even a decision. He (and it is often, though not always, a he) keeps every option open, and so he owns nothing. He's frequently in his late twenties, renting a room from someone else, working a job he calls temporary, with a girlfriend he says is "not that serious." Life isn't something he steers; it happens to him. Under the easy charm is a fear he has never said out loud: that if he ever gave one thing everything he had, he would find out how much that was. The Drifter's motto is *we'll see*.
 
-**The Fortress** has been hurt, or has watched someone she loved get hurt, and has quietly decided never to need anyone. She (and it is often, though not always, a she) is competent at everything. She pays her own bills, fixes her own problems, makes her own plans and keeps an exit open in every relationship. Her independence looks like strength, and in part it is. But it's also a wall, and walls don't only keep danger out. They keep love out too. The Fortress's motto is *I don't need anybody*.
+**The Fortress** has been hurt, or has watched someone she loved get hurt, and has quietly decided never to need anyone. She (and it is often, though not always, a she) is competent at everything. She pays her own bills, fixes her own problems and keeps an exit open in every relationship. Her independence looks like strength, and in part it is. But it's also a wall, and a wall doesn't only keep danger out. It keeps love out too. What it guards is a fear she learned early: that whoever she leans on will one day step aside and let her fall. The Fortress's motto is *I don't need anybody*.
 
-**The Performer** says all the right words. He posts the anniversary photo with the perfect caption. She knows exactly what to say in the counseling session. They can describe love beautifully, at length, and they mean every word while saying it. But when keeping the words costs something (time, comfort, pride, an option given up) the words turn out to have been mostly decoration. The Performer's motto is *it's complicated*.
+**The Performer** says all the right words. He posts the anniversary photo with the perfect caption. She knows exactly what to say in the counseling session. They can describe love beautifully, at length, and they mean every word while saying it. But when keeping the words costs something (time, comfort, pride, an option given up) the words turn out to have been mostly decoration. What the Performer fears is the unlit room: the long stretches of life with no audience, only the next thing that needs doing. The Performer's motto is *it's complicated*.
+
+If you grew up in a house where a vow broke, you may recognize one of these less as a flaw than as the way you got through. The child who stopped expecting anything couldn't be disappointed. The child who needed no one couldn't be left. The child who could charm any room kept the room from noticing the hole in the wall. Those weren't foolish choices. They were a child's best engineering, and they worked. But what kept a child safe in a house where promises broke will quietly break the promises of the adult. You needn't be ashamed of the costume you put on to survive. You just can't get married in it.
+
+And if your childhood was steady and you still see yourself here, don't be surprised. The culture teaches all three for free.
 
 Maturity is none of these. It's the plain, unglamorous ability to say *I will* and then do it, especially on the days when you'd rather not.
 
@@ -102,13 +110,13 @@ Nobody is born with that ability. It's built, one kept promise at a time.
 
 ### Why a conservative book
 
-Some readers will bristle at the word *conservative*. Let me talk to you for a moment, especially if you're one of them.
+Some readers will bristle at the word *conservative*. If you're one of them, stay with me a moment.
 
-To conserve is to keep what's precious. A conservative isn't someone who's against change; he's someone who knows that some things took centuries to build and can be lost in a single generation, and who would like to check what something is for before he throws it away. He's like a man restoring an old house: he keeps the oak floors and the good bones, and rips out the wiring that's going to burn the place down.
+To conserve is to keep what's precious. A conservative isn't against change. He knows that some things took centuries to build and can be lost in a generation, and he'd like to know what a thing is for before he throws it away. He's like a man restoring an old house: he keeps the oak floors and the good bones, and rips out the wiring that's going to burn the place down.
 
-And Americans have something precious to conserve when it comes to marriage. The vow you'll say, if you say it, didn't come out of nowhere. Its words were already being spoken in English in medieval village churches. They were set down in the Book of Common Prayer in 1549, carried across the Atlantic in sea chests, and spoken in the parish churches of colonial Virginia, in log cabins on the frontier, in sod houses on the prairie and in country chapels from Appalachia to the Rockies. The Puritans of New England, who wanted nothing to do with the prayer book, still understood marriage as a *covenant*: not a deal between two individuals that either could cancel, but a binding promise before God and the community. And when emancipation came, after generations in which enslaved men and women had been denied the right to marry legally at all, freed people went in great numbers to have their marriages recognized and written down, because they knew exactly what had been withheld from them.
+Americans have something precious to conserve here. The vow didn't come out of nowhere. Its words were already being spoken in English in medieval village churches. They were set down in the Book of Common Prayer in 1549, carried across the Atlantic in sea chests, and spoken in log cabins on the frontier, in sod houses on the prairie and in country chapels from Appalachia to the Rockies. The Puritans of New England, who wanted nothing to do with the prayer book, still understood marriage as a *covenant*: not a deal either party could cancel, but a binding promise before God and the community. And when emancipation came, after generations in which enslaved men and women had been denied the right to marry legally at all, freed people went in great numbers to have their marriages recognized and written down, because they knew exactly what had been withheld from them.
 
-That inheritance is worth keeping. So let me tell you plainly what this book believes, so that you can argue with it honestly if you want to.
+That inheritance is worth keeping. So here, plainly, is what this book believes, so that you can argue with it honestly.
 
 **It believes that marriage is a covenant, not a contract.** A contract protects your interests and can be ended when it stops serving them. A covenant gives your life to someone else and holds even when it costs you. A contract says, *I'll do my part if you do yours.* A covenant says, *I'll do my part.*
 
@@ -120,21 +128,21 @@ That inheritance is worth keeping. So let me tell you plainly what this book bel
 
 **It believes that children deserve, wherever possible, a mother and a father who are committed to each other.** And it believes, with equal conviction, that the single mothers and single fathers who hold families together alone are heroes, not failures. Some of the bravest people in this book are single parents.
 
-**It believes that men and women are different and equal**: equal in dignity, different in many of their strengths and temptations, and made to complete rather than compete with each other. A man's strength is for service: to protect, to provide and to be present. A woman's strength should never be shrunk to make a man feel taller. And receiving care is not weakness, for either of them.
+**It believes that men and women are different and equal**: equal in dignity, different in many strengths and temptations, made to complete rather than compete with each other. A man's strength is for service: to protect, to provide and to be present. A woman's strength should never be shrunk to make a man feel taller. And receiving care is not weakness, for either of them.
 
-**It believes that work, money and faith are not side issues.** They sit at the center of a marriage. How you earn, how you spend, how you owe and what you worship will shape your marriage more than any feeling you bring to the altar.
+**It believes that work, money and faith are not side issues.** How you earn, how you spend, how you owe and what you worship will shape your marriage more than any feeling you bring to the altar.
 
-And it believes, just as firmly, that the traditions it defends have been corrupted from more than one direction. It opposes the damage the sexual revolution has done: the hookup culture, the pornography, the cohabitation that slides toward commitment without ever choosing it, the contempt for marriage dressed up as sophistication, and the fatherlessness that left a generation of children waiting by windows for fathers who didn't come home. But it equally opposes the corruptions that have grown up on the conservative side of the street. It opposes the "purity culture" that shamed young people instead of strengthening them. It opposes the men who use the word *headship* as an excuse to dominate rather than a call to serve. It opposes the churches that protected abusers to protect their reputations. It opposes the online voices that teach young men contempt for women and call it masculinity, the costume-drama version of the traditional wife that is more about performance than about love, and the preachers who promise that faith will make you rich.
+And it believes, just as firmly, that the traditions it defends have been corrupted from more than one direction. It opposes the damage the sexual revolution has done: the hookup culture, the pornography, cohabitation that slides toward commitment without ever choosing it, the contempt for marriage dressed up as sophistication, and the fatherlessness that left a generation of children waiting by windows for fathers who didn't come home. It opposes, just as plainly, the corruptions on the conservative side of the street: the "purity culture" that shamed young people instead of strengthening them; the men who use the word *headship* as an excuse to dominate rather than a call to serve; the churches that protected abusers to protect their reputations; the online voices that teach young men contempt for women and call it masculinity; the costume-drama version of the traditional wife, more performance than love; and the preachers who promise that faith will make you rich.
 
-Above all, it states clearly, here at the beginning, a conviction you'll find repeated wherever it matters: **no vow, no church and no family requires anyone to remain in danger.** A vow is broken by the one who breaks faith, not by the one who leaves to survive. If you are in danger at home right now, put this book down and call for help. In the United States, call 911 in an emergency, or the National Domestic Violence Hotline at 1-800-799-7233 (or text START to 88788).
+Above all, it says here at the beginning what it will repeat wherever it matters: **no vow, no church and no family requires anyone to remain in danger.** A vow is broken by the one who breaks faith, not by the one who leaves to survive. If you are in danger at home right now, put this book down and call for help. In the United States, call 911 in an emergency, or the National Domestic Violence Hotline at 1-800-799-7233 (or text START to 88788).
 
 ---
 
 ### Eight phrases
 
-The traditional vow, the one most Americans know whether or not they've ever set foot in a church, comes to us from the Book of Common Prayer. Its words are older than the United States, older than the King James Bible and older than Shakespeare. In the oldest English versions, the couple promised to stay together *till death us depart*, which in the English of the time meant *until death separates us*. Over the centuries the word was smoothed into *do part*. But I like the old version. *Till death us depart.* It's honest about what will finally separate you, and it implies that nothing else will.
+In the oldest English versions of the vow, the couple promised to stay together *till death us depart*, which in the English of the time meant *until death separates us*. Over the centuries the word was smoothed into *do part*. But I like the old version. *Till death us depart.* It's honest about what will finally separate you, and it implies that nothing else will.
 
-The vow ends with a line that almost nobody uses anymore: *and thereto I plight thee my troth*. *Plight* means pledge. *Troth* is an old word, the same word as *truth*, and it means faithfulness: my truth, my loyalty, my word. *I pledge you my word.* That's what the whole vow is. A pledge of your word.
+The vow ends with a line that almost nobody uses anymore: *and thereto I plight thee my troth*. *Plight* means pledge. *Troth* is the same old word as *truth*, and it means faithfulness: my loyalty, my word. *I pledge you my word.* That's what the whole vow is. A pledge of your word.
 
 Between the first word and the last, the vow has eight phrases:
 
@@ -142,9 +150,11 @@ Between the first word and the last, the vow has eight phrases:
 
 Each phrase is a promise about the future, made by a person in the present. And there's only one honest way to make a promise about the future: become, in the present, the kind of person who keeps promises.
 
-So this book takes the eight phrases one at a time and asks, for each one: *What kind of person do I have to become before I can honestly say this?* What does it take to have a self worth giving? To keep your body's promises? To leave your past behind? To be married to the worst version of someone, including yourself? To handle money and work like an adult? To stay when the body fails? To love when you don't feel like it? To promise forever and mean it?
+A thoughtful reader will push back here, and should. *How can anyone promise a lifetime? I'll change. So will the person I marry. Isn't it more honest to promise only what I can see?* It's a fair question, and the answer is the oldest reason there is for a vow. If we never changed, we wouldn't need one. A vow exists because you will change, and so will your moods, your body, your bank account and the offers that come your way. It's how a person who knows all that decides, ahead of time, what will not change. Promising nothing isn't more honest. It's only safer, and only for you.
 
-These aren't questions for your wedding day. By then it's too late to start answering them. They're questions for now.
+So this book takes the eight phrases one at a time and asks of each: *What kind of person do I have to become before I can honestly say this?* What does it take to have a self worth giving? To keep your body's promises? To leave your past behind? To be married to the worst version of someone, including yourself? To handle money and work like an adult? To stay when the body fails? To love when you don't feel like it? To promise forever and mean it?
+
+These aren't questions for your wedding day. They're questions for now.
 
 ---
 
@@ -152,13 +162,13 @@ These aren't questions for your wedding day. By then it's too late to start answ
 
 Each of the eight phrases is a Part of the book, and each Part has the same shape.
 
-**First, a story.** Running through the book is a novel about two people: twins, a brother and a sister, Wes and Hannah Mercer, from the river town of Marietta, Ohio. When they were eleven, their father, a lineman for the power company, went south on a hurricane deployment and never came home. Eighteen years later, Wes is drifting through his late twenties in a rented room outside Columbus, and Hannah is an ICU nurse in Denver who has built her life so that she will never need anyone. Neither of them is ready to make the promise in this book. The story follows them, separately and then together, as they become ready. You won't find anything magical in it, only work, people and time. If you recognize yourself in either of them, good. That's partly why they're there.
+**First, a story.** Running through the book is a novel about twins, a brother and a sister, Wes and Hannah Mercer, from the river town of Marietta, Ohio. When they were eleven, their father, a lineman for the power company, went south on a hurricane deployment and never came home. Eighteen years later, Wes is drifting through his late twenties in a rented room outside Columbus, and Hannah is an ICU nurse in Denver who has built her life so that she will never need anyone. Neither is ready to make the promise in this book. The story follows them, separately and then together, as they become ready. Nothing magical happens to them. They are helped, slowly, by people who show up and keep showing up.
 
-**Second, a teaching chapter** about what that phrase of the vow demands. It draws on American history, on Scripture and on the stubborn, practical wisdom of people who stayed married. Each teaching chapter ends with a few concrete practices you can start this week.
+**Second, a teaching chapter** on what that phrase of the vow demands, drawing on American history, on Scripture and on the stubborn, practical wisdom of people who stayed married. Each ends with a few concrete practices you can start this week.
 
 **Third and fourth, two letters.** One is addressed *To My Son* and the other *To My Daughter*. They're written by Dan Mercer, the father who left. He's fifty-seven now and six years sober, living alone across the river, and one day in September, without any right to, he begins writing to his grown children. He's the last man who ought to be telling anyone how to keep a marriage vow. He broke every phrase of his. That's exactly why he can tell you what each one weighs.
 
-**Fifth, the Rehearsal.** Before a wedding, there's a rehearsal: everyone walks through the ceremony so that nobody trips on the day itself. Each Part ends with a short rehearsal of its own: a few things to practice and a few questions to answer honestly, while it's still practice.
+**Fifth, the Rehearsal.** Before a wedding, everyone walks through the ceremony so that nobody trips on the day itself. Each Part ends with a short rehearsal of its own: a few things to practice and a few questions to answer honestly, while it's still practice.
 
 One request before we begin. **Read the letter that isn't addressed to you.** Sons, read the letters to the daughter. Daughters, read the letters to the son. You'll learn more about the person you might marry from a letter that wasn't meant for you than from a hundred conversations on a first date.
 

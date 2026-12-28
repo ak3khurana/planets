@@ -12,21 +12,21 @@ I didn't say much in that garage. Your mother would tell you that's a first.
 
 I've thought about the boy every day since. I won't ask about Leah; it isn't my business. But a woman who has raised a boy by herself doesn't let just anybody pack his dog.
 
-Now I have to tell you something, and I've gone back and forth all week about whether it's mine to tell. It happened to your mother far more than to me. But the part I'm going to tell you is my part.
+Now I have to tell you something I've gone back and forth all week about telling. It happened to your mother far more than to me. The part I'll tell you is mine.
 
 The year before you and your sister were born, your mother lost a baby. She was about three months along. It started on a Saturday morning in May. The doctor said there was nothing to do but go home and rest and let it happen, and call him if the bleeding got heavy.
 
-So I took her home. I put her on the couch with a blanket. Then I stood in the kitchen for about an hour, listening to her cry in the next room, and I couldn't stand it. There was nothing to fix. There was nothing to climb. A lineman is no good in a room where nothing is broken that he can reach.
+So I took her home. I put her on the couch with a blanket. Then I stood in the kitchen for about an hour, listening to her cry in the next room. Once she said my name. Just *Danny*, not loud. I stood at the sink and acted like I hadn't heard it. There was nothing to fix. There was nothing to climb. A lineman is no good in a room where nothing is broken that he can reach.
 
 Some of the guys from the crew were going up the Muskingum that afternoon after crappie. I called your grandma Pat and asked her to come sit with Di. I told her I had to see a man about a truck. Then I went fishing.
 
 I came home after dark with a sunburn and a stringer of fish. Your mother was asleep. Pat was sitting at the kitchen table with her pocketbook in her lap, waiting for me so she could go home. She didn't say one word. She walked past me and out the door, and I stood there holding those fish.
 
-Your mother never brought it up again, and neither did I. We never named the baby. We never knew if it was a boy or a girl. But she knew the day it was due, and I'd bet my truck she knows it still.
+Your mother never brought it up again, and neither did I. We never named the baby. We never knew if it was a boy or a girl. But she knew the day it was due, and I'd bet my truck she knows it still. I never asked her what it was. I've tried since to count it out on a calendar, and the best I can do is November.
 
 The next summer you two came along, and for a while I was a good dad in the ways that are easy. I could make you laugh and teach you to skip a stone. But I had already learned the trick that ruined me. When something hurt and I couldn't fix it, I found somewhere else to be. A river, a storm, a bar. I left the room a hundred times before I ever left the state. Florida wasn't the first time I went fishing, Bud. It was only the farthest.
 
-Here's what I've learned about *in sickness*, too late to use it. People think it means you'll do something brave when the bad news comes. Mostly it means you'll sit in a chair. You'll sit in waiting rooms that smell like floor wax and burned coffee, and at a kitchen table at three in the morning with a meter in your hand. You won't fix a thing. You'll just be there. Being there turns out to be the job.
+Here's what I've learned about *in sickness*, too late to use it. People think it means doing something brave when the bad news comes. Mostly it means sitting in a chair: in waiting rooms that smell like floor wax and burned coffee, at a kitchen table at three in the morning with a meter in your hand. You won't fix a thing. Being there turns out to be the job.
 
 Think about a ground. A ground doesn't carry the load, and it doesn't make the lights come on. It just stays connected, so that when something goes wrong, the trouble has somewhere safe to go instead of through a man. That's what you were in that hospital. You were the ground.
 

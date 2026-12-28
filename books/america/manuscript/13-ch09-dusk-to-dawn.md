@@ -4,6 +4,12 @@
 
 ### Leaving the past
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Remember ye not the former things, neither consider the things of old. Behold, I will do a new thing.*
+
+— Isaiah 43:18–19
+:::
+
 &nbsp;
 
 ---
@@ -24,7 +30,7 @@ Wes looked up from his sandwich. "Thursday's Thanksgiving."
 
 "Then you've got the morning." Calvin screwed the cup back on. Most conversations with Calvin ended with the sound of a thermos cup turning.
 
-So on Thanksgiving morning Wes woke at 5:44, one minute before his alarm. His body had started doing that in his second week at Briggs, as though it didn't trust him either. Down the hall his sister was asleep, home for the first time in two years. He was standing in the gravel lot behind Mount Zion Baptist at 6:19, breathing steam, when the white van turned in with its ladder rack rattling.
+So on Thanksgiving morning Wes woke at 5:44, one minute before his alarm. His body had started doing that in his second week at Briggs, as though it didn't trust him either. Down the hall his sister was asleep. He was standing in the gravel lot behind Mount Zion Baptist at 6:19, breathing steam, when the white van turned in with its ladder rack rattling.
 
 The fellowship hall smelled like coffee, onions and floor wax. Lorraine Briggs ran the kitchen the way she had run a third-grade classroom for thirty-four years, completely and without raising her voice. She looked Wes over once, from his boots to his hair, handed him an apron and a peeler, and pointed at a fifty-pound sack of potatoes.
 
@@ -40,9 +46,9 @@ He knew the ponytail before he knew anything else. Behind her, holding a single 
 
 Wes was at the sink, elbow-deep in gray water. Leah saw him. There was a moment, about as long as it takes a breaker to trip, when neither of them did anything. Then she gave him the small nod of a woman who has seen your molars, and he nodded back with his wet hands in the air like a surgeon, and she went on into the hall.
 
-A week ago, in the parking lot of Riverside Family Dentistry, she had told him kindly that she didn't date men who still lived with their mothers. He still lived with his mother. There wasn't much more to say about it.
+A week ago, in the parking lot of Riverside Family Dentistry, she had told him kindly that she didn't date men who still lived with their mothers. He still lived with his mother.
 
-Lorraine sent him for the last of the tables. He carried them in two at a time, one under each arm, and every time he came back through the side door the ponytail was somewhere at the edge of the room.
+For the next hour, whatever he carried, the ponytail was somewhere at the edge of the room.
 
 At eleven the doors opened and the town came in.
 
@@ -54,7 +60,7 @@ When he straightened up, Leah was standing at the pie table with a server in her
 
 Around noon the boy in the green coat drifted to the window, where Calvin's van was parked, and stood with his nose flat on the glass and the stuffed dog pressed up beside his face so the dog could see too. "Mom. That truck has a *ladder* on it."
 
-"I see it, bud." Leah put her hands on his shoulders and steered him gently back to the pie table, away from the window and away from the gravy line, and Wes understood that it had nothing to do with the van.
+"I see it, bud." Leah put her hands on his shoulders and steered him gently back to the pie table, away from the window and the gravy line, and Wes understood it had nothing to do with the van.
 
 He knew that move. He had felt his own mother's hands on his shoulders, steering, a hundred times the year he was eleven.
 
@@ -78,7 +84,7 @@ Hannah had worked the last two Thanksgivings on purpose.
 
 Both years she had raised her hand before the charge nurse finished asking, and told her mother it was the schedule. Her mother said, "Mm-hm," in the voice that meant she knew exactly what it was. This year Hannah had traded three nights to get the holiday off, and when Priya asked why, she said she didn't know, which was true.
 
-She slept until eleven, the way night people do, and came down to a kitchen she had not stood in for two years. It was smaller. Home is always smaller. The same linoleum, the same border of geese on the wallpaper, the same teapot clock over the stove. Her mother was basting the turkey with her reading glasses pushed up into her hair.
+She slept until eleven, the way night people do, and came down to a kitchen she had not stood in for two years. It was smaller. The same linoleum, the same border of geese on the wallpaper, the same teapot clock over the stove. Her mother was basting the turkey with her reading glasses pushed up into her hair.
 
 "Your brother's at the Baptist church," Diane said, before Hannah could ask. "Peeling potatoes for Calvin Briggs. Since six."
 
@@ -86,7 +92,7 @@ She slept until eleven, the way night people do, and came down to a kitchen she 
 
 "You have another brother?" Diane shut the oven. "He gets up at quarter to six. Every day. The first week I heard the shower and thought somebody was breaking in."
 
-Hannah typed it into her phone later, in the bathroom, because that was what she did with things she couldn't quite believe. *Thanksgiving. Wes up at 5:45.*
+Hannah typed it into her phone later, in the bathroom, the way she did with things she couldn't quite believe. *Thanksgiving. Wes up at 5:45.*
 
 They came at two. Uncle Rick brought Grandma Pat from the assisted-living place in his Buick, and Aunt Carol came behind them with a green bean casserole and an argument already in progress.
 
@@ -110,11 +116,21 @@ Wes came in at ten past two with a foil plate and the smell of dish soap, and Ha
 
 Color good. Weight down, maybe ten pounds, most of it from his face. Eyes clear; he'd had the eyes of somebody up too late for ten years, and they were gone. His hands were a mess: knuckles split and scabbed, a blood blister going black under one thumbnail, a dozen small cuts in various stages of healing, *consistent with occupation*, as she would have charted it. He hugged her, hard and brief, and said, "Hey, Boss," which nobody had called her out loud in eighteen years, and then looked startled, as if someone else had said it.
 
-They ate at three-thirty at the dining room table with the leaf in, on the good dishes with the thin silver rims that had been a wedding present, which nobody ever mentioned. There were sweet potatoes with marshmallows browned almost black at the edges, the way their mother always made them. Hannah had never once seen her mother eat them.
+They sat down at three-thirty at the dining room table with the leaf in, on the good dishes with the thin silver rims that had been a wedding present, which nobody ever mentioned. There were sweet potatoes with marshmallows browned almost black at the edges, the way their mother always made them. Hannah had never once seen her mother eat them.
 
 At the far end of the table stood the captain's chair, the one with arms.
 
 Nobody had sat in it in eighteen years, and nobody had moved it either. It stood at the end of the table every holiday with its arms out, like a man waiting to be served. Grandma Pat set her purse in it. She had set her purse in it every Thanksgiving and Christmas since Hannah was twelve, and that was what it was for now.
+
+They held hands for the blessing. Rick said it, because Rick always said it, and it went the way he drove, long and with a few wrong turns: the food, the cooks, Gene, who was with the Lord now, the Buckeyes on Saturday. At the far end Grandma Pat and Wes reached for each other across the arms of the empty chair, over the purse, the way you'd reach over a fence.
+
+"And for those who can't be with us today," Rick said.
+
+Carol's hand closed hard on Hannah's. Rick heard it a second too late and said "Amen" fast, and everyone said it with him, louder than they needed to. Their mother kept her head down a moment longer than the rest.
+
+*Can't,* Hannah thought, with her eyes on the silver rim of her plate. *Twelve miles.*
+
+Then Rick carved, badly, as he had every year since the first one, and Carol told him so, which was a mercy.
 
 "And where's your fella, honey?" Carol said, passing the rolls. "The climber?"
 
@@ -122,7 +138,7 @@ Nobody had sat in it in eighteen years, and nobody had moved it either. It stood
 
 She said it the way she set down a plate, flat and final, and the subject was closed.
 
-Hannah didn't know whether she was grateful to her mother or furious with her. She never had. It was possibly the same feeling.
+Hannah didn't know whether she was grateful to her mother or furious with her. It was possibly the same feeling.
 
 She watched her brother through the meal. He stood when Grandma Pat stood. He carried her plate. The game was on in the living room with the sound down, and Wes, who for ten years had watched Thanksgiving football with his phone in his hand as though it were keeping him alive, never looked at the screen once. He was yawning by five. "Nine-thirty, most nights," their mother said. "Out like a light." Rick said, "Nine-thirty? What is he, a farmer?" and Diane said, "He's an electrician," and Hannah heard something in her mother's voice that she had not heard there in a long time, and it took her a moment to recognize it as pride.
 
@@ -202,7 +218,7 @@ A towboat came upriver pushing a long black raft of coal barges. Its searchlight
 
 He sat down on the cold bricks.
 
-Every one of those letters had come from twelve miles away. He had put every one of them in the box without looking, as though not looking could keep the man who wrote them at the far end of the country. He had always thought that was strength. Sitting on the levee in the dark, he wasn't sure anymore what it was.
+Every one of those letters had come from twelve miles away. He had put them all in the box unopened, as though not looking could keep the man who wrote them at the far end of the country. It hadn't kept his father anywhere. It had only kept Wes halfway down the stairs.
 
 On the wall of the old brick building at the top of the landing there were painted lines he'd walked past all his life without reading. He couldn't see them now, but he knew what they said. *1913. 1937.* The years the river came up into the town and stood in the kitchens. The town had marked how high it came, and scraped out the mud, and gone on living underneath the line.
 
@@ -236,7 +252,7 @@ Her mother lifted the roaster out of the water, looked at it and put it back in.
 
 "I know where Parkersburg is," she said.
 
-Hannah waited for more. There had never been any more, on that subject, in this kitchen, and she had asked anyway, the way you press on a bruise to find out whether it still hurts. It did.
+Hannah waited for more. There had never been any more, on that subject, in this kitchen, and she had asked anyway, the way she'd press a thumb into a swollen ankle at work to see how long the dent stayed. It stayed.
 
 They washed and dried. After a while her mother said, without turning around, "I'm sorry about the dog."
 
@@ -252,13 +268,15 @@ She had told her mother about Ryan in November, briefly, the way she'd report a 
 
 She said it gently. That was the worst of it. She said it the way she'd said *bundle up* on every winter morning of Hannah's childhood, as a kindness, a thing a mother tells a daughter so she'll be warm.
 
-Hannah had heard it all her life in its Sunday clothes. *Never let a man be your plan.* She had always thought of it as her mother's. Standing at the counter with the towel in her hands, she heard it for the first time plain, without the bow on it, and she recognized the voice.
+Hannah had heard it all her life in its Sunday clothes. *Never let a man be your plan.* She had always thought of it as her mother's. Tonight she heard it for the first time plain, without the bow on it, and she recognized the voice.
 
 It was hers.
 
-She had been saying it for years. She had said it when she kept her own account and Venmo'd Ryan half the groceries. She had said it when she let Moose go to Seattle without a fight, because fighting for him would have meant admitting there was something in that townhouse she couldn't live without. She had said it so quietly, and for so long, that she'd stopped hearing the accent.
+She had been saying it for years, so quietly she'd stopped hearing the accent. She had said it when she let Moose go to Seattle without a fight, because fighting for him would have meant admitting there was something in that townhouse she couldn't live without.
 
-There was something else in this house that she had never said. She had been carrying it since she was eleven years old. The kitchen was quiet enough to say it now, and her mother was right there.
+There was something else in this house she had never said. She had carried it since she was eleven, into every room she'd lived in, and she had the words in order. *I was on the extension, Mom. I heard him.* The kitchen was quiet enough. Her mother was right there.
+
+But if she said it, her mother would know what else Hannah had heard on that line. Not his voice. Hers: the sound she had made before she found any words. Her mother had spent eighteen years making sure nobody in Marietta ever heard her make it again.
 
 Hannah dried the gravy boat instead, and put it in the cupboard where it had always gone.
 
@@ -316,7 +334,7 @@ She looked at him.
 
 "I'm not asking you out," he said. "I did that. You said no. I heard you." He put the cables behind the seat. "This is a light."
 
-She looked at him for a long moment, the same look she'd given him over the pie table.
+She looked at him, the same look she'd given him over the pie table.
 
 "Your mother," she said, "is watching us."
 
@@ -336,7 +354,7 @@ His mother said nothing down Third Street. At the light on Putnam she finally sp
 
 She was looking straight ahead with her jaw set, and he understood she wasn't saying it for his sake.
 
-That Wednesday another envelope was propped against the napkin holder, *WES* in block capitals. He held it longer than he had held the others and thought about twelve miles. Then he put it in the shoebox with the other two, under the white hard hat, and shut the closet door.
+That Wednesday another envelope was propped against the napkin holder, *WES* in block capitals. He looked at the postmark, which he had never once done. *PARKERSBURG WV.* He held it longer than he had held the others. Then he put it in the shoebox with the other two, under the white hard hat, and shut the closet door.
 
 ---
 
@@ -350,7 +368,7 @@ The old wires came out of the wall in cloth insulation that crumbled when he tou
 
 Halfway through, he felt someone watching him.
 
-In the front window, between the curtain and the frame, there was a boy. Freckles. Hair flat on one side. Nose pressed white against the glass. He was holding the stuffed dog up to the glass beside his face.
+In the front window, between the curtain and the frame, there was a boy. Freckles. Hair flat on one side. Nose pressed white against the glass, and the stuffed dog held up beside his face.
 
 Wes didn't wave. It wasn't his window to wave at. He went back to the wire. When he looked again the boy was still there, and this time he lifted the dog's paw and moved it slowly side to side.
 
@@ -378,7 +396,7 @@ He drank the coffee. It was better than Calvin's, which he would never say in fr
 
 "That's all I'm asking it to be."
 
-She gave him the long, level look of a woman who has been lied to once by a charming man and has made it her business never to be again. He let her look. There was nothing on him to hide except what was true: that he still lived with his mother, that he owed money he hadn't told anybody about, that he wasn't anybody yet. He let her look at all of it.
+She gave him the long, level look of a woman who has been lied to once by a charming man and doesn't intend to be again. He let her look. There was nothing on him to hide except what was true: that he still lived with his mother, that he owed money he hadn't told anybody about, that he wasn't anybody yet. He let her look at all of it.
 
 "You still live with your mother," she said.
 
@@ -394,6 +412,6 @@ At 5:06 that evening his phone buzzed on the bed. It was a photograph: the littl
 
 He read it nine times.
 
-Then he set the phone down, turned off his lamp and went to the window. Below him on Wooster Street his mother's porch light burned in its old fixture, laying its yellow square down the walk. In this house, for as long as he could remember, a light had meant somebody was waiting, and somebody had to remember it.
+Then he set the phone down, turned off his lamp and went to the window. Below him on Wooster Street his mother's porch light burned in its old fixture, laying its yellow square down the walk. In this house a light had always meant somebody was out in the dark, and somebody inside had to remember.
 
-Across town, on Sixth Street, the light he had hung that morning was burning too. Nobody had to remember it. It had come on by itself when the dark came, and it would go off by itself when the dark was over. It was the first light he had ever put up that wasn't waiting for anybody. It was only for the people inside.
+Across town, on Sixth Street, the light he had hung that morning was burning too. Nobody had to remember it. It had come on by itself when the dark came, and it would go off by itself when the dark was over. It was the first light he had ever put up that wasn't waiting for anybody.

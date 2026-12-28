@@ -12,11 +12,13 @@ The second year I called on your birthday, your mother picked up. Before she han
 
 I'd bet you've heard some version of that sentence. I'd bet you've heard it a lot.
 
-I want you to know she earned it. Every word. I was her plan. She built a life on me the way you'd set a house on a foundation, and I was a foundation with a crack running through it that I never told her about.
+I want you to know she earned it. Every word. I was her plan. She built a life on me the way you'd set a house on a foundation. I knew about the crack. I let her build anyway.
 
 Here's my confession. It's not the one you'd guess.
 
-There was a night that last summer when your mother lay next to me in the dark and asked me straight out who the woman was. She asked me more than once. I didn't answer. I lay there and said nothing, and let her lie there not knowing, and in the morning I went to work. I told you last time about the call from the pay phone in Pensacola. I've come to think I'd already made that call, that night in June, without saying a word. The one from Florida only said it out loud. A man who won't answer you is telling you that you aren't worth the truth.
+There was a night that last summer when your mother lay next to me in the dark and asked me straight out who the woman was. She asked me more than once. You kids were asleep, thank God. I didn't answer. I lay there watching the numbers change on the clock radio and let her lie there not knowing, and when it said five I got up and went to work.
+
+I told you last time about the call from the pay phone in Pensacola. I've come to think I'd already made that call, that night in June, without saying a word. The one from Florida only said it out loud. A man who won't answer you is telling you that you aren't worth the truth.
 
 Then she raised you two by herself. I know enough now about what that costs to know I'll never know the half of it. So when she tells you never to let a man be your plan, she isn't being bitter. She's showing you where she got burned, so you won't grab the same wire.
 

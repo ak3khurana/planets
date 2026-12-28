@@ -4,27 +4,31 @@
 
 Next Durga Puja, go to a pandal and look at the goddess's face.
 
-You'll see her ten arms, each one holding a weapon: the trident, the discus, the sword, the bow, the thunderbolt. You'll see the lion beneath her, mid-roar, and the buffalo demon Mahishasura at her feet, half-emerged from the body of the beast, with her spear driven into his chest. The whole scene is war: violence, chaos, the climax of a battle that shook the heavens.
+You'll see her ten arms, each one holding a weapon: the trident, the discus, the sword, the bow, the thunderbolt. You'll see the lion beneath her, mid-roar, and the buffalo demon Mahishasura at her feet, half-emerged from the body of the beast, with her spear driven into his chest. The whole scene is war.
 
 And then look at her face.
 
-It's calm. It's serene, almost gentle. Her eyes are wide and steady. While ten arms fight the greatest battle in the universe, her face is perfectly at peace.
+It's calm, almost gentle. Her eyes are wide and steady. While ten arms fight the greatest battle in the universe, her face is perfectly at peace.
 
 That is Shakti. That's what our tradition says a woman's strength looks like. She isn't a doll on display, and she isn't a soldier straining to prove she can be as hard as any man. She is an immense power held in perfect composure. Our ancestors called the feminine principle *Shakti*, the very energy that makes the universe move. Even Shiva, the saying goes, without Shakti is *shava*, a corpse.
 
-You carry that power, beta. Most of this letter is about how to guard it.
+Notice, too, what she isn't doing. She isn't enduring. The gods had all failed against Mahishasura; they poured their power into her, and she finished him.
+
+We taught you something smaller. The word you heard most in our house was *adjust*. Adjust, your brother needs the room. Adjust, the guests are staying. Your aunts heard it at the door of their in-laws' homes, and some of them adjusted to things no woman should. We called such women *devi*. But look again at the Devi. She isn't bearing anything. Endurance has its place in a marriage. Endurance of cruelty has none.
+
+You carry that power, beta. This letter is about the battles you'll fight with it.
 
 ---
 
 The first battle is for your attention.
 
-Your generation of women has been handed a strange and exhausting double job. You're expected to be a spectator of everyone else's life and a performer of your own, both at once and all the time. You watch: the lehenga reels, the couples in Santorini, the college friend with the perfect husband and the perfect flat and the perfect baby, the influencer whose skin has never had a pimple in its life. And you perform: the angle, the filter, the caption, the story, the careful arrangement of your life into a highlight reel for an audience you mostly don't know.
+Your generation of women has been handed a strange and exhausting double job. You're expected to be a spectator of everyone else's life and a performer of your own, at once. You watch: the lehenga reels, the couples in Santorini, the college friend with the perfect husband and the perfect flat and the perfect baby, the influencer whose skin has never had a pimple in its life. And you perform: the angle, the filter, the caption, your life arranged into a highlight reel for an audience you mostly don't know.
 
 Somewhere in all that watching and performing, a woman can lose track of her own actual life, the one that isn't being photographed.
 
-Comparison is the thief here. You'll compare your body, your career, your wedding plans, and one day your husband and your marriage, against images curated and filtered and lit by professionals. You'll lose every time. And a woman who is always losing becomes, without realising it, a woman who is always dissatisfied. A dissatisfied wife makes her husband feel like a failure every day, no matter how hard he tries.
+Comparison is the thief here. You'll compare your body, your career, your wedding, and one day your husband, against images lit by professionals, and you'll lose every time. A woman who is always losing becomes, without realising it, a woman who is always dissatisfied, and a dissatisfied wife makes her husband feel like a failure every day, no matter how hard he tries.
 
-So guard your attention as a queen guards her treasury. Take a vrat from the feed. Unfollow the accounts that make you feel small, and the ones that make you feel superior too, because that's the same sickness. Spend more of your hours in your own life than watching other people's. You'll be astonished how much more contented you become, and how much easier you are to love.
+So guard your attention as a queen guards her treasury. Take a vrat from the feed. Unfollow the accounts that make you feel small, and the ones that make you feel superior too, because that's the same sickness. You'll be astonished how much more content you become, and how much easier to love.
 
 ---
 
@@ -46,9 +50,9 @@ And, beta, throw away the fairness cream. You are exactly the colour God made yo
 
 The third battle is for your heart, and it's the one most women of your generation don't realise they're fighting.
 
-We talk about chastity of the body. We talk much less about chastity of the heart. And yet many young women today will never be careless with their bodies while being terribly careless with their hearts.
+We talk about chastity of the body. We talk much less about chastity of the heart. Many young women who would never be careless with their bodies are terribly careless with their hearts.
 
-They give their hearts away in pieces. There's a long "talking stage" with one man, an intense emotional friendship with another, a situationship that goes on for two years without ever becoming anything, and late-night chats with a colleague who is half in love with them and wholly uncommitted. Each time, a piece goes. Each time, something is shared that was meant to be shared with only one person: the secret fears, the private hopes, the hours of intimacy and attention. Each time, it ends, and they're left a little more tired and a little more guarded, a little less able to give the whole of themselves to anyone.
+They give their hearts away in pieces. There's a long "talking stage" with one man, an intense emotional friendship with another, a situationship that goes on for two years without ever becoming anything, and late-night chats with a colleague who is half in love with them and wholly uncommitted. Each time, a piece goes. Each time, something meant for one person is shared: the secret fears and private hopes. Each time, it ends, and they're left a little more tired and a little more guarded, a little less able to give the whole of themselves to anyone.
 
 When the right man finally comes, they have only pieces left to give him.
 
@@ -70,7 +74,7 @@ Patience is a form of Shakti. The strength to wait for the right man, while beco
 
 And the last battle is the strength to say no.
 
-Your consent to your own marriage is sacred. I want to be absolutely clear about that. No family pressure, no honour, no tradition and no amount of money spent on a roka gives anyone the right to make you marry a man you do not want to marry. If you know in your bones that something is wrong, if you've seen cruelty in him, or deceit, or a contempt he can't hide, then you must say no, even if the cards have been printed, even if everyone weeps, even if it costs you.
+Your consent to your own marriage is sacred. No family pressure, no honour, no tradition and no amount of money spent on a roka gives anyone the right to make you marry a man you do not want to marry. If you know in your bones that something is wrong, if you've seen cruelty in him, or deceit, or a contempt he can't hide, then you must say no, even if the cards have been printed, even if everyone weeps, even if it costs you.
 
 But be honest with yourself about your no. Ask whether it's wisdom or pride, whether you're refusing because of something real in him, or because of something unhealed in you: fear, perfectionism, or a picture of the ideal man borrowed from films and feeds. A strong woman can say no to the wrong man. A wise woman knows which kind of no she is saying.
 
@@ -80,7 +84,7 @@ Mahishasura, the demon Durga fought, had a terrible gift: he could change his sh
 
 The temptations of your life will be like that. The thief of your attention will come back as a new app. The man who wants a piece of you will come back with a new face, the same words and a different hill station. The panic about marriage will come back at every cousin's wedding. You won't win once and be done. You'll win again and again, with your face calm and your arms steady.
 
-You can do this. You're made of the same stuff as the goddess in the pandal.
+You're made of the same stuff as the goddess in the pandal.
 
 You are Shakti, beta. Guard it well.
 

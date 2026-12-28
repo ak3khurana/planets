@@ -8,31 +8,33 @@ We grew up in a world where boys and girls were kept apart, at school, in the co
 
 Then we got married, and suddenly the most important relationship of our lives was with a woman, and we were expected to be her friend, and nobody had ever shown us how.
 
+I'll tell you how badly the men of your father's generation needed showing. One evening in the first winter of a marriage I know better than any other, a young wife stood at the window and said, *Look, look, a hoopoe on the wall.* Her husband said *hmm* and turned a page of the newspaper. She didn't call him to the window again for a long time, and he didn't notice that either. It took him years to understand that she hadn't been showing him a bird. She had been asking whether he was there.
+
 So let me try.
 
 ---
 
-**Listen to her.** I've said it before, and I'll say it again because it's the beginning of everything. When she talks, put down the phone, turn toward her and look at her. Don't wait for your turn to speak. Don't jump to a solution. Ask a second question. *And then what did she say? How did you feel? What do you think you'll do?* Most women will tell you that what they want most from their husbands isn't gifts or grand gestures but simply to be *listened to*, fully, as if what they said mattered. Because it does.
+**Listen to her.** I've said it before, and I'll say it again because it's the beginning of everything. When she talks, put down the phone, or the newspaper, and go to the window. Don't wait for your turn to speak. Don't jump to a solution. Ask a second question. *And then what did she say? What do you think you'll do?* What most wives want from their husbands isn't grand gestures. It's to be *listened to*, as if what they said mattered. Because it does.
 
-**Remember.** Remember the name of the colleague who's making her life difficult. Remember that her mother's blood test results come back on Thursday, and ask on Thursday. Remember her friend's wedding, the dish she loved at that restaurant three years ago, and the song that was playing when you first met. Remembering is a form of love. Forgetting, over and over, tells her she isn't worth the space in your mind.
+**Remember.** Remember the name of the colleague who's making her life difficult. Remember that her mother's blood test results come back on Thursday, and ask on Thursday. Remembering is a form of love. Forgetting, over and over, tells her she isn't worth the space in your mind.
 
-**Be curious about her.** Here's something that happens in many marriages: in the courtship, the man is endlessly curious about the woman. What does she think, what does she dream, what was her childhood like, what makes her laugh? Then, after the wedding, the curiosity stops. He thinks he knows her now. He stops asking.
+**Be curious about her.** In the courtship, a man is endlessly curious: what does she think, what does she dream, what was her childhood like? After the wedding, the curiosity stops. He tells himself he knows her now. Often the truth is that he's afraid of what he might hear if he asked: that she's lonely, or tired, or wants something he doesn't know how to give.
 
-But a person isn't a book you read once and put on the shelf. She'll keep changing all her life. At thirty she'll be different from the woman you married at twenty-six, and at fifty, different again. Keep asking. Keep discovering her. Ask her questions you've never asked: *What are you afraid of these days? What do you wish you'd done differently? If you could do anything for a year, what would it be?* Be as curious about her at fifty as you were at the first meeting.
+But a person isn't a book you read once and put on the shelf. She'll keep changing all her life. Ask her questions you've never asked: *What are you afraid of these days? What do you wish you'd done differently? If you could do anything for a year, what would it be?* Be as curious about her at fifty as you were at the first meeting.
 
 **Honour her mind.** Ask her opinion, about money, about your work, about decisions big and small, and take it seriously. Don't explain things to her that she already understands. Don't speak over her in front of others. Don't laugh at her ideas. Many Indian men, without meaning to, treat their wives' minds as if they were less than their own. A woman can feel this from across a room, and it kills friendship faster than almost anything. You married an equal. Treat her mind like one.
 
 ---
 
-**Laugh with her.** Some of the best marriages are, at their heart, two people who make each other laugh. Find what she finds funny. Be silly with her. Share the private jokes that no one else understands. A home with laughter in it can survive almost anything. A home without it can be destroyed by almost anything.
+**Laugh with her.** Some of the best marriages are, at their heart, two people who make each other laugh. Find what she finds funny. Be silly with her. Keep the private jokes that no one else understands.
 
 **Protect her name.** Never mock her in front of your friends. Never complain about her to your mother. Never tell the story of her mistakes at a family gathering to get a laugh. When other people criticise her, defend her, whether she's there or not. A wife who knows that her husband will never let anyone, including himself, humiliate her in public has been given one of the greatest gifts a man can give. Remember Draupadi in the hall at Hastinapura, with her husbands silent and the elders looking at the floor. Never let your wife stand alone in that hall.
 
-**Let her into your inner world.** Friendship goes both ways. She can't be your friend if you never tell her what's going on inside you. Tell her what you're thinking about, worried about, dreaming about. Tell her about your bad day before it turns into a bad mood. Tell her when you're afraid. A man who keeps his wife outside the walls of his inner life has made her a guest in his heart, not a friend.
+**Let her into your inner world.** Friendship goes both ways. Tell her what you're thinking about, worried about, dreaming about. Tell her about your bad day before it turns into a bad mood. Tell her when you're afraid. Most men keep their wives outside not from distrust but from fear: that a woman who sees how frightened they are will respect them less. It's almost always the other way round. A man who keeps his wife outside the walls of his inner life has made her a guest in his heart, not a friend.
 
-**Keep courting her.** The courtship shouldn't end at the wedding. Take her out, just the two of you, even after the children come, even if it's only for chai at the corner stall. Bring her something small for no reason. Leave her a note. Plan a surprise. Tell her she's beautiful, especially when she doesn't feel it. Our parents' generation often stopped doing these things the day after the wedding, and many of their marriages grew cold for it. Don't let yours.
+**Keep courting her.** The courtship shouldn't end at the wedding. Take her out, just the two of you, even after the children come, even if it's only for chai at the corner stall. Bring her something small for no reason. Tell her she's beautiful, especially when she doesn't feel it. Men of my generation often stopped doing these things the day after the wedding, and many of our marriages grew cold for it. Don't let yours.
 
-**Make time.** Friendship needs time, and modern life will try to steal every minute of it. Guard at least one evening a week when the phones go into a drawer, the television stays off and you simply sit together, talk, walk and be with each other.
+**Make time.** Friendship needs time, and modern life will try to steal every minute of it. Guard at least one evening a week when the phones go into a drawer and you simply sit together, or walk, and talk.
 
 ---
 
@@ -54,7 +56,7 @@ Here's how you'll know you've succeeded.
 
 Years from now, when something happens, good news or bad, a promotion, a phone call from the doctor, a funny thing your son said at school, a strange bird on the balcony, there'll be one person you most want to tell first. If that person is your wife, you've become her friend.
 
-And if, when you're old and grey and one of you has gone, the one who remains still turns, out of fifty years of habit, to say *Look at that* to an empty chair, then you'll have completed the seventh step.
+And if, when you're old and grey and one of you has gone, the one who remains still turns, out of fifty years of habit, to say *Look, look* to an empty chair, then you'll have completed the seventh step.
 
 With all my love,
 

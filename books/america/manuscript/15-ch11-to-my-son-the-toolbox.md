@@ -14,11 +14,9 @@ His name was Walter Mercer. Walt to everybody but the Army. He was drafted in 19
 
 He worked the same shift at the same plant for twenty-nine years and never missed a day. He could fix anything with a motor in it. He paid off his house. He also kept a pint in the glove box, a case in the garage and a bottle in the cabinet over the refrigerator that my mother pretended not to see. He didn't fall down drunk. He just went somewhere every night, and the house stayed quiet so he could go.
 
-He never said one word to me about the war. Not one. On the Fourth of July he'd go down to the basement while the fireworks were going and stay there until they stopped, and we were told he had a headache. I was nearly grown before I understood what that headache was. I learned more about where my father had been from a library book than I ever learned from him. He died of liver cancer at sixty-one, and the last real thing he said to me was the Reds score.
+He never said one word to me about the war. Not one. On the Fourth of July he'd go down to the basement while the fireworks were going and stay there until they stopped, and we were told he had a headache. I learned more about where my father had been from a library book than I ever learned from him. He died of liver cancer at sixty-one, and the last real thing he said to me was the Reds score.
 
 I had my first beer at thirteen, out of the cooler in his garage. He walked in, looked at me a long time and went back out without a word. That was the whole lesson. Drink, and don't talk about it.
-
-Here's what I've learned since. It took me fifty years and a treatment center.
 
 Every man inherits a toolbox from his father. Some of the tools will build a house. Some of them will kill you.
 
@@ -30,13 +28,11 @@ On the line, every morning, we rolled our rubber gloves to check them for leaks,
 
 There's a verse in Genesis that says a man shall leave his father and his mother. I used to think that meant moving out. I moved out at eighteen with a duffel bag and figured I was done. I didn't leave anything. I took the whole box with me.
 
-Now here's the hard part.
-
-You've got a box too, Bud, and I'm in it. Some of what's in there I put there on purpose, and some I left there by not being around, and I don't know which is worse. I'd guess there's some silence in it. I'd guess there's a taste for whatever makes the evening go away, and maybe a habit of leaving before anybody can leave you. I hope I'm wrong about all of it.
+You've got a box too, Bud, and I'm in it. You were about seven, riding with me in the gray truck, when you found a can under the seat and held it up and asked what it was doing there. I took it out of your hand and said, "Don't tell your mother." I didn't have to think about it. The words were already in the box. Some of what's in yours I put there like that, and some I left there by not being around, and I don't know which is worse. I'd guess there's some silence in it. I'd guess there's a taste for whatever makes the evening go away, and maybe a habit of leaving before anybody can leave you. I hope I'm wrong about all of it.
 
 And you've been carrying a version of me for eighteen years. He's thirty-nine, and he's backing out of the driveway at four in the morning. Some boys whose fathers leave spend their lives trying to be just like him, and some spend them trying to be nothing like him, and either way he's still running the job. I'm not asking you to set him down for my sake. I'm asking you to do it for yours. Leaving your father means leaving that man too. Take him out in good light. Tag out what will hurt you. Then close the lid.
 
-There's a place in Ezekiel where God hears the people repeating an old saying, that the fathers have eaten sour grapes and the children's teeth are set on edge, and He tells them to quit saying it. I didn't believe it at first. I believe it a little more every year. What my father handed me was mine to sort, and I didn't sort it. What I handed you is yours to sort. You can.
+There's a place in Ezekiel where God hears the people repeating an old saying, that the fathers have eaten sour grapes and the children's teeth are set on edge, and He tells them to quit saying it. I believe that a little more every year. What my father handed me was mine to sort, and I didn't sort it. What I handed you is yours to sort. You can.
 
 Watch how Calvin keeps his tools. I mean that both ways.
 

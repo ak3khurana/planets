@@ -14,12 +14,12 @@
 
 **Ask yourself**
 
-1. At your worst, do you run hot or cold? Who has seen it, and what would they say it's like to be on the other end of it?
+1. At your worst, do you run hot or cold? Who has been on the other end of it, and what were you really punishing them for?
 
 2. Think of the last time you lost your temper or went silent. What were you afraid of underneath it, and have you ever said so out loud?
 
 3. Who gets your best: strangers or your own people? Who has paid for the patience you spent somewhere else?
 
-4. When did you last apologize without explaining why it was really their fault? What happened afterward, in them and in you?
+4. When did you last apologize without explaining why it was really their fault? What are you afraid you'd lose if you left the *but* out?
 
 5. Is there anyone in your life you're afraid of, or anyone who's afraid of you? If the honest answer is yes, who will you tell this week? (If you're in danger now, call 911, or the National Domestic Violence Hotline at 1-800-799-7233.)

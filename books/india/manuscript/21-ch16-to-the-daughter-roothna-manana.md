@@ -14,15 +14,19 @@ I want to talk to you about what happens when that song becomes a marriage.
 
 Many of us learned the roothna as little girls, and learned it well. When we were hurt, we didn't say *you hurt me*. We went quiet, went to our rooms and turned our faces to the wall. And sooner or later, someone came. Usually it was Papa. He knocked on the door, sat on the edge of the bed and said, *Meri gudiya naraz hai? Is my little doll angry?* He teased us and coaxed us and brought us a sweet, until we couldn't help smiling. Then the world was right again.
 
-It was a kind of love, and it was beautiful while we were six.
+It was a kind of love, and it was beautiful while we were six. Some of us, and I was one, went on dancing it long after.
 
-But we carried it with us. At twenty-seven we still believe, somewhere deep down, that when we are hurt, the right thing is to go silent and wait for someone to come and make it better. We expect him to know what's wrong without being told. We expect him to read our faces, guess the cause, and come to us with an apology and a sweet. If he doesn't come, or comes and guesses wrong, or asks *what's wrong?* and we say *nothing* and he believes us, then we're even more hurt. *He doesn't care. If he loved me, he would know.*
+Look underneath the dance and you'll find something tender: the wish to be worth coming after. There's nothing wrong with that wish. But notice what the sulk protects you from. If you never ask, you can never be refused. The sulk is a way of asking for love without ever risking a no.
+
+And if nobody came, if you sat facing the wall as a girl and no one ever knocked, you may have learned the opposite lesson: that there's no point saying anything at all. That's a different wound, and it needs the same medicine. Say it anyway.
+
+But most of us carried the old dance with us. At twenty-seven we still believe, somewhere deep down, that when we are hurt, the right thing is to go silent and wait for someone to come and make it better. We expect him to know what's wrong without being told, and to come with an apology and a sweet. If he doesn't come, or comes and guesses wrong, or asks *what's wrong?* and we say *nothing* and he believes us, then we're even more hurt. *He doesn't care. If he loved me, he would know.*
 
 Beta, he won't know.
 
 **A man is not a mind-reader. He is often barely a feeling-reader.**
 
-That isn't because he doesn't love you. It's because many men, especially Indian men, have been raised with almost no training in reading emotions, their own or anyone else's. When you go silent, he may genuinely think you're tired. When you say *nothing*, he may genuinely think it's nothing. When you sigh heavily in the kitchen, he may be thinking about cricket. Then, three days later, when you finally explode with *you didn't even notice*, he'll be bewildered, defensive and hurt in return. You'll both end up in separate rooms, each convinced the other doesn't care.
+That isn't because he doesn't love you. It's because many men, especially Indian men, have been raised with almost no training in reading emotions, their own or anyone else's. When you go silent, he may genuinely think you're tired. When you say *nothing*, he may genuinely think it's nothing. When you sigh heavily in the kitchen, he may be thinking about cricket. Then, three days later, when you finally explode with *you didn't even notice*, he'll be bewildered and defensive. You'll both end up in separate rooms, each convinced the other doesn't care.
 
 The cure is so simple that it feels almost insulting: **say what you need.** Say it plainly, kindly and out loud. *I'm upset because you didn't call when you said you would. I was worried.* *I need you to sit with me tonight; I've had a horrible day.* *When your mother said that about my cooking and you didn't say anything, I felt alone.*
 
@@ -32,9 +36,9 @@ You may feel this takes the romance out of it, that if you have to *tell* him, i
 
 Which brings me to tests.
 
-Some women, often without realising it, test the men they love. They make a small request and wait to see if he remembers. They go quiet to see how long it takes him to notice. They bring up an ex to see if he gets jealous, or threaten to leave to see if he'll beg them to stay. Each test is a question: *Do you really love me? Prove it.*
+Some women, often without realising it, test the men they love. They go quiet to see how long it takes him to notice. They bring up an ex to see if he gets jealous, or threaten to leave to see if he'll beg them to stay. Each test is a question: *Do you really love me? Prove it.* A test is what fear does when it's too proud to ask.
 
-The trouble with tests is that they turn love into an examination that never ends. Every day the man is being graded without knowing it, and failing without knowing why. Eventually, even a good man gets tired. He begins to feel that nothing he does will ever be enough, that he's always one wrong move away from punishment. And a man who feels that way stops trying, or he leaves.
+The trouble with tests is that they turn love into an examination that never ends. Every day the man is being graded without knowing it, and failing without knowing why. Eventually, even a good man gets tired of being one wrong move away from punishment. And a man who feels that way stops trying, or he leaves.
 
 If you want to know whether he loves you, don't test him. Ask him, watch how he lives, and believe the evidence of years rather than the outcome of a moment.
 
@@ -48,15 +52,15 @@ It's the eye-roll when he says something you think is foolish, and the sarcastic
 
 You may not even notice you're doing it. Contempt often feels, to the person using it, like wit, or honesty, or simply having high standards. But to the man on the receiving end, it feels like being slowly made smaller.
 
-Here is something about men that many women don't understand, because it's so different from how they feel. **For many men, respect is the air they breathe.** Most women feel most loved when they feel *cherished*, noticed and treasured. Many men feel most loved when they feel *respected*: admired, believed in, trusted. That isn't true of every man and every woman, but it's true often enough that you should know it. A man who feels respected by his wife will walk through fire for her. A man who feels despised by his wife, even if she loves him, will slowly shut down, and eventually he'll go looking for respect somewhere else: at work, with friends, sometimes, God forbid, with another woman. That would be his sin, not yours, and nothing you do could ever excuse it. But don't hand him the excuse.
+**For many men, respect is the air they breathe.** Most women feel most loved when they feel *cherished*, noticed and treasured. Many men feel most loved when they feel *respected*: admired, believed in, trusted. That isn't true of every man and every woman, but it's true often enough that you should know it. A man who feels respected by his wife will walk through fire for her. A man who feels despised by his wife, even if she loves him, will slowly shut down, and eventually he'll go looking for respect somewhere else: at work, with friends, sometimes, God forbid, with another woman. That would be his sin, not yours, and nothing could excuse it. I tell you only so that you know what contempt does. It never makes a man better. It only makes him smaller, and farther away.
 
-So guard your tongue, especially when you're hurt. Disagree with him, by all means, and do it openly. Tell him when he's wrong. But never mock him, and never speak of him with contempt in front of others, least of all in front of his family or your children. **Correct in private. Praise in public.** It's one of the oldest pieces of advice about marriage, and still one of the best.
+So guard your tongue, especially when you're hurt. Disagree with him, by all means, and do it openly. Tell him when he's wrong. But never mock him, and never speak of him with contempt in front of others, least of all in front of his family or your children. **Correct in private. Praise in public.** It's old advice, and still the best.
 
 ---
 
 Another habit: keeping score.
 
-Some of us carry a ledger of every wrong ever done to us, every forgotten birthday, every hurtful word, every time his mother was unfair, and we bring it out in every argument. A fight about tonight's dinner becomes a fight about what he said at your cousin's wedding four years ago, and the time he forgot your parents' anniversary, and the trip he cancelled in 2019. Nothing is ever finished. Everything is always on the table.
+Some of us carry a ledger of every wrong ever done to us, every forgotten birthday, every hurtful word, every time his mother was unfair, and we bring it out in every argument. A fight about tonight's dinner becomes a fight about what he said at your cousin's wedding four years ago, and the time he forgot your parents' anniversary, and the trip he cancelled in 2019. Nothing is ever finished.
 
 This makes every quarrel impossible to resolve, because no single apology can ever be enough. When you forgive something, forgive it. Close that page of the ledger. Bring up only the matter at hand. A marriage can survive a thousand small fights. It can't survive a single endless one.
 
@@ -64,19 +68,19 @@ This makes every quarrel impossible to resolve, because no single apology can ev
 
 And last, beta: don't outsource your joy.
 
-Many young women enter marriage expecting their husband to be everything: best friend, confidant, entertainer, therapist, constant source of affection and attention. When he can't be all of these at once, they feel let down.
+Many young women enter marriage expecting their husband to be everything: best friend, confidant, entertainer, therapist. When he can't be all of these at once, they feel let down.
 
-No one person can be your whole world. Keep your friendships alive after you marry. Keep your faith, your interests, your work if you love it, your relationships with your sisters and cousins and old school friends. Have an inner life of your own, things that nourish you and make you happy, that don't depend on him. Not so that you need him less, but so that you come to him *full* rather than empty. A woman who brings her own joy into a marriage is a delight to come home to. A woman who waits for her husband to supply all her joy will be disappointed every day, and so will he.
+No one person can be your whole world. Keep your faith, your interests, your work if you love it, your sisters and cousins and old school friends. Not so that you need him less, but so that you come to him *full* rather than empty. A woman who brings her own joy into a marriage is a delight to come home to. A woman who waits for her husband to supply all her joy will be disappointed every day, and so will he.
 
 ---
 
 I'm not asking you to stop feeling, beta, or to swallow your hurt, or to become a pushover who never complains. I'm asking you to learn the difference between expressing your feelings and *punishing* with them.
 
-The roothna punishes. *Say it, or let it go* expresses. The sulk waits for someone to come and fix it. A mature woman gets up, walks out of the room herself and says what's wrong. The test demands proof. Trust asks for it plainly and believes what it sees.
+The roothna punishes. *Say it, or let it go* expresses. The test demands proof. Trust asks plainly, and believes what it sees.
 
 Your father may have been the finest manane-wala in the world. But you're not six any more, and the man you marry won't be your father.
 
-Nobody is coming to make it better, my darling. Walk out of the room yourself, and say it.
+Nobody is coming to make it better, my darling. Turn round from the wall. Walk out of the room yourself, and say it.
 
 With all my love,
 

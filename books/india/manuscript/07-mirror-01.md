@@ -4,13 +4,13 @@
 
 *Sit somewhere quiet. Answer honestly, even if only to yourself. The question you most want to skip is the one you most need to answer.*
 
-1. If your parents left on a pilgrimage for a month tomorrow, which parts of your daily life would collapse within a week?
+1. If your parents left tomorrow on a month's pilgrimage, what in your life would collapse within a week?
 
-2. When did you last cook a complete meal for someone else, and not for a photograph?
+2. When did you last cook a whole meal for someone, not for a photograph? What are you afraid will happen if it isn't good?
 
-3. Name one important decision in your life that you fully owned. Now name a decision you are still letting others make, so that you can blame them if it goes wrong.
+3. Name one important decision you fully owned. Now name one you are still letting others make, so that you can blame them if it goes wrong.
 
-4. Whose moods do you expect other people to manage? Whose moods have you ever managed?
+4. Whose moods do you expect others to manage? Have you ever pushed a plate away to make someone pay?
 
 5. What do you expect your future spouse to do for you that you have never done for anyone?
 

@@ -4,6 +4,12 @@
 
 ### The worst of you
 
+::: {.part-epigraph custom-style="Epigraph"}
+*We are not enemies, but friends. We must not be enemies. Though passion may have strained it must not break our bonds of affection.*
+
+— Abraham Lincoln, First Inaugural Address, 1861
+:::
+
 &nbsp;
 
 ---
@@ -24,7 +30,7 @@ Gary looked him over the way you'd look over a used truck with a suspicious odom
 
 "I said he shows up," said Calvin, without looking up. "Honest is your department."
 
-So that evening after supper Wes drove to the little brick house on Sixth Street with the heater on the passenger seat. The porch light was already burning when he pulled up to the curb. It was the black lantern he had hung in December on the dusk-to-dawn sensor, and it made a warm yellow circle on the steps and the snow. He felt something, seeing it, that he didn't have a name for.
+That evening after supper Wes drove to the little brick house on Sixth Street with the heater on the passenger seat. The porch light was already burning when he pulled up to the curb. It was the black lantern he had hung in December on the dusk-to-dawn sensor, and it made a warm yellow circle on the steps and the snow. Nobody had needed to remember it. He sat a minute with the engine running and looked at it anyway.
 
 Leah opened the door in sweatpants and a Belpre High School hoodie, her hair down for once. She seemed to realize it as he noticed, and twisted it into a knot with a pencil.
 
@@ -42,7 +48,7 @@ He sat back on his heels.
 
 "You've been lucky," he said. "Don't plug anything into this again."
 
-He switched off the breaker in the kitchen, clipped a breaker lockout onto the handle and hung one of the shop's padlocks through it with a tag. Then he put his meter on a live outlet, then on the wires, then on the live outlet again, before he touched anything with his hands. On the wires it read zero. *Test before you touch.* He did every step the way Calvin had drilled him since November, slow and boring and right, and put in a new receptacle from the bin in his truck. He told her to run the heater off the outlet by the closet, which had its own circuit, and wrote down the landlord's name for Calvin, who had a voice that landlords answered.
+He switched off the breaker in the kitchen, clipped a breaker lockout onto the handle and hung one of the shop's padlocks through it with a tag. Then he put his meter on a live outlet, then on the wires, then on the live outlet again. On the wires it read zero. *Test before you touch.* He did every step the way Calvin had drilled him since November, slow and boring and right, and put in a new receptacle from the bin in his truck. He told her to run the heater off the outlet by the closet, which had its own circuit, and wrote down the landlord's name for Calvin, who had a voice that landlords answered.
 
 When he finished, she made coffee without asking if he wanted any, and they sat at her kitchen table, which had crayons on it, and talked for twenty minutes about nothing much. Grandma Pat's war with the assisted-living kitchen over the salt. The Bengals. Leah kept her mug between them like a small fence. But she laughed twice, and the second time she looked surprised at herself.
 
@@ -76,7 +82,7 @@ Brandon Pike stood two steps down, in the yellow circle of the lantern Wes had h
 
 And there it was. Wes felt it rise from somewhere under his ribs: the old heat, the same heat that had gone through him in the sixth-grade lunch line and made him, for one clean second, the strongest person in the world. His hands closed in his coat pockets. He was five inches taller than Brandon and forty pounds heavier and stone-cold sober, and it would be so easy, so *simple*. One step. One swing. Brandon would go backward down the steps into the snow, and something in Wes that had been waiting eighteen years for a man to hit would finally get to hit one.
 
-He saw it all. And he saw something else, as plainly as if somebody had held up a photograph: a man on a porch at night, angry at a father who wasn't there, about to do something under a little boy's window that could never be undone.
+He saw it all. Then, without asking for it, he saw the rest. The other boy's split lip. Three days' suspension, and his mother at the kitchen table not asking why. How good that one second had felt, and how nothing had changed after it. His father had stayed in Florida. He was twelve miles away now, and he would stay twelve miles away after this one. And down the hall, under a plastic moon, a boy who had once waved a stuffed dog's paw at him through the front window would wake to sirens, and to a man bleeding in the snow under the light Wes had hung so they could find the door.
 
 He took his right hand out of his pocket. There was a phone in it.
 
@@ -102,7 +108,7 @@ She looked up at him then. Her eyes were red but steady.
 
 Dale Hartwig came up to the medical ICU at Front Range on a Saturday in the middle of January, because every cardiac bed in the city was full.
 
-It was the worst flu season in years, and everybody was picking up extra shifts, Hannah more than anyone. The sixty-one-year-old wheat farmer had collapsed that morning while pitching hay to his cattle in a blizzard on the eastern plains: a STEMI, one artery shut tight. He was flown to Denver the minute the wind dropped enough to get the helicopter up, went straight to the cath lab for two stents, and came upstairs to bed fourteen with a heart that had lost a piece of itself.
+It was the worst flu season in years. The sixty-one-year-old wheat farmer had collapsed that morning pitching hay to his cattle in a blizzard on the eastern plains: a STEMI, one artery shut tight. He was flown to Denver the minute the wind dropped, went straight to the cath lab for two stents, and came upstairs to bed fourteen with a heart that had lost a piece of itself.
 
 He was a big man, with forearms like fence posts and a forehead that was white above the line where his cap usually sat. Near midnight he woke up enough to look at Hannah and say, "Are the cows fed?"
 
@@ -122,7 +128,7 @@ His son was in the corner chair, and he stood up when she turned. He was tall an
 
 Hannah noticed that. *Yes, sir*, to a man in a hospital gown, about a job that was already done. She filed it away the way she filed everything.
 
-His name was Caleb. Over the next nine days, on the nights she worked, she learned more about him without trying.
+His name was Caleb. Over the next nine days she learned more about him without trying.
 
 He brought donuts. The second night, at eleven, he appeared at the nurses' station with two dozen from a shop on Colfax, set them down, said, "For whoever's up," and went back to his father's room before anybody could thank him. He did it again on the fourth night, and on the sixth. Priya started calling him the donut man.
 
@@ -160,7 +166,7 @@ Calvin sent Wes to the second-floor hallway to take down an old ceiling fixture.
 
 Wes went down to the basement, found *HALL*, and flipped it off.
 
-He didn't lock it. His lock was in his tool bag upstairs, and that meant two flights, and he was tired and still angry and wanted to do one thing fast without anybody checking his work. He didn't test it, either. His tester was in the bag too, and the breaker said *HALL*, and the fixture was in the hall, and he was so tired of being treated like a kid.
+He didn't lock it. His lock was in his tool bag two flights up, and the thought of climbing all those stairs for a padlock to hang on a breaker in an empty basement, against nobody, made his chest go hot and tight. He wanted to do one thing today fast and right and alone, without anybody checking. He didn't test it, either. His tester was in the bag too, and the breaker said *HALL*, and the fixture was in the hall. And under all of it, Brandon Pike was still asking him who the hell he was.
 
 He climbed the ladder, pulled the fixture down and reached into the box with his bare right hand to pull the wires apart.
 
@@ -206,15 +212,17 @@ Wes looked at the floor.
 
 "No, you don't." Calvin's jaw was tight, and his hands were shaking. Wes had never seen them shake. "Listen to me. You don't get to die on my job because you're mad at the world. You hear me? You don't get to do that. When I was a journeyman I carried a boy out of a basement in Parkersburg who was sure he knew which breaker it was. Twenty-four years old. I stood in his mother's kitchen afterward. I am not doing that again. Not for you. Not for anybody."
 
-"I'm not your problem," said Wes. "You're not my father."
+There was one sentence in Wes that would hurt more than all the rest, and he knew exactly which one it was.
 
-He regretted it the moment it left his mouth. He watched it land.
+"I'm not your problem," he said. "You're not my father."
 
-Calvin was quiet for a long time. Down in the basement the furnace kicked on, and the old house ticked and settled around them.
+He watched it land.
+
+Something went across Calvin's face, and he put it away. He was quiet for a long time. Down in the basement the furnace kicked on, and the old house ticked and settled around them.
 
 "No. But I'm the one who's here."
 
-He drove Wes to the emergency room and sat beside the bed for three hours while a nurse ran an EKG, the doctor read it as normal, and the nurse dressed the hand and told Wes he was a lucky young man. He didn't speak on the drive back to the shop, with the gospel station turned off, until Wes had his hand on the door.
+He drove Wes to the emergency room and sat beside the bed for three hours while they ran an EKG, read it as normal, dressed the hand and told Wes he was a lucky young man. He didn't speak on the drive back to the shop, with the gospel station turned off, until Wes had his hand on the door.
 
 "Go home," Calvin said. "Don't come back until you can tell me what happened. Not what went wrong. What *happened*."
 
@@ -222,7 +230,7 @@ He drove Wes to the emergency room and sat beside the bed for three hours while 
 
 On the third night, at 3:40 in the morning, Dale Hartwig's heart went into ventricular fibrillation.
 
-Hannah was charting when the alarm went off: the high, urgent, repeating tone that ICU nurses go on hearing in their sleep for years. She was in the room before she had decided to move. Dale's eyes had rolled back, his big body gone slack, the green line on the monitor a scribble. She hit the code button, flattened the bed and put the heels of her hands on his sternum and pushed. Two inches down, all the way up, hard and fast, the way she'd done it more times than she wanted to count.
+Hannah was charting when the alarm went off, the tone ICU nurses go on hearing in their sleep for years. She was in the room before she had decided to move. Dale's eyes had rolled back, his big body gone slack, the green line on the monitor a scribble. She hit the code button, flattened the bed and put the heels of her hands on his sternum and pushed. Two inches down, all the way up, hard and fast.
 
 The room filled: Priya with the pads, the resident, a respiratory therapist, a pharmacist with the cart. "Charging. Clear." Every hand came off him. The shock lifted Dale off the mattress, and Hannah went straight back onto his chest. Two minutes is a long time when you count it in compressions. Then the resident said "Hold," and they all looked at the monitor together, and there it was: a rhythm, fast and ugly and then less fast, and a pulse under the resident's fingers at his neck.
 
@@ -256,7 +264,7 @@ Hannah looked up. She was in the room in ten seconds, and within two minutes she
 
 The station went silent. Madison's eyes filled. She turned and walked very fast into the supply room and shut the door.
 
-She stood there with her heart pounding. She wasn't wrong. Somebody had to say it.
+She stood there with her heart pounding. She wasn't wrong. Somebody had to say it. While she said it, it had felt exactly like being good at her job.
 
 Priya came and stood beside her, looking at the screen instead of at her.
 
@@ -268,15 +276,17 @@ Priya came and stood beside her, looking at the screen instead of at her.
 
 Hannah did know. She went into the break room, and in the black window over the parking garage she saw a woman with her arms crossed and her mouth pressed into a thin, hard line. It took her a moment to place the face. Her mother's, in the kitchen on Wooster Street the year before her father left, the face her mother wore when she said *Daniel*.
 
-For a week Hannah had been endlessly patient with a frightened farm wife who asked every question twice. And she had just made a twenty-three-year-old nurse feel like garbage in front of everybody, over a mistake Hannah herself had made in her first month on nights. She was gentle with strangers and merciless with her own. She had never seen it so plainly.
+For a week she had answered every question in Joan Hartwig's spiral notebook, some of them twice, and never once let the woman hear her sigh. Madison she had taken apart in front of the whole station, for a miss Hannah had made herself in her first month on nights, when an old charge nurse took the chart out of her hands, fixed it and handed it back without a word to anyone.
 
-At the start of her next shift she found Madison in the locker room.
+At the start of her next shift she found Madison in the locker room, sitting on the bench with one shoe on.
 
 "I was right about the pressure," Hannah said. "I was wrong about how I said it. I'm sorry."
 
-Madison looked at her for a moment and nodded. Hannah didn't add anything. It was the hardest sentence she had said in months, and the shortest.
+Madison looked up, and Hannah watched her decide whether it was a trick. Then she nodded.
 
-Dale Hartwig moved to the step-down unit on the ninth day. Caleb didn't come by to say goodbye; he had his hands full with the wheelchair and his mother's bag, and then they were gone. But when Hannah came on that night, Deb at the front desk nodded at a box of donuts on the counter, and leaning against it was a plain white card in a careful, old-fashioned cursive she hadn't seen from a man under seventy in years.
+Hannah didn't add anything. There was a whole lesson in her about monitors and sepsis and what forty minutes means, every word of it true, and she let it go unsaid. It was the hardest sentence she had spoken in months, and the shortest.
+
+Dale Hartwig moved to the step-down unit on the ninth day. Caleb didn't come by to say goodbye; he had his hands full with the wheelchair and his mother's bag. But when Hannah came on that night, Deb at the front desk nodded at a box of donuts on the counter, and leaning against it was a plain white card in a careful, old-fashioned cursive she hadn't seen from a man under seventy in years.
 
 *To the night nurses, and especially Hannah, who never once made my mother feel stupid for asking.*
 
@@ -304,7 +314,7 @@ He stopped. He could feel the rest of it lined up behind his teeth: that he hadn
 
 "It won't happen again," he said. "If you want me to take the safety course over, or sweep the shop for a month, I'll do it."
 
-Calvin looked at him for a long time. The coffee maker gurgled and hissed.
+Calvin looked at him. The coffee maker gurgled and hissed.
 
 "That," Calvin said finally, "is the first real apology I've heard out of a man under forty in about ten years." He unfolded his arms. "No *but* in it. Most men say sorry and then spend five minutes explaining why it was your fault." He reached under the counter, came up with something, and tossed it. Wes caught it left-handed.
 
@@ -328,12 +338,12 @@ Calvin didn't turn around. "Where else was I going to be," he said.
 
 Hannah wrote the letter on the twenty-seventh of January, at a quarter to eight in the morning, sitting on the floor of her studio with her back against the clanking radiator and her scrubs still on.
 
-She had started it three times. The first draft was two pages long and so angry that the pen went through the paper. The second was polite, which was worse. The third was a list, because she made lists of everything, and when she looked at it she understood that she was trying to chart him like a patient, and threw that away too.
+She had started it three times. The first draft was two pages long and so angry that the pen went through the paper. The second was polite, which was worse. The third was a list, and when she looked at it she saw that she was trying to chart him like a patient, and threw that away too.
 
-In the end she tore a single sheet from the back of her notebook, the one with the Hartwigs' card tucked inside the cover, and wrote one line in pen. Then she sat looking at it for a long time, and added her initial at the end, the way she initialed a chart.
+In the end she tore a single sheet from the back of her notebook, the one with the Hartwigs' card tucked inside the cover, and wrote one line. Her pen stopped before the last word, long enough for the ink to bleed a dot into the paper. Then she wrote it, and added her initial, the way she initialed a chart.
 
 *I read them. I don't know what I think yet. — H.*
 
-She folded it in thirds, addressed it to the address he had written on the back of his last envelope, in Parkersburg, West Virginia, walked it down to the lobby and dropped it through the brass mail slot before she could change her mind.
+She folded it in thirds, addressed it to the Parkersburg address on the back of his last envelope, walked it down to the lobby and dropped it through the brass mail slot before she could change her mind.
 
 Then she went back upstairs and wrote the date in her notebook, under everything else. *January 27.* It looked like nothing at all.

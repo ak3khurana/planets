@@ -16,7 +16,7 @@ I said those words at Fourth Street Methodist when I was twenty-four, with Gene 
 
 On a line crew there's a pole we call a dead-end. It sits at the end of a run, where the whole pull of the wire comes to rest. Every other pole just holds the line up. The dead-end holds it back. It's guyed to an anchor set deep in the ground, so that in an ice storm it won't come over. You can have the best poles in the county down the middle of the run, but if the dead-end lets go, every span comes down like a zipper.
 
-*Till death* is the dead-end of the vow. Better, worse, richer, poorer, sick, well: all of it hangs off that one phrase. And you set the anchor before you string the wire. You don't set it the night of the storm.
+*Till death* is the dead-end of the vow. Better, worse, richer, poorer, sick, well: all of it hangs off that one phrase. And you set the anchor before you string the wire. You don't set it the night of the storm. I strung fifteen years of wire off a pole I never anchored. You saw what came down.
 
 Now I owe you something. In the first letter I ever sent you, I wrote that I hoped you hadn't kept the porch light on long. Your mother told me on the porch at Christmas, in the two minutes before your sister came out, exactly how long you kept it. Every night till Christmas. Her turning it off when she came home from the diner, and you creeping down in your socks to turn it back on. She told me who took the bulb out, and why. She didn't say it to hurt me. She said it the way she'd read a man his bill.
 
@@ -26,7 +26,7 @@ My first year back up here, I used to drive over the river at night. I told myse
 
 The light was on.
 
-I sat at the corner with the engine running and looked at it a long time. I knew it wasn't for me. Whoever put that bulb back, it wasn't for a man who left. I steered by it anyway. I drove over that bridge more nights that year than I'll put on paper, looked at a light that wasn't mine, and drove home to Parkersburg and didn't drink. Some nights it was the only thing that got me home sober.
+I sat at the corner with the engine running and looked at it a long time. I knew it wasn't for me. Whoever put that bulb back, it wasn't for a man who left. I steered by it anyway. I drove over that bridge more nights that year than I'll put on paper, looked at a light that wasn't mine, and drove home to Parkersburg and didn't drink. On the way back I'd stop and buy a loaf of bread, so the grocery store wouldn't be a lie. I bought a lot of bread that year.
 
 On Christmas Day I was at that same corner from four o'clock on, because I didn't trust myself to be anything but early. At twenty after four, with daylight still in the street, it came on. Your mother doesn't do anything by accident, bud. And I saw you in the front window. I saw you see it.
 
@@ -34,7 +34,7 @@ Here's what I've learned from that light. It doesn't stay on by itself. Somebody
 
 There'll be a night like that for you, maybe years from now. Every married man I respect has told me about his. You'll have reasons. I had a duffel bag full. Stay anyway. I don't mean a house where anybody's in danger; no vow asks that. I mean the night you just want out. Stay that night, and then the next one. That's all *till death* is: one night at a time, the same way I stay sober.
 
-And here's why it matters even more for you than it did for me. Eli will learn what a man is by watching you. Not from what you tell him. Boys don't learn it from what men say. They watch what men do and copy it before they know they're copying. I learned what a man was in Walt Mercer's garage. You had to learn it from an empty chair, and later from Calvin, because I wasn't there to teach you anything. That boy is going to learn it at three in the morning from a man who said *every one* and meant it. Someday he'll have a boy of his own, and he'll know what to do at three in the morning, and he may not remember who taught him. That's how it's supposed to work.
+Eli will learn what a man is by watching you. Not from what you tell him. Boys watch what men do and copy it before they know they're copying. I learned what a man was in Walt Mercer's garage. You had to learn it from an empty chair, and later from Calvin, because I wasn't there to teach you anything. That boy is going to learn it at three in the morning from a man who said *every one* and meant it. Someday he'll have a boy of his own, and he'll know what to do at three in the morning, and he may not remember who taught him. That's how it's supposed to work.
 
 I won't ask when you're going to ask her. I'd only tell somebody. By the time this gets to you, you may already have been to see Gary. However it goes, I'd like to be told.
 

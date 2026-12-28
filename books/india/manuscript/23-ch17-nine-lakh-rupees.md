@@ -36,17 +36,17 @@ He said nothing. Not that day.
 
 But he went to the tilak ceremony two weeks later, in a rented banquet hall in Aliganj with plastic chandeliers and a buffet of fourteen dishes. He watched Neha's father arrive with his family and a procession of gifts in decorated baskets: sweets, dry fruits, clothes, a gold chain for Rohit, an envelope of cash for Vinod Chacha. He watched the man touch Vinod Chacha's feet. He watched Vinod Chacha accept it with a big laugh and a heavy hand on the man's shoulder, the way a landlord accepts rent.
 
-And then, later, while the photographer was arranging everyone for the group photo, he saw Neha's father standing alone by the window at the far end of the hall, looking out at the car park. His face was very still. His lips were moving slightly. Kabir knew that look. He had never seen it on this man before, but he had heard it described once, in Meera's voice, on the worst phone call of his life: a father at a dinner table in Bhopal, gone quiet, doing sums.
+And then, later, while the photographer was arranging everyone for the group photo, he saw Neha's father standing alone by the window at the far end of the hall, looking out at the car park. His face was very still. His lips were moving slightly, and his thumb was travelling along the joints of his fingers, the way shopkeepers count when there is no paper to hand.
 
-It was the face of a father doing sums in his head.
+Kabir had never seen that face on this man. But he had heard it described once, in Meera's voice, on the worst phone call of his life: a father on a verandah in Bhopal at midnight, gone quiet, doing sums. And now, standing by the buffet with a paper plate going soft in his hand, he heard the rest of that call too. Not her voice. His own. *Don't make it a big deal.*
 
 Kabir went outside and stood in the car park in the October dusk, among the parked Innovas and Swifts and the drivers smoking by the gate, and found that his hands were shaking.
 
 ---
 
-He spoke to his mother first. That night, in the kitchen, after his father had gone to bed and Pihu had gone to her room.
+He spoke to his mother first, that night in the kitchen, after his father had gone to bed.
 
-He made two cups of tea. He'd become good at it by now. He put one in front of her and sat across from her at the small table where, three months earlier, she had told him about thirty years of silence.
+He made two cups of tea, the ginger crushed, not cut. He'd become good at it by now. He put one in front of her and sat across from her at the small table where, three months earlier, she had told him about thirty years of silence.
 
 "Mummy," he said. "Neha's father is taking a loan for the Scorpio."
 
@@ -58,13 +58,13 @@ His mother was silent.
 
 "Mummy," he said, more quietly, "when Chacha said that thing about the car at Meera's house, at the dinner in Bhopal, you laughed. You said *Vinod, you also*, and you laughed, and you took another poori."
 
-"Kabir, it was just talk. Everyone talks like that. Nobody actually meant—"
+"Kabir, it was just talk. Everyone talks like that. Nobody actually meant it."
 
-"Her father was taking a loan of nine lakh rupees," Kabir said. "Nine lakh. From his pension. He was going to repay it over four or five years, and he hadn't even told his wife. Meera heard him on the phone at midnight, two days after the dinner. That's why she called me that night. That's what the whole fight was about."
+"Her father was taking a loan of nine lakh rupees," Kabir said. "Nine lakh. From his pension. He was going to repay it over four or five years, and he hadn't even told his wife. Meera heard him on the phone at midnight, two days after the dinner. That's what the whole fight was about."
 
 Nirmala stared at him.
 
-He could see it reach her. He watched it travel across her face like a shadow across a field: the dinner, the laugh, the poori, and then a retired schoolteacher on his verandah at midnight, talking to a friend about his pension in a low voice so as not to wake anyone. She hadn't known. He realised that with absolute certainty. She had laughed, and then gone back to Lucknow, and when the engagement ended she had told everyone, including herself, that the girl had an ego. She had never once allowed herself to imagine what had happened in that house after the guests left.
+He watched it cross her face like the shadow of a cloud crossing a field: the dinner, the laugh, the poori, and then a retired schoolteacher on his verandah at midnight, talking about his pension in a low voice so as not to wake anyone. She had laughed, and gone back to Lucknow, and when the engagement ended she had told everyone, herself first, that the girl had an ego. She had never once let herself picture that house after the guests' Innova turned the corner.
 
 "I didn't know," she said. Her voice was very small. "Kabir, I swear on your Dadi, I didn't know."
 
@@ -78,7 +78,9 @@ She laughed, a terrible, cracked laugh.
 
 "And then Vinod said it, and I laughed. *Vinod, you also.* I didn't even think. It just came out of my mouth. Like it was nothing. Like it was a joke." She shook her head slowly. "*Saas bhi kabhi bahu thi.* The mother-in-law was also once a daughter-in-law. That's what they say, na? Thirty years I spent hating what was done to me. And then I opened my mouth and Badi Amma's laugh came out."
 
-Kabir reached across and took her hand. It was something he did easily now. A year ago he couldn't have imagined it.
+Her right hand had gone to her left wrist. She was turning one of her gold bangles round and round, and did not seem to know it.
+
+Kabir reached across the table and put his hand over hers, and the bangle stopped turning.
 
 "It's not too late for Neha," he said.
 
@@ -88,7 +90,7 @@ His mother looked at him for a long moment. Then she wiped her eyes with the end
 
 He said it on the Sunday before the wedding, in Vinod Chacha's drawing room, in front of everyone.
 
-He hadn't planned to do it so publicly. He'd meant to take his uncle aside and speak to him quietly. But the family had gathered to finalise the wedding arrangements, perhaps twenty people crowded onto sofas and plastic chairs with tea and samosas, and Vinod Chacha was in full voice. He was telling a story about the Scorpio, how he'd personally chosen the colour and the model, how the girl's father had wanted to give a smaller car but Vinod had *explained* to him that for a family of their standing, in their circle, it would look bad. "But no pressure, no pressure at all," he said, laughing his big laugh. "Whatever they give, they give with love."
+He hadn't meant to do it so publicly. But the family had gathered to finalise the wedding arrangements, perhaps twenty people crowded onto sofas and plastic chairs with tea and samosas, and Vinod Chacha was in full voice. He was telling a story about the Scorpio, how he'd personally chosen the colour and the model, how the girl's father had wanted to give a smaller car but Vinod had *explained* to him that for a family of their standing, in their circle, it would look bad. "But no pressure, no pressure at all," he said, laughing his big laugh. "Whatever they give, they give with love."
 
 And Kabir, sitting on a plastic chair by the door, heard himself say:
 
@@ -98,9 +100,11 @@ The room went silent. Somebody's teacup clinked against a saucer.
 
 Vinod Chacha turned slowly in his chair. His face was going red. "What did you say?"
 
-Every part of Kabir wanted to say *nothing, Chacha, sorry, just joking*. He could feel the old pull to stand up, mumble something and leave the room. He thought of a tin shed on a terrace in the rain, and his sister's voice. *Stay in the room.*
+Every part of Kabir wanted to say *nothing, Chacha, sorry, just joking*, with the small smile that went with it. The door was at his shoulder, open to the verandah. Two steps. He had been taking those two steps all his life: to his room, to his headset, to the terrace, out of every room where something was about to cost him. Everyone would let him go. Letting people go was what this family did best. His weight had already shifted forward on the plastic chair.
 
-He stayed.
+He thought of a tin shed on a terrace in the rain, and his sister's voice. *Stay in the room.*
+
+He sat back.
 
 "I said they're not giving it with love," he said. His voice was shaking, but it carried. "Neha's father is taking a loan for that car. I saw his face at the tilak. He was standing by the window doing sums. Chacha, Meera saw that face on her father, and I didn't listen."
 
@@ -110,7 +114,11 @@ He stayed.
 
 The room was absolutely still.
 
-"I lost her," he said again, more quietly. "And I've had a year to think about why. We tell everyone she had an ego. That she was too proud. That her family was difficult." He looked around the room, at the aunts and uncles and cousins, at Rohit sitting frozen in the corner, at his own mother by the window. "But that's not why. We didn't lose Meera because of her. We lost her because of us. Because of what you said at that dinner, Chacha. Because my mother laughed. Because my father said nothing. And because I said nothing. Her father was ready to take a loan of nine lakh rupees out of his pension because of one sentence from our family. And not one of us stood up and said *no*."
+"I lost her," he said again, more quietly. "And I've had a year to think about why. We tell everyone she had an ego. That she was too proud. That her family was difficult. I told myself the same thing every night for months." He looked around the room, at the aunts and uncles and cousins, at Rohit sitting frozen in the corner, at his own mother by the window. "But that's not why. We didn't lose Meera because of her. We lost her because of us. Because of what you said at that dinner, Chacha. Because my mother laughed."
+
+By the window, Nirmala held his eyes and did not look away.
+
+"Because my father said nothing. And because I said nothing. Her father was ready to take a loan of nine lakh rupees out of his pension because of one sentence from our family. And not one of us stood up and said *no*."
 
 He took a breath.
 
@@ -126,13 +134,13 @@ And from the sofa on the other side of the room, a quiet voice said:
 
 Every head turned.
 
-Rajiv Mathur was sitting very straight, with his hands on his knees, looking at his younger brother. He had not raised his voice. He never raised his voice. But something in his face was different, something Kabir had seen once before, at a kitchen table in July, when his father had sat down and put his hand on his wife's.
+Rajiv Mathur was sitting very straight, with his hands pressed flat on his knees, as if he were holding himself down in the chair. He had not raised his voice. He never raised his voice. But there was something in his face that Kabir had seen once before, at a kitchen table in July, when his father had pulled out the third chair and put his hand on his wife's.
 
-"Kabir is right," Rajiv said again. "We were wrong in Bhopal. I was wrong. I sat there and looked at my plate while you shamed that man in his own house, and I said nothing, and my son paid for it, and so did that girl, and so did her father." He paused. His voice did not shake. "I've worked in a bank for thirty-one years, Vinod. You know how many fathers I've seen come in for loans for their daughters' weddings? You know how many of them I've seen come back five years later, unable to pay, selling their houses?" He shook his head slowly. "I won't be part of it again. Not for Rohit. Not for anyone."
+"Kabir is right," Rajiv said again. "We were wrong in Bhopal. I was wrong. I sat there and looked into my dal while you shamed that man in his own house, and I said nothing, and my son paid for it, and so did that girl, and so did her father. I've worked in a bank for thirty-one years, Vinod. You know how many fathers I've seen sit across my desk asking for a loan for a daughter's wedding? You know how many came back five years later, unable to pay, to ask about selling the house?" He shook his head slowly. "I won't be part of it again. Not for Rohit. Not for anyone."
+
+He reached for his tea. His voice had not shaken once, but the cup rattled against its saucer all the way up.
 
 Vinod Chacha stared at his elder brother as if a piece of furniture had suddenly begun to speak.
-
-Nobody said anything for a long moment.
 
 Then, from the corner, a voice so soft that at first nobody was sure who had spoken:
 
@@ -144,7 +152,7 @@ It was Rohit. Twenty-six, cheerful, soft-spoken, who had never in his life contr
 
 ---
 
-It did not end neatly. Things in families rarely do.
+It did not end neatly.
 
 Vinod Chacha shouted for a while, about respect, about modern boys, about how nobody in this family knew how the world worked. Then he stormed out to the verandah and sat there smoking for an hour while the family whispered inside. Chachi cried. Two of the aunts took Vinod's side and three took Kabir's, and the argument spilled over into the family WhatsApp group for a week, in long messages full of capital letters and folded-hands emojis.
 
@@ -160,7 +168,7 @@ Kabir never knew whether that was an apology. He decided to count it as one.
 
 He went to Bhopal at the end of October, by himself, on the overnight train.
 
-He didn't tell his family until he'd bought the ticket. He didn't tell anyone why. He had called Ashok Srivastava's number three times over three days before he finally let it ring, and when the old schoolmaster answered, Kabir said who he was and asked, very formally, whether he could come and see him. There had been a long silence on the line. Then Ashok had said: "Saturday. Ten o'clock." And hung up.
+He didn't tell anyone why. He had called Ashok Srivastava's number three times over three days before he finally let it ring, and when the old schoolmaster answered, he asked very formally whether he could come and see him. There had been a long silence on the line. Then Ashok had said: "Saturday. Ten o'clock." And hung up.
 
 He lay on the upper berth all night listening to the wheels on the tracks. Somewhere around Jhansi, where his grandfather had once cooked a terrible khichdi for a crying bride, he fell asleep, and dreamed of nothing he could remember.
 
@@ -168,9 +176,9 @@ The house in Bhopal was a modest two-storey building in a government colony, pai
 
 Meera's mother answered the door. Sunanda Srivastava looked at him without expression, said "Namaste" in a voice like a closed window, and stood aside to let him in. He touched her feet. She allowed it, but didn't bless him.
 
-Meera wasn't there. He'd known she wouldn't be; she was in Pune. He was relieved and desolate at the same time.
+Meera wasn't there. He'd known she wouldn't be; she was in Pune. In a frame by the stairs she was eight years old, in a school pinafore, missing a front tooth. He looked away from it quickly, as if he had no right.
 
-In the drawing room, under the diwan, he noticed a cardboard carton with its flaps folded shut. He didn't know what was in it. He would only find out much later.
+In the drawing room, under the diwan, he noticed a cardboard carton with its flaps folded shut. He didn't know what was in it.
 
 Ashok was on the verandah, in a white kurta and a grey sweater, sitting in a cane chair with the morning newspaper folded on his knee. He looked older than Kabir remembered. Thinner. He didn't get up.
 
@@ -178,11 +186,11 @@ Ashok was on the verandah, in a white kurta and a grey sweater, sitting in a can
 
 Kabir sat.
 
-Sunanda brought tea, set it down without a word and went back inside. Kabir looked at the cup. He thought of what Meera had once told him, laughing, in one of their late-night phone calls: *My father says refusing tea in an Indian home is a small act of violence.* He picked it up with both hands and drank.
+Sunanda brought tea, set it down without a word and went back inside. He thought of something Meera had once told him, laughing, on one of their late-night calls: *My father says refusing tea in an Indian home is a small act of violence.* He picked it up with both hands and drank.
 
 ---
 
-He had rehearsed what he would say all night on the train. As with his mother in the kitchen in July, the rehearsed words left him the moment he opened his mouth. What came out was plainer.
+He had rehearsed all night on the train. The rehearsed words left him the moment he opened his mouth. What came out was plainer.
 
 "Uncle, I've come to say sorry."
 
@@ -196,7 +204,7 @@ He took a breath.
 
 "No," said Ashok.
 
-"Uncle, please, it's the least—"
+"Uncle, please."
 
 "No," Ashok said again, gently. "It's already being repaid." He looked out at the marigolds. "Meera is repaying it. Fifty thousand every month since June. I've tried to send it back. She sends it again. She says if I keep sending it back the bank will charge me for every transfer and I'll spend my whole retirement fighting with my daughter." The faintest smile touched his face and went away. "There's one instalment left."
 
@@ -214,7 +222,7 @@ Kabir nodded.
 
 He let that sit.
 
-"For thirty-four years," he said, "I stood in front of boys every morning at assembly and told them that dowry is a crime and a sin. I suspended a teacher once, for making a joke about it in the staff room. I was very proud of that. Very righteous." He shook his head. "And then your uncle said one sentence at my own table, about my own daughter, and I said *of course, bhai sahab*. Of course. I didn't even hesitate. Two nights later I was on the phone asking my friend for a loan. I was ready to sell everything I had preached for thirty-four years, for nine lakh rupees, because I was afraid. Afraid she would be left unmarried. Afraid of what people would say. Afraid of four hundred cards and three hundred and twelve households asking questions." He was silent for a moment. "That night I learned something about myself that I didn't want to know. I learned I was a coward too. Not your uncle's fault. Not yours. Mine."
+"For thirty-four years," he said, "I stood in front of boys every morning at assembly and told them that dowry is a crime and a sin. I suspended a teacher once, for making a joke about it in the staff room. I was very proud of that. Very righteous." He shook his head. "And then your uncle said one sentence at my own table, about my own daughter, and I said *of course, bhai sahab*. Of course. I didn't even hesitate. Two nights later I was on the phone asking my friend for a loan. I was ready to sell everything I had preached for thirty-four years, for nine lakh rupees, because I was afraid. Afraid she would be left unmarried. Afraid of what people would say. Afraid of four hundred cards and three hundred and twelve households asking questions. That night I learned something about myself that I didn't want to know. I learned I was a coward too. Not your uncle's fault. Not yours. Mine."
 
 He picked up his own tea and looked at it.
 
@@ -222,27 +230,27 @@ He picked up his own tea and looked at it.
 
 ---
 
-They sat together on the verandah for a while longer. Neither said much. It was, Kabir thought afterwards, one of the strangest and most peaceful half-hours of his life.
+They sat on the verandah a while longer without saying much. At some point Sunanda came out for the cups. She looked at her husband's face, and then at Kabir's, and went back inside, and came out again with two fresh cups that nobody had asked for.
 
-When he finally stood to go, Ashok stood too. He walked Kabir to the gate. At the gate he stopped.
+When he finally stood to go, Ashok walked him to the gate, and stopped there.
 
-"I taught for thirty-four years," he said. "Thousands of boys. You know how many came back, years later, to say sorry for something? For cheating in an exam, for breaking a window, for being cruel to another boy?" He held up one hand, fingers spread. "Maybe this many. Maybe fewer." He looked at Kabir for a long moment. "It takes more courage to come back than to do anything else. Remember that."
+"I taught for thirty-four years," he said. "Thousands of boys. You know how many came back, years later, to say sorry for something? For cheating in an exam, for breaking a window, for being cruel to another boy?" He held up one hand, fingers spread. "Maybe this many. Maybe fewer. It takes more courage to come back than to do anything else. Remember that."
 
 Kabir touched his feet. This time, Ashok put his hand on his head.
 
 "Do you want me to tell her?" Ashok said. "That you came?"
 
-Kabir thought about it. He found, to his own surprise, that he knew the answer.
+Kabir thought about it. *Yes* was already in his mouth. *Tell her I came on the train. Tell her I drank the tea.* He found, underneath it, that he already knew the answer.
 
 "No, Uncle," he said. "I didn't come for that. I came because it was right."
 
-He walked down the lane toward the main road to find an auto. He didn't look back. If he had, he would have seen the old schoolmaster still standing at the gate, watching him go, with an expression on his face that Ashok Srivastava had not worn in nearly a year.
+He walked down the lane to find an auto. He didn't look back. If he had, he would have seen the old schoolmaster still standing at the gate where, a year before, he had waved a hired Innova out of sight, one hand on the latch, watching until the boy turned the corner.
 
 ---
 
 Meera came home for Diwali, and for Anshul's birthday, which fell three days before it.
 
-The house was being turned upside down in the usual way, the way every Indian house is turned upside down in the weeks before Diwali. Every cupboard emptied, every fan wiped, every brass lamp polished with tamarind and ash, every old newspaper and broken bucket and dried-up pen sold to the raddiwala or thrown out. Meera's mother had been doing it alone for twenty years. This year, for the first time, Meera tied a dupatta around her hair and helped.
+The house was being turned upside down, the way every Indian house is in the weeks before Diwali: cupboards emptied, fans wiped, brass lamps polished with tamarind and ash, old newspapers sold to the raddiwala. Meera's mother had been doing it alone for twenty years. This year, for the first time, Meera tied a dupatta around her hair and helped.
 
 On the second afternoon they reached the storeroom at the back of the house, a narrow, airless room full of the things a family can't bear to throw away. In the corner, under a stack of old blankets, was a black tin trunk that Meera had seen her whole life and never once seen opened.
 
@@ -256,7 +264,7 @@ On top, wrapped in a faded silk saree, was a flat red velvet case. Meera opened 
 
 Inside, on a bed of yellowed satin, lay a gold medal on a ribbon. The inscription, in Hindi and English, said that it was awarded for first rank in the Master of Arts examination in Hindi Literature, Barkatullah University, to *Sunanda Saxena*.
 
-Saxena. Her mother's maiden name.
+Saxena. Her mother's maiden name. Meera had known it the way you know the name of a station your train has never stopped at.
 
 Under the medal was a folded letter on official stationery, the paper gone soft and brown at the edges. Meera unfolded it. It was a letter of appointment, offering Smt. Sunanda Srivastava the post of Lecturer in Hindi at a government college in Bhopal. The date at the top was twenty-two years ago, the year Meera turned five.
 
@@ -282,31 +290,31 @@ Meera couldn't answer.
 
 "Do you remember," her mother said, "the year you stayed with Rekha Mausi? You were six. Four months."
 
-Meera remembered. She remembered it with a kind of dull childhood ache she had never examined. She had been sent away to her aunt's house, for what seemed like forever. She had cried every night. And when she came home, her mother had been thin and tired and distracted, always holding Anshul, always on the phone with doctors. Meera had decided, at six, with the merciless logic of a child, that her mother loved her brother more. She had decided it so firmly that she had never thought to question it. She had gone to her father instead. Her father had become her whole world: her protector, her manane-wala, the one who came when she sulked. And her mother had become, in her mind, *just a housewife*. The quiet one in the kitchen. The one who hadn't done anything with her life.
+Meera remembered. She had been sent to her aunt's house with a small suitcase packed in a hurry, for what seemed like forever. She had cried every night and marked off the days on the back page of a school notebook until there were too many to count. And when she came home, her mother had been thin and distracted, always holding Anshul, always on the phone with doctors. Meera had decided, at six, with the merciless logic of a child, that her mother loved her brother more. She went to her father instead. He became her whole world: her protector, her manane-wala, the one who came when she sulked. And her mother became, in her mind, *just a housewife*. The quiet one in the kitchen. The one who hadn't done anything with her life.
 
 "That was the second surgery," her mother said. "In Delhi. Your father and I slept in the corridor of the hospital for eleven weeks. On newspapers. We couldn't take you; there was nowhere for you to stay. I used to read Mahadevi Varma to Anshul in the ICU, because it was the only thing I had with me." She smiled again, very faintly. "*Main neer bhari dukh ki badli*. I am a cloud full of the water of sorrow. That was the line I read most. It felt like me, those years."
 
 She looked down at the medal in Meera's hand.
 
-"But clouds also bring the rain, beta. And rain is what makes things grow. Your brother is twenty-two this week. He's going to be an engineer. That's my thesis. That's my lectureship." She touched Meera's hair. "I don't regret it. Not one day."
+"But clouds also bring the rain, beta. Your brother is twenty-two this week. He's going to be an engineer. That's my thesis. That's my lectureship." She touched Meera's hair. "I don't regret it. Not one day."
 
 ---
 
-Meera began to cry. Not the way she'd cried on the floor of her rented room in Pune, with the bangle in her hand: that had been grief, sudden and total, like monsoon rain. This was something else. This was shame, and love, and twenty-two years of a story she had got completely wrong.
+Meera began to cry. Not the way she'd cried on the floor of her rented room in Pune, with the bangle in her hand. That had come all at once, like monsoon rain. This came slowly, from further down, from under twenty-two years of a story she had told herself and got completely wrong.
 
-"I said it," she whispered. "I said you were just a housewife. I said it to my friends. I thought it for years. I thought you never did anything with your life—"
+"I said it," she whispered. "I said you were just a housewife. I said it to my friends. I thought it for years. I thought you never did anything with your life."
 
-"I know," said her mother. "I heard you once. On the phone, to Tanvi, when you were in college." She said it without bitterness, as simply as she might have said *it's going to rain*. "It hurt. I won't lie to you. I went to the kitchen and cried into the dal." She paused. "But I knew you would understand one day. Daughters usually do. Usually around the time they're about to become mothers themselves." A wry look. "You're a little early."
+"I know," said her mother. "I heard you once. On the phone, to Tanvi, when you were in college." She said it without bitterness, as simply as she might have said *the milk is boiling*. "It hurt. I won't lie to you. I went to the kitchen and cried into the dal, and then I served it to you. But I knew you would understand one day. Daughters usually do. Usually around the time they're about to become mothers themselves." A wry look. "You're a little early."
 
 Meera put her arms around her mother's waist, where she sat on the old trunk, and pressed her face into her mother's lap, the way she had not done since she was six years old, before the year she was sent away. Her mother stroked her hair, and said nothing, and let her cry.
 
-They sat like that on the floor of the storeroom among the old blankets and the broken buckets for a long time, while outside, somewhere in the colony, a child set off the first firecracker of the season, too early, and someone's mother shouted at him.
+They sat like that among the old blankets and the broken buckets for a long time, while outside, somewhere in the colony, a child set off the first firecracker of the season, too early, and someone's mother shouted at him.
 
 ---
 
-That night, after dinner, after Anshul's cake had been cut and the candles blown out and the relatives had gone home, Meera found her father on the verandah.
+That night, after Anshul's cake had been cut and the relatives had gone home, Meera found her father on the verandah.
 
-He was sitting in his cane chair in the dark with the marigolds and the guava tree. She sat on the step at his feet, the way she had as a girl, and leaned her head against his knee.
+He was sitting in his cane chair in the dark. She sat on the step at his feet, the way she had as a girl, and leaned her head against his knee.
 
 "Papa. Did you know about Mummy's medal?"
 
@@ -328,8 +336,6 @@ Meera couldn't speak.
 
 "I asked him if he wanted me to tell you that he'd come," her father said. "He said no. He said, *I didn't come for that. I came because it was right.*"
 
-He looked down at her.
-
 "I've taught thousands of boys, Meera. You learn to tell, after a while, which ones are performing and which ones mean it." He was quiet for a moment. "He meant it."
 
 ---
@@ -340,7 +346,7 @@ She had not looked inside it in nearly a year. Nobody had. She folded back the f
 
 Eighty-eight maroon cards with gold-foil Ganeshas looked up at her, in neat stacks, exactly as they had been left. *Chi. Kabir. Sau. Ka. Meera.* The tiny lotuses on the border caught the light from the street lamp outside the window.
 
-She took one out. She held it for a long time. Then she put it, carefully, between the pages of her notebook, the one with *Say it, or let it go* written in it, and pushed the carton back under the diwan.
+She took one out and ran her thumb along the small gold word between their two names. Then she put it, carefully, between the pages of her notebook, the one with *Say it, or let it go* written in it, and pushed the carton back under the diwan.
 
 In her room, before she slept, she took the silver bangle out of its red cloth pouch and turned it in her fingers until the small engraved lotus caught the light.
 

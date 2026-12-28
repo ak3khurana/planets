@@ -10,13 +10,13 @@ Wherever you are, the next step is the same. It's small, and it's today.
 
 You don't have to become a mature person all at once. Nobody does. Kabir didn't wake up one morning transformed. He learned to make one cup of tea. Then he went for one walk at five in the morning. Then he wrote one line in a ledger, had one honest conversation with his mother, and made one train journey to say sorry. Meera didn't become a different woman overnight. She cooked one burnt dal, unpacked one suitcase, deleted one app, sat down at one kitchen table with a biscuit tin, and walked out of one room by herself.
 
-That's how the steps are walked. Not in a leap, but one step and then another, for years, until one day you look back and realise how far you've come.
+That's how the steps are walked. One cup of tea is not a changed life. A few hundred of them are.
 
-So close this book and choose one thing. Just one. Choose it from the practices at the end of any chapter, or from a question in the Mirror that you couldn't answer, or from the thing you already know, deep down, that you need to change. Then begin it today. Not tomorrow, not after the exams, not after the promotion, not after the wedding. Today.
+So close this book and choose one thing. Just one. Choose it from the practices at the end of any chapter, or from a question in the Mirror that you couldn't answer, or from the thing you already know you need to change. Then begin it today. Not tomorrow, not after the exams, not after the wedding. Today.
 
 ---
 
-If it helps, here are the seven steps again, each in a single sentence, to carry with you.
+Here are the seven steps again, one sentence each, to carry with you.
 
 **The first step:** Get up from the high chair and go to the stove. Become someone who feeds.
 
@@ -42,16 +42,17 @@ I want to end by turning that sentence around, because it holds a hope as well a
 
 **If you become the right person, you change everything.**
 
-You change the marriage you'll one day have, whoever it's with. You change the home your children will grow up in, and the patterns they'll carry into their own marriages, and their children's after them. You may change your parents, the way Kabir's father finally learned to stay in the room. You may even change your extended family, the way one young man's refusal to stay silent saved a hardware-shop owner in Sitapur from a debt he couldn't afford. You become the place where something old and broken ends, and something new and good begins.
+You change the marriage you'll one day have. You can't make anyone else ready; that was never in your hands. But you can stop being the reason it fails. You change the home your children will grow up in, and what they carry into their own marriages. You may change your parents, the way Kabir's father finally learned to stay in the room. You may even change your extended family, the way one young man's refusal to stay silent spared a hardware-shop owner in Sitapur a debt he couldn't afford. You become the place where something old and broken ends, and something new begins.
 
 That's the work of the years before the fire. It's slow and private and hard, and nobody will photograph it. But it's the most important preparation you'll ever make, far more important than the venue, the lehenga, the menu or the four hundred cards.
 
 ---
 
-So go now. Begin.
+So go now. Begin. And if no elder has ever put a hand on your head and blessed you on your way, let these words be that hand.
 
 May you learn to feed before you are fed. May you be strong enough to hold back. May Lakshmi find your house and stay in it. May your words cool and your doors never close. May you keep what is good, heal what is wounded, and end what must end. May you love through every season, and may the person you marry become, step by step, year by year, your truest friend.
 
+::: closing
 And when at last you stand before the fire, with garlands around your neck and your families weeping happily behind you, may your steps be true, because you've already learned to walk.
 
 *Khush raho.*
@@ -59,3 +60,4 @@ And when at last you stand before the fire, with garlands around your neck and y
 Be happy.
 
 *Sakha saptapadi bhava.*
+:::

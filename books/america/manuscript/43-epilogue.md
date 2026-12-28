@@ -4,13 +4,9 @@
 
 The wheat was turning.
 
-That was the first thing Hannah saw when she stepped onto the back porch of the Hartwig house at a quarter to six on the morning of her wedding. All through May the fields had been green, a deep, wet, almost blue green. Now, in the low light, the whole country around the house was the color of a lion, gold at the tips, still green near the ground, moving all at once when the wind came over it like the coat of some enormous animal breathing in its sleep. Caleb said harvest would come in about two weeks, if the weather held. He said it with a small knock on the porch rail, as if the weather were a neighbor you didn't want to insult.
+That was the first thing Hannah saw when she stepped onto the back porch of the Hartwig house at a quarter to six on the morning of her wedding. All through May the fields had been green, a deep, wet, almost blue green. Now, in the low light, they had gone gold at the tips and stayed green near the ground, and when the wind came over them they moved all at once, like something breathing in its sleep. Caleb said harvest would come in about two weeks, if the weather held. He said it with a small knock on the porch rail.
 
-Rook came around the side of the house and trotted up the steps to lean against her legs. Border collies don't really believe in days off.
-
-"Big day," Hannah told him.
-
-He looked up at her with one brown eye and one blue one, as if he had his doubts. She stood with her coffee and looked past the windbreak of old elms toward the pasture where, if you knew where to look, you could still see a low rectangle in the grass: the outline of a sod house where a man and a woman had spent their first Colorado winter in 1912, and where, three months ago, at sunrise on the first day of spring, a man in a canvas coat had knelt in the frost with his hat in his hands.
+Rook came around the side of the house and leaned against her legs. Border collies don't believe in days off. She stood with her coffee and looked past the windbreak of old elms toward the pasture where, if you knew where to look, you could still see a low rectangle in the grass: the outline of a sod house where a man and a woman had spent their first Colorado winter in 1912, and where, three months ago, at sunrise on the first day of spring, a man in a canvas coat had knelt in the frost.
 
 All her life Hannah had written down the date of things. *July 19, nine skips. August 26, 4:12 a.m.* She reached for her phone now out of pure reflex, and stopped, and put it back in the pocket of her robe.
 
@@ -18,11 +14,11 @@ She didn't need to write this one down. A church full of people was going to rem
 
 ---
 
-Inside, the kitchen was already hot. Joan Hartwig had been up since four, and three pans of kuchen were cooling on the counter: peach, cherry, and the custard kind Hannah had learned to make in March under close supervision.
+Inside, the kitchen was already hot. Joan Hartwig had been up since four, and three pans of kuchen were cooling on the counter: peach, cherry and custard.
 
 And at the sink, drying dishes with a Hartwig dish towel as if she'd been doing it all her life, was Diane Mercer.
 
-She had arrived on Thursday, gripping the armrest of Wes's rental car for the last forty miles and saying, every time they passed a farmhouse, "How do these people *get* anywhere?" But somewhere between the rehearsal and the rehearsal dinner in the church basement, the two mothers had found each other in the kitchen and had not come out since. They agreed about almost everything: sons and daughters, how men load a dishwasher, a certain kind of man who won't go to the doctor.
+She had arrived on Thursday, gripping the armrest of Wes's rental car for the last forty miles and saying, every time they passed a farmhouse, "How do these people *get* anywhere?" But somewhere between the rehearsal and the rehearsal dinner in the church basement, the two mothers had found each other in the kitchen and had not come out since. They agreed about almost everything: how men load a dishwasher, a certain kind of man who won't go to the doctor.
 
 "There she is," said Joan.
 
@@ -32,7 +28,7 @@ Diane turned with the towel in her hands and looked at her daughter, barefoot in
 
 ---
 
-The dress hung on the closet door of Anna's old bedroom under the eaves. It was plain ivory with long sleeves, bought at a shop in Denver for less than Hannah used to spend on a weekend in Breckenridge. Priya, who had driven out from Denver with Dev and a suitcase that was mostly shoes, had pronounced it "devastatingly simple" and then cried.
+The dress hung on the closet door of Anna's old bedroom under the eaves. It was plain ivory with long sleeves, bought at a shop in Denver. Priya, who had driven out from Denver with Dev and a suitcase that was mostly shoes, had pronounced it "devastatingly simple" and then cried.
 
 Diane came up with the veil and a mouthful of bobby pins and stood behind her at the mirror. She worked the way she had once braided Hannah's hair for school: fast, firm, a little too tight.
 
@@ -50,13 +46,13 @@ Hannah laughed. Then she caught her mother's eyes in the mirror and stopped.
 
 "Never let a man be your plan." Diane put both hands on her daughter's shoulders, the two of them in the same frame, the same sharp jaw. "I'd like to amend that."
 
-*Amend.* It was a word Hannah's father used. Diane must have known it.
+*Amend.* It was her father's kind of word, a program word. Diane didn't do anything by accident.
 
 "You can let a man be part of your plan," Diane said. "Just make sure he's a man with a plan of his own, and that it's got you in it." She squeezed once, hard. "That one does. I'll give him that. He's got you in every square inch of it."
 
 ---
 
-Immanuel Lutheran stands by itself at a crossroads eleven miles north of Akron, with nothing around it but wheat, a stand of cottonwoods, a gravel lot and a fenced cemetery where three generations of Hartwigs lie under red granite. It holds about a hundred and sixty people if they like each other. By one-thirty the lot was full of pickups and there were people standing along the back wall.
+Immanuel Lutheran stands by itself at a crossroads eleven miles north of Akron, with nothing around it but wheat, a stand of cottonwoods, a gravel lot and a fenced cemetery where the Hartwigs who came before lie under red granite. It holds about a hundred and sixty people if they like each other. By one-thirty the lot was full of pickups and people were standing along the back wall.
 
 Wes got there early with Eli.
 
@@ -72,11 +68,11 @@ Eli was seven now, freckled and solemn in a small gray suit, carrying a ring pil
 
 "Okay," said Eli, satisfied.
 
-Up in the choir loft, Wes set Leah's old phone on a tripod, aimed it at the altar, and texted his Aunt Carol. Twelve hundred miles away, in the common room of an assisted-living home in Marietta, Carol sat beside Grandma Pat in front of a large television. Grandma Pat, at eighty-two, was too frail to fly and furious about it. She had dressed anyway: lipstick, her good blue cardigan, pearls.
+Up in the choir loft, Wes set Leah's old phone on a tripod and texted his Aunt Carol. Twelve hundred miles away, in the common room of an assisted-living home in Marietta, Carol sat beside Grandma Pat at the big television. Grandma Pat, at eighty-two, was too frail to fly and furious about it. She had dressed anyway: lipstick, her good blue cardigan, pearls.
 
-*She says she can see the altar*, Carol texted. *She says the flowers are too yellow.*
+*She says the flowers are too yellow*, Carol texted.
 
-Calvin and Lorraine Briggs had driven out, two days in Lorraine's Buick, because nobody could talk Calvin onto an airplane. ("I don't trust a machine I can't rewire.") Lorraine wore a hat that made two Lutheran farm wives turn around in frank admiration. Across the aisle sat Henry and Ilse Hartwig, holding hands, the way they had sat in that church every Sunday for sixty-seven years. Leah came in with Priya and Dev and was soon, Wes saw, deep in conversation with Ilse about canning.
+Calvin and Lorraine Briggs had driven out, two days in Lorraine's Buick, because nobody could talk Calvin onto an airplane. ("I don't trust a machine I can't rewire.") Across the aisle sat Henry and Ilse Hartwig, holding hands, the way they had sat in that church every Sunday for sixty-seven years. Leah came in with Priya and Dev and was soon deep in conversation with Ilse about canning.
 
 And in the narthex, in a rented charcoal suit, alone, stood Dan Mercer.
 
@@ -84,7 +80,9 @@ And in the narthex, in a rented charcoal suit, alone, stood Dan Mercer.
 
 He had been sober eight years and four months. For the first time in a long time, he wanted a drink.
 
-It wasn't a strong want. It was more like an old dog that comes and lies down at your feet out of habit: you notice it, you know what it is, and you let it lie. He stood by the guest book with the organ starting softly in the sanctuary and looked at his hands. They hadn't shaken on top of a forty-foot pole in an ice storm. They were shaking now.
+It wasn't a strong want. It was more like the skinny orange cat with half an ear that had lived eleven years in his father's garage because he fed it one summer when he was told not to. Nobody had fed this one in eight years. It still came around on the big days. He didn't feed it. He stood by the guest book with the organ starting softly in the sanctuary and looked at his hands. They hadn't shaken on top of a forty-foot pole in an ice storm. They were shaking now.
+
+There was a back pew by the wall, like the one at Fourth Street on Christmas Eve. He had already looked. Nobody would blame him. Half the church would think it was the decent thing.
 
 Calvin came out through the double doors and reached over and straightened his tie.
 
@@ -92,7 +90,7 @@ Calvin came out through the double doors and reached over and straightened his t
 
 "I'm breathing."
 
-"You're doing something. I don't know that I'd call it breathing." He patted the tie flat. "Walk her up there, give her to that boy, sit down. That's the whole job. You've climbed harder things." He looked at Dan a moment more. "And you're not doing it by yourself."
+"You're doing something. I don't know that I'd call it breathing." He patted the tie flat. "Walk her up there, give her to that boy, sit down. Front pew. Not the back one." He looked at Dan a moment more. "You've climbed harder things. And you're not doing it by yourself."
 
 The doors swung shut behind him.
 
@@ -104,9 +102,13 @@ Then Diane came around the corner in a dark green dress and the pearl earrings h
 
 "You stepped on mine."
 
-"I know." He almost smiled. "I remember."
+"I know."
 
-She came and stood on his right, and then the door from the stairs opened and Hannah came out.
+She looked him over and tugged his left cuff straight, a quarter of an inch, the way she'd straighten a picture in somebody else's house. He stood very still for it.
+
+"Sleeves fit this time," she said.
+
+She stepped back, leaving room between them, and the door from the stairs opened and Hannah came out.
 
 Dan had a whole sentence ready. He had written it the night before in block capitals in his motel room in Akron, and torn it up, and written it again. It was a good sentence. It was gone.
 
@@ -120,23 +122,23 @@ She took her mother's arm with her left hand and her father's with her right, an
 
 ---
 
-Pastor Tim Lindquist was a tall, mild man with a gray beard who had married half the county and buried the other half. Back in April, when Hannah and Caleb asked for the prayer-book words, *thee* and *plight thee my troth* and all of it, he had looked at them over his glasses for a while.
+Pastor Tim Lindquist was a tall, mild man with a gray beard who had married half the county and buried the other half. Back in April, when Hannah and Caleb asked for the old prayer-book words, he had looked at them over his glasses for a while.
 
 "Those words are older than this church," he said finally. "They're older than this state. They're older than this country. I think that's a fine idea."
 
-So when the congregation had sat down in a long rustle of Sunday clothes, he asked the question that is left out of a lot of weddings now. Hannah had asked him to keep it in.
+So when the congregation had sat down, he asked the question that is left out of a lot of weddings now. Hannah had asked him to keep it in.
 
 "Who gives this woman to be married to this man?"
 
 The church was very quiet. Out in the lot, a meadowlark was singing on a fence post.
 
-In his first letter to his son, almost two years ago, Dan had written that when he stood at the front of a church and said *I, Daniel, take thee, Diane*, there hadn't been much of an *I* there to give. In his last letter to his daughter he had written that he couldn't give her away, because he had given her up. But if she would let him walk beside her, he would walk.
+Dan had settled the order of the words months ago, alone, at the table over the laundromat. Her mother first. Diane had walked their daughter every step that counted; she had earned the front of the sentence. It was the next word he was afraid of. The last time he had said it in a church, in a rented tux, *I, Daniel, take thee, Diane*, there had been hardly anybody standing behind it.
 
-He had walked.
+He had asked only to walk beside her. He had walked.
 
 "Her mother and I do," he said.
 
-His voice cracked on the *I*. It didn't break. He put her hand into Caleb's, and he and Diane went and sat down together in the front pew. In a common room in Ohio, Grandma Pat took a tissue out of her cardigan sleeve and said, loudly, to no one, "Well. *There* he is."
+His voice cracked on the *I*. It didn't break. He put her hand into Caleb's, and in the front pew Diane moved her purse off the seat beside her so that he could sit down. In a common room in Ohio, Grandma Pat took a tissue out of her cardigan sleeve and said, loudly, to no one, "Well. *There* he is."
 
 ---
 
@@ -144,15 +146,15 @@ Caleb said his vow first, slowly, plainly, looking straight at her, in the voice
 
 "I, Caleb, take thee, Hannah, to my wedded wife…"
 
-In the front pew, Wes heard the *I* and thought, without meaning to, of a shoebox. For years he had been a man who decided nothing, and he had believed that kept him safe. It turns out you can't hand yourself to another person if you've never picked yourself up.
+In the front pew, Wes heard the *I* and thought of a shoebox under a white hard hat, and of the man who had dropped envelopes into it unopened for half a year because opening one would have meant deciding something. He couldn't have said which morning he stopped being that man. One of the ones at six-twenty.
 
 "…to have and to hold…"
 
-Hannah looked at Caleb's hands holding hers: big, rough, a white scar across one knuckle from baler twine when he was fourteen. She thought about an evening last fall on the tailgate of his truck at the edge of the north quarter, when she had leaned toward him and he had taken her hand and said he wanted to wait. She had said it out loud before she could stop herself: *No one has ever wanted me enough to wait.*
+Hannah looked at Caleb's hands holding hers: big, rough, a white scar across one knuckle from baler twine when he was fourteen. Once, in the back pew of a cathedral in Denver, she had noticed that *to have* and *to hold* were two different verbs. She had spent four years with a man who wanted the first one. She thought of a tailgate last fall, and the easy thing she had offered, and Caleb turning her hand over in his as if he were reading it. *No one has ever wanted me enough to wait.*
 
 "…from this day forward…"
 
-Diane felt her ex-husband's shoulder beside hers. She thought about Christmas Day, switching on a porch light for a man she had sworn would never see it again, and the cold coming up through the porch boards, and herself saying, *I don't forgive you yet. But I'm going to stop needing to hate you.* It had been all she had. It had turned out to be enough to start with. The past was still there, the way the flood lines are still painted on the old buildings by the river. But it had become a place you visit, not a place you live.
+Diane felt her ex-husband's shoulder beside hers. She thought about Christmas Day, switching on a porch light at twenty past four for a man she had sworn would never see it again, and the cold coming up through the porch boards, and herself saying, *I don't forgive you yet. But I'm going to stop needing to hate you.* It had been all she had. It had turned out to be enough to start with. The flood marks were still painted on the old brick building at the top of the landing, *1913* and *1937*. The town had just gone on living below the line.
 
 "…for better, for worse…"
 
@@ -160,11 +162,11 @@ Calvin Briggs, who did not believe in looking anywhere but straight ahead in chu
 
 "…for richer, for poorer…"
 
-Joan Hartwig thought about hail. Last June, ten minutes of white thunder had taken forty percent of a crop, and the first thing her son did afterward was drive to the Ostrander place to see if the old couple was all right.
+Joan Hartwig thought about hail: ten minutes of white thunder last June, forty percent of the wheat flattened a week before harvest, and her son's truck turning in at the Ostrander place before he had looked at one acre of his own.
 
 "…in sickness and in health…"
 
-In Wes's breast pocket, the phone buzzed. *One-oh-nine.* For eleven months it had been set to wake him whenever the boy's numbers went wrong in the night, six blocks away, and every time it did, he had called Leah, who was already up, and stayed on the line with her in the dark until the number came back. He hadn't missed one.
+In Wes's breast pocket, the phone buzzed. *One-oh-nine.* For eleven months the boy's numbers had come to his phone as well as to Leah's, and three nights a week it was his alarm that went off at three, six blocks away, so that she could sleep straight through. He had told a six-year-old *every one*. He hadn't missed one.
 
 "…to love and to cherish…"
 
@@ -178,29 +180,31 @@ And Dan Mercer closed his eyes. He had promised *till death* once, in a church n
 
 *Troth.* It's the same old word as *truth*. Hannah had looked it up.
 
-Then it was her turn. She said every word of it back to him, from *I, Hannah* to *troth*, and her voice did not shake once. She had kept her voice steady beside a great many people on the worst nights of their lives. This time she wasn't steadying it for anyone. She was just saying it, because it was true, and because she was finally a person who could keep it.
+Then it was her turn. She said every word of it back to him, from *I, Hannah* to *troth*, and her voice did not shake once. She had kept her voice steady beside a great many people on the worst nights of their lives. This time she wasn't steadying it for anyone. Somewhere in the middle of it, for once, she had no idea what time it was.
 
-When Pastor Lindquist said *You may kiss the bride*, Rook, shut in Caleb's truck in the shade with the windows down, began barking at the top of his lungs. Everyone laughed. In a common room in Ohio, Grandma Pat said, "Well, that's a *dog*."
+When Pastor Lindquist said *You may kiss the bride*, Rook, shut in Caleb's truck with the windows down, began barking at the top of his lungs. Everyone laughed. In a common room in Ohio, Grandma Pat said, "Well, that's a *dog*."
 
 ---
 
-The machine shed had been emptied, swept, and hosed out, and the combine was parked along the windbreak like a retired guest. The Hartwig cousins had strung lights from every rafter, so that when the sun went down the shed glowed in the dark fields like a lantern somebody had set on the ground. There was hotdish, and brisket, and a coffee urn the size of a water heater that the church women ran with military discipline. And there were two men by the iced-tea tub, one Black and one white, one nearly seventy and one nearly sixty, both sober, talking about grounding conductors as if nothing in the world could be more interesting.
+The machine shed had been swept and hosed out, and the combine was parked along the windbreak like a retired guest. The Hartwig cousins had strung lights from every rafter, so that when the sun went down the shed glowed in the dark fields like a lantern somebody had set on the ground. There was hotdish, and brisket, and a coffee urn the size of a water heater that the church women ran with military discipline. And there were two men by the iced-tea tub, one Black and one white, one nearly seventy and one nearly sixty, both sober, talking about grounding conductors as if nothing in the world could be more interesting.
 
-After the first dances, and one slow turn around the floor by Henry and Ilse Hartwig that the whole shed clapped through, a country DJ from Yuma with a beard down to his belt buckle announced the dollar dance.
+After the first dances, and one slow turn around the floor by Henry and Ilse Hartwig that the whole shed clapped through, a country DJ from Yuma with a beard down to his belt buckle announced the dollar dance, a dollar a turn with the bride, toward the honeymoon.
 
-Leah had never seen one. "They *pay* to dance with her?"
-
-"Dollar a dance," said Wes. "Goes toward the honeymoon."
-
-So the line formed, with Caleb's uncle holding the apron: farmers in pressed shirts, women from the Altar Guild, Priya (who paid five dollars and told Hannah she'd been wrong, the dress wasn't devastatingly simple, it was simply devastating), Eli (who danced with his aunt-to-be by standing on her feet), and Calvin, who danced with grave courtliness.
+The line formed, with Caleb's uncle holding the apron: farmers in pressed shirts, women from the Altar Guild, Priya (who paid five dollars and told Hannah she'd been wrong, the dress wasn't devastatingly simple, it was simply devastating), Eli (who danced with his aunt-to-be by standing on her feet), and Calvin, who danced with grave courtliness.
 
 Dan waited at the end of the line.
 
-When his turn came he put his dollar in the apron. Then he took a folded envelope from his inside pocket and put that in too. Caleb's uncle raised his eyebrows; Dan shook his head slightly: *don't*. The DJ put on something slow and old. Dan took his daughter's hand and put his other hand on her back, very lightly, the way you'd hold something you had once dropped, and they moved in a small careful square on the concrete floor under a thousand small lights.
+When his turn came he put his dollar in the apron. Then he took a folded envelope from his inside pocket and put that in too. Caleb's uncle raised his eyebrows; Dan shook his head slightly: *don't*.
 
-He didn't say anything. He had written her a stack of letters in two years and said everything he knew how to say in them. The rest of it wasn't the kind of thing words were any use for.
+The DJ, who had his instructions from the bride, put on Bob Seger.
+
+Dan heard the first bars and looked at his daughter. She was waiting with her hand out, her face perfectly composed, the way it went when she had planned something. He took her hand and put his other hand on her back, very lightly, the way you'd hold something you had once dropped, and they moved in a small careful square on the concrete floor under a thousand small lights. The last time they had danced she had been about six, standing on his sock feet in the kitchen on Wooster Street, his boots left by the door where she made him leave them.
+
+He didn't say anything. Everything he knew how to say, he had already put in writing. His hand on her back had been shaking since the narthex.
 
 Hannah put her head on his shoulder.
+
+After a while it stopped.
 
 When the toasts came, the DJ asked whether the father of the bride would like to say a few words. The whole shed turned. Dan stood up, lifted his glass of iced tea toward Hannah and Caleb, held it there a moment, and sat back down.
 
@@ -216,13 +220,17 @@ He stood up with the microphone in one hand and a piece of paper in the other, l
 
 Laughter.
 
-"When we were kids, Hannah wrote down the date of everything. When I lost a tooth. When I threw up on the school bus. When I skipped a stone nine times and our dad only got eight. That one's in there twice." He looked at his sister. "When she told me she was marrying a farmer, I said, 'Han, you can't control the weather.' And she said, 'Watch me.'"
+"When we were kids, Hannah wrote down the date of everything. When I lost a tooth. When I threw up on the school bus. When I skipped a stone nine times and our dad only got eight. She underlined that one." He looked at his sister. "When she told me she was marrying a farmer, I said, 'Han, you can't control the weather.' And she said, 'Watch me.'"
 
 More laughter. Caleb nodded slowly, as if this were simply true.
 
 "Caleb, when you got on a plane at Christmas to fly halfway across the country and ask a man for a blessing he didn't think he had the right to give, I thought you were crazy. I'd like to say on the record, in front of all these people and your grandmother, that I was wrong." He paused. "I was wrong about a lot of things the last couple of years. It's turned out to be a pretty good habit."
 
-"I was eleven," he said, "when I learned what a porch light was for. I thought it was so somebody could find his way home. I kept one on a long time, waiting." The shed had gone very quiet. "It took me almost twenty years to figure out that a porch light isn't really for the person who's out there. It's for the people inside. It's how a house says, *We're still here. We didn't go anywhere.*" He turned to his sister. "Han, you've spent your whole life being the one who stays up. The one who keeps the light on for everybody else. You're allowed to let somebody keep it on for you now. He will. I've checked his wiring."
+"When I was eleven," he said, "I thought a porch light was a kind of deal. You leave it on, and the person has to come back to it. I kept up my end a long time." The shed had gone very quiet. Across the floor, his mother set down her fork. "It took me most of twenty years to figure out it was never a deal. A porch light isn't for the person who's out there. It's for the people inside. It's how a house says, *We're still here. We didn't go anywhere.*" He found his mother's face. "Somebody in this family figured that out a long time before I did. She'd like me to stop talking about it now."
+
+A little laughter. At the end of the family table, his father looked down into his iced tea.
+
+He turned to his sister. "Han, you've spent your whole life being the one who stays up. The one who keeps the light on for everybody else. You're allowed to let somebody keep it on for you now. He will. I've checked his wiring."
 
 He raised his glass.
 
@@ -236,15 +244,15 @@ Near midnight, when the church women were scraping hotdish into plastic tubs, Da
 
 The wheat went on for miles under the stars, silver now instead of gold, hissing softly when the wind moved it. Far off to the east there was summer lightning, silent, opening the clouds like a lamp turned on and off in another room.
 
-After a while somebody came and stood beside him. He knew without looking who it was.
+After a while somebody came and stood beside him, about a foot away. He knew without looking who it was. He had put his fist through a wall once, about that far from where she stood. He kept his hands at his sides.
 
 "You did fine, Danny," said Diane.
 
-She hadn't said it that gently in twenty years.
+She hadn't said his name that gently in twenty years.
 
 He didn't trust himself to answer. He nodded once at the dark. She stood beside him a moment longer, then went back in to help Joan with the coffee urn, and he stayed out there alone until the lightning in the east had gone.
 
-When Hannah and Caleb finally drove off toward the new house on the north quarter, finished three weeks before the wedding, with the paint on its porch rail barely dry, Rook riding in the back like an honor guard, they found nine pickups pulled across the road a quarter mile on, headlights blazing, and twenty neighbors in the beams banging pots and cowbells and one actual trumpet.
+When Hannah and Caleb finally drove off toward the new house on the north quarter, finished three weeks before the wedding, Rook riding in the back like an honor guard, they found nine pickups pulled across the road a quarter mile on, headlights blazing, and twenty neighbors in the beams banging pots and cowbells and one actual trumpet.
 
 Caleb laughed so hard he had to stop the truck. "It's a chivaree," he said. "They did it to Grandpa in 1959. You're supposed to come out and give them cake."
 
@@ -252,11 +260,11 @@ They came out and gave them cake.
 
 ---
 
-In October, on the Saturday of the first frost, at Fourth Street Methodist in Marietta, Ohio, Wesley Daniel Mercer married Leah Ann Sutter in front of almost everyone who appears in this story.
+In October, on the Saturday of the first frost, at Fourth Street Methodist in Marietta, Ohio, Wesley Daniel Mercer married Leah Ann Sutter in front of almost everyone in this story.
 
 Pastor Ruth Ellison did the service. Gary Sutter walked his daughter up the aisle with his jaw set like a man carrying something precious across ice, and when he handed her over he held on to Wes's hand an extra second, looked at him hard, and nodded. Grandma Pat sat in the front row in a wheelchair, in her good blue cardigan, and was heard to say during the processional, "*Now* the flowers are right."
 
-Standing beside Wes, in a charcoal suit he had bought this time instead of renting, was his father.
+Standing beside Wes, in the same charcoal suit, bought this time instead of rented, was his father.
 
 Wes had asked him in August, down at the old brick levee at the bottom of Front Street, where they had gone one evening after work without either of them saying why. Dan's back didn't let him throw much anymore, so he had found the stones, turning them over in his scarred fingers for the flat ones, and handed them to his son. Wes threw one. It went skittering across the brown water toward West Virginia, and neither of them counted.
 
@@ -268,21 +276,21 @@ His father was quiet a long time. A barge was coming downriver with a long raft 
 
 "I'm not asking if you ought to," said Wes. "I'm asking if you will."
 
-So Dan stood beside him. And when it came time for the reading, Calvin Briggs walked to the lectern, opened the big Bible to the place Lorraine had marked with a napkin, and read in a voice that filled the old sanctuary to the rafters:
+So Dan stood beside him. When it came time for the reading, Calvin Briggs walked to the lectern, opened the big Bible to the place Lorraine had marked with a napkin, and read in a voice that filled the old sanctuary:
 
 "*Two are better than one; because they have a good reward for their labour. For if they fall, the one will lift up his fellow: but woe to him that is alone when he falleth; for he hath not another to help him up. Again, if two lie together, then they have heat: but how can one be warm alone? And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.*"
 
 He closed the book, looked over his glasses at the young man at the front, and sat down.
 
-Wes said the whole vow without the card. He had known the words for a long time. It had only taken him two years to become someone who could say them.
+Wes said the whole vow without the card. He had known the words for a long time. It had only taken him two years to become someone who could say them. When Pastor Ruth asked for the ring, his father put it in his palm, and his father's hand was steady.
 
 ---
 
-The house was on Third Street, four blocks from the river: an 1890s brick two-story with tall windows, a sagging porch, and wiring in the walls that would have made Calvin Briggs say a word he did not say in church. Wes and Leah had bought it in May with a down payment that came, every dollar, from Wes's half of a savings account his mother had kept for eight years and never touched: four hundred dollars a month, in a lineman's block capitals, with interest. All summer, evenings after his apprenticeship classes, Wes rewired it himself under a permit, room by room, with Calvin coming by on Saturdays to check his work before the city inspector did and find nothing to criticize, which annoyed Calvin terribly. He tore out every inch of the old knob-and-tube. He labeled every breaker in neat block capitals.
+The house was on Third Street, four blocks from the river: an 1890s brick two-story with tall windows, a sagging porch, and wiring in the walls that would have made Calvin Briggs say a word he did not say in church. Wes and Leah had bought it in May with a down payment that came, every dollar, from Wes's half of an account at the Marietta Savings Bank that his mother had kept for nearly eight years and never touched: four hundred dollars a month, in a lineman's block capitals, with interest. All summer, evenings after his apprenticeship classes, Wes rewired it himself under a permit, room by room, with Calvin coming by on Saturdays, the yellow tester in his shirt pocket, to check his work before the city inspector did and find nothing to criticize, which annoyed Calvin terribly. He tore out every inch of the old knob-and-tube. He labeled every breaker in neat block capitals.
 
 The last thing he installed was the porch light: a black lantern on a dusk-to-dawn sensor.
 
-On their first evening there, a week after the wedding, everyone came over. Hannah and Caleb had come in from Colorado for the wedding and stayed on. Diane came, and Calvin and Lorraine, and Gary and Donna Sutter, and Dan, who stood a while on the front walk before he came up the steps, as if he were checking something. They ate on paper plates in a dining room with no table yet. Eli checked his blood sugar at the kitchen counter, announced *one-fourteen* like a sportscaster, and went out to sit on the porch steps with Biscuit, who was now mostly held together by thread.
+On their first evening there, a week after the wedding, everyone came over. Hannah and Caleb had stayed on. Diane came, and Calvin and Lorraine, and Gary and Donna Sutter, and Dan, who stood a while on the front walk before he came up the steps, as if he were checking something. They ate on paper plates in a dining room with no table yet. Eli checked his blood sugar at the kitchen counter, announced *one-fourteen* like a sportscaster, and went out to sit on the porch steps with Biscuit, who was now mostly held together by thread.
 
 Wes went out after him. The sun was going down beyond the river, and the water below the town was turning from brown to copper to gray.
 
@@ -296,7 +304,7 @@ Then, with a small click, the porch light came on.
 
 Eli looked up at it. "Who's it for?"
 
-Wes thought about a boy creeping down a staircase in his socks to flip a switch for a man who wasn't coming. He had kept a light burning once for someone who was lost. Nobody was lost tonight. Everyone this light was for was already inside, or sitting on the steps beside him, or coming up the walk.
+Wes thought about a boy creeping down a staircase in his socks to flip a switch for a man who knew exactly where they were. Nobody was lost tonight. Everyone this light was for was already inside, or sitting on the steps beside him, or coming up the walk.
 
 "It's not waiting for anybody, bud," he said. "Everybody's home."
 

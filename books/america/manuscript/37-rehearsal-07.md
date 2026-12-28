@@ -16,9 +16,9 @@
 
 1. When someone does something kind for you, do you let it land, or do you hurry to pay it back? What are you afraid would happen if you owed someone love?
 
-2. Are you better at winning or at keeping? Think of the last thing you worked hard to get: a job, a goal, a person. What happened to your effort the month after you got it?
+2. Are you better at winning or at keeping? Think of the last thing you worked hard to get: a job, a goal, a person. What happened to your effort the month after you got it? What were you really chasing?
 
-3. Is there someone you love in general but don't know in particular? What is one thing you could learn about them before Sunday?
+3. Have you ever mistaken being wanted for being cherished? What would the difference look like on an ordinary Tuesday?
 
 4. Do you respect the person you're courting, or only enjoy them? Name three things you admire about them that have nothing to do with how they make you feel.
 

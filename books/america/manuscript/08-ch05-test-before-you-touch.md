@@ -4,6 +4,12 @@
 
 ### The body and its promises
 
+::: {.part-epigraph custom-style="Epigraph"}
+*Know ye not that your body is the temple of the Holy Ghost which is in you, which ye have of God, and ye are not your own?*
+
+— 1 Corinthians 6:19
+:::
+
 &nbsp;
 
 ---
@@ -23,6 +29,8 @@ Calvin Briggs was smaller than Wes had pictured: a compact, broad-chested Black 
 "Mr. Briggs? I'm Wes Mercer."
 
 "I know who you are."
+
+Wes figured his mother had called. In Marietta everybody knew whose son he was. That had been the trouble with Marietta for eighteen years.
 
 Calvin looked at him a moment longer than a man needs to look at a new helper, the way you might study a house you had only ever seen in a photograph. Then he checked his watch.
 
@@ -56,7 +64,7 @@ He took a yellow tester the size of a fat pen from his shirt pocket. "Test befor
 
 "Why again?"
 
-"Because batteries die. And when batteries die, people die." He held it out. "Every time. When you're tired. When you're sure. Especially when you're sure." He tapped the pen. "And this thing only tells you where to look. Before your hands go in a box, you prove it dead with the meter."
+"Because batteries die. And when batteries die, people die." He held it out. "Every time. When you're tired. When you're sure. Especially when you're sure."
 
 Wes tested the old wire. Silence. He tested the work light. It shrieked.
 
@@ -76,7 +84,7 @@ She had come home from a twelve-hour night in the medical ICU with a septic pati
 
 *January 5*, Hannah noted, without meaning to, the way she noted everything.
 
-She sat down at the table in her scrubs. She had rehearsed this in the car. In a way she had been rehearsing it for four years.
+She sat down at the table in her scrubs and laid both hands flat on the wood. She had rehearsed this out loud in the car, at every red light between the hospital and home. She had been rehearsing it for four years.
 
 "Ryan. I'm not moving to Seattle."
 
@@ -92,9 +100,11 @@ They had met five years ago at a climbing gym on the east side. He'd belayed her
 
 "You asked me that in October," said Hannah. "You still haven't told me why you won't sign it."
 
-He came around the counter and crouched beside her chair. He was good at this. He had the right face for it, open and sorry. "You know how I feel about you. I'm not saying never. I'm just saying that with the move and the new job, it's complicated right now. Let's get out there, get settled, and figure it out."
+He came around the counter, crouched beside her chair and took one of her hands off the table. He was good at this. He had the right face for it, open and sorry. "You know how I feel about you. I'm not saying never. I'm just saying that with the move and the new job, it's complicated right now. Let's get out there, get settled, and figure it out."
 
-*Figure it out.* He'd said it the night the offer came. Sitting there, she understood that he had been saying it, one way or another, for four years, and that she had let him, because the alternative was needing an answer.
+*Figure it out.* He'd said it the night the offer came. He had been saying it, one way or another, for four years, and she had let him, because the alternative was needing an answer.
+
+She looked at her hand in both of his. Every instinct she owned said to slide it free, the way she slid it free of frightened wives at three in the morning, and go find somebody a blanket. She left it where it was.
 
 "Then I'm not coming," she said.
 
@@ -106,11 +116,13 @@ Under the table, Moose laid his heavy head across her feet.
 
 ---
 
-He had deleted the betting app the night before his first day. He'd sat on the edge of his old bed in his old room on Wooster Street, under the glow-in-the-dark stars he had stuck to the ceiling when he was ten, and held his thumb on the icon until it trembled, and pressed the little x. It had felt like something. For about an hour it had felt like the first page of a different book.
+He had deleted the betting app the night before his first day. He'd sat on the edge of his old bed in his old room on Wooster Street, under the glow-in-the-dark stars he had stuck to the ceiling when he was ten, and held his thumb on the icon until it trembled, and pressed the little x. For about an hour it had felt like the first page of a different book.
 
 The next night at 11:48 the app texted him anyway. *Wes, we miss you! Your $25 bonus bet is waiting. Tap to claim.*
 
-He didn't tap. He was proud of that. He was less proud of the forty minutes afterward, checking scores of games he had nothing on, or of the fantasy group chat from Grove City, two hundred messages deep in an argument about a kicker, or of the gaming PC on the desk where his trophies used to be. One match, he told himself. One match was twelve minutes.
+He didn't tap. He was proud of that. He was less proud of the forty minutes afterward, checking scores of games he had nothing on, or of the fantasy group chat from Grove City still arguing about a kicker, or of the gaming PC on the desk where his trophies used to be. One match, he told himself. One match was twelve minutes.
+
+By two the house was dark, his mother's door shut at the end of the hall. The stars on the ceiling had given back their light an hour ago; they only held it a little while after the lamp went off. He scrolled down to Kayla, two hours up the road, and typed *u up*, and looked at it, and took it back one letter at a time. It wasn't her he wanted, exactly. He couldn't have said what it was.
 
 At ten after two he did the other thing.
 
@@ -150,7 +162,7 @@ She knew he was right. The nurse in her had already done the math, the way she d
 
 Then she got into Priya's car and didn't look back at the window, because Ryan would be standing in it, wearing the right face.
 
-Priya and Dev had a one-bedroom in Aurora, ten minutes from the hospital, with a couch that pulled out into something that was technically a bed. Priya made it up with good sheets and did not say *I told you so*, which Hannah knew cost her. At two in the morning on their shared night off, both of them wide awake the way night-shift people always are, they sat at the little kitchen table with tea.
+Priya and Dev had a one-bedroom in Aurora, ten minutes from the hospital, with a couch that pulled out into something that was technically a bed. Priya made it up with good sheets and did not say *I told you so*, which Hannah knew cost her. At two in the morning on their shared night off, wide awake, they sat at the little kitchen table with tea.
 
 "You know what Dev and I did," Priya said. "We didn't live together first. We decided first, then we learned."
 
@@ -160,7 +172,7 @@ Priya and Dev had a one-bedroom in Aurora, ten minutes from the hospital, with a
 
 On Tuesday, on her break, Hannah's phone buzzed. *Ryan Callaway requested $41.50. Moose food + treats 🐕 (Nov).*
 
-She paid it. Then she finished her shift, went down to her car in the parking garage and sat with her hands on the wheel until the windows fogged, and she could not have said afterward how long.
+She paid it. Then she finished her shift, went down to her car in the parking garage and sat with her hands on the wheel until the windows fogged.
 
 The next week she signed a twelve-month lease on a studio in Capitol Hill, on the third floor of a 1920s brick building with a radiator that clanked all night like someone knocking to be let in. From the one big window she could see a church steeple above the rooftops. She wrote the date in the little box beside her signature. It was the first lease in four years with only one name on it.
 
@@ -208,7 +220,7 @@ Something in his face switched off, as cleanly as a screen going dark. "Okay," h
 
 Hannah climbed two flights, let herself in, locked the door and slid down it until she was sitting on the floor with her back against the wood. The radiator knocked. Her phone was in her lap. On its screen the app was cheerfully asking her how the date went, with five little stars to choose from.
 
-It took her a long moment to understand what was wrong, and then she understood it all at once. She was a woman sitting on a floor with a phone in her lap. She had built her whole life, every careful brick of it, so that she would never be that woman. And here she was, and there wasn't even anyone on the line.
+She looked at the stars for a long time before she saw herself: a woman sitting on a floor with a phone in her lap. She had been eleven the first time she saw that woman. She had built her whole life, every careful brick of it, so that she would never be her. And here she was, and there wasn't even anyone on the line.
 
 She deleted the app without rating the date. Later she lay awake a long time, thinking about a receipt.
 
@@ -292,7 +304,7 @@ She had watched a great many people depart. Hardly any of them in peace.
 
 Near the end a priest prayed words she hadn't known she knew. *Lighten our darkness, we beseech thee, O Lord; and by thy great mercy defend us from all perils and dangers of this night.* For a moment she was eleven years old, lying awake upstairs on Wooster Street, listening to her brother cross the hall in his socks on his way down to turn on a light.
 
-Afterward, when the people had gone, she stayed. In the rack in front of her were a hymnal and a red prayer book with something tucked inside it: a folded program on cream card stock, from a wedding the day before. Someone had used it to mark a page. She opened the book there.
+Afterward, when the people had gone, she stayed. In the rack in front of her was a red prayer book with a folded program on cream card stock tucked inside it, left from a wedding the day before to mark a page. She opened the book there.
 
 *The Celebration and Blessing of a Marriage.*
 
@@ -300,17 +312,17 @@ She read it slowly. The union of husband and wife, it said, *in heart, body, and
 
 To have. And to hold.
 
-She had never noticed they were two different verbs. Everybody she knew wanted the first one. Jake had wanted it for one night. Ryan had wanted it for four years. Her father had had her mother for years and then walked off a job site in Florida. Having was easy. Anybody could have. Holding was what you did when the weight came on the rope.
+She had never noticed they were two different verbs. Everybody she knew wanted the first one. Jake had wanted it for one night. Ryan had wanted it for four years, split down the middle to the penny. Her father had had her mother for years and then made one phone call from Florida. Having was easy. Anybody could have. Holding was what you did when the weight came on the rope.
 
-She found herself hoping, absurdly and with her whole chest, that the two strangers whose names were printed on it would make it.
+She found herself hoping, absurdly and with her whole chest, that the two strangers whose names were printed on the program would make it.
 
 At home she opened the drawer of her nightstand. The first envelope was there, where it had been since she read its first line. Beside it was a second one, which had come Friday, forwarded from Wooster Street with a yellow sticky note in her mother's handwriting: *Another one. Your call. —Mom.*
 
 She read the first letter. All of it. She read it the way he had said she would, like a nurse reads a chart, fast the first time for the vital signs and slowly the second for what was wrong, and she resented that he'd known she would. She looked a long while at the dateline. She had seen it in October and refused to let it mean anything. She let it now. *Parkersburg, West Virginia.* Twelve miles from Wooster Street. One bridge.
 
-Then she opened the second, and read that one twice.
+Then she opened the second, and read that one twice. Afterward she sat very still on the edge of the bed with her hands in her lap and looked at the wall.
 
-When she had finished, she took a pen from the jar on the counter and wrote on the back of each envelope, small, in the corner: the word *Read* and the date. She put them back in the drawer. Not in the trash. In the drawer.
+She took a pen from the jar on the counter and wrote on the back of each envelope, small, in the corner: the word *Read* and the date. She put them back in the drawer. Not in the trash. In the drawer.
 
 ---
 

@@ -4,9 +4,9 @@
 
 This time, a hundred and fifty cards were printed.
 
-Meera designed them herself, at the writing desk by the window in Pune, with the mango tree outside. She didn't use a printer's website and she didn't look at eleven other designs. She drew it by hand, in pencil, on a single evening, and then sat back and looked at it and knew it was right.
+Meera designed them herself, at the writing desk by the window in Pune, with the mango tree outside. She didn't look at eleven other designs. She drew it in pencil in a single evening, with the bangle slipped off her wrist and laid beside the paper.
 
-The card was ivory, plain and heavy, with no gold foil and no border. At the top, where a Ganesha would usually sit, there was one small drawing: a lotus, exactly like the one engraved on an old silver bangle. Inside, in Hindi on the left and English on the right, it said what Indian wedding cards have always said, with the gravity of a legal document and the sweetness of a mithai box. And at the bottom, where the card would usually list a row of children's names sending their best compliments, it said something else:
+The card was ivory, plain and heavy, with no gold foil and no border. At the top, where a Ganesha would usually sit, there was one small drawing: the lotus from the bangle, copied line for line. Inside, in Hindi on the left and English on the right, it said what Indian wedding cards have always said, with the gravity of a legal document and the sweetness of a mithai box. And at the bottom, where the card would usually list a row of children's names sending their best compliments, it said something else:
 
 *We request no gifts. Your presence is our blessing.*
 *If you wish to give something, please give it to the children's cardiac ward at the hospital in Delhi where a little boy's heart was mended, twenty-two years ago, by people who never knew his name.*
@@ -17,17 +17,15 @@ He delivered every one. There was nothing left over to put in a carton under the
 
 ---
 
-The wedding was in December, in Bhopal, in the wedding season, after the gods are said to wake from their long sleep. It wasn't held at the lakeside venue with the non-refundable advance. It was held in the courtyard of an old community hall in the colony where Meera had grown up, under a shamiana of marigold-yellow cloth. The food was cooked by a halwai from the Chowk and by Meera's aunts, who argued about the kadhi for two days and produced, in the end, something magnificent. There was no drone, no choreographer and no dessert counter the length of a cricket pitch. There were a hundred and fifty people who actually loved them.
-
-The guests came from everywhere.
+The wedding was in December, in Bhopal, after the gods are said to wake from their long sleep. It wasn't held at the lakeside venue with the non-refundable advance. It was held in the courtyard of an old community hall in the colony where Meera had grown up, under a shamiana of marigold-yellow cloth. The food was cooked by a halwai from the Chowk and by Meera's aunts, who argued about the kadhi for two days and produced, in the end, something magnificent. There was no drone, no choreographer and no dessert counter the length of a cricket pitch. There were a hundred and fifty people who actually loved them.
 
 Rosalind came from Pune on the overnight train, in a second-class AC compartment, with Bosco in a wheelchair and his violin case on his lap. "He wouldn't come without it," she said. "He doesn't know where we're going. But he knew it was a wedding, and he's never played a wedding without his violin in fifty years, and he wasn't going to start now." Bosco sat in the front row of the shamiana in his maroon cardigan, beaming at everyone, telling the Srivastavas' elderly neighbours to practise their scales.
 
-Imran came from Lucknow with Sana and little Zoya, who was two now and had decided that Kabir Chacha's job at the wedding was to carry her everywhere. Tanvi came, thinner and quieter and somehow more real than before, and cried at the haldi and laughed at the mehendi and danced at the sangeet with a looseness Meera had never seen in her in all their years of friendship. Pandey ji came, the old friend who had nearly lent nine lakh rupees for a car, and he and Ashok sat together for an hour at the side of the shamiana and said almost nothing, the way old friends do.
+Imran came from Lucknow with Sana and little Zoya, who was two now and had decided that Kabir Chacha's job at the wedding was to carry her everywhere. Tanvi came, kept her phone in her bag for three days, and danced at the sangeet with a looseness Meera had never seen in her in all their years of friendship. Pandey ji came, the old friend Ashok had once telephoned at midnight about nine lakh rupees, and the two of them sat together for an hour at the side of the shamiana. Neither of them mentioned that call. Neither of them ever would.
 
-Shyam came, the coolie from Charbagh, with his wife and his two sons, in new clothes, carrying a box of sweets from Lucknow that he refused to let anyone pay for. He told the story of the five hundred rupees to anyone who would listen. By the end of the night, half the guests had heard it.
+Shyam came, the coolie from Charbagh, with his wife and his two sons, in new clothes, carrying a box of sweets from Lucknow that he refused to let anyone pay for. He told the story of the five hundred rupees to anyone who would listen. *Don't tell anyone*, Kamla had written in the margin of the ledger. By the end of the night, half the guests had heard it.
 
-And Vinod Chacha came. He was quieter than before, and the gold chain was gone, though nobody ever knew what had become of it. Neha came on Rohit's arm, glowing, four months pregnant. When the baraat set off from the hotel, with Kabir on a white mare in a cream sherwani and a sehra of fresh flowers, Vinod Chacha danced in front of the horse with a fistful of ten-rupee notes, the way uncles have danced in front of horses since before anyone can remember. And when the baraat reached the gate of the community hall, and Ashok Srivastava stood there with folded hands to receive the groom's family, Vinod went to him first, before anyone else, and bent, and touched his feet.
+And Vinod Chacha came. He was quieter than before, and the gold chain was gone, though nobody ever knew what had become of it. Neha came on Rohit's arm, four months pregnant. When the baraat set off from the hotel, with Kabir on a white mare in a cream sherwani and a sehra of fresh flowers, Vinod Chacha danced in front of the horse with a fistful of ten-rupee notes, the way uncles have always danced in front of horses. And when the baraat reached the gate of the community hall, and Ashok Srivastava stood there with folded hands to receive the groom's family, Vinod went to him first, before anyone else, and bent, and touched his feet.
 
 ---
 
@@ -39,7 +37,7 @@ Nobody sat in the chair all night.
 
 ---
 
-The pheras began at two in the morning, the way they do in so many North Indian weddings, long after the dinner and the dancing, when most of the guests have gone home and only those who truly love the couple are still awake. The night was cold. People sat on the floor of the mandap wrapped in shawls, yawning, teary, holding cups of tea. The fire burned in its square brick altar, fed with ghee and wood and samagri, its smoke rising straight up into the still December air.
+The pheras began at two in the morning, long after the dinner and the dancing, when most of the guests have gone home and only those who truly love the couple are still awake. People sat on the floor of the mandap wrapped in shawls, yawning, teary, holding cups of tea. The fire burned in its square brick altar, fed with ghee and wood and samagri, its smoke rising straight up into the still December air.
 
 Meera wore red, a lehenga that had belonged to her mother's mother and had been altered by her aunts over four evenings. On her right wrist, among the red and white bangles of a bride, was a single old silver kangan with a small engraved lotus.
 
@@ -53,17 +51,17 @@ Then they stood, and walked.
 
 He thought of milk rising up the sides of a steel pan in his mother's kitchen and pouring over onto the stove, and of an old man saying, without anger, *a man who cannot make tea for one wants to make a home for two?* He thought of a bowl of khichdi with too much salt, burnt at the bottom, and a thin hand resting on his wrist. *Exactly right. Terrible. Just like mine.*
 
-She thought of a pressure cooker shrieking in a strange kitchen, and a smoke alarm, and a woman in a flowered dress opening the window and saying, *Well, it's not poison. Probably.* She thought of a spoon lifted, every evening, to the lips of a man who no longer knew his wife's name. *Feeding is the first language*, Rosalind had said, *and the last.* She looked across the fire at the front row, where Rosalind was tucking a shawl around Bosco's knees, and their eyes met, and the old nurse nodded once.
+She thought of seven whistles from a pressure cooker in a strange kitchen, and a smoke alarm, and a woman in a flowered dress opening the window and saying, *Well, it's not poison. Probably.* She thought of a spoon lifted, every evening, to the lips of a man who no longer knew his wife's name. *Feeding is the first language*, Rosalind had said, *and the last.* She looked across the fire at the front row, where Rosalind was tucking a shawl around Bosco's knees, and their eyes met, and the old nurse nodded once.
 
 ---
 
 *Urje dvipadi bhava.* The second step, for strength.
 
-He thought of five in the morning, and the mist on the Gomti, and his grandfather naming birds by their calls. He thought of a phone charger plugged into a socket beside the fridge, and a call at one-forty in the morning, and a voice saying *day one again*. He had stopped counting the days some time in the autumn. Not because he'd given up, but because he no longer needed to.
+He thought of five in the morning, and the mist on the Gomti, and his grandfather naming birds by their calls. He thought of a phone charger plugged into a socket beside the fridge, and a call at one-forty in the morning, and a voice saying *day one again*. Somewhere in the autumn he had stopped counting the days, the way you stop counting the stairs in your own house.
 
 She thought of a small blue suitcase, packed and then unpacked. *Is he going to marry you? Then he believes in leaving.* She thought of forty days without the feed, and a sketch of a mango tree drawn by hand, and a page in a notebook: *I'm not giving pieces of myself to people who don't want the whole.*
 
-She had kept herself whole, and so had he, from the night at Charbagh to this one. It hadn't always been easy. Neither of them regretted a single day of it.
+From the bench at Charbagh to this fire, they had both kept themselves whole. There had been evenings when it cost them, and goodnights at a gate that took a long time to say. They had brought it here unspent.
 
 ---
 
@@ -73,13 +71,13 @@ He thought of a shelf of school exercise books behind glass, and a round, slanti
 
 She thought of a blue biscuit tin full of envelopes, and one envelope more worn than all the others, marked *JOY*. She thought of six transfers to her father's account, and a voice note in which the headmaster, after forty seconds of silence, announced that the account was closed.
 
-There was no car parked outside the community hall that night with a ribbon on its bonnet. Nobody had asked for anything. Nobody had given anything except their presence, and a few hundred rupees each, quietly, to a children's hospital ward in Delhi.
+There was no car outside the community hall with a ribbon on its bonnet. Nobody had asked for anything. The only money given that night went quietly, a few hundred rupees at a time, to a children's ward in Delhi. And Ashok Srivastava, sitting cross-legged by the fire with his hands open on his knees, was not doing sums.
 
 ---
 
 *Mayobhavyaya chatushpadi bhava.* The fourth step, for joy.
 
-He thought of a tin shed on a terrace in the monsoon, and his sister's voice. *You vanish. Stay in the room.* He thought of a kitchen table at dawn, and his father's hand coming down, awkward and slow, on top of his mother's. He looked across the mandap at his parents. They were sitting side by side on the floor, wrapped in one shawl, and his father, the quiet man who went to the terrace, had his arm around his mother's shoulders. He was talking to her in a low voice, and she was laughing.
+He thought of a tin shed on a terrace in the monsoon, and his sister's voice. *You vanish. Stay in the room.* He thought of a kitchen table at dawn, and his father's hand coming down, awkward and slow, on top of his mother's. He looked across the mandap at his parents. They were sitting side by side on the floor, wrapped in one shawl, and his father had his arm around his mother's shoulders. He was talking to her in a low voice, and she was laughing.
 
 She thought of a door, and two sharp knocks. *In this house, we don't punish with silence. Say it, or let it go.* She thought of a phone call in July, and his voice shaking: *I need twenty minutes. I'm not leaving.* He had called back in nineteen.
 
@@ -89,9 +87,9 @@ They had fought perhaps a dozen times since then, properly, about real things. E
 
 *Prajabhyah panchapadi bhava.* The fifth step, for the generations.
 
-He saw Rohit and Neha in the crowd, her hand resting on the small curve of her belly. Somewhere in Sitapur, a hardware-shop owner had sat down on an upturned bucket among the paint tins and wept, and a child would grow up in a family where that story was told. He thought of his mother, at twenty-two, watching her father sell her mother's bangles. *It ends with me*, he had promised an old man in the dark. He meant to keep it.
+He saw Rohit and Neha in the crowd, her hand resting on the small curve of her belly. In Sitapur, a hardware-shop owner had once sat down on an upturned bucket among the paint tins and wept, and this child would grow up in a family where that story was told. He thought of his mother at twenty-two, watching her father sell her mother's bangles. He thought of his father climbing to the terrace, and his grandfather walking to the station before light, each man carrying the same silence a little further. *It ends with you*, an old man had whispered in the dark. *It ends with me.*
 
-She saw her mother sitting beside his mother at the edge of the mandap. Sunanda Srivastava, gold medallist, who had read Mahadevi Varma aloud in an ICU corridor, and Nirmala Mathur, who had laughed once at a dinner table and spent a year and a half trying to unlaugh it. They were holding hands. Two rivers, Meera thought, flowing side by side, each still its own colour. Downstream, they would become one.
+She saw her mother sitting beside his mother at the edge of the mandap. Sunanda Srivastava, gold medallist, who had read Mahadevi Varma to her baby son in a Delhi ICU, and Nirmala Mathur, who had laughed once at a dinner table and spent a year and a half trying to unlaugh it. They were holding hands. Two rivers, Meera thought, flowing side by side, each still its own colour. Downstream, they would become one.
 
 And under them, invisible, the third river: the children not yet born, who would one day carry all of this down to people who would never know which drop came from where.
 
@@ -101,9 +99,13 @@ And under them, invisible, the third river: the children not yet born, who would
 
 It was winter. The cold came in under the edges of the shamiana, and people pulled their shawls tighter.
 
-He looked at the empty cane chair beside the fire, and the grey shawl folded on its seat. He thought of a signal cabin at the end of a platform in Jhansi, a long time ago, and a young woman in a saree sitting down on its dirty floor beside her weeping husband. *That night we became married*, the old man had said. *Grief either breaks two people apart or welds them together.* He thought of a baby named Asha who had lived eleven days, and a steel tumbler of tea at four-thirty in the morning, and two words. *Achha hai.*
+He looked at the empty cane chair beside the fire, and the grey shawl folded on its seat. He thought of a signal cabin at the end of a platform in Jhansi, and a young woman in a saree sitting down on its dirty floor beside her weeping husband. *That night we became married*, the old man had said. *Grief either breaks two people apart or welds them together.* He thought of a baby named Asha who had lived eleven days, and a steel tumbler of tea at four-thirty in the morning, and two words. *Achha hai.*
 
-She looked at the front row, at a retired nurse who had once been shoved against a hall table by the man she loved, and had told Meera how to bandage her arm at three in the morning without a word of complaint. She was holding the hand of a man in a wheelchair who didn't know where he was. *He forgot my name. I did not forget my vows.* Meera looked down at the silver bangle on her wrist, worn smooth by ten thousand ordinary days of a marriage she had never seen, and thought: *Let me be worthy of the winter.*
+His feet stopped. He hadn't told them to. The cloth at his shoulder pulled once and went slack: she had stopped too. She didn't look at him or say anything. She only stood there, tied to him, in the cold.
+
+She looked at the front row, at a retired nurse who had once been shoved against a hall table by the man she loved, and at three in the morning had talked Meera through bandaging the bruise without a word of complaint. She was holding the hand of a man in a wheelchair who didn't know where he was. *He forgot my name. I did not forget my vows.* Meera looked down at the silver bangle on her wrist, worn smooth by ten thousand ordinary days of a marriage she had never seen, and thought: *Let me be worthy of the winter.*
+
+When he moved, she moved.
 
 ---
 
@@ -111,7 +113,7 @@ She looked at the front row, at a retired nurse who had once been shoved against
 
 The seventh step. Become my friend.
 
-They took it slowly. The fire crackled. The pandit's voice rose on the last mantra and held it, and the few dozen people left awake in the cold mandap at three in the morning went quiet.
+They took it slowly, and this time neither of them was remembering anything. There was only the heat of the fire on one side of the face and the cold on the other, the small tug of the knot, and the person at the other end of it. The pandit's voice rose on the last mantra and held it, and the few dozen people still awake in the mandap went quiet.
 
 And into that quiet came a sound nobody had expected.
 
@@ -123,7 +125,7 @@ What came out was thin and shaky, with a wrong note or two. But everyone knew th
 
 *Que sera, sera. Whatever will be, will be.*
 
-In the middle of a Hindu wedding in Bhopal, at three in the morning, beside the sacred fire, an old Goan music teacher who couldn't remember his own name played a song about the future, and nobody moved. The pandit lowered his book and smiled. Ashok Srivastava, sitting cross-legged by the fire, put his hand over his eyes. Pihu was crying openly. Imran had his arm around Sana, and Zoya was asleep on his shoulder. Rosalind sat with her hands folded in her lap and her face wet, watching her husband play.
+In the middle of a Hindu wedding in Bhopal, at three in the morning, beside the sacred fire, an old Goan music teacher who couldn't remember his own name played a song about the future, and nobody moved. The pandit lowered his book and smiled. Ashok Srivastava put his hand over his eyes. Pihu was crying openly. Rosalind sat with her hands folded in her lap and her face wet, watching her husband play.
 
 Kabir and Meera stood still at the end of the seventh step, their garments knotted together, and listened.
 
@@ -131,7 +133,7 @@ When the last note faded, Bosco lowered the violin and opened his eyes. He looke
 
 "Ros," he said. "Is it a wedding?"
 
-"Yes, Bosco," she said. "It's a wedding."
+"Yes, Bosco," she said, when she could. "It's a wedding."
 
 "Ah." He nodded, satisfied, and laid the violin back in its case. "Good. Weddings are good."
 
@@ -139,17 +141,17 @@ When the last note faded, Bosco lowered the violin and opened his eyes. He looke
 
 The vidaai came at dawn.
 
-Meera stood at the gate of the community hall in her grandmother's red lehenga, with her hands full of rice. She threw it back over her head without looking, five times, a blessing on the house she was leaving, a wish that it would never lack for anything. Her mother was holding her father's arm. Her father, who had delivered every card, stood with tears running openly down his face, and didn't try to hide them. Anshul, twenty-three now, with a heart that had once been mended by strangers, gave the car a push, as tradition asks, and then stood in the road and waved until it turned the corner.
+Meera stood at the gate of the community hall in her grandmother's red lehenga, with her hands full of rice. She threw it back over her head without looking, five times, a blessing on the house she was leaving. Her mother was holding her father's arm. Her father, who had delivered every card, stood with tears running down his face and did not wipe them. Anshul, twenty-three now, with a heart that had once been mended by strangers, gave the car a push, as tradition asks, and then stood in the road and waved until it turned the corner.
 
 She did look back once, just once, through the rear window, at her father growing smaller in the lane. Then she turned and faced forward.
 
-In the back seat, Kabir took her hand and didn't say anything. He didn't need to.
+In the back seat, Kabir took her hand, and said nothing, and did not let go.
 
 ---
 
 They went to Lucknow first, for the griha pravesh. They went on the train.
 
-At the door of the house in Mahanagar, Nirmala had placed a small brass kalash full of rice on the threshold. Meera tipped it over gently with her right foot and the rice scattered across the floor, abundance spilling into the house. Then she stepped inside, her feet dipped in red alta, leaving small footprints across the floor of the drawing room, past the glass cabinet of crystal that nobody was allowed to use, under the garlanded photograph of a woman with a small, private smile, and now, beside it, a man with owl-like eyes.
+At the door of the house in Mahanagar, Nirmala had placed a small brass kalash full of rice on the threshold. Meera tipped it over gently with her right foot and the rice scattered across the floor. Then she stepped inside, her feet dipped in red alta, leaving small footprints across the floor of the drawing room, past the glass cabinet of crystal that nobody was allowed to use, under the garlanded photograph of a woman with a small, private smile, and now, beside it, a man with owl-like eyes.
 
 For her pehli rasoi, her first cooking in her husband's home, she made Kamla Devi's kadhi, the way Nirmala had taught her, whisking the besan until there wasn't a single lump and letting it simmer longer than you'd think. When Rajiv took the first spoonful, he said nothing at all this time. He only held out his bowl for more. And Nirmala looked at her daughter-in-law and smiled.
 

@@ -13,7 +13,7 @@ The book is built on the Saptapadi, the seven steps of the Hindu wedding. Each o
 3. **To the Son** and **To the Daughter.** Two letters written in a parent's voice.
 4. **The Mirror.** Seven questions for the reader.
 
-An Introduction and Prologue open the book. An Epilogue, *A Word to Parents* and *Your First Step* close it. In total it runs to about 95,000 words, or 249 pages at 6 × 9 in.
+An Introduction and Prologue open the book. An Epilogue, *A Word to Parents* and *Your First Step* close it. In total it runs to about 97,000 words, or 250 pages at 6 × 9 in.
 
 - `india/manuscript/` holds the source chapters in Markdown, in reading order.
 - `india/BOOK-BIBLE.md` holds the canon: thesis, voice rules, characters, timeline and continuity notes.
@@ -40,7 +40,7 @@ The book is built on the eight phrases of the traditional wedding vow from the B
 3. **To My Son** and **To My Daughter.** Letters from Dan Mercer, the father who left, now sober and trying to tell his children the truth.
 4. **The Rehearsal.** Practices and questions for the reader.
 
-An Introduction and Prologue open the book. An Epilogue, *A Word to Parents* and *Before You Say It* close it. In total it runs to about 95,000 words, or 244 pages at 6 × 9 in.
+An Introduction and Prologue open the book. An Epilogue, *A Word to Parents* and *Before You Say It* close it. In total it runs to about 99,000 words, or 248 pages at 6 × 9 in.
 
 - `america/manuscript/` holds the source chapters in Markdown, in reading order.
 - `america/BOOK-BIBLE.md` holds the canon: thesis, voice rules, characters and timeline. `america/notes/` holds the detailed canon notes the writers kept for each Part.
