@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Generate a YouTube thumbnail (1280x720 JPG + PNG) for each episode from its script header.
+"""YouTube thumbnails (1280x720 JPG + PNG), one per episode.
 
-Design rules (thumbnail psychology): one big expressive face, one intriguing object,
-<= 4 bold words posing a question (curiosity gap), strong colour contrast, series branding
-in a consistent corner, episode number badge for binge order.
+Built for kids' attention on a phone-sized tile:
+  * a huge, exaggerated face (open mouth, wide eyes) taking up most of the frame height,
+    with a thick white "sticker" outline so it pops off any background;
+  * a saturated scene with a comic sunburst in the episode's virtue colour;
+  * one oversized story object (the cracked pot, the runaway balloon...) with its own
+    sticker outline and a burst behind it;
+  * one to three chunky 3-D words that complement (not repeat) the video title;
+  * the same branding spot every episode (fruit badge + virtue, top-left; logo,
+    bottom-left), and nothing important bottom-right, where YouTube shows the duration.
 """
 import glob
 import math
 import os
+import random
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,112 +25,437 @@ import skia  # noqa: E402
 
 import cards  # noqa: E402
 import fxlib  # noqa: E402
-from art import H, W, draw_text, fill, font, glow, hexc, lin, mix, rad, shade, wrap  # noqa: E402
+from art import (H, W, draw_text, fill, font, glow, hexc, lin, mix, poly, rad, shade,  # noqa: E402
+                 smooth_closed, stroke)
 from characters import CAST, Pose  # noqa: E402
 from props import draw_prop  # noqa: E402
 from script import parse  # noqa: E402
 from timeline import VIRTUE_COLORS  # noqa: E402
 
-SCENE = {  # (setting, time, weather, bridge)
-    1: ("bakery", "day", "clear", "whole"), 2: ("fair", "day", "clear", "whole"), 3: ("river", "day", "clear", "whole"),
-    4: ("meadow", "night", "clear", "whole"), 5: ("garden", "day", "cloudy", "whole"), 6: ("hilltop", "day", "clear", "whole"),
-    7: ("river", "day", "clear", "wobbly"), 8: ("forest", "night", "storm", "whole"), 9: ("orchard", "sunset", "clear", "whole"),
-    10: ("virtue_tree", "sunset", "clear", "whole"),
+INK = "#1d1030"
+SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
+
+
+# ------------------------------------------------------------------ helpers
+def new_layer():
+    s = skia.Surface(W, H)
+    s.getCanvas().clear(skia.ColorTRANSPARENT)
+    return s
+
+
+def sticker(c, draw_fn, outer=17, inner=10, shadow=0.45):
+    """Draw something with a dark outer line, a white sticker border and a soft drop shadow."""
+    s = new_layer()
+    draw_fn(s.getCanvas())
+    img = s.makeImageSnapshot()
+    blend = skia.BlendMode.kSrcIn
+    if shadow:
+        p = skia.Paint()
+        p.setImageFilter(skia.ImageFilters.DropShadowOnly(
+            10, 22, 16, 16, hexc("#000000", shadow), skia.ImageFilters.Dilate(outer, outer)))
+        c.drawImage(img, 0, 0, SAMPLING, p)
+    for r, col in ((outer, INK), (inner, "#ffffff")):
+        p = skia.Paint()
+        p.setImageFilter(skia.ImageFilters.ColorFilter(
+            skia.ColorFilters.Blend(hexc(col), blend), skia.ImageFilters.Dilate(r, r)))
+        c.drawImage(img, 0, 0, SAMPLING, p)
+    c.drawImage(img, 0, 0, SAMPLING)
+
+
+def saturate(sat=1.35, bright=1.06):
+    lr, lg, lb = 0.2126, 0.7152, 0.0722
+    s = sat
+    m = [
+        (lr * (1 - s) + s) * bright, lg * (1 - s) * bright, lb * (1 - s) * bright, 0, 0,
+        lr * (1 - s) * bright, (lg * (1 - s) + s) * bright, lb * (1 - s) * bright, 0, 0,
+        lr * (1 - s) * bright, lg * (1 - s) * bright, (lb * (1 - s) + s) * bright, 0, 0,
+        0, 0, 0, 1, 0,
+    ]
+    return skia.ColorFilters.Matrix(m)
+
+
+def char(c, cid, x, y, s, emotion, mouth=0.0, mround=0.0, arms=(20, 20), legs=(0, 0), head_rot=0.0,
+         look=(0.0, 0.05), facing=1, rot=0.0, spots=False, tears=0.0, holding=None, hold_s=0.62, shock=0.0):
+    ch = CAST[cid]
+    p = Pose(t=0.4, emotion=emotion, mouth=mouth, speaking=mouth > 0, look=look)
+    p.mround = mround
+    p.shock = shock
+    p.arm_l, p.arm_r = arms
+    p.leg_l, p.leg_r = legs
+    p.head_rot = head_rot
+    p.spots = spots
+    p.tears = tears
+    c.save()
+    c.translate(x, y)
+    c.rotate(rot)
+    c.scale(s * facing, s)
+    ch.draw(c, p)
+    if holding:
+        hx, hy = ch.hand(p)
+        c.save()
+        c.translate(hx, hy + 34)
+        c.scale(hold_s * facing, hold_s)
+        draw_prop(c, holding, 0.6)
+        c.restore()
+    c.restore()
+
+
+def prop(c, pid, x, y, s, rot=0.0):
+    c.save()
+    c.translate(x, y)
+    c.rotate(rot)
+    c.scale(s, s)
+    draw_prop(c, pid, 0.6)
+    c.restore()
+
+
+def burst(c, x, y, r, col, n=14, inner=0.62, rot=0.0, edge=INK):
+    """Comic 'kapow' starburst."""
+    c.save()
+    c.translate(x, y)
+    c.rotate(rot)
+    rng = random.Random(n * 7 + int(r))
+    pts = []
+    for i in range(n * 2):
+        a = math.pi * i / n
+        rr = r * (1 if i % 2 == 0 else inner) * (1 + 0.08 * rng.uniform(-1, 1))
+        pts.append((math.cos(a) * rr, math.sin(a) * rr))
+    path = poly(pts)
+    c.drawPath(path, fill(edge))
+    c.save()
+    c.scale(0.93, 0.93)
+    c.drawPath(path, fill(shader=rad(0, 0, r, ["#ffffff", col], [0.15, 1])))
+    c.restore()
+    c.restore()
+
+
+def sunburst(c, x, y, col_a, col_b, n=18, alpha=0.5, rot=0.0):
+    c.save()
+    c.translate(x, y)
+    c.rotate(rot)
+    L = 2600
+    for i in range(n):
+        a0 = 2 * math.pi * i / n
+        a1 = a0 + math.pi / n
+        p = poly([(0, 0), (math.cos(a0) * L, math.sin(a0) * L), (math.cos(a1) * L, math.sin(a1) * L)])
+        c.drawPath(p, fill(col_a if i % 2 == 0 else col_b, alpha=alpha))
+    c.restore()
+
+
+def sparkles(c, pts, col="#fff6c8"):
+    for (x, y, s) in pts:
+        c.drawPath(fxlib.star_path(x, y, s, s * 0.32, 4), fill(col))
+        c.drawPath(fxlib.star_path(x, y, s, s * 0.32, 4), stroke(INK, 3, 0.5))
+
+
+def motion_lines(c, x0, y0, n, length, gap, col="#ffffff"):
+    for i in range(n):
+        y = y0 + i * gap
+        L = length * (0.6 + 0.4 * ((i * 37) % 10) / 10)
+        c.drawLine(x0 - L, y, x0, y, stroke(col, 14, 0.9))
+
+
+def big_text(c, lines, cx, cy, accent, maxw=860, max_size=250, rot=-5.0, cols=("#fffbe6", "#ffd23f")):
+    f = font("title", max_size)
+    widest = max(f.measureText(ln) for ln in lines)
+    size = min(max_size, max_size * maxw / widest)
+    if len(lines) > 1:
+        size = min(size, 215)
+    f = font("title", size)
+    lh = size * 0.98
+    c.save()
+    c.translate(cx, cy)
+    c.rotate(rot)
+    y0 = -(len(lines) - 1) * lh / 2 + size * 0.36
+    deep = shade(accent, -0.55)
+    for i, ln in enumerate(lines):
+        yy = y0 + i * lh
+        draw_text(c, ln, 6, yy + 26, f, "#000000", "center", outline_color="#000000", outline_w=40,
+                  shadow=(0, 0, "#000000", 0.35, 14), alpha=0.35)
+        for d in range(16, 0, -2):  # chunky 3-D extrude
+            draw_text(c, ln, d * 0.45, yy + d, f, deep, "center", outline_color=INK, outline_w=36)
+        draw_text(c, ln, 0, yy, f, INK, "center", outline_color=INK, outline_w=36)
+        draw_text(c, ln, 0, yy, f, "#ffffff", "center", outline_color="#ffffff", outline_w=14)
+        sh = lin(0, yy - size * 0.72, 0, yy, [cols[0], cols[1]])
+        draw_text(c, ln, 0, yy, f, "#ffffff", "center", shader=sh)
+        # glossy top highlight
+        c.save()
+        c.clipRect(skia.Rect.MakeLTRB(-2000, yy - size * 0.78, 2000, yy - size * 0.5))
+        draw_text(c, ln, 0, yy, f, "#ffffff", "center", alpha=0.45)
+        c.restore()
+    c.restore()
+
+
+def badge(c, num, virtue, accent):
+    """Fruit badge with the episode number + virtue pill (top-left, same place every episode)."""
+    x, y, r = 118, 116, 84
+    c.drawCircle(x + 6, y + 10, r + 10, fill("#000000", alpha=0.3, blur=8))
+    c.drawCircle(x, y, r + 10, fill(INK))
+    c.drawCircle(x, y, r + 4, fill("#ffffff"))
+    fxlib.fruit_shape(c, x, y + 6, r * 0.86, accent, True)
+    f = font("title", 92)
+    draw_text(c, str(num), x, y + 40, f, "#ffffff", "center", outline_color=INK, outline_w=16)
+    vf = font("title", 54 if len(virtue) < 12 else 44)
+    tw = vf.measureText(virtue)
+    px, py, ph = x + r + 4, y - 36, 78
+    path = skia.Path()
+    path.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(px - 30, py, tw + 70, ph), ph / 2, ph / 2))
+    c.drawPath(path, fill(INK))
+    c.save()
+    c.translate(0, -5)
+    path2 = skia.Path()
+    path2.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(px - 24, py + 6, tw + 58, ph - 12), ph / 2 - 6, ph / 2 - 6))
+    c.drawPath(path2, fill(shader=lin(0, py, 0, py + ph, [mix(accent, "#ffffff", 0.25), shade(accent, -0.2)])))
+    c.restore()
+    draw_text(c, virtue, px + tw / 2 + 6, py + ph * 0.7, vf, "#ffffff", "center", outline_color=INK, outline_w=10)
+
+
+def emote(c, kind, x, y, s=1.9):
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    fxlib.draw_emote(c, kind, 0, 0, 0.5)
+    c.restore()
+
+
+def rope_bridge(c, y0, sag, gap_x, part="deck"):
+    """Rope bridge across the bottom of the frame (3/4 view). part='rails' goes behind the hero,
+    part='deck' under the hero's feet; one board has snapped and is falling."""
+    def deck_y(x):
+        u = x / W
+        return y0 + sag * 4 * u * (1 - u)
+    if part == "rails":
+        rail = skia.Path()
+        rail.moveTo(-40, deck_y(-40) - 270)
+        for x in range(-40, W + 60, 40):
+            rail.lineTo(x, deck_y(x) - 270 + 22 * math.sin(math.pi * x / W))
+        for x in range(30, W + 1, 170):
+            yt = deck_y(x) - 270 + 22 * math.sin(math.pi * x / W)
+            c.drawLine(x, yt, x, deck_y(x) - 10, stroke(INK, 11))
+            c.drawLine(x, yt, x, deck_y(x) - 10, stroke("#d9b27a", 5))
+        c.drawPath(rail, stroke(INK, 18))
+        c.drawPath(rail, stroke("#d9b27a", 9))
+        return
+    step = 96
+    for i, x in enumerate(range(-40, W + 80, step)):
+        y = deck_y(x) + 4 * math.sin(i * 2.3)
+        if abs(x - gap_x) < step / 2:
+            c.drawRect(skia.Rect.MakeLTRB(x - 44, y - 16, x + 44, y + 40), fill("#1c3b5e", alpha=0.85))
+            # the snapped board, tumbling down
+            c.save()
+            c.translate(x + 30, y + 118)
+            c.rotate(38)
+            c.drawPath(poly([(-46, -18), (46, -18), (50, 18), (-50, 18)]), fill(shader=lin(0, -18, 0, 18, ["#e7b97c", "#b07a42"])))
+            c.drawPath(poly([(-46, -18), (46, -18), (50, 18), (-50, 18)]), stroke(INK, 6))
+            c.drawPath(poly([(-6, -18), (6, 0), (-4, 18)], close=False), stroke(INK, 5))
+            c.restore()
+            for k in range(3):
+                xx = x + 4 + k * 26
+                c.drawLine(xx - 30, y + 30, xx - 40, y + 70, stroke("#ffffff", 8, 0.9))
+            continue
+        tilt = 4 * math.sin(i * 1.9)
+        c.save()
+        c.translate(x, y)
+        c.rotate(tilt)
+        top = poly([(-44, -18), (44, -18), (48, 18), (-48, 18)])
+        c.drawPath(top, fill(shader=lin(0, -18, 0, 18, ["#f0c68a", "#c98f52"])))
+        c.drawRect(skia.Rect.MakeLTRB(-48, 18, 48, 42), fill("#8a5427"))
+        c.drawPath(top, stroke(INK, 5))
+        c.drawRect(skia.Rect.MakeLTRB(-48, 18, 48, 42), stroke(INK, 5))
+        c.drawLine(-28, -2, 24, -6, stroke("#8a5427", 3, 0.7))
+        if abs(x - gap_x) < step * 1.5:   # cracks next to the gap
+            c.drawPath(poly([(10 if x < gap_x else -10, -18), (0, 0), (12, 18)], close=False), stroke(INK, 4))
+        c.restore()
+    rope = skia.Path()
+    rope.moveTo(-40, deck_y(-40) + 30)
+    for x in range(-40, W + 60, 40):
+        rope.lineTo(x, deck_y(x) + 30)
+    c.drawPath(rope, stroke(INK, 12))
+    c.drawPath(rope, stroke("#d9b27a", 5))
+
+
+def lightning(c, x, y, s):
+    pts = [(0, 0), (60, 0), (20, 120), (80, 120), (-30, 330), (10, 170), (-50, 170)]
+    p = poly([(x + px * s, y + py * s) for px, py in pts])
+    glow(c, x + 10 * s, y + 160 * s, 300 * s, "#fff3b0", 0.6)
+    c.drawPath(p, stroke(INK, 14))
+    c.drawPath(p, fill(shader=lin(0, y, 0, y + 330 * s, ["#ffffff", "#ffe066"])))
+
+
+def mystery(c, x, y, s):
+    """A hooded mystery helper with a lantern: curiosity without spoiling who it is."""
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    body = smooth_closed([(-120, 0), (-112, -170), (-90, -260), (-40, -310), (40, -310), (90, -260), (112, -170), (120, 0)])
+    c.drawPath(body, fill(shader=lin(0, -310, 0, 0, ["#3a2a5c", "#1b1230"])))
+    c.drawPath(body, stroke("#ffffff", 6, 0.35))
+    for dx in (-30, 30):
+        glow(c, dx, -215, 28, "#fff3b0", 0.8)
+        c.drawOval(skia.Rect.MakeXYWH(dx - 12, -228, 24, 26), fill("#fff8d6"))
+    c.restore()
+
+
+def splash(c, x, y, s):
+    rng = random.Random(5)
+    for i in range(14):
+        a = -math.pi / 2 + rng.uniform(-1.2, 1.2)
+        d = rng.uniform(80, 220) * s
+        dx, dy = x + math.cos(a) * d, y + math.sin(a) * d * 0.8
+        r = rng.uniform(14, 30) * s
+        drop = smooth_closed([(dx, dy - r * 1.6), (dx + r, dy), (dx, dy + r), (dx - r, dy)])
+        c.drawPath(drop, fill(shader=rad(dx - r * 0.3, dy - r * 0.3, r * 1.4, ["#ffffff", "#7cc8ff", "#2e86de"])))
+        c.drawPath(drop, stroke(INK, 3.5, 0.8))
+
+
+# ------------------------------------------------------------------ per-episode art direction
+EP = {
+    1: dict(scene=("bakery", "day", "clear", "whole"), text=["UH-OH!"]),
+    2: dict(scene=("fair", "day", "clear", "whole"), text=["NO", "PEEKING!"]),
+    3: dict(scene=("river", "day", "clear", "whole"), text=["SPOTS?!"]),
+    4: dict(scene=("meadow", "night", "clear", "whole"), text=["WHO", "DID THIS?"]),
+    5: dict(scene=("garden", "day", "clear", "whole"), text=["OOPS!", "FLOOD!"]),
+    6: dict(scene=("hilltop", "day", "clear", "whole"), text=["WAIT", "FOR ME!"]),
+    7: dict(scene=("river", "day", "clear", "wobbly"), text=["WILL IT", "HOLD?"]),
+    8: dict(scene=("forest", "night", "storm", "whole"), text=["TOO", "SCARED?"]),
+    9: dict(scene=("orchard", "sunset", "clear", "whole"), text=["SORRY,", "MAMA!"]),
+    10: dict(scene=("virtue_tree", "sunset", "clear", "whole"), text=["WILL IT", "BLOOM?"]),
 }
-EMOTE = {1: "exclaim", 2: "sparkle", 3: "sweat", 4: "question", 5: "exclaim", 6: "sweat", 7: "sweat", 8: "exclaim", 9: "tear", 10: "dots"}
+
+
+def hero_and_props(c, num, accent):
+    """Draw the episode's characters and story objects. Returns the hero head position."""
+    if num == 1:
+        sticker(c, lambda k: (burst(k, 1360, 800, 270, "#ffe066", n=13, rot=8),
+                              prop(k, "honeypot_cracked", 1360, 975, 3.9, rot=-6)), outer=12, inner=7)
+        sparkles(c, [(1180, 640, 34), (1560, 700, 26), (1540, 930, 22)])
+        sticker(c, lambda k: char(k, "gigi", 600, 1170, 3.35, "surprised", arms=(62, 62), head_rot=-4,
+                                  look=(0.55, 0.15), shock=1.0))
+        emote(c, "exclaim", 830, 250)
+        return 600, 420
+    if num == 2:
+        sticker(c, lambda k: (glow(k, 1430, 840, 260, "#fff1a6", 0.8), prop(k, "trophy", 1430, 1010, 3.3)), outer=12, inner=7)
+        sparkles(c, [(1290, 660, 30), (1600, 720, 34), (1520, 600, 20)])
+        sticker(c, lambda k: char(k, "ruby", 600, 1150, 3.5, "sneaky", arms=(18, 64), head_rot=6, look=(0.95, 0.05),
+                                  holding="scroll", hold_s=1.0))
+        return 600, 430
+    if num == 3:
+        sticker(c, lambda k: char(k, "shelly", 1460, 1190, 2.05, "worried", arms=(44, 44), look=(-0.9, 0.0), facing=-1))
+        emote(c, "heart", 1400, 640, 1.6)
+        sticker(c, lambda k: char(k, "benny", 600, 1160, 3.05, "scared", arms=(70, 70), spots=True,
+                                  look=(0.1, -0.1), shock=1.0))
+        emote(c, "exclaim", 790, 200)
+        return 600, 380
+    if num == 4:
+        mystery(c, 1450, 1060, 1.55)
+        sticker(c, lambda k: (glow(k, 1650, 830, 120, "#ffd36b", 0.9), prop(k, "lantern", 1650, 900, 2.0)), outer=10, inner=6)
+        sticker(c, lambda k: char(k, "gigi", 600, 1170, 3.35, "surprised", arms=(58, 58),
+                                  look=(0.8, -0.1), shock=0.9))
+        emote(c, "question", 830, 250)
+        return 600, 420
+    if num == 5:
+        sticker(c, lambda k: (prop(k, "mud", 1400, 1030, 3.0), prop(k, "watering_can", 1400, 860, 3.2, rot=-28)), outer=12, inner=7)
+        splash(c, 1330, 760, 1.6)
+        sticker(c, lambda k: char(k, "benny", 600, 1160, 3.05, "surprised", arms=(72, 72),
+                                  look=(0.7, 0.2), shock=1.0))
+        emote(c, "sweat", 780, 200)
+        return 600, 380
+    if num == 6:
+        sticker(c, lambda k: prop(k, "balloon", 1500, 1010, 0.82, rot=6), outer=12, inner=7)
+        motion_lines(c, 440, 640, 4, 200, 90)
+        sticker(c, lambda k: char(k, "cody", 640, 1150, 2.95, "worried", arms=(150, 40), legs=(28, -24),
+                                  rot=-7, look=(0.9, -0.2), shock=0.9))
+        emote(c, "sweat", 830, 200)
+        return 640, 390
+    if num == 7:
+        water = skia.Path()
+        water.moveTo(0, 900)
+        for x in range(0, W + 41, 40):
+            water.lineTo(x, 905 + 10 * math.sin(x / 70))
+        water.lineTo(W, H)
+        water.lineTo(0, H)
+        water.close()
+        c.drawPath(water, fill(shader=lin(0, 900, 0, H, ["#5ec8ff", "#1f6fd1"])))
+        for i in range(9):
+            wx, wy = 120 + i * 210, 990 + 40 * (i % 2)
+            c.drawLine(wx, wy, wx + 90, wy, stroke("#ffffff", 7, 0.6))
+        rope_bridge(c, 880, 50, 1180, part="rails")
+        sticker(c, lambda k: rope_bridge(k, 880, 50, 1180), outer=8, inner=0.1, shadow=0.3)
+        sticker(c, lambda k: char(k, "gigi", 640, 905, 2.4, "scared", arms=(98, 98), rot=7,
+                                  look=(0.6, 0.45), shock=0.9))
+        emote(c, "sweat", 830, 230)
+        return 640, 420
+    if num == 8:
+        lightning(c, 1530, 470, 1.25)
+        sticker(c, lambda k: char(k, "shelly", 620, 1180, 3.35, "scared", arms=(40, 52),
+                                  look=(0.6, -0.3), holding="lantern", hold_s=1.25, shock=0.85))
+        glow(c, 860, 760, 260, "#ffd36b", 0.55)
+        emote(c, "exclaim", 840, 250)
+        return 620, 430
+    if num == 9:
+        sticker(c, lambda k: char(k, "applewood", 1470, 1140, 1.1, "sad", look=(-0.6, 0.2), facing=-1), outer=12, inner=7)
+        sticker(c, lambda k: char(k, "ruby", 600, 1150, 3.5, "sad", arms=(30, 46), tears=0.7,
+                                  look=(0.6, 0.0), holding="invitation", hold_s=1.0))
+        emote(c, "heart", 830, 260)
+        return 600, 430
+    if num == 10:
+        sc = type("S", (), {"blossom": (1420, 760)})()
+        glow(c, 1420, 820, 420, "#fff1a6", 0.55)
+        c.save()
+        c.translate(1420, 820)
+        c.scale(2.2, 2.2)
+        c.translate(-1420, -820)
+        fxlib.draw_golden_blossom(c, sc, 1.25)
+        c.restore()
+        for i, col in enumerate(VIRTUE_COLORS):
+            a = math.pi * (1.06 + 0.88 * i / 9)
+            fxlib.fruit_shape(c, 1420 + math.cos(a) * 400, 820 + math.sin(a) * 300 + 200, 40, col, True)
+        sticker(c, lambda k: char(k, "bo", 600, 1150, 2.45, "surprised", arms=(60, 60),
+                                  look=(0.8, -0.4), shock=0.8))
+        return 600, 360
+    raise ValueError(num)
 
 
 def thumbnail(path, out_dir):
-    ep, errs = parse(path)
+    ep, _errs = parse(path)
     h = ep.header
     num = int(h["EPISODE"])
+    cfg = EP[num]
     col = VIRTUE_COLORS[num - 1]
     accent = col if col != "#dde8ff" else "#8aa6e8"
-    setting, tm, wt, br = SCENE[num]
+    setting, tm, wt, br = cfg["scene"]
     surf = skia.Surface(W, H)
     c = surf.getCanvas()
-    bg = cards.scene_still(setting, tm, wt, br, blur=4, dark=0.0)
+    # 1. bright, saturated scene, slightly soft so the hero pops
+    bg = cards.scene_still(setting, tm, wt, br, blur=2.5)
+    p = skia.Paint()
+    night = tm == "night"
+    p.setColorFilter(saturate(1.45 if not night else 1.25, 1.06 if not night else 1.45))
     c.save()
-    c.translate(960, 540); c.scale(1.12, 1.12); c.translate(-960, -540)
-    c.drawImage(bg, 0, 0)
+    c.translate(960, 540)
+    c.scale(1.12, 1.12)
+    c.translate(-960, -540)
+    c.drawImage(bg, 0, 0, SAMPLING, p)
     c.restore()
     if wt == "storm":
-        c.drawPaint(fill("#dfe8ff", alpha=0.10))
         fxlib.draw_rain(c, 0.37, heavy=True)
-    # colour burst behind the hero
-    cx = 640
-    c.drawPaint(fill("#120a20", alpha=0.28))
-    c.drawPaint(fill(shader=rad(cx, 560, 900, [hexc(accent, 0.6), hexc(accent, 0.2), hexc("#000000", 0)], [0, 0.5, 1])))
-    cards.rays(c, cx, 560, 2.0, mix(accent, "#ffffff", 0.5), 0.07, 18)
-    c.drawPaint(fill(shader=rad(960, 540, 1250, [hexc("#000000", 0), hexc("#000000", 0.05), hexc("#0c0618", 0.7)], [0, 0.55, 1])))
-    # secondary story element
-    if num == 1:
-        st = {"size": 1.7, "x": 300, "t": -5}
-        c.save(); c.translate(0, 120); fxlib.draw_stone(c, st, 0.0); c.restore()
-    if num == 9:
-        ap = CAST["applewood"]
-        p = Pose(t=0, emotion="sad")
-        c.save(); c.translate(1560, 1150); c.scale(0.9, 0.9); ap.draw(c, p); c.restore()
-    if num == 10:
-        glow(c, 960, 140, 420, "#ffd23f", 0.35)
-    # hero character, big
-    cid = h["THUMB_CHAR"].strip().lower()
-    ch = CAST[cid]
-    emo = h["THUMB_EMOTION"].strip()
-    pose = Pose(t=0.4, emotion=emo, look=(0.0, 0.05))
-    pose.arm_l, pose.arm_r = (40, 40) if emo in ("scared", "surprised") else (18, 18)
-    if cid == "benny" and num == 3:
-        pose.spots = True
-    if emo == "sad":
-        pose.tears = 0.4
-    s = 880 / ch.height
-    rim = skia.Paint()
-    rim.setImageFilter(skia.ImageFilters.DropShadow(0, 0, 9, 9, skia.Color4f.FromColor(hexc("#ffffff", 0.95)).toColor()))
-    c.saveLayer(None, rim)
-    c.translate(cx, 1130)
-    c.scale(s, s)
-    ch.draw(c, pose)
-    c.restore()
-    fxlib.draw_emote(c, EMOTE[num], cx + 130, 1130 - ch.height * s + 40, 0.5)
-    # prop
-    prop = h.get("THUMB_PROP", "none").strip()
-    if prop and prop != "none":
-        px, py, ps = 1080, 1000, 2.3
-        if prop == "balloon":
-            px, py, ps = 1180, 1120, 0.95
-        glow(c, px, py - 110 * ps / 2.3, 260, "#fff1a6", 0.5)
-        c.save(); c.translate(px, py); c.scale(ps, ps)
-        draw_prop(c, prop, 0.6, None)
-        c.restore()
-    # big question text (right side)
-    text = h["THUMB_TEXT"].strip()
-    tf = font("title", 168)
-    lines = wrap(text, tf, 860)
-    if len(lines) > 2:
-        tf = font("title", 120)
-        lines = wrap(text, tf, 860)
-    lh = tf.getSize() * 1.02
-    y0 = 380 - (len(lines) - 1) * lh / 2
+    # 2. comic sunburst from behind the hero + vignette in the virtue colour
+    hx, hy = {6: (640, 390)}.get(num, (600, 420))
+    light = mix(accent, "#ffffff", 0.55)
+    sunburst(c, hx, hy, light, accent, n=20, alpha=0.30 if not night else 0.22, rot=4)
+    glow(c, hx, hy, 620, "#ffffff", 0.45 if not night else 0.3)
+    c.drawPaint(fill(shader=rad(960, 520, 1250, [hexc("#000000", 0), hexc(shade(accent, -0.6), 0.15),
+                                                 hexc(shade(accent, -0.75), 0.75)], [0, 0.6, 1])))
+    # 3. characters + story objects
+    hero_and_props(c, num, accent)
+    # 4. words
+    big_text(c, cfg["text"], 1390, 300 if num != 6 else 280, accent)
+    # 5. branding (top-left badge, bottom-left logo; bottom-right left clear for the duration stamp)
+    badge(c, num, h["VIRTUE"].upper(), accent)
     c.save()
-    c.translate(1440, y0)
-    c.rotate(-4)
-    for i, ln in enumerate(lines):
-        yy = i * lh
-        draw_text(c, ln, 0, yy, tf, "#ffffff", "center", outline_color="#1a0f2e", outline_w=34,
-                  shadow=(0, 16, "#000000", 0.45, 6))
-        draw_text(c, ln, 0, yy, tf, "#ffffff", "center", outline_color=shade(accent, -0.15), outline_w=16)
-        sh = lin(0, yy - tf.getSize() * 0.8, 0, yy, ["#ffffff", "#fff1a6" if i % 2 == 0 else mix(accent, "#ffffff", 0.55)])
-        draw_text(c, ln, 0, yy, tf, "#ffffff", "center", shader=sh)
+    c.translate(0, 0)
+    cards.logo(c, 205, 955, 0.48, 9.0, 0.0, tagline=False)
     c.restore()
-    # episode badge (top-left)
-    c.save(); c.translate(250, 105); c.rotate(-3)
-    cards.ribbon(c, 0, 0, f"EPISODE {num}", shade(accent, -0.1), 64)
-    c.restore()
-    vt = h["VIRTUE"].upper()
-    vf = font("fredoka", 54 if len(vt) < 13 else 44, 700)
-    draw_text(c, vt, 40, 210, vf, "#ffffff", "left", outline_color=shade(accent, -0.6), outline_w=10)
-    # series logo (bottom-right)
-    cards.logo(c, 1640, 880, 0.62, 9.0, 0.0, tagline=False)
     img = surf.makeImageSnapshot()
     small = skia.Surface(1280, 720)
     sc = small.getCanvas()
@@ -138,6 +470,9 @@ def thumbnail(path, out_dir):
 
 if __name__ == "__main__":
     out = os.path.join(ROOT, "output")
+    if len(sys.argv) > 1 and sys.argv[1] == "--out":
+        out = sys.argv[2]
+        sys.argv = sys.argv[:1] + sys.argv[3:]
     os.makedirs(out, exist_ok=True)
     paths = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, "scripts", "ep*.vvs")))
     for p in paths:
