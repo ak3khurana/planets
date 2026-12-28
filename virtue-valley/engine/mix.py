@@ -61,6 +61,8 @@ def build_audio(plan, out_wav):
             a = le.clip.audio
             rms = np.sqrt(np.mean(a ** 2)) + 1e-9
             g = min(DIALOGUE_RMS / rms, 4.0)
+            dl = getattr(le.mods, "delivery", None) if le.mods is not None else None
+            g *= {"whisper": 0.62, "shout": 1.22}.get(dl, 1.0)
             x = a * g
             pk = np.abs(x).max()
             if pk > 0.95:
@@ -68,6 +70,13 @@ def build_audio(plan, out_wav):
             _place(dlg, x, le.start)
             i = int(le.start * SR)
             speech[i:i + len(a)] = 1.0
+    # a small shared "room" glues the cast together like one studio session
+    try:
+        import pedalboard as pb
+        dlg = pb.Pedalboard([pb.Reverb(room_size=0.14, damping=0.72, wet_level=0.055, dry_level=1.0, width=0.5)])(
+            dlg[None, :], SR)[0].astype(np.float32)
+    except ImportError:
+        pass
     # ---------------- music: global cue timeline
     cues = []
     for sp in plan.segments:

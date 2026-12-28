@@ -143,39 +143,85 @@ def letterbox(c, k):
     c.drawRect(skia.Rect.MakeLTRB(0, H - h, W, H), fill("#000000"))
 
 
+class MouthVal(float):
+    """Mouth openness that also carries roundness (viseme proxy) as .r"""
+    r = 0.0
+
+
+def _mv(le, fi):
+    m = MouthVal(float(le.env[fi]) if 0 <= fi < len(le.env) else 0.0)
+    rnd = getattr(le, "rnd", None)
+    if rnd is not None and 0 <= fi < len(rnd):
+        m.r = float(rnd[fi])
+    return m
+
+
 def mouth_for(plan, cid, t):
     for le in plan.lines:
         if le.start <= t < le.end and (cid in le.actors or le.speaker == cid):
             fi = int((t - le.start) * FPS)
-            return (float(le.env[fi]) if 0 <= fi < len(le.env) else 0.0), le
+            return _mv(le, fi), le
     return 0.0, None
 
 
 def draw_char(c, cid, x, y, s, t, emotion="happy", mouth=0.0, speaking=False, facing=1, look=(0.0, 0.05),
-              wave=False, bounce=0.0, arms=None, action=None, phase=0.0):
+              wave=False, bounce=0.0, arms=None, action=None, phase=0.0, hop_t=None, cheer=False):
+    """Card characters: breathing, sway, speech bobs, bouncy dancing with squash & stretch."""
     ch = CAST[cid]
-    p = Pose(t=t, emotion=emotion, mouth=mouth, speaking=speaking, look=look)
-    br = math.sin(2 * math.pi * t / 2.6 + phase)
-    p.sy = 1 + 0.015 * br
-    p.sx = 1 - 0.008 * br
-    p.arm_l = p.arm_r = 18 + 5 * math.sin(t * 1.4 + phase)
-    bt = (t + phase * 3.1) % 4.2
+    p = Pose(t=t, emotion=emotion, mouth=float(mouth), speaking=speaking, look=look)
+    p.mround = getattr(mouth, "r", 0.0)
+    br = math.sin(2 * math.pi * t / 2.4 + phase)
+    p.sy = 1 + 0.024 * br
+    p.sx = 1 - 0.012 * br
+    p.arm_l = p.arm_r = 20 + 8 * math.sin(t * 1.6 + phase)
+    p.head_rot = 3 * math.sin(t * 1.9 + phase * 2)
+    bt = (t + phase * 3.1) % 3.7
     if bt < 0.15:
         p.blink = 1 - abs(2 * bt / 0.15 - 1)
     dy = 0.0
+    rot = 2.0 * math.sin(2 * math.pi * t / 3.4 + phase)
+    wsx = wsy = 1.0
     if wave:
-        p.arm_r = 150 + 24 * math.sin(t * 9 + phase)
+        p.arm_r = 150 + 26 * math.sin(t * 9 + phase)
+    if cheer:
+        p.arm_l = p.arm_r = 150 + 14 * math.sin(t * 13 + phase)
     if arms is not None:
         p.arm_l, p.arm_r = arms
     if bounce:
         v = (t * bounce + phase) % 1
-        dy = -26 * 4 * v * (1 - v)
+        hop = 4 * v * (1 - v)
+        dy -= 30 * hop
+        contact = max(0.0, 1 - hop * 4)
+        wsy *= 1 - 0.07 * contact + 0.03 * hop
+        wsx *= 1 + 0.06 * contact
+        rot += 4 * math.sin(2 * math.pi * (t * bounce / 2 + phase))
+        p.arm_l += 25 * hop
+        p.arm_r += 25 * hop
+    if hop_t is not None:
+        u = (t - hop_t) / 0.42
+        if 0 <= u < 1:
+            if u < 0.18:
+                k = math.sin(math.pi * 0.5 * u / 0.18)
+                wsy *= 1 - 0.14 * k; wsx *= 1 + 0.1 * k
+            else:
+                v = (u - 0.18) / 0.82
+                dy -= 46 * 4 * v * (1 - v)
+                wsy *= 1 + 0.1 * (1 - abs(2 * v - 1)) * 0.5 + 0.06 * (1 - v) * (v < 0.5)
+                wsx *= 1 - 0.05 * (1 - abs(2 * v - 1)) * 0.5
+                p.arm_l = max(p.arm_l, 60 + 70 * math.sin(math.pi * v))
+                p.arm_r = max(p.arm_r, 60 + 70 * math.sin(math.pi * v))
     if speaking:
-        p.head_dy -= 3 * mouth
-    soft_shadow(c, x, y + 4, ch.width * 0.42 * s, 12 * s, 0.28)
+        dy -= 6 * mouth
+        p.head_dy -= 5 * mouth
+        p.head_rot += 6 * mouth * math.sin(t * 7.3 + phase)
+        p.arm_r = max(p.arm_r, 30 + 55 * mouth)
+        wsy *= 1 + 0.03 * mouth
+    lift = clamp(-dy / 120, 0, 0.6)
+    soft_shadow(c, x, y + 4, ch.width * 0.42 * s * (1 - 0.4 * lift), 12 * s, 0.28 * (1 - 0.4 * lift))
     c.save()
     c.translate(x, y + dy * s)
-    c.scale(s * facing, s)
+    c.rotate(rot)
+    c.scale(s * wsx * facing, s * wsy)
     ch.draw(c, p)
     c.restore()
 
@@ -453,7 +499,7 @@ def render_card(r, plan, t, dt, state):
     rel = t - plan.start
     remain = plan.end - t
     fn = {"TITLE": title_card, "QUESTION": question_card, "MANTRA": mantra_card, "QUIZ": quiz_card,
-          "MISSION": mission_card, "GROWNUPS": grownups_card, "OUTRO": outro_card}[plan.type]
+          "MISSION": mission_card, "GROWNUPS": grownups_card, "OUTRO": outro_card, "CTA": cta_card}[plan.type]
     c.save()
     fn(r, c, plan, t, rel, state)
     c.restore()
@@ -668,8 +714,14 @@ def mantra_card(r, c, plan, t, rel, state):
             m = float(env[fi]) if env is not None and 0 <= fi < len(env) else 0.5 + 0.4 * math.sin(t * 14 + i)
             sp = True
         emo = "joyful" if chorus else ("excited" if phase == "m2" else "happy")
+        hop_t = None
+        if phase in ("m1", "m3") and clip is not None and clip.words:
+            for w in clip.words[:len(words)]:
+                if wt + w[0] + i * 0.035 <= t:
+                    hop_t = wt + w[0] + i * 0.035
         draw_char(c, cid, x, 1030, 0.92, t, emo, m, sp, 1 if x < 960 else -1, (0.0, 0.05),
-                  wave=(phase == "m2" and i % 2 == 0), bounce=1.6 if beat else 0.0, phase=i * 0.21)
+                  wave=(phase == "m2" and i % 2 == 0), bounce=1.9 if phase == "m2" else 0.0, phase=i * 0.21,
+                  hop_t=hop_t, cheer=prog > len(words) and not chorus)
 
 
 def quiz_card(r, c, plan, t, rel, state):
@@ -857,7 +909,7 @@ def outro_card(r, c, plan, t, rel, state):
         m, sp = 0.0, False
         if bye and bye.start <= t < bye.end and cid in KIDS:
             fi = int((t - bye.start) * FPS)
-            m = float(bye.env[fi]) if 0 <= fi < len(bye.env) else 0
+            m = _mv(bye, fi)
             sp = True
         waving = bye is not None and t >= bye.start - 0.3
         draw_char(c, cid, x, 1010, s, t, "joyful" if waving else "happy", m, sp, 1 if x < 960 else -1, (0.0, 0.05),
@@ -904,3 +956,140 @@ def outro_card(r, c, plan, t, rel, state):
         else:
             draw_text(c, "Thank you for watching the whole series!", 960, 520, font("title", 64), "#ffffff", "center", outline_color="#2a1640", outline_w=10, alpha=a)
         draw_text(c, "Little Hearts, Big Values", 960, 680, font("fredoka", 44, 600), "#ffffff", "center", alpha=a * 0.9)
+
+
+# ------------------------------------------------------------------ LIKE & SUBSCRIBE
+def thumbs_up(c, x, y, s, col, ink="#2b2233"):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    parts = [skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-40, -6, -20, 40), 5, 5),     # cuff
+             skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-16, -10, 36, 40), 13, 13),    # fist
+             skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-12, -50, 9, 2), 10, 10)]     # thumb
+    for rr in parts:
+        p = skia.Path(); p.addRRect(rr)
+        c.drawPath(p, fill(col)); c.drawPath(p, stroke(ink, 4.5))
+    for yy in (4, 16, 28):
+        c.drawLine(10, yy, 34, yy, stroke(ink, 3.5))
+    c.restore()
+
+
+def glove(c, x, y, s, press=0.0, ink="#2b2233"):
+    """Cartoon pointing hand; (x, y) is the fingertip."""
+    c.save(); c.translate(x, y); c.rotate(-24); c.scale(s * (1 - 0.1 * press), s * (1 - 0.1 * press))
+    c.drawOval(ellipse(10, 112, 52, 46), fill("#000000", alpha=0.18, blur=10))
+    finger = skia.Path(); finger.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-15, 0, 15, 82), 15, 15))
+    palm = skia.Path(); palm.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-22, 54, 52, 132), 30, 30))
+    cuff = skia.Path(); cuff.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-12, 124, 48, 150), 10, 10))
+    for pth in (cuff, palm, finger):
+        c.drawPath(pth, fill("#ffffff")); c.drawPath(pth, stroke(ink, 5))
+    for xx in (14, 32):
+        c.drawLine(xx, 70, xx, 92, stroke(ink, 3.5))
+    c.restore()
+
+
+def yt_button(c, cx, cy, w, h, label, base, on, k, icon=None, tapped=0.0):
+    """A chunky, bouncy button. on = 0..1 (pressed state blend)."""
+    if k <= 0:
+        return
+    sq = 1 - 0.12 * math.sin(math.pi * clamp(tapped / 0.18, 0, 1)) if 0 < tapped < 0.18 else 1 + 0.12 * math.sin(math.pi * clamp((tapped - 0.18) / 0.3, 0, 1)) if 0.18 <= tapped < 0.48 else 1.0
+    c.save(); c.translate(cx, cy); c.scale(k * sq, k * (2 - sq) if sq != 1 else k)
+    body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, h / 2), h / 2, h / 2))
+    c.save(); c.translate(0, 12); c.drawPath(body, fill("#000000", alpha=0.25, blur=12)); c.restore()
+    colr = mix(base[0], base[1], on)
+    c.drawPath(body, fill(shader=lin(0, -h / 2, 0, h / 2, [mix(colr, "#ffffff", 0.25), colr, shade(colr, -0.15)])))
+    c.drawPath(body, stroke("#2b2233", 7))
+    hi = skia.Path(); hi.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w / 2 + 26, -h / 2 + 12, w / 2 - 26, -h / 2 + 30), 9, 9))
+    c.drawPath(hi, fill("#ffffff", alpha=0.35))
+    tc = mix(base[2], base[3], on)
+    f = font("title", 66)
+    tx = 30 if icon else 0
+    if icon == "thumb":
+        thumbs_up(c, -w / 2 + 92, 4, 1.25, mix("#ffffff", "#ffffff", on))
+    elif icon == "play":
+        c.drawPath(_rr_path(-w / 2 + 44, -34, 90, 68, 20), fill("#ffffff"))
+        tri = poly([(-w / 2 + 78, -18), (-w / 2 + 78, 18), (-w / 2 + 108, 0)])
+        c.drawPath(tri, fill(mix("#ff2a2a", "#7a7a7a", on)))
+    dark_text = sum(int(tc[i:i + 2], 16) for i in (1, 3, 5)) < 300
+    draw_text(c, label, tx, 24, f, tc, "center", outline_color=None if dark_text else "#2b2233",
+              outline_w=0 if dark_text else 8)
+    c.restore()
+
+
+def _rr_path(x, y, w, h, r):
+    p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), r, r))
+    return p
+
+
+def cta_card(r, c, plan, t, rel, state):
+    col = r.color if r.color != "#dde8ff" else "#8aa6e8"
+    c.drawImage(scene_still("meadow", "day", blur=12, dark=0.0), 0, 0)
+    c.drawPaint(fill(shader=rad(960, 480, 1300, [hexc(mix(col, "#ffffff", 0.5), 0.15), hexc(col, 0.35), hexc(shade(col, -0.5), 0.75)], [0, 0.5, 1])))
+    rays(c, 960, 520, rel, "#ffffff", 0.12, 18)
+    bokeh(c, rel, "#ffffff", 26, 21, 0.14)
+    end = plan.params.get("pos") == "end"
+    taps = plan.card.get("taps", {})
+    tl, ts = taps.get("like", plan.start + 2.0), taps.get("sub", plan.start + 3.2)
+    # ribbon
+    k = ease_out_back(clamp((rel - 0.15) / 0.45, 0, 1))
+    if k > 0:
+        c.save(); c.translate(960, 150); c.scale(k, k); c.rotate(-2 + 1.5 * math.sin(t * 2.4))
+        ribbon(c, 0, 0, "ASK A GROWN-UP TO TAP!", shade(col, -0.2), 60)
+        c.restore()
+    # buttons
+    k1 = ease_out_back(clamp((rel - 0.35) / 0.45, 0, 1), 2.2)
+    k2 = ease_out_back(clamp((rel - 0.6) / 0.45, 0, 1), 2.2)
+    on1 = clamp((t - tl) / 0.15, 0, 1)
+    on2 = clamp((t - ts) / 0.15, 0, 1)
+    wob1 = 1 + 0.03 * math.sin(t * 5.2) * (1 - on1)
+    wob2 = 1 + 0.03 * math.sin(t * 5.2 + 1.3) * (1 - on2)
+    yt_button(c, 960, 430, 560, 150, "LIKED!" if on1 > 0.5 else "LIKE", ("#ffffff", "#3ea6ff", "#2b2233", "#ffffff"), on1,
+              k1 * wob1, "thumb", t - tl)
+    yt_button(c, 960, 655, 700, 150, "SUBSCRIBED!" if on2 > 0.5 else "SUBSCRIBE", ("#ff2a2a", "#8c8c96", "#ffffff", "#ffffff"),
+              on2, k2 * wob2, "play", t - ts)
+    # bursts
+    parts = state.setdefault("parts", fxlib.Particles())
+    if t >= tl and not state.get("b1"):
+        state["b1"] = True
+        parts.sparkle(1000, 430, t, "#7fd0ff", 34)
+        parts.hearts(960, 380, t)
+    if t >= ts and not state.get("b2"):
+        state["b2"] = True
+        parts.sparkle(960, 655, t, "#ffe27a", 40)
+        parts.confetti(t)
+    # characters
+    spk = plan.card.get("speaker", "gigi")
+    buddy = plan.card.get("buddy", "benny")
+    le = None
+    for l_ in plan.lines:
+        if l_.start <= t < l_.end:
+            le = l_
+    def mouth_of(cid):
+        if le is not None and cid in le.actors:
+            fi = int((t - le.start) * FPS)
+            return _mv(le, fi), True
+        return 0.0, False
+    m1, s1 = mouth_of(spk)
+    m2, s2 = mouth_of(buddy)
+    cheer = t >= ts
+    draw_char(c, spk, 215, 960, 1.12, t, "excited" if not cheer else "joyful", m1, s1, 1, (0.6, -0.2),
+              wave=(not s1 and not cheer), bounce=1.7 if cheer else 0.0, phase=0.1, cheer=cheer and not s1,
+              hop_t=tl if t - tl < 0.5 else (ts if t - ts < 0.5 else None))
+    draw_char(c, buddy, 1705, 960, 1.1, t, "joyful" if cheer else "happy", m2, s2, -1, (0.6, -0.2),
+              wave=not s2, bounce=1.9 if cheer else 0.0, phase=0.6, cheer=cheer and not s2)
+    parts.draw(c, t)
+    # tapping hand
+    pts = [(rel_t, x, y) for rel_t, x, y in (
+        (plan.start + 0.0, 1500, 1250), (tl - 0.45, 1500, 1250), (tl - 0.05, 1060, 470), (tl + 0.35, 1080, 500),
+        (ts - 0.4, 1080, 520), (ts - 0.05, 1120, 690), (ts + 0.5, 1160, 720), (plan.end - 0.6, 1160, 720),
+        (plan.end, 1700, 1250))]
+    hx, hy = pts[0][1], pts[0][2]
+    for (a0, x0, y0), (a1, x1, y1) in zip(pts, pts[1:]):
+        if a0 <= t <= a1:
+            u = ease(clamp((t - a0) / max(1e-3, a1 - a0), 0, 1))
+            hx, hy = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+            break
+        if t > a1:
+            hx, hy = x1, y1
+    press = max(math.sin(math.pi * clamp((t - tl + 0.05) / 0.2, 0, 1)), math.sin(math.pi * clamp((t - ts + 0.05) / 0.2, 0, 1)))
+    glove(c, hx, hy, 1.0, press)
+    if plan.params.get("pos") == "end":
+        pass

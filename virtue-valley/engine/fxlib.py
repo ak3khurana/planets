@@ -489,3 +489,168 @@ def draw_clock_hands(c, x, y, minutes):
     for k in range(12):
         r_ = math.radians(k * 30 - 90)
         c.drawCircle(x + math.cos(r_) * 52, y + math.sin(r_) * 52, 3.2 if k % 3 else 5, fill("#6d4c34"))
+
+
+# ------------------------------------------------------------------ living world
+_BF_COLS = [("#ff8fc8", "#ffd1ea"), ("#ffd23f", "#fff2a8"), ("#7fd0ff", "#d4f0ff"), ("#b98cff", "#e6d6ff"),
+            ("#ff9f5a", "#ffe0c4")]
+
+
+def draw_butterflies(c, t, n=3, seed=0, night=False):
+    """Fluttering butterflies on wandering paths (world coordinates)."""
+    if night:
+        return
+    r = random.Random(seed)
+    for i in range(n):
+        x0 = r.uniform(-100, 2000)
+        y0 = r.uniform(520, 820)
+        sp = r.uniform(28, 55) * (1 if r.random() < 0.5 else -1)
+        ph = r.uniform(0, 6.28)
+        col, col2 = _BF_COLS[r.randrange(len(_BF_COLS))]
+        x = (x0 + sp * t + 90 * math.sin(t * 0.45 + ph) + 2600) % 2600 - 340
+        y = y0 + 55 * math.sin(t * 0.9 + ph * 2) - 18 * abs(math.sin(t * 2.6 + ph))
+        flap = 0.25 + 0.75 * abs(math.sin(t * 17 + ph))
+        s = r.uniform(0.9, 1.3)
+        dirx = 1 if (sp + 90 * 0.45 * math.cos(t * 0.45 + ph)) > 0 else -1
+        c.save()
+        c.translate(x, y)
+        c.rotate(-12 * dirx + 6 * math.sin(t * 3 + ph))
+        c.scale(s * dirx, s)
+        for side in (-1, 1):
+            c.save()
+            c.scale(flap if side > 0 else flap * 0.85, 1)
+            c.drawOval(ellipse(side * 10, -7, 11, 13), fill(col))
+            c.drawOval(ellipse(side * 8, 7, 8, 8), fill(col2))
+            c.drawOval(ellipse(side * 10, -8, 5, 6), fill("#ffffff", alpha=0.5))
+            c.restore()
+        c.drawLine(0, -10, 0, 10, stroke("#3a2a3a", 3.2))
+        c.drawLine(0, -10, 5, -20, stroke("#3a2a3a", 1.6))
+        c.drawLine(0, -10, -3, -20, stroke("#3a2a3a", 1.6))
+        c.restore()
+
+
+def draw_birds(c, t, seed=0, night=False):
+    """A little flock crossing the sky every so often."""
+    if night:
+        return
+    period = 19.0
+    k = int((t + seed * 3) // period)
+    u = ((t + seed * 3) % period) / 9.0
+    if u > 1:
+        return
+    r = random.Random(k * 7 + seed)
+    y0 = r.uniform(90, 260)
+    d = 1 if r.random() < 0.5 else -1
+    for i in range(r.randint(3, 5)):
+        x = (-300 + u * 2500) if d > 0 else (2200 - u * 2500)
+        x += -d * i * 55 + r.uniform(-15, 15)
+        y = y0 + i * 18 * (1 if i % 2 else -0.6) + 8 * math.sin(t * 2 + i)
+        f = math.sin(t * 11 + i * 1.3)
+        w = 16
+        p = skia.Path()
+        p.moveTo(x - w, y - 6 * f)
+        p.quadTo(x - w * 0.5, y - 9 - 6 * f, x, y)
+        p.quadTo(x + w * 0.5, y - 9 - 6 * f, x + w, y - 6 * f)
+        c.drawPath(p, stroke("#3b3550", 3.4, 0.8))
+
+
+def draw_motes(c, t, cx, cy, col="#fff6c8", n=26, seed=3):
+    """Floating light motes / pollen around the camera's view."""
+    r = random.Random(seed)
+    for i in range(n):
+        x0 = r.uniform(-1000, 1000)
+        y0 = r.uniform(-560, 560)
+        sp = r.uniform(6, 16)
+        ph = r.uniform(0, 6.28)
+        x = cx + ((x0 + 22 * math.sin(t * 0.4 + ph) + 1000) % 2000) - 1000
+        y = cy + ((y0 - sp * t + 560) % 1120) - 560
+        a = 0.25 + 0.35 * (0.5 + 0.5 * math.sin(t * 2.1 + ph))
+        rr = r.uniform(2.0, 4.2)
+        glow(c, x, y, rr * 6, col, a * 0.35)
+        c.drawCircle(x, y, rr, fill(col, alpha=a))
+
+
+_FLORA = {}
+
+
+def _flora_spec(seed):
+    if seed not in _FLORA:
+        r = random.Random(seed)
+        items = []
+        x = -260
+        while x < 2200:
+            kind = "flower" if r.random() < 0.38 else "grass"
+            items.append((x + r.uniform(-30, 30), r.uniform(985, 1075), kind, r.uniform(0.8, 1.35), r.uniform(0, 6.28),
+                          r.choice(["#ff7aa8", "#ffd23f", "#ffffff", "#b98cff", "#ff9f5a", "#7fd0ff"])))
+            x += r.uniform(70, 150)
+        _FLORA[seed] = items
+    return _FLORA[seed]
+
+
+def draw_flora(c, t, seed=0, greens=("#4fae4a", "#77c95a", "#3d8f3c")):
+    """Swaying grass tufts and flowers in the foreground (world coordinates, in front of actors)."""
+    for (x, y, kind, s, ph, col) in _flora_spec(seed):
+        sway = 7 * math.sin(t * 1.7 + ph + x * 0.004) + 3 * math.sin(t * 3.1 + ph)
+        c.save()
+        c.translate(x, y)
+        c.scale(s, s)
+        c.rotate(sway)
+        if kind == "grass":
+            for j, (ang, h) in enumerate(((-22, 46), (-8, 62), (6, 54), (20, 42), (-14, 36))):
+                p = skia.Path()
+                a = math.radians(ang)
+                tx, ty = math.sin(a) * h, -math.cos(a) * h
+                p.moveTo(-5 + j * 2.5, 0)
+                p.quadTo(tx * 0.4, ty * 0.6, tx + 4 * math.sin(t * 2 + j), ty)
+                p.quadTo(tx * 0.4 + 6, ty * 0.55, 5 + j * 2.5, 0)
+                p.close()
+                c.drawPath(p, fill(greens[j % len(greens)]))
+        else:
+            p = skia.Path()
+            p.moveTo(0, 0)
+            p.quadTo(-6, -30, 2, -58)
+            c.drawPath(p, stroke(greens[2], 4.5))
+            c.drawOval(ellipse(-10, -26, 10, 5), fill(greens[1]))
+            for k in range(5):
+                a = k * 72 + t * 20
+                c.drawCircle(2 + 11 * math.cos(math.radians(a)), -60 + 11 * math.sin(math.radians(a)), 8.5, fill(col))
+            c.drawCircle(2, -60, 7, fill("#ffcf3a"))
+            c.drawCircle(0, -62, 2.4, fill("#ffffff", alpha=0.8))
+        c.restore()
+
+
+# ------------------------------------------------------------------ comic sound words
+ONO = {"whoosh": ("WHOOSH!", "#7fd0ff"), "knock": ("KNOCK! KNOCK!", "#ffb15a"), "splash": ("SPLASH!", "#5ac8ff"),
+       "thunder": ("KA-BOOM!", "#ffe14d"), "pop": ("POP!", "#ff7aa8"), "boing": ("BOING!", "#9dff6a"),
+       "ding": ("DING!", "#ffe14d"), "bell": ("BONG!", "#ffd23f"), "gulp": ("GULP!", "#ffb15a"),
+       "crack": ("CRACK!", "#ff6b5e"), "crash": ("CRASH!", "#ff6b5e"), "snore": ("Zzz...", "#b9c8ff"),
+       "heartbeat": ("THUMP-THUMP", "#ff7aa8"), "slide": ("WHEEE!", "#9dff6a"), "tada": ("TA-DA!", "#ffe14d"),
+       "applause": ("CLAP! CLAP!", "#ffd23f"), "magic": ("SHIMMER!", "#e0b3ff")}
+
+
+def ono_pop(c, word, col, x, y, u, seed, fnt):
+    """Bouncy comic-book sound word. u = seconds since the sound."""
+    if u < 0 or u > 1.25:
+        return
+    r = random.Random(seed)
+    rot = r.uniform(-10, 10)
+    k = ease_out_back(clamp(u / 0.22, 0, 1), 2.6) if u < 0.22 else 1 + 0.04 * math.sin((u - 0.22) * 14) * (1 - u)
+    a = clamp((1.25 - u) / 0.3, 0, 1)
+    c.save()
+    c.translate(x, y + -10 * u)
+    c.rotate(rot)
+    c.scale(k, k)
+    # burst
+    burst = star_path(0, 0, 150 + 14 * math.sin(u * 20), 95, 12)
+    c.drawPath(burst, fill("#ffffff", alpha=0.92 * a))
+    c.drawPath(burst, stroke("#2b2233", 5, a))
+    w = fnt.measureText(word)
+    from art import draw_text
+    draw_text(c, word, 0, 22, fnt, col, "center", outline_color="#2b2233", outline_w=16, alpha=a,
+              shadow=(0, 6, "#000000", 0.25, 2))
+    for i in range(4):
+        ang = r.uniform(0, 6.28)
+        rr = 170 + 30 * u
+        star_ = star_path(math.cos(ang) * rr, math.sin(ang) * rr * 0.6, 14, 6, 4)
+        c.drawPath(star_, fill(col, alpha=a))
+    c.restore()

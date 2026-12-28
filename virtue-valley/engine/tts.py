@@ -1,111 +1,297 @@
-"""Neural TTS for every character (edge-tts), cached on disk, with word timings
-and a mouth-openness envelope for lip-sync."""
-import asyncio
+"""Character voices: Kokoro-82M neural TTS (Apache-2.0, runs offline on the CPU),
+cast per character, shaped with a light cartoon pitch/formant lift, emotion-aware
+pacing and a studio voice chain. Cached on disk. Returns audio at 48 kHz with
+per-word timings and a mouth-openness envelope for lip-sync."""
 import hashlib
 import json
 import os
-import subprocess
+import re
+import urllib.request
 
-import certifi
 import numpy as np
 
-certifi.where = lambda: os.environ.get("VV_CA_BUNDLE", "/root/.ccr/ca-bundle.crt")
-import edge_tts  # noqa: E402
-
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-CACHE = os.path.join(ROOT, "build", "tts")
+CACHE = os.path.join(ROOT, "build", "tts_k")
+MODELS = os.path.join(ROOT, "build", "models")
+MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 SR = 48000
+KSR = 24000
+VERSION = "k3"
 
-# voice, base rate, base pitch, volume
+# voice blend, speed, pitch (semitones, formants move with it), presence boost dB
 VOICES = {
-    "NARRATOR": ("en-US-AvaNeural", 6, 0),
-    "HOST": ("en-US-AndrewNeural", 5, 0),
-    "bo": ("en-US-GuyNeural", -4, -14),
-    "clover": ("en-US-JennyNeural", 4, -2),
-    "gigi": ("en-US-AnaNeural", 8, 0),
-    "shelly": ("en-GB-HollieNeural", 2, 18),
-    "ruby": ("en-AU-NatashaNeural", 8, 22),
-    "benny": ("en-IE-ConnorNeural", 7, 10),
-    "cody": ("en-CA-LiamNeural", 13, 28),
-    "brij": ("en-IN-PrabhatNeural", 6, 8),
-    "applewood": ("en-US-MichelleNeural", -5, -10),
+    "NARRATOR": dict(voice="af_heart", speed=1.02, semis=0.0, formant=0.0, air=1.5),
+    "HOST": dict(voice="af_heart:0.55,bf_emma:0.45", speed=1.0, semis=-0.5, formant=-0.5, air=1.0),
+    "bo": dict(voice="bm_george:0.75,am_fenrir:0.25", speed=0.9, semis=-2.0, formant=-2.0, air=0.5),
+    "clover": dict(voice="bf_emma", speed=1.0, semis=0.5, formant=0.5, air=1.5),
+    "applewood": dict(voice="af_kore:0.6,bf_isabella:0.4", speed=0.9, semis=-1.5, formant=-1.5, air=1.0),
+    "gigi": dict(voice="af_bella:0.7,af_sky:0.3", speed=1.07, semis=4.0, formant=3.0, air=2.0),
+    "shelly": dict(voice="af_nicole:0.6,af_sky:0.4", speed=1.0, semis=5.0, formant=3.5, air=2.0),
+    "ruby": dict(voice="af_aoede:0.7,af_bella:0.3", speed=1.05, semis=3.5, formant=2.5, air=2.0),
+    "benny": dict(voice="am_puck:0.45,af_bella:0.55", speed=1.03, semis=4.5, formant=3.0, air=1.5),
+    "cody": dict(voice="am_fenrir:0.45,af_sky:0.55", speed=1.12, semis=6.0, formant=3.5, air=1.5),
+    "brij": dict(voice="am_michael:0.3,hm_psi:0.35,af_sky:0.35", speed=1.02, semis=5.5, formant=3.0, air=1.5),
 }
 
-EMO_PROSODY = {  # rate delta %, pitch delta Hz
-    "excited": (6, 6), "joyful": (4, 6), "happy": (0, 2), "sad": (-6, -6), "hurt": (-5, -5),
-    "worried": (2, 2), "scared": (4, 6), "angry": (2, -2), "surprised": (2, 8),
-    "guilty": (-5, -4), "proud": (-1, 0), "thinking": (-3, -1), "sleepy": (-10, -6),
-    "determined": (0, -1), "embarrassed": (-3, 0), "loving": (-3, -2), "shy": (-3, 2),
-    "sneaky": (-3, -2), "tired": (-8, -5),
+# speed multiplier, pitch delta (semitones), gain dB
+EMO = {
+    "excited": (1.07, 0.8, 1.0), "joyful": (1.05, 0.7, 1.0), "happy": (1.02, 0.3, 0.0),
+    "sad": (0.9, -0.7, -1.0), "hurt": (0.92, -0.6, -1.0), "worried": (1.02, 0.3, 0.0),
+    "scared": (1.06, 0.6, 0.0), "angry": (1.04, -0.3, 1.0), "surprised": (1.04, 0.9, 1.0),
+    "guilty": (0.92, -0.6, -1.5), "proud": (0.99, 0.2, 0.5), "thinking": (0.95, -0.2, 0.0),
+    "sleepy": (0.85, -0.8, -2.0), "determined": (1.0, 0.0, 1.0), "embarrassed": (0.95, 0.2, -1.0),
+    "loving": (0.94, -0.2, -0.5), "shy": (0.94, 0.3, -2.0), "sneaky": (0.95, -0.3, -2.0),
+    "tired": (0.86, -0.7, -1.5), "joy": (1.05, 0.7, 1.0),
 }
-DELIVERY = {"whisper": (-5, -4), "shout": (6, 6), "slow": (-8, 0), "fast": (12, 2)}
+DELIVERY = {"whisper": (0.95, 0.0, -5.0), "shout": (1.05, 1.2, 3.0), "slow": (0.86, 0.0, 0.0),
+            "fast": (1.14, 0.3, 0.0)}
+
+_kokoro = None
+_styles = {}
 
 
-def prosody(speaker, emotion=None, delivery=None):
-    voice, rate, pitch = VOICES[speaker]
-    if emotion in EMO_PROSODY:
-        r, p = EMO_PROSODY[emotion]
-        rate += r
-        pitch += p
+def _ensure_models():
+    os.makedirs(MODELS, exist_ok=True)
+    for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+        p = os.path.join(MODELS, f)
+        if not os.path.exists(p):
+            print("  downloading", f)
+            urllib.request.urlretrieve(MODEL_URL + f, p + ".part")
+            os.replace(p + ".part", p)
+
+
+def engine():
+    global _kokoro
+    if _kokoro is None:
+        _ensure_models()
+        from kokoro_onnx import Kokoro
+        _kokoro = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
+    return _kokoro
+
+
+def style(spec):
+    if spec not in _styles:
+        k = engine()
+        parts = []
+        for p in spec.split(","):
+            name, _, w = p.partition(":")
+            parts.append((k.get_voice_style(name.strip()), float(w or 1)))
+        tot = sum(w for _, w in parts)
+        _styles[spec] = sum(s * (w / tot) for s, w in parts).astype(np.float32)
+    return _styles[spec]
+
+
+def params(speaker, emotion=None, delivery=None):
+    v = dict(VOICES[speaker])
+    sp, se, g = 1.0, 0.0, 0.0
+    if emotion in EMO:
+        a, b, c = EMO[emotion]
+        sp, se, g = sp * a, se + b, g + c
     if delivery in DELIVERY:
-        r, p = DELIVERY[delivery]
-        rate += r
-        pitch += p
-    return voice, f"{rate:+d}%", f"{pitch:+d}Hz"
+        a, b, c = DELIVERY[delivery]
+        sp, se, g = sp * a, se + b, g + c
+    voice = v["voice"]
+    if delivery == "whisper":
+        voice = voice + ",af_nicole:" + ("0.8" if speaker not in ("bo", "benny", "cody", "brij") else "0.35")
+    return dict(voice=voice, speed=round(v["speed"] * sp, 3), semis=round(v["semis"] + se, 2),
+                formant=v["formant"], gain=g, air=v["air"], whisper=delivery == "whisper",
+                shout=delivery == "shout")
 
 
-def _key(text, voice, rate, pitch):
-    return hashlib.sha1(f"{voice}|{rate}|{pitch}|{text}".encode()).hexdigest()[:16]
+def _key(text, p):
+    return hashlib.sha1(f"{VERSION}|{json.dumps(p, sort_keys=True)}|{text}".encode()).hexdigest()[:16]
 
 
-def clean_for_speech(text):
-    t = text.replace("—", ", ").replace("–", ", ").replace("...", "… ")
+# ------------------------------------------------------------------ text handling
+SMALL_CAPS = {"I", "A", "OK", "TV"}
+
+
+def speakable(text):
+    t = text.replace("—", ", ").replace("–", ", ").replace("…", "...")
+    t = re.sub(r"\.{3,}", "...", t)
+    # shouted ALL-CAPS words are read as words, not spelled out
+    t = re.sub(r"\b([A-Z][A-Z'\-]+)\b", lambda m: m.group(1) if m.group(1) in SMALL_CAPS else m.group(1).lower(), t)
+    for a, b in PRONOUNCE:
+        t = re.sub(a, b, t)
     return t
 
 
-async def _synth(text, voice, rate, pitch, mp3_path, js_path):
-    last = None
-    for attempt in range(12):
+PRONOUNCE = [
+    (r"\bGigi\b", "Jee-jee"), (r"\bgigi\b", "jee-jee"), (r"(?i)\bmeti-cool-ous\b", "meti-cool-us"),
+    (r"(?i)\bhmm-hmm\b", "Hmm, hmm"), (r"(?i)\bmmm-hmm\b", "Mm-hmm"), (r"(?i)\bbaa+h?\b", "baah"),
+]
+
+
+def sentences(text):
+    """Split into speakable pieces at sentence ends and dramatic ellipses.
+    Returns [(piece, pause_after_seconds)]."""
+    out = []
+    for m in re.finditer(r"[^.!?]+(?:\.\.\.|[.!?]+)?[\"')\]]*\s*", text):
+        s = m.group(0).strip()
+        if not s:
+            continue
+        if s.endswith("..."):
+            pause = 0.42
+        elif s.endswith("?"):
+            pause = 0.24
+        elif s.endswith("!"):
+            pause = 0.18
+        else:
+            pause = 0.2
+        out.append([s, pause])
+    if out:
+        out[-1][1] = 0.0
+    return out or [[text, 0.0]]
+
+
+_ph_cache = {}
+
+
+def phon_len(word):
+    w = re.sub(r"[^\w']", "", word)
+    if not w:
+        return 0
+    if w not in _ph_cache:
         try:
-            c = edge_tts.Communicate(clean_for_speech(text), voice, rate=rate, pitch=pitch,
-                                     boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY"))
-            words = []
-            tmp = mp3_path + ".part"
-            with open(tmp, "wb") as f:
-                async for ch in c.stream():
-                    if ch["type"] == "audio":
-                        f.write(ch["data"])
-                    elif ch["type"] == "WordBoundary":
-                        words.append([ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]])
-            os.replace(tmp, mp3_path)
-            with open(js_path, "w") as f:
-                json.dump({"words": words}, f)
-            return
-        except Exception as e:  # transient service errors
-            last = e
-            await asyncio.sleep(min(30, 2 + attempt * 3))
-    raise RuntimeError(f"TTS failed for {voice}: {text[:40]} ({last})")
+            ph = engine().tokenizer.phonemize(speakable(w), "en-us")
+            _ph_cache[w] = max(1, len(re.sub(r"[ˈˌː\s]", "", ph)))
+        except Exception:
+            _ph_cache[w] = max(1, len(w))
+    return _ph_cache[w]
 
 
-def decode(mp3_path):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3_path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
-                         capture_output=True, check=True).stdout
-    return np.frombuffer(raw, dtype=np.float32).copy()
+def _silences(a, sr, min_len=0.07):
+    hop = int(0.01 * sr)
+    n = len(a) // hop
+    if n < 3:
+        return []
+    rms = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, axis=1))
+    thr = max(rms.max() * 0.06, 1e-4)
+    quiet = rms < thr
+    runs, s = [], None
+    for i, q in enumerate(quiet):
+        if q and s is None:
+            s = i
+        elif not q and s is not None:
+            if (i - s) * 0.01 >= min_len and s > 0:
+                runs.append((s * 0.01, i * 0.01))
+            s = None
+    return runs
 
 
-def trim(audio, words, thresh=0.01):
-    """Trim leading/trailing silence; shift word timings."""
-    a = np.abs(audio)
-    idx = np.where(a > thresh)[0]
+def align(words, audio, sr):
+    """Word timings for one synthesized piece: phoneme-weighted, snapped to the pauses
+    that follow commas and dashes."""
+    dur = len(audio) / sr
+    if not words:
+        return []
+    breaks = [i for i, w in enumerate(words[:-1]) if re.search(r"[,;:—–]$", w) or w in ("—", "–")]
+    sil = sorted(_silences(audio, sr), key=lambda r: r[0] - r[1])[:len(breaks)]
+    sil = sorted(sil)
+    groups, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i)
+        if i in breaks:
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    spans = []
+    if len(sil) == len(groups) - 1:
+        t = 0.0
+        for gi in range(len(groups)):
+            end = sil[gi][0] if gi < len(sil) else dur
+            spans.append((t, end))
+            if gi < len(sil):
+                t = sil[gi][1]
+    else:
+        tot = sum(sum(phon_len(words[i]) for i in g) for g in groups) or 1
+        t = 0.0
+        for g in groups:
+            d = dur * sum(phon_len(words[i]) for i in g) / tot
+            spans.append((t, t + d))
+            t += d
+    out = []
+    for g, (a0, b0) in zip(groups, spans):
+        ws = [phon_len(words[i]) or 1 for i in g]
+        tot = sum(ws)
+        t = a0
+        for i, w in zip(g, ws):
+            d = (b0 - a0) * w / tot
+            out.append([t, t + d, words[i]])
+            t += d
+    return out
+
+
+# ------------------------------------------------------------------ audio shaping
+def _chain(p):
+    import pedalboard as pb
+    fx = [pb.HighpassFilter(cutoff_frequency_hz=85 if p["semis"] > 1 else 65)]
+    fx.append(pb.PeakFilter(cutoff_frequency_hz=250, gain_db=-1.5, q=0.8))       # less boxiness
+    fx.append(pb.PeakFilter(cutoff_frequency_hz=3200, gain_db=2.0, q=0.9))       # presence
+    fx.append(pb.HighShelfFilter(cutoff_frequency_hz=8000, gain_db=p["air"], q=0.7))
+    fx.append(pb.Compressor(threshold_db=-20, ratio=2.6, attack_ms=6, release_ms=90))
+    if p["shout"]:
+        fx.append(pb.Distortion(drive_db=3))
+    fx.append(pb.Gain(gain_db=p["gain"]))
+    return pb.Pedalboard(fx)
+
+
+def shape(audio, p):
+    import pedalboard as pb
+    a = audio.astype(np.float32)
+    # cartoon voice: move the formants part of the way (tape-style), then lift the pitch
+    # the rest of the way with formants preserved, so kids sound small but not chipmunky
+    f = p.get("formant", p["semis"])
+    if abs(f) > 0.05:
+        a = pb.time_stretch(a[None, :], KSR, stretch_factor=1.0, pitch_shift_in_semitones=f,
+                            high_quality=True, preserve_formants=False)[0]
+    if abs(p["semis"] - f) > 0.05:
+        a = pb.time_stretch(a[None, :], KSR, stretch_factor=1.0, pitch_shift_in_semitones=p["semis"] - f,
+                            high_quality=True, preserve_formants=True)[0]
+    a = _resample(a)                    # 24 kHz -> 48 kHz
+    a = _chain(p)(a[None, :], SR)[0]
+    return a.astype(np.float32)
+
+
+def _resample(a):
+    from scipy.signal import resample_poly
+    return resample_poly(a, 2, 1).astype(np.float32)
+
+
+def _trim(a, sr, thresh=0.008):
+    idx = np.where(np.abs(a) > thresh)[0]
     if len(idx) == 0:
-        return audio, words, 0.0
-    s = max(0, idx[0] - int(0.03 * SR))
-    e = min(len(audio), idx[-1] + int(0.08 * SR))
-    off = s / SR
-    w = [[max(0.0, a0 - off), max(0.0, b0 - off), t] for a0, b0, t in words]
-    return audio[s:e], w, off
+        return a
+    s = max(0, idx[0] - int(0.02 * sr))
+    e = min(len(a), idx[-1] + int(0.05 * sr))
+    return a[s:e]
 
 
+def render_line(text, p):
+    k = engine()
+    st = style(p["voice"])
+    pieces = sentences(text)
+    audio_parts, words_all, t = [], [], 0.0
+    for piece, pause in pieces:
+        say = speakable(piece)
+        if not re.search(r"\w", say):
+            continue
+        a, sr = k.create(say, voice=st, speed=min(2.0, max(0.5, p["speed"])), lang="en-us")
+        a = _trim(np.asarray(a, dtype=np.float32), sr)
+        ws = align(piece.split(), a, sr)
+        words_all += [[t + a0, t + b0, w] for a0, b0, w in ws]
+        audio_parts.append(a)
+        t += len(a) / sr
+        if pause:
+            audio_parts.append(np.zeros(int(pause * sr), np.float32))
+            t += pause
+    a = np.concatenate(audio_parts) if audio_parts else np.zeros(int(0.3 * KSR), np.float32)
+    a = shape(a, p)
+    return a, words_all
+
+
+# ------------------------------------------------------------------ public API
 def envelope(audio, fps=24):
     """Mouth openness 0..1 per video frame."""
     hop = SR // fps
@@ -116,9 +302,35 @@ def envelope(audio, fps=24):
     if rms.max() > 0:
         rms = rms / (np.percentile(rms, 95) + 1e-6)
     env = np.clip(rms * 1.1 - 0.08, 0, 1)
-    # light smoothing + flutter so the mouth doesn't look like a light switch
     sm = np.convolve(env, [0.25, 0.5, 0.25], mode="same")
     return sm.astype(np.float32)
+
+
+def mouth_round(audio, fps=24):
+    """Per-frame mouth roundness -1 (wide: ee/s) .. +1 (round: oo/o/m), from spectral
+    centroid. Cheap viseme proxy so mouths change shape, not just open/close."""
+    hop = SR // fps
+    n = int(np.ceil(len(audio) / hop))
+    if n == 0:
+        return np.zeros(0, np.float32)
+    pad = np.zeros(n * hop + hop, dtype=np.float32)
+    pad[:len(audio)] = audio
+    win = np.hanning(2 * hop).astype(np.float32)
+    freqs = np.fft.rfftfreq(2 * hop, 1 / SR)
+    band = (freqs > 150) & (freqs < 7000)
+    out = np.zeros(n, np.float32)
+    for i in range(n):
+        seg = pad[i * hop:i * hop + 2 * hop]
+        if len(seg) < 2 * hop:
+            break
+        mag = np.abs(np.fft.rfft(seg * win))[band]
+        tot = mag.sum()
+        if tot < 1e-4:
+            continue
+        cen = float((mag * freqs[band]).sum() / tot)
+        # ~700 Hz -> round, ~2600 Hz+ -> wide
+        out[i] = np.clip((1700 - cen) / 1000, -1, 1)
+    return np.convolve(out, [0.2, 0.6, 0.2], mode="same").astype(np.float32)
 
 
 class Clip:
@@ -128,38 +340,28 @@ class Clip:
         self.duration = len(audio) / SR
 
 
-def synth_many(requests, concurrency=4):
+def synth_many(requests, concurrency=None):
     """requests: list of (text, speaker, emotion, delivery). Returns list of Clip."""
     os.makedirs(CACHE, exist_ok=True)
-    jobs = []
-    paths = []
+    out = []
+    todo = 0
     for text, speaker, emotion, delivery in requests:
-        voice, rate, pitch = prosody(speaker, emotion, delivery)
-        k = _key(text, voice, rate, pitch)
-        mp3 = os.path.join(CACHE, k + ".mp3")
-        js = os.path.join(CACHE, k + ".json")
-        paths.append((mp3, js))
-        if not (os.path.exists(mp3) and os.path.exists(js)):
-            jobs.append((text, voice, rate, pitch, mp3, js))
-
-    async def runall():
-        sem = asyncio.Semaphore(concurrency)
-
-        async def one(j):
-            async with sem:
-                await _synth(*j)
-        await asyncio.gather(*[one(j) for j in jobs])
-
-    if jobs:
-        asyncio.run(runall())
-    clips = []
-    for mp3, js in paths:
-        audio = decode(mp3)
+        p = params(speaker, emotion, delivery)
+        key = _key(text, p)
+        wav = os.path.join(CACHE, key + ".npy")
+        js = os.path.join(CACHE, key + ".json")
+        if not (os.path.exists(wav) and os.path.exists(js)):
+            a, words = render_line(text, p)
+            np.save(wav + ".tmp.npy", a)
+            os.replace(wav + ".tmp.npy", wav)
+            with open(js, "w") as f:
+                json.dump({"words": words}, f)
+            todo += 1
+        audio = np.load(wav)
         with open(js) as f:
             words = json.load(f)["words"]
-        audio, words, _ = trim(audio, words)
-        clips.append(Clip(audio, words))
-    return clips
+        out.append(Clip(audio, words))
+    return out
 
 
 def synth(text, speaker, emotion=None, delivery=None):

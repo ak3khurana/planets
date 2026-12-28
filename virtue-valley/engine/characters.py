@@ -43,6 +43,7 @@ class Pose:
     t: float = 0.0
     emotion: str = "neutral"
     mouth: float = 0.0          # 0..1 speaking openness
+    mround: float = 0.0         # -1 wide .. +1 round (viseme proxy)
     speaking: bool = False
     blink: float = 0.0          # 0..1
     look: tuple = (0.25, 0.0)   # pupil direction (-1..1)
@@ -163,8 +164,9 @@ def draw_mouth(c, x, y, w, pose, lip=INK, inner="#5b2333", tongue="#f07a8a"):
     shape = e.get("mouth", "smile")
     if m > 0.04 or shape in ("open_smile", "o"):
         if m > 0.04:
-            mw = w * (0.78 + 0.32 * m)
-            mh = w * (0.12 + 0.62 * m)
+            r = pose.mround
+            mw = w * (0.84 + 0.4 * m) * (1 - 0.34 * r)
+            mh = w * (0.14 + 0.78 * m) * (1 + 0.22 * max(r, 0) - 0.18 * max(-r, 0))
         elif shape == "o":
             mw, mh = w * 0.45, w * 0.55
         else:

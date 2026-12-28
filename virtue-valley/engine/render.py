@@ -1,5 +1,6 @@
 """Frame renderer: stage simulation, camera, effects, overlays; pipes frames to ffmpeg."""
 import bisect
+import zlib
 import math
 import re
 import random
@@ -16,10 +17,11 @@ from props import draw_prop
 from settings import GROUND_Y, PAD_X, PAD_Y, PARALLAX, build
 from timeline import FPS, VIRTUE_COLORS
 import fxlib
+import acting
 
 SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
 YOFF = {"ground": 0, "mid": -150, "high": -240}
-ACTION_DUR = {"jump": 0.65, "hop": 0.45, "bounce": 1.2, "shake": 0.7, "tremble": 1.6, "nod": 0.8, "headshake": 0.9,
+ACTION_DUR = {"jump": 0.9, "hop": 0.55, "bounce": 1.4, "shake": 0.7, "tremble": 1.6, "nod": 0.8, "headshake": 0.9,
               "shrink": 1.6, "spin": 0.6, "wiggle": 1.0, "lean": 1.3, "wave": 1.5, "cheer": 1.3, "point": 1.6,
               "sigh": 1.5, "bow": 1.4, "hug": 2.0}
 STRONG = {"scared", "sad", "surprised", "guilty", "joyful", "angry", "hurt", "excited", "loving"}
@@ -68,6 +70,7 @@ class Actor:
         self.rnd = rnd
         self.bloom = 0.0
         self.bloom_t = None
+        self.acting = acting.Acting(self)
 
     def start_move(self, t, x, y=None, run=False, exit_dir=None):
         x0, y0 = self.x, self.yo
@@ -104,99 +107,36 @@ class Actor:
         t0, t1, *_ , run = self.move
         return (t - t0), run
 
-    def pose(self, t, mouth, speaking, look):
+    def pose(self, t, mouth, speaking, look, ctx=None):
+        """Full acting pose. Returns (pose, dx, dy, rot, wsx, wsy) where wsx/wsy is
+        whole-body squash & stretch about the feet."""
         p = Pose(t=t, emotion=self.emotion, mouth=mouth, speaking=speaking, seed=0)
         p.spots = self.spots
         p.look = look
-        dx = dy = rot = 0.0
-        br = math.sin(2 * math.pi * t / 2.8 + self.phase)
-        p.sy = 1 + 0.014 * br
-        p.sx = 1 - 0.008 * br
-        e = EMO.get(self.emotion, {})
-        base_arm = {"happy": 16, "joyful": 30, "excited": 34, "sad": 6, "scared": 34, "proud": 26, "sleepy": 6,
-                    "worried": 20, "surprised": 40, "angry": 22, "tired": 4, "guilty": 8}.get(self.emotion, 12)
-        p.arm_l = p.arm_r = base_arm + 4 * math.sin(t * 1.3 + self.phase)
-        if self.emotion in ("scared",):
-            dx += 1.6 * math.sin(t * 40)
-        # blink
+        base_arm = {"happy": 18, "joyful": 34, "excited": 40, "sad": 6, "scared": 40, "proud": 28, "sleepy": 6,
+                    "worried": 22, "surprised": 46, "angry": 24, "tired": 4, "guilty": 8, "loving": 26}.get(self.emotion, 14)
+        p.arm_l = p.arm_r = base_arm + 6 * math.sin(t * 1.3 + self.phase)
+        if EMO.get(self.emotion, {}).get("chin"):
+            p.head_rot -= 4
+        # blink (double-blink now and then)
         if t >= self.next_blink:
             self.blink_t = t
-            self.next_blink = t + self.rnd.uniform(2.0, 5.0)
+            self.next_blink = t + (0.28 if self.rnd.random() < 0.18 else self.rnd.uniform(2.0, 4.6))
         bt = t - self.blink_t
-        if 0 <= bt < 0.16:
-            p.blink = 1 - abs(2 * bt / 0.16 - 1)
-        # walking
-        wt, run = self.walking(t)
-        if self.move:
-            f = 3.6 if run else 2.3
-            ph = 2 * math.pi * f * wt
-            dy -= abs(math.sin(ph)) * (18 if run else 10)
-            p.leg_l = 24 * math.sin(ph)
-            p.leg_r = -24 * math.sin(ph)
-            p.arm_l = 20 + 20 * math.sin(ph)
-            p.arm_r = 20 - 20 * math.sin(ph)
-            rot += (8 if run else 3) * self.facing
-        # speaking gesture
-        if speaking:
-            p.head_dy -= 3.5 * mouth
-            p.arm_r += 10 * mouth + 6 * math.sin(t * 2.2)
-        if e.get("chin"):
-            p.head_rot -= 4
-        if self.emotion in ("sad", "guilty", "tired"):
-            p.head_dy += 4
-            p.head_rot += 3
+        if 0 <= bt < 0.15:
+            p.blink = 1 - abs(2 * bt / 0.15 - 1)
+        ctx = dict(ctx or {})
+        ctx["speaking"] = speaking
+        ctx["mouth"] = mouth
+        dx, dy, rot, wsx, wsy = self.acting.apply(p, t, ctx)
         # actions
         if self.action:
             T = ACTION_DUR.get(self.action, 1.0)
             tau = t - self.action_t
             u = tau / T
             if 0 <= u <= 1:
-                a = self.action
-                if a == "jump":
-                    if u < 0.15:
-                        p.sy *= 1 - 0.12 * (u / 0.15); p.sx *= 1 + 0.08 * (u / 0.15)
-                    else:
-                        v = (u - 0.15) / 0.85
-                        dy -= 120 * 4 * v * (1 - v)
-                        p.sy *= 1 + 0.08 * math.sin(math.pi * v)
-                        p.arm_l = p.arm_r = 140
-                elif a in ("hop", "cheer"):
-                    dy -= 50 * 4 * u * (1 - u)
-                    if a == "cheer":
-                        p.arm_l = p.arm_r = 155 + 10 * math.sin(t * 14)
-                elif a == "bounce":
-                    v = (u * 3) % 1
-                    dy -= 32 * 4 * v * (1 - v)
-                elif a == "shake":
-                    dx += 11 * math.sin(2 * math.pi * 11 * tau) * (1 - u)
-                elif a == "tremble":
-                    dx += 3.5 * math.sin(2 * math.pi * 19 * tau)
-                elif a == "nod":
-                    p.head_dy += 9 * math.sin(math.pi * 2 * u) ** 2
-                elif a == "headshake":
-                    p.head_rot += 9 * math.sin(2 * math.pi * 3 * u) * (1 - u)
-                elif a == "shrink":
-                    k = math.sin(math.pi * u)
-                    p.sy *= 1 - 0.08 * k; p.sx *= 1 + 0.03 * k; p.head_dy += 6 * k
-                elif a == "spin":
-                    p.sx *= math.cos(2 * math.pi * u)
-                elif a == "wiggle":
-                    rot += 7 * math.sin(2 * math.pi * 3 * u) * (1 - u)
-                elif a == "lean":
-                    rot += 9 * math.sin(math.pi * u) * self.facing
-                elif a == "wave":
-                    p.arm_r = 150 + 24 * math.sin(2 * math.pi * 3 * u)
-                elif a == "point":
-                    p.arm_r = 88 * min(1, u * 5) if u < 0.85 else 88 * (1 - (u - 0.85) / 0.15)
-                elif a == "sigh":
-                    k = math.sin(math.pi * u)
-                    p.sy *= 1 - 0.05 * k; p.head_dy += 9 * k
-                elif a == "bow":
-                    rot += 16 * math.sin(math.pi * u) * self.facing
-                elif a == "hug":
-                    k = math.sin(math.pi * u)
-                    p.arm_l = p.arm_r = 30 + 60 * k
-                    rot += 6 * k * self.facing
+                adx, ady, arot, asx, asy = acting.action_motion(self.action, u, tau, t, p, self.facing)
+                dx += adx; dy += ady; rot += arot; wsx *= asx; wsy *= asy
             else:
                 self.action = None
         if self.emote == "tear" and t - self.emote_t < 6.0:
@@ -204,7 +144,7 @@ class Actor:
         if self.holding:
             p.arm_r = max(p.arm_r, 55)
         p.bloom = self.bloom
-        return p, dx, dy, rot
+        return p, dx, dy, rot, wsx, wsy
 
 
 # ------------------------------------------------------------------ stage (scene segment state)
@@ -530,6 +470,7 @@ class Renderer:
         self.color = VIRTUE_COLORS[ep_num - 1]
         self.header = plan.ep.header
         self.vignette = self._vignette()
+        self.ono_font = font("title", 74)
         self.card_bg_cache = {}
         # guilt-stone size carried across segments
         self.stone_start = {}
@@ -643,11 +584,21 @@ class Renderer:
             spk_x = a0.x if a0 else None
         actors = [st.actors[k] for k in st.order if k in st.actors and st.actors[k].visible]
         actors.sort(key=lambda a: (0 if a.id == "applewood" else 1, a.yo))
+        # living world (behind the cast)
+        outdoor = not sc.interior
+        night = st.time == "night" or st.weather in ("rain", "storm") or st.rain
+        wseed = zlib.crc32(st.setting.encode()) % 997
+        if outdoor:
+            fxlib.draw_birds(c, t, wseed, night)
+            fxlib.draw_butterflies(c, t, 3 if st.setting in ("meadow", "orchard", "farm", "virtue_tree", "hilltop", "garden") else 2,
+                                   wseed, night or st.time == "dawn")
         # stone behind?
         if st.stone and not st.stone.get("gone"):
             fxlib.draw_stone(c, st.stone, t)
         for a in actors:
             self.draw_actor(c, st, a, t, a.id in speaking, mouth if a.id in speaking else 0.0, spk_x, le)
+        if outdoor and st.setting not in ("fair",):
+            fxlib.draw_flora(c, t, wseed)
         c.restore()
         # grade (time of day / weather / dim / timelapse)
         gr = list(sc.grade)
@@ -663,6 +614,12 @@ class Renderer:
             p.setBlendMode(skia.BlendMode.kModulate)
             c.drawPaint(p)
         c.restore()
+        # light motes / pollen
+        if not (st.time == "night" or st.weather in ("rain", "storm")):
+            c.save()
+            self.world(c, cam)
+            fxlib.draw_motes(c, t, cam.cx, cam.cy, "#fff3c2" if st.time != "sunset" else "#ffd0a0", 22 if sc.interior else 18)
+            c.restore()
         # foreground
         self.draw_layer(c, sc.layers["fg"], PARALLAX["fg"], cam)
         # lights & glows (screen blend)
@@ -734,15 +691,22 @@ class Renderer:
             look = (0.45 if (target_x - a.x) * a.facing > 0 else -0.45, 0.0)
         if a.id == "applewood":
             a.facing = 1
-        pose, dx, dy, rot = a.pose(t, mouth, speaking, look)
+        ctx = {"le": le, "listening": le is not None and not speaking and bool(le.actors) and a.id not in le.actors}
+        pose, dx, dy, rot, wsx, wsy = a.pose(t, mouth, speaking, look, ctx)
+        if speaking and le is not None and le.rnd is not None:
+            fi = int((t - le.start) * FPS)
+            if 0 <= fi < len(le.rnd):
+                pose.mround = float(le.rnd[fi])
         x = a.x + dx
         y = GROUND_Y + a.yo + dy
         from art import soft_shadow
         if a.yo > -20:
-            soft_shadow(c, a.x, GROUND_Y + a.yo + 4, ch.width * 0.42 * (1 + dy / 300), 12, 0.28)
+            lift = clamp(-dy / 160, 0, 0.6)
+            soft_shadow(c, a.x, GROUND_Y + a.yo + 4, ch.width * 0.42 * wsx * (1 - 0.45 * lift), 12, 0.28 * (1 - 0.5 * lift))
         c.save()
         c.translate(x, y)
         c.rotate(rot)
+        c.scale(wsx, wsy)
         if a.facing < 0:
             c.scale(-1, 1)
         ch.draw(c, pose)
@@ -772,10 +736,12 @@ class Renderer:
         if idx == first_char:
             return "wide"
         h = (le.start * 7.31 + idx * 3.7) % 1.0
-        strong = m is not None and (m.emotion in STRONG or m.action is not None)
+        strong = m is not None and (m.emotion in STRONG or m.action is not None or m.delivery == "shout")
+        if le.actors and le.actors[0] == "applewood":
+            return "medium"
         if strong:
-            return "medium" if h < 0.75 else "wide"
-        return "medium" if h < 0.5 else "wide"
+            return "close" if h < 0.38 else ("medium" if h < 0.9 else "wide")
+        return "medium" if h < 0.55 else ("close" if h < 0.7 else "wide")
 
     def direct(self, st, cam, t, le, plan):
         """Set camera target; returns (smoothing tau, cut?)."""
@@ -820,8 +786,27 @@ class Renderer:
                     z = 1.32 if h < 380 else 1.24
                     target = (cxm, ground_cy(z) + a.yo * 0.8, z)
         if target is None:
-            target = ((lo + hi) / 2 + 12 * math.sin(t * 0.17), ground_cy(zw), zw + 0.012 * math.sin(t * 0.11))
-        cam.set(*target)
+            target = ((lo + hi) / 2 + 34 * math.sin(t * 0.21), ground_cy(zw), zw + 0.015 * math.sin(t * 0.13))
+        # slow creeping push-in during every shot, and a punch-in on big lines
+        tx_, ty_, tz_ = target
+        since = t - st.last_cut
+        push = 1 + 0.05 * clamp(since / 8.0, 0, 1)
+        punch = 1.0
+        snappy = False
+        if le is not None and le.mods is not None and le.actors and shot != "wide" and not moving:
+            m = le.mods
+            lt = t - le.start
+            if (m.emotion in ("surprised", "scared", "angry", "excited") or m.delivery == "shout") and lt >= 0:
+                punch = 1 + 0.1 * clamp(lt / 0.16, 0, 1)
+                snappy = lt < 0.35
+        z2 = tz_ * push * punch
+        if shot == "wide" or target[1] == ground_cy(tz_):
+            ty_ = ground_cy(z2)
+        else:
+            ty_ = ty_ - (z2 - tz_) * 40
+        cam.set(tx_, ty_, z2)
+        if snappy:
+            return 0.12, False
         cut = False
         if le is not None and le is not st.cam_line and not moving:
             st.cam_line = le
@@ -888,9 +873,21 @@ class Renderer:
         for (ct, txt) in st.captions:
             if 0 <= t - ct < 3.2:
                 cards.caption(c, txt, t - ct)
+        for (ts, name) in plan.sfx:
+            if name in fxlib.ONO and 0 <= t - ts < 1.25 and ts < plan.end - 1.2:
+                word, col = fxlib.ONO[name]
+                hx = zlib.crc32(f"{ts:.2f}{name}".encode()) / 0xFFFFFFFF
+                spk = st.actors.get(st.last_speaker) if st.last_speaker else None
+                if spk is not None and spk.visible:
+                    sx_ = 960 + (spk.x - cam.cx) * cam.z
+                    ox = (330 if sx_ < 960 else -330) * (0.8 + 0.4 * hx)
+                    px, py = clamp(sx_ + ox, 330, 1590), 250 + 90 * hx
+                else:
+                    px, py = 520 + 880 * hx, 230 + 80 * hx
+                fxlib.ono_pop(c, word, col, px, py, t - ts, int(hx * 1e6), self.ono_font)
         if st.seed_t is not None and t >= st.seed_t + 1.0:
             cards.fruit_counter(c, self.ep, t - st.seed_t - 1.0, self.header["VIRTUE"], big=True)
-        elif plan.index == 2 and plan.type == "STORY":
+        elif plan.params.get("recap") and plan.type == "STORY":
             cards.fruit_counter(c, self.ep - 1, rel, None, big=False)
         self.draw_subtitle(c, t)
         if plan.index == 0:
@@ -910,7 +907,7 @@ class Renderer:
         if out_path and preview_times is None:
             proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
                                      "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
-                                     "-crf", "19", "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
+                                     "-crf", "19", "-vf", "eq=saturation=1.13:contrast=1.035", "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
                                      out_path], stdin=subprocess.PIPE)
         scene_types = ("COLD_OPEN", "STORY", "SEED", "TEASER")
         st = Stage(self, plan, self.ep) if plan.type in scene_types else None

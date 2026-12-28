@@ -19,7 +19,7 @@ A 10-episode animated series (English, 1080p, ~10½ minutes each) that teaches t
 
 Each episode follows the same structure. The structure is built on learning-science principles, explained in `docs/SERIES_BIBLE.md` and `docs/PARENT_TEACHER_GUIDE.md`:
 
-cold-open hook → title → the Virtue Tree's "Big Question" → story chapters → **"What would YOU do?"** pause with a countdown → mentor moment → prediction question → resolution → **chant** (said three times, then by the child alone) → **Virtue Fruit** lights up (N/10) → **3-question quiz** → **mission** for the week → **Grown-Ups' Corner** → **"Next time…"** teaser → goodbye.
+cold-open hook → **Like & Subscribe** card (two friends tap the buttons with the viewer) → title → the Virtue Tree's "Big Question" → story chapters → **"What would YOU do?"** pause with a countdown → mentor moment → prediction question → resolution → **chant** (said three times, then by the child alone) → **Virtue Fruit** lights up (N/10) → **3-question quiz** → **mission** for the week → **Grown-Ups' Corner** → **"Next time…"** teaser → **Like & Subscribe** card → goodbye.
 
 ## Deliverables (`output/`)
 
@@ -34,14 +34,15 @@ cold-open hook → title → the Virtue Tree's "Big Question" → story chapters
 - `scripts/*.vvs`: episode scripts in a small screenplay format (`docs/SCRIPT_FORMAT.md`). Each script holds dialogue, emotions, actions, staging, effects and the pause-and-think questions.
 - `engine/`
   - `characters.py`, `settings.py` and `props.py`: vector art drawn with skia-python.
-  - `render.py`: stage simulation (walking, acting, lip-sync, gaze), an automatic camera (wide, medium and close shots with cuts), parallax, lighting and weather.
+  - `render.py`: stage simulation (walking, acting, lip-sync, gaze), an automatic camera (wide, medium and close shots with cuts, slow push-ins and punch-ins on big moments), parallax, lighting, weather and a living world (birds, butterflies, swaying flowers, light motes), plus comic sound-word pops ("KNOCK! KNOCK!", "SPLASH!").
+  - `acting.py`: procedural character acting based on the principles of animation: anticipation, squash and stretch, overshoot, gestures on stressed words, listener nods and double-takes, emotion-driven bounce or droop, happy skips, and leaps that stretch on take-off and squash on landing.
   - `fxlib.py`: effects, including the guilt stone, the glowing virtue fruits, the Golden Blossom, rain, fireflies, lanterns and confetti.
   - `cards.py`: title, question, chant, quiz, mission, grown-ups and outro cards, plus subtitles.
-  - `tts.py`: neural voices, one distinct voice per character, with word timings.
+  - `tts.py`: [Kokoro-82M](https://github.com/thewh1teagle/kokoro-onnx) neural voices (Apache-2.0, run locally with ONNX). Each character has a blended voice, cartoon pitch and formant shaping, emotion-aware pacing, a studio voice chain, word timings for karaoke subtitles, and a mouth-shape signal for lip-sync.
   - `timeline.py`: turns a script into a frame-accurate timeline.
   - `music.py`: a procedural orchestral score with 12 cues, rendered by FluidSynth.
   - `sfx.py`: sound effects.
-  - `mix.py`: the final mix (dialogue, ducked music, SFX and ambience) with two-pass loudness normalisation.
+  - `mix.py`: the final mix (dialogue with a light room reverb, ducked music, SFX and ambience) with two-pass loudness normalisation.
 - `tools/`
   - `validate.py`: script checker and runtime estimate.
   - `build_episode.py`: parallel render, mux, SRT and chapters.
@@ -51,8 +52,13 @@ cold-open hook → title → the Virtue Tree's "Big Question" → story chapters
 
 ```bash
 apt-get install -y fluidsynth fluid-soundfont-gm ffmpeg libegl1 libgl1 libgles2
-pip install skia-python edge-tts mido numpy fonttools
-python3 tools/build_episode.py scripts/ep01_honesty.vvs --workers 4   # ~14 min on 4 cores
+pip install skia-python kokoro-onnx onnxruntime pedalboard scipy soundfile mido numpy fonttools
+# voice model (Apache-2.0), downloaded once into build/models/
+mkdir -p build/models && cd build/models && \
+  curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx && \
+  curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin && cd ../..
+python3 tools/warm_tts.py scripts/ep*.vvs                              # optional: pre-synthesise all dialogue
+python3 tools/build_episode.py scripts/ep01_honesty.vvs --workers 4   # ~30 min on 4 cores
 python3 tools/make_thumbnails.py && python3 tools/make_metadata.py
 ```
 

@@ -1,5 +1,6 @@
 """Compile a parsed episode + TTS into a frame-accurate production timeline."""
 import math
+import re
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -39,6 +40,7 @@ class LineEv:
     mods: object = None          # script.Line
     actors: list = field(default_factory=list)   # characters whose mouths move
     silent: bool = False         # e.g. "your turn" mantra sweep
+    rnd: object = None           # per-frame mouth roundness (viseme proxy)
 
 
 @dataclass
@@ -115,6 +117,35 @@ def mix_chorus(clips):
     return tts.Clip(out, words)
 
 
+# ------------------------------------------------ like & subscribe (spoken by the cast, aimed at grown-ups)
+CTA_CAST = {1: ("gigi", "benny"), 2: ("ruby", "shelly"), 3: ("benny", "shelly"), 4: ("cody", "gigi"),
+            5: ("benny", "brij"), 6: ("cody", "benny"), 7: ("brij", "gigi"), 8: ("shelly", "ruby"),
+            9: ("ruby", "cody"), 10: ("gigi", "benny")}
+CTA_START = "Hi friends! If you love Virtue Valley, ask a grown-up to tap LIKE... and SUBSCRIBE! Then you'll never miss a Virtue Fruit!"
+CTA_START_B = "Yay! Tap, tap, hooray!"
+CTA_END = "Did you love today's story? Ask a grown-up to tap LIKE... and SUBSCRIBE, so we can grow together!"
+CTA_END_10 = "Thank you for growing with us! Ask a grown-up to tap LIKE... and SUBSCRIBE, and share Virtue Valley with a friend!"
+CTA_END_B = "See you soon, friends!"
+
+
+class AutoSeg:
+    """A segment the compiler adds on its own (no script items)."""
+
+    def __init__(self, typ, params):
+        self.type = typ
+        self.params = params
+        self.items = []
+        self.fields = {}
+        self.quiz = []
+
+
+def _word_time(clip, word):
+    for s, e, w in clip.words:
+        if re.sub(r"[^A-Za-z]", "", w).upper().startswith(word):
+            return s
+    return None
+
+
 def compile_episode(ep, onstage_lookup=None):
     num = int(ep.header["EPISODE"])
     synth = Synth()
@@ -144,6 +175,12 @@ def compile_episode(ep, onstage_lookup=None):
         auto["outro1"] = synth.add("Thank you for growing with us in Virtue Valley. Remember...", "NARRATOR", "loving")
         auto["outro2"] = synth.add("The valley is always here for you. Goodbye, little hearts!", "NARRATOR", "loving")
     auto["bye"] = [synth.add("Bye-bye!", k, "joyful") for k in KIDS]
+    cta_a, cta_b = CTA_CAST.get(num, ("gigi", "benny"))
+    auto["cta1"] = synth.add(CTA_START, cta_a, "excited")
+    auto["cta1b"] = synth.add(CTA_START_B, cta_b, "joyful")
+    cta_end_text = CTA_END_10 if num == 10 else CTA_END
+    auto["cta2"] = synth.add(cta_end_text, cta_b, "joyful")
+    auto["cta2b"] = synth.add(CTA_END_B, cta_a, "joyful")
 
     onstage_by_seg = []
     for seg in ep.segments:
@@ -184,11 +221,20 @@ def compile_episode(ep, onstage_lookup=None):
     def add_line(plan, t, speaker, text, clip, mods=None, actors=None, silent=False):
         env = tts.envelope(clip.audio, FPS)
         le = LineEv(start=t, end=t + clip.duration, speaker=speaker, text=text, clip=clip, env=env,
-                    mods=mods, actors=actors or [], silent=silent)
+                    mods=mods, actors=actors or [], silent=silent, rnd=tts.mouth_round(clip.audio, FPS))
         plan.lines.append(le)
         return le.end
 
-    for si, seg in enumerate(ep.segments):
+    segs = []
+    for seg in ep.segments:
+        if seg.type == "OUTRO":
+            segs.append(AutoSeg("CTA", {"pos": "end"}))
+        segs.append(seg)
+        if seg.type == "COLD_OPEN":
+            segs.append(AutoSeg("CTA", {"pos": "start"}))
+    seen_title = False
+    recap_done = False
+    for si, seg in enumerate(segs):
         p = dict(seg.params)
         plan = SegPlan(type=seg.type, start=snap(T), end=0, params=p, seg=seg, index=si)
         t = plan.start
@@ -204,12 +250,15 @@ def compile_episode(ep, onstage_lookup=None):
                 plan.chapter = (chapter_no, p["chapter"])
                 chapters.append((plan.start, f"Chapter {chapter_no}: {p['chapter']}"))
                 t += CHAPTER_LEAD
-            elif seg.type == "STORY" and si == 2:
+            elif seg.type == "STORY" and seen_title and not recap_done:
                 chapters.append((plan.start, "The Virtue Tree"))
+                p["recap"] = True
             elif seg.type == "SEED":
                 chapters.append((plan.start, "The Virtue Fruit"))
             elif seg.type == "TEASER":
                 chapters.append((plan.start, "Next Time"))
+            if seg.type == "STORY" and seen_title:
+                recap_done = True
             t += LEAD
             last_spk = None
             onstage = set()
@@ -253,7 +302,30 @@ def compile_episode(ep, onstage_lookup=None):
                     last_spk = it.speaker
             t += TAIL
             prev_scene = plan
+        elif seg.type == "CTA":
+            end = p.get("pos") == "end"
+            plan.music.append((t, "playful"))
+            plan.sfx.append((t + 0.05, "whoosh"))
+            plan.sfx.append((t + 0.4, "pop"))
+            plan.sfx.append((t + 0.65, "pop"))
+            plan.card["speaker"], plan.card["buddy"] = (cta_b, cta_a) if end else (cta_a, cta_b)
+            t += 0.9
+            main = clip_of(auto["cta2" if end else "cta1"])
+            ls = t
+            spk = cta_b if end else cta_a
+            t = add_line(plan, t, spk, cta_end_text if end else CTA_START, main, actors=[spk]) + 0.35
+            tl = _word_time(main, "LIKE")
+            ts = _word_time(main, "SUBSCRIBE")
+            tl = ls + (tl if tl is not None else 1.5)
+            ts = ls + (ts if ts is not None else 2.6)
+            ts = max(ts, tl + 0.7)
+            plan.card["taps"] = {"like": tl, "sub": ts}
+            plan.sfx += [(tl, "pop"), (ts, "ding"), (ts + 0.25, "sparkle")]
+            other = cta_a if end else cta_b
+            t = add_line(plan, t, other, CTA_END_B if end else CTA_START_B,
+                         clip_of(auto["cta2b" if end else "cta1b"]), actors=[other]) + 0.9
         elif seg.type == "TITLE":
+            seen_title = True
             plan.music.append((t, "theme"))
             c = clip_of(auto["title"])
             add_line(plan, t + 6.2, "NARRATOR", f"Virtue Valley! Episode {NUM[num].title()}: {title}.", c)
