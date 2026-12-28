@@ -28,7 +28,7 @@ NARRATOR: Gigi is about to make a tiny choice that will grow bigger, and bigger,
 === STORY | setting=virtue_tree | time=dawn | music=wonder
 @cast bo 0.5 happy
 BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! I'm Grandpa Bo, keeper of the Great Virtue Tree.
-BO (thinking): Long ago, its Golden Blossom kept our valley warm and kind. Then the blossom faded.
+BO (thinking): Long ago, when our valley was warm and kind, its Golden Blossom glowed. Then the blossom faded.
 BO (happy, point): But the legend says when ten virtues are truly LIVED here, ten Virtue Fruits will glow, and the Golden Blossom will bloom again!
 NARRATOR: Right now, zero fruits are glowing. Which virtue will light up first?
 BO (thinking, look=camera): Today's virtue is Honesty. Here's my question: is honesty just not telling lies? Or is it something more? Keep that question in your pocket.
@@ -51,7 +51,7 @@ BENNY (sleepy, zzz): Mmm... honey cakes... five more minutes...
 @sfx snore
 CLOVER (happy): That sleepy Benny! I'm off to deliver the milk. Back soon!
 @exit clover to=right
-NARRATOR: Now Gigi was alone with the honey cakes. Then she spotted honey drizzle on the very top shelf.
+NARRATOR: Now Gigi was alone with the honey cakes, and one snoring banana. Then she spotted honey drizzle on the very top shelf.
 GIGI (excited, idea): The perfect topping! One teeny climb. Goats are GREAT climbers!
 NARRATOR: Wait! What did Gigi just promise? Do you remember?
 @move gigi 0.36 y=high
@@ -117,7 +117,7 @@ NARRATOR: Gigi opened her mouth... and then she closed it again.
 @fx stone_grow
 NARRATOR: All afternoon, the stone followed Gigi. When she hopped, it hopped. And it grew heavier.
 @enter shelly 0.66 from=right happy
-SHELLY (happy, wave): Gigi! Want to play leap-frog? You're the best leaper in the valley!
+SHELLY (happy, wave): Gigi! Want to play leapfrog? You're the best leaper in the valley!
 GIGI (sad, headshake): Not today, Shelly. My legs feel... heavy.
 SHELLY (thinking, look=gigi): You haven't smiled all day. And Benny's sitting all alone. He says nobody believes him.
 @fx stone_grow
@@ -137,7 +137,7 @@ GIGI (determined): I need to talk to Grandpa Bo.
 @fx stone_grow
 BO (happy): Hmm-hmm. Little Gigi. You're walking like you're carrying a mountain.
 GIGI (sad): Grandpa Bo... what if somebody told a teeny, tiny lie?
-BO (thinking, nod): Hmm-hmm. Once, on a snowy mountain, a tiny snowball began to roll. Small enough to hold in one hoof.
+BO (thinking, nod): Hmm-hmm. Once, on a snowy hill, a tiny snowball began to roll. Small enough to hold in one hoof.
 @sfx whoosh
 BO (surprised): But it rolled, and rolled, and grew... until at the bottom it was as big as a barn! Nobody could stop it.
 GIGI (surprised, exclaim): A lie is like that snowball! It keeps getting bigger!
@@ -184,16 +184,16 @@ NARRATOR (whisper): What do you think Mama Clover will say?
 CLOVER (loving): Oh, Gigi. Come here.
 @move gigi 0.5
 @action clover hug
-CLOVER (loving): I'm sad about the pot. But I'm so proud of you for telling me. A pot can be mended. Trust is harder to mend, and you kept ours whole.
+CLOVER (loving): Thank you for telling me. I'm sad about the pot, but so proud of you. A pot can be mended. Trust is harder to mend, and your truth mended ours.
 @fx stone_crumble
 @sfx sparkle
 NARRATOR: Look! The heavy stone is crumbling into sparkles!
-GIGI (joyful, jump): It's gone! I feel light as a dandelion fluff!
+GIGI (joyful, jump): It's gone! I feel light as dandelion fluff!
 GIGI (shy, look=benny): Benny, I'm sorry you got blamed. That wasn't fair.
-BENNY (happy, nod): Thanks, Gigi. That was brave. I'm just a sleepy banana! That's bananas!
+BENNY (happy, nod): I forgive you, Gigi. That was brave! I'm just a sleepy banana. That's bananas!
 @action benny wiggle
 GIGI (determined): Mama Clover, how can I help fix it?
-CLOVER (happy, idea): My grandmother's trick! We fill the cracks with golden honey-wax.
+CLOVER (happy, idea): Benny, I'm sorry I didn't listen. Now, my grandmother's trick! We fill the cracks with golden honey-wax.
 @fx sparkles
 @sfx magic
 @swap honeypot_cracked honeypot_golden
@@ -202,7 +202,7 @@ GIGI (joyful, cheer, look=camera): Just like the truth! It fixed what was broken
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
-NARRATOR: Gigi learned something so important, let's make it a chant!
+NARRATOR: Gigi learned something so important. Let's make it a chant!
 
 # ---------------------------------------------------------------- REWARD
 === SEED | time=sunset | music=wonder

@@ -32,7 +32,7 @@ NARRATOR (whisper): See that little lantern? Someone is tiptoeing toward Benny's
 @unprop lantern
 @sfx whoosh
 @prop wool_thread 0.56
-NARRATOR: The wagon is fixed! And the helper... vanished. No name. No thank-you. Just one teeny clue.
+NARRATOR: The wagon is fixed! And the helper... slipped away. No name. No thank-you. Just one teeny clue.
 NARRATOR: Who is this secret helper? And why stay a secret? Keep your eyes open, detective.
 @sfx whoosh
 
@@ -212,14 +212,16 @@ NARRATOR: That's the hardest kindness of all. Let's see what Cody chooses.
 @sfx birds
 @enter cody 0.5 from=left sneaky
 @give scarf cody
-CODY (sneaky, whisper, look=camera): Shh. Don't tell anyone.
+CODY (sneaky, whisper, look=camera): Shh. It's a surprise for Gigi.
 @drop scarf
 @prop flower 0.56
 @exit cody to=left
 @enter gigi 0.62 from=right sad
 @emote gigi exclaim
 GIGI (surprised, jump, look=camera): My lost scarf! With a flower! Leaping lettuce, who did this?
-NARRATOR (whisper): We know! But a kindness secret is a sunshine secret. Shhh.
+@give scarf gigi
+@give flower gigi
+NARRATOR (whisper): We know! But a kindness surprise is a sunshine surprise. Shhh.
 @music warm
 GIGI (guilty, slow): Someone was so kind to me. And I wasn't kind to Cody at all.
 @enter cody 0.36 from=left shy
@@ -227,6 +229,7 @@ NARRATOR: Gigi took a Brave Breath, just like on Honey Pot Day.
 @action gigi sigh
 GIGI (guilty, look=cody, shot=close): Cody, I'm sorry I called you Slow-dy. That wasn't kind. You're root-tastic.
 CODY (happy, nod): Thanks, Gigi.
+@emotion gigi happy
 @action gigi hug
 @fx glow cody
 @sfx sparkle
@@ -269,19 +272,19 @@ BO (happy, look=camera): The Fruit of Kindness. Four fruits glow... six to go. R
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: What clue did the Secret Kindness Keeper leave behind?
+Q: What clue did the secret helper leave behind?
 A: A muddy hoofprint
 B: A tiny white wool thread
 C: A banana peel
 ANSWER: B
 WHY: It was Shelly's wool! Good detectives notice small things.
-Q: What did the Kindness Keeper get for being kind?
+Q: What did Shelly get for being kind?
 A: A shiny badge
 B: A big trophy
 C: Sunshine inside
 ANSWER: C
 WHY: There is no badge. Kindness is its own sunshine.
-Q: How was Cody kind to Gigi, even after she teased him?
+Q: How was Cody kind to Gigi after she teased him?
 A: He teased her back
 B: He returned her scarf in secret
 C: He kept her scarf

@@ -1,0 +1,406 @@
+SERIES: 2
+EPISODE: 7
+VIRTUE: Faithfulness
+TITLE: Benny's Promise
+MANTRA: Faithful in little, faithful in much!
+LOGLINE: When Mama Clover trusts Benny the banana to water her three baby daisies every evening for a week, a giant rope swing, a flopped-over seedling and a pouring-rain night put his promise to the test, until the story of Daniel shows him what it means to be faithful in a very little.
+THUMB_TEXT: JUST SKIP ONCE?
+THUMB_CHAR: benny
+THUMB_EMOTION: worried
+THUMB_PROP: umbrella
+THUMB_SETTING: meadow
+
+# ---------------------------------------------------------------- HOOK (open loop: will he turn back? why does a little promise matter?)
+=== COLD_OPEN | setting=meadow | time=sunset | weather=rain | music=storm
+@cast benny 0.42 worried facing=right
+@give umbrella benny
+@fx rain_on
+@sfx wind
+NARRATOR (slow): Rain. Wind. Puddles. And one small banana, holding one very small umbrella.
+@sfx whoosh
+@action benny shake
+BENNY (scared, shout): Whoa-whoa-WHOA! My umbrella wants to fly to the moon!
+@sfx splash
+@fx splash
+BENNY (sad, look=camera): And I just stepped in a puddle. A BIG one. My socks are soup.
+NARRATOR: Benny made a promise. Every evening, for a whole week. No matter what. But tonight...
+@music tension
+BENNY (tired, sigh, look=camera, shot=close): The bakery is SO far. Maybe... just this once... I could turn back?
+@face benny left
+@sfx heartbeat
+NARRATOR: Will Benny keep his promise? Or turn back for home? And why does one little promise matter SO much?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (open loop: is a little promise a little thing?)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast bo 0.55 happy
+@give bible bo
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+@fx sparkles
+@sfx chime
+BO (proud, point): Look! Six Spirit Fruits glow. Love. Joy. Peace. Patience. Kindness. And goodness, from all those extra apples!
+NARRATOR: Six fruits glow. Three to go! Which one lights up today?
+BO (loving): The Good Book says God's love is new every morning, like this sunrise. Great is His faithfulness!
+BO (thinking, look=camera): Today's fruit is Faithfulness. Here's my question: is a little promise a little thing? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the promise and the temptation
+=== STORY | setting=bakery | time=sunset | music=playful | chapter="Three Little Pots"
+@cast clover 0.68 happy
+@cast benny 0.36 happy
+@prop seedling 0.5 y=table
+@prop seedling 0.57 y=table
+@prop seedling 0.64 y=table
+@prop watering_can 0.22
+@prop basket 0.86
+@sfx birds
+CLOVER (happy): Benny, dear, I'm off to visit my sister for a whole week. I need a helper I can trust.
+BENNY (excited, bounce): Ooh! To taste-test the honey cakes? I'm VERY trustworthy at tasting!
+CLOVER (happy, headshake): Ha! Even better. Meet my three baby daisies, for my bakery window.
+CLOVER (loving, point): They're tiny and thirsty. One cup of water each, every evening at sunset.
+BENNY (proud, nod, look=camera): I promise, Mama Clover. Every evening. No matter what!
+@give watering_can benny
+CLOVER (loving): Moo-velous. I'm counting on you. See you in seven days!
+@give basket clover
+@exit clover to=right
+@caption Day 1
+@music pastoral
+BENNY (happy, music): Drip, drop, little pot! Drink it up, a lot, a lot!
+@sfx splash
+BENNY (loving, look=camera): Every pot needs a name. Goodnight, Sprout. Goodnight, Sprouty. And goodnight... Sir Sproutsalot!
+NARRATOR: Sir Sproutsalot? Ha! Keep an eye on that one.
+@fx timelapse
+@caption Day 3
+@music playful
+@enter ruby 0.72 from=right excited
+@enter cody 0.86 from=right excited
+RUBY (excited, jump): Benny! It's Big Rope-Swing Day at the pond! Everyone's going!
+CODY (excited, bounce): The giant swing, right over the water! It starts right now! Root-tastic!
+BENNY (excited, wiggle): I LOVE the giant swing!
+@emotion benny worried
+BENNY (worried, look=camera): Wait. Right now is watering time.
+RUBY (thinking, point): Logically, one evening won't hurt three tiny plants. Core-rect?
+CODY (happy, wave): Just skip once! Water them double tomorrow. Who'd even know?
+@emote benny question
+NARRATOR: Hmm. "Just skip once." Those words sound so small... don't they?
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: Your friends say "Just skip once!" What would YOU do?
+A: Water the daisies first, even if I miss the swing
+B: Skip tonight and water double tomorrow
+C: Have one quick swing, then go water
+NARRATOR: Benny wants that swing SO much. What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Ooh. "One quick swing" sounds harmless. That's exactly what Benny picked.
+
+# ---------------------------------------------------------------- ACT 2 — the wrong turn
+=== STORY | setting=pond | time=sunset | music=playful | chapter="Just One More Swing"
+@cast gigi 0.3 joyful
+@cast ruby 0.68 joyful
+@cast cody 0.84 joyful
+@prop rope 0.5 y=high
+@sfx birds
+@enter benny 0.14 from=left excited
+BENNY (excited, look=camera): Just ONE quick swing. Then straight to the daisies. Easy!
+@move benny 0.5 y=mid
+@sfx whoosh
+BENNY (joyful, shout): Wheeeeee!
+@sfx splash
+@fx splash
+@fx ripple
+@move benny 0.46 y=ground
+GIGI (joyful, jump): Leaping lettuce! The biggest splash EVER!
+BENNY (joyful, bounce): That's bananas! Okay... just ONE more.
+NARRATOR: One more swing. Then one more. Then just one more...
+@fx timelapse
+@fx dim
+@music tension
+NARRATOR (slow): Benny... look at the sky. Where did the sun go?
+@sfx bell
+@emotion benny surprised
+BENNY (surprised, exclaim, shot=close): The sun went DOWN! Oh no... my daisies!
+CODY (worried, look=benny): Want us to come with you?
+BENNY (worried, headshake): No time! Sorry! Gotta go-go-go!
+@run benny 0.95
+@exit benny to=right
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: What will Benny find at the bakery?
+A: Happy daisies. One evening doesn't matter
+B: Thirsty, droopy daisies
+C: Mama Clover, home early
+NARRATOR: Benny is running as fast as a banana can run. What do YOU think he'll find?
+@countdown
+NARRATOR: Let's see.
+
+# ---------------------------------------------------------------- ACT 3 — the feeling, the confession, the mentor
+=== STORY | setting=bakery | time=night | music=sad | chapter="Poor Sir Sproutsalot"
+@prop seedling 0.5 y=table
+@prop seedling 0.57 y=table
+@prop seedling 0.64 y=table
+@prop watering_can 0.22
+@enter benny 0.36 from=left worried
+@fx dim
+NARRATOR (whisper): Oh dear. Sprout is droopy. Sprouty is droopy. And Sir Sproutsalot... has flopped right over.
+BENNY (sad, tear, shot=close): Oh no. Poor Sir Sproutsalot. I'm so sorry, little guy.
+@give watering_can benny
+@sfx splash
+BENNY (sad, slow): Drip... drop... please drink it up.
+@pause 1
+BENNY (guilty, look=camera): I promised "no matter what." Then I said "just once." And "just once" won.
+@sfx knock
+@enter bo 0.8 from=right happy
+@give bible bo
+BO (happy): Hmm-hmm. I saw a light in the window. And a very droopy, very wet banana.
+BENNY (embarrassed): I fell in the pond. Twice.
+BENNY (sad): Grandpa Bo, I broke my promise. I went swinging, and now Sir Sproutsalot is all bent.
+BO (loving, nod): Thank you for telling me the truth. That took courage.
+BENNY (sad, sigh): Maybe I'm just not a promise-keeping banana.
+@fx undim
+@music warm
+BO (loving, look=benny): Hmm-hmm. A slip is something you DID, Benny. It's not who you ARE. And God gives us brand-new mornings.
+BO (happy, point): Let me tell you a story from the Good Book. About a man who kept one little habit, every single day.
+
+# ---------------------------------------------------------------- BIBLE STORY (Daniel 6)
+=== PARABLE | title="Daniel and the Lions" | ref="Daniel 6:1-23" | mood=day
+@scene city
+@puppet king king 0.76 facing=left
+@puppet daniel elder 0.46 facing=right
+@pact king point
+BO (happy): Long ago, Daniel served a great king. He did every job, big or little, honestly and well.
+@puppet m1 man 0.08 facing=right
+@pmove m1 0.24 speed=slow
+BO (thinking): Some jealous leaders hunted for something wrong with him. But they found nothing, because he was faithful.
+@pmove m1 0.62
+@pact king raise
+NARRATOR: So they tricked the king into a law: pray only to the king, or go to the lions!
+@sfx gulp
+CODY (surprised, whisper): Lions?! What will Daniel do?
+@pexit m1 left
+@pexit king right
+@mood sunset
+@puppet house house 0.24
+@pmove daniel 0.36
+@pface daniel left
+@pact daniel kneel
+BO (loving, slow): Daniel knew. But he went home, opened his window, knelt and prayed three times a day, thanking God, just as he always had.
+@pact daniel pray
+BRIJ (thinking, whisper): Three times a day? That's twenty-one times a week!
+@puppet m1 man 0.62 facing=left
+@pact m1 point
+@puppet s1 soldier 0.9 facing=left
+@pmove s1 0.5
+BO (sad): They told the king. The king was very sad, but the law could not be changed.
+@pact daniel stand
+@pexit m1 left
+@pexit s1 right
+@pexit daniel right
+@scene cave mood=night
+@puppet stone rock 0.12
+@puppet daniel elder 0.42 facing=right
+@puppet lion1 lion 0.66 facing=left
+@puppet lion2 lion 0.84 facing=left
+BO (thinking): So Daniel was put in the lions' den. The king said, "Your God whom you serve continually, he will deliver you."
+NARRATOR (whisper): All night, the king could not sleep.
+@pfx glow daniel
+@pact lion1 lie
+@pact lion2 sleep
+BO (loving, slow): But God sent His angel and shut the lions' mouths. Not one lion hurt Daniel.
+SHELLY (surprised, whisper): The lions just... lay down!
+@mood dawn
+@puppet king king 0.02 facing=right
+@pmove king 0.22 speed=run
+NARRATOR: At sunrise, the king ran to the den. "Daniel! Was your God able to save you?"
+@pact daniel lookup
+BO (joyful): Daniel called back, "My God has sent his angel, and has shut the lions' mouths!"
+@pact king jump
+@pmove daniel 0.32
+BO (happy): Not a scratch was on him, because he had trusted in his God.
+BENNY (thinking, whisper): Daniel never skipped, even with lions. I skipped for a rope swing.
+BO (loving): Hmm-hmm. Daniel was faithful because God was faithful to him. And God is faithful to you too.
+
+# ---------------------------------------------------------------- RESOLUTION 1 — the cold open, paid off
+=== STORY | setting=meadow | time=sunset | weather=rain | music=storm | chapter="The Soggy Promise"
+@caption Day 5
+@cast benny 0.46 tired facing=left
+@give umbrella benny
+@fx rain_on
+@sfx wind
+NARRATOR: Remember the beginning? Day five. Pouring rain. And Benny is facing... the wrong way. Home.
+BENNY (tired, sigh): Maybe just this once. The rain will water them, right?
+@pause 0.8
+@emote benny idea
+BENNY (thinking, look=camera): Wait. They're INSIDE. Rain doesn't come inside. Hopefully!
+NARRATOR: Then Benny remembered Daniel, praying by his window, even with lions.
+BENNY (determined, look=camera): Daniel didn't skip, and he had LIONS. I've only got puddles.
+@music reverent
+BENNY (loving, slow, shot=close): Dear God, I'm soggy and tired, and I want to quit. Please help me be faithful, like Daniel.
+@pause 1.2
+NARRATOR (whisper): Benny was still soggy. But his heart felt warm, and brave, and not alone.
+@face benny right
+@music triumph
+BENNY (determined, shout): Hold on, Sprout! Hold on, Sprouty! Sir Sproutsalot, I'm COMING!
+@run benny 0.66
+@sfx splash
+@fx splash
+@enter bo 0.86 from=right happy
+@give lantern bo
+BO (happy, shot=wide): Hmm-hmm! I thought a faithful banana might be out tonight. May I walk with you?
+BENNY (joyful, nod): Yes, please! Faithful friends stick together!
+NARRATOR: And that evening, three thirsty daisies got their drink. Right on time.
+
+# ---------------------------------------------------------------- RESOLUTION 2 — repair, grace, trust grows (peak)
+=== STORY | setting=bakery | time=sunset | music=warm | chapter="A Window Full of Flowers"
+@caption Day 7
+@cast benny 0.36 happy
+@prop seedling 0.5 y=table
+@prop seedling 0.57 y=table
+@prop seedling 0.64 y=table
+@give watering_can benny
+@sfx birds
+BENNY (happy, music): Drip, drop, little pots! Day seven! Look at you, my tiny tots!
+NARRATOR: Look! Sir Sproutsalot stands tall again, leaning on a little stick tied with Benny's shoelace.
+BENNY (proud, look=camera): Extra care, every evening since my slip. A promise-fixing stick!
+@sfx bell
+@enter clover 0.86 from=right happy
+CLOVER (happy, wave): Benny, dear! I'm home!
+@sfx sparkle
+@fx sparkles
+@swap seedling flowerpot
+@swap seedling flowerpot
+@swap seedling flowerpot
+NARRATOR: And just then, as if they'd been waiting for her, the daisies opened!
+CLOVER (surprised, exclaim, shot=wide): Oh, my stars and butter! A window full of flowers!
+@emotion benny guilty
+BENNY (guilty, look=clover): Mama Clover, on day three I went swinging and came late. Sir Sproutsalot nearly didn't make it. I'm sorry.
+@pause 0.8
+CLOVER (loving): Oh, Benny. Thank you for telling me. Come here.
+@move benny 0.6
+@action clover hug
+@fx hearts
+CLOVER (loving): You slipped once. Then you got back up and kept your promise, even in the pouring rain. Grandpa Bo told me!
+CLOVER (proud, look=benny): You were faithful with three little pots. So I can trust you with more. Will you help me bake the big Harvest Bread?
+BENNY (joyful, jump, look=camera): A real baker's helper? Me? That's bananas! Faithful in little...
+CLOVER (joyful): ...faithful in much! Moo-velous!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="Luke 16:10"
+TEXT: He who is faithful in a very little is faithful also in much.
+BO (loving): Jesus said something wonderful about little things. Let's hide it in our hearts.
+
+# ---------------------------------------------------------------- DIAGRAM (dual coding: cause -> effect)
+=== DIAGRAM | kind=path | title="Two Ways to Keep a Promise"
+STEP: left | Skip it "just once" | clock
+STEP: l1 | The daisies droop | tear
+STEP: l2 | My promise breaks | frown
+STEP: l3 | Trust gets thin | cloud
+STEP: right | Keep my promise | hands
+STEP: r1 | The daisies bloom | sun
+STEP: r2 | People can trust me | heart
+STEP: r3 | Faithful in much! | star
+NARRATOR: Every promise comes to a fork in the road.
+@reveal left
+NARRATOR: Down this path, we skip it "just once." It feels so small.
+@reveal l1
+BENNY (sad): But my daisies drooped. Sir Sproutsalot flopped right over!
+@reveal l2
+NARRATOR: The promise snaps, like a little twig.
+@reveal l3
+NARRATOR: And trust gets thin, like ice on a pond. People wonder, "Can I count on you?"
+@reveal right
+BENNY (determined): Down THIS path, I keep my promise. Rain or shine!
+@reveal r1
+NARRATOR: The daisies get their drink, and they bloom.
+@reveal r2
+BENNY (proud): And people know they can count on me.
+@reveal r3
+BO (happy): Hmm-hmm. Every kept promise makes trust stronger. Faithful in little, faithful in much!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=sunset | music=wonder
+@cast ruby 0.14 happy
+@cast benny 0.32 happy
+@cast bo 0.5 happy
+@cast clover 0.68 happy
+@cast cody 0.86 happy
+@give bible bo
+CODY (embarrassed, look=benny): Benny, sorry we said "just skip once." Next time, we'll help you keep your promise.
+RUBY (happy, nod): Core-rect! Promise-keepers stick together.
+NARRATOR: Remember the question in your pocket? Is a little promise a little thing?
+BO (loving, look=camera, shot=close): Hmm-hmm. Never. Little promises are where big trust grows. Faithful in little, faithful in much.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The seventh Spirit Fruit is glowing! Royal blue, like a promise kept.
+ALL (joyful, cheer): Wooooow!
+BENNY (loving, look=camera): God is faithful to me every morning. Now I want to be faithful too!
+BO (happy, look=camera): The Fruit of Faithfulness. Seven fruits glow... just two to go!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: How often did Benny promise to water Mama Clover's daisies?
+A: Only when he felt like it
+B: Every single evening
+C: Once, at the end of the week
+ANSWER: B
+WHY: Faithful means keeping your promise every time, not just the easy times.
+Q: In the Bible story, what did Daniel keep doing, even when it was scary?
+A: Praying to God, three times a day
+B: Hiding from the king
+C: Feeding the lions
+ANSWER: A
+WHY: Daniel was faithful in a little daily habit, and God was faithful to him.
+Q: What happened when Benny said "just one more swing"?
+A: Nothing happened at all
+B: Ruby watered the daisies for him
+C: The daisies drooped
+ANSWER: C
+WHY: "Just once" can hurt someone who counts on us. Little promises matter!
+
+=== PRAYER
+BENNY (loving): Dear God, thank you for being faithful to us. Your love is new every morning.
+BENNY (loving): When I want to skip, please help me keep my promises, like Daniel.
+RUBY (loving): And help us be friends who help each other keep promises.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When it's time for my little job, I will say "Faithful in little!" and do it right away, even if I'd rather play.
+NARRATOR: Your Faithfulness Mission! Choose one little job this week, like feeding a pet or lining up your shoes. When it's time, say "Faithful in little!" and do it right away.
+
+=== GROWNUPS
+POINT: Faithfulness grows through small, real, daily jobs a child truly owns: a plant, a pet, setting the table.
+POINT: "When-then" plans ("When it's sunset, I water the daisies") make follow-through much more likely than good intentions.
+POINT: When a promise slips, coach the repair and a fresh start. Grace, not shame, keeps children trying.
+TALK: What is one little job our family is counting on you to do?
+TALK: When is it hardest for you to keep a promise?
+HOST: Welcome to the Grown-Ups' Corner. Children learn to keep promises by watching us keep ours. Keep a small one this week, and tell them, "God is faithful to us, so we can be faithful too."
+HOST: Did your child keep a promise this week? Share their fruit moment with other parents. It encourages us all.
+
+# ---------------------------------------------------------------- OPEN LOOP -> EP 8
+=== TEASER | setting=pond | time=day | music=mystery
+@cast shelly 0.5 happy
+@prop sandcastle 0.58
+@prop nest 0.84 y=high
+NARRATOR: Next time on Virtue Valley... Shelly builds the fluffiest sandcastle ever.
+@sfx whoosh
+@enter cody 0.12 from=left excited
+CODY (excited, shout): Look out! Carrot rocket coming through!
+@run cody 0.58
+@sfx crash
+@fx screen_shake
+@swap sandcastle sandcastle_broken
+SHELLY (hurt): Oh, b-a-a-ah-bother...
+@sfx rustle
+@fx leaves_fall
+@unprop nest
+@prop nest 0.76
+NARRATOR: And then... something very tiny falls from very high up.
+@emotion cody surprised
+CODY (surprised, look=camera, shot=close): Is that... a BABY BIRD?!
+NARRATOR: Can the strongest carrot in the valley learn the gentlest thing of all? Find out in... Cody and the Baby Bird!
+
+=== OUTRO

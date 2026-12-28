@@ -108,7 +108,7 @@ B: Go into the dark woods alone
 C: Hide and hope someone else hears
 NARRATOR: Only Shelly heard Grandpa Bo. What would YOU do? Say A, B, or C out loud!
 @countdown
-NARRATOR: A is the smart, safe choice! But doing it while you're scared? That's the hard part.
+NARRATOR: Telling the grown-ups is the smart, safe choice! But doing it while you're scared? That's the hard part.
 
 # ---------------------------------------------------------------- ACT 3 — Brave Breath, Brave Words
 === STORY | setting=forest | time=night | weather=storm | music=storm | chapter="Brave Breath, Brave Words"
@@ -120,6 +120,7 @@ NARRATOR: A is the smart, safe choice! But doing it while you're scared? That's 
 @emote shelly storm
 NARRATOR: Remember the beginning? Here's Shelly at the gate, where the dark woods begin.
 SHELLY (scared, tremble, shot=close): Grandpa Bo needs help... but I c-can't do this...
+@emote shelly storm
 NARRATOR: See that little storm cloud over Shelly's head? That's how fear can feel. Rumbly. Gloomy. Everything looks darker.
 @music think
 SHELLY (thinking, idea): Wait! The Brave Breath, like Gigi did!
@@ -219,13 +220,13 @@ BO (joyful): Hmm-hmm! Free as a buffalo in springtime!
 @fx fireflies_on
 NARRATOR: The storm rolled away, and out came the fireflies.
 @music warm
-BO (loving, look=shelly): Shelly, you heard me when nobody else could. Were you scared?
+BO (loving, look=shelly, shot=wide): Shelly, you heard me when nobody else could. Were you scared?
 SHELLY (shy, nod): So scared! My knees knocked like a woodpecker.
 NARRATOR: Remember the question in your pocket? Listen...
 BO (loving, look=camera, shot=close): Hmm-hmm. Courage isn't having no fear. Courage is fear holding hands with love.
-BO (loving, look=shelly): That's the lantern's secret, too. It shone brighter because your brave heart did.
+BO (loving, look=shelly, shot=wide): That's the lantern's secret, too. It shone brighter because your brave heart did.
 SHELLY (proud, look=camera): I'm a brave sheep. A scared-AND-brave sheep!
-CODY (embarrassed, look=shelly): Shelly, sorry I talked over you today. Your idea saved the night!
+CODY (embarrassed, look=shelly, shot=wide): Shelly, sorry I talked over you today. Your idea saved the night!
 @emote shelly heart
 BO (happy, look=camera): Hmm-hmm. Small brave things count too. Raising your hand. Trying something new. Saying sorry.
 GIGI (happy, nod): Like saying sorry about the honey pot! My bravest thing ever.

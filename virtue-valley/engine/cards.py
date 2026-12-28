@@ -9,6 +9,7 @@ from art import (H, W, clamp, draw_text, ease, ease_out, ease_out_back, ellipse,
 from characters import CAST, Pose
 from settings import PAD_X, PAD_Y, build
 from timeline import FPS, VIRTUE_COLORS, SPEAKER_LABEL
+import series
 import fxlib
 from fxlib import star_path
 
@@ -378,11 +379,12 @@ def teaser_banner(c, rel):
 
 
 def fruit_row(c, cx, cy, n_lit, r, t, new_idx=None, new_u=9.0):
+    N = series.cfg()["counter_n"]
     gap = r * 2.7
-    x0 = cx - gap * 4.5
-    for i in range(10):
+    x0 = cx - gap * (N - 1) / 2
+    for i in range(N):
         x = x0 + i * gap
-        col = VIRTUE_COLORS[i]
+        col = series.color(i + 1)
         if i < n_lit and i != new_idx:
             glow(c, x, cy, r * 2.4, col, 0.5)
             fxlib.fruit_shape(c, x, cy, r, col, True, math.sin(t * 2 + i))
@@ -412,11 +414,12 @@ def fruit_counter(c, n_lit, u, virtue, big=True):
         c.scale(s, s)
         panel(c, -470, -70, 940, 196, 40, "#1a1028", 0.62 * a, border="#ffffff", bw=3)
         f = font("title", 50)
-        draw_text(c, f"VIRTUE FRUITS: {n_lit} / 10", 0, -14, f, "#ffffff", "center", outline_color="#1a1028", outline_w=6, alpha=a)
+        cf = series.cfg()
+        draw_text(c, f"{cf['counter']}: {n_lit} / {cf['counter_n']}", 0, -14, f, "#ffffff", "center", outline_color="#1a1028", outline_w=6, alpha=a)
         fruit_row(c, 0, 70, n_lit, 26, u, n_lit - 1, u - 0.4)
         c.restore()
         if virtue and u < 6.0:
-            col = VIRTUE_COLORS[n_lit - 1]
+            col = series.color(n_lit)
             k = ease_out_back(clamp((u - 0.9) / 0.5, 0, 1)) * (1 - ease(clamp((u - 5.4) / 0.5, 0, 1)))
             if k > 0.01:
                 c.save(); c.translate(960, 290); c.scale(k, k)
@@ -430,7 +433,8 @@ def fruit_counter(c, n_lit, u, virtue, big=True):
         c.translate(1500, 70)
         c.scale(0.55, 0.55)
         panel(c, -470, -70, 940, 196, 40, "#1a1028", 0.62 * a, border="#ffffff", bw=3)
-        draw_text(c, f"VIRTUE FRUITS: {n_lit} / 10", 0, -14, font("title", 50), "#ffffff", "center", outline_color="#1a1028", outline_w=6, alpha=a)
+        cf = series.cfg()
+        draw_text(c, f"{cf['counter']}: {n_lit} / {cf['counter_n']}", 0, -14, font("title", 50), "#ffffff", "center", outline_color="#1a1028", outline_w=6, alpha=a)
         fruit_row(c, 0, 70, n_lit, 26, u)
         c.restore()
 
@@ -514,7 +518,7 @@ def render_card(r, plan, t, dt, state):
 
 
 def title_card(r, c, plan, t, rel, state):
-    bg = scene_still("virtue_tree", "dawn", blur=5, dark=0.0)
+    bg = scene_still(series.cfg()["hub"], "dawn", blur=5, dark=0.0)
     z = 1.08 + 0.05 * rel / 14
     c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-960, -540)
     c.drawImage(bg, 0, 0)
@@ -550,12 +554,19 @@ def title_card(r, c, plan, t, rel, state):
         panel(c, -560, -120, 1120, 250, 60, "#1a1028", 0.7, border=col, bw=6)
         fxlib.fruit_shape(c, -440, 10, 62, col, True, math.sin(rel * 2))
         glow(c, -440, 10, 130, col, 0.4)
-        draw_text(c, f"EPISODE {ep}  ·  {VIRTUE_NAMES[ep - 1].upper()}", -340, -32, font("fredoka", 46, 700), col, "left")
+        if series.ACTIVE > 1:
+            ribbon(c, 0, -150, series.cfg()["title"].upper(), col, 40, 1.0)
+        title = r.header["TITLE"].upper()
         tf = font("title", 66)
-        title = r.header["TITLE"]
         lines = wrap(title, tf, 860)
+        if len(lines) > 1:
+            tf = font("title", 58)
+            lines = wrap(title, tf, 860)
+        two = len(lines) > 1
+        lab = mix(col, "#ffffff", 0.35) if sum(int(col[i:i + 2], 16) for i in (1, 3, 5)) < 360 else col
+        draw_text(c, f"EPISODE {ep}  ·  {series.name(ep).upper()}", -340, -62 if two else -32, font("fredoka", 44 if two else 46, 700), lab, "left")
         for i, ln in enumerate(lines[:2]):
-            draw_text(c, ln, -340, 50 + i * 70 - (35 if len(lines) > 1 else 0), tf, "#ffffff", "left", outline_color="#1a1028", outline_w=6)
+            draw_text(c, ln, -340, (12 + i * 68) if two else 50, tf, "#ffffff", "left", outline_color="#1a1028", outline_w=6)
         c.restore()
     # sparkles
     rr = random.Random(int(rel * 3))
@@ -667,7 +678,8 @@ def mantra_card(r, c, plan, t, rel, state):
     if shown:
         a = clamp((t - m1[0] + 0.4) / 0.4, 0, 1)
         f = font("title", 92)
-        lines = wrap(mantra, f, 1560)
+        sp = max(f.measureText(" "), 40)
+        lines = wrap(mantra.upper(), f, 1560 - 4 * sp)
         idx = 0
         ph = len(lines) * 112 + 70
         py = 330 - ph / 2
@@ -675,7 +687,6 @@ def mantra_card(r, c, plan, t, rel, state):
         y = py + 35 + 82
         for ln in lines:
             ws = ln.split()
-            sp = f.measureText(" ")
             tw = sum(f.measureText(w) for w in ws) + sp * (len(ws) - 1)
             x = 960 - tw / 2
             for w in ws:
@@ -684,7 +695,7 @@ def mantra_card(r, c, plan, t, rel, state):
                 if not spoken:
                     idx -= 1
                 h = clamp(prog - idx, 0, 1)
-                pop = 1 + 0.18 * math.sin(math.pi * h) if 0 < h < 1 else 1.0
+                pop = 1 + 0.09 * math.sin(math.pi * h) if 0 < h < 1 else 1.0
                 c.save(); c.translate(x + ww / 2, y); c.scale(pop, pop)
                 colw = mix("#cfc6e0", "#ffe066", h) if prog >= 0 else "#ffffff"
                 if h > 0:
@@ -825,8 +836,8 @@ def mission_card(r, c, plan, t, rel, state):
     for i in range(9):
         c.drawCircle(-600, -330 + i * 82, 14, fill("#d8d0e2"))
         c.drawPath(smooth_open([(-640, -330 + i * 82), (-600, -345 + i * 82), (-588, -330 + i * 82)]), stroke("#8a8296", 5))
-    virtue = VIRTUE_NAMES[r.ep - 1]
-    draw_text(c, f"YOUR {virtue.upper()} MISSION", 40, -290, font("title", 70), col, "center", outline_color=shade(col, -0.55), outline_w=8)
+    virtue = series.name(r.ep)
+    draw_text(c, f"YOUR {virtue.upper()} MISSION" if len(virtue) <= 13 else "YOUR FRUIT MISSION", 40, -290, font("title", 70), col, "center", outline_color=shade(col, -0.55), outline_w=8)
     text = plan.seg.fields.get("TEXT", "")
     hf = font("hand", 60)
     lines = wrap(text, hf, 980)
@@ -868,7 +879,7 @@ def grownups_card(r, c, plan, t, rel, state):
     a = clamp(rel / 0.5, 0, 1)
     panel(c, 110, 120, 1180, 790, 44, "#fffaf0", 0.95 * a, border="#e8c98a", bw=5)
     draw_text(c, "GROWN-UPS' CORNER", 180, 225, font("title", 64), "#7a4a8a", "left", alpha=a)
-    draw_text(c, f"For parents & teachers  ·  {VIRTUE_NAMES[r.ep - 1]}", 182, 285, font("fredoka", 36, 500), "#8a7a6a", "left", alpha=a)
+    draw_text(c, f"For parents & teachers  ·  {series.name(r.ep)}", 182, 285, font("fredoka", 36, 500), "#8a7a6a", "left", alpha=a)
     fxlib.heart(c, 1200, 200, 34, "#ff6f8f", a)
     pts = plan.seg.points
     dur = plan.end - plan.start
@@ -922,7 +933,7 @@ def outro_card(r, c, plan, t, rel, state):
     if mle and t >= mle.start - 0.2:
         a = clamp((t - mle.start + 0.2) / 0.4, 0, 1) * (1 - clamp((t - (plan.end - 3.4)) / 0.4, 0, 1))
         f = font("title", 70)
-        lines = wrap(r.header["MANTRA"], f, 1500)
+        lines = wrap(r.header["MANTRA"].upper(), f, 1460)
         prog = -1
         for i, w in enumerate(mle.clip.words):
             if t - mle.start >= w[0]:
@@ -931,7 +942,7 @@ def outro_card(r, c, plan, t, rel, state):
         y = 420 - (len(lines) - 1) * 40
         for ln in lines:
             ws = ln.split()
-            sp_ = f.measureText(" ")
+            sp_ = max(f.measureText(" "), 30)
             tw = sum(f.measureText(w) for w in ws) + sp_ * (len(ws) - 1)
             x = 960 - tw / 2
             for w in ws:

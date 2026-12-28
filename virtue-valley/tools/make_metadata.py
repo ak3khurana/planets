@@ -21,6 +21,11 @@ BASE_TAGS = ["Virtue Valley", "kids cartoon", "moral stories for kids", "charact
              "good manners", "family values", "stories with morals", "cartoon for kids"]
 
 
+CHAR_TAG = {"bo": "Grandpa Bo the buffalo", "clover": "Mama Clover the cow", "gigi": "Gigi the goat", "shelly": "Shelly the sheep",
+            "ruby": "Ruby the apple", "benny": "Benny the banana", "cody": "Cody the carrot", "brij": "Brij the brinjal",
+            "applewood": "Mother Applewood"}
+
+
 def describe(ep, plan):
     h = ep.header
     num = int(h["EPISODE"])
@@ -41,11 +46,11 @@ def describe(ep, plan):
     lines.append("## Description\n")
     lines.append("```")
     lines.append(f"{h['LOGLINE']}\n")
-    lines.append(f"In this {plan.duration / 60:.0f}-minute animated story, children (and grown-ups!) learn {v.upper()} with "
+    lines.append(f"In this {int(plan.duration // 60)}-minute animated story, children (and grown-ups!) learn {v.upper()} with "
                  "the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, "
                  "Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.\n")
     lines.append(f"✨ Today's chant: \"{h['MANTRA']}\"")
-    lines.append(f"🎯 Your mission: {mission}")
+    lines.append(f"🎯 Mission: {mission}")
     lines.append("🧠 Pause-and-think questions, a 3-question quiz, and a Grown-Ups' Corner with research-based tips.\n")
     lines.append("CHAPTERS")
     for t, name in ch:
@@ -55,15 +60,22 @@ def describe(ep, plan):
     for p in points:
         lines.append(f"• {p}")
     lines.append("")
-    lines.append(f"Collect all ten Virtue Fruits! This is episode {num} of 10. Watch in order to see the Golden Blossom bloom.")
+    if num == 10:
+        lines.append("The series finale: all ten Virtue Fruits glow and the Golden Blossom blooms! "
+                     "New Virtue Valley adventures are coming in Series 2: The Fruit of the Spirit.")
+    else:
+        lines.append(f"Collect all ten Virtue Fruits! This is episode {num} of 10. Watch in order to see the Golden Blossom bloom.")
     lines.append(f"#VirtueValley #{v.replace(' ', '')} #KidsStories #MoralStories #CharacterEducation")
     lines.append("```\n")
-    tags = BASE_TAGS + [v.lower(), f"{v.lower()} for kids", f"{v.lower()} story", "Grandpa Bo", "Gigi the goat"]
+    star = CHAR_TAG.get(h.get("THUMB_CHAR", "").split(",")[0].strip().lower(), "Gigi the goat")
+    tags = BASE_TAGS + [v.lower(), f"{v.lower()} for kids", f"{v.lower()} story", "Grandpa Bo", star]
     lines.append("## Tags\n")
     lines.append(", ".join(tags) + "\n")
     lines.append("## Upload settings\n")
     lines.append("- Audience: **Made for kids** (COPPA).\n- Category: Education.\n- Language: English; upload the `.en.srt` file as English subtitles (also burned into the video).\n"
-                 f"- Thumbnail: `Virtue_Valley_Ep{num:02d}_thumbnail.jpg` (1280×720).\n- Add to playlist \"Virtue Valley — Little Hearts, Big Values\" in episode order; set an end screen to the next episode.\n")
+                 f"- Thumbnail: `Virtue_Valley_Ep{num:02d}_thumbnail.jpg` (1280×720).\n- Add to playlist \"Virtue Valley — Little Hearts, Big Values\" in episode order.\n"
+                 "- Note: YouTube turns off comments, end screens, cards and the notification bell on *Made for kids* videos. "
+                 "Point to the next episode in the description and the playlist instead, and invite parents to talk back on the channel's Community posts or your website.\n")
     guide = []
     guide.append(f"## Episode {num} · {v} — *{title}*\n")
     guide.append(f"**Story:** {h['LOGLINE']}\n")

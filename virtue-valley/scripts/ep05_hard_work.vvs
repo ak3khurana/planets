@@ -2,7 +2,7 @@ EPISODE: 5
 VIRTUE: Hard Work
 TITLE: Benny's Shortcut Garden
 MANTRA: Little by little, day by day — hard work grows the sweetest fruit.
-LOGLINE: When shortcut-loving Benny the banana floods his Harvest Garden Contest plot into a puddle of mud, a butter churn, a patient little stream and ten tiny minutes a day teach him that the sweetest things are grown, not rushed.
+LOGLINE: When shortcut-loving Benny the banana floods his Harvest Garden Contest plot into mud soup, it takes a butter churn, a patient little stream and ten tiny minutes a day to teach him that the sweetest things are grown, not rushed.
 THUMB_TEXT: TOO MUCH WATER?!
 THUMB_CHAR: benny
 THUMB_EMOTION: surprised
@@ -98,6 +98,7 @@ BRIJ (worried, exclaim): Benny, wait! That's a whole week of water!
 @sfx splash
 @fx splash
 @fx screen_shake
+@drop water_jug
 @unprop water_jug
 @prop mud 0.38 scale=1.4
 CODY (surprised, shake, look=camera): Hey! I'm a carrot, not a mud pie!
@@ -228,8 +229,8 @@ BO (loving, look=benny): Benny, you didn't win. How do you feel?
 BENNY (proud, shot=close): From mud soup... to sunflowers. They're small. But they're MINE. I grew them, ten tiny minutes at a time.
 @fx glow benny
 @sfx sparkle
-NARRATOR: See that glow? That's earned pride. Nobody can give it to you. You grow it.
-BO (proud): Hmm-hmm. A trophy stays on a shelf. Earned pride goes everywhere with you.
+NARRATOR: See that glow? That's the joy of a job well done. Nobody can give it to you. You grow it.
+BO (proud): Hmm-hmm. A trophy stays on a shelf. That joy goes everywhere with you.
 BENNY (joyful, wiggle, look=camera): Sweetest feeling ever. And I'm a banana. I KNOW sweet!
 
 # ---------------------------------------------------------------- CHANT

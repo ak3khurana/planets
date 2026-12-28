@@ -8,6 +8,7 @@ from art import (H, W, clamp, ease, ease_out, ease_out_back, ellipse, fill, glow
                  rad, rrect_path, shade, smooth_closed, smooth_open, soft_shadow, stroke, draw_text, font)
 from settings import GROUND_Y
 from timeline import VIRTUE_COLORS
+import series
 
 INK = "#2b2233"
 
@@ -237,7 +238,7 @@ def _seed_progress(seed_t, t):
 def draw_fruit_buds(c, sc, lit, seed_t, t, ep=None):
     u = _seed_progress(seed_t, t)
     for i, (x, y) in enumerate(sc.fruits):
-        col = VIRTUE_COLORS[i]
+        col = series.color(i + 1)
         is_new = (seed_t is not None and i == lit)
         if i < lit:
             fruit_shape(c, x, y + 3 * math.sin(t * 1.3 + i), 30, col, True, math.sin(t * 2.4 + i))
@@ -253,8 +254,13 @@ def draw_fruit_buds(c, sc, lit, seed_t, t, ep=None):
 
 def draw_fruit_glow(c, sc, lit, seed_t, t, ep):
     u = _seed_progress(seed_t, t)
+    full = lit >= len(sc.fruits)          # everything already lit (a finale): the reward makes them all pulse
     for i, (x, y) in enumerate(sc.fruits):
-        col = VIRTUE_COLORS[i]
+        col = series.color(i + 1)
+        if full and seed_t is not None and u is not None and 0 <= u < 1.6:
+            k = math.sin(math.pi * clamp(u / 1.6, 0, 1))
+            glow(c, x, y, 85 + 120 * k, col, 0.5 + 0.4 * k)
+            continue
         if i < lit:
             glow(c, x, y, 85 + 8 * math.sin(t * 2.4 + i), col, 0.5)
         elif seed_t is not None and i == lit and u is not None and u >= 0:

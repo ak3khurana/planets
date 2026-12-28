@@ -15,7 +15,7 @@ THUMB_SETTING: fair
 @cast bo 0.8 sleepy
 @emote bo zzz
 @sfx snore
-NARRATOR (slow): This is Ruby. That sleepy buffalo is guarding the answers to the Great Riddle Race.
+NARRATOR (slow): This is Ruby. And sleepy Grandpa Bo is guarding the answers to the Great Riddle Race.
 @sfx wind
 @sfx slide
 @prop scroll 0.46
@@ -61,7 +61,7 @@ NARRATOR: Uh-oh. Ruby LOVES winning.
 @emote ruby dots
 NARRATOR: What would YOU do? Keep your promise... or chase first place?
 @pause 1
-RUBY (determined, headshake): Thanks, Cody. But I promised Shelly. And a promise is a promise.
+RUBY (determined, headshake): Thanks, Cody. But I promised Shelly. A promise is a promise, and Shelly's a great partner!
 CODY (surprised): Slow over FAST? Okay...
 @exit cody to=right
 @emotion shelly joyful
@@ -190,8 +190,10 @@ NARRATOR: Which is better on the inside? Point to it!
 @action bo lean
 @sfx knock
 @sfx crack
+@swap wax_apple wax_apple_split
 NARRATOR: Crack! Grandpa Bo split the shiny apple. Mushy, mealy... and hollow in the middle.
 @sfx crack
+@swap sweet_apple sweet_apple_split
 NARRATOR: The plain one? Crisp and sweet, all the way to the core.
 @emotion ruby guilty
 RUBY (guilty, tear, shot=close): I'm the shiny apple. I peeked at your scroll.
@@ -285,8 +287,8 @@ NARRATOR: Your Integrity Mission! When nobody is watching, do the right thing an
 NARRATOR: Whisper, "I saw me," and feel crisp and whole. Be a person of integrity!
 
 === GROWNUPS
-POINT: Integrity is consistency: the same values in public and in private, practised until habit.
-POINT: Identity language helps: "Don't be a cheater" beats "Don't cheat" (Bryan, Adams & Monin, 2013).
+POINT: Integrity is consistency: the same values in public and in private, practised until they become habits.
+POINT: Before a choice, identity language helps: "Don't be a cheater" beats "Don't cheat" (Bryan, Adams & Monin, 2013).
 POINT: Ask "How did it feel inside?" so the reward stays internal, not a prize.
 HOST: Welcome to the Grown-Ups' Corner. A classic study by Hartshorne and May found children's honesty shifted from situation to situation. Integrity grows through practice and our example.
 HOST: Tonight, ask: what would you do if nobody was watching? Then share a time you chose right when no one would know.

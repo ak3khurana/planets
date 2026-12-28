@@ -1,0 +1,400 @@
+SERIES: 2
+EPISODE: 4
+VIRTUE: Patience
+TITLE: Gigi's Impatient Seed
+MANTRA: Wait with a happy heart!
+LOGLINE: Gigi can't stop digging up her giant-sunflower seed, until a tiny snap, Grandpa Bo's shadow-puppet story of Noah's long wait, and four little "waiting tools" teach her that God is at work even while we wait.
+THUMB_TEXT: JUST ONE PEEK?!
+THUMB_CHAR: gigi
+THUMB_EMOTION: scared
+THUMB_PROP: seedling
+THUMB_SETTING: garden
+
+# ---------------------------------------------------------------- HOOK (open loops: what snapped? can something broken still grow?)
+=== COLD_OPEN | setting=garden | time=dawn | music=tension
+@caption Day three, very early...
+@cast gigi 0.42 sneaky facing=right
+@sfx birds
+NARRATOR (whisper): Shhh. The whole valley is asleep... except one little goat.
+GIGI (sneaky, whisper, look=camera): Just one more peek at my sunflower seed. A teeny, tiny peek!
+@sfx rustle
+@action gigi shake
+@prop seedling 0.56
+GIGI (excited, exclaim): Leaping lettuce! A root! A little white root! It's growing!
+GIGI (excited, fast): I'll pull it up a bit, just to see how long it is...
+@sfx crack
+@music none
+@unprop seedling
+@pause 1.2
+@emotion gigi scared
+GIGI (scared, whisper, shot=close): Uh-oh.
+NARRATOR (slow): That tiny snap might have cost Gigi the Summer Fair.
+NARRATOR: How did one little goat dig up her own seed THREE times? And can something broken... still grow?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (Spirit Fruits 3/9)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast cody 0.36 excited
+@cast bo 0.62 happy
+@give bible bo
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+CODY (excited, point): Look! Love, Joy... and sky blue for Peace!
+CODY (joyful, look=camera): Gigi and I built ONE tree-house! Peace inside, peace beside!
+NARRATOR: Three Spirit Fruits glow. Six to go!
+BO (thinking): The Good Book says, "The fruit of the Spirit is love, joy, peace, patience..."
+CODY (tired, sigh): Patience? The waiting one? Carrots are NOT good at waiting.
+BO (thinking, look=camera): Hmm-hmm. Here's my question. If God can do anything, why do good things take so long? Keep it in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the seed
+=== STORY | setting=garden | time=day | music=playful | chapter="Three Weeks Is Forever"
+@cast gigi 0.38 excited
+@cast clover 0.68 happy
+@give seed_bag clover
+@sfx birds
+CLOVER (happy): Gigi, here's a very special seed for the Summer Fair. A GIANT sunflower!
+@give seed_bag gigi
+GIGI (excited, bounce): Taller than Grandpa Bo's horns! When will it be ready?
+CLOVER (happy, nod): Water it every day. The Fair is in three weeks.
+GIGI (surprised, exclaim, shot=close): THREE WEEKS?! That's like a hundred years!
+CLOVER (loving): Roots grow in the quiet, dark soil, dear. Let it be, and let it grow.
+@exit clover to=right
+@sfx rustle
+@give watering_can gigi
+@sfx splash
+GIGI (happy): Hello, little seed! Are you a sunflower yet?
+@pause 1
+GIGI (thinking): How about now?
+@pause 1
+GIGI (tired, sigh): This is taking FOREVER.
+@fx timelapse
+@caption Day one, at sunset...
+GIGI (sneaky, whisper, look=camera): Just one peek. To make sure it's okay.
+@sfx rustle
+GIGI (thinking): Hmm. Still a seed.
+@fx timelapse
+@caption Day two...
+@sfx rustle
+GIGI (angry, shout): STILL a seed?! Hurry UP, seed!
+NARRATOR: Hmm. What happens to a seed that gets dug up every day?
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: The Fair is three weeks away. What would YOU do while you wait?
+A: Peek every day, to check it's okay
+B: Water it, then go do something else
+C: Give up. It's way too slow!
+NARRATOR: Three whole weeks! What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Peeking FEELS like caring, doesn't it? But roots need quiet, dark soil. Let's see what Gigi does.
+
+# ---------------------------------------------------------------- ACT 2a — impatience spreads (swing line)
+=== STORY | setting=pond | time=day | music=playful | chapter="Hurry-Up Gigi"
+@caption Later that day, at the old rope swing...
+@cast ruby 0.36 happy facing=right
+@cast shelly 0.5 happy facing=right
+@cast benny 0.64 happy facing=right
+@enter gigi 0.18 from=left excited
+NARRATOR: Everyone was taking turns on the rope swing.
+SHELLY (happy, look=ruby): Ruby, guess what I noticed? A family of ducklings by the...
+GIGI (excited, fast, look=shelly): Ducklings? Is it my turn yet? Me next!
+@emotion shelly embarrassed
+SHELLY (embarrassed, shrink): Oh, b-a-a-ah-bother. Never mind.
+@run gigi 0.8
+NARRATOR: Whoosh! Gigi zoomed past everyone, right to the front of the line!
+BENNY (surprised, look=gigi): Hey! I've been waiting since breakfast! And second breakfast!
+GIGI (excited, bounce): But waiting is SO boring! I'll be super quick!
+RUBY (angry, look=gigi): Gigi, that's not fair. We ALL waited.
+NARRATOR: Did you see? Interrupting. Pushing in. Impatience was spreading... like weeds!
+
+# ---------------------------------------------------------------- ACT 2b — bread soup
+=== STORY | setting=bakery | time=day | music=playful | chapter="Bread Soup"
+@caption That afternoon, at the bakery...
+@cast benny 0.18 happy
+@cast gigi 0.42 excited
+@cast clover 0.68 happy
+CLOVER (happy): This bread needs thirty minutes in the oven.
+GIGI (excited): Is it ready?
+CLOVER (happy): Not yet, dear.
+GIGI (excited, bounce): Is it ready NOW?
+CLOVER (happy, headshake): Not yet.
+GIGI (excited, fast): How about... NOW?
+CLOVER (loving): I'll fetch the butter. Wait for the bell!
+@exit clover to=right
+GIGI (sneaky, whisper, look=camera): It LOOKS golden. Ready enough!
+@prop bread_loaf 0.52 y=table
+@sfx pop
+BENNY (excited, look=gigi): Ooh! Warm bread! First bite!
+@sfx gulp
+@emote benny question
+BENNY (surprised, look=camera): Mmm... it's... bread soup!
+GIGI (embarrassed): It's all gooey in the middle!
+@enter clover 0.68 from=right surprised
+CLOVER (surprised, exclaim): Oh, my stars and butter! It needed more time.
+GIGI (sad, sigh): Why does EVERYTHING take so long?
+CLOVER (loving, look=gigi): Some of the best things can't be hurried, dear. Bread, and seeds... and little goats.
+BENNY (happy, wiggle): I don't mind. Bread soup is still bread!
+
+# ---------------------------------------------------------------- ACT 3 — the snap; mentor
+=== STORY | setting=garden | time=dawn | music=sad | chapter="The Snap"
+@caption Day three, very early...
+@cast gigi 0.4 sad
+NARRATOR: And that brings us back to the snap.
+GIGI (sad, tear, shot=close): I broke it. The root snapped right off. Now it will never grow!
+@enter bo 0.68 from=right happy
+BO (happy): Hmm-hmm. Little Gigi, up before the sun?
+GIGI (sad, look=bo): I dug up my seed three times, Grandpa Bo. Now it's broken.
+BO (thinking, nod): Hmm-hmm. I know a story about a very long wait. Now... where are my spectacles?
+GIGI (surprised, point): On your head, Grandpa Bo!
+BO (happy, look=camera): So they are! Waiting patiently for me all along.
+@give bible bo
+@music parable
+BO (loving): Let me tell you a story from the Good Book.
+
+# ---------------------------------------------------------------- BIBLE STORY (shadow puppets)
+=== PARABLE | title="Noah's Long Wait" | ref="Genesis 6-9" | mood=day
+@scene field mood=day
+@puppet noah elder 0.28 facing=right
+@puppet ark1 ark 0.66
+BO (loving): Long ago, the world was full of wrong and fighting. But Noah loved God, and walked with Him.
+@pact noah lookup
+BO (thinking): God told Noah, "Build a huge boat, an ark. A great flood is coming."
+@pact noah carry
+NARRATOR: So Noah built, and built, and built. It took a long, long time!
+@puppet el1 elephant 0.98 facing=left
+@pmove el1 0.82
+@puppet gir1 giraffe 0.98 facing=left
+@pmove gir1 0.9
+@puppet lion1 lion 0.04 facing=right
+@pmove lion1 0.45
+BO (happy): Then the animals came, two by two, into the ark.
+@scene sea mood=storm
+@puppet ark1 ark 0.5 y=water
+@pfx rain_on
+@sfx thunder
+BO (slow): God shut the door. And the rain fell for forty days and forty nights.
+@pfx rain_off
+@mood day
+NARRATOR: The rain stopped. But the water stayed. And stayed. For months, Noah waited inside the ark.
+GIGI (surprised, whisper): MONTHS? I can't even wait for toast!
+BO (loving): But God remembered Noah. He sent a wind, and slowly, slowly, the water went down.
+@pfx dove
+BO (thinking): Noah sent out a dove. She found nowhere to land, so she flew back.
+NARRATOR: So Noah waited. Seven more days.
+@pfx dove
+BO (joyful): He sent her again. That evening she came back... with a fresh olive leaf in her beak!
+SHELLY (joyful, whisper): Something was growing again!
+@scene mountain mood=dawn
+@puppet ark1 ark 0.66
+@puppet noah elder 0.36 facing=right
+BO (loving): The ark rested on the mountains. The ground dried. But Noah still waited... until God said, "Go out."
+@puppet el1 elephant 0.62 facing=right
+@pmove el1 0.95
+@puppet sheep1 sheep 0.6 facing=right
+@pmove sheep1 0.85
+@pact noah pray
+BO (happy): Out came Noah, his family and all the animals. And Noah thanked God.
+@pfx rainbow
+@sfx sparkle
+BO (loving, slow): Then God set His rainbow in the clouds, as a sign of His promise.
+GIGI (thinking, whisper): Noah waited months for God's "Go." I couldn't even wait one day.
+
+# ---------------------------------------------------------------- MENTOR: the waiting tools
+=== STORY | setting=garden | time=dawn | music=warm | chapter="Four Waiting Tools"
+@cast shelly 0.16 happy
+@cast gigi 0.36 thinking
+@cast bo 0.6 loving
+@cast benny 0.84 happy
+@give bible bo
+BO (loving, look=gigi): Hmm-hmm. Remember the question in your pocket? Why do good things take so long?
+BO (loving, look=camera, shot=close): Waiting doesn't mean nothing is happening. While Noah waited, God was working. Like roots, growing where we can't see.
+BO (happy, look=gigi): And while we wait, God grows something in US, too. Patience!
+GIGI (thinking, wiggle): But HOW? Waiting is so... wiggly!
+BO (happy, nod): With waiting tools! Tool one: pray. "Dear God, I'm waiting. Please help me."
+SHELLY (happy, idea): Tool two: help someone while you wait!
+BENNY (excited, music): Tool three: sing! It's hard to grumble while you're singing.
+BO (loving, look=camera): And tool four: trust God's timing. He is never late.
+GIGI (sad): But my seed is broken. It's too late now.
+SHELLY (loving, look=gigi): I saved one extra sunflower seed. You can have it.
+@give seed_bag gigi
+GIGI (surprised, look=shelly): For me? Even after I interrupted you?
+SHELLY (happy, nod): Mm-hmm. Then you can listen to my duckling story.
+GIGI (embarrassed, look=benny): Sorry, Shelly. And sorry, Benny, for pushing in.
+BENNY (happy, wiggle): I'll make you a waiting chart! A sun for every happy waiting day.
+@sfx rustle
+GIGI (determined, look=camera): This time, I'll wait. With a happy heart!
+BO (proud): Hmm-hmm. Roots first, then fruits.
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=6
+Q: Day nine. Nothing has come up yet. What will Gigi do?
+A: Dig it up for "just one peek"
+B: Use a waiting tool
+C: Give up and plant something faster
+NARRATOR: Nine days, still no sprout! What will Gigi do?
+@countdown
+NARRATOR: One little peek is SO tempting. Let's find out!
+
+# ---------------------------------------------------------------- ACT 4 — waiting well
+=== STORY | setting=garden | time=day | music=playful | chapter="Day Nine"
+@caption Day nine...
+@cast gigi 0.4 worried
+@cast benny 0.68 happy
+@prop chart 0.86
+NARRATOR: The chart was filling with suns. But the soil was still... just soil.
+GIGI (worried, look=camera): Just one teeny peek? No. NO! Waiting tool time!
+GIGI (loving, bow): Dear God, waiting is hard. Please help me trust your timing.
+@music warm
+GIGI (happy, music): Grow, little seed, in God's good time. Roots in the dark, then up you climb!
+BENNY (joyful, music, shout): UP YOU CLIIIIMB!
+@sfx boing
+NARRATOR: Benny sings like he eats snacks. With his WHOLE heart.
+GIGI (happy, look=benny): Tool two! Benny, can I help you weed your beans?
+@sfx rustle
+@fx timelapse
+@caption Day twelve...
+@music wonder
+@sfx sparkle
+@prop seedling 0.56
+NARRATOR: And then, one morning... look!
+GIGI (surprised, exclaim, shot=close): Leaping lettuce! A sprout! A real, green sprout!
+GIGI (loving, whisper): Hello, little one. Take all the time you need.
+
+# ---------------------------------------------------------------- RESOLUTION — fair day
+=== STORY | setting=fair | time=day | music=triumph | chapter="Fair Day"
+@caption Summer Fair day!
+@cast cody 0.14 excited
+@cast ruby 0.26 happy
+@cast gigi 0.5 happy
+@cast shelly 0.62 happy
+@cast benny 0.72 happy
+@cast clover 0.86 happy
+@prop sunflowers 0.36
+NARRATOR: The Summer Fair! The tallest sunflowers you ever saw.
+CODY (excited, point): Whoa! That one's taller than Grandpa Bo! Root-tastic!
+RUBY (thinking, look=gigi): Gigi... where's YOUR giant sunflower?
+@sfx drumroll
+@prop flowerpot 0.42 y=table
+@pause 1
+NARRATOR: Gigi's sunflower is... small. Very small. Not a giant at all.
+@pause 0.8
+GIGI (proud, look=camera, shot=close): And I am SO proud of it!
+GIGI (joyful): I started over late, so it's little. But I waited and prayed, and it GREW!
+CLOVER (loving, look=gigi): Moo-velous! And something else grew too, didn't it?
+GIGI (happy, look=clover): Me! I let everyone go first on the swing all week!
+BENNY (joyful, look=clover): And she waited for the bell. No more bread soup!
+@fx confetti
+@sfx applause
+ALL (joyful, cheer): Hooray for Gigi!
+GIGI (joyful, look=camera): Thank you, God! Wait with a happy heart!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="Psalm 27:14"
+TEXT: Wait for the LORD. Be strong, and let your heart take courage. Yes, wait for the LORD.
+BO (loving): Hmm-hmm. King David wrote a song about waiting for God. Let's learn it together!
+
+# ---------------------------------------------------------------- DIAGRAM (two ways to wait)
+=== DIAGRAM | kind=path | title="Two Ways to Wait"
+STEP: left | "I can't wait!" | clock
+STEP: l1 | Dig it up to check | sweat
+STEP: l2 | The seed can't grow | tear
+STEP: l3 | Frowns all round | frown
+STEP: right | Wait with God | pray
+STEP: r1 | Water, pray, help & sing | seed
+STEP: r2 | It grows, day by day | sun
+STEP: r3 | Joy! And I grow too | smile
+NARRATOR: When we wait, the road splits in two.
+@reveal left
+GIGI (embarrassed): This path starts with, "I can't wait!"
+@reveal l1
+GIGI (embarrassed): So you dig it up to check...
+@reveal l2
+NARRATOR: ...and the seed can't put down roots.
+@reveal l3
+GIGI (sad): Then everybody frowns. Especially me.
+@reveal right
+GIGI (happy): This path says, "I'll wait with God."
+@reveal r1
+NARRATOR: You water, pray, help and sing...
+@reveal r2
+NARRATOR: ...and day by day, quietly, it grows.
+@reveal r3
+GIGI (joyful): Joy! And I grow, too!
+NARRATOR: Which path will YOU choose?
+
+# ---------------------------------------------------------------- REWARD (Spirit Fruits 4/9)
+=== SEED | time=sunset | music=wonder
+@cast benny 0.16 happy
+@cast shelly 0.3 happy
+@cast gigi 0.44 happy
+@cast bo 0.6 happy
+@cast cody 0.76 happy
+BO (happy): Hmm-hmm. Waiting with God is never wasted.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The fourth Spirit Fruit is glowing! Violet, like the sky just before sunrise.
+ALL (joyful, cheer): Wooooow!
+@fx sparkles gigi
+GIGI (loving, look=camera): It took its time. Just like my sunflower. And just like me.
+BO (happy, look=camera): The Fruit of Patience. Four fruits glow... five to go!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: In the Bible story, what did the dove bring back to Noah?
+A: A shiny pebble
+B: A fresh olive leaf
+C: A piece of rainbow
+ANSWER: B
+WHY: The olive leaf showed the water was going down. The wait was nearly over!
+Q: Why couldn't Gigi's first seed grow?
+A: She didn't water it enough
+B: It was a bad seed
+C: She kept digging it up
+ANSWER: C
+WHY: Roots grow in quiet, dark soil. Digging up a seed stops its roots.
+Q: Which one is a waiting tool?
+A: Help someone while you wait
+B: Peek every five minutes
+C: Push to the front of the line
+ANSWER: A
+WHY: Pray, help, sing, trust God's timing. They make waiting happier!
+
+# ---------------------------------------------------------------- PRAYER
+=== PRAYER
+GIGI (loving): Dear God, thank you for being so patient with me.
+GIGI (loving): Help me wait with a happy heart. In lines, in the car... and for bread!
+SHELLY (loving): And help everyone waiting for something hard, like getting better.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When I have to wait, I will pick a waiting tool: pray, help, sing, or trust God's timing.
+NARRATOR: Your Patience Mission! When you have to wait, in a line or for your turn, pick a waiting tool.
+NARRATOR: Pray. Help. Sing. Trust God's timing. And wait with a happy heart!
+
+=== GROWNUPS
+POINT: Waiting is a learnable skill. In classic studies, children waited far longer when they had a strategy: singing, playing, or thinking of something else.
+POINT: Trust makes waiting easier. Children wait longer for adults who keep their promises. Keep yours, and point to God, who keeps His.
+POINT: Praise the waiting, not only the result: "You waited so well. That's patience growing in you."
+TALK: What is the hardest thing for you to wait for?
+TALK: Which waiting tool will you try this week: pray, help, sing, or trust?
+HOST: Welcome to the Grown-Ups' Corner. Patience grows like Gigi's sunflower: slowly, quietly, with daily care. Model it out loud: "I'm waiting too. Let's sing while we wait."
+HOST: Spot a patience moment this week? Share your child's fruit moments with other parents. They're seeds of encouragement for us all.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 5
+=== TEASER | setting=orchard | time=day | music=mystery
+@cast shelly 0.36 happy
+@cast ruby 0.64 happy
+@give painting shelly
+NARRATOR: Next time on Virtue Valley... the Harvest Feast!
+SHELLY (shy, look=ruby): I drew the banner for the feast. Do you like it?
+@emotion ruby sneaky
+RUBY (sneaky, look=shelly): Ha! A baby could draw better!
+@emotion shelly hurt
+@emote shelly tear
+NARRATOR: Ouch. And at the feast, there will be one empty seat.
+@pause 1
+NARRATOR: Whose seat? And who will choose kindness? Find out in... A Seat at the Table!
+
+=== OUTRO

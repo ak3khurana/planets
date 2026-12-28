@@ -288,7 +288,7 @@ def compose(cue):
         arp(s, 1, ch, 4, 0.5, 52, 58, "updown")
         pad(s, 2, ch, 4, 55, 71, 40)
         bass(s, 3, ch, 4, "half", 36, 64)
-        drums(s, len(ch), 4, {81: [0], 70: [1, 3]}, 30)
+        drums(s, len(ch), 4, {81: [0]}, 26)
         return s
     if cue == "playful":
         s = Song(124)
@@ -304,7 +304,7 @@ def compose(cue):
         melody(s, 1, ch, 4, 65, MAJOR, center=84, vel=60, seed=seed + 7, legato=0.4, density=0.5, rest_prob=0.35)
         comp(s, 2, ch, 4, [1, 3], 57, 72, 60, 0.25)
         bass(s, 3, ch, 4, "walk", 36, 76)
-        drums(s, len(ch), 4, {76: [0.5, 1.5, 2.5, 3.5], 77: [0, 2], 36: [0]}, 48)
+        drums(s, len(ch), 4, {36: [0, 2]}, 40)       # soft kick only: no woodblock ticking
         return s
     if cue == "tension":
         s = Song(84)
@@ -345,7 +345,7 @@ def compose(cue):
         pad(s, 2, ch, 4, 58, 72, 40)
         pad(s, 3, ch, 4, 46, 62, 40)
         melody(s, 4, ch, 4, 63, MAJOR, center=75, vel=62, seed=seed, density=0.5, legato=1.0)
-        drums(s, len(ch), 4, {81: [0, 2]}, 36)
+        drums(s, len(ch), 4, {81: [0]}, 28)
         return s
     if cue == "triumph":
         s = Song(108)
@@ -386,7 +386,7 @@ def compose(cue):
         arp(s, 0, ch, 4, 0.5, 60, 54, "updown", accent=6)
         bass(s, 1, ch, 4, "pizz", 36, 72)
         melody(s, 2, ch, 4, 67, MAJOR, center=74, vel=50, seed=seed, density=0.4, rest_prob=0.3, legato=0.7)
-        drums(s, len(ch), 4, {76: [0, 2], 77: [1, 3]}, 44)
+        drums(s, len(ch), 4, {36: [0]}, 34)          # soft pulse only: no clock-like woodblocks
         return s
     if cue == "storm":
         s = Song(92)

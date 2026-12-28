@@ -185,6 +185,7 @@ NARRATOR: That's a REAL sorry! It says what you did, and asks how to help.
 @enter clover 0.88 from=right worried
 GIGI (guilty): I'm sorry I giggled, Benny. That wasn't kind.
 BENNY (happy): Thanks, Gigi.
+@emotion gigi happy
 CLOVER (surprised): Oh, my stars and butter! Benny, dear, you think you're going BAD?
 BENNY (worried, nod): Old bananas get spots. Don't they?
 CLOVER (happy, headshake): Bless your peel! Every baker knows spotty bananas are the sweetest.
@@ -283,7 +284,7 @@ NARRATOR: Your Compassion Mission! When someone is sad or left out, be a noticer
 POINT: Point out feelings: "Look at Benny's face. How might he feel?" It grows empathy.
 POINT: Be with before fixing: sit close, name the feeling, listen, then help.
 POINT: Pity looks down from afar. Compassion comes alongside and helps.
-HOST: Welcome to the Grown-Ups' Corner. Psychologist Martin Hoffman found that gently pointing out how a child's actions affect others helps empathy grow. So Bo asks Cody to walk in Benny's peel.
+HOST: Welcome to the Grown-Ups' Corner. Psychologist Martin Hoffman found that gently pointing out how a child's actions affect others helps empathy grow. So Grandpa Bo asks Cody to walk in Benny's peel.
 HOST: Tonight, ask: when did someone sit with you when you were sad? Then share your own story.
 
 # ---------------------------------------------------------------- OPEN LOOP → EP 4

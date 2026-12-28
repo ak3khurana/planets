@@ -1,0 +1,374 @@
+SERIES: 2
+EPISODE: 8
+VIRTUE: Gentleness
+TITLE: Cody and the Baby Bird
+MANTRA: Gentle hands, gentle words!
+LOGLINE: When rough-and-tumble Cody squashes Shelly's sandcastle, snaps at Benny and shoves a tree so hard that a baby bird tumbles from its nest, the strongest carrot in the valley must learn the hardest thing of all: how to be strong AND gentle.
+THUMB_TEXT: CODY, STOP!
+THUMB_CHAR: cody
+THUMB_EMOTION: scared
+THUMB_PROP: nest
+THUMB_SETTING: pond
+
+# ---------------------------------------------------------------- HOOK (open loop: how did the bird fall? rough hands or gentle hands?)
+=== COLD_OPEN | setting=pond | time=day | music=tension
+@cast shelly 0.3 worried facing=right
+@cast cody 0.78 worried facing=left
+@prop nest 0.62
+@sfx heartbeat
+NARRATOR (slow): A tiny baby bird, lying in the clover. Far too small to fly.
+@sfx birds
+CODY (worried, fast): I'll save it! I'll grab it, super fast, super strong!
+@move cody 0.68
+SHELLY (scared, shout, shot=close): CODY, STOP!
+@music none
+@pause 1
+NARRATOR: One tiny bird. One very strong carrot. And one second to choose: rough hands... or gentle hands?
+CODY (scared, look=camera, shot=close): Wait... what do I do?
+NARRATOR: How did a baby bird end up down here? And will Cody's hands help it... or hurt it?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (open loop: is gentle the same as weak?)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast benny 0.3 happy
+@cast bo 0.55 happy
+@give bible bo
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones, to the Spirit Vine!
+@fx sparkles
+@sfx chime
+BO (proud, point): Seven Spirit Fruits glow! Love, joy, peace, patience, kindness, goodness... and royal blue, for faithfulness.
+BENNY (proud, wave): That one's mine! Sir Sproutsalot says hello!
+NARRATOR: Seven fruits glow. Just two to go!
+@sfx whoosh
+@enter cody 0.82 from=right excited
+CODY (excited, shout): Morning! Super-strong high five, Grandpa Bo!
+@action cody jump
+@sfx boing
+@fx screen_shake
+BO (surprised, spin): Oof! Hmm-hmm... now where did my spectacles go?
+BENNY (happy, point): On your head, Grandpa Bo. Again!
+BO (thinking, look=camera): Today's fruit is Gentleness. Here's my question: is gentle the same as weak? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — rough hands, harsh words
+=== STORY | setting=pond | time=day | music=playful | chapter="The Squashed Castle"
+@cast shelly 0.38 happy
+@cast benny 0.58 happy
+@prop sandcastle 0.48
+@prop nest 0.84 y=high
+@sfx birds
+SHELLY (proud, look=camera): Welcome to Castle Fluffington! Shell windows, a pebble door, and a tiny flag on top.
+BENNY (happy, point): And a moat! Dug with my best bucket. Okay... my only bucket.
+NARRATOR: Up in the little willow, a mama bird sat on her nest, singing to her baby. Remember that nest.
+@sfx whoosh
+@enter cody 0.12 from=left excited
+CODY (excited, shout): Look out! Carrot rocket coming through! Vroooom!
+@run cody 0.48
+@sfx crash
+@fx screen_shake
+@swap sandcastle sandcastle_broken
+@emotion shelly hurt
+SHELLY (hurt, shrink): Oh, b-a-a-ah-bother. My castle...
+CODY (happy, headshake): Oops. Whatever! It's just sand. Build another one!
+@emotion benny angry
+BENNY (angry, point): Cody! You squashed it! Say sorry!
+CODY (angry, shout, look=benny): Get out of my way, Benny!
+@emote cody anger
+BENNY (angry, shout): No, YOU get out of MY way! You always wreck everything!
+@emote benny anger
+@fx screen_shake
+CODY (angry, shout): Well, YOU always whine about everything!
+@music tension
+SHELLY (worried, tremble): Please... stop shouting...
+NARRATOR: Uh-oh. Do you see it? Every harsh word is like a stick thrown on a fire. The anger keeps getting BIGGER.
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: Benny shouted back. If you were Cody, what would you say?
+A: "Sorry, Benny. I was too rough."
+B: Shout even louder, so I win
+C: Say nothing and stomp off
+NARRATOR: Cody's face is hot and his leaves are prickly. What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: When we're angry, gentle words feel SO hard to find. Let's see what Cody chooses.
+
+# ---------------------------------------------------------------- ACT 2 — the fall (cold open caught up)
+=== STORY | setting=pond | time=day | music=tension | chapter="Cheep!"
+@cast shelly 0.3 sad
+@cast benny 0.48 angry
+@cast cody 0.64 angry facing=right
+@prop sandcastle_broken 0.4
+@prop nest 0.84 y=high
+CODY (angry, shout): Fine! I don't need ANY of you! Hmph!
+@move cody 0.78
+@action cody shake
+@sfx crack
+@fx leaves_fall
+NARRATOR: Cody gave the little willow a big, angry shove. And way up in the branches...
+@unprop nest
+@sfx rustle
+@prop nest 0.62
+@pause 0.8
+@emotion shelly surprised
+SHELLY (surprised, exclaim): The nest! It fell!
+@sfx birds
+NARRATOR: The nest landed softly in the clover. But a tiny baby bird tumbled out beside it.
+@emotion cody scared
+CODY (scared, shot=close): Oh no. Oh no, no, no. Did I do that?
+NARRATOR: Don't worry. The baby bird isn't hurt. But it's very small, and very scared.
+@emotion cody worried
+@face cody left
+CODY (worried, fast): I'll save it! I'll grab it, super fast, super strong!
+@move cody 0.68
+SHELLY (scared, shout, shot=close): CODY, STOP!
+@music none
+@action cody tremble
+@pause 1
+CODY (scared, whisper): I'm frozen. I'm a frozen carrot. Am I allowed to breathe?
+SHELLY (happy, nod): Yes, Cody. You can breathe.
+@music warm
+SHELLY (loving, slow): Big, fast hands can squeeze too hard. Baby birds need slow and soft. Like holding a soap bubble.
+SHELLY (determined, look=benny): Benny, please run and get Grandpa Bo. A grown-up will know what to do.
+BENNY (angry, look=cody): I'm still mad at you, Cody.
+@emotion benny determined
+BENNY (determined): But that baby bird needs help. I'm going!
+@run benny 0.95
+@exit benny to=right
+
+# ---------------------------------------------------------------- PREDICT QUESTION (ties to the Big Question)
+=== QUESTION | kind=predict | seconds=5
+Q: Cody is the strongest carrot in the valley. Can he be gentle enough to help?
+A: Yes, if he goes slow and soft
+B: No. Strong hands can't be gentle
+C: No. He should give up and walk away
+NARRATOR: Cody's hands are SO strong and SO fast. What do YOU think?
+@countdown
+NARRATOR: Keep your answer ready. Here comes Grandpa Bo!
+
+# ---------------------------------------------------------------- ACT 3 — gentle hands (mentor)
+=== STORY | setting=pond | time=day | music=warm | chapter="Strong and Gentle"
+@cast shelly 0.3 worried
+@cast cody 0.5 worried
+@prop sandcastle_broken 0.12
+@prop nest 0.62
+@enter bo 0.78 from=right happy
+@enter benny 0.92 from=right tired
+BENNY (tired, sweat): I ran... so fast... my peel is sweating!
+BO (happy, slow): Hmm-hmm. Thank you, Benny. Now, everyone, still and quiet. A little bird needs big gentleness.
+BO (thinking, point): See? Its mama is watching from that branch. Once it's back in its nest, she'll take care of it.
+CODY (guilty, shot=close): Grandpa Bo, it's my fault. I shoved the tree. And I'm too rough to help.
+BO (loving, look=cody): You did a rough thing, Cody. That's not who you are. Your strength is a gift from God. It just needs to learn gentle.
+BO (happy, look=shelly): Shelly, show him how.
+SHELLY (loving, look=cody): Cup your hands, like a little nest. Slow. Soft. And breathe.
+NARRATOR: Let's try it too! Cup your hands, like a nest. Slow... and soft.
+@pause 2
+@music wonder
+@move cody 0.58
+@action cody lean
+NARRATOR (slow, whisper): Slowly... softly... Cody scooped up the tiny bird... and set it in its nest.
+@sfx sparkle
+@fx sparkles cody
+CODY (surprised, whisper, shot=close): I did it. Gently!
+BO (happy, nod): Now, up she goes.
+@move bo 0.74
+@unprop nest
+@prop nest 0.84 y=high
+@sfx birds
+@fx hearts
+NARRATOR: Grandpa Bo lifted the nest back onto its branch with his big, strong horns. The gentlest lift you ever saw!
+ALL (joyful, whisper): Yaaay!
+@emotion cody sad
+CODY (sad, look=benny): The bird is okay. But Benny's still mad. And Shelly's castle is squashed.
+BO (loving, look=cody): Hmm-hmm. Gentle hands are only half of it. Come and sit, all of you.
+BO (happy): Let me tell you a story from the Good Book. About the strongest One of all... and some very little children.
+
+# ---------------------------------------------------------------- BIBLE STORY (Mark 10:13-16)
+=== PARABLE | title="Jesus and the Little Children" | ref="Mark 10:13-16" | mood=day
+@scene village
+@puppet jesus jesus 0.78 facing=left
+@pact jesus sit
+@puppet d1 man 0.52 facing=left
+@puppet d2 man 0.6 facing=left
+BO (loving): One day, Jesus was teaching in a village, and crowds came to hear Him.
+@puppet mom woman 0.04 facing=right
+@puppet boy boy 0.1 facing=right
+@puppet girl girl 0.16 facing=right
+@pmove mom 0.22
+@pmove boy 0.3
+@pmove girl 0.36
+NARRATOR: Some parents brought their little children, so Jesus could touch them and bless them.
+@pmove d1 0.44
+@pact d1 raise
+@pact d2 point
+BO (thinking): But Jesus' helpers scolded the parents, and tried to send the children away.
+@pact boy cower
+@pact girl cower
+@pmove mom 0.16 speed=slow
+SHELLY (sad, whisper): Oh no. Those little children must feel so small.
+NARRATOR: What do YOU think Jesus will do?
+@pact jesus stand
+@pfx glow jesus
+@pface d1 right
+@pface d2 right
+BO (surprised): When Jesus saw it, He was not pleased with His helpers. He said, "Allow the little children to come to me! Don't forbid them, for God's Kingdom belongs to such as these."
+BO (thinking): And He said that everyone, even grown-ups, must welcome God's Kingdom like a little child.
+@pmove boy 0.7 speed=run
+@pmove girl 0.66
+@pact jesus hug
+@pfx hearts
+BO (loving, slow): Then He took the children in His arms, laid His hands on them, and blessed them.
+@pact boy jump
+@pmove mom 0.5
+NARRATOR: No child was too little, or too wiggly, for Jesus. The strongest One of all, who calmed a storm with a word, was gentle with little children.
+CODY (thinking, whisper): Jesus was strong AND gentle. His helpers used shooing words. Jesus used welcoming words.
+BO (loving): Hmm-hmm. That's gentleness, Cody. Not weak. Strength, held gently, for someone smaller.
+CODY (determined, whisper): Then I want gentle hands. And gentle words too.
+
+# ---------------------------------------------------------------- RESOLUTION — a gentle answer (peak)
+=== STORY | setting=pond | time=sunset | music=warm | chapter="A Gentle Answer"
+@cast benny 0.66 angry facing=left
+@cast shelly 0.84 sad facing=left
+@prop sandcastle_broken 0.5
+@prop nest 0.86 y=high
+@sfx birds
+@enter cody 0.26 from=left determined
+NARRATOR: Gentle hands are one thing. But gentle WORDS, when someone is still cross with you? That's the hardest part.
+CODY (loving, whisper, look=camera): Dear God, my words still feel prickly. Please help me be gentle, like Jesus.
+BENNY (angry, look=cody): What do YOU want?
+@emote benny anger
+@pause 0.8
+NARRATOR (whisper): Ooh. A harsh word. Will Cody throw another stick on the fire?
+@action cody sigh
+@pause 0.8
+CODY (loving, slow, look=benny, shot=close): Benny, I'm sorry I said "Get out of my way." I was too rough. You matter more than winning.
+@pause 1
+@emotion benny surprised
+BENNY (surprised): You're... not shouting.
+@emotion benny loving
+BENNY (shy, look=cody): I'm sorry I shouted back. And I'm sorry I said you always wreck everything.
+@fx hearts
+@sfx chime
+NARRATOR: Did you see that? A gentle answer, and the anger melted, like butter in the sun!
+CODY (loving, look=shelly): Shelly, I'm sorry I squashed Castle Fluffington and said "It's just sand." It mattered to you.
+SHELLY (loving, nod): I forgive you, Cody.
+CODY (happy, idea): Let's build it again, together! I'll be the gentlest builder in the valley.
+@move cody 0.42
+@move benny 0.58
+@fx timelapse
+@swap sandcastle_broken sandcastle
+@sfx tada
+NARRATOR: Scoop. Pat. Shape. And last of all, Cody placed the tiny flag on top... ever so gently.
+BENNY (joyful, cheer): Castle Fluffington is BACK! And even fluffier!
+CODY (proud, look=camera): Strongest carrot in the valley... AND the gentlest. Root-tastic!
+ALL (joyful, look=camera): Gentle hands, gentle words!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="Proverbs 15:1"
+TEXT: A gentle answer turns away wrath, but a harsh word stirs up anger.
+BO (loving): Today's treasure from God's Word is just what Cody discovered. "Wrath" is a big word for big, hot anger.
+
+# ---------------------------------------------------------------- DIAGRAM (dual coding: cause -> effect)
+=== DIAGRAM | kind=path | title="Two Ways to Answer"
+STEP: left | A harsh word | anger
+STEP: l1 | Anger grows bigger | storm
+STEP: l2 | Friends get hurt | tear
+STEP: right | A gentle answer | heart
+STEP: r1 | Anger melts away | sun
+STEP: r2 | Friends again! | smile
+NARRATOR: When someone is cross with us, the road splits in two.
+@reveal left
+NARRATOR: Down this path... a harsh word. "Get out of my way!"
+@reveal l1
+BENNY (embarrassed): Then I shouted back. And the anger got bigger and BIGGER.
+@reveal l2
+SHELLY (sad): And everyone got hurt. Even my castle. Even the baby bird.
+@reveal right
+NARRATOR: But down THIS path... a gentle answer. "I'm sorry. I was too rough."
+@reveal r1
+CODY (happy): And Benny's anger melted, like butter in the sun!
+@reveal r2
+ALL (joyful): Friends again!
+BO (loving): Hmm-hmm. A harsh word stirs up anger. A gentle answer turns it away.
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=sunset | music=wonder
+@cast shelly 0.16 happy
+@cast cody 0.32 happy
+@cast bo 0.5 happy
+@cast benny 0.68 happy
+@cast gigi 0.84 happy
+@give bible bo
+NARRATOR: Remember the question in your pocket? Is gentle the same as weak?
+BO (loving, look=camera, shot=close): Hmm-hmm. Never! A mighty horse that learns to listen keeps all its strength. Gentleness is strength under control.
+GIGI (surprised, exclaim): Leaping lettuce! So being gentle is actually STRONG!
+BO (proud, point): Hmm-hmm. Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The eighth Spirit Fruit is glowing! Soft pink, like a baby bird's fluffy feathers.
+ALL (joyful, cheer): Wooooow!
+CODY (loving, look=camera): Gentle hands, gentle words!
+BO (happy, look=camera): The Fruit of Gentleness. Eight fruits glow... just one to go!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What did Cody say that made the anger grow?
+A: "Get out of my way!"
+B: "I'm sorry. I was too rough."
+C: "Let's build it together."
+ANSWER: A
+WHY: Harsh words are like sticks on a fire. They make anger grow bigger.
+Q: In the Bible story, what did Jesus do when the children came?
+A: Sent them away
+B: Welcomed them and blessed them
+C: Told them to come back tomorrow
+ANSWER: B
+WHY: Jesus, the strongest One of all, was gentle with little children. Every child is welcome with Him.
+Q: How did Shelly teach Cody to hold the baby bird?
+A: Fast and strong
+B: With just one finger
+C: Slow and soft, hands cupped like a nest
+ANSWER: C
+WHY: Gentle hands go slow and soft. That's strength under control!
+
+=== PRAYER
+CODY (loving): Dear God, thank you for making me strong.
+CODY (loving): Please help me use gentle hands and gentle words, like Jesus.
+SHELLY (loving): And please take care of the little baby bird tonight.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When someone says something harsh to me, I will take one slow breath and give a gentle answer.
+NARRATOR: Your Gentleness Mission! When someone is grumpy with you this week, take one slow breath. Then answer softly, like Cody did. Watch the anger melt!
+
+=== GROWNUPS
+POINT: Children borrow our calm. A low, gentle voice from a grown-up helps a child's big feelings settle.
+POINT: Practise "gentle hands" with something fragile: a soap bubble, a flower, a pet. Name it: "Strong AND gentle."
+POINT: After a harsh moment, coach the repair, not just the stop: "What gentle words could you try?"
+TALK: When is it hardest for you to use a gentle voice?
+TALK: Who has been gentle with you lately? How did it feel?
+HOST: Welcome to the Grown-Ups' Corner. Gentleness isn't weakness. It's strength under control, and children learn it best by feeling it from us, especially when they're upset.
+HOST: Spot a gentle moment this week? Share your child's fruit moment with other parents. It encourages us all.
+
+# ---------------------------------------------------------------- OPEN LOOP -> EP 9
+=== TEASER | setting=fair | time=day | music=mystery
+@cast ruby 0.36 excited
+@cast brij 0.72 happy
+@prop painting 0.5
+@prop paint_pot 0.72
+NARRATOR: Next time on Virtue Valley... the Valley Art Show! And Ruby has painted her best painting EVER.
+RUBY (proud, point): Look at it! Blue ribbon, here I come. Core-rect!
+@give paint_pot brij
+BRIJ (happy, look=ruby): I'll carry the paint water. Careful, careful... measure twice, walk once!
+@move brij 0.5
+@sfx slide
+@sfx crash
+@fx splash
+@swap painting painting_ruined
+@pause 0.8
+@emotion ruby angry
+RUBY (angry, shout, look=camera, shot=close): BRIJ!
+NARRATOR: Uh-oh. Ruby is SO angry. What will she do? Find out in... The Spilled Paint!
+
+=== OUTRO

@@ -17,7 +17,10 @@ XFADE = 1.6
 
 AMBIENCE = {("meadow", "day"): "birds", ("virtue_tree", "day"): "birds", ("virtue_tree", "dawn"): "birds",
             ("garden", "day"): "birds", ("orchard", "day"): "birds", ("hilltop", "day"): "wind", ("river", None): "water",
-            ("pond", None): "water", ("bakery", None): "fire", ("cottage", None): "fire", ("forest", "day"): "birds"}
+            ("pond", None): "water", ("bakery", None): "room", ("cottage", None): "room", ("forest", "day"): "birds"}
+
+
+AMB_LEVEL = {"room": 0.011, "night": 0.012}
 
 
 def _place(buf, x, t, gain=1.0):
@@ -144,7 +147,7 @@ def build_audio(plan, out_wav):
             _place(fxb, a, t, sfx.GAIN.get(name, 0.6))
         # fx-driven sounds
         for (t, d) in sp.events:
-            if d.name != "fx":
+            if d.name != "fx" or d.kw.get("quiet"):
                 continue
             nm = {"lightning": "thunder", "splash": "splash", "stone": "gulp", "stone_crumble": "sparkle", "confetti": "tada",
                   "sparkles": "sparkle", "hearts": "chime", "bloom": "magic", "spots": "pop", "screen_shake": None,
@@ -178,7 +181,7 @@ def build_audio(plan, out_wav):
         d = sp.end - sp.start
         a = sfx.ambience(kind, d)
         rms = np.sqrt(np.mean(a ** 2)) + 1e-9
-        a = a / rms * 0.018
+        a = a / rms * AMB_LEVEL.get(kind, 0.018)
         L = len(a)
         e = np.ones(L, np.float32)
         f = min(int(0.6 * SR), L // 2)
@@ -186,6 +189,11 @@ def build_audio(plan, out_wav):
         e[-f:] = np.linspace(1, 0, f)
         _place(amb, a * e, sp.start)
     mono = dlg + fxb + amb
+    if os.environ.get("VV_STEMS"):  # QA: dump stems for click / level analysis
+        d = os.environ["VV_STEMS"]
+        os.makedirs(d, exist_ok=True)
+        for nm, x in (("dlg", dlg), ("fx", fxb), ("amb", amb), ("mus", mus.mean(1))):
+            np.save(os.path.join(d, nm + ".npy"), x.astype(np.float32))
     mix = mus + mono[:, None]
     # gentle limiter
     pk = np.abs(mix).max()

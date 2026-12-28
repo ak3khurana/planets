@@ -57,6 +57,7 @@ class Pose:
     sx: float = 1.0
     sy: float = 1.0
     spots: bool = False
+    scarf: bool = True          # Gigi's red scarf (hidden while it is "lost")
     holding: str = None
     seed: int = 0
     tears: float = 0.0
@@ -334,11 +335,12 @@ class Gigi(Character):
         # head group
         c.save(); c.translate(0, -150 + pose.head_dy); c.rotate(pose.head_rot); c.translate(0, 150)
         # scarf
-        sc = skia.Path(); sc.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-44, -158, 46, -136), 11, 11))
-        c.drawPath(sc, fill(shader=lin(0, -158, 0, -136, ["#ff6b5e", "#d63b31"])))
-        tail = smooth_closed([(-30, -142), (-48, -112 + 4 * math.sin(pose.t * 4)), (-36, -108), (-20, -140)])
-        c.drawPath(tail, fill("#e2473c")); c.drawPath(tail, stroke(INK, 2.2, 0.7))
-        c.drawPath(sc, stroke(INK, 2.6, 0.8))
+        if pose.scarf:
+            sc = skia.Path(); sc.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-44, -158, 46, -136), 11, 11))
+            c.drawPath(sc, fill(shader=lin(0, -158, 0, -136, ["#ff6b5e", "#d63b31"])))
+            tail = smooth_closed([(-30, -142), (-48, -112 + 4 * math.sin(pose.t * 4)), (-36, -108), (-20, -140)])
+            c.drawPath(tail, fill("#e2473c")); c.drawPath(tail, stroke(INK, 2.2, 0.7))
+            c.drawPath(sc, stroke(INK, 2.6, 0.8))
         # horns
         for s in (-1, 1):
             h = skia.Path()

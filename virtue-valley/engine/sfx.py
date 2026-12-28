@@ -80,8 +80,18 @@ def make(name):
         return norm(gm([(0, 2, 84, 110), (0, 2, 91, 70)], 11, 120), 0.7)
     if name == "bell":
         return norm(gm([(0, 2.5, 72, 110)], 14, 120), 0.7)
-    if name == "tick":
-        return norm(gm([(0, 0.2, 76, 120)], 0, 120, drum=True), 0.55)
+    if name == "tick":  # a soft, round marimba "boop" (no clock clicks)
+        return norm(gm([(0, 0.6, 79, 78)], 12, 120), 0.45)
+    if name.startswith("count"):  # countdown: one gentle rising note per second
+        k = int(name[5:])
+        p = [67, 69, 72, 74, 76, 79, 81, 84, 86, 88][min(k, 9)]
+        a = gm([(0, 0.8, p, 84)], 12, 120)
+        b = gm([(0, 0.8, p + 12, 52)], 8, 120)
+        m = max(len(a), len(b))
+        a = np.pad(a, (0, m - len(a))) + 0.5 * np.pad(b, (0, m - len(b)))
+        return norm(a, 0.42)
+    if name == "clap":  # soft hand clap for "say it with me" beats
+        return norm(gm([(0, 0.2, 39, 72)], 0, 120, drum=True), 0.4)
     if name == "knock":
         a = gm([(0, 0.2, 77, 127), (0.45, 0.2, 77, 120)], 0, 120, drum=True)
         return norm(a, 0.8)
@@ -213,19 +223,23 @@ def make(name):
     if name == "rustle":
         d = 1.0
         t = _t(d)
-        x = hp_fast(noise(d), 1500) * (0.4 + 0.6 * (np.sin(2 * np.pi * 9 * t) > 0.3)) * np.sin(np.pi * t / d)
+        x = hp_fast(noise(d), 1500) * (0.55 + 0.45 * np.sin(2 * np.pi * 9 * t) ** 2) * np.sin(np.pi * t / d)
         return norm(lp_fast(x, 7000), 0.4)
     raise ValueError(name)
 
 
 ALL = ("crash crack pop whoosh ding sparkle chime tick bell thunder splash boing knock magic "
-       "drumroll applause birds wind heartbeat snore slide page gulp tada rustle").split()
+       "drumroll applause birds wind heartbeat snore slide page gulp tada rustle clap").split() + \
+    [f"count{k}" for k in range(10)]
 
-GAIN = {"heartbeat": 0.9, "tick": 0.55, "crash": 0.75, "thunder": 0.8, "birds": 0.35, "wind": 0.4, "applause": 0.5,
+GAIN = {"heartbeat": 0.9, "tick": 0.5, "clap": 0.45,
+        **{f"count{k}": 0.5 for k in range(10)}, "crash": 0.75, "thunder": 0.8, "birds": 0.35, "wind": 0.4, "applause": 0.5,
         "snore": 0.45, "whoosh": 0.5, "sparkle": 0.45, "magic": 0.6, "chime": 0.55, "ding": 0.6, "tada": 0.65}
 
 
 def get(name):
+    if name not in ALL:
+        raise ValueError(name)
     os.makedirs(CACHE, exist_ok=True)
     p = os.path.join(CACHE, name + ".npy")
     if os.path.exists(p):
@@ -253,19 +267,27 @@ def ambience(kind, dur):
         return out
     if kind == "night":  # crickets
         out = np.zeros(n, np.float32)
+        def soft(x, th, w):  # smooth 0..1 gate with no hard edges (hard gates click)
+            u = np.clip((x - th) / w, 0, 1)
+            return u * u * (3 - 2 * u)
         car = np.sin(2 * np.pi * 4300 * t)
-        gate = (np.sin(2 * np.pi * 28 * t) > 0.2) * (np.sin(2 * np.pi * 0.9 * t) > -0.2)
-        out += (car * gate * 0.12).astype(np.float32)
+        gate = soft(np.sin(2 * np.pi * 28 * t), 0.2, 0.6) * soft(np.sin(2 * np.pi * 0.9 * t), -0.2, 0.5)
+        out += (car * gate * 0.07).astype(np.float32)
         car2 = np.sin(2 * np.pi * 3700 * t + 1)
-        gate2 = (np.sin(2 * np.pi * 24 * t + 2) > 0.3) * (np.sin(2 * np.pi * 0.7 * t + 1) > 0)
-        out += (car2 * gate2 * 0.08).astype(np.float32)
-        return lp_fast(out, 8000, 1)
-    if kind == "fire":
-        out = lp_fast(noise(dur), 900) * 0.15
-        r = np.random.default_rng(5)
-        for k in range(int(dur * 6)):
-            st = r.integers(0, max(1, n - 2000))
-            out[st:st + 300] += r.standard_normal(300) * np.exp(-np.arange(300) / 60) * r.uniform(0.1, 0.5)
+        gate2 = soft(np.sin(2 * np.pi * 24 * t + 2), 0.3, 0.55) * soft(np.sin(2 * np.pi * 0.7 * t + 1), 0.0, 0.5)
+        out += (car2 * gate2 * 0.05).astype(np.float32)
+        return lp_fast(out, 6000, 1)
+    if kind in ("room", "fire"):  # warm indoor room tone + birds far outside the window (no crackle clicks)
+        out = lp_fast(noise(dur), 220, 3) * 0.6 * (0.85 + 0.15 * np.sin(2 * np.pi * 0.07 * t))
+        b = get("birds")
+        r = np.random.default_rng(11)
+        k = r.uniform(1, 4)
+        base = np.sqrt(np.mean(out ** 2)) + 1e-9
+        while k < dur:
+            st = int(k * SR)
+            seg = lp_fast(b, 2500, 1) * r.uniform(0.25, 0.4) * base * 12
+            out[st:st + len(seg)] += seg[: n - st]
+            k += r.uniform(6, 12)
         return out
     if kind == "water":
         x = lp_fast(noise(dur), 1500, 2)

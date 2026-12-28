@@ -1,0 +1,446 @@
+SERIES: 2
+EPISODE: 1
+VIRTUE: Love
+TITLE: The Muddy Hollow Race
+MANTRA: Love stops to help!
+LOGLINE: When Grandpa Bo invites the friends to race to the brand-new Spirit Vine, Benny tumbles into Muddy Hollow, and the only one who stops to help is Brij, the very friend Benny teased that morning.
+THUMB_TEXT: WHO WILL STOP?
+THUMB_CHAR: benny
+THUMB_EMOTION: hurt
+THUMB_PROP: mud
+THUMB_SETTING: forest
+
+# ---------------------------------------------------------------- HOOK (open loops: who will stop? what has a muddy banana to do with the first Spirit Fruit?)
+=== COLD_OPEN | setting=forest | time=day | music=tension
+@cast benny 0.55 hurt facing=left
+@prop mud 0.55
+@sfx splash
+@fx screen_shake
+NARRATOR (slow): This is Benny. Stuck in the gloopiest, gloppiest mud in the whole valley.
+BENNY (hurt, shake, sweat): Ow, ow, OW! My ankle! I can't get up!
+@enter ruby 0.22 from=left determined
+RUBY (determined, fast, look=benny): Sorry, Benny! No time! I'm WINNING!
+@run ruby 0.9
+@exit ruby to=right
+@sfx whoosh
+@enter cody 0.22 from=left worried
+CODY (worried, fast, look=benny): Uh... someone else will help you, Benny!
+@run cody 0.9
+@exit cody to=right
+@sfx whoosh
+BENNY (sad, tear, shot=close): They ran right past me.
+@pause 0.8
+@sfx rustle
+NARRATOR (whisper): Then someone else came. The one friend Benny had laughed at that morning.
+BENNY (embarrassed, look=camera, shot=close): Oh no. Not... HIM.
+NARRATOR: Who will stop for Benny? And what does a muddy banana have to do with the first Spirit Fruit?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- PREMIERE: THE SPIRIT VINE + BIG QUESTION (Spirit Fruits 0/9)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast bo 0.55 happy
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome to the top of the valley.
+BO (joyful, point): Last night the Golden Blossom bloomed. This morning, I planted a grapevine!
+@give bible bo
+BO (thinking): Let me read from my Good Book... if I can find my spectacles.
+@pause 0.6
+@action bo nod
+BO (surprised, look=camera): Ah! On my head again. Sneaky spectacles!
+@sfx page
+BO (loving, slow): The Good Book says, "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control."
+BO (loving, look=camera): Nine fruits! We can't glue them on. God's Holy Spirit grows them inside us, when we stay close to Him. Roots first, then fruits!
+NARRATOR: This is the Spirit Vine! When a friend lives a Spirit Fruit, a fruit glows here. Zero so far!
+BO (happy, look=camera): The glow is a picture, little ones: God's way of showing what He is growing in a heart.
+BO (thinking, look=camera, shot=close): The first fruit is Love. My question: is love just a warm, fuzzy feeling? Or something more? Keep it in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the race and the sting
+=== STORY | setting=meadow | time=day | music=playful | chapter="Slow and Careful"
+@cast brij 0.16 thinking facing=right
+@cast benny 0.38 happy
+@cast ruby 0.6 excited
+@cast cody 0.82 excited facing=left
+@give invitation ruby
+@sfx birds
+RUBY (excited, look=camera): Grandpa Bo's invitation! "First to the Spirit Vine hangs the very first lantern!"
+CODY (excited, bounce): The FIRST lantern? That's mine! Root-tastic!
+RUBY (proud, look=cody): Excuse me. Fastest thinker beats fastest feet. Core-rect!
+NARRATOR: And Brij? Brij was measuring the starting line. With a ruler.
+@action brij lean
+BRIJ (thinking, slow): Forty-one... forty-two... Measure twice, cut once!
+BENNY (joyful, wiggle, point): Ha! Slow and careful Brij! At that speed, you'll get there next Tuesday!
+@sfx boing
+CODY (joyful, look=brij): Next Tuesday! Ha!
+RUBY (joyful, look=brij): Maybe Wednesday!
+@emotion brij hurt
+@emote brij tear
+@pause 1
+BRIJ (hurt, whisper): Careful is not the same as slow.
+NARRATOR: Did you see Brij's face? Teasing words sting. Remember that face.
+RUBY (thinking, look=benny): "P.S. Muddy Hollow is VERY slippery. P.P.S. Benny, no snacking during the race!"
+@emote benny exclaim
+BENNY (embarrassed, look=camera): How does he always KNOW? That's bananas!
+@sfx gulp
+@sfx bell
+NARRATOR: Ding, ding! That's Shelly's bell, at the top of the valley. Ready... set...
+ALL (excited, shout): GO!
+@sfx whoosh
+@exit cody to=right
+@exit ruby to=right
+@exit benny to=right
+BRIJ (determined, nod): Steady feet. Careful eyes.
+@exit brij to=right
+
+# ---------------------------------------------------------------- ACT 2 — the fall
+=== STORY | setting=forest | time=day | music=playful | chapter="Muddy Hollow"
+@cast benny 0.16 excited facing=right
+@prop mud 0.55
+@sfx birds
+NARRATOR: Into the Whispering Woods they raced. And Benny had an idea.
+BENNY (excited, idea, look=camera): A shortcut! Bananas were MADE for sliding! Wheeeee!
+@move benny 0.55
+@sfx slide
+@sfx splash
+@fx splash
+@fx screen_shake
+@music tension
+BENNY (hurt, shake, shot=close): OW! My ankle! Ow, ow, OW!
+NARRATOR: Muddy Hollow. VERY slippery, remember?
+BENNY (hurt, sweat): I can't stand up. Somebody? Anybody?
+@sfx whoosh
+NARRATOR: Footsteps! It's Ruby, in the lead!
+@enter ruby 0.2 from=left determined
+RUBY (determined, fast): First place, here I... Benny?!
+@emotion ruby surprised
+@pause 0.6
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: You're winning a race, and a friend falls. What would YOU do?
+A: Stop and help, even if I lose
+B: Win first, then send help back
+C: Shout "Someone's coming!" and run on
+NARRATOR: The finish is SO close. But Benny is hurt. What would YOU do? Say A, B, or C!
+@countdown
+NARRATOR: It's harder when you're winning, isn't it? Let's see what Ruby does.
+
+# ---------------------------------------------------------------- ACT 3 — the ones who walked past
+=== STORY | setting=forest | time=day | music=tension | chapter="Someone Else Will Help"
+@cast ruby 0.24 surprised facing=right
+@cast benny 0.55 hurt facing=left
+@prop mud 0.55
+BENNY (hurt, look=ruby): Ruby! I twisted my ankle. Please help!
+RUBY (worried, look=camera): But if I stop now, Cody will catch up!
+@pause 0.8
+RUBY (determined, fast, look=benny): Sorry, Benny! No time! I'm WINNING!
+@run ruby 0.9
+@exit ruby to=right
+@sfx whoosh
+@enter cody 0.2 from=left excited
+CODY (excited, shout): Root-tastic! I'm catching up!
+@emotion cody worried
+CODY (worried, look=benny): Whoa. Benny? Are you stuck?
+BENNY (hurt, nod): Stuck AND sore. Please, Cody!
+@emote cody dots
+CODY (worried, look=camera): Um... I'm not good with ankles. And Brij is back there somewhere.
+CODY (worried, fast, look=benny): Uh... someone else will help you, Benny!
+@run cody 0.9
+@exit cody to=right
+@sfx whoosh
+@music sad
+BENNY (sad, tear, shot=close): They ran right past me.
+NARRATOR: Have YOU ever thought, "Someone else will help"? But if EVERYONE thinks that... who helps?
+@pause 1.2
+@sfx rustle
+NARRATOR (whisper): Then someone came down the path. Slowly. Carefully.
+@enter brij 0.16 from=left thinking
+@emotion benny embarrassed
+BENNY (embarrassed, look=camera, shot=close): Oh no. Not... HIM. I laughed at Brij this morning.
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: Will Brij help Benny, the friend who teased him?
+A: Yes, he'll stop and help
+B: No, he'll walk past like the others
+C: He'll say, "Ha! Now who's slow?"
+NARRATOR: Benny laughed at Brij. Now Benny needs him. What do YOU think Brij will do?
+@countdown
+NARRATOR: Let's find out!
+
+# ---------------------------------------------------------------- ACT 4 — the one who stopped
+=== STORY | setting=forest | time=day | music=warm | chapter="A Ruler, a Scarf and a Friend"
+@cast brij 0.26 thinking facing=right
+@cast benny 0.55 embarrassed facing=left
+@prop mud 0.55
+@emote brij exclaim
+BRIJ (surprised, look=benny): Benny! You are hurt!
+@run brij 0.42
+BENNY (embarrassed, shrink): Why are you stopping? I called you slow!
+BRIJ (determined, look=benny): The race can wait. You are hurt. That is reason enough.
+NARRATOR (whisper): The friend Benny teased... was the friend who stopped.
+BRIJ (thinking): Lean on me. One... two... three... UP!
+@sfx slide
+@move benny 0.6
+@sfx pop
+BRIJ (thinking, slow): A hurt ankle must stay still. My ruler on this side...
+@give scarf brij
+BRIJ (thinking, slow): ...and my scarf to hold it. Not too tight.
+@action brij lean
+@sfx rustle
+@unprop scarf
+BENNY (surprised): Hey! That feels better!
+BENNY (embarrassed, look=brij): Aren't you going to say it? "Now who's slow?"
+BRIJ (happy, look=benny): No. Today, slow and careful is exactly what your ankle needs.
+@emote benny heart
+BENNY (sad): But we'll come last.
+BRIJ (loving, look=benny, shot=close): Then we will come last together.
+BRIJ (determined): Grandpa Bo will know what to do. Hop, lean!
+@move brij 0.78
+@move benny 0.86
+@exit brij to=right
+@exit benny to=right
+
+# ---------------------------------------------------------------- ACT 5 — MENTOR: hollow at the top
+=== STORY | setting=vine_arbor | time=day | music=playful | chapter="Hollow at the Top"
+@cast cody 0.22 tired
+@cast ruby 0.38 proud
+@cast bo 0.56 happy
+@cast gigi 0.72 excited
+@cast shelly 0.86 happy
+@give lantern ruby
+@sfx birds
+GIGI (excited, jump): Leaping lettuce! Ruby won! First to the Spirit Vine!
+RUBY (neutral, look=camera): First place. Core-rect... I guess.
+@emote ruby dots
+CODY (tired, sweat): Second... place... root... tastic.
+@sfx boing
+BO (happy, look=ruby): Hmm-hmm. Well run, Ruby! But where are Benny and Brij?
+@emotion ruby guilty
+@emotion cody guilty
+@music tension
+@pause 1
+SHELLY (thinking, look=ruby): I noticed something... Ruby, you haven't smiled since you got here.
+RUBY (guilty, whisper): Benny fell in Muddy Hollow. I... kept running.
+CODY (guilty, look=bo): Me too. I thought someone else would help.
+@sfx rustle
+@enter brij 0.08 from=left tired
+@enter benny 0.15 from=left hurt
+@action benny hop
+NARRATOR: And there they were. Hop, lean. Hop, lean.
+BENNY (happy, tired): Brij stopped for me. He splinted my ankle with his ruler!
+BO (loving, look=benny): Just a twist. A few days' rest, and you'll be hopping again.
+@music sad
+@emotion ruby sad
+RUBY (sad, look=camera, shot=close): I won. I'm holding the lantern. So why do I feel so... hollow?
+@give bible bo
+BO (loving): Come and sit, everyone. Let me tell you a story from the Good Book.
+@sfx page
+
+# ---------------------------------------------------------------- PARABLE — The Good Samaritan
+=== PARABLE | title="The Good Samaritan" | ref="Luke 10:30-37" | mood=day
+@music parable
+@scene road
+@puppet trav man 0.15 facing=right
+BO (thinking): Once, someone asked Jesus, "Who is my neighbour?" So Jesus told a story.
+@pmove trav 0.45
+BO (thinking): A man was walking down a lonely road, from Jerusalem to Jericho.
+@puppet rob1 man 0.88 facing=left
+@puppet rob2 man 0.96 facing=left
+@pmove rob1 0.56 speed=run
+@pmove rob2 0.62 speed=run
+@sfx whoosh
+BO (worried): Suddenly, robbers jumped out! They hurt him, took his things, and ran away.
+@pexit rob1 right
+@pexit rob2 right
+@pact trav lie
+SHELLY (worried, whisper): Oh no. He can't even get up!
+@puppet priest priest 0.05 facing=right y=back
+@pmove priest 0.4 speed=slow
+BO (thinking): Soon, a priest came by. He saw the hurt man...
+@pmove priest 0.95
+BO (sad): ...and he passed by on the other side.
+@pexit priest right
+@puppet helper man 0.05 facing=right y=back
+@pmove helper 0.4
+BO (sad): Then came a temple helper. He looked... and he passed by too.
+@pmove helper 0.95
+@pexit helper right
+@pause 0.8
+@puppet sam man 0.06 facing=right
+@puppet donk donkey 0.0 facing=right
+@pmove sam 0.32
+@pmove donk 0.2
+BO (thinking): Then a Samaritan came. Now, Samaritans and the hurt man's people were not friends at all.
+@pact sam kneel
+@pfx glow sam
+BO (loving): But when he saw the man, his heart filled with compassion. He poured oil and wine on his hurts, and bandaged them.
+@pact sam help
+@pact trav sit
+BO (loving): He set the man on his own donkey...
+@scene village mood=sunset
+@puppet donk donkey 0.2 facing=right
+@puppet trav man 0.28 facing=right
+@pact trav sit
+@puppet sam man 0.4 facing=right
+@puppet keeper man 0.84 facing=left
+@pmove sam 0.66
+BO (loving): ...brought him to an inn, and took care of him.
+@pact sam give
+BO (happy): Next day, he paid the innkeeper two silver coins. "Take care of him. If it costs more, I'll repay you."
+@pfx hearts
+BO (thinking, look=camera): Then Jesus asked, "Which of these three was a neighbour to the hurt man?"
+@pause 1.2
+NARRATOR: Which one? Say it out loud!
+@pause 1.5
+BO (loving): The answer came: "The one who showed mercy." And Jesus said, "Go and do likewise."
+@pfx glow sam
+BENNY (loving, whisper): Brij... you were MY good Samaritan.
+
+# ---------------------------------------------------------------- RESOLUTION — the repair and the first lantern
+=== STORY | setting=vine_arbor | time=day | music=warm | chapter="The First Lantern"
+@cast gigi 0.1 happy
+@cast cody 0.22 guilty
+@cast ruby 0.35 guilty
+@cast bo 0.5 loving
+@cast brij 0.64 happy
+@cast benny 0.76 happy
+@cast shelly 0.9 happy
+@give lantern ruby
+RUBY (guilty, look=camera, shot=close): I was like the priest. I saw Benny hurt and walked right past.
+CODY (guilty, sigh): And I was the temple helper. I looked... and I left.
+BO (loving, look=ruby): Hmm-hmm. A wrong turn is something you DID, not who you ARE. Love can turn around.
+RUBY (sad, look=benny): Benny, I'm sorry I ran past you. Winning wasn't worth it.
+CODY (embarrassed, look=benny): Me too, Benny. Next time, I'll be the someone.
+BENNY (happy, nod): I forgive you both.
+@emotion benny embarrassed
+BENNY (embarrassed, look=brij): And Brij, I'm sorry I teased you. You're not slow. You're careful. And careful saved me.
+BRIJ (happy, shy, look=benny): I forgive you, Benny. Measure twice... forgive once!
+@emote brij heart
+NARRATOR: Remember the question in your pocket? Listen...
+BO (loving, look=camera, shot=close): Real love is more than a feeling. Love chooses to help, even when it costs you something.
+BO (loving, look=camera): Jesus didn't walk past us. He came to help us, and gave His life for us.
+@emotion ruby determined
+RUBY (determined, look=brij): Brij, the first lantern should be hung by the one who stopped.
+@move ruby 0.56
+@give lantern brij
+BRIJ (surprised, look=ruby): Me? But I came last!
+BO (happy, look=camera): Hmm-hmm. In God's eyes, the last can be first.
+BRIJ (joyful, look=benny): Let's hang it together, Benny!
+@unprop lantern
+@prop lantern 0.58 y=high
+@sfx chime
+@fx hearts
+BENNY (joyful, hop): Hop-hop-hooray! Ow. Just ONE hop.
+@sfx boing
+ALL (joyful, cheer): Love stops to help!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="John 13:34"
+TEXT: A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another.
+BO (loving): Jesus said this the night before He gave His life for us.
+
+# ---------------------------------------------------------------- DIAGRAM — love is / love is not
+=== DIAGRAM | kind=chart | title="What Love Looks Like" | yes="Love is…" | no="Love is not…"
+STEP: is1 | Stopping to help | hands
+STEP: not1 | Not my problem! | frown
+STEP: is2 | Sharing what I have | gift
+STEP: not2 | Winning at any cost | storm
+STEP: is3 | Kind to someone who wasn't kind | heart
+STEP: not3 | Only loving those who love me | dots
+BO (happy): Hmm-hmm. Let's draw what love is, and what it isn't.
+@reveal is1
+BRIJ (happy): Love is stopping to help, even in a hurry.
+@reveal not1
+CODY (embarrassed): Love is not "Not my problem," or "Someone else will help."
+@reveal is2
+SHELLY (loving): Love shares, like Brij shared his ruler, his scarf and his time.
+@reveal not2
+RUBY (thinking): Love is not winning at any cost.
+@reveal is3
+BENNY (happy): Love is kind to someone who wasn't kind to you. Ask me how I know!
+@reveal not3
+BO (loving): And love isn't only for people who love us back. Jesus loved us first.
+
+# ---------------------------------------------------------------- REWARD — the first Spirit Fruit
+=== SEED | setting=vine_arbor | time=sunset | music=wonder
+@cast gigi 0.12 happy
+@cast cody 0.25 happy
+@cast ruby 0.38 happy
+@cast bo 0.52 happy
+@cast brij 0.65 happy
+@cast benny 0.77 happy
+@cast shelly 0.89 happy
+@prop lantern 0.58 y=high
+BO (happy): Hmm-hmm. Today, a careful brinjal stopped for a muddy banana.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The very first Spirit Fruit is glowing! Rose red, like a heart that stops to help.
+ALL (joyful, cheer): Wooooow!
+BENNY (joyful, look=brij): Rose red... like Brij's scarf! Which is still on my ankle.
+BRIJ (happy, look=benny): Keep it, Benny. It looks better on you.
+BO (loving, look=camera): The Fruit of Love. One fruit glows... eight more to grow!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: Who stopped to help Benny in Muddy Hollow?
+A: Ruby, who was winning
+B: Cody, who ran on
+C: Brij, the friend Benny teased
+ANSWER: C
+WHY: Brij chose love, even for someone who teased him.
+Q: In Jesus' story, who was a neighbour to the hurt man?
+A: The priest
+B: The Samaritan
+C: The temple helper
+ANSWER: B
+WHY: He showed mercy. Jesus said, "Go and do likewise."
+Q: What does real love do?
+A: Stops to help, even when it costs
+B: Says "Someone else will help"
+C: Wins first, helps later
+ANSWER: A
+WHY: Love stops to help, because Jesus loved us first.
+
+# ---------------------------------------------------------------- PRAYER
+=== PRAYER
+BRIJ (loving): Dear God, thank you for loving us first.
+BENNY (loving): Thank you for friends who stop for muddy bananas.
+RUBY (loving): Please help us stop and help, even when we're winning.
+CODY (loving): Help me be the someone.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When I see someone hurt or in need, I will stop, ask "Are you okay?", and help or get a grown-up.
+NARRATOR: Your Love Mission! Don't rush past someone who needs help. Stop, ask, "Are you okay?" Then help, or get a grown-up.
+
+=== GROWNUPS
+POINT: "Someone else will help" is the bystander effect. Teach the rule: "If I see it, I'm the someone."
+POINT: Call children helpers ("You're a helper!"). Identity words like this encourage more helping.
+POINT: Love flows from being loved. Tell your child often: God loved you first, and so do we.
+TALK: When is it hardest for you to stop and help someone?
+TALK: Who has been a good Samaritan to our family?
+HOST: Welcome to the Grown-Ups' Corner. Cody's "someone else will help" is called the bystander effect. Teach a simple rule: if I see it, I'm the someone.
+HOST: Watch for your child's fruit moments this week, and share them with other parents in the comments.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 2 (JOY)
+=== TEASER | setting=meadow | time=day | music=mystery
+@cast ruby 0.45 excited
+@give kite ruby
+NARRATOR: Next time on Virtue Valley... the Kite Festival!
+RUBY (excited, jump): Meet Sky Dancer, the finest kite in the valley! Core-rect!
+@sfx wind
+@fx leaves_fall
+@fx screen_shake
+NARRATOR (slow): But then... a terrible gust.
+@sfx crack
+@unprop kite
+@prop kite_broken 0.9 y=high
+RUBY (scared, shout, shot=close): Sky Dancer! NOOO!
+@emote ruby storm
+RUBY (angry, look=camera): This is the worst day EVER!
+NARRATOR: And something small and woolly goes missing! Can joy come back? Find out in... The Kite That Couldn't Fly!
+
+=== OUTRO

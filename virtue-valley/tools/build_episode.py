@@ -65,12 +65,17 @@ def write_srt(plan, path):
             f.write(f"{i}\n{fmt_srt(s)} --> {fmt_srt(e)}\n{line}\n\n")
 
 
-def chapters(plan):
-    ch = [(0.0, "A Big Problem!")]
+def chapters(plan, first="A Big Problem!"):
+    """YouTube chapters: every chapter must last at least 10 s. When one is too short,
+    merge it into the next (keep the later, more specific title)."""
+    ch = [(0.0, first)]
     for t, name in plan.chapters:
-        if t - ch[-1][0] < 10.5:
-            continue
-        ch.append((t, name))
+        if t - ch[-1][0] >= 10.2:
+            ch.append((t, name))
+        elif len(ch) > 1 and t - ch[-2][0] >= 10.2:
+            ch[-1] = (t, name)        # the previous chapter was too short: fold it into the one before
+    if plan.duration - ch[-1][0] < 10.2 and len(ch) > 1:
+        ch.pop()
     return ch
 
 

@@ -390,11 +390,13 @@ def build(setting, time="day", weather="clear", bridge="whole"):
         near.drawPath(poly([(1520, 645), (1650, 570), (1780, 645)]), fill("#6d4c34"))
         near.drawRect(skia.Rect.MakeLTRB(1620, 700, 1680, 790), fill("#5a3c22"))
         sx = 1300
+        near.save(); near.translate(1852, 790); near.scale(0.74, 0.74); near.translate(-sx, -800)   # tucked beside the shed
         near.drawLine(sx, 800, sx, 600, stroke("#7a5230", 10)); near.drawLine(sx - 70, 660, sx + 70, 660, stroke("#7a5230", 9))
         near.drawPath(rrect_path(sx - 46, 640, 92, 90, 18), fill("#4f7fbf"))
         near.drawCircle(sx, 610, 34, fill("#f3d9a4")); near.drawPath(poly([(sx - 60, 590), (sx + 60, 590), (sx, 540)]), fill("#c9a44a"))
         near.drawCircle(sx - 11, 606, 4, fill("#3a2a20")); near.drawCircle(sx + 11, 606, 4, fill("#3a2a20"))
         near.drawPath(smooth_open([(sx - 12, 620), (sx, 628), (sx + 12, 620)]), stroke("#3a2a20", 3))
+        near.restore()
         ground(near, gy - 60, "#a07a52", "#7d5a3a")
         for r in range(5):
             yy = gy - 40 + r * 48
@@ -406,7 +408,7 @@ def build(setting, time="day", weather="clear", bridge="whole"):
                     near.drawOval(ellipse(x + (j - 1) * 9, yy - 6 - j % 2 * 4, 9, 5), fill("#5cbf4a"))
         for x in (40, 1880):
             for j in range(3):
-                flower(near, x + j * 40 - 40, gy - 20, 2.4, "#ffd23f", center="#6b4a2a")
+                flower(near, x + j * 40 - 40, gy - 20, 1.7, ("#ff8fb8", "#ffffff", "#b98cff")[j], center="#ffe066")
         grass_tufts(fg, -200, 2100, H - 30, H + 100, 30, seed=22, s=1.6)
     elif setting == "river":
         far_valley(far, time, seed=30)
@@ -420,6 +422,10 @@ def build(setting, time="day", weather="clear", bridge="whole"):
             rnd = random.Random(i)
             x = rnd.uniform(-100, 2000)
             near.drawOval(ellipse(x, rnd.uniform(700, 780), rnd.uniform(20, 60), 3), fill("#ffffff", alpha=0.25))
+        for i, (stx, sty) in enumerate(((1130, 768), (1190, 742), (1252, 770), (1312, 744), (1372, 768))):   # stepping stones
+            near.drawOval(ellipse(stx, sty + 6, 30, 9), fill("#2a6f9e", alpha=0.6))
+            near.drawOval(ellipse(stx, sty, 28, 11), fill(shader=lin(0, sty - 11, 0, sty + 11, ["#c9ced8", "#8d95a6"])))
+            near.drawOval(ellipse(stx - 6, sty - 4, 12, 3), fill("#ffffff", alpha=0.35))
         draw_bridge(near, bridge)
         bank = skia.Path(); bank.moveTo(-PAD_X, 790); bank.cubicTo(500, 776, 1400, 800, W + PAD_X, 782); bank.lineTo(W + PAD_X, H + PAD_Y); bank.lineTo(-PAD_X, H + PAD_Y); bank.close()
         near.drawPath(bank, fill(shader=lin(0, 780, 0, H, ["#93d46e", "#5fae4a"])))

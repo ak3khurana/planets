@@ -102,6 +102,7 @@ NARRATOR: Gigi pulled the rope. The sack slid across Brij's half. Steady... stea
 @prop sack 0.5
 @music tension
 @sfx heartbeat
+@emotion gigi worried
 NARRATOR (whisper): Now, Gigi's half. Remember that one quick knot?
 @sfx crack
 @fx screen_shake
@@ -136,7 +137,7 @@ BRIJ (determined): Let us ask Grandpa Bo. I'll show you my notebook's secret.
 @enter benny 0.22 from=left tired
 @give notebook brij
 BO (thinking): Hmm-hmm. Come in! Now, where are my spectacles?
-RUBY (happy, point): On your head, Grandpa Bo!
+RUBY (happy, point): On your nose, Grandpa Bo!
 BO (happy): So they are. Little details! Gigi, why so soggy?
 GIGI (sad, sigh): Our bridge wobbled. All because of one little knot!
 BO (thinking, nod): Hmm-hmm. Long ago, a horseshoe lost one tiny nail.
@@ -158,7 +159,7 @@ BO (happy, nod): Me-tic-u-lous. It means careful with every little detail.
 NARRATOR: Can you say it? Me-tic-u-lous!
 @pause 1.5
 BO (loving): And careful isn't slow. The fastest bridge is the one you only build once.
-GIGI (determined, nod): Let me check it one more time. I'll be a quick AND careful goat!
+GIGI (determined, nod): "Let me check it one more time." I'll be a quick AND careful goat!
 
 # ---------------------------------------------------------------- ACT 4 — REBUILD
 === STORY | setting=river | bridge=wobbly | time=sunset | music=playful | chapter="Measure Twice, Cut Once"
@@ -211,7 +212,7 @@ GIGI (thinking): Let me check it one more time.
 @emote gigi exclaim
 @sfx ding
 GIGI (surprised, shot=close): Look! Underneath! A hidden crack, thin as a whisker!
-BRIJ (surprised): My goodness. I checked twice... and I missed it!
+BRIJ (surprised): Oh dear. I checked twice... and I missed it!
 BRIJ (loving, look=gigi): Your quick eyes found what my careful eyes did not.
 GIGI (shy): Me? The rushy goat?
 BRIJ (happy, headshake): No. The careful goat.
@@ -275,7 +276,7 @@ A: The wind blew too hard
 B: She rushed and skipped details
 C: The potatoes were too bouncy
 ANSWER: B
-WHY: Rushing skipped measuring and knot-testing. Small details hold big things up!
+WHY: Gigi rushed and skipped measuring and knot-testing. Small details hold big things up!
 Q: What does "meticulous" mean?
 A: Super speedy
 B: Careful with every little detail

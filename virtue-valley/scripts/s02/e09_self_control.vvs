@@ -1,0 +1,363 @@
+SERIES: 2
+EPISODE: 9
+VIRTUE: Self-Control
+TITLE: The Spilled Paint
+MANTRA: Stop, breathe, choose!
+LOGLINE: When Brij trips and splashes Ruby's best-ever painting on the morning of the Valley Art Show, a storm of anger whispers "Splash for splash!", and Ruby must learn from David in the cave that the strongest hands are the ones that can stop.
+THUMB_TEXT: SPLASH FOR SPLASH?
+THUMB_CHAR: ruby
+THUMB_EMOTION: angry
+THUMB_PROP: painting_ruined
+THUMB_SETTING: fair
+
+# ---------------------------------------------------------------- HOOK (open loops: will Ruby pour? will Benny lick? how did it start?)
+=== COLD_OPEN | setting=fair | time=day | music=tension
+@cast benny 0.2 sneaky facing=right
+@cast ruby 0.6 angry facing=right
+@prop cake 0.3 y=table
+@prop kite 0.78 y=table
+@give paint_pot ruby
+@sfx heartbeat
+NARRATOR (slow): This is Ruby. And that is Brij's prize invention: the Flutter-Wing kite.
+RUBY (angry, look=camera, shot=close): He ruined MY painting. So I'll ruin HIS kite. Splash for splash!
+@emote ruby storm
+NARRATOR: One tiny tip... and three weeks of Brij's work would be gone forever.
+@sfx heartbeat
+NARRATOR (whisper): And over at the cake table, another friend is in big trouble.
+BENNY (sneaky, whisper, shot=close): Just one teeny lick of frosting. Nobody would ever know...
+NARRATOR: Two friends. Two temptations. Will anyone STOP? And how did it all begin?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (Spirit Fruits 8/9)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast bo 0.5 happy
+@give bible bo
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+NARRATOR: Look! Eight Spirit Fruits are glowing!
+BO (loving, point): Love, joy, peace, patience, kindness, goodness, faithfulness and gentleness. Each one grown by God, from the inside.
+BO (thinking, look=camera): Today's fruit is Self-Control. Here's my question: who is stronger? Someone who can knock down a wall... or someone who can stop their own angry hands? Keep it in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the masterpiece and the splash
+=== STORY | setting=fair | time=day | music=playful | chapter="The Masterpiece"
+@cast gigi 0.16 happy
+@cast ruby 0.3 proud
+@cast clover 0.7 happy
+@prop painting 0.42
+@prop cake 0.6 y=table
+@prop kite 0.84 y=table
+@sfx birds
+NARRATOR: It's the Valley Art Show! And Ruby has painted her best picture ever.
+RUBY (proud, point): Ta-da! "Sunrise over the Spirit Vine." Three whole weeks of painting!
+GIGI (excited, bounce): Leaping lettuce! It's so bright, I need sunglasses!
+RUBY (proud, look=camera): First prize, here I come. Core-rect!
+@enter benny 0.56 from=right happy
+CLOVER (happy, point): Benny, dear, please guard my honey cake for the party at five.
+CLOVER (loving, look=benny): Nobody touches it. Not one lick. Not even you.
+BENNY (proud, nod): A cake guard? Mama Clover, I am a banana of STEEL.
+@exit clover to=right
+@face benny right
+@emote benny heart
+BENNY (loving, whisper): Hello, beautiful.
+@enter brij 0.74 from=right happy
+@give paint_pot brij
+BRIJ (happy, look=ruby): Ruby! I brought fresh water for your brushes. And look, my Flutter-Wing kite is finished!
+BRIJ (proud, point): Three weeks of measuring! Measure twice, cut once!
+NARRATOR: But Brij was looking back at his kite... and not at his feet.
+@move brij 0.46
+@sfx boing
+@sfx splash
+@fx splash
+@swap painting painting_ruined
+@drop paint_pot
+@fx screen_shake
+RUBY (surprised, exclaim, shot=close): MY PAINTING!
+@music tension
+BRIJ (scared, tremble): Oh no! Ruby, I tripped! It was an accident! I'm so sorry!
+RUBY (angry, shout, look=brij): You RUINED it! Three weeks of work, all drippy and grey!
+@emote ruby storm
+@sfx heartbeat
+NARRATOR: Uh-oh. Can you see the little storm cloud over Ruby? Anger can feel like a storm inside.
+@pause 0.8
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: Your best painting gets ruined by accident. What would YOU do?
+A: Ruin something of theirs, so it's fair
+B: Shout, "I'll never forgive you"
+C: Stop, breathe, and tell them how you feel
+NARRATOR: Ruby's heart is thundering. What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: When we're angry, the wrong choice can feel SO right. Let's see what Ruby does.
+
+# ---------------------------------------------------------------- ACT 2 — the revenge plan + Benny's cake battle
+=== STORY | setting=fair | time=day | music=tension | chapter="Splash for Splash"
+@cast gigi 0.16 worried
+@cast ruby 0.3 angry
+@cast brij 0.44 guilty
+@cast benny 0.56 happy
+@prop painting_ruined 0.4
+@prop paint_pot 0.48
+@prop cake 0.62 y=table
+@prop kite 0.84 y=table
+BRIJ (guilty, slow): Ruby, let me help. Maybe I can dab it dry...
+RUBY (angry, shout, look=brij): Don't touch it! Don't touch ANYTHING of mine!
+@emotion brij sad
+@exit brij to=left
+NARRATOR: Where is Brij going? Keep your eyes open...
+GIGI (worried, look=ruby): Ruby, it was an accident!
+RUBY (angry, point): Accident or not, he wrecked my painting. So I'll wreck his kite. Then it's fair!
+@enter cody 0.72 from=right happy
+CODY (worried, look=ruby): Whoa, Ruby. A gentle answer turns away...
+RUBY (angry, shout, look=cody): I don't WANT a gentle answer, Cody!
+CODY (surprised, look=camera): Yikes. That's one stormy apple.
+@music playful
+NARRATOR: Meanwhile, Benny had a battle of his own.
+BENNY (worried, look=gigi): Gigi. The cake is LOOKING at me.
+GIGI (surprised): Benny, cakes don't have eyes!
+BENNY (worried, tremble): This one does. Big, sticky, honey eyes.
+BENNY (determined): Benny's Plan Number One: don't look!
+@face benny left
+BENNY (worried, sweat): But I can still SMELL it! Plan Two: sit on my hands. Plan Three... sing!
+BENNY (happy, music): La la la, I am NOT thinking about cake, la la la...
+NARRATOR: Did you see? Benny looked away, kept his hands busy, and sang. Clever self-control tricks!
+@music tension
+@move ruby 0.48
+@give paint_pot ruby
+@move ruby 0.76
+@sfx heartbeat
+RUBY (sneaky, whisper, shot=close): Splash for splash. He deserves it.
+NARRATOR (whisper): Ruby lifted the pot, high over the Flutter-Wing kite...
+@pause 1.2
+@sfx knock
+@enter bo 0.6 from=left loving
+BO (loving, slow, look=ruby): Hmm-hmm. That's a very heavy pot for such a small apple.
+RUBY (angry, look=bo): Grandpa Bo, he ruined my painting! He deserves it!
+BO (loving): Hmm-hmm. Your hurt is real, little one. But before you pour, come to my Lantern Theatre. Let me tell you a story from the Good Book.
+@give bible bo
+RUBY (angry, sigh): Fine. But I'm bringing the pot.
+BENNY (determined, look=camera): And I'm bringing the cake. It is NOT leaving my sight!
+
+# ---------------------------------------------------------------- SHADOW-PUPPET BIBLE STORY
+=== PARABLE | title="David and King Saul in the Cave" | ref="1 Samuel 24" | mood=day
+@scene mountain mood=day
+@music parable
+@puppet saul king 0.3 facing=right
+@puppet sol1 soldier 0.18 facing=right
+@puppet sol2 soldier 0.08 facing=right
+BO (thinking): Long ago, King Saul grew jealous of young David, whom God had chosen as the next king.
+@pmove saul 0.62
+@pmove sol1 0.5
+@pmove sol2 0.4
+BO: So Saul took three thousand soldiers to hunt for David, on the Rocks of the Wild Goats.
+GIGI (surprised, whisper): Wild goats? Leaping lettuce, those are my cousins!
+BO (happy): Hmm-hmm. Very rocky cousins.
+@scene cave mood=night
+@puppet david man 0.72 facing=left y=back
+@puppet man1 man 0.82 facing=left y=back
+@puppet man2 man 0.9 facing=left y=back
+BO (whisper): Deep inside a dark cave, David and his men were hiding.
+@puppet saul king 0.1 facing=right
+@pmove saul 0.3 speed=slow
+NARRATOR (whisper): Then King Saul walked into that very cave. All alone.
+@pact man1 point
+BO (whisper): David's men whispered, "This is your chance! God has put your enemy into your hand!"
+CODY (excited, whisper): Go on, David! Get him back!
+BO (thinking): Hmm-hmm. Just what David's men said.
+@pmove david 0.4 speed=slow
+@pact david kneel
+NARRATOR (slow): David crept closer... and closer... and quietly cut off a corner of Saul's robe.
+@pmove david 0.7
+@pact david bow
+BO (loving): But even that made David's heart feel sorry. He said, "The LORD forbid that I should stretch out my hand against the king!"
+@pact david raise
+NARRATOR: So David held his men back. Nobody hurt the king.
+@pexit saul left
+@scene mountain mood=sunset
+@puppet saul king 0.25 facing=left
+@puppet david man 0.7 facing=left
+BO: As Saul walked away, David called, "My lord the king!"
+@pface saul right
+@pact david bow
+BO: David bowed low, holding up the corner of the robe. "I could have hurt you. But I would not."
+@pact david raise
+@pact saul shake
+NARRATOR: King Saul wept. "You are more righteous than I. You have done good to me, but I have done evil to you."
+BO (loving): Hmm-hmm. David was strong enough to fight. But he was even stronger. Strong enough to STOP.
+RUBY (thinking, whisper): David had his chance right in his hand... and he stopped. Mine is right here. In a pot.
+
+# ---------------------------------------------------------------- ACT 3 — the tool, and a prayer
+=== STORY | setting=fair | time=sunset | music=warm | chapter="Stop, Breathe, Choose"
+@cast ruby 0.4 thinking
+@cast bo 0.62 loving
+@prop kite 0.84 y=table
+@give paint_pot ruby
+RUBY (sad, look=bo): But Grandpa, I'm not strong like David. My anger is SO big. It's like thunder inside!
+BO (loving, nod): Hmm-hmm. You don't have to grow it alone, little one. God's Holy Spirit helps us say "no" to the wrong thing... and "yes" to the right thing.
+BO (happy, point): When anger comes, try three little seeds. First: STOP. Freeze like a statue.
+@emotion ruby determined
+RUBY (determined, whisper): Freezing... like an apple popsicle.
+@pause 1
+BO (happy): Second: BREATHE. Slowly, all the way to five.
+NARRATOR (slow): Let's breathe with Ruby. In... one... two... three... four... five.
+@pause 2.5
+BO (loving, shot=close): Third: CHOOSE. Ask, "What would please God?"
+RUBY (shy, whisper): Dear God, my anger is too big for me. Please help me choose.
+@fx glow ruby
+@sfx chime
+NARRATOR: Ruby stopped. Ruby breathed. Ruby prayed. And now... Ruby must choose.
+@move ruby 0.74
+@emotion ruby thinking
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=6
+Q: What will Ruby choose?
+A: Pour it anyway, because Brij deserves it
+B: Put the pot down, but never speak to Brij again
+C: Put the pot down and make peace with Brij
+NARRATOR: Ruby is by the kite, still holding the pot. What do YOU think she will choose?
+@countdown
+NARRATOR: Saying "no" to the wrong thing is a big step. But is it the whole step? Let's see.
+
+# ---------------------------------------------------------------- RESOLUTION — the repair (peak) + Benny's payoff
+=== STORY | setting=fair | time=sunset | music=tension | chapter="After the Storm"
+@cast brij 0.34 sad facing=left
+@cast ruby 0.74 thinking facing=right
+@prop painting_ruined 0.26
+@prop cake 0.6 y=table
+@prop kite 0.84 y=table
+@give paint_pot ruby
+NARRATOR (whisper): Ruby looked at the kite. She looked at the pot...
+@pause 0.8
+@drop paint_pot
+@sfx ding
+RUBY (determined, shot=close): No. That would NOT please God. And it wouldn't fix my painting, either.
+@face ruby left
+NARRATOR: Then she saw Brij, kneeling by her painting. So THAT's where he went!
+@move ruby 0.46
+RUBY (surprised, look=brij): Brij? What are you doing?
+@face brij right
+BRIJ (sad, look=ruby): Trying to fix your painting. I dabbed it seventeen times. I'm so sorry, Ruby.
+@music warm
+@pause 0.8
+RUBY (guilty, tear, shot=close): Brij... while you were trying to help me, I almost poured paint on your kite.
+BRIJ (hurt, surprised): On my Flutter-Wing?
+RUBY (guilty): But I stopped. God helped me stop. I'm sorry I shouted at you. And I forgive you for the splash.
+BRIJ (loving): I forgive you too, Ruby. Thank you for stopping.
+@action ruby hug
+@fx hearts ruby
+RUBY (thinking): Wait. Look at those grey drips. They look like... rain.
+BRIJ (excited, idea): Like a storm! And after every storm...
+RUBY (joyful, point): ...comes a rainbow! Quick, Brij, grab a brush!
+@give paintbrush ruby
+@fx sparkles
+@sfx sparkle
+@swap painting_ruined painting
+NARRATOR: Together they painted a brand-new picture. They called it... "After the Storm."
+BRIJ (proud): I measured the rainbow. Perfectly curved!
+@enter clover 0.6 from=right happy
+@enter benny 0.84 from=right proud
+CLOVER (happy, look=benny): Five o'clock! Benny... my cake. Not one lick?
+BENNY (proud): Not one! I sang eleven songs. My nose got VERY close, though.
+CLOVER (joyful): Moo-velous! The cake guard gets the very first slice.
+BENNY (loving, look=ruby): Can I share it? Ruby and Brij had a really stormy day.
+@sfx pop
+BENNY (joyful, wiggle): Mmm! Waiting made it even sweeter. That's bananas!
+NARRATOR: Ruby said "no" to getting even, and "yes" to forgiving. That's self-control!
+
+# ---------------------------------------------------------------- MEMORY VERSE (answers the pocket question)
+=== VERSE | ref="Proverbs 16:32"
+TEXT: One who is slow to anger is better than the mighty; one who rules his spirit, than he who takes a city.
+BO (loving): Remember my pocket question? Who is stronger? God's Word gives us the answer.
+
+# ---------------------------------------------------------------- THE IDEA, DRAWN
+=== DIAGRAM | kind=seeds | title="Three Seeds of Self-Control"
+STEP: s1 | STOP: freeze like a statue | hands
+STEP: s2 | BREATHE: slowly count to five | clock
+STEP: s3 | CHOOSE: what would please God? | pray
+NARRATOR: Let's cut open the Fruit of Self-Control. Look! Three little seeds.
+@reveal s1
+RUBY (determined): Seed one: STOP! Freeze like a statue, before your hands or words run away.
+@reveal s2
+BRIJ (happy): Seed two: BREATHE! Count slowly to five. Each breath shrinks the storm.
+@reveal s3
+BO (loving): Seed three: CHOOSE! Ask, "What would please God?" And ask His Spirit to help you.
+NARRATOR: Let's say it together: Stop, breathe, choose!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=sunset | music=wonder
+@cast brij 0.2 happy
+@cast ruby 0.34 happy
+@cast bo 0.5 happy
+@cast benny 0.64 happy
+@cast gigi 0.78 happy
+@prop painting 0.1
+BO (happy): Hmm-hmm. Today a storm of anger blew through Ruby's heart. And with God's help, she ruled her spirit.
+BO (proud, point): Look up, little ones.
+@fx seed_glow
+@sfx chime
+NARRATOR: The ninth Spirit Fruit is glowing! Teal, like a calm lake after a storm.
+ALL (joyful, cheer): Wooooow!
+NARRATOR: Nine out of nine! Every Spirit Fruit is shining!
+RUBY (loving, look=bo): Grandpa, I didn't feel strong. But God helped me stop.
+BO (loving, look=camera): Hmm-hmm. That's the strongest kind of strong. Stop, breathe, choose, little ones.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: In the dark cave, what did David do to King Saul?
+A: Cut a corner of his robe, then let him go
+B: Chased him out of the cave
+C: Took away his crown
+ANSWER: A
+WHY: David could have hurt Saul, but he chose to stop. That's strong!
+Q: What are the three seeds of self-control?
+A: Shout, stomp, and splash
+B: Stop, breathe, and choose
+C: Stop, sulk, and get even
+ANSWER: B
+WHY: Freeze, breathe to five, and ask, "What would please God?"
+Q: How did Benny keep from licking the cake?
+A: He licked just a tiny bit
+B: He hid the cake in a tree
+C: He looked away, sang, and kept his hands busy
+ANSWER: C
+WHY: Clever tricks! And God's Spirit helps us too.
+
+# ---------------------------------------------------------------- PRAYER
+=== PRAYER
+RUBY (loving): Dear God, thank you for loving me, even when I feel stormy inside.
+RUBY (loving): Please help me stop, breathe, and choose what pleases You.
+BENNY (loving): And help every friend who feels angry tonight to find Your peace.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When I feel angry, I will stop, breathe to five, and ask, "What would please God?"
+NARRATOR: Your Self-Control Mission! This week, when anger rumbles inside, freeze like a statue, breathe slowly to five, and choose what pleases God.
+
+=== GROWNUPS
+POINT: A study following 1,000 children for 32 years found childhood self-control predicted adult health and well-being.
+POINT: In the famous "marshmallow" studies, children who looked away, sang or played waited longest. These skills can be taught.
+POINT: Naming a feeling ("I'm angry!") helps calm it. Name it first, then stop, breathe and choose.
+TALK: What helps you calm down when you feel really angry?
+TALK: When did God help you stop and choose the right thing?
+HOST: Welcome to the Grown-Ups' Corner. Self-control grows like a muscle: with practice, prayer, and calm grown-ups nearby.
+HOST: This week, let your child hear you say, "I'm frustrated. I'll stop and breathe." Then celebrate each time they try it too.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 10 (finale)
+=== TEASER | setting=vine_arbor | time=night | weather=storm | music=mystery
+@cast gigi 0.4 scared facing=right
+@cast bo 0.64 worried facing=left
+@give lantern bo
+NARRATOR: Next time on Virtue Valley... the series finale!
+@sfx thunder
+@fx lightning
+NARRATOR: The wildest storm in years roars over the Spirit Vine...
+@sfx crack
+@fx screen_shake
+GIGI (scared, exclaim, shot=close): Grandpa Bo! A whole branch broke OFF!
+GIGI (determined, look=camera): Don't worry, little branch. I'll save you... all by myself!
+NARRATOR: Can a broken branch grow fruit all by itself? Find out in... The Broken Branch!
+
+=== OUTRO

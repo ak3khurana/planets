@@ -243,7 +243,14 @@ def draw_text(canvas, txt, x, y, fnt, color="#ffffff", align="left", outline_col
     return w
 
 
-def wrap(txt, fnt, max_w):
+_WRAP_CACHE = {}
+
+
+def wrap(txt, fnt, max_w, balance=True):
+    """Greedy line count, then balanced breaks (no lonely last word)."""
+    key = (txt, fnt.getSize(), fnt.getTypeface().getFamilyName(), max_w, balance)
+    if key in _WRAP_CACHE:
+        return _WRAP_CACHE[key]
     words = txt.split()
     lines, cur = [], ""
     for w in words:
@@ -255,6 +262,37 @@ def wrap(txt, fnt, max_w):
             cur = w
     if cur:
         lines.append(cur)
+    n, m = len(lines), len(words)
+    if balance and 1 < n <= 4 and m <= 60:
+        wid = {}
+
+        def W(i, j):
+            if (i, j) not in wid:
+                wid[(i, j)] = fnt.measureText(" ".join(words[i:j]))
+            return wid[(i, j)]
+        best = {}
+
+        def solve(i, k):          # words[i:] into k lines -> (max width, breaks)
+            if (i, k) in best:
+                return best[(i, k)]
+            if k == 1:
+                r = (W(i, m), [])
+            else:
+                r = (1e18, None)
+                for j in range(i + 1, m - k + 2):
+                    w0 = W(i, j)
+                    if w0 > max_w:
+                        break
+                    sub = solve(j, k - 1)
+                    if sub[1] is not None and max(w0, sub[0]) < r[0]:
+                        r = (max(w0, sub[0]), [j] + sub[1])
+            best[(i, k)] = r
+            return r
+        mw, br = solve(0, n)
+        if br is not None and mw <= max(max_w, max(fnt.measureText(l) for l in lines)) + 0.5:
+            cuts = [0] + br + [m]
+            lines = [" ".join(words[cuts[q]:cuts[q + 1]]) for q in range(n)]
+    _WRAP_CACHE[key] = lines
     return lines
 
 

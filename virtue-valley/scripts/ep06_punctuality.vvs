@@ -141,7 +141,7 @@ BO (loving): Hmm-hmm. No, little root. You're a good carrot who made a late choi
 CODY (guilty, look=benny): Benny... everyone... I'm sorry I was late. I made you wait. Next time, I'll plan ahead.
 BENNY (sad): That really hurt, Cody.
 @pause 0.8
-BENNY (neutral, nod): But thanks for saying sorry.
+BENNY (neutral, nod): But thanks for saying sorry. I forgive you.
 CODY (determined): How can I make it up to you?
 BENNY (thinking, idea): Bring the lanterns to the Sunset Lantern Launch. Six o'clock. On time!
 CODY (worried): But I always THINK I have time!
@@ -168,6 +168,7 @@ BO (thinking): I once planned to fix my roof in one afternoon. That was three su
 CODY (thinking): So... quarter to six, count back fifteen... half past five!
 BRIJ (happy, idea): Now add a Cushion of Time: fifteen extra minutes. A soft pillow for surprises!
 CODY (excited, jump): Quarter past five! That's when I leave!
+@drop checklist
 @give checklist cody
 @sfx ding
 NARRATOR: Say it with me! Arrival time. Count back. Add a cushion. GO!
@@ -205,7 +206,7 @@ NARRATOR: Let's zoom to the hilltop!
 @prop basket 0.4
 CODY (proud, cheer): Lantern basket, here! Ready to help!
 BO (surprised, exclaim): Cody? EARLY? Hmm-hmm. My spectacles must be fooling me.
-CODY (happy, point): They're on your head, Grandpa Bo.
+CODY (happy, point): No trick, Grandpa Bo. It's really me!
 CODY (happy, look=camera): Gigi asked to see my sprint. I said, "I'd love to... later! I'm on my way!"
 CODY (excited): Then my basket strap snapped! But my Cushion of Time saved me!
 NARRATOR: Did you hear? The cushion caught the surprise! Then Cody calmly set out every lantern.
@@ -249,10 +250,10 @@ BO (happy): Hmm-hmm. This morning, Cody spent everyone's time. Tonight, he gave 
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime
-NARRATOR: The sixth Virtue Fruit is glowing! Sky cyan, like a clear morning sky.
+NARRATOR: The sixth Virtue Fruit is glowing! Sky blue, like a clear morning.
 ALL (joyful, cheer): Wooooow!
 CODY (determined, look=camera): Next year's balloon? Quarter to nine. With a cushion!
-BO (happy, look=camera): The Fruit of Punctuality. Six fruits glow… four to go.
+BO (happy, look=camera): The Fruit of Punctuality. Six fruits glow... four to go.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
@@ -277,7 +278,7 @@ WHY: Extra minutes catch surprises, like Cody's snapped basket strap!
 
 === MISSION
 TEXT: When I need to be somewhere, I will plan backwards, add a cushion of time, and leave early.
-NARRATOR: Your mission! Next time you need to be somewhere, plan backwards, add a cushion, and leave early. Be a friend people can count on!
+NARRATOR: Your Punctuality Mission! Next time you need to be somewhere, plan backwards, add a cushion, and leave early. Be a friend people can count on!
 
 === GROWNUPS
 POINT: The planning fallacy: we tend to underestimate how long our own tasks take (Kahneman & Tversky).

@@ -16,6 +16,7 @@ from characters import CAST, EMO, INK, Pose, star
 from props import draw_prop
 from settings import GROUND_Y, PAD_X, PAD_Y, PARALLAX, build
 from timeline import FPS, VIRTUE_COLORS
+import series
 import fxlib
 import acting
 
@@ -112,6 +113,7 @@ class Actor:
         whole-body squash & stretch about the feet."""
         p = Pose(t=t, emotion=self.emotion, mouth=mouth, speaking=speaking, seed=0)
         p.spots = self.spots
+        p.scarf = not getattr(self, "scarf_lost", False)
         p.look = look
         base_arm = {"happy": 18, "joyful": 34, "excited": 40, "sad": 6, "scared": 40, "proud": 28, "sleepy": 6,
                     "worried": 22, "surprised": 46, "angry": 24, "tired": 4, "guilty": 8, "loving": 26}.get(self.emotion, 14)
@@ -166,6 +168,7 @@ class Stage:
         self.particles = fxlib.Particles()
         self.stone = None
         self.rain = self.weather in ("rain", "storm")
+        self.clear_t = None
         self.fireflies = False
         self.dim = 0.0
         self.dim_target = 0.0
@@ -181,9 +184,12 @@ class Stage:
         self.ep = ep_num
         seed_idx = next((p.index for p in renderer.plan.segments if p.type == "SEED"), 99)
         after_seed = plan.index > seed_idx
-        self.fruits_lit = ep_num if after_seed else ep_num - 1
+        self.fruits_lit = series.lit_count(ep_num) if after_seed else series.lit_count(ep_num - 1)
         self.seed_t = None
-        self.blossom_t = -100 if (ep_num == 10 and after_seed) else None
+        s1_finale = series.ACTIVE == 1 and ep_num == 10
+        self.blossom_t = -100 if (s1_finale and after_seed) else None
+        # later series' finale: the whole hub (Spirit Vine) glows after the reward scene
+        self.vine_t = -100 if (series.ACTIVE > 1 and series.finale(ep_num) and after_seed) else None
         self.lines = plan.lines
         self.line_i = 0
         self.cam_line = None
@@ -276,11 +282,13 @@ class Stage:
                 act.emote, act.emote_t = a[1], t
         elif n == "prop":
             self.add_prop(a[0], a[1], kw.get("y", "ground"), kw.get("scale", 1.0), t)
-            if t > self.plan.start + 0.3:
+            if t > self.plan.start + 0.3 and not kw.get("quiet"):
                 self.particles.puff(wx(a[1]), self.prop_y(kw.get("y", "ground")) - 30, t)
         elif n == "unprop":
             pr = self.find_prop(a[0])
             if pr:
+                if pr.get("holder") and self.actors.get(pr["holder"]):
+                    self.actors[pr["holder"]].holding = None
                 self.props.remove(pr)
         elif n == "swap":
             pr = self.find_prop(a[0])
@@ -292,6 +300,15 @@ class Stage:
             if not pr:
                 self.add_prop(a[0], 0.5)
                 pr = self.props[-1]
+            for other in self.actors.values():      # a prop lives in one hand only
+                if other.holding == a[0] and other.id != a[1]:
+                    other.holding = None
+            if a[0] == "scarf" and a[1] == "gigi":   # Gigi puts her scarf back on
+                self.props.remove(pr)
+                if self.actors.get("gigi"):
+                    g = self.actors["gigi"]
+                    self.particles.sparkle(g.x, GROUND_Y - 260, t, "#ff6b5e", 16)
+                return
             pr["holder"] = a[1]
             act = self.actors.get(a[1])
             if act:
@@ -316,9 +333,9 @@ class Stage:
         elif n == "memory":
             self.memory_target = 1.0 if a[0] == "on" else 0.0
         elif n == "fx":
-            self.apply_fx(t, a[0], a[1] if len(a) > 1 else None)
+            self.apply_fx(t, a[0], a[1] if len(a) > 1 else None, quiet=bool(kw.get("quiet")))
 
-    def apply_fx(self, t, name, target):
+    def apply_fx(self, t, name, target, quiet=False):
         act = self.actors.get(target) if target else None
         cx, cy = (act.x, GROUND_Y - act.ch.height * 0.6 + act.yo) if act else (960, 500)
         P = self.particles
@@ -343,6 +360,7 @@ class Stage:
             self.rain = True
         elif name == "rain_off":
             self.rain = False
+            self.clear_t = t
         elif name == "fireflies_on":
             self.fireflies = True
         elif name == "fireflies_off":
@@ -369,7 +387,8 @@ class Stage:
         elif name == "spots":
             if act:
                 act.spots = True
-                P.puff(cx, cy, t, col="#c79a5a")
+                if not quiet:
+                    P.puff(cx, cy, t, col="#c79a5a")
         elif name == "bloom":
             for a_ in self.actors.values():
                 if a_.id == "applewood":
@@ -378,6 +397,9 @@ class Stage:
         elif name == "golden_blossom":
             if self.blossom_t is None:
                 self.blossom_t = t
+        elif name == "vine_glory":
+            if self.vine_t is None:
+                self.vine_t = t
         elif name == "lanterns":
             self.lanterns_t = t
         elif name == "leaves_fall":
@@ -467,7 +489,7 @@ class Renderer:
         self.blossom_done = False
         self.subs = plan.subtitles
         self.sub_starts = [s[0] for s in self.subs]
-        self.color = VIRTUE_COLORS[ep_num - 1]
+        self.color = series.color(ep_num)
         self.header = plan.ep.header
         self.vignette = self._vignette()
         self.ono_font = font("title", 74)
@@ -584,6 +606,8 @@ class Renderer:
             spk_x = a0.x if a0 else None
         actors = [st.actors[k] for k in st.order if k in st.actors and st.actors[k].visible]
         actors.sort(key=lambda a: (0 if a.id == "applewood" else 1, a.yo))
+        gr = self.grade_now(st, t)
+        split = min(gr) < 0.8           # dark grade: keep faces readable with a lighter grade on the cast
         # living world (behind the cast)
         outdoor = not sc.interior
         night = st.time == "night" or st.weather in ("rain", "storm") or st.rain
@@ -595,24 +619,28 @@ class Renderer:
         # stone behind?
         if st.stone and not st.stone.get("gone"):
             fxlib.draw_stone(c, st.stone, t)
+        if split:
+            c.restore()
+            self.apply_grade(c, gr)
+            c.restore()
+            lift = 0.5 if st.memory < 0.5 else 0.6
+            c.saveLayer(None, None)
+            c.save()
+            self.world(c, cam)
         for a in actors:
             self.draw_actor(c, st, a, t, a.id in speaking, mouth if a.id in speaking else 0.0, spk_x, le)
+        if split:
+            c.restore()
+            self.apply_grade(c, [g + (1 - g) * lift for g in gr])
+            c.restore()
+            c.saveLayer(None, None)
+            c.save()
+            self.world(c, cam)
         if outdoor and st.setting not in ("fair",):
             fxlib.draw_flora(c, t, wseed)
         c.restore()
         # grade (time of day / weather / dim / timelapse)
-        gr = list(sc.grade)
-        if st.dim > 0.01:
-            gr = [g * (1 - 0.35 * st.dim) for g in gr]
-        if st.timelapse_t is not None and 0 <= t - st.timelapse_t <= 3.0:
-            u = (t - st.timelapse_t) / 3.0
-            k = 0.62 + 0.38 * math.cos(2 * math.pi * 2 * u)
-            gr = [g * k for g in gr]
-        if gr != [1.0, 1.0, 1.0]:
-            p = skia.Paint()
-            p.setColor4f(skia.Color4f(gr[0], gr[1], gr[2], 1.0))
-            p.setBlendMode(skia.BlendMode.kModulate)
-            c.drawPaint(p)
+        self.apply_grade(c, gr)
         c.restore()
         # light motes / pollen
         if not (st.time == "night" or st.weather in ("rain", "storm")):
@@ -633,14 +661,21 @@ class Renderer:
             fxlib.draw_fruit_glow(c, sc, st.fruits_lit, st.seed_t, t, self.ep)
             if st.blossom_t is not None:
                 fxlib.draw_golden_blossom(c, sc, t - st.blossom_t)
+            if st.vine_t is not None:
+                fxlib.draw_vine_glory(c, sc, t - st.vine_t, t)
+        n_glow = sum(1 for a in actors if a.glow)
+        g_alpha = (0.5 if night else 0.68) / max(1.0, n_glow) ** 0.5     # many auras must not wash the cast out
         for a in actors:
             if a.glow:
                 k = clamp((t - a.glow_t) / 0.6, 0, 1)
-                glow(c, a.x, GROUND_Y + a.yo - a.ch.height * 0.5, a.ch.height * 0.9 * (1 + 0.05 * math.sin(t * 4)), "#ffe27a", 0.55 * k)
+                glow(c, a.x, GROUND_Y + a.yo - a.ch.height * 0.5, a.ch.height * 0.9 * (1 + 0.05 * math.sin(t * 4)),
+                     "#ffd84a" if not night else "#ffe27a", g_alpha * k)
         for pr in st.props:
             if pr["id"] == "lantern" and night:
                 x, y = self.prop_pos(st, pr, t)
-                glow(c, x, y - 46, 260, "#ffc861", 0.3 if sc.interior else 0.5)
+                fl = 1 + 0.04 * math.sin(t * 7.3) * math.sin(t * 3.1)
+                glow(c, x, y - 46, 380 * fl, "#ffc861", 0.3 if sc.interior else 0.55)
+                glow(c, x, y - 46, 120 * fl, "#fff1c0", 0.5)
         if st.fireflies:
             fxlib.draw_fireflies(c, t)
         if st.lanterns_t is not None:
@@ -656,6 +691,29 @@ class Renderer:
                 if st.scene.interior:
                     a *= 0.45
                 c.drawPaint(fill("#e8f0ff", alpha=a))
+
+    def grade_now(self, st, t):
+        sc = st.scene
+        gr = list(sc.grade)
+        if st.clear_t is not None and st.weather in ("rain", "storm") and not sc.interior:
+            # after the storm: ease back to the clear grade for this time of day
+            from settings import GRADE
+            u = clamp((t - st.clear_t) / 3.0, 0, 1)
+            gr = [g + (c0 - g) * u for g, c0 in zip(gr, GRADE[st.time])]
+        if st.dim > 0.01:
+            gr = [g * (1 - 0.35 * st.dim) for g in gr]
+        if st.timelapse_t is not None and 0 <= t - st.timelapse_t <= 3.0:
+            u = (t - st.timelapse_t) / 3.0
+            k = 0.62 + 0.38 * math.cos(2 * math.pi * 2 * u)
+            gr = [g * k for g in gr]
+        return gr
+
+    def apply_grade(self, c, gr):
+        if list(gr) != [1.0, 1.0, 1.0]:
+            p = skia.Paint()
+            p.setColor4f(skia.Color4f(gr[0], gr[1], gr[2], 1.0))
+            p.setBlendMode(skia.BlendMode.kModulate)
+            c.drawPaint(p)
 
     def prop_pos(self, st, pr, t):
         if pr["holder"] and pr["holder"] in st.actors:
@@ -692,6 +750,8 @@ class Renderer:
         if a.id == "applewood":
             a.facing = 1
         ctx = {"le": le, "listening": le is not None and not speaking and bool(le.actors) and a.id not in le.actors}
+        if a.id == "gigi":
+            a.scarf_lost = any(pr["id"] == "scarf" and pr.get("holder") != "gigi" for pr in st.props)
         pose, dx, dy, rot, wsx, wsy = a.pose(t, mouth, speaking, look, ctx)
         if speaking and le is not None and le.rnd is not None:
             fi = int((t - le.start) * FPS)
@@ -747,9 +807,12 @@ class Renderer:
         """Set camera target; returns (smoothing tau, cut?)."""
         acts = [a for a in st.actors.values() if a.visible]
         if st.seed_t is not None and 0 <= t - st.seed_t < 3.8:
-            fx_, fy_ = st.scene.fruits[min(self.ep, 10) - 1]
+            fx_, fy_ = st.scene.fruits[min(self.ep, len(st.scene.fruits)) - 1]
             cam.set(fx_, fy_ + 30, 1.45)
             return 0.8, False
+        if st.vine_t is not None and 0 <= t - st.vine_t < 5.5:
+            cam.set(960, 520, 1.05)
+            return 0.9, False
         if st.blossom_t is not None and 0 <= t - st.blossom_t < 5.5 and st.scene.blossom:
             bx, by = st.scene.blossom
             cam.set(bx, by + 300, 1.25)
@@ -850,6 +913,8 @@ class Renderer:
             sep = [0.393, 0.769, 0.189, 0, 0, 0.349, 0.686, 0.168, 0, 0, 0.272, 0.534, 0.131, 0, 0, 0, 0, 0, 1, 0]
             ident = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]
             mat = [ident[k] + (sep[k] - ident[k]) * m for k in range(20)]
+            for k in (0, 1, 2, 5, 6, 7, 10, 11, 12):
+                mat[k] *= 1 + 0.18 * m          # sepia memories read brighter, not murkier
             p = skia.Paint()
             p.setColorFilter(skia.ColorFilters.Matrix(mat))
             c.saveLayer(None, p)
@@ -873,7 +938,12 @@ class Renderer:
         for (ct, txt) in st.captions:
             if 0 <= t - ct < 3.2:
                 cards.caption(c, txt, t - ct)
-        for (ts, name) in plan.sfx:
+        counter_up = (st.seed_t is not None and t >= st.seed_t + 0.5) or (plan.params.get("recap") and plan.type == "STORY")
+        seen = {}
+        for (ts, name) in sorted(plan.sfx):
+            if name in fxlib.ONO and name in seen and ts - seen[name] < 0.7:
+                continue                      # one burst for a quick double sound ("KNOCK KNOCK")
+            seen[name] = ts
             if name in fxlib.ONO and 0 <= t - ts < 1.25 and ts < plan.end - 1.2:
                 word, col = fxlib.ONO[name]
                 hx = zlib.crc32(f"{ts:.2f}{name}".encode()) / 0xFFFFFFFF
@@ -884,11 +954,15 @@ class Renderer:
                     px, py = clamp(sx_ + ox, 330, 1590), 250 + 90 * hx
                 else:
                     px, py = 520 + 880 * hx, 230 + 80 * hx
+                if counter_up:                # keep clear of the fruit counter at the top centre
+                    if 420 < px < 1500:
+                        px = 360 if px < 960 else 1560
+                    py = max(py, 330)
                 fxlib.ono_pop(c, word, col, px, py, t - ts, int(hx * 1e6), self.ono_font)
         if st.seed_t is not None and t >= st.seed_t + 1.0:
-            cards.fruit_counter(c, self.ep, t - st.seed_t - 1.0, self.header["VIRTUE"], big=True)
+            cards.fruit_counter(c, series.lit_count(self.ep), t - st.seed_t - 1.0, self.header["VIRTUE"], big=True)
         elif plan.params.get("recap") and plan.type == "STORY":
-            cards.fruit_counter(c, self.ep - 1, rel, None, big=False)
+            cards.fruit_counter(c, series.lit_count(self.ep - 1), rel, None, big=False)
         self.draw_subtitle(c, t)
         if plan.index == 0:
             cards.fade(c, rel * 0.5, plan.end - t + 1.0)

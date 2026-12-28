@@ -1,0 +1,398 @@
+SERIES: 2
+EPISODE: 2
+VIRTUE: Joy
+TITLE: The Kite That Couldn't Fly
+MANTRA: Joy is deeper than happy!
+LOGLINE: When one wild gust snaps Ruby's prize kite and whisks away Shelly's beloved knitted lamb, the grumpiest apple in the valley discovers that joy doesn't depend on what happens, but on the God who never stops looking for us.
+THUMB_TEXT: WORST DAY EVER?
+THUMB_CHAR: ruby
+THUMB_EMOTION: angry
+THUMB_PROP: kite_broken
+THUMB_SETTING: meadow
+
+# ---------------------------------------------------------------- HOOK (open loops: what's in the reeds? what hasn't Ruby done all day?)
+=== COLD_OPEN | setting=pond | time=sunset | music=tension
+@cast shelly 0.3 sad facing=right
+@cast ruby 0.62 angry facing=left
+@give kite_broken ruby
+@sfx wind
+NARRATOR (slow): The sun was setting on the worst day ever. At least, that's what Ruby called it.
+RUBY (angry, sigh): A broken kite. Muddy feet. And now we're searching a swamp. Worst. Day. EVER.
+@emote ruby storm
+SHELLY (sad, tear): Woolly! Woolly, where are you?
+@sfx rustle
+@emote shelly exclaim
+NARRATOR (whisper): Wait. The reeds are moving. Something is in there... something white!
+SHELLY (surprised, whisper, shot=close): Is it... her?
+@sfx heartbeat
+NARRATOR: What's hiding in the reeds? And why is the grumpiest apple in the valley about to do something she hasn't done all day?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (Spirit Fruits 1/9)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast benny 0.3 happy
+@cast bo 0.62 happy
+@prop lantern 0.58 y=high
+@give bible bo
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+BO (proud, point): Look! One Spirit Fruit glows. Rose red, for Love!
+BENNY (joyful, look=camera): Love stops to help! Brij stopped for me in Muddy Hollow. And my ankle's all better. Watch!
+@action benny hop
+@sfx boing
+BENNY (embarrassed): Hop... hop... ow. MOSTLY better.
+NARRATOR: Spirit Fruits: one out of nine!
+BO (happy): And today is the Kite Festival! Ruby says her kite is the finest in the valley.
+BO (thinking, look=camera, shot=close): Today's fruit is Joy. Here's my question: is joy the same as being happy? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the best day, then the gust
+=== STORY | setting=meadow | time=day | music=playful | chapter="Sky Dancer"
+@cast benny 0.14 happy
+@cast shelly 0.3 happy
+@cast ruby 0.5 proud
+@cast cody 0.7 excited
+@cast gigi 0.84 excited
+@prop picnic_blanket 0.3
+@give kite ruby
+@give toy_lamb shelly
+@sfx birds
+NARRATOR: The Kite Festival! The whole valley came out to fly.
+RUBY (proud, look=camera): Behold! Sky Dancer! Red silk, a golden tail, and twelve perfect bows. Core-rect!
+CODY (excited, bounce): Mine's Rocket Carrot! Fastest kite in the sky! Root-tastic!
+BENNY (happy, wiggle): Mine's a honey cake on a string. If it crashes... snack time!
+@sfx boing
+SHELLY (shy, loving): And this is Woolly. My grandma knitted her. She's like a hug from Grandma.
+@drop toy_lamb
+SHELLY (happy): You watch from the blanket, Woolly.
+GIGI (excited, jump): Leaping lettuce! Kites UP!
+@sfx whoosh
+@unprop kite
+@prop kite 0.6 y=high
+NARRATOR: Up went Sky Dancer. Higher than Rocket Carrot. Higher than the honey cake. Higher than EVERYTHING!
+RUBY (joyful, cheer): The highest kite in the valley! Best day EVER!
+@music tension
+@sfx wind
+@fx leaves_fall
+@fx screen_shake
+NARRATOR (fast): Then... WHOOSH! A wild gust of wind!
+@sfx crack
+@unprop kite
+@prop kite_broken 0.92 y=high
+RUBY (scared, shout, shot=close): Sky Dancer! NOOO!
+@sfx whoosh
+@unprop toy_lamb
+NARRATOR (whisper): Psst! Did YOU see that? Something small and woolly went tumbling down the hill. Remember it!
+RUBY (angry, shake): Snapped! Stuck in a tree! RUINED!
+@emote ruby storm
+RUBY (angry, look=camera): This is the worst day EVER. Nothing will ever be fun again!
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: When something you love breaks, what would YOU do?
+A: Grumble: "Worst day ever!"
+B: Feel sad, then look for good gifts
+C: Pretend I don't care at all
+NARRATOR: Sky Dancer is snapped and stuck. Ruby is SO sad. What would YOU do? Say A, B, or C!
+@countdown
+NARRATOR: Feeling sad is okay. But what we do NEXT matters. Let's see what Ruby does.
+
+# ---------------------------------------------------------------- ACT 2 — the grumble cloud, and a lost lamb
+=== STORY | setting=meadow | time=day | music=playful | chapter="The Grumble Cloud"
+@cast benny 0.18 happy
+@cast ruby 0.4 angry
+@cast cody 0.58 excited
+@cast gigi 0.78 determined
+@prop picnic_blanket 0.3
+@prop kite_broken 0.92 y=high
+NARRATOR: Gigi climbed up to rescue Sky Dancer. Goats climb EVERYTHING!
+@move gigi 0.92 y=high
+@sfx rustle
+@unprop kite_broken
+@give kite_broken gigi
+@move gigi 0.74 y=ground
+GIGI (proud, look=ruby): Got her!
+@give kite_broken ruby
+RUBY (angry): Snapped right in half. Thanks for NOTHING, wind.
+@emote ruby storm
+NARRATOR: And all afternoon, Ruby grumbled. Look! A little grumble cloud followed her everywhere.
+BENNY (happy, look=ruby): Want half my honey cake, Ruby?
+RUBY (angry, headshake): Too sticky.
+GIGI (happy, look=ruby): Want to fly MY kite?
+RUBY (angry): Too small.
+CODY (excited, look=ruby): Want a joke? Why did the kite go to school? For a HIGHER education!
+@sfx boing
+RUBY (angry, look=cody): Not. Funny.
+@emote ruby storm
+NARRATOR: Grumbling is like a storm cloud. It rains on everything. Even honey cakes. Even jokes!
+@music sad
+@enter shelly 0.08 from=left scared
+SHELLY (scared, shout): Woolly! Has anyone seen Woolly? She was right here on the blanket!
+GIGI (surprised, exclaim): Leaping lettuce! Your lamb is gone?
+SHELLY (sad, tear, shot=close): Grandma lives far away now. Woolly is the hug she left me.
+@music warm
+CODY (determined, point): Search party! I'll check the barn!
+BENNY (determined, nod): I'll check my snack basket. You never know.
+GIGI (determined, look=ruby): Ruby, come on! Love stops to help, remember?
+RUBY (angry, sigh): Fine. But it won't help. NOTHING helps today.
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: Where do YOU think Woolly is?
+A: Stuck in the tree with Sky Dancer
+B: Blown down the hill, toward the pond
+C: Hiding in Benny's snack basket
+NARRATOR: Remember the wild gust? What did YOU see go tumbling? Where do YOU think Woolly is?
+@countdown
+NARRATOR: Good detective thinking! Hold on to that guess.
+
+# ---------------------------------------------------------------- ACT 3 — MENTOR: happy and joy
+=== STORY | setting=pond | time=sunset | music=sad | chapter="Happy Isn't Joy"
+@cast shelly 0.3 sad facing=right
+@cast ruby 0.52 angry
+@give kite_broken ruby
+@sfx wind
+NARRATOR: The sun sank low over Lily Pond. They had searched the barn, the garden, even Benny's snack basket. No Woolly.
+SHELLY (sad, tear): What if she's lost forever?
+RUBY (angry, sigh): See? Worst. Day. EVER. A broken kite, a lost lamb, and muddy feet.
+@enter bo 0.8 from=right loving
+@give bible bo
+BO (loving): Hmm-hmm. A broken kite AND a lost lamb. That's a heavy day for two small hearts.
+RUBY (sad, look=bo): Grandpa Bo, how can anyone be happy on a day like this?
+BO (loving, nod): You can't always feel happy, Ruby. It's all right to be sad. Even Jesus cried when His friends were sad.
+BO (thinking): But happy and joy are not the same thing.
+RUBY (surprised): They're not?
+BO (happy): Hmm-hmm. Let me tell you a story from the Good Book. About a shepherd... and one lost sheep.
+SHELLY (surprised, look=bo): A lost SHEEP? Like me?
+BO (loving, look=shelly): Just like you.
+@sfx page
+
+# ---------------------------------------------------------------- PARABLE — The Lost Sheep
+=== PARABLE | title="The Lost Sheep" | ref="Luke 15:3-7" | mood=day
+@music parable
+@scene village
+@puppet jesus jesus 0.5 facing=right
+@pfx glow jesus
+BO (thinking): Once, some people were grumbling. Jesus was welcoming people who had done wrong things, and even eating with them!
+RUBY (embarrassed, whisper): Grumbling? Uh-oh.
+BO (happy): So Jesus told them a story.
+@scene pasture mood=sunset
+@puppet shep shepherd 0.22 facing=right
+@puppet s1 sheep 0.44 facing=right
+@puppet s2 sheep 0.56 facing=left
+@puppet s3 sheep 0.68 facing=right y=back
+@puppet lost lamb 0.8 facing=right
+NARRATOR: A shepherd had one hundred sheep. Big ones, small ones, fluffy ones.
+@pmove lost 0.98
+@pexit lost right
+BO (worried): But one little sheep wandered away.
+@pact shep point
+BO (slow): That evening, the shepherd counted. Ninety-seven... ninety-eight... ninety-nine...
+@pact shep lookup
+BO (surprised): One was missing!
+CODY (thinking, whisper): He still has ninety-nine. That's loads!
+BO (thinking, look=camera): But Jesus asked, "Which of you wouldn't leave the ninety-nine, and go after the one that was lost?"
+@mood night
+@pmove shep 0.9
+BO (determined): So the shepherd went out into the wild hills. He searched over the rocks, and through the dark... until he found it.
+@puppet lost lamb 0.96 facing=left
+@pact shep kneel
+@sfx chime
+BO (joyful): There it was! He lifted it onto his shoulders and carried it home, full of joy.
+@pact shep carry
+@scene village mood=night
+@puppet shep shepherd 0.35 facing=right
+@pact shep carry
+@puppet lost lamb 0.42 facing=right
+@puppet n1 man 0.72 facing=left
+@puppet n2 woman 0.84 facing=left
+@pact n1 wave
+BO (joyful): At home, he called his friends and neighbours. "Rejoice with me, for I have found my sheep which was lost!"
+@pact n2 jump
+@pfx hearts
+BO (loving, look=camera): And Jesus said that heaven is full of joy like that, whenever one lost person comes home to God.
+@pfx glow lost
+SHELLY (loving, whisper): He never stopped looking for the little one.
+
+# ---------------------------------------------------------------- RESOLUTION — deeper than happy; found in the reeds
+=== STORY | setting=pond | time=sunset | music=warm | chapter="Deeper Than Happy"
+@cast benny 0.08 worried facing=right
+@cast shelly 0.22 thinking facing=right
+@cast ruby 0.38 thinking
+@cast bo 0.52 loving
+@cast brij 0.66 worried
+@give kite_broken ruby
+@give bible bo
+BO (loving, look=shelly): Hmm-hmm. God is like that shepherd. He never stops loving you, or looking for you. On good days, and on worst days.
+RUBY (thinking, look=bo): Even on grumpy days? Even... grumpy me?
+BO (loving, look=ruby): Especially grumpy you.
+@emote ruby heart
+NARRATOR: Remember the question in your pocket? Is joy the same as happy? Listen...
+BO (loving, look=camera, shot=close): Happy depends on what happens. When the kite flies, we're happy. When it breaks, happy blows away.
+BO (loving, look=camera): But joy depends on God. And no gust of wind can blow His love away.
+RUBY (surprised, look=camera): So... joy is deeper than happy!
+@drop kite_broken
+@emotion ruby loving
+RUBY (loving, slow): Dear God, thank you for never giving up on me. Please help us find Woolly.
+RUBY (determined, look=shelly): Come on, Shelly! If God never stops looking, neither do we!
+@music playful
+RUBY (determined, point): Search line! Brij, the cattails! Benny, the dock!
+BENNY (determined, nod): On it! And this time, I'll stay awake!
+@sfx rustle
+NARRATOR (whisper): Then... the reeds moved. Something white...
+SHELLY (surprised, whisper, shot=close): Is it... her?
+@sfx splash
+@enter gigi 0.8 from=right surprised
+GIGI (happy, wave): Leaping lettuce, it's just me! Is this lily pad a good hat?
+@emotion ruby joyful
+RUBY (joyful, shake): Hee-hee! Gigi, you look like a frog queen!
+@emote gigi exclaim
+GIGI (surprised, point): Wait! Look, in the reeds, behind me!
+@prop toy_lamb 0.93
+@sfx sparkle
+RUBY (excited, shout): WOOLLY!
+@run ruby 0.88
+@sfx splash
+@give toy_lamb ruby
+@run ruby 0.3
+@give toy_lamb shelly
+@action shelly hug
+@music triumph
+SHELLY (joyful, shout, shot=close): Woolly! Rejoice with me! I have found my lamb that was lost!
+@fx confetti
+ALL (joyful, cheer): Hooray!
+RUBY (joyful, jump): Ha-ha-ha! Wait... I'm LAUGHING! I haven't laughed all day!
+NARRATOR: Did you hear that? Ruby's joy came back while she was helping a friend and thanking God.
+BO (happy, look=camera): Hmm-hmm. Joy grows when we look up to God, and reach out to others.
+
+# ---------------------------------------------------------------- RESOLUTION 2 — the crooked kite flies
+=== STORY | setting=meadow | time=sunset | music=warm | chapter="Sky Wobbler"
+@cast benny 0.14 happy
+@cast shelly 0.28 joyful
+@cast ruby 0.44 joyful
+@cast brij 0.58 thinking
+@cast gigi 0.72 happy
+@cast cody 0.86 excited
+@give kite_broken ruby
+@give toy_lamb shelly
+BRIJ (thinking, look=ruby): Ruby, may I? Sky Dancer needs a splint. My ruler is very experienced.
+SHELLY (loving, look=ruby): And she can have my pink bow for a new tail.
+BENNY (happy): And I'll... supervise.
+@sfx rustle
+@unprop kite_broken
+@give kite ruby
+RUBY (surprised): She's crooked. And lumpy. And she has a bow on her tail.
+CODY (worried): Will she even fly?
+@sfx wind
+@unprop kite
+@prop kite 0.6 y=high
+NARRATOR: Up went the crooked kite... wobbling, dipping, dancing... FLYING!
+RUBY (joyful, cheer): She's not Sky Dancer anymore. She's Sky WOBBLER!
+ALL (joyful): Ha-ha-ha!
+RUBY (loving, look=camera): Thank you, God, for Woolly, for friends, and for a wobbly kite. That's three gifts!
+ALL (joyful, cheer): Joy is deeper than happy!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="Philippians 4:4"
+TEXT: Rejoice in the Lord always! Again I will say, “Rejoice!”
+BO (loving): A man named Paul wrote these words while he was locked in prison. Not a happy place!
+BO (joyful): But Paul had a joy deeper than happy. Listen.
+
+# ---------------------------------------------------------------- DIAGRAM — three seeds of joy
+=== DIAGRAM | kind=seeds | title="Three Seeds of Joy"
+STEP: s1 | Thank God: count 3 gifts | gift
+STEP: s2 | Look up: God is with me | sun
+STEP: s3 | Share it: help someone smile | smile
+BO (happy): Hmm-hmm. Let's cut open the Fruit of Joy. Inside are three little seeds.
+@reveal s1
+RUBY (joyful): Seed one: Thank God! Count three gifts. Like Woolly, my friends, and Sky Wobbler.
+NARRATOR: Try it! Hold up a finger for each gift YOU can thank God for today. One... two... three!
+@pause 3
+@reveal s2
+SHELLY (loving): Seed two: Look up! God is with me, even on a worst day.
+@reveal s3
+GIGI (excited): Seed three: Share it! Help someone smile. Joy grows when you give it away!
+BO (loving): Thank, look up, share. Three little seeds... one big joy.
+
+# ---------------------------------------------------------------- REWARD — the second Spirit Fruit
+=== SEED | setting=vine_arbor | time=sunset | music=wonder
+@cast benny 0.12 happy
+@cast cody 0.25 happy
+@cast ruby 0.38 happy
+@cast bo 0.52 happy
+@cast shelly 0.65 happy
+@cast gigi 0.77 happy
+@cast brij 0.89 happy
+@give toy_lamb shelly
+@prop lantern 0.58 y=high
+BO (happy): Hmm-hmm. A broken kite and a lost lamb... and still, joy found its way home.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The second Spirit Fruit is glowing! Sunshine gold, like a laugh that comes back.
+ALL (joyful, cheer): Wooooow!
+BENNY (joyful, look=camera): Gold... like a honey cake! Is anyone else hungry?
+RUBY (joyful, look=camera): Joy is deeper than happy!
+BO (loving, look=camera): The Fruit of Joy. Two fruits glow... seven more to grow!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: Where did the friends find Woolly?
+A: In the reeds by the pond
+B: Up in the tree
+C: In Benny's snack basket
+ANSWER: A
+WHY: They kept looking, just like the shepherd!
+Q: In Jesus' story, what did the shepherd do?
+A: Stayed with the ninety-nine
+B: Searched until he found the lost one
+C: Got a brand-new sheep
+ANSWER: B
+WHY: God is like that shepherd. He never stops looking for us.
+Q: Happy depends on what happens. Joy depends on...
+A: Kites flying high
+B: Getting my way
+C: God, who always loves me
+ANSWER: C
+WHY: No gust of wind can blow God's love away.
+
+# ---------------------------------------------------------------- PRAYER
+=== PRAYER
+RUBY (loving): Dear God, thank you for never giving up on us.
+SHELLY (loving): Thank you for Woolly, and for friends who help.
+BENNY (loving): Please give us joy, even on grumpy days.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When something goes wrong and I start to grumble, I will stop and thank God for three gifts.
+NARRATOR: Your Joy Mission! When you feel a grumble coming, stop. Count three gifts from God on your fingers. Then help someone smile!
+
+=== GROWNUPS
+POINT: Validate first: "You're sad your kite broke. That makes sense." Named feelings settle faster.
+POINT: Gratitude is a habit. Children who count blessings tend to report more joy and optimism.
+POINT: Helping others lifts a low mood. Invite a grumpy child into one small kindness.
+TALK: What are three gifts from God you noticed today?
+TALK: When did you feel joy, even though something went wrong?
+HOST: Welcome to the Grown-Ups' Corner. Joy isn't pretending. Bo let Ruby be sad first, then helped her look up, give thanks, and help a friend.
+HOST: Tonight at bedtime, try "three gifts": each of you names three things to thank God for. And share your child's fruit moments with other parents.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 3 (PEACE)
+=== TEASER | setting=forest | time=day | weather=cloudy | music=mystery
+@cast cody 0.32 angry facing=right
+@cast gigi 0.68 angry facing=left
+@prop plank 0.5
+NARRATOR: Next time on Virtue Valley... the friends build a tree-house!
+CODY (angry, point): MY plan! A giant slide!
+GIGI (angry, point): No, MY plan! A lookout at the very top!
+CODY (angry, shout): You ALWAYS want to climb everything!
+GIGI (angry, shout): And YOU always have to be the fastest!
+@sfx thunder
+@fx lightning
+@fx dim
+NARRATOR (slow): And that night... a storm rolls in.
+@emotion cody scared
+CODY (scared, whisper, look=camera, shot=close): I'm NOT scared of thunder. Carrots don't get scared. Nope.
+NARRATOR: Can two angry friends find peace on a thunder night? Find out in... The Thunder Night!
+
+=== OUTRO

@@ -134,6 +134,46 @@ def draw_prop(c, pid, t=0.0, state=None):
         c.drawLine(0, -62, 4, -78, stroke("#6b4423", 4))
         c.drawPath(smooth_closed([(4, -72), (22, -84), (28, -76)]), fill("#5cbf4a"))
         c.drawPath(a, stroke(INK, 2.4, 0.8))
+    elif pid in ("wax_apple_split", "sweet_apple_split"):
+        wax = pid == "wax_apple_split"
+        pts = [(0, -62), (26, -70), (40, -44), (30, -8), (0, 0), (-30, -8), (-40, -44), (-26, -70)]
+        for side in (-1, 1):
+            c.save(); c.translate(side * 36, 0); c.rotate(side * 9); c.scale(0.9, 0.9)
+            a = smooth_closed(pts)
+            c.drawPath(a, fill("#c8101f" if wax else "#b23a32"))
+            inner = smooth_closed([(x * 0.84, -35 + (y + 35) * 0.84) for x, y in pts])
+            if wax:
+                c.drawPath(inner, fill(shader=rad(0, -36, 40, ["#4a2c14", "#7a5230", "#a87c4c"])))
+                c.drawPath(blob(0, -36, 13, 17, 7, 0.18, 3 + side), fill("#24150a"))
+                for k, (sx, sy) in enumerate(((-18, -50), (16, -22), (-14, -18), (20, -48))):
+                    c.drawOval(ellipse(sx, sy, 4 + k % 2 * 2, 3), fill("#3a2210", alpha=0.8))
+            else:
+                c.drawPath(inner, fill(shader=rad(0, -36, 44, ["#fffdf0", "#fff3cc", "#f3dfa2"])))
+                star_p = skia.Path()
+                for k in range(10):
+                    r_ = 15 if k % 2 == 0 else 6
+                    ang = -math.pi / 2 + k * math.pi / 5
+                    (star_p.moveTo if k == 0 else star_p.lineTo)(math.cos(ang) * r_, -36 + math.sin(ang) * r_)
+                star_p.close()
+                c.drawPath(star_p, fill("#e9d28e")); c.drawPath(star_p, stroke("#b89a52", 1.4))
+                for k in range(0, 10, 2):
+                    ang = -math.pi / 2 + k * math.pi / 5
+                    c.drawOval(ellipse(math.cos(ang) * 10, -36 + math.sin(ang) * 10, 2.6, 4), fill("#5a3418"))
+            c.drawPath(a, stroke(INK, 2.4, 0.8))
+            if side == 1:
+                c.drawLine(0, -62, 4, -78, stroke("#6b4423", 4))
+            c.restore()
+        if wax:
+            for k in range(3):     # wobbly "yuck" lines
+                x0 = -30 + k * 30
+                ph = t * 3 + k
+                c.drawPath(smooth_open([(x0, -84), (x0 + 6 * math.sin(ph), -98), (x0 - 6 * math.sin(ph), -112)]),
+                           stroke("#7c9a3a", 3, 0.7))
+        else:
+            from characters import star
+            for k in range(3):
+                ang = t * 1.6 + k * 2.1
+                star(c, math.cos(ang) * 70, -50 + math.sin(ang) * 26, 6, "#fff6c8")
     elif pid in ("wagon", "wagon_broken"):
         tilt = -10 if pid == "wagon_broken" else 0
         c.save(); c.rotate(tilt)

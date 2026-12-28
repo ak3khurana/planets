@@ -154,8 +154,7 @@ BO (loving, nod): I forgive you, little ones.
 @sfx sparkle
 NARRATOR: Look! When hearts mend, the Virtue Tree glows again!
 BO (happy, thinking): Now, if only I could find my spectacles...
-RUBY (happy, point): May I help, Grandpa? They're on your head!
-@give spectacles bo
+RUBY (happy, point): May I help, Grandpa? They're on your nose!
 @sfx pop
 BO (joyful): Hmm-hmm-ha! So they are! Sometimes what we search for was with us all along.
 
@@ -205,6 +204,7 @@ ALL (joyful): Young and old, beneath one sky!
 NARRATOR: Harvest Night! And look who's walking beside Grandpa Bo, step... by... step.
 CODY (proud, look=camera): The fastest carrot in the valley, walking the slowest. Root-tastic!
 SHELLY (shy, loving): Grandpa Bo, this is for you.
+@drop book
 @give book bo
 @sfx page
 BO (loving, tear, shot=close): Hmm-hmm... a library, with my name on it. You are Story Keepers now.
@@ -228,6 +228,7 @@ NARRATOR: Up the lantern path... let's chant together!
 @cast bo 0.53 happy
 @cast ruby 0.67 happy
 @cast cody 0.81 happy
+@cast brij 0.92 happy
 @fx lanterns
 @fx fireflies_on
 BO (happy, slow): Hmm-hmm. Ten virtues, truly lived. Now... sing with me.
@@ -250,6 +251,7 @@ NARRATOR: Compassion: Cody felt Benny's hurt. Kindness: Shelly's secret sunshine
 @fx glow shelly
 @fx glow benny
 NARRATOR: Punctuality: Cody, early at last. Meticulousness: Brij measured twice. Courage: Shelly's storm lantern.
+@fx glow brij
 NARRATOR: Honoring parents: Ruby's Roots Day. And respecting elders: everyone, together.
 @fx glow bo
 BO (loving, shot=close): The tree didn't bloom because of magic. It bloomed because of you.
@@ -294,7 +296,7 @@ HOST: Kids copy how we treat our elders. This week, help your child ask a grandp
 @cast clover 0.7 happy
 @fx golden_blossom
 @fx fireflies_on
-NARRATOR: Our story is ending... but Virtue Valley will always be here for you.
+NARRATOR: This story is ending... but new Virtue Valley adventures are already growing!
 @give chart brij
 BRIJ (happy, point): I drew my own Virtue Tree! Each time I live a virtue, I add one fruit.
 NARRATOR: You can grow one at home, too!

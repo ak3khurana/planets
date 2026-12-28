@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+import series
 import tts
 from script import KIDS, spoken_lines
 
@@ -117,6 +118,47 @@ def mix_chorus(clips):
     return tts.Clip(out, words)
 
 
+# ------------------------------------------------ Series 2+: memory verse helpers
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+_ORD = {"1": "First", "2": "Second", "3": "Third"}
+
+
+def num_words(n):
+    n = int(n)
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else "-" + _ONES[n % 10])
+    return _ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + num_words(n % 100))
+
+
+def speak_ref(ref):
+    """'1 Corinthians 13:4-5' -> 'First Corinthians, thirteen, four to five.'"""
+    m = re.match(r"^\s*([123])?\s*([A-Za-z ]+?)\s+(\d+):(\d+)(?:\s*[-–]\s*(\d+))?\s*$", ref)
+    if not m:
+        return ref
+    pre, book, ch, v0, v1 = m.groups()
+    book = (_ORD[pre] + " " if pre else "") + book.strip()
+    out = f"{book}, {num_words(ch)}, {num_words(v0)}"
+    if v1:
+        out += f" to {num_words(v1)}"
+    return out + "."
+
+
+STOP = set("a an the and or but of to in is are be for with as at by on it its he she his her him i me my we our you your "
+           "that this so if not no do does".split())
+
+
+def hide_sets(text):
+    """Words to hide in the vanishing-word passes: (pass2 ~1/3 of the key words, pass3 most words)."""
+    words = text.split()
+    key = [i for i, w in enumerate(words) if re.sub(r"[^a-z]", "", w.lower()) not in STOP and len(re.sub(r"[^a-z]", "", w.lower())) > 2]
+    p2 = set(key[1::3]) if len(key) > 2 else set(key[-1:])
+    p3 = set(i for i in range(1, len(words)) if i % 4 != 0 or i in key) - {0}
+    return sorted(p2), sorted(p3)
+
+
 # ------------------------------------------------ like & subscribe (spoken by the cast, aimed at grown-ups)
 CTA_CAST = {1: ("gigi", "benny"), 2: ("ruby", "shelly"), 3: ("benny", "shelly"), 4: ("cody", "gigi"),
             5: ("benny", "brij"), 6: ("cody", "benny"), 7: ("brij", "gigi"), 8: ("shelly", "ruby"),
@@ -147,7 +189,12 @@ def _word_time(clip, word):
 
 
 def compile_episode(ep, onstage_lookup=None):
+    series.set_active(ep.header.get("SERIES", 1))
+    SID = series.ACTIVE
     num = int(ep.header["EPISODE"])
+    finale = series.finale(num)
+    title_say = (f"Virtue Valley! Episode {NUM[num]}: {ep.header['TITLE']}." if SID == 1 else
+                 f"Virtue Valley! {series.cfg()['title']}! Episode {NUM[num]}: {ep.header['TITLE']}.")
     synth = Synth()
     mantra = ep.header["MANTRA"]
     title = ep.header["TITLE"]
@@ -159,7 +206,7 @@ def compile_episode(ep, onstage_lookup=None):
         return synth.add(l.text, l.speaker, l.emotion, l.delivery)
 
     auto = {}
-    auto["title"] = synth.add(f"Virtue Valley! Episode {NUM[num]}: {title}.", "NARRATOR", "excited")
+    auto["title"] = synth.add(title_say, "NARRATOR", "excited")
     auto["say_with_me"] = synth.add("Say it with me!", "NARRATOR", "excited")
     auto["mantra_n"] = synth.add(mantra, "NARRATOR", "happy")
     auto["your_turn"] = synth.add("Now YOU say it!", "NARRATOR", "excited")
@@ -168,17 +215,25 @@ def compile_episode(ep, onstage_lookup=None):
     auto["wonderful"] = synth.add("Wonderful!", "NARRATOR", "joyful")
     auto["quiz_intro"] = synth.add("Quiz time! Let's see what you remember!", "NARRATOR", "excited")
     auto["quiz_outro"] = synth.add("Amazing remembering! You're a Virtue Valley superstar!", "NARRATOR", "joyful")
-    if num < 10:
+    if not finale:
         auto["outro1"] = synth.add("That's all for today in Virtue Valley. Remember...", "NARRATOR", "happy")
         auto["outro2"] = synth.add("See you next time, little hearts!", "NARRATOR", "joyful")
     else:
         auto["outro1"] = synth.add("Thank you for growing with us in Virtue Valley. Remember...", "NARRATOR", "loving")
         auto["outro2"] = synth.add("The valley is always here for you. Goodbye, little hearts!", "NARRATOR", "loving")
     auto["bye"] = [synth.add("Bye-bye!", k, "joyful") for k in KIDS]
+    if SID > 1:
+        auto["v_together"] = synth.add("Now let's say it together!", "NARRATOR", "excited")
+        auto["v_hide1"] = synth.add("Uh-oh! Some words are hiding! Can you still say it?", "NARRATOR", "excited")
+        auto["v_hide2"] = synth.add("Now most of the words are hiding! You can do it!", "NARRATOR", "excited")
+        auto["v_where"] = synth.add("And where is it in the Bible?", "NARRATOR", "happy")
+        auto["v_well"] = synth.add("Wonderful! Now God's Word is hiding in your heart!", "NARRATOR", "joyful")
+        auto["p_title"] = synth.add("Story time! A story from the Bible.", "NARRATOR", "happy")
     cta_a, cta_b = CTA_CAST.get(num, ("gigi", "benny"))
-    auto["cta1"] = synth.add(CTA_START, cta_a, "excited")
+    cta_start = series.cfg()["cta_start"]
+    auto["cta1"] = synth.add(cta_start, cta_a, "excited")
     auto["cta1b"] = synth.add(CTA_START_B, cta_b, "joyful")
-    cta_end_text = CTA_END_10 if num == 10 else CTA_END
+    cta_end_text = CTA_END_10 if finale else CTA_END
     auto["cta2"] = synth.add(cta_end_text, cta_b, "joyful")
     auto["cta2b"] = synth.add(CTA_END_B, cta_a, "joyful")
 
@@ -197,6 +252,12 @@ def compile_episode(ep, onstage_lookup=None):
             if "C" not in f:
                 opts = f"A: {f['A']}. Or B: {f['B']}."
             seg.fields["_opts"] = synth.add(opts, "NARRATOR", "happy")
+        if seg.type == "VERSE":
+            vt = seg.fields["TEXT"]
+            seg.fields["_read"] = synth.add(vt, "bo", "loving", "slow")
+            seg.fields["_kids"] = [synth.add(vt, k, "happy") for k in KIDS]
+            seg.fields["_ref"] = synth.add(speak_ref(seg.params["ref"]), "NARRATOR", "happy")
+            seg.fields["_refkid"] = [synth.add(speak_ref(seg.params["ref"]), k, "joyful") for k in KIDS]
         if seg.type == "QUIZ":
             for i, q in enumerate(seg.quiz):
                 q["_q"] = synth.add(f"Question {NUM[i + 1]}. {q['Q']}", "NARRATOR", "happy")
@@ -240,7 +301,7 @@ def compile_episode(ep, onstage_lookup=None):
         t = plan.start
         if seg.type in ("COLD_OPEN", "STORY", "SEED", "TEASER"):
             if seg.type == "SEED":
-                p["setting"] = "virtue_tree"
+                p["setting"] = series.cfg()["hub"]
                 p.setdefault("time", "sunset")
             p.setdefault("time", "day")
             p.setdefault("weather", "clear")
@@ -254,7 +315,7 @@ def compile_episode(ep, onstage_lookup=None):
                 chapters.append((plan.start, "The Virtue Tree"))
                 p["recap"] = True
             elif seg.type == "SEED":
-                chapters.append((plan.start, "The Virtue Fruit"))
+                chapters.append((plan.start, "The Virtue Fruit" if SID == 1 else "The Spirit Fruit"))
             elif seg.type == "TEASER":
                 chapters.append((plan.start, "Next Time"))
             if seg.type == "STORY" and seen_title:
@@ -262,8 +323,11 @@ def compile_episode(ep, onstage_lookup=None):
             t += LEAD
             last_spk = None
             onstage = set()
+            spoke = False
             for it in seg.items:
                 if it.kind == "dir":
+                    if not spoke and it.name in ("prop", "give") or (not spoke and it.name == "fx" and it.args[0] == "spots"):
+                        it.kw["quiet"] = "1"       # set-dressing before the first line: no puff / pop
                     if it.name in ("cast", "enter"):
                         onstage.add(it.args[0])
                     if it.name == "exit":
@@ -280,7 +344,7 @@ def compile_episode(ep, onstage_lookup=None):
                     elif it.name == "music":
                         plan.music.append((t, it.args[0]))
                     elif it.name == "fx":
-                        t += FX_COST.get(it.args[0], 0.2)
+                        t += 0.0 if it.kw.get("quiet") else FX_COST.get(it.args[0], 0.2)
                         if it.args[0] == "seed_glow":
                             plan.sfx.append((t - FX_COST["seed_glow"] + 0.4, "magic"))
                         if it.args[0] == "golden_blossom":
@@ -288,6 +352,7 @@ def compile_episode(ep, onstage_lookup=None):
                     else:
                         t += DIR_COST.get(it.name, 0.0)
                 else:
+                    spoke = True
                     gap = GAP_SAME if it.speaker == last_spk else GAP_CHANGE
                     if last_spk is not None:
                         t += gap
@@ -313,7 +378,7 @@ def compile_episode(ep, onstage_lookup=None):
             main = clip_of(auto["cta2" if end else "cta1"])
             ls = t
             spk = cta_b if end else cta_a
-            t = add_line(plan, t, spk, cta_end_text if end else CTA_START, main, actors=[spk]) + 0.35
+            t = add_line(plan, t, spk, cta_end_text if end else cta_start, main, actors=[spk]) + 0.35
             tl = _word_time(main, "LIKE")
             ts = _word_time(main, "SUBSCRIBE")
             tl = ls + (tl if tl is not None else 1.5)
@@ -328,7 +393,7 @@ def compile_episode(ep, onstage_lookup=None):
             seen_title = True
             plan.music.append((t, "intro"))
             c = clip_of(auto["title"])
-            add_line(plan, t + 6.2, "NARRATOR", f"Virtue Valley! Episode {NUM[num].title()}: {title}.", c)
+            add_line(plan, t + 6.2, "NARRATOR", title_say.replace(f"Episode {NUM[num]}", f"Episode {NUM[num].title()}"), c)
             t = max(t + 13.5, t + 6.2 + c.duration + 2.0)
             plan.sfx.append((plan.start + 0.2, "chime"))
             plan.sfx.append((plan.start + 5.8, "sparkle"))
@@ -347,7 +412,7 @@ def compile_episode(ep, onstage_lookup=None):
                     secs = int(p.get("seconds", 5))
                     plan.card["countdown"] = (t, secs)
                     for k in range(secs):
-                        plan.sfx.append((t + k, "tick"))
+                        plan.sfx.append((t + k, f"count{k}"))
                     plan.sfx.append((t + secs, "ding"))
                     t += secs + 0.6
                     last = None
@@ -358,7 +423,163 @@ def compile_episode(ep, onstage_lookup=None):
                     t = add_line(plan, t, it.speaker, it.text, clip, it)
                     last = it.speaker
             t += 0.6
-            chapters.append((plan.start, "What Would You Do?" if p.get("kind", "choice") == "choice" else "Think About It!"))
+            chapters.append((plan.start, {"choice": "What Would You Do?", "predict": "What Will Happen Next?",
+                                          "spot": "Can You Spot It?"}.get(p.get("kind", "choice"), "Think About It!")))
+        elif seg.type == "VERSE":
+            plan.music.append((t, p.get("music", "reverent")))
+            chapters.append((plan.start, "Memory Verse"))
+            vt = seg.fields["TEXT"]
+            plan.card["verse"] = vt
+            plan.card["ref"] = p["ref"]
+            plan.sfx.append((t + 0.3, "page"))
+            t += 1.6
+            for it in seg.items:
+                if it.kind == "line":
+                    clip = synth.get(synth.add(it.text, it.speaker, it.emotion, it.delivery))
+                    t = add_line(plan, t, it.speaker, it.text, clip, it, [it.speaker] if it.speaker != "NARRATOR" else []) + 0.35
+            h2, h3 = hide_sets(vt)
+            rc = synth.get(seg.fields["_read"])
+            plan.card["read"] = (t, rc)
+            t = add_line(plan, t, "bo", vt, rc, actors=["bo"], silent=True) + 0.7
+            t = add_line(plan, t, "NARRATOR", "Now let's say it together!", clip_of(auto["v_together"])) + 0.3
+            kc = clip_of(seg.fields["_kids"])
+            plan.card["passes"] = []
+            plan.card["passes"].append((t, kc, []))
+            t = add_line(plan, t, "ALL", vt, kc, actors=list(KIDS), silent=True) + 0.6
+            plan.sfx.append((t, "pop"))
+            t = add_line(plan, t, "NARRATOR", "Uh-oh! Some words are hiding! Can you still say it?", clip_of(auto["v_hide1"])) + 0.5
+            plan.card["passes"].append((t, kc, h2))
+            t = add_line(plan, t, "ALL", vt, kc, actors=list(KIDS), silent=True) + 0.6
+            plan.sfx.append((t, "pop"))
+            t = add_line(plan, t, "NARRATOR", "Now most of the words are hiding! You can do it!", clip_of(auto["v_hide2"])) + 0.5
+            plan.card["passes"].append((t, kc, h3))
+            t = add_line(plan, t, "ALL", vt, kc, actors=list(KIDS), silent=True) + 0.6
+            t = add_line(plan, t, "NARRATOR", "And where is it in the Bible?", clip_of(auto["v_where"])) + 0.3
+            plan.card["ref_at"] = t
+            plan.sfx.append((t, "chime"))
+            t = add_line(plan, t, "ALL", speak_ref(p["ref"]), clip_of(seg.fields["_refkid"]), actors=list(KIDS)) + 0.5
+            plan.card["done_at"] = t
+            plan.sfx.append((t, "sparkle"))
+            t = add_line(plan, t, "NARRATOR", "Wonderful! Now God's Word is hiding in your heart!", clip_of(auto["v_well"])) + 1.0
+        elif seg.type == "PARABLE":
+            plan.music.append((t, p.get("music", "parable")))
+            chapters.append((plan.start, f"Bible Story: {p.get('title', '')}"))
+            plan.card["title"] = p.get("title", "")
+            plan.card["ref"] = p.get("ref", "")
+            plan.card["mood"] = p.get("mood", "day")
+            plan.sfx.append((t + 0.2, "whoosh"))
+            plan.sfx.append((t + 0.9, "chime"))
+            t += 3.4                                   # curtain rises on the title
+            last_spk = None
+            for it in seg.items:
+                if it.kind == "dir":
+                    plan.events.append((t, it))
+                    nm = it.name
+                    if nm == "pause":
+                        t += float(it.args[0])
+                    elif nm == "sfx":
+                        plan.sfx.append((t, it.args[0]))
+                        t += 0.08
+                    elif nm == "music":
+                        plan.music.append((t, it.args[0]))
+                    elif nm == "scene":
+                        if any(e[1].name == "scene" for e in plan.events[:-1]):
+                            plan.sfx.append((t, "whoosh"))
+                            t += 1.1                   # curtain swish to the next scene
+                    elif nm == "pfx":
+                        fx = it.args[0]
+                        if fx == "lightning":
+                            plan.sfx.append((t, "thunder"))
+                            t += 0.4
+                        elif fx in ("rainbow", "dove"):
+                            plan.sfx.append((t, "magic" if fx == "rainbow" else "whoosh"))
+                            t += 1.2
+                        elif fx == "storm_on":
+                            plan.sfx.append((t, "wind"))
+                            t += 0.4
+                        elif fx == "glow":
+                            plan.sfx.append((t, "sparkle"))
+                            t += 0.5
+                        elif fx == "hearts":
+                            plan.sfx.append((t, "chime"))
+                            t += 0.5
+                        elif fx == "rain_on":
+                            t += 0.3
+                    elif nm == "pmove":
+                        t += 0.25
+                    elif nm in ("puppet", "pexit", "pact"):
+                        t += 0.12
+                else:
+                    if last_spk is not None:
+                        t += GAP_SAME if it.speaker == last_spk else GAP_CHANGE
+                    if it.speaker == "ALL":
+                        clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in KIDS])
+                        actors = list(KIDS)
+                    else:
+                        clip = synth.get(synth.add(it.text, it.speaker, it.emotion, it.delivery))
+                        actors = [] if it.speaker in ("NARRATOR", "HOST") else [it.speaker]
+                    t = add_line(plan, t, it.speaker, it.text, clip, it, actors)
+                    last_spk = it.speaker
+            t += 1.4
+        elif seg.type == "DIAGRAM":
+            plan.music.append((t, p.get("music", "think")))
+            chapters.append((plan.start, f"Picture It: {p.get('title', '')}"))
+            plan.card["reveal"] = {}
+            plan.sfx.append((t + 0.2, "whoosh"))
+            t += 1.8
+            last_spk = None
+            for it in seg.items:
+                if it.kind == "dir":
+                    if it.name == "reveal" and it.args:
+                        plan.card["reveal"][it.args[0]] = t
+                        plan.sfx.append((t, "pop"))
+                        t += 0.45
+                    elif it.name == "pause":
+                        t += float(it.args[0])
+                    elif it.name == "sfx":
+                        plan.sfx.append((t, it.args[0]))
+                else:
+                    if last_spk is not None:
+                        t += GAP_CHANGE
+                    if it.speaker == "ALL":
+                        clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in KIDS])
+                        actors = list(KIDS)
+                    else:
+                        clip = synth.get(synth.add(it.text, it.speaker, it.emotion, it.delivery))
+                        actors = [] if it.speaker in ("NARRATOR", "HOST") else [it.speaker]
+                    t = add_line(plan, t, it.speaker, it.text, clip, it, actors)
+                    last_spk = it.speaker
+            missing = [k for k in seg.steps if k not in plan.card["reveal"]]
+            for i, k in enumerate(missing):
+                plan.card["reveal"][k] = t + 0.3 + 0.5 * i
+                plan.sfx.append((t + 0.3 + 0.5 * i, "pop"))
+            t += 0.5 * len(missing) + 1.6
+        elif seg.type == "PRAYER":
+            plan.music.append((t, p.get("music", "reverent")))
+            chapters.append((plan.start, "Let's Pray"))
+            plan.sfx.append((t + 0.4, "chime"))
+            t += 2.2
+            last_spk = None
+            for it in seg.items:
+                if it.kind == "dir":
+                    if it.name == "pause":
+                        t += float(it.args[0])
+                    elif it.name == "sfx":
+                        plan.sfx.append((t, it.args[0]))
+                    continue
+                if last_spk is not None:
+                    t += 0.5
+                if it.speaker == "ALL":
+                    clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in KIDS])
+                    actors = list(KIDS)
+                    plan.card["amen"] = t
+                else:
+                    clip = synth.get(synth.add(it.text, it.speaker, it.emotion, it.delivery))
+                    actors = [] if it.speaker in ("NARRATOR", "HOST") else [it.speaker]
+                t = add_line(plan, t, it.speaker, it.text, clip, it, actors)
+                last_spk = it.speaker
+            plan.sfx.append((t + 0.1, "sparkle"))
+            t += 1.8
         elif seg.type == "MANTRA":
             plan.music.append((t, "warm"))
             chapters.append((plan.start, "Say It Together"))
@@ -373,7 +594,7 @@ def compile_episode(ep, onstage_lookup=None):
             t = add_line(plan, t, "NARRATOR", mantra, mc) + 0.4
             t = add_line(plan, t, "NARRATOR", "Now YOU say it!", clip_of(auto["your_turn"])) + 0.3
             plan.card["m2"] = (t, mc)
-            plan.sfx += [(t + k * mc.duration / 4, "tick") for k in range(4)]
+            plan.sfx += [(t + k * mc.duration / 4, "clap") for k in range(4)]
             t += mc.duration * 1.15 + 0.6
             t = add_line(plan, t, "NARRATOR", "One more time, all together!", clip_of(auto["all_together"])) + 0.3
             ac = clip_of(auto["mantra_all"])
@@ -397,7 +618,7 @@ def compile_episode(ep, onstage_lookup=None):
                 t = add_line(plan, t, "NARRATOR", "", synth.get(q["_opts"])) + 0.3
                 qd["countdown"] = (t, 4)
                 for k in range(4):
-                    plan.sfx.append((t + k, "tick"))
+                    plan.sfx.append((t + k, f"count{k}"))
                 t += 4.0
                 qd["reveal"] = t
                 plan.sfx.append((t, "ding"))
@@ -425,12 +646,12 @@ def compile_episode(ep, onstage_lookup=None):
             chapters.append((plan.start, "Goodbye!"))
             t += 1.2
             o1 = clip_of(auto["outro1"])
-            t = add_line(plan, t, "NARRATOR", o1 and ("That's all for today in Virtue Valley. Remember..." if num < 10 else "Thank you for growing with us in Virtue Valley. Remember..."), o1) + 0.3
+            t = add_line(plan, t, "NARRATOR", o1 and ("That's all for today in Virtue Valley. Remember..." if not finale else "Thank you for growing with us in Virtue Valley. Remember..."), o1) + 0.3
             mc = clip_of(auto["mantra_n"])
             plan.card["mantra_at"] = t
             t = add_line(plan, t, "NARRATOR", mantra, mc) + 0.4
             o2 = clip_of(auto["outro2"])
-            t = add_line(plan, t, "NARRATOR", "See you next time, little hearts!" if num < 10 else "The valley is always here for you. Goodbye, little hearts!", o2) + 0.3
+            t = add_line(plan, t, "NARRATOR", "See you next time, little hearts!" if not finale else "The valley is always here for you. Goodbye, little hearts!", o2) + 0.3
             bc = clip_of(auto["bye"])
             t = add_line(plan, t, "ALL", "Bye-bye!", bc, actors=list(KIDS)) + 3.5
         plan.end = snap(t + 0.4)
@@ -441,12 +662,54 @@ def compile_episode(ep, onstage_lookup=None):
 
     subs = build_subtitles(plans)
     return Plan(ep=ep, number=num, segments=plans, duration=T, chapters=chapters, subtitles=subs,
-                virtue_color=VIRTUE_COLORS[num - 1])
+                virtue_color=series.color(num))
 
 
 SPEAKER_LABEL = {"NARRATOR": None, "HOST": None, "ALL": "Everyone", "bo": "Grandpa Bo", "clover": "Mama Clover",
                  "gigi": "Gigi", "shelly": "Shelly", "ruby": "Ruby", "benny": "Benny", "cody": "Cody", "brij": "Brij",
                  "applewood": "Mother Applewood"}
+
+
+def _sub_chunks(words, max_chars):
+    """Split a line into the fewest subtitle chunks that fit, with balanced
+    lengths, preferring breaks after punctuation and never stranding one word."""
+    text = " ".join(words)
+    if len(text) <= max_chars:
+        return [words]
+    n = math.ceil(len(text) / max_chars)
+    m = len(words)
+    best = None
+
+    def cost(chunks):
+        lens = [len(" ".join(c)) for c in chunks]
+        if max(lens) > max_chars + 6:
+            return 1e9
+        c = (max(lens) - min(lens)) * 1.0
+        for ch in chunks[:-1]:
+            last = ch[-1]
+            if last.endswith((".", "!", "?")):
+                c -= 14
+            elif last.endswith((",", ";", ":", "...", "…", "—")):
+                c -= 7
+        c += sum(40 for ch in chunks if len(ch) < 2)
+        return c
+    for nn in (n, n + 1):
+        if nn > m:
+            break
+        if nn == 2:
+            cands = [[words[:j], words[j:]] for j in range(1, m)]
+        elif nn == 3:
+            cands = [[words[:i], words[i:j], words[j:]] for i in range(1, m - 1) for j in range(i + 1, m)]
+        else:
+            per = math.ceil(m / nn)
+            cands = [[words[k:k + per] for k in range(0, m, per)]]
+        for cd in cands:
+            cc = cost(cd)
+            if best is None or cc < best[0]:
+                best = (cc, cd)
+        if best and best[0] < 1e8:
+            break
+    return best[1]
 
 
 def build_subtitles(plans, max_chars=58):
@@ -456,18 +719,7 @@ def build_subtitles(plans, max_chars=58):
             if not le.text or le.silent:
                 continue
             words = le.text.split()
-            chunks, cur = [], []
-            for w in words:
-                if cur and len(" ".join(cur + [w])) > max_chars:
-                    chunks.append(cur)
-                    cur = [w]
-                else:
-                    cur.append(w)
-                    if w.endswith((".", "!", "?")) and len(" ".join(cur)) > max_chars * 0.55:
-                        chunks.append(cur)
-                        cur = []
-            if cur:
-                chunks.append(cur)
+            chunks = _sub_chunks(words, max_chars)
             total = sum(len(" ".join(c)) for c in chunks) or 1
             wt = le.clip.words if le.clip is not None else []
             t0 = le.start
@@ -484,5 +736,12 @@ def build_subtitles(plans, max_chars=58):
                     e = t0 + dur * (consumed + len(" ".join(ch))) / total
                 consumed += len(" ".join(ch))
                 widx += n
-                subs.append((s, max(e, s + 0.6), le.speaker, " ".join(ch), plan.type))
-    return subs
+                subs.append([s, max(e, s + 1.0), le.speaker, " ".join(ch), plan.type])
+    subs.sort(key=lambda x: x[0])
+    # readability: at least ~1 s and <= ~21 chars/s where the gap allows; never overlap the next cue
+    for i, sb in enumerate(subs):
+        need = max(1.0, len(sb[3]) / 21.0)
+        nxt = subs[i + 1][0] if i + 1 < len(subs) else sb[1] + 5
+        sb[1] = max(sb[1], min(sb[0] + need, nxt - 0.04))
+        sb[1] = min(sb[1], nxt - 0.04) if nxt > sb[0] + 0.3 else sb[1]
+    return [tuple(x) for x in subs]

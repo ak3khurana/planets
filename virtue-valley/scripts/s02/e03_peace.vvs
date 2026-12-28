@@ -1,0 +1,413 @@
+SERIES: 2
+EPISODE: 3
+VIRTUE: Peace
+TITLE: The Thunder Night
+MANTRA: Peace inside, peace beside!
+LOGLINE: When a tree-house quarrel splits the friends into two teams who won't speak, a wild thunder night, Grandpa Bo's shadow-puppet story of Jesus calming the storm, and one careful little peacemaker show everyone where real peace comes from.
+THUMB_TEXT: CODY'S SECRET FEAR
+THUMB_CHAR: cody
+THUMB_EMOTION: scared
+THUMB_PROP: lantern
+THUMB_SETTING: cottage
+
+# ---------------------------------------------------------------- HOOK (open loops: what was Cody about to say? why aren't they speaking?)
+=== COLD_OPEN | setting=cottage | time=night | weather=storm | music=storm
+@cast cody 0.24 scared facing=left
+@cast brij 0.5 worried
+@cast gigi 0.76 angry facing=right
+@give lantern brij
+@fx lightning
+@sfx thunder
+NARRATOR (slow): A wild storm over Virtue Valley. And two best friends... who are NOT speaking.
+GIGI (angry, look=camera): Hmph! I'm not talking to Cody. Not tonight. Not EVER.
+@emote cody storm
+CODY (scared, tremble, look=camera, shot=close): And I'm NOT scared of thunder. Carrots don't get scared. Nope.
+BRIJ (worried, whisper, look=camera): Oh dear. Two storms tonight. One outside... and one in here.
+@sfx wind
+NARRATOR: Then came the biggest BOOM Virtue Valley had ever heard.
+@fx lightning
+@sfx thunder
+@fx screen_shake
+@fx dim
+CODY (scared, shout, look=gigi, shot=close): GIGI! I... I...!
+@pause 0.8
+NARRATOR: What was Cody about to say? And how did two best friends stop speaking? Let's go back to that morning...
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (Spirit Fruits 2/9)
+=== STORY | setting=vine_arbor | time=dawn | weather=cloudy | music=wonder
+@cast shelly 0.36 happy
+@cast bo 0.62 happy
+@give toy_lamb shelly
+@give bible bo
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+SHELLY (joyful, point): Look! Rose red, for Love. Love stops to help!
+SHELLY (loving): And sunshine gold, for Joy. Joy is deeper than happy!
+NARRATOR: Two Spirit Fruits glow. Seven to go!
+BO (thinking): The Good Book says, "The fruit of the Spirit is love, joy, peace..." Today: Peace.
+@sfx wind
+BO (thinking, look=camera): Hmm-hmm. Here's my question. When the thunder booms, and friends are fighting... can a heart still be full of peace? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the quarrel
+=== STORY | setting=forest | time=day | music=playful | chapter="Two Plans, One Tree"
+@cast benny 0.14 happy
+@cast ruby 0.27 happy
+@cast cody 0.4 excited
+@cast brij 0.53 happy
+@cast gigi 0.66 excited
+@cast shelly 0.8 happy
+@give map cody
+@give scroll gigi
+@give hammer brij
+@prop plank 0.9
+@sfx birds
+NARRATOR: That morning, in the Whispering Woods, the friends found the perfect tree for a tree-house!
+BENNY (excited, wiggle): A tree-house! With a snack shelf! And a spare snack shelf, for emergencies.
+BRIJ (happy, nod): Planks, rope, hammer! But first, we need ONE plan.
+CODY (excited, point): MY plan! A giant slide! Climb up, then WHOOSH! Root-tastic!
+GIGI (excited, bounce): No, MY plan! A lookout at the very top, to see the whole valley!
+CODY (thinking, look=gigi): A lookout? You just sit there. Boring!
+GIGI (angry, look=cody): A slide? Too fast to see anything. Silly!
+@music tension
+CODY (angry, shout, shot=close): You ALWAYS want to climb everything!
+GIGI (angry, shout, shot=close): And YOU always have to be the fastest!
+@sfx crack
+@emote cody anger
+@emote gigi anger
+NARRATOR: Uh-oh. "You ALWAYS..." Words like that are sticks on a campfire. Watch the quarrel grow!
+CODY (angry, point): Fine! Who's on Team Cody?
+RUBY (determined, nod): Slides are faster. Team Cody. Core-rect!
+BENNY (thinking): Does Team Cody have snacks? ...Team Cody!
+GIGI (angry, point): Who's on Team Gigi?
+SHELLY (shy, look=gigi): Um... I like lookouts. Team Gigi, I guess.
+@move cody 0.46
+@move gigi 0.6
+CODY (determined, look=brij): Brij is on MY team!
+GIGI (determined, look=brij): No, Brij is on MY team!
+@action brij shake
+@emote brij sweat
+BRIJ (surprised, shout, shot=close): Please! I am an eggplant, not a tug-of-war rope!
+BRIJ (sad): I like BOTH plans. I won't choose.
+CODY (angry, look=gigi): Then Team Cody isn't talking to Team Gigi!
+GIGI (angry, look=cody): Team Gigi stopped talking FIRST! Hmph!
+@move cody 0.34
+@move gigi 0.72
+@face cody left
+@face gigi right
+@music sad
+NARRATOR: So no tree-house got built. Just two teams... and one sad eggplant in the middle.
+BRIJ (sad, sigh, look=camera): I can mend a fence. But how do you mend a quarrel?
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: Two friends are fighting. Both want YOU on their team. What would you do?
+A: Join the side with the better plan
+B: Stay out of it. It's not my fight.
+C: Try to help them make peace
+NARRATOR: Poor Brij is stuck in the middle. What would YOU do? Say A, B, or C!
+@countdown
+NARRATOR: Picking a side feels fair. Staying out feels safe. But is there another way? Keep watching!
+
+# ---------------------------------------------------------------- ACT 2 — the thunder night (the cold-open moment)
+=== STORY | setting=cottage | time=night | weather=storm | music=playful | chapter="Two Teams, One Storm"
+@caption That night, at Mama Clover's cottage...
+@cast ruby 0.12 neutral facing=left
+@cast benny 0.23 happy
+@cast cody 0.34 neutral facing=left
+@cast brij 0.5 worried
+@cast gigi 0.64 neutral facing=right
+@cast shelly 0.76 happy
+@cast clover 0.88 happy
+@give lantern brij
+@prop picnic_blanket 0.34
+CLOVER (joyful, shot=wide): Welcome to the Valley Sleepover! Oh, my stars and butter. Why is everyone on two sides of my rug?
+BENNY (happy, look=shelly): Team Cody would like to say... please pass the popcorn.
+SHELLY (shy, look=benny): Team Gigi says... the popcorn is on OUR side.
+BENNY (surprised, look=camera): Team Cody says... that's bananas!
+CLOVER (thinking, sigh): A storm outside, and a storm inside, too. I'll warm some honey milk.
+@exit clover to=right
+@fx lightning
+@sfx thunder
+@action cody jump
+@emote cody exclaim
+NARRATOR: Did you see Cody jump? Hmm...
+CODY (embarrassed, fast, look=camera): Ha! I LOVE thunder! It's like... clapping. For carrots.
+@fx lightning
+@sfx thunder
+@action cody shrink
+CODY (scared, whisper): I'm not hiding. I'm... checking the blanket. For crumbs.
+BENNY (excited, look=cody): Did you find any? Asking for a friend.
+GIGI (angry, look=camera): Hmph! I'm not talking to Cody. Not EVER.
+@sfx wind
+NARRATOR: Remember? Here comes the biggest BOOM of all...
+@fx lightning
+@sfx thunder
+@fx screen_shake
+@fx dim
+CODY (scared, shout, look=gigi, shot=close): GIGI! I... I...!
+@sfx knock
+@enter bo 0.88 from=right happy
+@fx undim
+@music warm
+BO (happy, shot=wide): Hmm-hmm! Good evening! Let's get that lantern glowing. I've come for the bedtime story.
+CODY (embarrassed, look=bo): I... um... nothing. Never mind.
+NARRATOR: Hmm. What was Cody going to say?
+GIGI (angry, look=bo): Grandpa Bo, Cody and I are not speaking. Forever.
+CODY (angry, look=bo): Tell her I said... forever and a DAY.
+BO (thinking, nod): Hmm-hmm. Then let me tell you a story from the Good Book... about a storm.
+@give bible bo
+@music parable
+
+# ---------------------------------------------------------------- BIBLE STORY (shadow puppets)
+=== PARABLE | title="Jesus Calms the Storm" | ref="Mark 4:35-41" | mood=sunset
+@scene sea mood=sunset
+@puppet boat1 boat 0.5 y=water
+@puppet f1 man 0.4 y=water facing=right
+@puppet f2 man 0.48 y=water facing=right
+@puppet jesus1 jesus 0.6 y=water facing=left
+BO (loving): One evening, Jesus said to His friends, "Let's go over to the other side." So they set off across the sea in a boat.
+@pact jesus1 sleep
+NARRATOR (slow): Jesus lay down in the back of the boat, on a cushion... and fell fast asleep.
+@mood storm
+@pfx storm_on
+@sfx wind
+BO (worried): Then a big wind storm came roaring across the water.
+@pfx lightning
+@sfx thunder
+@pfx shake
+@sfx splash
+BO (scared): Waves crashed into the boat, until it was filling up with water!
+@pact f1 cower
+@pact f2 cower
+NARRATOR: Some of Jesus' friends were fishermen. They knew all about boats. And even THEY were scared!
+CODY (surprised, whisper): And Jesus was still... ASLEEP? In THAT?
+@pact f1 point
+BO (worried): They woke Him up. "Teacher! Don't you care that we are dying?"
+@pact jesus1 stand
+@pact jesus1 raise
+BO (determined, slow): Jesus got up. He spoke to the wind, and said to the sea, "Peace! Be still!"
+@pfx storm_off
+@mood day
+@pfx glow jesus1
+@pause 1.5
+NARRATOR (whisper): The wind stopped. The waves lay down flat. And there was a great calm.
+@pact f1 stand
+@pact f2 stand
+BO (loving): Jesus asked them, "Why are you so afraid? How is it that you have no faith?"
+@pact f1 lookup
+@pact f2 lookup
+NARRATOR: His friends whispered, "Who is this? Even the wind and the sea obey Him!"
+BO (loving): Hmm-hmm. The storm was big. But the One in the boat was bigger. And He was with them the whole time.
+BRIJ (thinking, whisper): If Jesus can calm a storm... can He help calm a quarrel?
+
+# ---------------------------------------------------------------- MENTOR: the peacemaker
+=== STORY | setting=cottage | time=night | weather=storm | music=warm | chapter="Blessed Are the Peacemakers"
+@cast ruby 0.12 thinking
+@cast benny 0.23 thinking
+@cast cody 0.34 thinking facing=left
+@cast brij 0.5 thinking
+@cast gigi 0.64 thinking facing=right
+@cast shelly 0.76 thinking
+@cast bo 0.88 loving
+@give bible bo
+@give lantern brij
+BO (loving, look=brij): Hmm-hmm. I think He would love to, Brij. And often, He uses a peacemaker.
+BO (loving, look=camera, shot=close): Jesus said, "Blessed are the peacemakers, for they shall be called children of God."
+BRIJ (thinking, idea): A peacemaker. Like a bridge-builder... but for hearts?
+BO (happy, nod): Exactly. Peace inside: trusting God is with you. Then peace beside: helping others make up.
+BO (happy, look=camera): Peace inside, peace beside!
+@emotion brij determined
+BRIJ (determined, look=camera): Then I won't pick a team. I'll pick peace.
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=6
+Q: How do you think Brij will try to make peace?
+A: Decide who was right and who was wrong
+B: Help each friend listen to the other
+C: Say, "Just shake hands and forget it!"
+NARRATOR: Brij wants to be a peacemaker. What will he do first? Say A, B, or C!
+@countdown
+NARRATOR: Deciding who's right, or a quick handshake, sounds easy. Let's see!
+
+# ---------------------------------------------------------------- CLIMAX / REPAIR
+=== STORY | setting=cottage | time=night | weather=storm | music=think | chapter="Peace Inside, Peace Beside"
+@cast ruby 0.1 thinking
+@cast benny 0.2 thinking
+@cast cody 0.32 neutral facing=left
+@cast brij 0.5 determined
+@cast gigi 0.68 neutral facing=right
+@cast shelly 0.8 thinking
+@cast bo 0.9 loving
+@give lantern brij
+BRIJ (determined): Peacemaker step one: stop, breathe... and ask God to help us.
+@face cody right
+@face gigi left
+NARRATOR: Let's breathe with them! In... two... three... four.
+@pause 2
+NARRATOR: And out... two... three... four.
+@pause 2
+BRIJ (happy, look=cody): Step two: listen first. Cody, why does the slide matter so much to you?
+CODY (shy, look=brij): Because being fast is the one thing I'm best at. I wanted everyone to love my idea.
+GIGI (surprised, look=cody): Oh. I didn't know that.
+BRIJ (happy, look=gigi): Gigi, why the lookout?
+GIGI (shy, look=brij): So we could all see the whole valley together.
+CODY (surprised, look=gigi): Oh. That's... actually really nice.
+@music tension
+@fx lightning
+@sfx thunder
+@fx screen_shake
+CODY (scared, shout, look=gigi, shot=close): GIGI! I... I...
+@pause 1
+CODY (scared, tremble, shot=close): I'm SCARED of thunder! I just didn't want anyone to know.
+NARRATOR: THAT's what Cody was trying to say! Did you guess it?
+@music warm
+@move brij 0.6
+@move gigi 0.43
+GIGI (loving, look=cody): Me too, a little. Here, Cody. Hold my hoof.
+@emote cody heart
+BO (loving, look=cody): Hmm-hmm. Remember the boat? The storm is loud. But God is right here, and He's bigger than any storm.
+CODY (loving, whisper): Dear God, please help me feel your peace.
+@pause 1
+NARRATOR: The thunder still rumbled. But inside Cody, something grew quiet and calm.
+BRIJ (happy): Step three: say sorry first.
+CODY (determined, look=gigi): I'll say sorry FIRST! I'm the fastest!
+GIGI (determined, look=cody): No! I'LL say sorry first!
+CODY (loving, fast): I'm sorry I said "you always"!
+GIGI (loving, fast): I'm SORRIER! I called your plan silly!
+CODY (joyful, shout): I'm the SORRIEST carrot in the valley!
+@action brij cheer
+BRIJ (joyful): It's a tie!
+@fx hearts
+BENNY (excited, look=shelly): So... can Team Cody have popcorn now?
+BO (happy, look=camera): Remember the question in your pocket? Can a heart have peace when thunder booms? Yes! Because God is in the boat with us.
+CODY (joyful, look=gigi): Peace inside...
+GIGI (joyful, look=cody): ...peace beside!
+
+# ---------------------------------------------------------------- RESOLUTION
+=== STORY | setting=forest | time=day | music=triumph | chapter="Team Tree-House"
+@caption The next morning...
+@cast benny 0.14 happy
+@cast ruby 0.27 happy
+@cast cody 0.4 joyful
+@cast brij 0.53 happy
+@cast gigi 0.66 joyful
+@cast shelly 0.8 happy
+@give hammer brij
+@prop plank 0.9
+@sfx birds
+@sfx knock
+@sfx knock
+NARRATOR: Out came the sun... and out came the hammers!
+BRIJ (proud): I measured twice! Gigi's lookout goes at the very top...
+CODY (excited, point): ...and MY slide comes down the side!
+@move gigi 0.56 y=high
+GIGI (joyful, look=camera): Leaping lettuce! I can see the whole valley! And the Spirit Vine!
+@move cody 0.46 y=high
+CODY (excited): My turn! Climb up Gigi's way...
+@sfx slide
+@run cody 0.72
+CODY (joyful, cheer): ...zoom down Cody's way! Root-tastic!
+RUBY (happy, nod): Now we're Team Tree-House! Core-rect!
+BENNY (joyful, wiggle): With a snack shelf!
+SHELLY (happy, look=camera): I noticed something. Two plans made one better tree-house.
+BRIJ (proud, look=camera): Measure twice, cut once... and make peace first!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="Matthew 5:9"
+TEXT: Blessed are the peacemakers, for they shall be called children of God.
+BO (loving): Hmm-hmm. Jesus said these words Himself. A treasure for every peacemaker. Let's learn it together!
+
+# ---------------------------------------------------------------- DIAGRAM (three peacemaker seeds)
+=== DIAGRAM | kind=seeds | title="Peacemaker Seeds"
+STEP: s1 | Stop, breathe & pray | pray
+STEP: s2 | Listen first | dots
+STEP: s3 | Say sorry first | hands
+NARRATOR: Let's cut open the Fruit of Peace. Look! Three peacemaker seeds.
+@reveal s1
+BRIJ (happy): Seed one: stop, breathe and pray. "Dear God, help me." That calms the storm inside.
+@reveal s2
+BRIJ (thinking): Seed two: listen first. Ask, "Why does it matter to you?" Then really listen.
+@reveal s3
+BRIJ (proud): Seed three: say sorry first. Even if it turns into a race!
+NARRATOR: Plant these three seeds, and watch peace grow!
+
+# ---------------------------------------------------------------- REWARD (Spirit Fruits 3/9)
+=== SEED | time=sunset | music=wonder
+@cast ruby 0.12 happy
+@cast benny 0.24 happy
+@cast cody 0.36 happy
+@cast bo 0.5 happy
+@cast gigi 0.62 happy
+@cast brij 0.75 happy
+@cast shelly 0.88 happy
+BO (happy): Hmm-hmm. A storm outside, a storm inside. And God brought peace to both.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The third Spirit Fruit is glowing! Sky blue, like the calm after a storm.
+ALL (joyful, cheer): Wooooow!
+@fx sparkles brij
+BRIJ (shy, look=camera): I didn't fix it with a hammer. God helped us listen.
+CODY (joyful, look=gigi): Peace inside...
+GIGI (joyful, look=cody): ...peace beside!
+BO (happy, look=camera): The Fruit of Peace. Three fruits glow... six to go!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: In the Bible story, what did Jesus say to the storm?
+A: "Peace! Be still!"
+B: "Go away, storm!"
+C: "Everybody row faster!"
+ANSWER: A
+WHY: Jesus is stronger than any storm, and He is with us when we're afraid.
+Q: Which words made the quarrel grow bigger?
+A: "Why does it matter to you?"
+B: "You ALWAYS...!"
+C: "I'm sorry."
+ANSWER: B
+WHY: "You always" words are sticks on a campfire. Listening words put it out.
+Q: After breathing, what did Brij ask Cody and Gigi to do?
+A: Decide who was right
+B: Shake hands and forget it
+C: Listen to each other's side
+ANSWER: C
+WHY: Peacemakers listen first. When friends feel heard, the storm calms.
+
+# ---------------------------------------------------------------- PRAYER
+=== PRAYER
+CODY (loving): Dear God, thank you for being with us in every storm.
+GIGI (loving): Please help us stop and listen, before we start to fight.
+BRIJ (loving): And please give your peace to every child who feels scared tonight.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When a quarrel starts, I will stop, breathe and pray, listen first, and be quick to say sorry.
+NARRATOR: Your Peace Mission! When a quarrel starts: stop, breathe and pray. Listen first. Say sorry first.
+NARRATOR: And if a storm scares you, remember: God is in the boat with you.
+
+=== GROWNUPS
+POINT: Coach, don't judge: when children take turns telling their side and repeating it back, they learn to solve conflicts themselves.
+POINT: Children often hide fear behind bravado or anger. A calm "That thunder is loud, isn't it?" makes it safe to say "I'm scared."
+POINT: Slow breathing plus a short prayer calms the body and anchors a child's trust that God is near.
+TALK: When you're upset with someone, what helps you calm down?
+TALK: Who is a peacemaker in our family? What did they do?
+HOST: Welcome to the Grown-Ups' Corner. Studies of brothers and sisters show that when parents guide listening, instead of deciding who's right, children grow into better peacemakers.
+HOST: This week, watch for a peace moment: a sorry said first, a friend calmed. Share your child's fruit moments with other parents. They're seeds of encouragement for us all.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 4
+=== TEASER | setting=garden | time=day | music=mystery
+@cast gigi 0.45 excited
+@give seed_bag gigi
+NARRATOR: Next time on Virtue Valley... Gigi plants a seed for the Summer Fair!
+GIGI (excited, bounce): A GIANT sunflower! Grow, seed, GROW!
+@pause 1
+GIGI (thinking, look=camera): Is it growing? ...Why isn't it GROWING?
+NARRATOR: The Fair is three weeks away. Gigi can't wait three minutes...
+@emotion gigi sneaky
+GIGI (sneaky, whisper, look=camera, shot=close): Just one teeny, tiny peek...
+@sfx rustle
+NARRATOR: Can a seed grow if you keep digging it up? Find out in... Gigi's Impatient Seed!
+
+=== OUTRO

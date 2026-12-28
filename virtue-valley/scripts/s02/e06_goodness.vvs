@@ -1,0 +1,395 @@
+SERIES: 2
+EPISODE: 6
+VIRTUE: Goodness
+TITLE: The Extra Apples
+MANTRA: Do good, don't give up!
+LOGLINE: On the day of the Great Apple Harvest, a runaway wagon flattens Benny's garden and he is too embarrassed to ask for help, so Gigi's winning team must choose between a shiny medal and doing good, guided by Grandpa Bo's shadow-puppet story of Ruth and the farmer who left extra grain on purpose.
+THUMB_TEXT: WIN OR HELP?
+THUMB_CHAR: gigi
+THUMB_EMOTION: worried
+THUMB_PROP: medal
+THUMB_SETTING: orchard
+
+# ---------------------------------------------------------------- HOOK (open loops: what will Benny do? will anyone notice? win or help?)
+=== COLD_OPEN | setting=garden | time=dawn | music=tension
+@cast benny 0.42 proud facing=right
+@prop sunflowers 0.66
+@prop flower 0.8
+@give watering_can benny
+NARRATOR (slow): This is Benny's garden. Every seed planted by hand, ready for tomorrow's Harvest Fair.
+BENNY (proud, look=camera): Ten tiny minutes a day! My best garden EVER.
+@sfx wind
+@emote benny exclaim
+BENNY (surprised, look=camera): Wait. Is that a WAGON? Rolling down the hill? Straight toward my...
+@run benny 0.14
+@sfx crash
+@fx screen_shake
+@unprop sunflowers
+@unprop flower
+@prop wagon_broken 0.66
+@pause 1
+NARRATOR: Benny jumped out of the way. He's okay. But his garden...
+BENNY (sad, shot=close): It's flat. Flat as a pancake.
+@emotion benny embarrassed
+BENNY (embarrassed, whisper, look=camera): Please don't tell anyone. They'll think lazy old Benny gave up again.
+NARRATOR: Benny needs help. But he's too embarrassed to ask. Will anyone notice? And what would YOU give up... to help a friend?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (Spirit Fruits 5/9)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast bo 0.62 happy
+@give bible bo
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Welcome back to the Spirit Vine, little ones!
+BO (loving): The Good Book says, "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness..."
+@fx sparkles
+@sfx chime
+BO (proud, point): Five fruits glow! Love, joy, peace, patience... and green for kindness. Shelly saved Ruby a seat!
+NARRATOR: Five Spirit Fruits... four to go!
+@enter gigi 0.28 from=left excited
+GIGI (excited, bounce): Grandpa Bo! It's the Great Apple Harvest! My team is going to win the Harvest Medal!
+BO (happy, nod): Hmm-hmm. Medals shine. But some things shine even longer.
+BO (thinking, look=camera): Today's fruit is Goodness. Here's my question: is goodness just NOT doing bad things? Or is it something more? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the race for the medal
+=== STORY | setting=orchard | time=day | music=playful | chapter="The Great Apple Harvest"
+@cast gigi 0.16 excited
+@cast brij 0.3 happy
+@cast cody 0.44 excited
+@cast ruby 0.58 determined
+@cast shelly 0.68 happy
+@cast applewood 0.84 happy
+@prop medal 0.6 y=high
+@give notebook brij
+@sfx birds
+APPLEWOOD (happy, slow): Welcome to the Great Apple Harvest! Every apple you pick is yours to take to the Harvest Fair.
+APPLEWOOD (happy): And the team with the fullest baskets wins... the Harvest Medal!
+@fx sparkles
+@sfx sparkle
+GIGI (excited, jump): Leaping lettuce! Team Gigi is going to WIN!
+RUBY (determined, point): Not if Team Ruby wins first! Right, Shelly?
+SHELLY (shy, nod): Um... right!
+CODY (thinking): Hey, where's Benny?
+GIGI (happy): Probably still snoozing!
+BRIJ (thinking, headshake): Actually, Benny's been an early bird ever since his sunflower garden.
+APPLEWOOD (happy): Ready... set... PICK!
+@exit ruby to=right
+@exit shelly to=right
+@sfx whoosh
+@move gigi 0.74 y=high
+@sfx rustle
+APPLEWOOD (surprised, look=gigi): Ooh! Gently, dear! Those are my arms!
+GIGI (embarrassed): Sorry, Mother Applewood! Goats are great climbers... not great listeners.
+@move gigi 0.16
+BRIJ (proud): Measure twice, pick once! Exactly twelve apples on this branch.
+@run cody 0.6
+@run cody 0.44
+CODY (excited): Fastest picker in the valley! Root-tastic!
+@caption Two hours later...
+@music think
+NARRATOR: Two hours later, Team Gigi was winning. And they were... tired.
+CODY (tired, sweat): My leaves are wilting.
+BRIJ (tired, proud): But my notebook says we're ahead by five apples!
+NARRATOR: But at the edge of the orchard...
+@enter benny 0.62 from=right tired
+@give basket benny
+GIGI (surprised, look=benny): Benny? Why are you picking up the squishy ones?
+BENNY (embarrassed): Me? Oh, I'm just... looking for my cap.
+@pause 0.8
+CODY (thinking, point): Benny. Your cap is on your head.
+BENNY (embarrassed, shrink): Oh. So it is. Ha... I'll just rest my eyes over there.
+@exit benny to=right
+CODY (thinking, idea): Wait. I ran past Benny's garden this morning. A runaway wagon squashed it flat!
+GIGI (sad, look=camera): So THAT's why. Benny has nothing for the fair. And he didn't even ask.
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: What would YOU do if you were Gigi?
+A: Win first, and help Benny tomorrow
+B: Share our apples, even if we lose
+C: Tell Benny he should just ask for help
+NARRATOR: Team Gigi is SO close to winning. And Benny needs help. What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Hmm. Doing good can cost us something. Let's see what Team Gigi does.
+
+# ---------------------------------------------------------------- MENTOR
+=== STORY | setting=orchard | time=day | music=think | chapter="Do Good, or Win?"
+@cast gigi 0.2 worried
+@cast brij 0.34 thinking
+@cast cody 0.48 tired
+@cast benny 0.68 sleepy
+@cast applewood 0.86 happy
+@prop basket 0.6
+@emote benny zzz
+@sfx snore
+NARRATOR: Benny had been working since sunrise. Now he was fast asleep under Mother Applewood.
+GIGI (worried, whisper): If we give Benny our apples, we'll lose the medal.
+CODY (tired, whisper): But we worked SO hard, Gigi!
+BRIJ (thinking, whisper): And Benny has nothing for the fair. He won't even ask.
+@sfx snore
+@enter bo 0.4 from=left happy
+BO (happy, whisper): Hmm-hmm. Why is everyone whispering?
+GIGI (worried, whisper, look=bo): Grandpa Bo, we haven't done anything bad. Isn't that... good enough?
+NARRATOR: Did you hear that? It's the question in our pocket!
+BO (thinking, nod): Hmm-hmm. Let me tell you a story from the Good Book. About a hungry young woman... and a farmer who left extra on purpose.
+@give bible bo
+@music parable
+
+# ---------------------------------------------------------------- BIBLE STORY (shadow puppets)
+=== PARABLE | title="Ruth and the Extra Grain" | ref="Ruth 2:1-20" | mood=dawn
+@scene field mood=dawn
+@puppet wheat1 wheat 0.22
+@puppet wheat2 wheat 0.8
+@puppet ruth woman 0.06 facing=right
+BO (thinking): Long ago, a young woman named Ruth took care of Naomi, her husband's mother. They were poor, and they were hungry.
+@pmove ruth 0.32
+@pact ruth kneel
+BO: So Ruth went to a field to gather the leftover grain the workers dropped. That's called gleaning.
+@mood day
+@puppet reaper man 0.6 facing=left
+@puppet boaz elder 0.95 facing=left
+@pmove boaz 0.78
+BO (happy): The field belonged to a good man named Boaz. He called to his workers, "The LORD be with you!"
+@pact reaper wave
+NARRATOR: And they called back, "The LORD bless you!"
+@pact boaz point
+BO (thinking): Boaz noticed Ruth. "Who is that young woman?"
+NARRATOR: "That's Ruth," said a worker. "She's been working hard since morning."
+@pmove boaz 0.48
+@pact ruth stand
+BO (loving): Boaz said, "Stay in my field. When you're thirsty, drink from our water jars."
+@pact ruth bow
+NARRATOR: Ruth bowed low. "Why are you so kind to me? I'm a foreigner here."
+BO (loving): Boaz said, "I've heard all the good you have done for Naomi."
+@pface boaz right
+@pact boaz point
+BO (whisper): Then Boaz told his workers a secret plan. "Pull out some grain from your bundles, and leave it for her. On purpose."
+GIGI (surprised, whisper): On purpose?!
+@pact reaper give
+BO (loving): "And don't make her feel ashamed."
+@pact ruth carry
+@sfx rustle
+NARRATOR: Ruth gathered until evening, and carried home a big, heavy load of grain!
+@scene village mood=sunset
+@puppet house1 house 0.8
+@puppet naomi woman 0.66 facing=left
+@puppet ruth woman 0.1 facing=right
+@pact ruth carry
+@pmove ruth 0.46
+@pact naomi raise
+BO (happy): Naomi's eyes grew wide. "Where did you glean today? Blessed is the one who noticed you!"
+@pact ruth stand
+NARRATOR: "His name is Boaz," said Ruth.
+@pact naomi pray
+@pfx hearts
+BO (loving): Naomi said, "May the LORD bless him! He has not stopped being kind."
+@sfx snore
+GIGI (idea, whisper): Boaz didn't make Ruth ask. He left extra on purpose!
+GIGI (determined, whisper): We could leave extra apples for Benny!
+
+# ---------------------------------------------------------------- ACT 3 — the extra apples
+=== STORY | setting=orchard | time=sunset | music=playful | chapter="The Extra Apples"
+@cast bo 0.12 happy
+@cast gigi 0.26 determined
+@cast brij 0.38 determined
+@cast cody 0.5 determined
+@cast benny 0.68 sleepy
+@cast applewood 0.86 happy
+@prop basket 0.6
+@emote benny zzz
+BO (loving, look=gigi): Hmm-hmm. And remember, the Good Book says, "Let's not be weary in doing good, for we will reap in due season, if we don't give up."
+@exit bo to=left
+NARRATOR: So Team Gigi tiptoed over... and did good, on purpose.
+@sfx pop
+GIGI (sneaky, whisper): Ten shiny apples from me...
+@sfx pop
+BRIJ (sneaky, whisper): Five perfectly measured apples from me...
+@sfx pop
+CODY (sneaky, whisper): And five super-fast apples from me!
+@sfx snore
+@pause 0.8
+@sfx ding
+@emotion benny surprised
+BENNY (surprised, exclaim): Huh? My basket is FULL! And these apples are perfect!
+BENNY (thinking, look=applewood): Mother Applewood, did you do this?
+APPLEWOOD (happy, slow): Not me, little banana. Some very good friends.
+BENNY (embarrassed, look=gigi): You knew? About my garden?
+GIGI (loving, look=benny): You didn't have to ask, Benny. Friends notice.
+@emote benny heart
+BENNY (loving, tear): Thanks, guys. Now I can bake an apple cake for the fair!
+@enter ruby 0.76 from=right joyful
+APPLEWOOD (happy): The baskets are counted! The Harvest Medal goes to... Team Ruby!
+@sfx applause
+@give medal ruby
+RUBY (joyful, jump): Core-rect! But Team Gigi, you had way more apples than us!
+BRIJ (happy, look=ruby): We gave twenty to Benny. So we lost by fifteen.
+GIGI (joyful, look=camera): Best fifteen apples we ever lost!
+APPLEWOOD (loving, slow): In a hundred harvests, my orchard has never looked so good. Not because of the apples... because of the goodness.
+@fx sparkles
+GIGI (determined, look=benny): Benny, let's fix your garden too. Right now!
+CODY (tired, sigh): Right NOW? My leaves are already wilting...
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: The friends are SO tired. Will they finish Benny's garden?
+A: Yes! They'll keep going till it's done
+B: They'll help a little, then go home
+C: They'll say, "We gave apples. That's enough!"
+NARRATOR: The sun is going down, and Team Gigi is tired. What do YOU think will happen?
+@countdown
+NARRATOR: Let's find out!
+
+# ---------------------------------------------------------------- ACT 4 — not weary in doing good
+=== STORY | setting=garden | time=sunset | music=think | chapter="Don't Give Up"
+@cast gigi 0.18 determined
+@cast brij 0.32 determined
+@cast cody 0.46 determined
+@cast benny 0.62 determined
+@prop wagon_broken 0.84
+@prop seed_bag 0.4
+@prop watering_can 0.7
+NARRATOR: Benny's garden was a mess. Squashed beans. Flattened pumpkins. And one very broken wagon.
+BRIJ (determined, point): Measure twice, plant once! One seed every hand-width.
+GIGI (determined): Dig, drop, pat-pat! Dig, drop, pat-pat!
+@sfx rustle
+@caption One hour later...
+@emotion cody tired
+@emotion gigi tired
+CODY (tired, sigh): Dig... drop... pat... I can't pat one more pat.
+GIGI (tired, sweat): Me too. Maybe... we've done enough?
+@pause 1
+@emote brij idea
+BRIJ (thinking, look=gigi): Wait! Remember what Grandpa Bo read? "Let's not be weary in doing good..."
+GIGI (determined): "...if we don't give up!" Come on, Team Gigi! Just ten more seeds!
+@music triumph
+ALL (determined, shout): Dig, drop, pat-pat! Dig, drop, pat-pat!
+@sfx rustle
+NARRATOR: And as the sun went down, the very last seed went in.
+@sfx tada
+@fx sparkles
+BENNY (joyful, jump): My garden! It's planted again!
+BENNY (loving, look=gigi): You were so tired. Why didn't you stop?
+GIGI (tired, happy): Because goodness doesn't quit halfway.
+@fx fireflies_on
+NARRATOR: Remember the question in your pocket? Is goodness just NOT doing bad things?
+GIGI (proud, look=camera, shot=close): Nope! Goodness is DOING good, on purpose... and not giving up!
+
+# ---------------------------------------------------------------- ACT 5 — the fair
+=== STORY | setting=fair | time=day | music=triumph | chapter="The Harvest Fair"
+@caption The next day...
+@cast gigi 0.16 happy
+@cast cody 0.28 happy
+@cast benny 0.42 worried
+@cast clover 0.58 excited
+@cast ruby 0.72 happy
+@cast brij 0.86 happy
+@prop cake 0.5 y=table
+@give medal ruby
+CLOVER (excited): And the blue ribbon for Best Bake goes to... Benny's Apple-Honey Cake!
+@sfx applause
+@fx confetti
+BENNY (surprised, jump): ME? Leaping... core-rect... root-tastic... BANANAS!
+@pause 0.6
+BENNY (loving): But it's not just my cake. Every apple came from friends who didn't give up.
+BENNY (joyful, point): First slices go to Team Gigi!
+CODY (joyful, cheer): We didn't win the medal... but we got CAKE!
+GIGI (loving, look=camera): Do good, don't give up!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="Galatians 6:9"
+TEXT: Let’s not be weary in doing good, for we will reap in due season, if we don’t give up.
+BO (loving): Hmm-hmm. Team Gigi got tired, but they didn't give up. Here's God's Word for every tired helper!
+
+# ---------------------------------------------------------------- DIAGRAM (three goodness seeds)
+=== DIAGRAM | kind=seeds | title="Goodness Seeds"
+STEP: s1 | See the need | idea
+STEP: s2 | Do good on purpose | hands
+STEP: s3 | Don't give up! | star
+NARRATOR: Let's cut open the Fruit of Goodness. Look! Three goodness seeds.
+@reveal s1
+BRIJ (happy): Seed one: see the need. Like noticing Benny picking up the squishy apples.
+@reveal s2
+GIGI (happy): Seed two: do good on purpose. Like leaving extra apples, so Benny didn't have to ask.
+@reveal s3
+CODY (proud): Seed three: don't give up! Even when your leaves are wilting.
+BO (loving): Hmm-hmm. See it. Do it. Keep doing it. That's goodness.
+
+# ---------------------------------------------------------------- REWARD (Spirit Fruits 6/9)
+=== SEED | time=sunset | music=wonder
+@caption That evening...
+@cast shelly 0.12 happy
+@cast ruby 0.24 happy
+@cast cody 0.36 happy
+@cast bo 0.5 happy
+@cast gigi 0.64 happy
+@cast benny 0.76 happy
+@cast brij 0.88 happy
+BO (happy): Hmm-hmm. Today a team saw a need, did good on purpose, and didn't give up, even when they were tired.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The sixth Spirit Fruit is glowing! Orange, like a harvest sunset.
+ALL (joyful, cheer): Wooooow!
+GIGI (thinking, look=bo): Grandpa Bo... did WE make it glow?
+BO (loving, look=gigi): Hmm-hmm. God is good to us every day. His Spirit grew this goodness in you. You just kept saying yes.
+BO (happy, look=camera): The Fruit of Goodness. Six fruits glow... three to go!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What happened to Benny's garden?
+A: Benny forgot to water it
+B: A runaway wagon squashed it
+C: A big rain washed it away
+ANSWER: B
+WHY: It wasn't Benny's fault. Sometimes people need help even when they did nothing wrong.
+Q: In the Bible story, what did Boaz tell his workers to do?
+A: Leave extra grain for Ruth, on purpose
+B: Send Ruth to a different field
+C: Make Ruth work without a rest
+ANSWER: A
+WHY: Boaz did good on purpose, and kindly, so Ruth wouldn't feel ashamed.
+Q: When Team Gigi got tired, what did they do?
+A: Went home. They'd done enough.
+B: Asked Benny to finish by himself
+C: Kept going: "Dig, drop, pat-pat!"
+ANSWER: C
+WHY: Let's not be weary in doing good! God helps us keep going.
+
+# ---------------------------------------------------------------- PRAYER
+=== PRAYER
+BENNY (loving): Dear God, thank you for friends who noticed what I needed.
+GIGI (loving): Please help us do good on purpose, even when we're tired.
+CODY (loving): And help us see anyone who's too shy to ask for help.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When I notice someone who needs help, I will do one good thing for them on purpose, and keep going even when I'm tired.
+NARRATOR: Your Goodness Mission! Keep your eyes open for someone who needs help. Do one good thing on purpose. And don't give up!
+
+=== GROWNUPS
+POINT: Goodness starts with noticing. Ask each day: "Who might need help today?"
+POINT: Help with dignity. Like Boaz, give in ways that spare the other person embarrassment.
+POINT: Skip prizes for helping. Studies show rewards can make toddlers help less. Praise the effort that kept going.
+TALK: Who do we know who might need help but feel too shy to ask?
+TALK: When is it hard for you to keep doing good?
+HOST: Welcome to the Grown-Ups' Corner. In one study, toddlers were happiest when they gave away treats from their very own bowl. Goodness that costs us something brings the deepest joy.
+HOST: This week, plan one quiet "extra apples" kindness as a family. And share your child's fruit moments with other parents. Your story may encourage someone else.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 7
+=== TEASER | setting=bakery | time=day | music=mystery
+@cast benny 0.36 happy
+@cast clover 0.64 happy
+@prop seedling 0.5 y=shelf
+NARRATOR: Next time on Virtue Valley... Mama Clover is going away for a whole week!
+CLOVER (loving, look=benny): Benny, will you water my bakery seedlings every evening while I'm gone?
+@give watering_can benny
+BENNY (proud, nod): I promise, Mama Clover. Every single evening!
+NARRATOR: Day one? Easy-peasy. But then come the rope swings... and a storm!
+@sfx thunder
+@emotion benny worried
+BENNY (worried, look=camera, shot=close): Uh-oh. A promise is a promise... right?
+NARRATOR: Will Benny keep his promise? Find out in... Benny's Promise!
+
+=== OUTRO

@@ -1,0 +1,387 @@
+SERIES: 2
+EPISODE: 5
+VIRTUE: Kindness
+TITLE: A Seat at the Table
+MANTRA: Be kind, tender heart!
+LOGLINE: When Ruby laughs at Shelly's drawing for the Harvest Feast banner and then tumbles on the orchard steps and must miss the feast, Shelly faces the hardest kind of kindness, and Grandpa Bo's shadow-puppet story of King David and Mephibosheth shows her how to give someone a seat at the table.
+THUMB_TEXT: KIND TO HER?!
+THUMB_CHAR: shelly
+THUMB_EMOTION: hurt
+THUMB_PROP: painting
+THUMB_SETTING: fair
+
+# ---------------------------------------------------------------- HOOK (open loops: what did Ruby say? how did she get hurt? what will Shelly do?)
+=== COLD_OPEN | setting=fair | time=sunset | music=tension
+@cast shelly 0.36 sad facing=right
+@cast cody 0.7 determined facing=left
+@prop picnic_blanket 0.54
+@prop honey_cakes 0.48
+@prop cake 0.6
+@give basket shelly
+@sfx heartbeat
+NARRATOR (slow): The Harvest Feast. Lanterns glowing. Honey cakes waiting. A place for everyone...
+@pause 0.6
+NARRATOR (whisper): ...except one.
+SHELLY (sad, look=camera, shot=close): That's Ruby's spot. She can't come. She's stuck at home with a big bruise.
+CODY (angry, look=shelly): She laughed at you in front of EVERYONE. Why should you care if she misses out?
+@emote shelly tear
+SHELLY (hurt, tremble): I... I don't know what to do.
+NARRATOR: Someone hurt Shelly's heart. Now that someone is hurting too. What will Shelly do? And what would YOU do?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (Spirit Fruits 4/9)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast bo 0.62 happy
+@give bible bo
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+BO (loving): The Good Book says, "The fruit of the Spirit is love, joy, peace, patience, kindness..."
+@fx sparkles
+@sfx chime
+BO (proud, point): Look! Four fruits glow. Red for love. Gold for joy. Blue for peace. Violet for patience.
+NARRATOR: Four Spirit Fruits... five to go!
+@enter shelly 0.3 from=left happy
+@give painting shelly
+SHELLY (happy, look=bo): Grandpa Bo! I'm painting the picture for the Harvest Feast banner. And it has a secret in it!
+BO (happy, nod, look=camera): Hmm-hmm. A secret? Let's keep our eyes on that picture!
+BO (thinking, look=camera): Today's fruit is Kindness. Here's my question: is kindness only for people who are kind to us? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the unkind remark
+=== STORY | setting=fair | time=day | music=playful | chapter="The Banner"
+@cast shelly 0.16 happy
+@cast gigi 0.34 happy
+@cast clover 0.52 happy
+@cast benny 0.7 excited
+@cast cody 0.86 happy
+@give painting shelly
+@prop picnic_blanket 0.62
+@sfx birds
+CLOVER (happy, point): Moo-velous! The Harvest Feast is tonight, and everyone has a job.
+CLOVER (happy): Cody, lanterns. Gigi, flowers. Ruby, the banner letters. Shelly, the banner picture.
+BENNY (excited, bounce): And me? Tasting duty? Please say tasting duty!
+CLOVER (happy, nod): Napkin duty, Benny.
+@pause 0.6
+BENNY (thinking, look=camera): Napkins. Okay. Do the napkins come with honey cakes?
+CLOVER (happy, headshake): Not until supper! I'm off to fetch more flour.
+@exit clover to=right
+@enter ruby 0.52 from=right proud
+RUBY (proud, point): Banner letters, done! Big, bold and perfectly straight. Core-rect!
+GIGI (happy, look=shelly): Shelly's picture is nearly done too. Show her, Shelly!
+SHELLY (shy, look=ruby): It's all of us, at one long table. It's almost finished!
+@pause 0.6
+RUBY (proud, point, look=shelly): Ha! THAT's your drawing? A baby could draw better!
+@music none
+@emotion shelly hurt
+@emotion gigi surprised
+@emotion benny surprised
+@emotion cody surprised
+@pause 1.5
+NARRATOR (whisper): Ouch.
+RUBY (happy): Ha ha! Get it? A baby?
+@pause 1
+RUBY (embarrassed): Why is nobody laughing?
+GIGI (sad, look=ruby): Because it wasn't funny, Ruby.
+@emote shelly tear
+SHELLY (hurt, whisper): Oh... b-a-a-ah-bother.
+@exit shelly to=left
+@music sad
+NARRATOR: Words are quick. But the hurt they leave can stay a long, long time. Have unkind words ever landed on YOUR heart?
+@pause 1
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: Shelly walked away, hurting. What will Ruby do?
+A: Run after Shelly and say sorry
+B: Say, "It was just a joke!"
+C: Pretend nothing happened
+NARRATOR: Ruby's cheeks are redder than ever. What do YOU think she'll do?
+@countdown
+NARRATOR: Let's find out.
+
+# ---------------------------------------------------------------- ACT 2 — the fall (an accident, never a punishment)
+=== STORY | setting=orchard | time=sunset | music=tension | chapter="The Orchard Steps"
+@caption Later that afternoon...
+@cast applewood 0.8 happy
+@enter ruby 0.2 from=left angry
+@give basket ruby
+RUBY (angry, fast): It was just a JOKE! Why is everybody so serious?
+RUBY (angry): I'll fetch the feast apples myself.
+NARRATOR: Did you guess? Ruby said, "It was just a joke." But when a joke hurts someone, it isn't a joke anymore.
+@run ruby 0.5
+@sfx slide
+@sfx crash
+@fx screen_shake
+@drop basket
+@fx spots ruby
+RUBY (hurt, shake, shot=close): OW! Ow, ow, OW!
+APPLEWOOD (worried, slow): Ruby! My little apple!
+@enter clover 0.3 from=left worried
+CLOVER (worried, exclaim): Oh, my stars and butter! Let me see.
+CLOVER (loving): A big bruise, sweet apple. You must rest here tonight, with your leg up.
+RUBY (sad): But the Harvest Feast is TONIGHT!
+RUBY (worried, look=clover): Am I going to turn into... applesauce?
+CLOVER (happy, headshake): Not today, dear. I'll go and tell the others.
+@exit clover to=left
+@music sad
+NARRATOR: Far away, the feast music began.
+RUBY (sad, sigh): Nobody will miss me anyway, Mama.
+APPLEWOOD (loving, slow): Why would you say that, my little apple?
+RUBY (guilty, look=applewood): Because I laughed at Shelly's drawing. I said a baby could draw better.
+@fx leaves_fall
+APPLEWOOD (sad, slow): Oh, Ruby. Words can bruise too. Your bruise is on the outside. Shelly's is on the inside.
+@emote ruby tear
+RUBY (guilty, tear): Then I wouldn't want me at the feast either.
+NARRATOR: That sorry feeling isn't there to crush Ruby. It's there to turn her around. But first... someone else has a choice to make.
+
+# ---------------------------------------------------------------- ACT 3 — the empty spot
+=== STORY | setting=fair | time=sunset | music=warm | chapter="The Empty Spot"
+@cast gigi 0.14 happy
+@cast shelly 0.32 sad
+@cast benny 0.5 excited
+@cast cody 0.68 happy
+@cast clover 0.85 happy
+@prop picnic_blanket 0.5
+@prop honey_cakes 0.44
+@prop cake 0.56
+@prop bread_loaf 0.62
+@give basket shelly
+NARRATOR: The Harvest Feast! Golden lanterns, warm bread, and a blanket big enough for everyone.
+BENNY (proud, wiggle): Forty-seven napkins, all folded! Is it supper yet?
+CLOVER (happy): Almost, Benny. Friends, Ruby fell on the orchard steps. She must rest at home tonight.
+CODY (thinking): Hmm. Maybe that's what she gets for being mean.
+@emotion clover loving
+CLOVER (loving, headshake, look=cody): Oh no, Cody. A fall is just a fall, not a punishment. And a hurting friend needs kindness.
+@exit clover to=right
+@emotion cody embarrassed
+NARRATOR: Shelly looked at the empty spot on the blanket.
+SHELLY (sad, look=camera, shot=close): That's Ruby's spot. She can't come. She's stuck at home with a big bruise.
+CODY (angry, look=shelly): She laughed at you in front of EVERYONE. Why should you care if she misses out?
+@emote shelly tear
+SHELLY (hurt, tremble): I... I don't know what to do.
+NARRATOR: Remember the beginning? This is the moment.
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: What would YOU do if you were Shelly?
+A: Enjoy the feast. Ruby wasn't kind to me.
+B: Wait until Ruby says sorry first
+C: Find a way to share the feast with Ruby
+NARRATOR: Shelly is hurting. Ruby is hurting. What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Being kind to someone who wasn't kind to you? That's hard! Shelly needed some wisdom.
+
+# ---------------------------------------------------------------- MENTOR
+=== STORY | setting=fair | time=sunset | music=warm | chapter="A Story Before Supper"
+@cast shelly 0.36 sad
+@cast bo 0.62 happy
+SHELLY (sad, look=bo): Grandpa Bo... is kindness only for people who are kind to us? Ruby wasn't kind to me.
+NARRATOR: Did you hear that? It's the question in our pocket!
+BO (loving, nod): Hmm-hmm. That's a big question for a small sheep.
+@enter benny 0.84 from=right excited
+BENNY (excited, bounce): Is it supper time yet?
+BO (happy): Story first, Benny. Then supper.
+BENNY (joyful, wiggle): A story AND supper? My two favorite things!
+@give bible bo
+BO (loving, look=camera): Gather round, everyone. Let me tell you a story from the Good Book. About a king, a frightened young man... and a seat at the table.
+@music parable
+
+# ---------------------------------------------------------------- BIBLE STORY (shadow puppets)
+=== PARABLE | title="A Seat at the King's Table" | ref="2 Samuel 9:1-13" | mood=day
+@scene palace_hall mood=day
+@puppet throne1 throne 0.72
+@puppet david king 0.72 facing=left
+@pact david sit
+BO (thinking): Long ago, King David sat on his throne, remembering his best friend, Jonathan.
+NARRATOR: Jonathan had died. His father, King Saul, had been David's enemy.
+BO (loving): But David asked, "Is anyone left from Saul's family, so I can show them God's kindness, for Jonathan's sake?"
+@puppet ziba man 0.15 facing=right
+@pmove ziba 0.45
+@pact ziba bow
+NARRATOR: A servant named Ziba bowed. "Jonathan still has a son. He is lame in his feet."
+BO (sad): When he was little, he had a bad fall. Ever since, his feet couldn't walk well.
+@scene village mood=sunset
+@puppet house1 house 0.22
+@puppet mephi lame 0.4 facing=right
+BO (thinking): He lived far away. His name was Mephibosheth.
+BENNY (surprised, whisper): Mephi... bosh... bo-sheth? That's bananas!
+BO (happy): Say it slowly with me: Meh... FIB... oh... sheth.
+@puppet guard soldier 0.92 facing=left
+@pmove guard 0.62
+NARRATOR: One day, the king's men came to bring him to the king.
+@pact mephi cower
+BO (worried): Saul's grandson, called to the king? He must have been so afraid.
+@scene palace_hall mood=day
+@puppet throne1 throne 0.72
+@puppet david king 0.72 facing=left
+@puppet mephi lame 0.1 facing=right
+@pmove mephi 0.4 speed=slow
+@pact mephi bow
+BO (thinking): Mephibosheth bowed down, all the way to the floor.
+@pact david stand
+@pmove david 0.6
+BO (loving): But David said, "Don't be afraid. I will show you kindness, for Jonathan's sake. You will eat at my table, always."
+@pact mephi kneel
+NARRATOR (whisper): Mephibosheth said, "Why would a king look at someone like me?"
+@puppet table1 table 0.5
+@pact mephi sit
+@pact david sit
+@pfx hearts
+NARRATOR: So Mephibosheth ate at the king's table, like one of the king's own sons, every day.
+BO (loving): He couldn't pay the king back. He didn't need to. That's kindness.
+@pfx glow mephi
+BO (loving, slow): And that's how God loves us. Through Jesus, He forgives us and welcomes us to His table.
+SHELLY (thinking, whisper): Ruby fell too. And she thinks nobody wants her.
+SHELLY (determined): If Ruby can't come to the table... we'll bring the table to Ruby!
+
+# ---------------------------------------------------------------- RESOLUTION — kindness with its sleeves rolled up
+=== STORY | setting=orchard | time=night | music=warm | chapter="A Seat at the Table"
+@cast applewood 0.86 sad
+@cast ruby 0.68 sad
+@fx spots ruby
+@fx fireflies_on
+NARRATOR: Down in the quiet orchard...
+@sfx rustle
+@enter shelly 0.5 from=left shy
+@give basket shelly
+SHELLY (shy, look=ruby): Ruby? I brought you a plate. A really, REALLY big plate.
+RUBY (surprised, exclaim): Shelly? You came... for me? After what I said?
+@enter gigi 0.36 from=left joyful
+@enter benny 0.24 from=left joyful
+@enter cody 0.12 from=left shy
+@prop picnic_blanket 0.42
+@prop cake 0.4
+@prop honey_cakes 0.46
+GIGI (joyful, jump): Special delivery! One Harvest Feast!
+BENNY (proud, wiggle): With forty-seven napkins!
+CODY (shy, look=ruby): I carried the cake. Super carefully. Get well soon, Ruby.
+SHELLY (loving, look=ruby): You couldn't come to the table. So we brought the table to you.
+@drop basket
+@give painting shelly
+SHELLY (shy): And here's my secret. Everyone at one long table... and one extra seat, for anyone who feels left out.
+SHELLY (loving, look=ruby): Tonight, that seat is yours.
+@pause 1
+@emotion ruby guilty
+RUBY (guilty, tear, shot=close): Shelly, I'm so sorry I laughed at your drawing. It wasn't a joke. It was unkind.
+RUBY (guilty, look=shelly): Will you forgive me?
+@pause 1.2
+@music triumph
+SHELLY (loving, nod): I forgive you, Ruby.
+@action shelly hug
+@fx hearts
+@sfx sparkle
+RUBY (joyful, look=camera): And your drawing is beautiful. That's core-rect!
+@emotion applewood happy
+APPLEWOOD (loving, slow): Kindness is love with its sleeves rolled up.
+BENNY (surprised, look=applewood): Wait. I don't HAVE sleeves!
+GIGI (joyful, look=benny): None of us do, Benny!
+@action benny wiggle
+@fx lanterns
+NARRATOR: Remember the question in your pocket?
+SHELLY (loving, look=camera, shot=close): Kindness isn't only for kind people! God was kind to us first. So we can be kind first, too.
+ALL (joyful, cheer): Be kind, tender heart!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="Ephesians 4:32"
+TEXT: And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.
+BO (loving): Hmm-hmm. Shelly was kind, tender hearted and forgiving, just like God's Word says. Let's learn it together!
+
+# ---------------------------------------------------------------- DIAGRAM (is / is not)
+=== DIAGRAM | kind=chart | title="What Is Kindness?" | yes="Kindness is…" | no="Kindness is not…"
+STEP: is1 | Saving a seat for someone | hands
+STEP: not1 | Leaving someone out | cloud
+STEP: is2 | Words that build someone up | smile
+STEP: not2 | A "joke" that hurts someone | tear
+STEP: is3 | Kind first, even to the unkind | heart
+STEP: not3 | Only kind to kind people | frown
+NARRATOR: Let's draw it! What is kindness... and what is it NOT?
+@reveal is1
+@reveal not1
+SHELLY (happy): Kindness saves a seat for someone sitting alone. It never leaves someone out.
+@reveal is2
+@reveal not2
+RUBY (guilty): Kindness uses words that build up. Not a "joke" that hurts. If they're not laughing, it's not a joke!
+@reveal is3
+@reveal not3
+BO (loving): Hmm-hmm. And kindness isn't only for kind people. Be kind first, even to the unkind, like King David.
+
+# ---------------------------------------------------------------- REWARD (Spirit Fruits 5/9)
+=== SEED | time=dawn | music=wonder
+@caption The next morning...
+@cast cody 0.12 happy
+@cast benny 0.24 happy
+@cast ruby 0.36 happy
+@cast shelly 0.48 happy
+@cast bo 0.62 happy
+@cast gigi 0.76 happy
+@cast brij 0.88 happy
+RUBY (happy, look=camera): My bruise is getting better. And so is my heart.
+BO (happy): Hmm-hmm. Last night, a little sheep was kind to someone who wasn't kind to her.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The fifth Spirit Fruit is glowing! Leaf green, like a tender new leaf.
+ALL (joyful, cheer): Wooooow!
+@fx sparkles shelly
+SHELLY (shy, look=camera): I couldn't do it by myself. God gave me a tender heart.
+BO (happy, look=camera): The Fruit of Kindness. Five fruits glow... four to go!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What was Shelly's secret in her banner picture?
+A: Ruby's name in gold letters
+B: An extra seat for anyone left out
+C: A giant honey cake
+ANSWER: B
+WHY: Shelly planned room for everyone, right from the start.
+Q: In the Bible story, what did King David give Mephibosheth?
+A: A seat at the king's table, always
+B: A job in the king's stables
+C: A bag of gold, then sent him home
+ANSWER: A
+WHY: David was kind to someone who couldn't pay him back. God welcomes us like that, too.
+Q: What were Ruby's bravest words?
+A: "It was just a joke!"
+B: "You should have laughed too!"
+C: "I'm sorry I was unkind. Will you forgive me?"
+ANSWER: C
+WHY: A real sorry names what we did wrong, and asks to make it right.
+
+# ---------------------------------------------------------------- PRAYER
+=== PRAYER
+RUBY (loving): Dear God, thank you for forgiving me, and for friends who forgive too.
+SHELLY (loving): Please give us tender hearts, so we can be kind first.
+SHELLY (loving): And please be close to anyone who feels left out tonight.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When I see someone sitting alone or left out, I will save them a seat or invite them to play, even if they weren't kind to me.
+NARRATOR: Your Kindness Mission! This week, look for someone sitting alone. Save them a seat, or invite them to play. Be kind first, with a tender heart!
+
+=== GROWNUPS
+POINT: Children learn kindness by watching. How we treat people who can't repay us teaches more than any lecture.
+POINT: "Just a joke" still hurts. Teach a simple test: if the other person isn't laughing, it isn't a joke.
+POINT: Real forgiveness names the hurt, accepts the sorry, and restores the friendship. It doesn't pretend nothing happened.
+TALK: Who might feel left out at school, at church or on our street? How could we save them a seat?
+TALK: Has someone been kind to you when you didn't deserve it? How did it feel?
+HOST: Welcome to the Grown-Ups' Corner. Classic studies found that children who watched a grown-up give generously gave more themselves, even weeks later. Our example is the lesson.
+HOST: Watch for fruit moments this week: a seat saved, a sorry forgiven. Then share your child's fruit moments with other parents. Your story may encourage someone else.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 6
+=== TEASER | setting=orchard | time=day | music=mystery
+@cast gigi 0.4 excited
+@cast applewood 0.78 happy
+@prop medal 0.62 y=high
+NARRATOR: Next time on Virtue Valley... the Great Apple Harvest!
+APPLEWOOD (happy, slow): The fullest baskets win... the Harvest Medal!
+@sfx sparkle
+GIGI (excited, jump): Leaping lettuce! That medal is OURS!
+@sfx crash
+@fx screen_shake
+NARRATOR: But down the hill... a runaway wagon. And a garden, squashed flat.
+@emotion gigi worried
+GIGI (worried, look=camera, shot=close): Do good... or win? I can't do both!
+NARRATOR: What will Gigi choose? Find out in... The Extra Apples!
+
+=== OUTRO

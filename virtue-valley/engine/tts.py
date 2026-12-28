@@ -99,26 +99,47 @@ def params(speaker, emotion=None, delivery=None):
 
 
 def _key(text, p):
-    return hashlib.sha1(f"{VERSION}|{json.dumps(p, sort_keys=True)}|{text}".encode()).hexdigest()[:16]
+    # clips whose pronunciation changed since the first rule set get a new key; the rest stay cached
+    sp = speakable(text)
+    tag = text if sp == speakable(text, PRONOUNCE_V1) else text + "|" + sp
+    return hashlib.sha1(f"{VERSION}|{json.dumps(p, sort_keys=True)}|{tag}".encode()).hexdigest()[:16]
 
 
 # ------------------------------------------------------------------ text handling
 SMALL_CAPS = {"I", "A", "OK", "TV"}
 
 
-def speakable(text):
+def speakable(text, rules=None):
     t = text.replace("—", ", ").replace("–", ", ").replace("…", "...")
     t = re.sub(r"\.{3,}", "...", t)
     # shouted ALL-CAPS words are read as words, not spelled out
     t = re.sub(r"\b([A-Z][A-Z'\-]+)\b", lambda m: m.group(1) if m.group(1) in SMALL_CAPS else m.group(1).lower(), t)
-    for a, b in PRONOUNCE:
+    for a, b in (PRONOUNCE if rules is None else rules):
         t = re.sub(a, b, t)
     return t
 
 
-PRONOUNCE = [
+PRONOUNCE_V1 = [
     (r"\bGigi\b", "Jee-jee"), (r"\bgigi\b", "jee-jee"), (r"(?i)\bmeti-cool-ous\b", "meti-cool-us"),
     (r"(?i)\bhmm-hmm\b", "Hmm, hmm"), (r"(?i)\bmmm-hmm\b", "Mm-hmm"), (r"(?i)\bbaa+h?\b", "baah"),
+]
+# Checked against the Kokoro phonemizer during the Series 1 proofread.
+PRONOUNCE = [
+    (r"\bGigi\b", "Jee-jee"), (r"\bgigi\b", "jee-jee"), (r"(?i)\bmeti-cool-ous\b", "meh-tih-cool-us"),
+    (r"(?i)\bmeti(?=\.\.\.)", "meh-tih"), (r"(?i)\bwhat-a-lous\b", "what-uh-luss"),
+    (r"(?i)\bme-tic-u-lous\b", "meh-tick-yuh-luss"),
+    (r"(?i)\bhmm-hmm-ha\b", "Hmm, hmm, ha"),
+    (r"(?i)\bhmm-hmm\b", "Hmm, hmm"), (r"(?i)\bmmm-hmm\b", "Mm-hmm"),
+    (r"(?i)\bb-a-a-ah-bother\b", "baa-aah-bother"), (r"(?i)\bb-a(?:-a)*-ah\b", "baa-aah"), (r"(?i)\bbaa+h?\b", "baah"),
+    (r"\b[Mm]m{2,}\b", "Hmmm"), (r"(?i)\bslow-dy\b", "slow-dee"),
+    (r"(?i)\bpf+t\b", "Pah"), (r"(?i)\bwo{2,}w\b", "wow"), (r"(?i)\broot-tastic\b", "root-tass-tick"),
+    (r"(?i)\bhooray\b", "hoo-ray"), (r"\bTversky\b", "Tuh-versky"), (r"(?i)\bpleee+ase\b", "pleeeeze"),
+    (r"\bAtul Gawande\b", "Uh-tool Guh-wahn-day"), (r"(?i)\bth-th-thunder\b", "thuh-thuh-thunder"),
+    (r"(?i)\bc-can't\b", "kuh-can't"), (r"(?i)\by-yes\b", "yuh-yes"), (r"(?i)\bla-la-laaa\b", "lah-lah-lah"),
+    (r"(?i)\bhellooo+\b", "hello-o-o"), (r"\bBaumrind", "Boumrind"), (r"(?i)\bsh+\b", "shush"),
+    (r"(?i)\bsooo+\b", "so-o-o"), (r"(?i)\bslowww+\b", "slo-o-ow"), (r"(?i)\bspec-ta-cles\b", "spek-tuh-kuls"),
+    (r"\bthe LORD\b", "the Lord"), (r"\bThe LORD\b", "The Lord"), (r"\bLORD\b", "Lord"),
+    (r"\bMephibosheth\b", "Meh-fib-oh-sheth"), (r"\bBoaz\b", "Bo-az"),
 ]
 
 

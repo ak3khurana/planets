@@ -10,25 +10,44 @@ EMOTIONS = ("neutral happy joyful excited sad hurt worried scared angry surprise
             "thinking sleepy determined embarrassed loving shy sneaky tired").split()
 ACTIONS = "jump hop bounce shake tremble nod headshake shrink spin wiggle lean wave cheer point sigh bow hug".split()
 EMOTES = "exclaim question heart sparkle sweat zzz music idea storm tear anger dots star".split()
-SETTINGS = "meadow virtue_tree bakery garden river fair forest orchard cottage pond hilltop".split()
+SETTINGS = "meadow virtue_tree bakery garden river fair forest orchard cottage pond hilltop vine_arbor".split()
 TIMES = "dawn day sunset night".split()
 WEATHERS = "clear cloudy rain storm".split()
 BRIDGES = "whole broken wobbly new none".split()
 PROPS = ("honeypot honeypot_cracked honeypot_golden honey_cakes basket lantern scroll map trophy "
-         "notebook story_stone wax_apple sweet_apple wagon wagon_broken watering_can seed_bag "
+         "notebook story_stone wax_apple sweet_apple wax_apple_split sweet_apple_split wagon wagon_broken watering_can seed_bag "
          "sunflowers flower sack plank hammer rope spectacles scarf cake pebble chart invitation "
-         "paintbrush paint_pot bell wool_thread sign balloon mud checklist book water_jug banana_peel").split()
-MUSIC = "theme pastoral playful tension sad wonder triumph night think storm warm mystery none".split()
+         "paintbrush paint_pot bell wool_thread sign balloon mud checklist book water_jug banana_peel "
+         # added for Series 2
+         "kite kite_broken nest seedling painting painting_ruined toy_lamb bread_loaf flowerpot umbrella "
+         "picnic_blanket sandcastle sandcastle_broken medal bible").split()
+MUSIC = "theme pastoral playful tension sad wonder triumph night think storm warm mystery reverent parable none".split()
 SFX = ("crash crack pop whoosh ding sparkle chime tick bell thunder splash boing knock magic "
-       "drumroll applause birds wind heartbeat snore slide page gulp tada rustle").split()
+       "drumroll applause birds wind heartbeat snore slide page gulp tada rustle clap").split()
 FX = ("flash lightning screen_shake sparkles hearts confetti ripple seed_glow rain_on rain_off "
       "fireflies_on fireflies_off stone stone_grow stone_crumble glow unglow spots bloom "
-      "golden_blossom lanterns leaves_fall timelapse splash dim undim").split()
-SEG_TYPES = "COLD_OPEN TITLE STORY QUESTION MANTRA SEED QUIZ MISSION GROWNUPS TEASER OUTRO".split()
+      "golden_blossom lanterns leaves_fall timelapse splash dim undim vine_glory").split()
+SEG_TYPES = "COLD_OPEN TITLE STORY QUESTION MANTRA SEED QUIZ MISSION GROWNUPS TEASER OUTRO VERSE PARABLE DIAGRAM PRAYER".split()
+
+# ---- Series 2+: shadow-puppet Bible stories (PARABLE), diagrams, memory verses, prayer
+PUPPET_PEOPLE = "man woman boy girl elder king soldier shepherd priest jesus lame".split()
+PUPPET_ANIMALS = "sheep lamb donkey lion dove camel elephant giraffe".split()
+PUPPET_OBJECTS = "boat ark house palace throne table palm olive bush rock well wheat vine campfire tent".split()
+PUPPETS = PUPPET_PEOPLE + PUPPET_ANIMALS + PUPPET_OBJECTS
+BACKDROPS = "road pasture sea city field palace_hall cave garden mountain desert village".split()
+MOODS = "dawn day sunset night storm".split()
+PACTS = "stand kneel pray lie sleep sit raise point bow wave carry hug fall jump cower give help lookup shake".split()
+PFX = "rain_on rain_off storm_on storm_off lightning rainbow glow unglow shake dove hearts".split()
+ICONS = ("exclaim question heart sparkle sweat zzz music idea storm tear anger dots star "
+         "smile frown hands gift clock sun cloud book pray seed").split()
+DIAGRAM_SLOTS = {"path": "left l1 l2 l3 right r1 r2 r3".split(),
+                 "seeds": "s1 s2 s3".split(),
+                 "chart": "is1 is2 is3 not1 not2 not3".split()}
 DELIVERY = "whisper shout slow fast".split()
 SHOTS = "close medium wide".split()
 HEADER_KEYS = ["EPISODE", "VIRTUE", "TITLE", "MANTRA", "LOGLINE", "THUMB_TEXT", "THUMB_CHAR",
                "THUMB_EMOTION", "THUMB_PROP", "THUMB_SETTING"]
+OPTIONAL_HEADER = ["SERIES"]
 
 SPEAKER_TO_ID = {s: s.lower() for s in SPEAKERS}
 
@@ -68,6 +87,8 @@ class Segment:
     fields: dict = field(default_factory=dict)   # Q/A/B/C/TEXT etc
     quiz: list = field(default_factory=list)
     points: list = field(default_factory=list)
+    steps: dict = field(default_factory=dict)    # DIAGRAM slot -> (text, icon)
+    talk: list = field(default_factory=list)     # GROWNUPS family-talk questions
     lineno: int = 0
 
 
@@ -249,6 +270,42 @@ def parse_directive(raw, lineno, errors):
             errors.append(f"{lineno}: memory on/off")
     elif name == "countdown":
         pass
+    elif name == "scene":
+        if need(1) and args[0] not in BACKDROPS:
+            errors.append(f"{lineno}: unknown backdrop '{args[0]}'")
+        if kw.get("mood", "day") not in MOODS:
+            errors.append(f"{lineno}: unknown mood '{kw.get('mood')}'")
+    elif name == "puppet":
+        if need(3):
+            if args[1] not in PUPPETS:
+                errors.append(f"{lineno}: unknown puppet kind '{args[1]}'")
+            chk_x(args[2])
+        if kw.get("facing", "right") not in ("left", "right"):
+            errors.append(f"{lineno}: facing must be left/right")
+        if kw.get("y", "ground") not in ("ground", "high", "water", "back"):
+            errors.append(f"{lineno}: puppet y must be ground/high/water/back")
+    elif name == "pmove":
+        if need(2):
+            chk_x(args[1])
+        if kw.get("speed", "walk") not in ("walk", "run", "slow"):
+            errors.append(f"{lineno}: speed must be walk/run/slow")
+    elif name == "pact":
+        if need(2) and args[1] not in PACTS:
+            errors.append(f"{lineno}: unknown puppet action '{args[1]}'")
+    elif name == "pface":
+        if need(2) and args[1] not in ("left", "right"):
+            errors.append(f"{lineno}: pface left/right")
+    elif name == "pexit":
+        if need(1) and len(args) > 1 and args[1] not in ("left", "right"):
+            errors.append(f"{lineno}: pexit left/right")
+    elif name == "pfx":
+        if need(1) and args[0] not in PFX:
+            errors.append(f"{lineno}: unknown pfx '{args[0]}'")
+    elif name == "mood":
+        if need(1) and args[0] not in MOODS:
+            errors.append(f"{lineno}: unknown mood '{args[0]}'")
+    elif name == "reveal":
+        need(1)
     else:
         errors.append(f"{lineno}: unknown directive @{name}")
     return Directive(name, args, kw, lineno)
@@ -282,7 +339,7 @@ def parse(path):
             continue
         if cur is None:
             m = re.match(r'^([A-Z_]+):\s*(.*)$', s)
-            if not m or m.group(1) not in HEADER_KEYS:
+            if not m or m.group(1) not in HEADER_KEYS + OPTIONAL_HEADER:
                 errors.append(f"{i}: bad header line: {s[:60]}")
                 continue
             header[m.group(1)] = m.group(2).strip()
@@ -291,9 +348,19 @@ def parse(path):
             d = parse_directive(s, i, errors)
             cur.items.append(d)
             continue
-        m = re.match(r'^(Q|A|B|C|ANSWER|WHY|TEXT|POINT):\s*(.+)$', s)
+        m = re.match(r'^(Q|A|B|C|ANSWER|WHY|TEXT|POINT|STEP|TALK):\s*(.+)$', s)
         if m:
             k, v = m.groups()
+            if k == "STEP":
+                parts = [x.strip() for x in v.split("|")]
+                if len(parts) < 2:
+                    errors.append(f"{i}: STEP needs 'slot | text [| icon]'")
+                else:
+                    cur.steps[parts[0]] = (parts[1], parts[2] if len(parts) > 2 else None)
+                continue
+            if k == "TALK":
+                cur.talk.append(v)
+                continue
             if cur.type == "QUIZ":
                 if k == "Q":
                     cur.quiz.append({"Q": v})
@@ -329,7 +396,20 @@ def check(ep):
     if h.get("THUMB_SETTING", "meadow") not in SETTINGS:
         errors.append("header: THUMB_SETTING unknown")
     types = [s.type for s in ep.segments]
-    for req in ["COLD_OPEN", "TITLE", "MANTRA", "SEED", "QUIZ", "MISSION", "GROWNUPS", "TEASER", "OUTRO"]:
+    series = int(h.get("SERIES", "1") or 1)
+    if series == 1:
+        required = ["COLD_OPEN", "TITLE", "MANTRA", "SEED", "QUIZ", "MISSION", "GROWNUPS", "TEASER", "OUTRO"]
+        for nt in ("VERSE", "PARABLE", "DIAGRAM", "PRAYER"):
+            if nt in types:
+                errors.append(f"structure: {nt} is only for Series 2 and later (add SERIES: 2 to the header)")
+    else:
+        required = ["COLD_OPEN", "TITLE", "VERSE", "PARABLE", "PRAYER", "SEED", "QUIZ", "MISSION", "GROWNUPS",
+                    "TEASER", "OUTRO"]
+        if types.count("MANTRA") > 1:
+            errors.append("structure: at most one MANTRA")
+        if not 1 <= types.count("DIAGRAM") <= 2:
+            errors.append(f"structure: need one or two DIAGRAM segments (found {types.count('DIAGRAM')})")
+    for req in required:
         if types.count(req) != 1:
             errors.append(f"structure: need exactly one {req} (found {types.count(req)})")
     if types.count("QUESTION") != 2:
@@ -376,6 +456,71 @@ def check(ep):
         if seg.type == "GROWNUPS":
             if not seg.points:
                 errors.append(f"{tag}: needs POINT: lines")
+        if seg.type == "VERSE":
+            ref = p.get("ref")
+            txt = seg.fields.get("TEXT")
+            if not ref or not txt:
+                errors.append(f"{tag}: needs ref= and TEXT:")
+            else:
+                import bible
+                err = bible.check_excerpt(ref, txt)
+                if err:
+                    errors.append(f"{tag}: {err}")
+                if len(txt.split()) > 30:
+                    errors.append(f"{tag}: memory verse too long ({len(txt.split())} words, max 30)")
+            for it in seg.items:
+                if it.kind == "line" and it.speaker not in ("NARRATOR", "bo", "clover", "applewood"):
+                    errors.append(f"{it.lineno}: VERSE intro lines are spoken by BO, CLOVER, APPLEWOOD or NARRATOR")
+        if seg.type == "PARABLE":
+            if not p.get("title") or not p.get("ref"):
+                errors.append(f"{tag}: needs title= and ref=")
+            if p.get("mood", "day") not in MOODS:
+                errors.append(f"{tag}: bad mood")
+            ids = set()
+            if not any(it.kind == "dir" and it.name == "scene" for it in seg.items[:3]):
+                errors.append(f"{tag}: start with @scene <backdrop>")
+            for it in seg.items:
+                if it.kind == "dir":
+                    if it.name == "puppet" and len(it.args) >= 2:
+                        ids.add(it.args[0])
+                    elif it.name in ("pmove", "pact", "pface", "pexit") and it.args and it.args[0] not in ids:
+                        errors.append(f"{it.lineno}: puppet '{it.args[0]}' not placed with @puppet")
+                    elif it.name in ("cast", "enter", "exit", "move", "run", "prop"):
+                        errors.append(f"{it.lineno}: @{it.name} is not used in PARABLE (use @puppet / @pmove)")
+                    elif it.name == "pfx" and it.args and it.args[0] in ("glow", "unglow"):
+                        if len(it.args) < 2 or it.args[1] not in ids:
+                            errors.append(f"{it.lineno}: @pfx {it.args[0]} needs a placed puppet id")
+                elif it.speaker in ("HOST",):
+                    errors.append(f"{it.lineno}: HOST not allowed in PARABLE")
+        if seg.type == "DIAGRAM":
+            kind = p.get("kind")
+            if kind not in DIAGRAM_SLOTS:
+                errors.append(f"{tag}: kind must be one of {', '.join(DIAGRAM_SLOTS)}")
+            else:
+                slots = DIAGRAM_SLOTS[kind]
+                for k, (txt, icon) in seg.steps.items():
+                    if k not in slots:
+                        errors.append(f"{tag}: slot '{k}' not valid for kind={kind} ({' '.join(slots)})")
+                    if icon and icon not in ICONS:
+                        errors.append(f"{tag}: unknown icon '{icon}'")
+                    if len(txt) > 34:
+                        errors.append(f"{tag}: STEP text too long ({len(txt)} chars, max 34): {txt}")
+                if kind == "path" and not {"left", "right"} <= set(seg.steps):
+                    errors.append(f"{tag}: path needs STEP left and STEP right")
+                if kind == "seeds" and set(seg.steps) != set(slots):
+                    errors.append(f"{tag}: seeds needs s1, s2 and s3")
+                if kind == "chart" and not ({"is1", "not1"} <= set(seg.steps)):
+                    errors.append(f"{tag}: chart needs at least is1 and not1")
+                for it in seg.items:
+                    if it.kind == "dir" and it.name == "reveal" and it.args and it.args[0] not in seg.steps:
+                        errors.append(f"{it.lineno}: @reveal {it.args[0]}: no such STEP")
+            if not p.get("title"):
+                errors.append(f"{tag}: needs title=")
+        if seg.type == "PRAYER":
+            if not any(it.kind == "line" for it in seg.items):
+                errors.append(f"{tag}: needs prayer lines")
+        if seg.type == "SEED" and series > 1 and seg.params.get("setting", "vine_arbor") != "vine_arbor":
+            errors.append(f"{tag}: Series 2 reward scene is at the vine_arbor")
         # on-stage check
         if seg.type in ("COLD_OPEN", "STORY", "TEASER", "SEED"):
             onstage = set()
@@ -426,6 +571,15 @@ def estimate(ep, wps=2.45):  # calibrated against real TTS output
         elif seg.type == "GROWNUPS":
             t += 3
         elif seg.type == "SEED":
+            t += 5
+        elif seg.type == "VERSE":
+            vw = len(seg.fields.get("TEXT", "").split())
+            t += 4 * vw / (wps * 0.9) + 24
+        elif seg.type == "PARABLE":
+            t += 5
+        elif seg.type == "DIAGRAM":
+            t += 3 + 0.6 * len(seg.steps)
+        elif seg.type == "PRAYER":
             t += 5
         if seg.params.get("chapter"):
             t += 3

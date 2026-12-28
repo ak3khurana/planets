@@ -1,0 +1,343 @@
+SERIES: 2
+EPISODE: 10
+VIRTUE: Abide in the Vine
+TITLE: The Broken Branch
+MANTRA: Stay close to the Vine!
+LOGLINE: In the series finale, a wild storm snaps a branch off the Spirit Vine, and Gigi's Rescue Team gives it water, songs, a scarf and nine paper fruits, yet it wilts, until Grandpa Bo shares Jesus' own secret: a branch can't grow fruit by itself, but joined to the Vine it bears much fruit.
+THUMB_TEXT: CAN IT BE SAVED?
+THUMB_CHAR: gigi
+THUMB_EMOTION: worried
+THUMB_PROP: flowerpot
+THUMB_SETTING: vine_arbor
+
+# ---------------------------------------------------------------- HOOK (open loops: can Gigi save it? can a branch grow fruit by itself?)
+=== COLD_OPEN | setting=vine_arbor | time=night | weather=storm | music=storm
+@cast gigi 0.4 scared facing=right
+@cast bo 0.62 worried facing=left
+@give lantern bo
+@sfx wind
+NARRATOR (slow): The night before the big Nine-Fruit Party, the wildest storm in years roared over Virtue Valley.
+@fx lightning
+@sfx thunder
+GIGI (scared, tremble, look=bo): Grandpa Bo! The wind is shaking the Spirit Vine!
+BO (worried, look=gigi): Stay close to me, little one!
+@sfx wind
+@sfx crack
+@fx screen_shake
+@fx leaves_fall
+GIGI (scared, exclaim, shot=close): Leaping lettuce! A whole branch broke OFF!
+NARRATOR (whisper): A branch full of tiny fruit buds... lying in the mud.
+@emotion gigi determined
+GIGI (determined, look=camera): Don't worry, little branch. I'll save you. All by myself!
+NARRATOR: Can Gigi save it? Can a broken branch grow fruit... all by itself?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (Spirit Fruits 9/9)
+=== STORY | setting=vine_arbor | time=dawn | music=wonder
+@cast bo 0.5 happy
+@give bible bo
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones. The storm is over. And look!
+NARRATOR: All nine Spirit Fruits are still glowing!
+BO (loving, point): Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control. Nine fruits, grown by God's Spirit.
+BO (thinking): But the storm broke a branch. And Gigi ran off to save it before I could tell her the vine's secret.
+BO (thinking, look=camera): So here's my biggest question of all. Can a branch grow fruit all by itself? Keep it in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the rescue (doing it "all by ourselves")
+=== STORY | setting=bakery | time=day | music=playful | chapter="The Branch Rescue Team"
+@cast brij 0.14 happy
+@cast shelly 0.26 happy
+@cast ruby 0.56 happy
+@cast cody 0.66 excited
+@cast benny 0.76 happy
+@cast clover 0.86 happy
+@prop flowerpot 0.44 y=table
+@prop honey_cakes 0.52 y=table
+@sfx knock
+@enter gigi 0.38 from=left excited
+GIGI (excited, bounce): Rescue Team, assemble! We have to save this branch!
+RUBY (proud): Easy. We grew all nine Spirit Fruits. We're fruit experts now! Core-rect!
+GIGI (proud, look=clover): Grandpa Bo wanted us at Good Book time today. But we know all nine fruits now. We graduated!
+CLOVER (surprised): Graduated? Oh, my stars and butter. I've read the Good Book every morning for years, and I haven't graduated yet!
+GIGI (happy, wave): That's because you're a grown-up, Mama Clover!
+@emote clover dots
+@give water_jug brij
+BRIJ (happy, point): Rescue step one: water! Exactly two cups. Measure twice, pour once!
+@give scarf shelly
+SHELLY (loving): Step two: my softest scarf, so it stays cozy.
+CODY (excited, fast): Step three: my grow-fast song! Grow, grow, grow, GROW!
+@sfx boing
+BENNY (happy, nod): Step four: a honey cake. Everybody grows better after a snack.
+GIGI (excited, idea): And the best step of all... nine paper fruits! Now it's the fruitiest branch in the valley!
+@sfx pop
+@sfx pop
+@fx sparkles
+CLOVER (happy): Moo-velous! That's the most loved branch in all the valley.
+NARRATOR: Water. A scarf. A song. A snack. And nine paper fruits. They did everything... didn't they?
+NARRATOR (whisper): Or did they forget the most important thing of all?
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: What will the branch look like in the morning?
+A: Covered in real, juicy fruit
+B: Wilted and drooping
+C: Taller, with brand-new roots
+NARRATOR: The friends gave that branch SO much love. What do YOU think will happen by morning?
+@countdown
+NARRATOR: Let's tiptoe in and peek.
+
+# ---------------------------------------------------------------- ACT 2 — the wilting (and a wilting goat)
+=== STORY | setting=bakery | time=dawn | music=sad | chapter="Why Is It Wilting?"
+@caption The next morning...
+@cast brij 0.14 worried
+@cast shelly 0.26 worried
+@cast gigi 0.4 sad
+@cast ruby 0.6 worried
+@cast cody 0.7 worried
+@cast benny 0.8 worried
+@prop flowerpot 0.5 y=table
+@fx leaves_fall
+@sfx rustle
+GIGI (sad, tear, shot=close): Oh no. Its leaves are drooping. And all the paper fruits fell off!
+CODY (worried, thinking): Maybe my song was too fast?
+BENNY (worried, thinking): Maybe it wanted a BANANA muffin?
+BRIJ (thinking): Maybe I measured wrong? No... I measured twice.
+GIGI (angry, tear): We did EVERYTHING right!
+SHELLY (shy, look=gigi): Gigi... maybe we should ask Grandpa Bo?
+GIGI (angry, shout, look=shelly): Not now, Shelly! I can fix it myself!
+@emote shelly tear
+@music sad
+@pause 1
+RUBY (thinking, look=gigi): Gigi... that wasn't very gentle.
+GIGI (guilty, sigh): I know. I'm so grumpy. I stayed up all night with the branch, and I didn't even talk to God.
+GIGI (sad): It's like my fruits are wilting too.
+NARRATOR: Hmm. A wilting branch... and a wilting goat. Do you think they're connected?
+SHELLY (thinking): I noticed something. The vine's fruits are still glowing. Only this branch is wilting... the one NOT on the vine.
+GIGI (surprised, thinking): Not... on the vine?
+@pause 0.8
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: Gigi feels grumpy and droopy inside, like the branch. What would YOU do?
+A: Try extra hard to be good, all by myself
+B: Go back to God, to pray and hear His Word
+C: Hide until the grumpy feeling goes away
+NARRATOR: Gigi's heart feels droopy. What would YOU do? Say A, B, or C!
+@countdown
+NARRATOR: Trying hard is good. But can a branch grow fruit just by trying hard? Let's run to Grandpa Bo!
+
+# ---------------------------------------------------------------- ACT 3 — MENTOR: the new shoot
+=== STORY | setting=vine_arbor | time=day | music=warm | chapter="A Branch Never Graduates"
+@cast benny 0.12 sad
+@cast shelly 0.22 sad
+@cast cody 0.32 sad
+@cast bo 0.7 happy
+@cast ruby 0.8 sad
+@cast brij 0.88 sad
+@give bible bo
+@enter gigi 0.46 from=left sad
+@give flowerpot gigi
+GIGI (sad, look=bo): Grandpa Bo, we took SUCH good care of the branch. Water, a scarf, a song...
+BENNY (sad, nod): And a snack.
+GIGI (sad, tear): But it's wilting. Why?
+BO (loving, point): Hmm-hmm. Come and look, right where the branch broke off.
+@fx sparkles
+@sfx chime
+GIGI (surprised, exclaim): A tiny new green shoot! The vine is growing again!
+BO (loving): Life rises from the roots, through the vine, into every branch that stays joined. Your branch didn't need more care, little one. It needed the vine.
+GIGI (guilty, shy): And I said we graduated from Good Book time.
+BO (happy, slow, shot=close): Hmm-hmm. Little one... a branch never graduates from its vine.
+CODY (surprised): Never? Not even when it's REALLY good at growing fruit?
+BO (joyful): Especially then!
+BO (loving): Sit close, everyone. Let me tell you a story from the Good Book. Jesus Himself told it.
+
+# ---------------------------------------------------------------- SHADOW-PUPPET BIBLE STORY
+=== PARABLE | title="The Vine and the Branches" | ref="John 15:1-8" | mood=night
+@scene road mood=night
+@music parable
+@puppet jesus jesus 0.3 facing=right
+@puppet d1 man 0.18 facing=right
+@puppet d2 man 0.08 facing=right
+BO (loving): On the night before He gave His life for us, Jesus walked with His friends, the disciples.
+@pmove jesus 0.6
+@pmove d1 0.46
+@pmove d2 0.36
+BO: And He told them something they must never, ever forget.
+@scene garden mood=night
+@puppet vine vine 0.56
+@puppet jesus jesus 0.32 facing=right
+@puppet d1 man 0.18 facing=right
+@puppet d2 man 0.08 facing=right
+@pfx glow jesus
+@pact jesus point
+BO (loving, slow): Jesus said, "I am the true vine, and my Father is the farmer."
+@puppet farmer elder 0.8 facing=left
+@pact farmer help
+NARRATOR: A good farmer loves his vine. He gently trims every branch, so it can grow even more fruit.
+SHELLY (whisper): Just like Grandpa Bo and the Spirit Vine!
+@pact d1 sit
+@pact d2 sit
+BO (loving): Then Jesus said, "Remain in me, and I in you. As the branch can't bear fruit by itself unless it remains in the vine, so neither can you, unless you remain in me."
+NARRATOR: Remain means stay. Stay joined. Stay close.
+@pact farmer stand
+BO (thinking): A branch doesn't grow grapes by squeezing, and pushing, and trying very, very hard.
+@pfx glow vine
+BO (loving): It just stays joined. The vine's life flows in... and the fruit grows, sweet and full.
+@pact jesus raise
+BO (loving): Jesus said that whoever stays close to Him bears much fruit. And that brings glory to His Father.
+GIGI (thinking, whisper): That's why our branch wilted. And that's why I got so grumpy. I wasn't staying close!
+
+# ---------------------------------------------------------------- RESOLUTION — grace, repair, a new job
+=== STORY | setting=vine_arbor | time=sunset | music=warm | chapter="Stay Close to the Vine"
+@cast benny 0.12 happy
+@cast shelly 0.24 happy
+@cast gigi 0.4 sad
+@cast bo 0.56 loving
+@cast cody 0.7 happy
+@cast ruby 0.78 happy
+@cast brij 0.86 happy
+GIGI (sad, look=bo): I was like that broken branch. I tried to grow fruit all by myself.
+BO (loving): Hmm-hmm. But here is the best news of all. A broken branch can't climb back onto its vine.
+BO (loving, shot=close): But when we wander away from God, we can come back the very moment we pray. Jesus always welcomes us home.
+GIGI (surprised, tear): Even me? Even after I said I graduated?
+BO (loving): Especially you, little one.
+@action bo hug
+@fx hearts gigi
+GIGI (shy, look=shelly): Shelly, I'm sorry I snapped at you. You were right. We needed the vine.
+SHELLY (loving, hug): I forgive you, Gigi.
+GIGI (determined, look=bo): Grandpa Bo, how do we stay joined to Jesus?
+BO (happy): Hmm-hmm. We pray. We listen to God's Word. We love and obey. Every single day.
+GIGI (excited, idea): Then the Rescue Team has a brand-new job!
+@give scarf gigi
+@move gigi 0.62 y=high
+NARRATOR: Gently, gently, Gigi tied the new green shoot to the arbor with Shelly's scarf.
+BRIJ (happy, nod): Not to save a broken branch...
+GIGI (joyful): ...but to help a joined one grow!
+@move gigi 0.44 y=ground
+BENNY (excited, look=bo): Grandpa Bo, can we have Good Book time now? Even before snack time?
+BO (joyful): Hmm-hmm-ha! Benny asking for the Good Book before a snack? Now THAT is fruit!
+BO (loving, look=camera): Stay close to the Vine, little ones.
+ALL (joyful): Stay close to the Vine!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="John 15:5"
+TEXT: I am the vine. You are the branches. He who remains in me and I in him bears much fruit, for apart from me you can do nothing.
+BO (loving): These are the very words of Jesus. Let's hide them in our hearts, forever.
+
+# ---------------------------------------------------------------- THE IDEA, DRAWN
+=== DIAGRAM | kind=seeds | title="How a Branch Stays Joined"
+STEP: s1 | PRAY: talk with God every day | pray
+STEP: s2 | READ God's Word: listen to Him | book
+STEP: s3 | LOVE & OBEY: do what Jesus says | heart
+NARRATOR: How does a branch stay joined to the Vine? Let's look inside!
+@reveal s1
+GIGI (happy): Seed one: PRAY! Talk with God every day. Morning, night, and in between.
+@reveal s2
+SHELLY (loving): Seed two: READ God's Word! That's how we listen to Him.
+@reveal s3
+BRIJ (happy): Seed three: LOVE and OBEY! Do what Jesus says, and love each other.
+BO (loving): Hmm-hmm. Pray. Read. Love and obey. That's how a branch stays close to the Vine.
+
+# ---------------------------------------------------------------- FINALE REWARD — the Fruit Parade (Galatians 5:22-23 recap)
+=== SEED | time=night | music=wonder
+@cast benny 0.12 happy
+@cast gigi 0.24 happy
+@cast shelly 0.36 happy
+@cast bo 0.5 happy
+@cast ruby 0.64 happy
+@cast cody 0.76 happy
+@cast brij 0.88 happy
+@fx fireflies_on
+@fx lanterns
+BO (happy): Hmm-hmm. The Nine-Fruit Party at last! Fruit Parade time: how did each fruit grow?
+BRIJ (loving): Love! I stopped to help Benny in Muddy Hollow.
+@fx glow brij
+RUBY (joyful): Joy! Deeper than happy, even with a broken kite.
+@fx glow ruby
+CODY (happy): Peace! Jesus calmed the storm, and our quarrel too.
+@fx glow cody
+GIGI (proud): Patience! My little sunflower and I waited with God.
+@fx glow gigi
+SHELLY (loving): Kindness! A seat at the table for Ruby.
+@fx glow shelly
+BENNY (happy): Goodness! My friends left extra apples, just for me.
+@fx glow benny
+BENNY (proud): And faithfulness! I watered the seedlings, even in the rain.
+CODY (loving): Gentleness! Gentle hands for a baby bird.
+RUBY (proud): Self-control! Stop, breathe, choose!
+BENNY (proud, wiggle): And I didn't lick the cake!
+GIGI (thinking, idea): Wait! Every fruit grew when we turned to God. Not one grew all by ourselves!
+BO (loving, shot=close): Hmm-hmm. Now you know the vine's secret. A branch can't grow fruit by itself. But joined to Jesus, it bears much fruit.
+BO (loving): Say it with me. The fruit of the Spirit is...
+ALL (joyful): Love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control!
+@fx seed_glow
+@sfx chime
+NARRATOR: Look! All nine Spirit Fruits are shining together...
+@pause 0.6
+@fx vine_glory
+@music triumph
+NARRATOR (slow): ...and the whole Spirit Vine blazes with golden light!
+ALL (joyful, cheer): Wooooow!
+BO (loving): The vine shines because God's love flows into every branch that stays close.
+BO (happy, look=camera): And you, little one? You're a branch too. Stay close to the Vine.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: Why did the broken branch wilt?
+A: It wasn't joined to the vine anymore
+B: Nobody gave it enough water
+C: Cody's song was too fast
+ANSWER: A
+WHY: A branch gets its life from the vine. Apart from the vine, it can't grow fruit.
+Q: Jesus said, "I am the vine. You are the..."
+A: Flowers
+B: Branches
+C: Farmers
+ANSWER: B
+WHY: Jesus is the Vine, and we are the branches. When we stay close to Him, fruit grows!
+Q: What helps a branch stay joined to Jesus?
+A: Trying hard, all by myself
+B: Being the best at everything
+C: Praying, reading God's Word, loving and obeying
+ANSWER: C
+WHY: Pray, read, love and obey. That's how we stay close, every day.
+
+# ---------------------------------------------------------------- PRAYER
+=== PRAYER
+GIGI (loving): Dear Jesus, thank you that You are the Vine, and we are Your branches.
+GIGI (loving): Thank you for welcoming me back, every time I wander.
+SHELLY (loving): Please help us stay close to You, every single day.
+CODY (loving): And help us love one another, the way You love us.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: When I wake up each morning, I will pray, "Good morning, God! Help me stay close to You today."
+NARRATOR: Your Stay-Close Mission! Every morning, before your feet touch the floor, say good morning to God!
+
+=== GROWNUPS
+POINT: Studies of lasting faith find parents are the strongest influence. Warm, everyday faith talk at home matters most.
+POINT: Small daily rhythms, like a bedtime prayer or a verse at breakfast, become lasting habits through repetition.
+POINT: Lead with grace. Children embrace values best when they feel loved and close, not pressured.
+TALK: What helps our family stay close to God each day?
+TALK: Which Spirit Fruit would you like God to grow in you next?
+HOST: Welcome to the Grown-Ups' Corner, and thank you for growing with us. Fruit can't be forced. It grows from closeness: to God, and to each other.
+HOST: Share your child's "fruit moments" with other parents in the comments. Your story may encourage another family.
+
+# ---------------------------------------------------------------- FINALE SEND-OFF (Series 3 hint)
+=== TEASER | setting=vine_arbor | time=dawn | music=wonder
+@cast gigi 0.38 happy
+@cast bo 0.6 happy
+@give bible bo
+@sfx birds
+NARRATOR: Our story is ending... but look closely at the vine.
+GIGI (surprised, exclaim): Grandpa Bo! The new shoot has a brand-new bud!
+BO (happy, nod): Hmm-hmm. New adventures are growing, little one.
+BO (loving): In that same talk by the vine, Jesus said, "Love one another, even as I have loved you."
+NARRATOR: Coming soon to Virtue Valley... a brand-new series: Love One Another!
+GIGI (excited, bounce): Leaping lettuce! When? Tomorrow? Today? Right NOW?
+BO (happy): Patience, little one. Wait with a happy heart.
+BO (loving, wave, look=camera): Until then, stay close to the Vine. See you soon!
+
+=== OUTRO
