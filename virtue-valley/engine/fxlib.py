@@ -53,9 +53,9 @@ class Particles:
     def confetti(self, t):
         r = random.Random(int(t * 1000) + 7)
         cols = ["#ff5c8a", "#ffd23f", "#4cd07d", "#3d8bff", "#9b6bff", "#ff8a2b", "#3ed6e0"]
-        for i in range(140):
+        for i in range(170):
             x = r.uniform(-100, 2020)
-            self._add(t + r.uniform(0, 0.5), "conf", x, r.uniform(-260, -40), r.uniform(-80, 80), r.uniform(120, 340), r.uniform(3.0, 4.6),
+            self._add(t + r.uniform(0, 0.4), "conf", x, r.uniform(-300, 380), r.uniform(-80, 80), r.uniform(160, 360), r.uniform(2.6, 4.2),
                       r.choice(cols), r.uniform(10, 18), g=40, rot=r.uniform(0, 360), vr=r.uniform(-400, 400))
 
     def crumble(self, x, y, size, t):
@@ -438,24 +438,28 @@ def draw_fireflies(c, t):
 
 
 def draw_sky_lanterns(c, u):
+    """Paper lanterns released from the ground, drifting up into the sky."""
     r = random.Random(21)
-    for i in range(26):
-        x0 = r.uniform(-50, 1970)
-        start = r.uniform(0, 4)
-        sp = r.uniform(18, 40)
+    for i in range(34):
+        x0 = r.uniform(-80, 2000)
+        start = r.uniform(0, 3.0)
+        sp = r.uniform(45, 95)
+        y0 = r.uniform(780, 1000)
+        s = r.uniform(1.1, 1.9)
         v = u - start
         if v < 0:
             continue
-        y = 980 - v * sp - r.uniform(0, 300)
-        if y < -100:
-            y = (y + 1100) % 1100 - 100
-        x = x0 + 16 * math.sin(v * 0.5 + i)
-        s = r.uniform(0.6, 1.1)
-        a = clamp(v / 1.0, 0, 1)
-        glow(c, x, y, 70 * s, "#ffb347", 0.6 * a)
-        body = rrect_path(x - 15 * s, y - 22 * s, 30 * s, 40 * s, 8 * s)
-        c.drawPath(body, fill(shader=lin(0, y - 22 * s, 0, y + 18 * s, ["#ffe0a0", "#ff9a3c"]), alpha=a))
-        c.drawCircle(x, y + 12 * s, 5 * s, fill("#fff6c8", alpha=a))
+        y = y0 - v * sp
+        if y < -120:
+            continue
+        x = x0 + 22 * math.sin(v * 0.6 + i)
+        a = clamp(v / 0.8, 0, 1)
+        fl = 0.85 + 0.15 * math.sin(v * 7 + i)
+        glow(c, x, y, 95 * s * fl, "#ffb347", 0.55 * a)
+        body = rrect_path(x - 17 * s, y - 26 * s, 34 * s, 46 * s, 9 * s)
+        c.drawPath(body, fill(shader=lin(0, y - 26 * s, 0, y + 20 * s, ["#fff0c0", "#ffb04a", "#ff8a2b"]), alpha=a))
+        c.drawPath(rrect_path(x - 12 * s, y + 18 * s, 24 * s, 5 * s, 2 * s), fill("#a8521a", alpha=a))
+        c.drawCircle(x, y + 10 * s, 5 * s * fl, fill("#fffbe0", alpha=a))
 
 
 def draw_rain(c, t, heavy=False):
@@ -472,3 +476,16 @@ def draw_rain(c, t, heavy=False):
         x = (x + 200) % 2320 - 200
         c.drawLine(x, y, x - L * 0.18, y - L, stroke(col, 2.2, 0.55))
     c.drawPaint(fill("#5a6a8a", alpha=0.10 if not heavy else 0.16))
+
+
+def draw_clock_hands(c, x, y, minutes):
+    """Bell-tower clock hands; minutes since 12:00."""
+    ha = (minutes / 720.0) * 360.0
+    ma = (minutes % 60) / 60.0 * 360.0
+    for ang, L, w in ((ha, 30, 8), (ma, 48, 5)):
+        r_ = math.radians(ang - 90)
+        c.drawLine(x, y, x + math.cos(r_) * L, y + math.sin(r_) * L, stroke("#3a2a20", w))
+    c.drawCircle(x, y, 6, fill("#c9a44a"))
+    for k in range(12):
+        r_ = math.radians(k * 30 - 90)
+        c.drawCircle(x + math.cos(r_) * 52, y + math.sin(r_) * 52, 3.2 if k % 3 else 5, fill("#6d4c34"))

@@ -596,7 +596,7 @@ def mantra_card(r, c, plan, t, rel, state):
     ribbon(c, 0, 0, "SAY IT TOGETHER!", shade(col, -0.25), 62)
     c.restore()
     mantra = r.header["MANTRA"]
-    words = mantra.split()
+    words = [w for w in mantra.split() if any(ch.isalnum() for ch in w)]
     m1 = plan.card.get("m1")
     m2 = plan.card.get("m2")
     m3 = plan.card.get("m3")
@@ -634,6 +634,9 @@ def mantra_card(r, c, plan, t, rel, state):
             x = 960 - tw / 2
             for w in ws:
                 ww = f.measureText(w)
+                spoken = any(ch.isalnum() for ch in w)
+                if not spoken:
+                    idx -= 1
                 h = clamp(prog - idx, 0, 1)
                 pop = 1 + 0.18 * math.sin(math.pi * h) if 0 < h < 1 else 1.0
                 c.save(); c.translate(x + ww / 2, y); c.scale(pop, pop)
@@ -882,6 +885,9 @@ def outro_card(r, c, plan, t, rel, state):
             for w in ws:
                 ww = f.measureText(w)
                 colw = "#ffe066" if idx < prog else "#ffffff"
+                if not any(ch.isalnum() for ch in w):
+                    colw = "#ffe066" if idx - 1 < prog else "#ffffff"
+                    idx -= 1
                 draw_text(c, w, x, y, f, colw, "left", outline_color="#2a1640", outline_w=12, alpha=a)
                 x += ww + sp_
                 idx += 1

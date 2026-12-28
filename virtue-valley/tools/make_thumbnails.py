@@ -90,7 +90,7 @@ def thumbnail(path, out_dir):
     if prop and prop != "none":
         px, py, ps = 1080, 1000, 2.3
         if prop == "balloon":
-            px, py, ps = 1500, 760, 1.15
+            px, py, ps = 1180, 1120, 0.95
         glow(c, px, py - 110 * ps / 2.3, 260, "#fff1a6", 0.5)
         c.save(); c.translate(px, py); c.scale(ps, ps)
         draw_prop(c, prop, 0.6, None)
@@ -119,7 +119,9 @@ def thumbnail(path, out_dir):
     c.save(); c.translate(250, 105); c.rotate(-3)
     cards.ribbon(c, 0, 0, f"EPISODE {num}", shade(accent, -0.1), 64)
     c.restore()
-    draw_text(c, h["VIRTUE"].upper(), 250, 210, font("fredoka", 54, 700), "#ffffff", "center", outline_color=shade(accent, -0.6), outline_w=10)
+    vt = h["VIRTUE"].upper()
+    vf = font("fredoka", 54 if len(vt) < 13 else 44, 700)
+    draw_text(c, vt, 40, 210, vf, "#ffffff", "left", outline_color=shade(accent, -0.6), outline_w=10)
     # series logo (bottom-right)
     cards.logo(c, 1640, 880, 0.62, 9.0, 0.0, tagline=False)
     img = surf.makeImageSnapshot()

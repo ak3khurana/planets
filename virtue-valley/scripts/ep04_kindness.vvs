@@ -1,0 +1,314 @@
+EPISODE: 4
+VIRTUE: Kindness
+TITLE: The Secret Kindness Keeper
+MANTRA: One kind deed makes ripples that travel far.
+LOGLINE: When secret kindnesses start appearing all over Virtue Valley, Detective Gigi follows a trail of tiny white clues while Cody chases a Kindness Badge that doesn't exist, until a shy friend shows them why kindness shines brightest when no one is watching.
+THUMB_TEXT: WHO DID THIS?
+THUMB_CHAR: gigi
+THUMB_EMOTION: surprised
+THUMB_PROP: lantern
+THUMB_SETTING: meadow
+
+# ---------------------------------------------------------------- HOOK (open loop 1: who is the helper?)
+=== COLD_OPEN | setting=meadow | time=night | music=mystery
+@prop wagon_broken 0.5
+@fx fireflies_on
+@sfx wind
+NARRATOR (whisper, slow): Shhh. It's midnight in Virtue Valley. Everyone is asleep. Everyone... except SOMEONE.
+@sfx rustle
+@prop lantern 0.84
+@pause 0.8
+NARRATOR (whisper): See that little lantern? Someone is tiptoeing toward Benny's broken wagon.
+@unprop lantern
+@prop lantern 0.64
+@pause 0.6
+@sfx knock
+@pause 0.4
+@sfx knock
+@sfx magic
+@fx sparkles
+@swap wagon_broken wagon
+@pause 0.5
+@unprop lantern
+@sfx whoosh
+@prop wool_thread 0.56
+NARRATOR: The wagon is fixed! And the helper... vanished. No name. No thank-you. Just one teeny clue.
+NARRATOR: Who is this secret helper? And why stay a secret? Keep your eyes open, detective.
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION (open loop 2)
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast bo 0.5 happy
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Great Virtue Tree.
+BO (thinking): Let me count the glowing fruits... seven? Oh, these smudgy spectacles!
+@fx sparkles
+@sfx chime
+BO (proud, point): THREE fruits glow! Gold for Honesty. Blue for Integrity. Pink for Compassion, from Benny's Spot Party!
+BO (thinking, look=camera, shot=close): Today's puzzle: if you do something kind, and NOBODY ever finds out it was you... does it still count? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the first kindness, and an unkindness
+=== STORY | setting=meadow | time=day | music=playful | chapter="The Midnight Fix-It"
+@caption The next morning...
+@cast benny 0.3 sleepy
+@prop wagon 0.5
+@prop wool_thread 0.56
+@sfx birds
+BENNY (sleepy, sigh): Good morning, broken wagon.
+@pause 0.6
+BENNY (surprised, exclaim, jump): Wait. Your wheel is back on! You're FIXED! That's bananas!
+@enter gigi 0.68 from=right excited
+GIGI (excited, bounce): Benny! Who fixed it?
+BENNY (thinking, headshake): Not me. I was asleep.
+@action gigi spin
+GIGI (excited, point, look=camera, shot=close): Leaping lettuce, a MYSTERY! Detective Gigi is on the case!
+@fx sparkles
+NARRATOR: Psst, detectives! See something tiny and white on the wagon wheel? Remember it!
+@enter cody 0.86 from=right excited
+CODY (excited, bounce): Forget mysteries! Race you to the barn, Gigi! Ready, set, GO!
+@exit cody to=right
+@exit gigi to=right
+@sfx whoosh
+@sfx boing
+@pause 0.6
+@enter gigi 0.62 from=right joyful
+@enter cody 0.82 from=right tired
+@enter shelly 0.14 from=left happy
+GIGI (joyful, cheer): I WON! I beat the fastest carrot in the valley!
+GIGI (sneaky, point, look=cody): Ha! Slowpoke Cody! More like SLOW-dy!
+@music sad
+CODY (hurt, shot=close): That's... not funny, Gigi.
+@action gigi wiggle
+@exit gigi to=right
+@action cody sigh
+NARRATOR: Have YOU ever been teased after losing? How did it feel inside?
+@pause 1
+@exit cody to=right
+SHELLY (worried, whisper, look=cody): I noticed something. Cody's leaves were drooping.
+@emote shelly heart
+
+# ---------------------------------------------------------------- ACT 2 — three more kindnesses, three clues
+=== STORY | setting=bakery | time=day | music=playful | chapter="Three White Threads"
+@caption The next morning...
+@cast clover 0.7 surprised
+@prop honeypot_golden 0.58 y=shelf
+@prop watering_can 0.4
+@prop wool_thread 0.45
+@enter bo 0.5 from=left joyful
+@give spectacles bo
+@fx sparkles bo
+BO (joyful): Hmm-hmm! Clover! Someone cleaned my smudgy spectacles in the night!
+CLOVER (surprised, exclaim): Oh, my stars and butter! And someone watered my window flowers!
+@enter gigi 0.3 from=left excited
+@emote gigi exclaim
+GIGI (surprised, point): Look, on the watering can! A tiny white thread, just like on Benny's wagon!
+BO (thinking, nod): Hmm-hmm. There was one on my spectacles, too.
+@enter cody 0.86 from=right shy
+@give flower cody
+CODY (shy): Um... somebody left this flower by my door. Tied with a white thread.
+CODY (happy, shot=close): Yesterday I felt like a slowpoke. This made me feel root-tastic again.
+@emotion gigi guilty
+@emote gigi sweat
+NARRATOR: Hmm. Why did Gigi suddenly go so quiet?
+@pause 1
+@music mystery
+GIGI (determined, look=camera): Three kindnesses. Three white threads. One Secret Kindness Keeper!
+CODY (excited, idea): Ooh! I bet the Keeper wins a shiny Kindness Badge! I want one!
+@exit cody to=right
+@sfx whoosh
+BO (thinking, look=camera): Hmm-hmm. A Kindness Badge? Oh, dear.
+
+# ---------------------------------------------------------------- SPOT QUESTION (prediction / attention)
+=== QUESTION | kind=spot | seconds=6
+Q: Who do YOU think the Secret Kindness Keeper is?
+A: Brij the Brinjal
+B: Shelly the Sheep
+C: Grandpa Bo
+NARRATOR: Think, detectives! Tiny white threads. A fixed wagon. A flower for a sad friend. Who do YOU think it is?
+@countdown
+NARRATOR: Great thinking! Hold that guess. Let's see what Detective Gigi finds.
+
+# ---------------------------------------------------------------- ACT 3 — the badge that doesn't exist + red herring
+=== STORY | setting=garden | time=day | music=playful | chapter="No Badge?!"
+@cast benny 0.16 sleepy
+@cast brij 0.5 thinking
+@prop plank 0.42
+@prop hammer 0.58
+@sfx snore
+@enter cody 0.72 from=right excited
+@give watering_can cody
+CODY (excited, shout): Everyone, LOOK! Cody the Carrot is being KIND! Is anybody WATCHING?
+@run cody 0.3
+@sfx splash
+@fx splash
+BENNY (surprised, shake, exclaim): Hey! I'm a banana, not a bean sprout!
+NARRATOR: Hmm. Is Cody being kind to HELP... or to be SEEN?
+@enter bo 0.86 from=right happy
+BO (thinking): Hmm-hmm. Cody, why so loud?
+CODY (proud): So everyone sees me earn my Kindness Badge!
+BO (loving): Cody... there is no Kindness Badge.
+@sfx slide
+CODY (surprised, exclaim, shot=close): No BADGE?! Then why would the Keeper do it? What do they GET?
+BO (happy, look=camera): Hmm-hmm. Kindness is its own sunshine. The Keeper already has the reward. Watch, and you'll see.
+@enter gigi 0.68 from=right sneaky
+GIGI (sneaky, point, look=brij): AHA! Brij! That wagon was fixed PERFECTLY. And who's the neatest fixer around?
+BRIJ (surprised, exclaim): Me? Measure twice, cut once! But last night I was measuring the moon. Twice.
+GIGI (thinking, dots): Hmm. Brij is purple. The thread is white. Case NOT closed!
+
+# ---------------------------------------------------------------- ACT 4 — the stakeout and the reveal (open loops 1 & 3 paid)
+=== STORY | setting=garden | time=sunset | music=mystery | chapter="The Lantern at Sunset"
+@cast cody 0.18 thinking
+@cast gigi 0.32 sneaky
+@prop sunflowers 0.74
+GIGI (sneaky, whisper): Shh! Droopy sunflowers. The Keeper can't resist droopy things. We wait... and watch.
+CODY (whisper, look=gigi): I just want to know what the Keeper GETS.
+@pause 1
+@sfx rustle
+@prop lantern 0.84
+@enter shelly 0.72 from=right shy
+@give watering_can shelly
+NARRATOR (whisper): Someone with a lantern is watering the droopy sunflowers. Can you see who it is?
+@pause 1
+@sfx drumroll
+@run gigi 0.56
+@prop scarf 0.44
+GIGI (excited, point, shout): AHA! Gotcha, Secret Kindness Keeper!
+@sfx tada
+SHELLY (scared, shrink): Oh, b-a-a-ah-bother! You found me.
+GIGI (surprised, exclaim): SHELLY?! The white thread is your WOOL!
+NARRATOR: Did YOU guess Shelly? Then you are a super detective!
+@move cody 0.4
+CODY (surprised): YOU left my flower? In the dark? Without even a thank-you?
+SHELLY (shy): The dark is a bit scary, so I brought my lantern. I noticed you were sad, so I helped.
+@music warm
+SHELLY (loving, look=cody, shot=close): Kindness feels like sunshine inside, even if no one sees.
+@fx glow shelly
+@sfx chime
+NARRATOR: Look! Shelly is glowing. THAT is the reward Grandpa Bo meant. Sunshine inside!
+CODY (thinking, slow): Sunshine inside... I want to feel that.
+@exit shelly to=right
+@exit gigi to=right
+@pause 0.6
+@emote cody exclaim
+@give scarf cody
+CODY (surprised): Gigi dropped her scarf! The Gigi who called me Slow-dy.
+@emotion cody thinking
+@pause 1
+
+# ---------------------------------------------------------------- CHOICE QUESTION (moral reasoning)
+=== QUESTION | kind=choice | seconds=6
+Q: Cody found Gigi's lost scarf. What would YOU do?
+A: Keep it. She was mean!
+B: Return it and tell everyone
+C: Return it in secret
+NARRATOR: Is it easy to be kind to someone who wasn't kind to you? What would YOU do?
+@countdown
+NARRATOR: That's the hardest kindness of all. Let's see what Cody chooses.
+
+# ---------------------------------------------------------------- ACT 5 — the ripple (peak + mentor names it)
+=== STORY | setting=pond | time=dawn | music=pastoral | chapter="One Pebble, Many Ripples"
+@caption Early the next morning...
+@sfx birds
+@enter cody 0.5 from=left sneaky
+@give scarf cody
+CODY (sneaky, whisper, look=camera): Shh. Don't tell anyone.
+@drop scarf
+@prop flower 0.56
+@exit cody to=left
+@enter gigi 0.62 from=right sad
+@emote gigi exclaim
+GIGI (surprised, jump, look=camera): My lost scarf! With a flower! Leaping lettuce, who did this?
+NARRATOR (whisper): We know! But a kindness secret is a sunshine secret. Shhh.
+@music warm
+GIGI (guilty, slow): Someone was so kind to me. And I wasn't kind to Cody at all.
+@enter cody 0.36 from=left shy
+NARRATOR: Gigi took a Brave Breath, just like on Honey Pot Day.
+@action gigi sigh
+GIGI (guilty, look=cody, shot=close): Cody, I'm sorry I called you Slow-dy. That wasn't kind. You're root-tastic.
+CODY (happy, nod): Thanks, Gigi.
+@action gigi hug
+@fx glow cody
+@sfx sparkle
+CODY (joyful, look=camera): I feel it! Sunshine inside! Better than any badge!
+@enter bo 0.84 from=right happy
+@enter shelly 0.14 from=left happy
+@give pebble bo
+BO (happy): Hmm-hmm. Watch this pebble, little ones.
+@unprop pebble
+@sfx splash
+@fx ripple
+BO (loving, point): One small pebble. Look how far the ripples travel!
+BO (sneaky, look=camera): Shelly's kindness reached Cody. A secret kindness reached Gigi. And Gigi's sorry reached Cody. Ripple, ripple, ripple!
+BO (happy, look=camera): See it, feel it, help it. Compassion is what your heart FEELS. Kindness is what your hands DO.
+BO (loving, look=camera): And my puzzle? Does a secret kindness still count? Hmm-hmm. Yes! The pond never asks who threw the pebble.
+BO (loving, shot=close): One kind deed makes ripples that travel far.
+GIGI (determined, cheer): Then I'll be a Kindness Keeper too!
+@emote shelly heart
+@fx hearts
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Ready to make ripples with your voice? Let's chant!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=sunset | music=wonder
+@cast shelly 0.13 happy
+@cast gigi 0.26 happy
+@cast bo 0.44 happy
+@cast cody 0.62 happy
+@cast brij 0.75 happy
+@cast benny 0.88 happy
+BO (happy): Hmm-hmm. Shelly helped in secret. Cody was kind, even when it was hard.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The fourth Virtue Fruit is glowing! Leaf green, like a garden growing kindness.
+ALL (joyful, cheer): One kind deed makes ripples that travel far!
+BO (happy, look=camera): The Fruit of Kindness. Four fruits glow... six to go. Roots first, then fruits!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What clue did the Secret Kindness Keeper leave behind?
+A: A muddy hoofprint
+B: A tiny white wool thread
+C: A banana peel
+ANSWER: B
+WHY: It was Shelly's wool! Good detectives notice small things.
+Q: What did the Kindness Keeper get for being kind?
+A: A shiny badge
+B: A big trophy
+C: Sunshine inside
+ANSWER: C
+WHY: There is no badge. Kindness is its own sunshine.
+Q: How was Cody kind to Gigi, even after she teased him?
+A: He teased her back
+B: He returned her scarf in secret
+C: He kept her scarf
+ANSWER: B
+WHY: Being kind when it's hard makes the biggest ripples of all.
+
+=== MISSION
+TEXT: When I notice someone who needs help, I will do one kind deed, even if no one sees.
+NARRATOR: Your Kindness Mission! This week, notice someone who needs help. Ask, "Can I help?" Or be a Secret Kindness Keeper, like Shelly. Then feel the sunshine inside!
+
+=== GROWNUPS
+POINT: Toddlers who were rewarded for helping later helped less. Skip the sticker; notice the feeling.
+POINT: Even toddlers seem happier giving treats than getting them: the warm glow of giving.
+POINT: Model kindness toward someone who was unkind to you. Children copy what we do.
+HOST: Welcome to the Grown-Ups' Corner. Psychologists call it the over-justification effect: outside prizes can crowd out inside motives. That's why Grandpa Bo says there's no Kindness Badge.
+HOST: Tonight, plan one secret kindness together. Afterwards, ask: "How did that feel inside?" Let your child discover the sunshine.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 5
+=== TEASER | setting=garden | time=day | music=mystery
+@cast brij 0.36 excited
+@cast benny 0.64 sleepy
+@prop seed_bag 0.5
+NARRATOR: Next time on Virtue Valley... the Harvest Garden Contest!
+BRIJ (excited, point): I've made a schedule! Measure twice, plant once!
+@sfx snore
+@emotion benny sneaky
+BENNY (sneaky, whisper, look=camera, shot=close): Schedules? Pfft. I've got a secret plan to win... by doing NOTHING.
+NARRATOR: Can a garden really grow itself? Find out in... Benny's Shortcut Garden!
+
+=== OUTRO

@@ -1,0 +1,55 @@
+# Virtue Valley — Episode 1: The Cracked Honey Pot
+
+## YouTube title
+
+Who Broke It? 🍯 The Cracked Honey Pot | Honesty for Kids | Virtue Valley Ep 1
+
+## Description
+
+```
+When curious Gigi the goat cracks Mama Clover's treasured honey pot and lets sleepy Benny take the blame, a heavy grey stone of guilt follows her everywhere, until she discovers the bravest words a little goat can say.
+
+In this 11-minute animated story, children (and grown-ups!) learn HONESTY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
+
+✨ Today's chant: "Tell the truth, set your heart free!"
+🎯 Your mission: When I make a mistake, I will take a Brave Breath and say: "It was me. I'm sorry. How can I help?"
+🧠 Pause-and-think questions, a 3-question quiz, and a Grown-Ups' Corner with research-based tips.
+
+CHAPTERS
+0:00 A Big Problem!
+0:39 The Virtue Tree
+1:16 Chapter 1: Honey Cake Morning
+2:19 What Would You Do?
+2:45 Chapter 2: The Wind Did It?
+3:50 Chapter 3: The Heavy Stone
+4:33 Chapter 4: The Snowball on the Hill
+6:05 Think About It!
+6:25 Chapter 5: The Bravest Words
+7:44 Say It Together
+8:02 The Virtue Fruit
+8:28 Quiz Time!
+9:45 Your Mission
+9:56 Grown-Ups' Corner
+10:14 Next Time
+10:36 Goodbye!
+
+FOR PARENTS & TEACHERS
+• Children hide mistakes mostly out of fear. A calm first reaction makes truth safe to tell.
+• Praise the confession first: "Thank you for telling me. Now let's fix it together."
+• Separate the act from the child: "You made a mistake," never "You are a liar."
+
+Collect all ten Virtue Fruits! This is episode 1 of 10. Watch in order to see the Golden Blossom bloom.
+#VirtueValley #Honesty #KidsStories #MoralStories #CharacterEducation
+```
+
+## Tags
+
+Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, animated stories, preschool, kindergarten, good manners, family values, stories with morals, cartoon for kids, honesty, honesty for kids, honesty story, Grandpa Bo, Gigi the goat
+
+## Upload settings
+
+- Audience: **Made for kids** (COPPA).
+- Category: Education.
+- Language: English; upload the `.en.srt` file as English subtitles (also burned into the video).
+- Thumbnail: `Virtue_Valley_Ep01_thumbnail.jpg` (1280×720).
+- Add to playlist "Virtue Valley — Little Hearts, Big Values" in episode order; set an end screen to the next episode.

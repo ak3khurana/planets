@@ -194,6 +194,7 @@ RUBY (sad, tear): I remembered the hailstorm. Thank you for bending your branch 
 APPLEWOOD (loving, lean, shot=close): Oh, my little apple. Your words hurt, but I forgave you before you reached the gate.
 @fx bloom
 @sfx magic
+@emotion ruby happy
 NARRATOR: Remember our first question? Fallen leaves can't climb back... but look! Love grows brand-new blossoms!
 @move ruby 0.55
 @action ruby hug

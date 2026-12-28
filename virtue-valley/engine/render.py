@@ -1,6 +1,7 @@
 """Frame renderer: stage simulation, camera, effects, overlays; pipes frames to ffmpeg."""
 import bisect
 import math
+import re
 import random
 import subprocess
 
@@ -249,6 +250,14 @@ class Stage:
         self.last_cut = -9
         self.last_speaker = None
         self.music = None
+        start_clock = {"dawn": 6 * 60, "day": 8 * 60 + 30, "sunset": 6 * 60, "night": 9 * 60}.get(self.time, 9 * 60)
+        self.clock_from = self.clock_to = start_clock
+        self.clock_t = -99
+
+    def clock_minutes(self, t):
+        u = clamp((t - self.clock_t) / 1.2, 0, 1)
+        d = (self.clock_to - self.clock_from) % 720
+        return self.clock_from + d * ease(u)
 
     # ---- props
     def prop_y(self, y):
@@ -358,6 +367,12 @@ class Stage:
                 pr["holder"] = None
         elif n == "caption":
             self.captions.append((t, a[0]))
+            m = re.search(r"(\d{1,2}):(\d{2})", a[0])
+            if m:
+                mins = (int(m.group(1)) % 12) * 60 + int(m.group(2))
+                self.clock_from = self.clock_minutes(t)
+                self.clock_to = mins
+                self.clock_t = t
         elif n == "memory":
             self.memory_target = 1.0 if a[0] == "on" else 0.0
         elif n == "fx":
@@ -601,6 +616,8 @@ class Renderer:
         fxlib.draw_water(c, sc, t)
         for (rt, rx_, ry_) in st.ripples:
             fxlib.draw_ripple(c, rx_, ry_, t - rt)
+        if sc.clock:
+            fxlib.draw_clock_hands(c, sc.clock[0], sc.clock[1], st.clock_minutes(t))
         if st.setting == "virtue_tree" or sc.fruits:
             fxlib.draw_fruit_buds(c, sc, st.fruits_lit, st.seed_t, t)
         # props (not held)

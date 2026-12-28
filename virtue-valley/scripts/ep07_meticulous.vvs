@@ -1,0 +1,316 @@
+EPISODE: 7
+VIRTUE: Meticulousness
+TITLE: The Wobbly Bridge
+MANTRA: Measure twice, cut once — small details make a big difference.
+LOGLINE: When the bridge over Babbling Brook washes away the day before the Harvest Festival, speedy Gigi and Benny rush their half, until one soggy sack of potatoes and careful Brij show them that small details make a big difference.
+THUMB_TEXT: WILL IT HOLD?
+THUMB_CHAR: gigi
+THUMB_EMOTION: surprised
+THUMB_PROP: sack
+THUMB_SETTING: river
+
+# ---------------------------------------------------------------- HOOK (open loop)
+=== COLD_OPEN | setting=river | bridge=wobbly | time=day | music=tension
+@cast gigi 0.3 worried facing=right
+@cast brij 0.72 worried facing=left
+@give rope gigi
+@prop sack 0.48
+@sfx crack
+@fx screen_shake
+@unprop sack
+@sfx splash
+@fx splash
+@action gigi shake
+GIGI (surprised, exclaim): Leaping lettuce! I'm a soggy goat!
+NARRATOR (slow): This is Gigi. She's soaking wet. And those potatoes? They're going for a swim.
+@fx ripple
+GIGI (embarrassed, look=camera, shot=close): Okay... maybe details DO matter.
+BRIJ (worried, look=camera): The Harvest Festival guests must cross this bridge... tomorrow!
+NARRATOR: How did one tiny knot make one giant SPLASH? And can our friends fix this bridge in time?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast bo 0.5 happy
+@sfx birds
+BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Virtue Tree.
+@fx sparkles
+@sfx chime
+BO (proud, point): Look! The newest fruit, sky blue, lit up when Cody came early for the Sunset Lanterns.
+NARRATOR: Six fruits glow, four to go! Can you name all six?
+@pause 1.5
+NARRATOR: Honesty, integrity, compassion, kindness, hard work and punctuality!
+BO (worried): But last night, a big storm roared through our valley.
+BO (thinking, look=camera): Here's today's question: do little details really matter? Or are they just... little? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — THE RUSH
+=== STORY | setting=river | bridge=broken | time=day | music=playful | chapter="Easy-Peasy!"
+@cast brij 0.62 thinking
+@cast ruby 0.76 happy
+@give notebook brij
+@prop plank 0.42
+@prop hammer 0.48
+@sfx birds
+@enter gigi 0.3 from=left excited
+@enter benny 0.16 from=left happy
+GIGI (surprised, exclaim): Leaping lettuce! The storm washed the bridge away!
+BENNY (worried): The festival is TOMORROW!
+BRIJ (thinking, nod): Do not worry. We build this half. You build that half. We meet in the middle!
+GIGI (excited, bounce): Easy-peasy! Goats are GREAT builders!
+BRIJ (happy, point): Remember: measure twice, cut once!
+GIGI (excited, look=camera): Twice? Who has time for twice?
+@sfx knock
+@sfx knock
+NARRATOR: Bang! Bang! Gigi and Benny worked FAST.
+BENNY (proud): I measured with my eyeballs!
+NARRATOR: Brij measured... and measured again.
+RUBY (worried): They're halfway already! We're losing!
+BRIJ (happy): It is not a race, Ruby. It is a bridge.
+@give rope gigi
+GIGI (excited): One loop... done! Knots are boring!
+NARRATOR (whisper): Did you see? Just ONE quick loop. Keep an eye on that knot...
+BRIJ (worried, shout): Gigi! Tug-test every knot three times!
+GIGI (happy, wave): No need! It looks fine!
+@pause 0.8
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: What would YOU do if you were Gigi?
+A: Tug-test every knot three times
+B: Skip it. It looks fine!
+C: Tie a pretty bow instead
+NARRATOR: Is "looks fine" the same as "IS fine"? What would YOU do? Say A, B or C!
+@countdown
+NARRATOR: Checking takes seconds. Skipping can take... much longer!
+
+# ---------------------------------------------------------------- ACT 2 — THE TEST
+=== STORY | setting=river | bridge=wobbly | time=day | music=playful | chapter="The Potato Test"
+@cast benny 0.16 happy
+@cast gigi 0.3 proud facing=right
+@cast brij 0.7 thinking
+@cast ruby 0.84 happy
+@prop sack 0.6
+@caption By lunchtime...
+GIGI (proud, cheer): Ta-da! Done first!
+@sfx tada
+BRIJ (happy, nod): Wonderful! Now we test it with something heavy. Potatoes!
+@give rope gigi
+NARRATOR: Gigi pulled the rope. The sack slid across Brij's half. Steady... steady...
+@unprop sack
+@prop sack 0.5
+@music tension
+@sfx heartbeat
+NARRATOR (whisper): Now, Gigi's half. Remember that one quick knot?
+@sfx crack
+@fx screen_shake
+@unprop sack
+@prop sack 0.44
+@pause 0.6
+@unprop sack
+@sfx splash
+@fx splash
+@fx ripple
+@action gigi shake
+GIGI (surprised, exclaim): Bleh! Soaked from horns to hooves!
+@pause 0.8
+@music sad
+GIGI (embarrassed, look=camera, shot=close): Okay... maybe details DO matter.
+GIGI (sad): My fault. I'm just a silly, rushy goat.
+BRIJ (loving, headshake): You are not silly, Gigi. You skipped some steps. Steps can be learned.
+BRIJ (happy): That's why we test with potatoes, not with friends.
+BENNY (guilty): Me too. My eyeballs are bad rulers.
+NARRATOR: Have YOU ever rushed, then had to start all over?
+@pause 1
+GIGI (worried): But how can we fix it by tomorrow?
+BRIJ (determined): Let us ask Grandpa Bo. I'll show you my notebook's secret.
+
+# ---------------------------------------------------------------- ACT 3 — MENTOR
+=== STORY | setting=cottage | time=day | music=warm | chapter="For Want of a Nail"
+@cast bo 0.72 happy
+@cast ruby 0.58 happy
+@sfx knock
+@enter gigi 0.44 from=left sad
+@enter brij 0.3 from=left thinking
+@enter benny 0.16 from=left tired
+@give notebook brij
+BO (thinking): Hmm-hmm. Come in! Now, where are my spectacles?
+RUBY (happy, point): On your head, Grandpa Bo!
+BO (happy): So they are. Little details! Gigi, why so soggy?
+GIGI (sad, sigh): Our bridge wobbled. All because of one little knot!
+BO (thinking, nod): Hmm-hmm. Long ago, a horseshoe lost one tiny nail.
+@sfx whoosh
+BO (slow): No nail? The shoe fell off. No shoe? The horse couldn't run. No horse? The message never came.
+BO (surprised): All for want of a nail!
+BO (loving, look=camera, shot=close): Hmm-hmm. Small things are not small when big things stand on them.
+@pause 1
+BRIJ (happy, idea): That is why I keep my secret!
+@give checklist brij
+@sfx page
+BENNY (surprised): Your big secret is a LIST?
+BRIJ (proud, point): A tiny list for a big memory. Measure twice. Tug every knot three times. And when you finish, say...
+BRIJ (happy, look=camera): "Let me check it one more time."
+BO (happy): Hmm-hmm. There's a word for that. Meticulous.
+GIGI (thinking, question): Meti... what-a-lous?
+BENNY (excited, spin): Meti-COOL-ous!
+BO (happy, nod): Me-tic-u-lous. It means careful with every little detail.
+NARRATOR: Can you say it? Me-tic-u-lous!
+@pause 1.5
+BO (loving): And careful isn't slow. The fastest bridge is the one you only build once.
+GIGI (determined, nod): Let me check it one more time. I'll be a quick AND careful goat!
+
+# ---------------------------------------------------------------- ACT 4 — REBUILD
+=== STORY | setting=river | bridge=wobbly | time=sunset | music=playful | chapter="Measure Twice, Cut Once"
+@cast benny 0.14 determined
+@cast gigi 0.28 determined
+@cast brij 0.68 happy
+@cast ruby 0.84 happy
+@give checklist ruby
+@prop plank 0.4
+@caption That afternoon...
+NARRATOR: Plank by plank, knot by knot, they rebuilt.
+GIGI (determined): Measure once... measure TWICE! The same! NOW we cut!
+BRIJ (proud): Very good, Gigi!
+@give rope benny
+BENNY (determined, shake, look=camera): Count my tugs with me! One... two... THREE!
+@sfx boing
+@sfx knock
+@sfx ding
+RUBY (happy, point): Measured twice? Check! Knots tugged three times? Check!
+GIGI (tired, sigh): This is slower than easy-peasy.
+RUBY (happy): Yes. But it's not wobbly-peasy!
+@fx timelapse
+@music warm
+BRIJ (thinking): One plank left. We fit it at sunrise, when we can see every detail.
+NARRATOR: Tomorrow, one tiny, hidden detail will surprise everyone. Even Brij!
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: Gigi checks the last plank one more time. What will she find?
+A: A hidden crack
+B: A sleepy snail
+C: Nothing at all
+NARRATOR: Brij says it's perfect. Is it? What will Gigi find?
+@countdown
+NARRATOR: Let's look very closely...
+
+# ---------------------------------------------------------------- CLIMAX / TRIUMPH
+=== STORY | setting=river | bridge=new | time=dawn | music=wonder | chapter="The Hidden Crack"
+@cast benny 0.16 sleepy
+@cast gigi 0.34 thinking
+@cast brij 0.56 happy
+@prop plank 0.45
+@sfx birds
+@emote benny zzz
+@sfx snore
+BRIJ (happy, point): The last plank. I checked it twice. Perfect.
+GIGI (thinking): Let me check it one more time.
+@action gigi lean
+@pause 1
+@emote gigi exclaim
+@sfx ding
+GIGI (surprised, shot=close): Look! Underneath! A hidden crack, thin as a whisker!
+BRIJ (surprised): My goodness. I checked twice... and I missed it!
+BRIJ (loving, look=gigi): Your quick eyes found what my careful eyes did not.
+GIGI (shy): Me? The rushy goat?
+BRIJ (happy, headshake): No. The careful goat.
+@unprop plank
+@sfx knock
+@sfx knock
+@fx glow gigi
+@sfx sparkle
+NARRATOR: They fitted a new plank. And Gigi felt a warm glow inside: the proud feeling of a job done right.
+@fx unglow gigi
+@move gigi 0.3
+@move brij 0.44
+@caption Harvest Festival morning...
+@enter bo 0.84 from=right happy
+BO (happy): Hmm-hmm. Before the guests cross, someone must test it. Me.
+@music tension
+@sfx heartbeat
+NARRATOR (whisper): The biggest test of all. Hold your breath with me...
+@move bo 0.58
+@pause 1
+@action bo bounce
+@pause 1.2
+@music triumph
+@sfx applause
+@fx confetti
+BO (joyful, shout): Hmm-hmm! Steady as a mountain!
+ALL (joyful, cheer): Hooray!
+NARRATOR: The question in your pocket? Here's your answer!
+BO (proud, look=camera): Small things are not small when big things stand on them. And today, a VERY big thing stood on them!
+BRIJ (proud, look=camera, shot=close): Measure twice, cut once — small details make a big difference!
+GIGI (joyful, jump): Details DO matter. No maybe about it!
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Brij's careful secret is so good, let's chant it together!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=sunset | music=wonder
+@cast shelly 0.14 happy
+@cast benny 0.26 happy
+@cast gigi 0.38 happy
+@cast bo 0.5 happy
+@cast brij 0.62 happy
+@cast ruby 0.76 happy
+BO (happy): Hmm-hmm. Quick feet and careful eyes... what a team.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The seventh Virtue Fruit is glowing! Violet, just like Brij.
+ALL (joyful, cheer): Wooooow!
+GIGI (thinking, look=camera): Let me check it one more time...
+GIGI (joyful, jump): Yep! Still glowing!
+BRIJ (proud): Measure twice, cut once!
+ALL (joyful): Small details make a big difference!
+BO (happy, look=camera): The Fruit of Meticulousness. Seven fruits glow... three to go. Which virtue will light up next?
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: Why did Gigi's half of the bridge wobble?
+A: The wind blew too hard
+B: She rushed and skipped details
+C: The potatoes were too bouncy
+ANSWER: B
+WHY: Rushing skipped measuring and knot-testing. Small details hold big things up!
+Q: What does "meticulous" mean?
+A: Super speedy
+B: Careful with every little detail
+C: Very sleepy
+ANSWER: B
+WHY: Meticulous means careful with every detail, so the job is done right.
+Q: What did Gigi say before she found the hidden crack?
+A: "Easy-peasy!"
+B: "Good enough!"
+C: "Let me check it one more time."
+ANSWER: C
+WHY: Checking one more time catches tiny mistakes before they grow big.
+
+=== MISSION
+TEXT: When I finish a job, I will say, "Let me check it one more time," and check it again.
+NARRATOR: Your Meticulous Mission! When you finish a job, like packing your bag, say: "Let me check it one more time." Then check it!
+
+=== GROWNUPS
+POINT: Simple checklists help even experts catch small mistakes (Atul Gawande, The Checklist Manifesto).
+POINT: Conscientiousness, the careful-and-thorough trait, predicts school success, job performance and better health.
+POINT: Praise the process ("You checked every knot!") and aim for "done right," not "perfect."
+HOST: Welcome to the Grown-Ups' Corner. Carefulness is a teachable skill. Surgeon Atul Gawande showed that simple checklists help even experts catch costly mistakes.
+HOST: Tonight, make a three-step checklist together, maybe for packing a school bag. Praise the checking, not perfection.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 8
+=== TEASER | setting=forest | time=sunset | weather=storm | music=storm
+@cast shelly 0.5 scared
+NARRATOR: Next time on Virtue Valley... a storm is coming.
+@sfx thunder
+@fx lightning
+@fx rain_on
+SHELLY (scared, tremble, shot=close): Oh, b-a-a-ah-bother. I'm SO scared of thunder.
+@prop lantern 0.64
+NARRATOR: Somewhere in the dark, someone needs help. Only Shelly hears the call.
+SHELLY (scared, whisper, look=camera): Me? But I'm the most scared sheep in the valley...
+NARRATOR: Will Shelly find her courage? Find out in... Shelly and the Storm Lantern!
+
+=== OUTRO

@@ -1,0 +1,308 @@
+EPISODE: 8
+VIRTUE: Courage
+TITLE: Shelly and the Storm Lantern
+MANTRA: Brave isn't fearless — brave is doing right, even when I'm scared.
+LOGLINE: When Grandpa Bo gets stuck in the mud on a stormy night and only shy Shelly hears his call, the little sheep who fears the dark, thunder and speaking up must find her voice and light the way.
+THUMB_TEXT: CAN SHELLY BE BRAVE?
+THUMB_CHAR: shelly
+THUMB_EMOTION: scared
+THUMB_PROP: lantern
+THUMB_SETTING: forest
+
+# ---------------------------------------------------------------- HOOK (open loop: what happened to Bo? can Shelly be brave?)
+=== COLD_OPEN | setting=forest | time=night | weather=storm | music=storm
+@cast shelly 0.42 scared facing=right
+@give lantern shelly
+@fx rain_on
+@fx lightning
+@sfx thunder
+NARRATOR (slow): A dark forest. A rumbling storm. And one small sheep, all alone.
+@emote shelly storm
+SHELLY (scared, tremble, sweat): Th-th-thunder. Why is it always THUNDER?
+@sfx knock
+NARRATOR: Hear that knocking? That's not a door. That's Shelly's knees!
+SHELLY (scared, shrink, look=camera, shot=close): Grandpa Bo needs help... but I c-can't do this...
+NARRATOR: Shelly is scared of the dark, of thunder, and of speaking up. What happened to Grandpa Bo? And can a shy little sheep be brave?
+@fx lightning
+@sfx thunder
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP / BIG QUESTION
+=== STORY | setting=virtue_tree | time=day | weather=cloudy | music=wonder
+@cast bo 0.62 happy
+@cast brij 0.36 happy
+BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones, to the Great Virtue Tree!
+BO (proud, point): Look up! Honesty, integrity, compassion, kindness, hard work, punctuality...
+BRIJ (proud, nod): And violet, for meticulousness! Our new bridge is rock-solid. Measure twice, cut once!
+NARRATOR: Seven fruits glow. Just three to go!
+@sfx thunder
+@emote brij exclaim
+BRIJ (worried, look=bo): Oh dear. My notebook says a storm is coming by sundown.
+BO (thinking, look=camera): Hmm-hmm. Then today's virtue is Courage. Here's my question: is being brave the same as never feeling scared? Keep that question in your pocket.
+
+# ---------------------------------------------------------------- ACT 1 — the small everyday fear
+=== STORY | setting=meadow | time=sunset | weather=cloudy | music=playful | chapter="The Noticing Game"
+@cast shelly 0.16 shy facing=right
+@cast cody 0.36 excited
+@cast bo 0.56 happy
+@cast benny 0.78 happy
+@give paintbrush shelly
+@give lantern bo
+@sfx birds
+BO (happy): Hmm-hmm. Noticing Game! What did you notice in the woods today?
+CODY (excited, bounce): I noticed I'm the FASTEST carrot in the valley! Root-tastic!
+BO (thinking, nod): Hmm-hmm. You noticed... yourself.
+BENNY (excited, wiggle): I noticed a banana-shaped cloud!
+@emotion shelly thinking
+@emote shelly idea
+NARRATOR: Shelly noticed something special. Her heart said, "Tell them!"
+SHELLY (shy, whisper): Um... I noticed...
+CODY (excited, fast, look=bo): Ooh! And I can jump a mushroom! Watch!
+@action cody jump
+@sfx boing
+@emotion shelly embarrassed
+SHELLY (embarrassed, shrink): Oh, b-a-a-ah-bother. Never mind.
+NARRATOR: Have YOU ever kept a great idea inside? Shelly will whisper hers to YOU. Lean in...
+SHELLY (shy, whisper, look=camera, shot=close): The little white mushrooms make a secret path, straight through the woods to the old willow.
+NARRATOR: Keep that secret in your pocket. It's going to matter. A LOT.
+@music tension
+@sfx thunder
+@emote shelly storm
+@action shelly tremble
+@sfx knock
+BO (thinking): A storm's coming! Everyone to my cottage for Storm-Song Night. We sing so loud, thunder sounds like a kitten.
+@exit benny to=left
+@exit cody to=left
+@music warm
+@move bo 0.32
+BO (loving, look=shelly): Shelly, I'll check the river gate. Please hang my lantern on the cottage gate, to guide me home. Then straight inside.
+@give lantern shelly
+@sfx gulp
+SHELLY (worried, nod): Y-yes, Grandpa Bo.
+BO (happy, whisper): Hmm-hmm. This old lantern has a secret. It shines brightest for a brave heart.
+@exit bo to=right
+
+# ---------------------------------------------------------------- ACT 2 — Bo stuck (safe, calm)
+=== STORY | setting=river | bridge=new | time=night | weather=storm | music=storm | chapter="Stuck by the Old Willow"
+@caption That evening, by the river gate...
+@cast bo 0.6 happy
+@prop mud 0.6
+@fx rain_on
+BO (happy, nod): Hmm-hmm. River gate shut. And our new bridge stands firm!
+@sfx splash
+@emote bo exclaim
+BO (surprised): Oh! My hooves are stuck in the mud!
+@action bo shake
+NARRATOR: Don't worry, Grandpa Bo is safe and calm. He just can't get free alone.
+@fx lightning
+@sfx thunder
+BO (happy, shout): Hellooo! I'm all right, but I'm stuck by the old willow! Please fetch friends to pull!
+NARRATOR: But at the cottage, everyone was singing too loudly to hear. Except... one little sheep.
+
+# ---------------------------------------------------------------- CHOICE QUESTION
+=== QUESTION | kind=choice | seconds=6
+Q: What would YOU do if you were Shelly?
+A: Run inside and tell the grown-ups
+B: Go into the dark woods alone
+C: Hide and hope someone else hears
+NARRATOR: Only Shelly heard Grandpa Bo. What would YOU do? Say A, B, or C out loud!
+@countdown
+NARRATOR: A is the smart, safe choice! But doing it while you're scared? That's the hard part.
+
+# ---------------------------------------------------------------- ACT 3 — Brave Breath, Brave Words
+=== STORY | setting=forest | time=night | weather=storm | music=storm | chapter="Brave Breath, Brave Words"
+@cast shelly 0.42 scared facing=right
+@give lantern shelly
+@fx rain_on
+@fx lightning
+@sfx thunder
+@emote shelly storm
+NARRATOR: Remember the beginning? Here's Shelly at the gate, where the dark woods begin.
+SHELLY (scared, tremble, shot=close): Grandpa Bo needs help... but I c-can't do this...
+NARRATOR: See that little storm cloud over Shelly's head? That's how fear can feel. Rumbly. Gloomy. Everything looks darker.
+@music think
+SHELLY (thinking, idea): Wait! The Brave Breath, like Gigi did!
+NARRATOR: Let's do it WITH Shelly. Ready?
+NARRATOR (slow): Breathe in... two... three... four.
+@pause 2.5
+NARRATOR (slow): Hold it... two... three... four.
+@pause 2
+NARRATOR (slow): And breathe out... two... three... four.
+@pause 2.5
+@emotion shelly determined
+NARRATOR: Now her Brave Words. Say them with her!
+SHELLY (determined, look=camera, shot=close): I'm scared... AND I can do this.
+NARRATOR: She didn't pretend. She named her fear, and that helps shrink it.
+@sfx pop
+@fx sparkles shelly
+@music triumph
+NARRATOR: Click! The lantern glowed. Small... but shining.
+SHELLY (determined, shout): Hold on, Grandpa Bo! I'm bringing help!
+@run shelly 0.14
+@exit shelly to=left
+
+# ---------------------------------------------------------------- PREDICT QUESTION
+=== QUESTION | kind=predict | seconds=5
+Q: Everyone is singing SO loudly. What will Shelly do?
+A: Whisper once and give up
+B: Speak up loud and clear
+C: Wait for the song to end
+NARRATOR: Shelly is the quietest sheep in the valley. What do YOU think she'll do?
+@countdown
+NARRATOR: Let's find out!
+
+# ---------------------------------------------------------------- ACT 4 — speaking up is courage too
+=== STORY | setting=cottage | time=night | weather=storm | music=playful | chapter="Louder Than the Thunder"
+@caption Inside the cottage...
+@cast gigi 0.36 joyful
+@cast clover 0.54 joyful
+@cast benny 0.7 joyful
+@cast cody 0.86 joyful
+@prop rope 0.6
+ALL (joyful, music, shout): Boom, boom, thunder! We're not scared of you! La-la-LAAA!
+@enter shelly 0.18 from=left worried
+@give lantern shelly
+SHELLY (worried, whisper): Um... everyone?
+BENNY (joyful, wiggle, shout): Boom-boom-BANANA!
+@emote shelly storm
+NARRATOR: Nobody heard. Shelly's voice felt as tiny as a dandelion seed.
+@music tension
+NARRATOR: But Grandpa Bo needed her. One Brave Breath... and her Brave Words.
+@pause 1.2
+SHELLY (determined, shout, shot=close): EVERYBODY, STOP! Grandpa Bo needs our help!
+@music none
+@emotion gigi surprised
+@emotion clover surprised
+@emotion benny surprised
+@emotion cody surprised
+@pause 0.8
+GIGI (surprised, exclaim): Leaping lettuce! Shelly... SHOUTED!
+SHELLY (determined): He's stuck in the mud by the old willow. He's safe, but he can't get out alone.
+@music warm
+CLOVER (determined, nod): Oh, my stars and butter! Thank you for telling us, Shelly. I'll grab the rope. We go together!
+@give rope clover
+CODY (determined, point): The long road round the woods! Come on!
+SHELLY (determined, shout): Wait! I noticed something!
+NARRATOR: Do you remember Shelly's secret? Say it out loud!
+@pause 1.5
+SHELLY (determined, look=cody): The white mushrooms make a path straight to the old willow. I'll lead the way!
+CODY (surprised, look=shelly): Whoa. Root-tastic!
+BENNY (determined, nod): I'll keep the honey milk warm!
+
+# ---------------------------------------------------------------- CLIMAX / PEAK
+=== STORY | setting=river | bridge=new | time=night | weather=storm | music=tension | chapter="Fear Holding Hands with Love"
+@cast bo 0.84 thinking
+@prop mud 0.84
+@fx rain_on
+@enter shelly 0.16 from=left determined
+@give lantern shelly
+NARRATOR: Along the mushroom path they went. And look! With every brave step, Shelly's lantern shone brighter.
+@fx sparkles shelly
+@enter clover 0.3 from=left determined
+@give rope clover
+@enter gigi 0.44 from=left determined
+@enter cody 0.58 from=left determined
+SHELLY (determined, shout): Grandpa Bo! We're here!
+CLOVER (determined): Everyone, grab the rope. Shelly, you count!
+SHELLY (determined, shout): One, two, three... PULL!
+@sfx slide
+GIGI (tired, sweat): He's not budging!
+ALL (determined, shout): All together! One, two, three... PULL!
+@sfx pop
+@fx screen_shake
+@move bo 0.72
+@music triumph
+@fx glow shelly
+BO (joyful): Hmm-hmm! Free as a buffalo in springtime!
+@fx rain_off
+@fx fireflies_on
+NARRATOR: The storm rolled away, and out came the fireflies.
+@music warm
+BO (loving, look=shelly): Shelly, you heard me when nobody else could. Were you scared?
+SHELLY (shy, nod): So scared! My knees knocked like a woodpecker.
+NARRATOR: Remember the question in your pocket? Listen...
+BO (loving, look=camera, shot=close): Hmm-hmm. Courage isn't having no fear. Courage is fear holding hands with love.
+BO (loving, look=shelly): That's the lantern's secret, too. It shone brighter because your brave heart did.
+SHELLY (proud, look=camera): I'm a brave sheep. A scared-AND-brave sheep!
+CODY (embarrassed, look=shelly): Shelly, sorry I talked over you today. Your idea saved the night!
+@emote shelly heart
+BO (happy, look=camera): Hmm-hmm. Small brave things count too. Raising your hand. Trying something new. Saying sorry.
+GIGI (happy, nod): Like saying sorry about the honey pot! My bravest thing ever.
+BO (loving, look=camera): Remember: brave isn't fearless — brave is doing right, even when I'm scared.
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Shelly found her courage. Let's chant it together, loud and brave!
+
+# ---------------------------------------------------------------- REWARD
+=== SEED | time=night | music=wonder
+@caption Later that night...
+@cast benny 0.14 happy
+@cast gigi 0.28 happy
+@cast shelly 0.42 happy
+@cast bo 0.58 happy
+@cast clover 0.72 happy
+@cast cody 0.86 happy
+@give lantern shelly
+@fx fireflies_on
+BO (happy): Hmm-hmm. Tonight, one little sheep showed us... SHEAR courage.
+BO (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The eighth Virtue Fruit is glowing! Crimson, like a brave and loving heart.
+ALL (joyful, cheer): Wooooow!
+@fx sparkles shelly
+SHELLY (loving, look=camera): My heart feels as bright as my lantern.
+SHELLY (joyful, look=camera): Brave isn't fearless — brave is doing right, even when I'm scared!
+BO (happy, look=camera): The Fruit of Courage. Eight fruits glow... just two to go!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: When Shelly heard Grandpa Bo calling, what did she do first?
+A: Went into the dark woods alone
+B: Ran inside to get grown-ups and friends
+C: Hid under a blanket
+ANSWER: B
+WHY: When someone needs help, getting grown-ups is the smart, brave choice.
+Q: What were Shelly's Brave Words?
+A: "I'm scared, AND I can do this."
+B: "I'm never, ever scared!"
+C: "I c-can't do this."
+ANSWER: A
+WHY: Name the fear, then do the right thing anyway. That's courage!
+Q: Grandpa Bo said courage is fear holding hands with...
+A: Thunder
+B: A rope
+C: Love
+ANSWER: C
+WHY: When we care about others, love helps us be brave, even when we're scared.
+
+=== MISSION
+TEXT: When something feels scary but right, I will take a Brave Breath and say: "I'm scared, AND I can do this!"
+NARRATOR: Your Courage Mission, brave one! When something feels scary but right, like raising your hand, take a Brave Breath. Then say, "I'm scared, AND I can do this!"
+
+=== GROWNUPS
+POINT: Slow, deep breathing calms the body's stress response. Practice it together on calm days first.
+POINT: Putting feelings into words helps calm them: "name it to tame it."
+POINT: Praise brave effort, not fearlessness. Small, steady steps build lasting confidence.
+HOST: Welcome to the Grown-Ups' Corner. Children grow braver through small, supported steps with a calm grown-up nearby, not by being told "don't be scared."
+HOST: Tonight, ask: what's one small brave thing you did today? Then share one of yours, too.
+
+# ---------------------------------------------------------------- OPEN LOOP → EP 9
+=== TEASER | setting=orchard | time=day | music=mystery
+@cast ruby 0.42 excited
+@cast applewood 0.72 happy
+NARRATOR: Next time on Virtue Valley... a golden invitation!
+@sfx sparkle
+@prop invitation 0.42
+@give invitation ruby
+RUBY (excited, jump): The City Fruit Show? ME? Core-rect!
+APPLEWOOD (loving, slow): My little apple! I'm so proud.
+@emotion ruby embarrassed
+RUBY (embarrassed, whisper, look=camera, shot=close): Good thing Mama can't come. She's just a creaky old tree.
+@fx leaves_fall
+@emotion applewood sad
+NARRATOR: Every apple remembers its tree... doesn't it? Find out in... The Apple and the Old Tree!
+
+=== OUTRO
