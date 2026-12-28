@@ -4,3 +4,4 @@ books/_build/epub-*.css
 # Intermediate build outputs; the finished editions (PDF, EPUB, web site) are kept.
 books/dist/*.md
 books/dist/*.html
+__pycache__/
