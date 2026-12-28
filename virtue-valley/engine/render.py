@@ -880,7 +880,7 @@ class Renderer:
                 spk = st.actors.get(st.last_speaker) if st.last_speaker else None
                 if spk is not None and spk.visible:
                     sx_ = 960 + (spk.x - cam.cx) * cam.z
-                    ox = (330 if sx_ < 960 else -330) * (0.8 + 0.4 * hx)
+                    ox = (1 if sx_ < 960 else -1) * max(330, 270 * cam.z) * (0.85 + 0.3 * hx)
                     px, py = clamp(sx_ + ox, 330, 1590), 250 + 90 * hx
                 else:
                     px, py = 520 + 880 * hx, 230 + 80 * hx
