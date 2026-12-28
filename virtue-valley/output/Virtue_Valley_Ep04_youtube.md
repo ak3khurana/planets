@@ -9,7 +9,7 @@ Who Did This? 🌿 The Secret Kindness Keeper | Kindness for Kids | Virtue Valle
 ```
 When secret kindnesses start appearing all over Virtue Valley, Detective Gigi follows a trail of tiny white clues while Cody chases a Kindness Badge that doesn't exist, until a shy friend shows them why kindness shines brightest when no one is watching.
 
-In this 11-minute animated story, children (and grown-ups!) learn KINDNESS with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
+In this 10-minute animated story, children (and grown-ups!) learn KINDNESS with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
 ✨ Today's chant: "One kind deed makes ripples that travel far."
 🎯 Your mission: When I notice someone who needs help, I will do one kind deed, even if no one sees.
@@ -17,21 +17,21 @@ In this 11-minute animated story, children (and grown-ups!) learn KINDNESS with 
 
 CHAPTERS
 0:00 A Big Problem!
-0:42 The Virtue Tree
-1:16 Chapter 1: The Midnight Fix-It
-2:14 Chapter 2: Three White Threads
-3:11 Think About It!
-3:38 Chapter 3: No Badge?!
-4:41 Chapter 4: The Lantern at Sunset
-5:48 What Would You Do?
-6:12 Chapter 5: One Pebble, Many Ripples
-7:37 Say It Together
-7:56 The Virtue Fruit
-8:26 Quiz Time!
-9:38 Your Mission
-9:51 Grown-Ups' Corner
-10:12 Next Time
-10:33 Goodbye!
+0:53 The Virtue Tree
+1:25 Chapter 1: The Midnight Fix-It
+2:15 Chapter 2: Three White Threads
+3:06 Think About It!
+3:30 Chapter 3: No Badge?!
+4:24 Chapter 4: The Lantern at Sunset
+5:28 What Would You Do?
+5:50 Chapter 5: One Pebble, Many Ripples
+7:10 Say It Together
+7:30 The Virtue Fruit
+7:57 Quiz Time!
+9:05 Your Mission
+9:17 Grown-Ups' Corner
+9:39 Next Time
+10:07 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Toddlers who were rewarded for helping later helped less. Skip the sticker; notice the feeling.

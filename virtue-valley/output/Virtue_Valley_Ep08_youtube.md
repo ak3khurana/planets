@@ -17,21 +17,21 @@ In this 11-minute animated story, children (and grown-ups!) learn COURAGE with t
 
 CHAPTERS
 0:00 A Big Problem!
-0:41 The Virtue Tree
-1:20 Chapter 1: The Noticing Game
-2:34 Chapter 2: Stuck by the Old Willow
-3:04 What Would You Do?
-3:32 Chapter 3: Brave Breath, Brave Words
-4:35 Think About It!
-4:55 Chapter 4: Louder Than the Thunder
-6:01 Chapter 5: Fear Holding Hands with Love
-7:31 Say It Together
-7:56 The Virtue Fruit
-8:27 Quiz Time!
-9:42 Your Mission
-9:54 Grown-Ups' Corner
-10:11 Next Time
-10:35 Goodbye!
+0:52 The Virtue Tree
+1:28 Chapter 1: The Noticing Game
+2:42 Chapter 2: Stuck by the Old Willow
+3:10 What Would You Do?
+3:35 Chapter 3: Brave Breath, Brave Words
+4:38 Think About It!
+4:56 Chapter 4: Louder Than the Thunder
+5:54 Chapter 5: Fear Holding Hands with Love
+7:17 Say It Together
+7:42 The Virtue Fruit
+8:12 Quiz Time!
+9:21 Your Mission
+9:33 Grown-Ups' Corner
+9:50 Next Time
+10:21 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Slow, deep breathing calms the body's stress response. Practice it together on calm days first.

@@ -1,672 +1,700 @@
 1
-00:00:00,630 --> 00:00:03,610
+00:00:00,630 --> 00:00:03,863
 Some words fall like leaves... and you can't put them
 
 2
-00:00:03,610 --> 00:00:04,210
+00:00:03,863 --> 00:00:04,463
 back.
 
 3
-00:00:04,473 --> 00:00:08,595
+00:00:04,430 --> 00:00:07,026
 Ruby: You're just an old tree! You can't even move — you don't
 
 4
-00:00:07,970 --> 00:00:09,219
+00:00:07,026 --> 00:00:07,886
 Ruby: understand anything!
 
 5
-00:00:12,459 --> 00:00:14,146
+00:00:11,126 --> 00:00:12,746
 Even the birds stopped singing.
 
 6
-00:00:14,486 --> 00:00:17,234
+00:00:13,086 --> 00:00:16,095
 Mother Applewood: Oh... my little apple.
 
 7
-00:00:17,574 --> 00:00:20,363
+00:00:16,435 --> 00:00:18,693
 Ruby: Did I... really just say that?
 
 8
-00:00:20,703 --> 00:00:23,257
+00:00:19,033 --> 00:00:21,599
 This is Ruby. And that old tree...
 
 9
-00:00:23,257 --> 00:00:26,051
+00:00:21,599 --> 00:00:24,370
 is her mother. Can fallen leaves ever grow back?
 
 10
-00:00:33,242 --> 00:00:36,883
-Virtue Valley! Episode Nine: The Apple and the Old Tree.
+00:00:26,233 --> 00:00:29,450
+Ruby: Hi friends! If you love Virtue Valley, ask a grown-up to
 
 11
-00:00:41,508 --> 00:00:45,263
-Grandpa Bo: Hmm-hmm. Good morning, little ones!
+00:00:29,450 --> 00:00:32,564
+Ruby: tap LIKE... and SUBSCRIBE! Then you'll never miss a Virtue
 
 12
-00:00:45,263 --> 00:00:46,944
-Grandpa Bo: Eight Virtue Fruits are glowing!
+00:00:32,564 --> 00:00:33,164
+Ruby: Fruit!
 
 13
-00:00:47,284 --> 00:00:50,555
-Shelly: The newest is crimson, like my storm lantern the night we
+00:00:33,166 --> 00:00:34,760
+Cody: Yay! Tap, tap, hooray!
 
 14
-00:00:50,555 --> 00:00:51,805
-Shelly: found you in the mud!
+00:00:42,242 --> 00:00:45,563
+Virtue Valley! Episode Nine: The Apple and the Old Tree.
 
 15
-00:00:52,145 --> 00:00:55,448
-Grandpa Bo: Hmm-hmm. I'm still washing it off my hooves.
+00:00:50,508 --> 00:00:53,469
+Grandpa Bo: Hmm-hmm. Good morning, little ones!
 
 16
-00:00:55,788 --> 00:00:59,948
-Honesty, integrity, compassion, kindness, hard work,
+00:00:53,469 --> 00:00:55,638
+Grandpa Bo: Eight Virtue Fruits are glowing!
 
 17
-00:00:59,948 --> 00:01:03,082
-punctuality, careful work, and courage.
+00:00:55,978 --> 00:01:00,095
+Shelly: The newest is crimson, like my storm lantern the night we
 
 18
-00:01:03,082 --> 00:01:04,228
-Only two to go!
+00:01:00,095 --> 00:01:01,181
+Shelly: found you in the mud!
 
 19
-00:01:04,568 --> 00:01:07,495
-Grandpa Bo: Today's virtue is Honoring Parents.
+00:01:01,521 --> 00:01:04,840
+Grandpa Bo: Hmm-hmm. I'm still washing it off my hooves.
 
 20
-00:01:07,495 --> 00:01:12,508
-Grandpa Bo: Is it just doing what they say? Or something deeper...
+00:01:05,180 --> 00:01:08,530
+Honesty, integrity, compassion, kindness, hard work,
 
 21
-00:01:12,508 --> 00:01:13,796
-Grandpa Bo: as deep as roots?
+00:01:08,530 --> 00:01:11,020
+punctuality, careful work, and courage.
 
 22
-00:01:14,016 --> 00:01:15,823
-Grandpa Bo: Keep that question in your pocket.
+00:01:11,020 --> 00:01:12,036
+Only two to go!
 
 23
-00:01:19,338 --> 00:01:23,054
-Gigi: Mother Applewood, your big branch is SO twisty!
+00:01:12,376 --> 00:01:15,438
+Grandpa Bo: Today's virtue is Honoring Parents.
 
 24
-00:01:23,054 --> 00:01:23,654
-Gigi: Why?
+00:01:15,438 --> 00:01:19,800
+Grandpa Bo: Is it just doing what they say? Or something deeper...
 
 25
-00:01:23,841 --> 00:01:27,608
-Mother Applewood: Ah. That's a story even Ruby has never heard.
+00:01:19,800 --> 00:01:21,346
+Grandpa Bo: as deep as roots?
 
 26
-00:01:27,948 --> 00:01:31,519
-Ruby: Because she's old, Gigi. Everybody knows that.
+00:01:21,566 --> 00:01:23,948
+Grandpa Bo: Keep that question in your pocket.
 
 27
-00:01:31,859 --> 00:01:34,699
-A secret story? Keep your eye on that crooked branch!
+00:01:27,463 --> 00:01:30,083
+Gigi: Mother Applewood, your big branch is SO twisty!
 
 28
-00:01:35,819 --> 00:01:38,419
-Cody: Special delivery! From the fastest mail-carrot in the
+00:01:30,083 --> 00:01:30,683
+Gigi: Why?
 
 29
-00:01:38,419 --> 00:01:39,019
-Cody: valley!
+00:01:30,839 --> 00:01:34,351
+Mother Applewood: Ah. That's a story even Ruby has never heard.
 
 30
-00:01:39,291 --> 00:01:44,117
-Ruby: A golden invitation... for ME? To the City Fruit Show!
+00:01:34,691 --> 00:01:37,352
+Ruby: Because she's old, Gigi. Everybody knows that.
 
 31
-00:01:44,457 --> 00:01:48,375
-Gigi: Leaping lettuce! Where the shiniest fruits in the land go!
+00:01:37,692 --> 00:01:40,719
+A secret story? Keep your eye on that crooked branch!
 
 32
-00:01:48,715 --> 00:01:51,849
-Ruby: Well, I AM the shiniest apple around.
+00:01:41,839 --> 00:01:44,443
+Cody: Special delivery! From the fastest mail-carrot in the
 
 33
-00:01:51,849 --> 00:01:52,533
-Ruby: Core-rect!
+00:01:44,443 --> 00:01:45,043
+Cody: valley!
 
 34
-00:01:52,873 --> 00:01:57,347
-Mother Applewood: I'm so proud of you! But the road is hot.
+00:01:45,089 --> 00:01:48,584
+Ruby: A golden invitation... for ME? To the City Fruit Show!
 
 35
-00:01:57,347 --> 00:02:00,406
-Mother Applewood: Go in the cool morning, carry water, and stay with your
+00:01:48,924 --> 00:01:51,881
+Gigi: Leaping lettuce! Where the shiniest fruits in the land go!
 
 36
-00:02:00,406 --> 00:02:01,069
-Mother Applewood: friends.
+00:01:52,221 --> 00:01:54,251
+Ruby: Well, I AM the shiniest apple around.
 
 37
-00:02:01,409 --> 00:02:04,656
-Cody: We'll all go at sunrise! I'll even be early this time!
+00:01:54,251 --> 00:01:54,883
+Ruby: Core-rect!
 
 38
-00:02:04,996 --> 00:02:08,949
-Ruby: Mama, I'm not a baby blossom! I'll go at noon, when the
+00:01:55,223 --> 00:01:58,345
+Mother Applewood: I'm so proud of you! But the road is hot.
 
 39
-00:02:08,949 --> 00:02:10,241
-Ruby: sun makes me sparkle.
+00:01:58,345 --> 00:02:01,332
+Mother Applewood: Go in the cool morning, carry water, and stay with your
 
 40
-00:02:10,581 --> 00:02:15,500
-Mother Applewood: Noon is too hot, dear. I've seen many summers.
+00:02:01,332 --> 00:02:01,932
+Mother Applewood: friends.
 
 41
-00:02:15,500 --> 00:02:16,385
-Mother Applewood: Please listen.
+00:02:02,072 --> 00:02:05,044
+Cody: We'll all go at sunrise! I'll even be early this time!
 
 42
-00:02:16,725 --> 00:02:20,442
-Uh-oh. Ruby rolled her eyes. Remember those words from the
+00:02:05,384 --> 00:02:08,432
+Ruby: Mama, I'm not a baby blossom! I'll go at noon, when the
 
 43
-00:02:20,442 --> 00:02:21,048
-beginning?
+00:02:08,432 --> 00:02:09,502
+Ruby: sun makes me sparkle.
 
 44
-00:02:21,388 --> 00:02:25,510
-Ruby: You're just an old tree! You can't even move — you don't
+00:02:09,842 --> 00:02:12,975
+Mother Applewood: Noon is too hot, dear. I've seen many summers.
 
 45
-00:02:24,885 --> 00:02:26,134
-Ruby: understand anything!
+00:02:12,975 --> 00:02:13,989
+Mother Applewood: Please listen.
 
 46
-00:02:29,374 --> 00:02:32,204
-Every unkind word... another leaf falls.
+00:02:14,329 --> 00:02:18,279
+Uh-oh. Ruby rolled her eyes. Remember those words from the
 
 47
-00:02:34,083 --> 00:02:37,420
-What would YOU do? Say A, B, or C out loud!
+00:02:18,279 --> 00:02:18,879
+beginning?
 
 48
-00:02:52,476 --> 00:02:55,010
-Sorry is hard when you feel proud, isn't it?
+00:02:19,109 --> 00:02:21,706
+Ruby: You're just an old tree! You can't even move — you don't
 
 49
-00:02:55,010 --> 00:02:55,763
-Let's see.
+00:02:21,706 --> 00:02:22,565
+Ruby: understand anything!
 
 50
-00:03:00,100 --> 00:03:03,622
-Ruby's heart whispered A. But her pride shouted B.
+00:02:25,805 --> 00:02:28,907
+Every unkind word... another leaf falls.
 
 51
-00:03:03,622 --> 00:03:06,298
-At high noon, she marched off alone.
+00:02:30,792 --> 00:02:33,652
+What would YOU do? Say A, B, or C out loud!
 
 52
-00:03:06,298 --> 00:03:08,355
-No friends. No water.
+00:02:46,856 --> 00:02:49,483
+Sorry is hard when you feel proud, isn't it?
 
 53
-00:03:08,575 --> 00:03:12,495
-As she left, her mother whispered, "Go safely, my little
+00:02:49,483 --> 00:02:50,203
+Let's see.
 
 54
-00:03:12,495 --> 00:03:13,095
-apple."
+00:02:54,558 --> 00:02:57,686
+Ruby's heart whispered A. But her pride shouted B.
 
 55
-00:03:13,271 --> 00:03:15,805
-But the sun got hotter... and hotter...
+00:02:57,686 --> 00:02:59,853
+At high noon, she marched off alone.
 
 56
-00:03:15,805 --> 00:03:16,648
-and HOTTER.
+00:02:59,853 --> 00:03:01,630
+No friends. No water.
 
 57
-00:03:16,988 --> 00:03:20,152
-Ruby: Phew! I'm turning into a baked apple!
+00:03:01,850 --> 00:03:05,226
+As she left, her mother whispered, "Go safely, my little
 
 58
-00:03:20,672 --> 00:03:25,379
-Ruby: This way? That way? Gigi? Cody?
+00:03:05,226 --> 00:03:05,826
+apple."
 
 59
-00:03:25,799 --> 00:03:29,855
-Only the wind answered. Ruby was hot, thirsty, and lost.
+00:03:05,998 --> 00:03:08,800
+But the sun got hotter... and hotter...
 
 60
-00:03:30,195 --> 00:03:33,870
-Ruby: I wish I had some shade... like Mama's shade.
+00:03:08,800 --> 00:03:09,494
+and HOTTER.
 
 61
-00:03:34,210 --> 00:03:37,235
-Moms and dads do so much for us that we never see.
+00:03:09,834 --> 00:03:12,276
+Ruby: Phew! I'm turning into a baked apple!
 
 62
-00:03:37,235 --> 00:03:38,469
-Can you think of one thing?
+00:03:12,796 --> 00:03:15,990
+Ruby: This way? That way? Gigi? Cody?
 
 63
-00:03:41,189 --> 00:03:44,820
-Ruby closed her eyes... and a memory floated back.
+00:03:16,410 --> 00:03:19,885
+Only the wind answered. Ruby was hot, thirsty, and lost.
 
 64
-00:03:48,458 --> 00:03:51,512
-Long ago, Ruby was a tiny green apple on her mother's
+00:03:20,225 --> 00:03:23,097
+Ruby: I wish I had some shade... like Mama's shade.
 
 65
-00:03:51,512 --> 00:03:53,693
-branch. Then came a hailstorm.
+00:03:23,437 --> 00:03:26,619
+Moms and dads do so much for us that we never see.
 
 66
-00:03:54,563 --> 00:03:57,381
-Ruby: Mama! The sky is throwing ice!
+00:03:26,619 --> 00:03:27,821
+Can you think of one thing?
 
 67
-00:03:57,801 --> 00:03:58,898
-Tap, tap, TAP!
+00:03:30,541 --> 00:03:33,960
+Ruby closed her eyes... and a memory floated back.
 
 68
-00:03:59,238 --> 00:04:03,508
-Mother Applewood: Hush now. Mama's here. I've got you.
+00:03:37,625 --> 00:03:40,618
+Long ago, Ruby was a tiny green apple on her mother's
 
 69
-00:04:03,928 --> 00:04:07,055
-Mother Applewood bent her strongest branch over her baby.
+00:03:40,618 --> 00:03:42,501
+branch. Then came a hailstorm.
 
 70
-00:04:07,055 --> 00:04:10,392
-It twisted. It ached. But she held it there all night
+00:03:43,371 --> 00:03:45,297
+Ruby: Mama! The sky is throwing ice!
 
 71
-00:04:10,392 --> 00:04:10,992
-long.
+00:03:45,717 --> 00:03:46,690
+Tap, tap, TAP!
 
 72
-00:04:12,140 --> 00:04:15,108
-Remember the crooked branch? Now you know its secret.
+00:03:47,030 --> 00:03:50,205
+Mother Applewood: Hush now. Mama's here. I've got you.
 
 73
-00:04:18,528 --> 00:04:21,603
-And every day after, deep underground where no one could
+00:03:50,625 --> 00:03:53,670
+Mother Applewood bent her strongest branch over her baby.
 
 74
-00:04:21,603 --> 00:04:25,528
-see, her roots drank water and her leaves caught sunshine.
+00:03:53,670 --> 00:03:56,913
+It twisted. It ached. But she held it there all night
 
 75
-00:04:25,528 --> 00:04:26,614
-All for her apple.
+00:03:56,913 --> 00:03:57,513
+long.
 
 76
-00:04:27,254 --> 00:04:31,587
-Mother Applewood: Grow, my little apple. Every bit of me is for you.
+00:03:58,346 --> 00:04:01,536
+Remember the crooked branch? Now you know its secret.
 
 77
-00:04:35,842 --> 00:04:39,670
-Ruby: Mama kept me safe all night... and I said she doesn't
+00:04:04,956 --> 00:04:07,972
+And every day after, deep underground where no one could
 
 78
-00:04:39,670 --> 00:04:41,064
-Ruby: understand anything.
+00:04:07,972 --> 00:04:11,582
+see, her roots drank water and her leaves caught sunshine.
 
 79
-00:04:42,184 --> 00:04:45,463
-Mama Clover: Oh, my stars and butter! There you are!
+00:04:11,582 --> 00:04:12,582
+All for her apple.
 
 80
-00:04:45,683 --> 00:04:49,314
-Mama Clover: Here's your water jug. Small sips, sweetheart.
+00:04:13,222 --> 00:04:16,592
+Mother Applewood: Grow, my little apple. Every bit of me is for you.
 
 81
-00:04:50,034 --> 00:04:51,097
-Ruby: How did you find me?
+00:04:20,842 --> 00:04:24,049
+Ruby: Mama kept me safe all night... and I said she doesn't
 
 82
-00:04:51,437 --> 00:04:53,926
-Mama Clover: Your mother can't take a single step...
+00:04:24,049 --> 00:04:25,068
+Ruby: understand anything.
 
 83
-00:04:53,926 --> 00:04:55,713
-Mama Clover: but she sent every bird to find me!
+00:04:26,188 --> 00:04:28,825
+Mama Clover: Oh, my stars and butter! There you are!
 
 84
-00:04:56,053 --> 00:05:00,498
-Ruby: She can't even move... but she still found a way.
+00:04:29,045 --> 00:04:32,335
+Mama Clover: Here's your water jug. Small sips, sweetheart.
 
 85
-00:05:00,498 --> 00:05:01,623
-Ruby: I'm a bad apple.
+00:04:33,055 --> 00:04:34,009
+Ruby: How did you find me?
 
 86
-00:05:01,963 --> 00:05:06,725
-Mama Clover: No, dear. You're a good apple who said unkind words.
+00:04:34,349 --> 00:04:36,720
+Mama Clover: Your mother can't take a single step...
 
 87
-00:05:06,725 --> 00:05:08,800
-Mama Clover: That's what you DID, not who you ARE.
+00:04:36,720 --> 00:04:38,636
+Mama Clover: but she sent every bird to find me!
 
 88
-00:05:09,140 --> 00:05:10,644
-Ruby: What if Mama won't forgive me?
+00:04:38,976 --> 00:04:42,058
+Ruby: She can't even move... but she still found a way.
 
 89
-00:05:10,984 --> 00:05:15,104
-Mama Clover: I'm a mama too. A mama's heart has a door that never, ever
+00:04:42,058 --> 00:04:43,026
+Ruby: I'm a bad apple.
 
 90
-00:05:15,104 --> 00:05:15,751
-Mama Clover: locks.
+00:04:43,366 --> 00:04:47,087
+Mama Clover: No, dear. You're a good apple who said unkind words.
 
 91
-00:05:16,091 --> 00:05:17,369
-Ruby: Then I'm going home.
+00:04:47,087 --> 00:04:48,952
+Mama Clover: That's what you DID, not who you ARE.
 
 92
-00:05:19,958 --> 00:05:22,612
-Ruby is home. What do YOU think her mother will say?
+00:04:49,292 --> 00:04:50,714
+Ruby: What if Mama won't forgive me?
 
 93
-00:05:35,882 --> 00:05:37,163
-Let's listen closely.
+00:04:51,054 --> 00:04:55,278
+Mama Clover: I'm a mama too. A mama's heart has a door that never, ever
 
 94
-00:05:42,117 --> 00:05:42,726
-Ruby: Mama?
+00:04:55,278 --> 00:04:55,878
+Mama Clover: locks.
 
 95
-00:05:43,946 --> 00:05:47,331
-Ruby: I'm sorry I said you don't understand anything.
+00:04:55,747 --> 00:04:56,733
+Ruby: Then I'm going home.
 
 96
-00:05:47,331 --> 00:05:51,164
-Ruby: That was unkind, and untrue. You were right.
+00:04:59,333 --> 00:05:01,906
+Ruby is home. What do YOU think her mother will say?
 
 97
-00:05:51,384 --> 00:05:54,668
-Ruby: I remembered the hailstorm. Thank you for bending your
+00:05:13,890 --> 00:05:15,057
+Let's listen closely.
 
 98
-00:05:54,668 --> 00:05:56,182
-Ruby: branch for me, Mama.
+00:05:19,992 --> 00:05:20,697
+Ruby: Mama?
 
 99
-00:05:58,022 --> 00:06:02,362
-Mother Applewood: Oh, my little apple. Your words hurt, but I forgave you
+00:05:21,917 --> 00:05:24,451
+Ruby: I'm sorry I said you don't understand anything.
 
 100
-00:06:02,362 --> 00:06:03,767
-Mother Applewood: before you reached the gate.
+00:05:24,451 --> 00:05:26,986
+Ruby: That was unkind, and untrue. You were right.
 
 101
-00:06:05,487 --> 00:06:08,389
-Remember our first question? Fallen leaves can't climb
+00:05:27,206 --> 00:05:30,023
+Ruby: I remembered the hailstorm. Thank you for bending your
 
 102
-00:06:08,389 --> 00:06:12,086
-back... but look! Love grows brand-new blossoms!
+00:05:30,023 --> 00:05:31,029
+Ruby: branch for me, Mama.
 
 103
-00:06:13,326 --> 00:06:16,311
-Ruby: I want to be an apple who honors her roots.
+00:05:32,869 --> 00:05:36,440
+Mother Applewood: Oh, my little apple. Your words hurt, but I forgave you
 
 104
-00:06:16,311 --> 00:06:19,748
-Ruby: Next time, I'll say, "Thank you, Mama.
+00:05:36,440 --> 00:05:37,789
+Mother Applewood: before you reached the gate.
 
 105
-00:06:19,748 --> 00:06:20,542
-Ruby: I'll listen."
+00:05:39,509 --> 00:05:42,505
+Remember our first question? Fallen leaves can't climb
 
 106
-00:06:20,882 --> 00:06:22,418
-And the question in your pocket?
+00:05:42,505 --> 00:05:45,717
+back... but look! Love grows brand-new blossoms!
 
 107
-00:06:22,418 --> 00:06:25,508
-Honoring parents means listening, obeying with a happy
+00:05:46,957 --> 00:05:49,204
+Ruby: I want to be an apple who honors her roots.
 
 108
-00:06:25,508 --> 00:06:29,427
-heart, saying thank you, helping, and speaking kindly.
+00:05:49,204 --> 00:05:51,287
+Ruby: Next time, I'll say, "Thank you, Mama.
 
 109
-00:06:29,767 --> 00:06:33,415
-Mama Clover: Moo-velous! Let's make today Roots Day, to thank the ones
+00:05:51,287 --> 00:05:52,041
+Ruby: I'll listen."
 
 110
-00:06:33,415 --> 00:06:34,316
-Mama Clover: who help us grow!
+00:05:52,381 --> 00:05:54,101
+And the question in your pocket?
 
 111
-00:06:36,156 --> 00:06:39,979
-Gigi: Mama Clover, thank you for feeding me, teaching me, and
+00:05:54,101 --> 00:05:56,995
+Honoring parents means listening, obeying with a happy
 
 112
-00:06:39,979 --> 00:06:41,817
-Gigi: forgiving me about the honey pot!
+00:05:56,995 --> 00:06:00,192
+heart, saying thank you, helping, and speaking kindly.
 
 113
-00:06:42,157 --> 00:06:46,107
-Cody: Roots Day? Root-tastic! I'm a carrot.
+00:06:00,532 --> 00:06:04,019
+Mama Clover: Moo-velous! Let's make today Roots Day, to thank the ones
 
 114
-00:06:46,107 --> 00:06:47,302
-Cody: I'm practically ALL root!
+00:06:04,019 --> 00:06:04,800
+Mama Clover: who help us grow!
 
 115
-00:06:47,722 --> 00:06:51,264
-Ruby: Mama, your roots gave me water my whole life.
+00:06:06,640 --> 00:06:10,236
+Gigi: Mama Clover, thank you for feeding me, teaching me, and
 
 116
-00:06:51,264 --> 00:06:52,886
-Ruby: Now I'll water YOUR roots.
+00:06:10,236 --> 00:06:11,735
+Gigi: forgiving me about the honey pot!
 
 117
-00:06:53,786 --> 00:06:56,396
-Ruby: When you're old and creaky, I'll bring you water every
+00:06:12,075 --> 00:06:14,977
+Cody: Roots Day? Root-tastic! I'm a carrot.
 
 118
-00:06:56,396 --> 00:06:56,996
-Ruby: day.
+00:06:14,977 --> 00:06:16,279
+Cody: I'm practically ALL root!
 
 119
-00:06:57,181 --> 00:07:00,481
-Mother Applewood: Little one... I'm ALREADY old and creaky!
+00:06:16,699 --> 00:06:19,386
+Ruby: Mama, your roots gave me water my whole life.
 
 120
-00:07:00,821 --> 00:07:02,077
-Ruby: Then I'll start today!
+00:06:19,386 --> 00:06:20,628
+Ruby: Now I'll water YOUR roots.
 
 121
-00:07:02,297 --> 00:07:05,781
-Ruby: And next year's Fruit Show? Cool morning, water,
+00:06:21,528 --> 00:06:24,058
+Ruby: When you're old and creaky, I'll bring you water every
 
 122
-00:07:05,781 --> 00:07:08,229
-Ruby: friends... and your blessing?
+00:06:24,058 --> 00:06:24,658
+Ruby: day.
 
 123
-00:07:08,569 --> 00:07:11,321
-Mother Applewood: With all my heart. Core-rect!
+00:06:24,615 --> 00:06:27,622
+Mother Applewood: Little one... I'm ALREADY old and creaky!
 
 124
-00:07:11,661 --> 00:07:14,078
-Ruby: Hey! That's MY line!
+00:06:27,962 --> 00:06:29,075
+Ruby: Then I'll start today!
 
 125
-00:07:14,418 --> 00:07:16,939
-Mother Applewood: Well, the apple doesn't fall far from the tree!
+00:06:29,295 --> 00:06:31,822
+Ruby: And next year's Fruit Show? Cool morning, water,
 
 126
-00:07:17,759 --> 00:07:22,205
-Mother Applewood: Every apple remembers its tree. Honor your roots — they
+00:06:31,822 --> 00:06:33,537
+Ruby: friends... and your blessing?
 
 127
-00:07:21,817 --> 00:07:22,849
-Mother Applewood: help you grow.
+00:06:33,877 --> 00:06:36,090
+Mother Applewood: With all my heart. Core-rect!
 
 128
-00:07:24,550 --> 00:07:27,409
-Let's say Ruby's chant together, nice and strong!
+00:06:36,430 --> 00:06:37,889
+Ruby: Hey! That's MY line!
 
 129
-00:07:27,809 --> 00:07:28,638
-Say it with me!
+00:06:38,229 --> 00:06:40,787
+Mother Applewood: Well, the apple doesn't fall far from the tree!
 
 130
-00:07:28,938 --> 00:07:30,869
-Honor your roots — they help you grow.
+00:06:41,607 --> 00:06:44,872
+Mother Applewood: Every apple remembers its tree. Honor your roots — they
 
 131
-00:07:31,269 --> 00:07:32,038
-Now YOU say it!
+00:06:44,872 --> 00:06:45,804
+Mother Applewood: help you grow.
 
 132
-00:07:35,159 --> 00:07:36,746
-One more time, all together!
+00:06:47,508 --> 00:06:50,121
+Let's say Ruby's chant together, nice and strong!
 
 133
-00:07:37,046 --> 00:07:39,335
-Everyone: Honor your roots — they help you grow.
+00:06:50,521 --> 00:06:51,317
+Say it with me!
 
 134
-00:07:39,635 --> 00:07:40,307
-Wonderful!
-
-135
-00:07:42,050 --> 00:07:45,779
-Grandpa Bo: Hmm-hmm. The deepest love is often the kind you never
-
-136
-00:07:45,779 --> 00:07:48,077
-Grandpa Bo: see... like roots.
-
-137
-00:07:48,297 --> 00:07:49,674
-Grandpa Bo: Look up, everyone.
-
-138
-00:07:53,494 --> 00:07:55,551
-The ninth Virtue Fruit is glowing!
-
-139
-00:07:55,551 --> 00:07:58,139
-Spring lime, fresh as a brand-new leaf.
-
-140
-00:07:58,479 --> 00:07:59,079
-Everyone: Wooooow!
-
-141
-00:07:59,367 --> 00:08:01,247
-Ruby: Honor your roots — they help you grow!
-
-142
-00:08:01,587 --> 00:08:04,774
-Grandpa Bo: Nine fruits glow... only ONE to go!
-
-143
-00:08:06,267 --> 00:08:08,277
-Quiz time! Let's see what you remember!
-
-144
-00:08:27,685 --> 00:08:31,181
-Unkind words hurt, even when the other person stays quiet.
-
-145
-00:08:51,681 --> 00:08:54,584
-Parents often protect us in ways we never even see.
-
-146
-00:09:14,642 --> 00:09:17,597
-Listening kindly is a beautiful way to honor your parents.
-
-147
-00:09:18,197 --> 00:09:21,469
-Amazing remembering! You're a Virtue Valley superstar!
-
-148
-00:09:24,067 --> 00:09:27,193
-Your Roots Mission! Tonight, spot one hidden thing your
-
-149
-00:09:27,193 --> 00:09:30,543
-grown-up does for you, like cooking or tucking you in.
-
-150
-00:09:30,543 --> 00:09:32,247
-Then say, "Thank you for that."
-
-151
-00:09:35,233 --> 00:09:36,844
-Welcome to the Grown-Ups' Corner.
-
-152
-00:09:36,844 --> 00:09:40,058
-Mother Applewood models authoritative parenting: warm and
-
-153
-00:09:40,058 --> 00:09:43,332
-firm together. Research since Diana Baumrind's classic
-
-154
-00:09:43,332 --> 00:09:46,147
-studies links it with confident, cooperative children.
-
-155
-00:09:46,647 --> 00:09:49,726
-Gratitude research, like Robert Emmons's, finds counting
-
-156
-00:09:49,726 --> 00:09:53,176
-blessings lifts well-being. Tonight, share one "root" your
-
-157
-00:09:53,176 --> 00:09:56,091
-parents gave you, and ask your child to name one of yours.
-
-158
-00:09:58,258 --> 00:10:01,555
-Next time on Virtue Valley... the series finale!
-
-159
-00:10:01,555 --> 00:10:04,971
-Nine fruits glow, but the last is the hardest of all.
-
-160
-00:10:05,371 --> 00:10:07,790
-Harvest Night is three days away.
-
-161
-00:10:07,790 --> 00:10:10,107
-So why is Grandpa Bo sitting all alone?
-
-162
-00:10:10,447 --> 00:10:14,685
-Grandpa Bo: Hmm-hmm... Maybe an old buffalo is just too slow.
-
-163
-00:10:15,025 --> 00:10:17,314
-Find out in... The Golden Blossom!
-
-164
-00:10:19,408 --> 00:10:21,708
-That's all for today in Virtue Valley.
-
-165
-00:10:21,708 --> 00:10:22,461
-Remember...
-
-166
-00:10:22,761 --> 00:10:24,693
+00:06:51,617 --> 00:06:53,243
 Honor your roots — they help you grow.
 
+135
+00:06:53,643 --> 00:06:54,491
+Now YOU say it!
+
+136
+00:06:57,261 --> 00:06:58,808
+One more time, all together!
+
+137
+00:06:59,108 --> 00:07:01,108
+Everyone: Honor your roots — they help you grow.
+
+138
+00:07:01,408 --> 00:07:02,055
+Wonderful!
+
+139
+00:07:03,800 --> 00:07:07,880
+Grandpa Bo: Hmm-hmm. The deepest love is often the kind you never
+
+140
+00:07:07,880 --> 00:07:09,509
+Grandpa Bo: see... like roots.
+
+141
+00:07:09,729 --> 00:07:11,157
+Grandpa Bo: Look up, everyone.
+
+142
+00:07:14,977 --> 00:07:16,832
+The ninth Virtue Fruit is glowing!
+
+143
+00:07:16,832 --> 00:07:19,132
+Spring lime, fresh as a brand-new leaf.
+
+144
+00:07:19,472 --> 00:07:20,224
+Everyone: Wooooow!
+
+145
+00:07:20,564 --> 00:07:22,129
+Ruby: Honor your roots — they help you grow!
+
+146
+00:07:22,469 --> 00:07:25,700
+Grandpa Bo: Nine fruits glow... only ONE to go!
+
+147
+00:07:27,183 --> 00:07:29,255
+Quiz time! Let's see what you remember!
+
+148
+00:07:46,489 --> 00:07:49,880
+Unkind words hurt, even when the other person stays quiet.
+
+149
+00:08:08,721 --> 00:08:11,701
+Parents often protect us in ways we never even see.
+
+150
+00:08:30,407 --> 00:08:33,631
+Listening kindly is a beautiful way to honor your parents.
+
+151
+00:08:34,231 --> 00:08:37,217
+Amazing remembering! You're a Virtue Valley superstar!
+
+152
+00:08:39,817 --> 00:08:42,693
+Your Roots Mission! Tonight, spot one hidden thing your
+
+153
+00:08:42,693 --> 00:08:45,958
+grown-up does for you, like cooking or tucking you in.
+
+154
+00:08:45,958 --> 00:08:47,498
+Then say, "Thank you for that."
+
+155
+00:08:50,483 --> 00:08:52,322
+Welcome to the Grown-Ups' Corner.
+
+156
+00:08:52,322 --> 00:08:55,808
+Mother Applewood models authoritative parenting: warm and
+
+157
+00:08:55,808 --> 00:08:58,922
+firm together. Research since Diana Baumrind's classic
+
+158
+00:08:58,922 --> 00:09:02,189
+studies links it with confident, cooperative children.
+
+159
+00:09:02,689 --> 00:09:06,120
+Gratitude research, like Robert Emmons's, finds counting
+
+160
+00:09:06,120 --> 00:09:09,283
+blessings lifts well-being. Tonight, share one "root" your
+
+161
+00:09:09,283 --> 00:09:12,600
+parents gave you, and ask your child to name one of yours.
+
+162
+00:09:14,758 --> 00:09:17,951
+Next time on Virtue Valley... the series finale!
+
+163
+00:09:17,951 --> 00:09:20,896
+Nine fruits glow, but the last is the hardest of all.
+
+164
+00:09:21,296 --> 00:09:23,233
+Harvest Night is three days away.
+
+165
+00:09:23,233 --> 00:09:25,424
+So why is Grandpa Bo sitting all alone?
+
+166
+00:09:25,764 --> 00:09:31,478
+Grandpa Bo: Hmm-hmm... Maybe an old buffalo is just too slow.
+
 167
-00:10:25,093 --> 00:10:26,705
-See you next time, little hearts!
+00:09:31,818 --> 00:09:34,186
+Find out in... The Golden Blossom!
 
 168
-00:10:27,005 --> 00:10:27,763
+00:09:35,983 --> 00:09:39,466
+Cody: Did you love today's story? Ask a grown-up to tap LIKE...
+
+169
+00:09:39,466 --> 00:09:41,295
+Cody: and SUBSCRIBE, so we can grow together!
+
+170
+00:09:41,645 --> 00:09:42,758
+Ruby: See you soon, friends!
+
+171
+00:09:45,242 --> 00:09:47,367
+That's all for today in Virtue Valley.
+
+172
+00:09:47,367 --> 00:09:48,021
+Remember...
+
+173
+00:09:48,321 --> 00:09:49,947
+Honor your roots — they help you grow.
+
+174
+00:09:50,347 --> 00:09:51,816
+See you next time, little hearts!
+
+175
+00:09:52,116 --> 00:09:52,949
 Everyone: Bye-bye!
 

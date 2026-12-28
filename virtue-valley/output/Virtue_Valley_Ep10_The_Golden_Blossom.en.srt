@@ -1,664 +1,696 @@
 1
-00:00:01,530 --> 00:00:04,413
+00:00:01,530 --> 00:00:04,374
 Three nights before Harvest Night, the keeper of the
 
 2
-00:00:04,413 --> 00:00:06,525
+00:00:04,374 --> 00:00:05,858
 Virtue Tree sat all alone.
 
 3
-00:00:06,865 --> 00:00:10,809
+00:00:06,198 --> 00:00:09,899
 Grandpa Bo: Hmm-hmm. Maybe old Bo is just...
 
 4
-00:00:10,809 --> 00:00:12,643
+00:00:09,899 --> 00:00:12,103
 Grandpa Bo: too slow for this valley now.
 
 5
-00:00:13,263 --> 00:00:15,918
+00:00:12,723 --> 00:00:15,528
 Look up. The nine fruits are growing dim.
 
 6
-00:00:16,138 --> 00:00:18,263
+00:00:15,748 --> 00:00:17,911
 Who made Grandpa Bo feel so small?
 
 7
-00:00:18,263 --> 00:00:21,385
+00:00:17,911 --> 00:00:21,017
 And without him... can the Golden Blossom ever bloom?
 
 8
-00:00:28,575 --> 00:00:31,847
-Virtue Valley! Episode Ten: The Golden Blossom.
+00:00:22,900 --> 00:00:26,278
+Gigi: Hi friends! If you love Virtue Valley, ask a grown-up to
 
 9
-00:00:37,022 --> 00:00:40,776
-Grandpa Bo: Hmm-hmm. Good morning, little ones!
+00:00:26,278 --> 00:00:29,564
+Gigi: tap LIKE... and SUBSCRIBE! Then you'll never miss a Virtue
 
 10
-00:00:40,776 --> 00:00:42,736
-Grandpa Bo: Welcome back to the Virtue Tree.
+00:00:29,564 --> 00:00:30,164
+Gigi: Fruit!
 
 11
-00:00:43,076 --> 00:00:44,314
-Nine fruits glow now!
+00:00:30,194 --> 00:00:31,719
+Benny: Yay! Tap, tap, hooray!
 
 12
-00:00:44,654 --> 00:00:48,692
-Grandpa Bo: I'd count them again... if I could find my spectacles!
+00:00:39,200 --> 00:00:42,173
+Virtue Valley! Episode Ten: The Golden Blossom.
 
 13
-00:00:49,032 --> 00:00:51,420
-Psst! Can YOU see his spectacles?
+00:00:47,647 --> 00:00:50,607
+Grandpa Bo: Hmm-hmm. Good morning, little ones!
 
 14
-00:00:51,420 --> 00:00:53,290
-Shh... it's our secret!
+00:00:50,607 --> 00:00:52,875
+Grandpa Bo: Welcome back to the Virtue Tree.
 
 15
-00:00:53,630 --> 00:00:57,734
-Grandpa Bo: One fruit is left: moon silver. If it glows on Harvest
+00:00:53,215 --> 00:00:54,495
+Nine fruits glow now!
 
 16
-00:00:57,734 --> 00:00:59,743
-Grandpa Bo: Night, the Golden Blossom blooms!
+00:00:54,835 --> 00:00:59,055
+Grandpa Bo: I'd count them again... if I could find my spectacles!
 
 17
-00:00:59,963 --> 00:01:03,054
-Grandpa Bo: Today's virtue is Respecting Elders.
+00:00:59,395 --> 00:01:01,783
+Psst! Can YOU see his spectacles?
 
 18
-00:01:03,054 --> 00:01:06,199
-Grandpa Bo: My question: what treasure hides inside every grandma and
+00:01:01,783 --> 00:01:04,165
+Shh... it's our secret!
 
 19
-00:01:06,199 --> 00:01:09,142
-Grandpa Bo: grandpa? Keep it in your pocket.
+00:01:04,505 --> 00:01:08,599
+Grandpa Bo: One fruit is left: moon silver. If it glows on Harvest
 
 20
-00:01:13,372 --> 00:01:15,681
-And here comes Grandpa Bo. Slowly...
+00:01:08,599 --> 00:01:11,055
+Grandpa Bo: Night, the Golden Blossom blooms!
 
 21
-00:01:15,681 --> 00:01:17,560
-very... slowly.
+00:01:11,275 --> 00:01:14,455
+Grandpa Bo: Today's virtue is Respecting Elders.
 
 22
-00:01:17,900 --> 00:01:22,735
-Grandpa Bo: Hmm-hmm. Good morning! Did I ever tell you about the giant
+00:01:14,455 --> 00:01:18,659
+Grandpa Bo: My question: what treasure hides inside every grandma and
 
 23
-00:01:22,735 --> 00:01:23,335
-Grandpa Bo: turnip?
+00:01:18,659 --> 00:01:21,296
+Grandpa Bo: grandpa? Keep it in your pocket.
 
 24
-00:01:23,575 --> 00:01:26,883
-Everyone: Yes, Grandpa. Three times!
+00:01:25,538 --> 00:01:28,532
+And here comes Grandpa Bo. Slowly...
 
 25
-00:01:27,223 --> 00:01:30,523
-Grandpa Bo: Hmm. Now, where are my spectacles?
+00:01:28,532 --> 00:01:30,381
+very... slowly.
 
 26
-00:01:31,163 --> 00:01:36,646
-Gigi: Hmm-hmm... where... are... my...
+00:01:30,721 --> 00:01:35,453
+Grandpa Bo: Hmm-hmm. Good morning! Did I ever tell you about the giant
 
 27
-00:01:36,646 --> 00:01:37,842
-Gigi: spec-ta-cles?
+00:01:35,453 --> 00:01:36,053
+Grandpa Bo: turnip?
 
 28
-00:01:38,182 --> 00:01:41,288
-Benny: Hmm-hmm! I'm sooo... slowww!
+00:01:36,246 --> 00:01:38,602
+Everyone: Yes, Grandpa. Three times!
 
 29
-00:01:41,708 --> 00:01:45,963
-Grandpa Bo: Well... the lantern path starts at the old red barn,
+00:01:38,942 --> 00:01:41,820
+Grandpa Bo: Hmm. Now, where are my spectacles?
 
 30
-00:01:45,963 --> 00:01:46,563
-Grandpa Bo: then...
+00:01:42,460 --> 00:01:46,450
+Gigi: Hmm-hmm... where... are... my...
 
 31
-00:01:46,790 --> 00:01:51,148
-Ruby: Core-rect, we KNOW, Grandpa! Anyway, about MY lantern...
+00:01:46,450 --> 00:01:47,547
+Gigi: spec-ta-cles?
 
 32
-00:01:51,488 --> 00:01:52,944
-Grandpa Bo: And the Old Song goes...
+00:01:47,887 --> 00:01:50,350
+Benny: Hmm-hmm! I'm sooo... slowww!
 
 33
-00:01:53,284 --> 00:01:55,038
-Cody: Come ON, Grandpa, you're too slow!
+00:01:50,770 --> 00:01:53,769
+Grandpa Bo: Well... the lantern path starts at the old red barn,
 
 34
-00:01:56,778 --> 00:02:03,369
-Grandpa Bo: Hmm-hmm. You young ones go on. Old Bo will just...
+00:01:53,769 --> 00:01:56,401
+Grandpa Bo: then...
 
 35
-00:02:03,369 --> 00:02:04,470
-Grandpa Bo: sit a while.
+00:01:56,741 --> 00:01:59,461
+Ruby: Core-rect, we KNOW, Grandpa! Anyway, about MY lantern...
 
 36
-00:02:05,160 --> 00:02:08,653
-Did you see Grandpa Bo's face? The friends didn't notice.
+00:01:59,801 --> 00:02:01,553
+Grandpa Bo: And the Old Song goes...
 
 37
-00:02:08,653 --> 00:02:09,777
-But I think YOU did.
+00:02:01,893 --> 00:02:03,335
+Cody: Come ON, Grandpa, you're too slow!
 
 38
-00:02:11,667 --> 00:02:14,142
-Everyone's laughing. What would YOU do?
+00:02:05,075 --> 00:02:11,319
+Grandpa Bo: Hmm-hmm. You young ones go on. Old Bo will just...
 
 39
-00:02:14,142 --> 00:02:15,981
-Say A, B, or C!
+00:02:11,319 --> 00:02:12,709
+Grandpa Bo: sit a while.
 
 40
-00:02:30,521 --> 00:02:32,788
-It's hard to be the one who stops laughing.
+00:02:13,399 --> 00:02:16,869
+Did you see Grandpa Bo's face? The friends didn't notice.
 
 41
-00:02:32,788 --> 00:02:33,985
-Let's see what happens.
+00:02:16,869 --> 00:02:17,957
+But I think YOU did.
 
 42
-00:02:37,630 --> 00:02:42,945
-Mama Clover: Moo-velous! Lanterns, ready. Cakes, ready.
+00:02:19,875 --> 00:02:22,208
+Everyone's laughing. What would YOU do?
 
 43
-00:02:42,945 --> 00:02:45,409
-Mama Clover: But the lantern path and Old Song?
+00:02:22,208 --> 00:02:23,463
+Say A, B, or C!
 
 44
-00:02:45,409 --> 00:02:46,884
-Mama Clover: Only Grandpa Bo knows!
+00:02:36,241 --> 00:02:38,586
+It's hard to be the one who stops laughing.
 
 45
-00:02:47,184 --> 00:02:47,905
-Mama Clover: Where is he?
+00:02:38,586 --> 00:02:39,722
+Let's see what happens.
 
 46
-00:02:48,325 --> 00:02:50,796
-Cody: Um... we kind of hurried him away.
+00:02:43,338 --> 00:02:46,943
+Mama Clover: Moo-velous! Lanterns, ready. Cakes, ready.
 
 47
-00:02:51,136 --> 00:02:54,523
-Ruby: He tried to tell us the path. I cut him off.
+00:02:46,943 --> 00:02:49,148
+Mama Clover: But the lantern path and Old Song?
 
 48
-00:02:55,663 --> 00:02:57,475
-Mama Clover: Do you know who Grandpa Bo really is?
+00:02:49,148 --> 00:02:50,846
+Mama Clover: Only Grandpa Bo knows!
 
 49
-00:02:58,375 --> 00:03:02,720
-Mama Clover: Long ago, this valley was bare. A young buffalo carried
+00:02:51,146 --> 00:02:52,108
+Mama Clover: Where is he?
 
 50
-00:03:02,720 --> 00:03:05,280
-Mama Clover: one tiny seed across the snowy mountains.
+00:02:52,528 --> 00:02:54,875
+Cody: Um... we kind of hurried him away.
 
 51
-00:03:05,500 --> 00:03:08,295
-Mama Clover: He planted the Virtue Tree, and taught every family.
+00:02:55,215 --> 00:02:57,708
+Ruby: He tried to tell us the path. I cut him off.
 
 52
-00:03:08,515 --> 00:03:11,675
-Mama Clover: Little ones, when an elder speaks, a library opens.
+00:02:58,848 --> 00:03:01,007
+Mama Clover: Do you know who Grandpa Bo really is?
 
 53
-00:03:12,015 --> 00:03:14,893
-Remember your pocket question? That's the treasure inside
+00:03:01,907 --> 00:03:05,828
+Mama Clover: Long ago, this valley was bare. A young buffalo carried
 
 54
-00:03:14,893 --> 00:03:17,227
-every grandma and grandpa: a library!
+00:03:05,828 --> 00:03:08,669
+Mama Clover: one tiny seed across the snowy mountains.
 
 55
-00:03:17,567 --> 00:03:19,187
-Ruby: And we shut the library door.
+00:03:08,889 --> 00:03:11,746
+Mama Clover: He planted the Virtue Tree, and taught every family.
 
 56
-00:03:19,527 --> 00:03:20,998
-Gigi: Are we bad friends now?
+00:03:11,966 --> 00:03:14,909
+Mama Clover: Little ones, when an elder speaks, a library opens.
 
 57
-00:03:21,338 --> 00:03:25,270
-Mama Clover: No, dear. You did an unkind thing.
+00:03:15,249 --> 00:03:18,161
+Remember your pocket question? That's the treasure inside
 
 58
-00:03:25,270 --> 00:03:29,515
-Mama Clover: You are not unkind. Go to him, not for the song, but for
+00:03:18,161 --> 00:03:20,838
+every grandma and grandpa: a library!
 
 59
-00:03:29,515 --> 00:03:30,115
-Mama Clover: love.
+00:03:21,178 --> 00:03:22,644
+Ruby: And we shut the library door.
 
 60
-00:03:31,958 --> 00:03:34,003
-The friends hurry to the Virtue Tree.
+00:03:22,984 --> 00:03:24,253
+Gigi: Are we bad friends now?
 
 61
-00:03:34,003 --> 00:03:34,998
-What will they say?
+00:03:24,593 --> 00:03:27,519
+Mama Clover: No, dear. You did an unkind thing.
 
 62
-00:03:48,551 --> 00:03:51,089
-Listen closely. Are their words like yours?
+00:03:27,519 --> 00:03:31,363
+Mama Clover: You are not unkind. Go to him, not for the song, but for
 
 63
-00:03:58,613 --> 00:04:02,558
-Grandpa Bo: Hmm-hmm. Maybe old Bo is just...
+00:03:31,363 --> 00:03:31,963
+Mama Clover: love.
 
 64
-00:04:02,558 --> 00:04:04,392
-Grandpa Bo: too slow for this valley now.
+00:03:33,500 --> 00:03:35,447
+The friends hurry to the Virtue Tree.
 
 65
-00:04:04,732 --> 00:04:06,497
-The friends heard every word.
+00:03:35,447 --> 00:03:36,309
+What will they say?
 
 66
-00:04:06,837 --> 00:04:11,525
-Gigi: Grandpa Bo? I copied your walk to be funny.
+00:03:48,272 --> 00:03:50,724
+Listen closely. Are their words like yours?
 
 67
-00:04:11,525 --> 00:04:15,017
-Gigi: It wasn't funny for you. I'm sorry.
+00:03:58,238 --> 00:04:01,939
+Grandpa Bo: Hmm-hmm. Maybe old Bo is just...
 
 68
-00:04:15,357 --> 00:04:18,311
-Benny: Me too. I'm sorry, Grandpa.
+00:04:01,939 --> 00:04:04,143
+Grandpa Bo: too slow for this valley now.
 
 69
-00:04:18,651 --> 00:04:21,329
-Cody: I said you were too slow. That was wrong.
+00:04:04,483 --> 00:04:06,212
+The friends heard every word.
 
 70
-00:04:21,669 --> 00:04:27,153
-Ruby: I interrupted you. I'm sorry. Will you tell us again?
+00:04:06,552 --> 00:04:09,846
+Gigi: Grandpa Bo? I copied your walk to be funny.
 
 71
-00:04:27,153 --> 00:04:28,355
-Ruby: We're listening now.
+00:04:09,846 --> 00:04:12,357
+Gigi: It wasn't funny for you. I'm sorry.
 
 72
-00:04:28,695 --> 00:04:29,900
-Everyone: Will you forgive us?
+00:04:12,697 --> 00:04:14,817
+Benny: Me too. I'm sorry, Grandpa.
 
 73
-00:04:31,440 --> 00:04:35,643
-Grandpa Bo: Hmm-hmm. Do you know why these old legs walk so slowly?
+00:04:15,157 --> 00:04:17,534
+Cody: I said you were too slow. That was wrong.
 
 74
-00:04:35,863 --> 00:04:38,751
-Grandpa Bo: Because they've walked a very long way...
+00:04:17,874 --> 00:04:21,484
+Ruby: I interrupted you. I'm sorry. Will you tell us again?
 
 75
-00:04:38,751 --> 00:04:42,540
-Grandpa Bo: carrying this whole valley. Carrying all of you.
+00:04:21,484 --> 00:04:22,483
+Ruby: We're listening now.
 
 76
-00:04:43,560 --> 00:04:45,359
-Grandpa Bo: I forgive you, little ones.
+00:04:22,823 --> 00:04:23,981
+Everyone: Will you forgive us?
 
 77
-00:04:46,579 --> 00:04:50,226
-Look! When hearts mend, the Virtue Tree glows again!
+00:04:25,521 --> 00:04:31,036
+Grandpa Bo: Hmm-hmm. Do you know why these old legs walk so slowly?
 
 78
-00:04:50,566 --> 00:04:53,254
-Grandpa Bo: Now, if only I could find my spectacles...
+00:04:31,256 --> 00:04:34,301
+Grandpa Bo: Because they've walked a very long way...
 
 79
-00:04:53,594 --> 00:04:56,903
-Ruby: May I help, Grandpa? They're on your head!
+00:04:34,301 --> 00:04:37,881
+Grandpa Bo: carrying this whole valley. Carrying all of you.
 
 80
-00:04:57,323 --> 00:05:02,302
-Grandpa Bo: Hmm-hmm-ha! So they are! Sometimes what we search for was
+00:04:38,901 --> 00:04:40,943
+Grandpa Bo: I forgive you, little ones.
 
 81
-00:05:02,302 --> 00:05:03,395
-Grandpa Bo: with us all along.
+00:04:42,163 --> 00:04:45,288
+Look! When hearts mend, the Virtue Tree glows again!
 
 82
-00:05:09,822 --> 00:05:13,502
-Gigi: Take your time, Grandpa. No hurry at all.
+00:04:45,628 --> 00:04:48,560
+Grandpa Bo: Now, if only I could find my spectacles...
 
 83
-00:05:13,842 --> 00:05:17,189
-Brij: Please, take the best seat, by the fire.
+00:04:48,900 --> 00:04:51,140
+Ruby: May I help, Grandpa? They're on your head!
 
 84
-00:05:17,189 --> 00:05:18,012
-Brij: I measured!
+00:04:51,560 --> 00:04:56,143
+Grandpa Bo: Hmm-hmm-ha! So they are! Sometimes what we search for was
 
 85
-00:05:18,352 --> 00:05:20,177
-Benny: I came early, with honey cakes!
+00:04:56,143 --> 00:04:57,186
+Grandpa Bo: with us all along.
 
 86
-00:05:20,517 --> 00:05:24,256
-Shelly: Grandpa, will you tell us your stories, please?
+00:05:03,613 --> 00:05:06,382
+Gigi: Take your time, Grandpa. No hurry at all.
 
 87
-00:05:24,256 --> 00:05:25,980
-Shelly: For The Book of Grandpa Bo.
+00:05:06,722 --> 00:05:09,113
+Brij: Please, take the best seat, by the fire.
 
 88
-00:05:26,320 --> 00:05:30,128
-Grandpa Bo: Hmm-hmm. Did I ever tell you about the giant turnip?
+00:05:09,113 --> 00:05:09,912
+Brij: I measured!
 
 89
-00:05:30,968 --> 00:05:33,649
-Gigi: Yes! Tell it AGAIN, please!
+00:05:10,252 --> 00:05:11,716
+Benny: I came early, with honey cakes!
 
 90
-00:05:34,069 --> 00:05:37,200
-Look! Eyes looking. Ears listening.
+00:05:12,056 --> 00:05:15,019
+Shelly: Grandpa, will you tell us your stories, please?
 
 91
-00:05:37,200 --> 00:05:40,770
-Mouths quiet. Hearts open. Can YOU listen like that?
+00:05:15,019 --> 00:05:16,972
+Shelly: For The Book of Grandpa Bo.
 
 92
-00:05:40,990 --> 00:05:44,345
-Patient help. The best seat. Kind words.
+00:05:17,312 --> 00:05:21,627
+Grandpa Bo: Hmm-hmm. Did I ever tell you about the giant turnip?
 
 93
-00:05:44,345 --> 00:05:47,301
-Asking for stories. That's respecting elders!
+00:05:22,467 --> 00:05:24,236
+Gigi: Yes! Tell it AGAIN, please!
 
 94
-00:05:47,641 --> 00:05:50,976
-Brij: Grandpa, may I please write down the lantern path?
+00:05:24,656 --> 00:05:27,368
+Look! Eyes looking. Ears listening.
 
 95
-00:05:51,316 --> 00:05:55,830
-Grandpa Bo: Hmm-hmm. Red barn, bell tower, then follow the fireflies.
+00:05:27,368 --> 00:05:30,781
+Mouths quiet. Hearts open. Can YOU listen like that?
 
 96
-00:05:56,050 --> 00:06:00,555
-Grandpa Bo: Now, the Old Song. Say it after me: Roots go deep, and
+00:05:31,001 --> 00:05:34,119
+Patient help. The best seat. Kind words.
 
 97
-00:06:00,555 --> 00:06:01,523
-Grandpa Bo: branches high.
+00:05:34,119 --> 00:05:36,869
+Asking for stories. That's respecting elders!
 
 98
-00:06:01,863 --> 00:06:04,286
-Everyone: Roots go deep, and branches high!
+00:05:37,209 --> 00:05:40,183
+Brij: Grandpa, may I please write down the lantern path?
 
 99
-00:06:04,626 --> 00:06:06,658
-Grandpa Bo: Young and old, beneath one sky.
+00:05:40,523 --> 00:05:45,158
+Grandpa Bo: Hmm-hmm. Red barn, bell tower, then follow the fireflies.
 
 100
-00:06:06,998 --> 00:06:09,582
-Everyone: Young and old, beneath one sky!
+00:05:45,378 --> 00:05:49,802
+Grandpa Bo: Now, the Old Song. Say it after me: Roots go deep, and
 
 101
-00:06:16,392 --> 00:06:19,455
-Harvest Night! And look who's walking beside Grandpa Bo,
+00:05:49,802 --> 00:05:50,830
+Grandpa Bo: branches high.
 
 102
-00:06:19,455 --> 00:06:21,654
-step... by... step.
-
-103
-00:06:21,994 --> 00:06:25,039
-Cody: The fastest carrot in the valley, walking the slowest.
-
-104
-00:06:25,039 --> 00:06:25,831
-Cody: Root-tastic!
-
-105
-00:06:26,171 --> 00:06:28,155
-Shelly: Grandpa Bo, this is for you.
-
-106
-00:06:28,575 --> 00:06:32,968
-Grandpa Bo: Hmm-hmm... a library, with my name on it.
-
-107
-00:06:32,968 --> 00:06:34,740
-Grandpa Bo: You are Story Keepers now.
-
-108
-00:06:35,680 --> 00:06:39,553
-Mama Clover: Listen to elders with love — their wisdom lights the way.
-
-109
-00:06:39,501 --> 00:06:40,641
-Mama Clover: Lead on, Grandpa!
-
-110
-00:06:42,381 --> 00:06:45,709
-And slowly, slowly, the whole valley followed Grandpa Bo
-
-111
-00:06:45,709 --> 00:06:46,702
-up the lantern path.
-
-112
-00:06:48,383 --> 00:06:50,754
-Up the lantern path... let's chant together!
-
-113
-00:06:51,154 --> 00:06:51,982
-Say it with me!
-
-114
-00:06:52,282 --> 00:06:55,628
-Listen to elders with love — their wisdom lights the way.
-
-115
-00:06:56,028 --> 00:06:56,797
-Now YOU say it!
-
-116
-00:07:01,545 --> 00:07:03,132
-One more time, all together!
-
-117
-00:07:03,432 --> 00:07:06,810
-Everyone: Listen to elders with love — their wisdom lights the way.
-
-118
-00:07:07,110 --> 00:07:07,781
-Wonderful!
-
-119
-00:07:11,350 --> 00:07:15,747
-Grandpa Bo: Hmm-hmm. Ten virtues, truly lived.
-
-120
-00:07:15,747 --> 00:07:18,460
-Grandpa Bo: Now... sing with me.
-
-121
-00:07:18,800 --> 00:07:21,703
+00:05:51,170 --> 00:05:53,432
 Everyone: Roots go deep, and branches high!
 
-122
-00:07:21,703 --> 00:07:24,172
+103
+00:05:53,772 --> 00:05:56,487
+Grandpa Bo: Young and old, beneath one sky.
+
+104
+00:05:56,827 --> 00:05:59,031
 Everyone: Young and old, beneath one sky!
 
-123
-00:07:27,992 --> 00:07:30,558
-The tenth fruit glows! Moon silver...
+105
+00:06:05,850 --> 00:06:09,091
+Harvest Night! And look who's walking beside Grandpa Bo,
 
-124
-00:07:30,558 --> 00:07:32,192
-just like Grandpa Bo's beard.
+106
+00:06:09,091 --> 00:06:11,502
+step... by... step.
 
-125
-00:07:41,092 --> 00:07:44,093
-And at last... the Golden Blossom blooms!
+107
+00:06:11,842 --> 00:06:14,617
+Cody: The fastest carrot in the valley, walking the slowest.
 
-126
-00:07:44,433 --> 00:07:45,033
-Everyone: Wooooow!
+108
+00:06:14,617 --> 00:06:15,537
+Cody: Root-tastic!
 
-127
-00:07:45,336 --> 00:07:49,003
-Remember all ten? Honesty: Gigi told the truth.
+109
+00:06:15,877 --> 00:06:17,886
+Shelly: Grandpa Bo, this is for you.
 
-128
-00:07:49,003 --> 00:07:51,561
-Integrity: Ruby, true to the core.
+110
+00:06:18,306 --> 00:06:22,387
+Grandpa Bo: Hmm-hmm... a library, with my name on it.
 
-129
-00:07:52,381 --> 00:07:55,221
-Compassion: Cody felt Benny's hurt.
+111
+00:06:22,387 --> 00:06:24,319
+Grandpa Bo: You are Story Keepers now.
 
-130
-00:07:55,221 --> 00:07:58,122
-Kindness: Shelly's secret sunshine.
+112
+00:06:25,259 --> 00:06:28,377
+Mama Clover: Listen to elders with love — their wisdom lights the way.
 
-131
-00:07:58,122 --> 00:08:00,812
-Hard work: Benny's little-by-little garden.
+113
+00:06:28,377 --> 00:06:29,923
+Mama Clover: Lead on, Grandpa!
 
-132
-00:08:01,932 --> 00:08:04,606
-Punctuality: Cody, early at last.
+114
+00:06:31,663 --> 00:06:35,918
+And slowly, slowly, the whole valley followed Grandpa Bo
 
-133
-00:08:04,606 --> 00:08:07,531
-Meticulousness: Brij measured twice.
+115
+00:06:35,918 --> 00:06:36,518
+up the lantern path.
 
-134
-00:08:07,531 --> 00:08:09,643
-Courage: Shelly's storm lantern.
+116
+00:06:37,883 --> 00:06:40,645
+Up the lantern path... let's chant together!
 
-135
-00:08:09,863 --> 00:08:12,522
-Honoring parents: Ruby's Roots Day.
+117
+00:06:41,045 --> 00:06:41,840
+Say it with me!
 
-136
-00:08:12,522 --> 00:08:15,297
-And respecting elders: everyone, together.
-
-137
-00:08:15,937 --> 00:08:18,986
-Grandpa Bo: The tree didn't bloom because of magic.
-
-138
-00:08:18,986 --> 00:08:20,675
-Grandpa Bo: It bloomed because of you.
-
-139
-00:08:20,895 --> 00:08:24,888
-Grandpa Bo: You too, little one. You were with them every step.
-
-140
-00:08:26,392 --> 00:08:28,402
-Quiz time! Let's see what you remember!
-
-141
-00:08:46,269 --> 00:08:48,988
-Unkind words dim the light inside someone we love.
-
-142
-00:09:06,561 --> 00:09:09,802
-Elders carry a lifetime of stories and wisdom to share.
-
-143
-00:09:27,996 --> 00:09:30,902
-Full listening and kind words show elders they matter.
-
-144
-00:09:31,502 --> 00:09:34,774
-Amazing remembering! You're a Virtue Valley superstar!
-
-145
-00:09:37,358 --> 00:09:41,089
-Your Story Keeper Mission! When a grandma, grandpa or any
-
-146
-00:09:41,089 --> 00:09:43,883
-elder talks, stop, look and listen.
-
-147
-00:09:43,883 --> 00:09:45,800
-Then ask, "Will you tell me a story?"
-
-148
-00:09:48,817 --> 00:09:50,427
-Welcome to the Grown-Ups' Corner.
-
-149
-00:09:50,427 --> 00:09:53,415
-Studies suggest sharing memories can lift an elder's mood,
-
-150
-00:09:53,415 --> 00:09:55,994
-and family stories help children understand who they are.
-
-151
-00:09:56,494 --> 00:09:58,473
-Kids copy how we treat our elders.
-
-152
-00:09:58,473 --> 00:10:01,735
-This week, help your child ask a grandparent: "What was it
-
-153
-00:10:01,735 --> 00:10:02,609
-like when you were little?"
-
-154
-00:10:11,458 --> 00:10:14,666
-Our story is ending... but Virtue Valley will always be
-
-155
-00:10:14,666 --> 00:10:15,316
-here for you.
-
-156
-00:10:15,656 --> 00:10:20,473
-Brij: I drew my own Virtue Tree! Each time I live a virtue, I
-
-157
-00:10:20,473 --> 00:10:21,502
-Brij: add one fruit.
-
-158
-00:10:21,842 --> 00:10:23,200
-You can grow one at home, too!
-
-159
-00:10:23,540 --> 00:10:28,300
-Grandpa Bo: Hmm-hmm. Roots first, then fruits, little one.
-
-160
-00:10:28,300 --> 00:10:29,034
-Grandpa Bo: Goodnight.
-
-161
-00:10:31,117 --> 00:10:33,684
-Thank you for growing with us in Virtue Valley.
-
-162
-00:10:33,684 --> 00:10:34,454
-Remember...
-
-163
-00:10:34,754 --> 00:10:38,100
+118
+00:06:42,140 --> 00:06:45,125
 Listen to elders with love — their wisdom lights the way.
 
+119
+00:06:45,525 --> 00:06:46,373
+Now YOU say it!
+
+120
+00:06:50,706 --> 00:06:52,253
+One more time, all together!
+
+121
+00:06:52,553 --> 00:06:56,165
+Everyone: Listen to elders with love — their wisdom lights the way.
+
+122
+00:06:56,465 --> 00:06:57,112
+Wonderful!
+
+123
+00:07:00,642 --> 00:07:04,622
+Grandpa Bo: Hmm-hmm. Ten virtues, truly lived.
+
+124
+00:07:04,622 --> 00:07:07,234
+Grandpa Bo: Now... sing with me.
+
+125
+00:07:07,574 --> 00:07:09,559
+Everyone: Roots go deep, and branches high!
+
+126
+00:07:09,559 --> 00:07:12,054
+Everyone: Young and old, beneath one sky!
+
+127
+00:07:15,874 --> 00:07:18,523
+The tenth fruit glows! Moon silver...
+
+128
+00:07:18,523 --> 00:07:20,118
+just like Grandpa Bo's beard.
+
+129
+00:07:29,018 --> 00:07:31,935
+And at last... the Golden Blossom blooms!
+
+130
+00:07:32,275 --> 00:07:33,027
+Everyone: Wooooow!
+
+131
+00:07:33,367 --> 00:07:36,844
+Remember all ten? Honesty: Gigi told the truth.
+
+132
+00:07:36,844 --> 00:07:38,902
+Integrity: Ruby, true to the core.
+
+133
+00:07:39,722 --> 00:07:42,026
+Compassion: Cody felt Benny's hurt.
+
+134
+00:07:42,026 --> 00:07:44,396
+Kindness: Shelly's secret sunshine.
+
+135
+00:07:44,396 --> 00:07:46,759
+Hard work: Benny's little-by-little garden.
+
+136
+00:07:47,879 --> 00:07:50,400
+Punctuality: Cody, early at last.
+
+137
+00:07:50,400 --> 00:07:52,831
+Meticulousness: Brij measured twice.
+
+138
+00:07:52,831 --> 00:07:54,728
+Courage: Shelly's storm lantern.
+
+139
+00:07:54,948 --> 00:07:57,328
+Honoring parents: Ruby's Roots Day.
+
+140
+00:07:57,328 --> 00:07:59,742
+And respecting elders: everyone, together.
+
+141
+00:08:00,382 --> 00:08:03,491
+Grandpa Bo: The tree didn't bloom because of magic.
+
+142
+00:08:03,491 --> 00:08:05,403
+Grandpa Bo: It bloomed because of you.
+
+143
+00:08:05,623 --> 00:08:09,179
+Grandpa Bo: You too, little one. You were with them every step.
+
+144
+00:08:10,683 --> 00:08:12,755
+Quiz time! Let's see what you remember!
+
+145
+00:08:29,179 --> 00:08:31,954
+Unkind words dim the light inside someone we love.
+
+146
+00:08:48,051 --> 00:08:51,135
+Elders carry a lifetime of stories and wisdom to share.
+
+147
+00:09:07,877 --> 00:09:10,779
+Full listening and kind words show elders they matter.
+
+148
+00:09:11,379 --> 00:09:14,366
+Amazing remembering! You're a Virtue Valley superstar!
+
+149
+00:09:16,983 --> 00:09:20,329
+Your Story Keeper Mission! When a grandma, grandpa or any
+
+150
+00:09:20,329 --> 00:09:22,868
+elder talks, stop, look and listen.
+
+151
+00:09:22,868 --> 00:09:24,729
+Then ask, "Will you tell me a story?"
+
+152
+00:09:27,733 --> 00:09:29,572
+Welcome to the Grown-Ups' Corner.
+
+153
+00:09:29,572 --> 00:09:33,092
+Studies suggest sharing memories can lift an elder's mood,
+
+154
+00:09:33,092 --> 00:09:35,941
+and family stories help children understand who they are.
+
+155
+00:09:36,441 --> 00:09:38,606
+Kids copy how we treat our elders.
+
+156
+00:09:38,606 --> 00:09:41,857
+This week, help your child ask a grandparent: "What was it
+
+157
+00:09:41,857 --> 00:09:42,819
+like when you were little?"
+
+158
+00:09:51,667 --> 00:09:55,099
+Our story is ending... but Virtue Valley will always be
+
+159
+00:09:55,099 --> 00:09:55,719
+here for you.
+
+160
+00:09:56,059 --> 00:09:59,868
+Brij: I drew my own Virtue Tree! Each time I live a virtue, I
+
+161
+00:09:59,868 --> 00:10:00,750
+Brij: add one fruit.
+
+162
+00:10:01,090 --> 00:10:02,581
+You can grow one at home, too!
+
+163
+00:10:02,921 --> 00:10:06,848
+Grandpa Bo: Hmm-hmm. Roots first, then fruits, little one.
+
 164
-00:10:38,500 --> 00:10:40,430
-The valley is always here for you.
+00:10:06,848 --> 00:10:07,801
+Grandpa Bo: Goodnight.
 
 165
-00:10:40,430 --> 00:10:41,834
-Goodbye, little hearts!
+00:10:09,608 --> 00:10:12,090
+Benny: Thank you for growing with us! Ask a grown-up to tap
 
 166
-00:10:42,134 --> 00:10:42,892
+00:10:12,090 --> 00:10:15,015
+Benny: LIKE... and SUBSCRIBE, and share Virtue Valley with a
+
+167
+00:10:15,015 --> 00:10:15,615
+Benny: friend!
+
+168
+00:10:15,697 --> 00:10:16,835
+Gigi: See you soon, friends!
+
+169
+00:10:19,325 --> 00:10:21,812
+Thank you for growing with us in Virtue Valley.
+
+170
+00:10:21,812 --> 00:10:22,502
+Remember...
+
+171
+00:10:22,802 --> 00:10:25,787
+Listen to elders with love — their wisdom lights the way.
+
+172
+00:10:26,187 --> 00:10:28,048
+The valley is always here for you.
+
+173
+00:10:28,048 --> 00:10:29,241
+Goodbye, little hearts!
+
+174
+00:10:29,541 --> 00:10:30,374
 Everyone: Bye-bye!
 

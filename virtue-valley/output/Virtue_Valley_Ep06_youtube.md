@@ -17,21 +17,20 @@ In this 11-minute animated story, children (and grown-ups!) learn PUNCTUALITY wi
 
 CHAPTERS
 0:00 A Big Problem!
-0:42 The Virtue Tree
-1:16 Chapter 1: Five to Nine
-2:06 What Would You Do?
-2:30 Chapter 2: The Shortcut That Wasn't
-3:18 Chapter 3: Twenty Minutes Times Four
-4:56 Chapter 4: Backwards Planning
-6:18 Think About It!
-6:41 Chapter 5: Quarter to Six
-7:54 Say It Together
-8:15 The Virtue Fruit
-8:43 Quiz Time!
-9:54 Your Mission
-10:04 Grown-Ups' Corner
-10:23 Next Time
-10:45 Goodbye!
+0:50 The Virtue Tree
+1:22 Chapter 1: Five to Nine
+2:07 What Would You Do?
+2:27 Chapter 2: The Shortcut That Wasn't
+3:11 Chapter 3: Twenty Minutes Times Four
+4:41 Chapter 4: Backwards Planning
+5:56 Think About It!
+6:18 Chapter 5: Quarter to Six
+7:24 Say It Together
+7:43 The Virtue Fruit
+8:11 Quiz Time!
+9:17 Your Mission
+9:46 Next Time
+10:15 Goodbye!
 
 FOR PARENTS & TEACHERS
 • The planning fallacy: we tend to underestimate how long our own tasks take (Kahneman & Tversky).

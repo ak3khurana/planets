@@ -9,7 +9,7 @@ Too Much Water?! 🌻 Benny's Shortcut Garden | Hard Work for Kids | Virtue Vall
 ```
 When shortcut-loving Benny the banana floods his Harvest Garden Contest plot into a puddle of mud, a butter churn, a patient little stream and ten tiny minutes a day teach him that the sweetest things are grown, not rushed.
 
-In this 11-minute animated story, children (and grown-ups!) learn HARD WORK with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
+In this 10-minute animated story, children (and grown-ups!) learn HARD WORK with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
 ✨ Today's chant: "Little by little, day by day — hard work grows the sweetest fruit."
 🎯 Your mission: When a job feels big or hard, I will say "Ten Tiny Minutes!" and do a little bit every day.
@@ -17,21 +17,21 @@ In this 11-minute animated story, children (and grown-ups!) learn HARD WORK with
 
 CHAPTERS
 0:00 A Big Problem!
-0:33 The Virtue Tree
-1:19 Chapter 1: Thirty Days to Grow
-2:21 What Would You Do?
-2:44 Chapter 2: The Great Banana Flood
-3:53 Chapter 3: The Stream and the Mountain
-5:00 Chapter 4: Ten Tiny Minutes
-5:59 Think About It!
-6:20 Chapter 5: Small but Mine
-7:37 Say It Together
-8:02 The Virtue Fruit
-8:33 Quiz Time!
-9:49 Your Mission
-10:00 Grown-Ups' Corner
-10:19 Next Time
-10:44 Goodbye!
+0:43 The Virtue Tree
+1:24 Chapter 1: Thirty Days to Grow
+2:18 What Would You Do?
+2:38 Chapter 2: The Great Banana Flood
+3:39 Chapter 3: The Stream and the Mountain
+4:41 Chapter 4: Ten Tiny Minutes
+5:32 Think About It!
+5:52 Chapter 5: Small but Mine
+6:59 Say It Together
+7:23 The Virtue Fruit
+7:51 Quiz Time!
+9:02 Your Mission
+9:12 Grown-Ups' Corner
+9:31 Next Time
+10:04 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Praise effort and strategy, not talent: "You kept going even when it was hard!"

@@ -9,7 +9,7 @@ Will It Hold? 🔍 The Wobbly Bridge | Meticulousness for Kids | Virtue Valley E
 ```
 When the bridge over Babbling Brook washes away the day before the Harvest Festival, speedy Gigi and Benny rush their half, until one soggy sack of potatoes and careful Brij show them that small details make a big difference.
 
-In this 11-minute animated story, children (and grown-ups!) learn METICULOUSNESS with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
+In this 10-minute animated story, children (and grown-ups!) learn METICULOUSNESS with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
 ✨ Today's chant: "Measure twice, cut once — small details make a big difference."
 🎯 Your mission: When I finish a job, I will say, "Let me check it one more time," and check it again.
@@ -17,20 +17,20 @@ In this 11-minute animated story, children (and grown-ups!) learn METICULOUSNESS
 
 CHAPTERS
 0:00 A Big Problem!
-0:40 The Virtue Tree
-1:17 Chapter 1: Easy-Peasy!
-2:14 What Would You Do?
+0:50 The Virtue Tree
+1:27 Chapter 1: Easy-Peasy!
+2:16 What Would You Do?
 2:40 Chapter 2: The Potato Test
-3:40 Chapter 3: For Want of a Nail
-5:10 Chapter 4: Measure Twice, Cut Once
-5:55 Think About It!
-6:14 Chapter 5: The Hidden Crack
-7:27 Say It Together
-7:51 The Virtue Fruit
-8:25 Quiz Time!
-9:40 Your Mission
-10:08 Next Time
-10:30 Goodbye!
+3:32 Chapter 3: For Want of a Nail
+4:54 Chapter 4: Measure Twice, Cut Once
+5:32 Think About It!
+5:49 Chapter 5: The Hidden Crack
+6:56 Say It Together
+7:19 The Virtue Fruit
+7:51 Quiz Time!
+9:02 Your Mission
+9:30 Next Time
+10:00 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Simple checklists help even experts catch small mistakes (Atul Gawande, The Checklist Manifesto).

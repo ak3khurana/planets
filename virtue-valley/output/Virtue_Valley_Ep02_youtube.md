@@ -9,7 +9,7 @@ Would You Peek? 💎 Shiny on the Outside | Integrity for Kids | Virtue Valley E
 ```
 Ruby the apple keeps her promise to slow, careful Shelly, but when Grandpa Bo dozes off and the answer scroll rolls to her feet, one secret peek wins the Riddle Race and leaves her shiny on the outside and hollow on the inside.
 
-In this 11-minute animated story, children (and grown-ups!) learn INTEGRITY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
+In this 10-minute animated story, children (and grown-ups!) learn INTEGRITY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
 ✨ Today's chant: "Same inside, same outside — true all the way to the core!"
 🎯 Your mission: When nobody is watching, I will do the right thing anyway, and keep my promises.
@@ -17,21 +17,21 @@ In this 11-minute animated story, children (and grown-ups!) learn INTEGRITY with
 
 CHAPTERS
 0:00 A Big Problem!
-0:37 The Virtue Tree
-1:12 Chapter 1: A Promise Is a Promise
-2:06 Chapter 2: Nobody Is Watching
-3:03 What Would You Do?
-3:26 Chapter 3: Shiny on the Outside
-4:25 Think About It!
-4:47 Chapter 4: Two Apples
-6:12 Chapter 5: I Saw Me
-7:19 Say It Together
-7:40 The Virtue Fruit
-8:12 Quiz Time!
-9:29 Your Mission
-9:43 Grown-Ups' Corner
-10:01 Next Time
-10:23 Goodbye!
+0:47 The Virtue Tree
+1:22 Chapter 1: A Promise Is a Promise
+2:09 Chapter 2: Nobody Is Watching
+3:01 What Would You Do?
+3:23 Chapter 3: Shiny on the Outside
+4:18 Think About It!
+4:37 Chapter 4: Two Apples
+5:57 Chapter 5: I Saw Me
+6:57 Say It Together
+7:17 The Virtue Fruit
+7:46 Quiz Time!
+8:56 Your Mission
+9:09 Grown-Ups' Corner
+9:29 Next Time
+10:00 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Integrity is consistency: the same values in public and in private, practised until habit.

@@ -17,21 +17,21 @@ In this 11-minute animated story, children (and grown-ups!) learn RESPECTING ELD
 
 CHAPTERS
 0:00 A Big Problem!
-0:36 The Virtue Tree
-1:10 Chapter 1: Too Slow, Grandpa!
-2:10 What Would You Do?
-2:35 Chapter 2: Who Is Grandpa Bo?
-3:30 Think About It!
-3:52 Chapter 3: Under the Dim Tree
-5:04 Chapter 4: The Book of Grandpa Bo
-6:10 Chapter 5: Harvest Night
-6:47 Say It Together
-7:09 The Virtue Fruit
-8:25 Quiz Time!
-9:35 Your Mission
-9:47 Grown-Ups' Corner
-10:04 Next Time
-10:29 Goodbye!
+0:46 The Virtue Tree
+1:22 Chapter 1: Too Slow, Grandpa!
+2:18 What Would You Do?
+2:40 Chapter 2: Who Is Grandpa Bo?
+3:32 Think About It!
+3:51 Chapter 3: Under the Dim Tree
+4:58 Chapter 4: The Book of Grandpa Bo
+6:00 Chapter 5: Harvest Night
+6:37 Say It Together
+6:58 The Virtue Fruit
+8:10 Quiz Time!
+9:15 Your Mission
+9:26 Grown-Ups' Corner
+9:44 Next Time
+10:18 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Intergenerational programs are linked to warmer views of aging in children and well-being in elders.

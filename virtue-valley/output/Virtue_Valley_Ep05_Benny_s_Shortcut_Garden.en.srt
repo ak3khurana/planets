@@ -1,696 +1,724 @@
 1
-00:00:02,230 --> 00:00:05,066
+00:00:02,230 --> 00:00:04,559
 Benny: Okay... maybe that was too much water.
 
 2
-00:00:05,406 --> 00:00:08,893
+00:00:04,899 --> 00:00:08,000
 This is Benny. One minute ago, this was his garden.
 
 3
-00:00:08,893 --> 00:00:10,698
+00:00:08,000 --> 00:00:09,836
 Now it's... mud soup.
 
 4
-00:00:11,118 --> 00:00:14,319
+00:00:10,256 --> 00:00:13,042
 Benny: In my defense... it was a really GOOD shortcut.
 
 5
-00:00:14,659 --> 00:00:16,723
+00:00:13,382 --> 00:00:15,674
 How does a banana flood his own garden?
 
 6
-00:00:16,723 --> 00:00:19,005
+00:00:15,674 --> 00:00:17,855
 And could he ever grow something truly his own?
 
 7
-00:00:26,200 --> 00:00:29,650
-Virtue Valley! Episode Five: Benny's Shortcut Garden.
+00:00:19,733 --> 00:00:23,003
+Benny: Hi friends! If you love Virtue Valley, ask a grown-up to
 
 8
-00:00:34,467 --> 00:00:37,569
-Grandpa Bo: Hmm-hmm. Welcome back, little ones!
+00:00:23,003 --> 00:00:26,075
+Benny: tap LIKE... and SUBSCRIBE! Then you'll never miss a Virtue
 
 9
-00:00:38,469 --> 00:00:44,204
-Grandpa Bo: Look! Four fruits glow. Gold for honesty.
+00:00:26,075 --> 00:00:26,675
+Benny: Fruit!
 
 10
-00:00:44,204 --> 00:00:48,677
-Grandpa Bo: Blue for integrity. Pink for compassion.
+00:00:26,673 --> 00:00:28,525
+Brij: Yay! Tap, tap, hooray!
 
 11
-00:00:48,677 --> 00:00:49,991
-Grandpa Bo: Green for kindness.
+00:00:36,033 --> 00:00:39,332
+Virtue Valley! Episode Five: Benny's Shortcut Garden.
 
 12
-00:00:50,211 --> 00:00:54,646
-Grandpa Bo: Remember the pond? One kind deed, and the ripples traveled
+00:00:44,300 --> 00:00:47,137
+Grandpa Bo: Hmm-hmm. Welcome back, little ones!
 
 13
-00:00:54,646 --> 00:00:55,246
-Grandpa Bo: far.
+00:00:48,037 --> 00:00:52,108
+Grandpa Bo: Look! Four fruits glow. Gold for honesty.
 
 14
-00:00:55,526 --> 00:00:57,855
-Six to go! Which one lights up today?
+00:00:52,108 --> 00:00:55,469
+Grandpa Bo: Blue for integrity. Pink for compassion.
 
 15
-00:00:58,195 --> 00:01:02,385
-Grandpa Bo: Today's virtue is Hard Work. Is it about being the biggest
+00:00:55,469 --> 00:00:57,026
+Grandpa Bo: Green for kindness.
 
 16
-00:01:02,385 --> 00:01:06,229
-Grandpa Bo: and strongest? Or something else?
+00:00:57,246 --> 00:01:02,179
+Grandpa Bo: Remember the pond? One kind deed, and the ripples traveled
 
 17
-00:01:06,229 --> 00:01:08,180
-Grandpa Bo: Keep that question in your pocket.
+00:01:02,179 --> 00:01:02,779
+Grandpa Bo: far.
 
 18
-00:01:09,300 --> 00:01:13,626
-Benny: Did somebody say... hard work? I'll pass.
+00:01:02,783 --> 00:01:05,222
+Six to go! Which one lights up today?
 
 19
-00:01:13,966 --> 00:01:18,487
-Grandpa Bo: Hmm-hmm. We'll see, Benny. We'll see.
+00:01:05,562 --> 00:01:10,211
+Grandpa Bo: Today's virtue is Hard Work. Is it about being the biggest
 
 20
-00:01:22,105 --> 00:01:26,628
-Grandpa Bo: Hmm-hmm. Welcome to the Harvest Garden Contest!
+00:01:10,211 --> 00:01:13,200
+Grandpa Bo: and strongest? Or something else?
 
 21
-00:01:26,628 --> 00:01:29,919
-Grandpa Bo: Every friend gets a plot, seeds, and thirty days to grow.
+00:01:13,200 --> 00:01:15,715
+Grandpa Bo: Keep that question in your pocket.
 
 22
-00:01:30,259 --> 00:01:33,625
-Cody: Thirty days? I'll grow the fastest garden ever!
+00:01:16,835 --> 00:01:20,212
+Benny: Did somebody say... hard work? I'll pass.
 
 23
-00:01:33,625 --> 00:01:34,382
-Cody: Root-tastic!
+00:01:20,552 --> 00:01:23,935
+Grandpa Bo: Hmm-hmm. We'll see, Benny. We'll see.
 
 24
-00:01:34,722 --> 00:01:37,554
-Ruby: And mine will be the best. Core-rect!
+00:01:27,563 --> 00:01:31,522
+Grandpa Bo: Hmm-hmm. Welcome to the Harvest Garden Contest!
 
 25
-00:01:37,894 --> 00:01:42,415
-Brij: I made a schedule. Water at eight, weeding at nine.
+00:01:31,522 --> 00:01:35,562
+Grandpa Bo: Every friend gets a plot, seeds, and thirty days to grow.
 
 26
-00:01:42,755 --> 00:01:47,655
-Benny: I'll win by doing... nothing. Work smarter, not harder!
+00:01:35,902 --> 00:01:38,670
+Cody: Thirty days? I'll grow the fastest garden ever!
 
 27
-00:01:48,345 --> 00:01:51,255
-Who will win the contest? The answer might surprise you.
+00:01:38,670 --> 00:01:39,494
+Cody: Root-tastic!
 
 28
-00:01:51,555 --> 00:01:54,251
-Ruby dug neat holes. Cody watered.
+00:01:39,834 --> 00:01:41,813
+Ruby: And mine will be the best. Core-rect!
 
 29
-00:01:54,251 --> 00:01:56,105
-Brij measured. And Benny?
+00:01:42,153 --> 00:01:45,374
+Brij: I made a schedule. Water at eight, weeding at nine.
 
 30
-00:01:56,445 --> 00:02:00,539
-Benny: Why dig thirty holes? All the seeds in ONE hole!
+00:01:45,714 --> 00:01:49,491
+Benny: I'll win by doing... nothing. Work smarter, not harder!
 
 31
-00:02:00,539 --> 00:02:01,603
-Benny: Shortcut number one!
+00:01:50,181 --> 00:01:53,086
+Who will win the contest? The answer might surprise you.
 
 32
-00:02:02,023 --> 00:02:06,975
-Brij: Benny, seeds need space. Like friends on a picnic blanket.
+00:01:53,386 --> 00:01:55,913
+Ruby dug neat holes. Cody watered.
 
 33
-00:02:07,315 --> 00:02:11,020
-Benny: They're friends. They'll share! Nap time.
+00:01:55,913 --> 00:01:57,599
+Brij measured. And Benny?
 
 34
-00:02:11,440 --> 00:02:13,950
-Hmm. Do seeds like being squished together?
+00:01:57,939 --> 00:02:00,497
+Benny: Why dig thirty holes? All the seeds in ONE hole!
 
 35
-00:02:14,390 --> 00:02:17,347
-Benny: It's been a WHOLE hour! Why isn't anything growing?
+00:02:00,497 --> 00:02:01,516
+Benny: Shortcut number one!
 
 36
-00:02:17,567 --> 00:02:20,972
-Benny: MORE water means FASTER plants! Shortcut number two!
+00:02:01,936 --> 00:02:05,802
+Brij: Benny, seeds need space. Like friends on a picnic blanket.
 
 37
-00:02:22,875 --> 00:02:26,211
-What would YOU do? Say A, B, or C out loud!
+00:02:06,142 --> 00:02:08,593
+Benny: They're friends. They'll share! Nap time.
 
 38
-00:02:40,473 --> 00:02:42,995
-Hmm. Benny's choice is about to make a BIG splash.
+00:02:09,013 --> 00:02:11,422
+Hmm. Do seeds like being squished together?
 
 39
-00:02:46,550 --> 00:02:50,051
-Benny: Operation Super Splash! Grow, seeds, GROW!
+00:02:11,862 --> 00:02:14,136
+Benny: It's been a WHOLE hour! Why isn't anything growing?
 
 40
-00:02:50,391 --> 00:02:53,982
-Brij: Benny, wait! That's a whole week of water!
+00:02:14,356 --> 00:02:17,096
+Benny: MORE water means FASTER plants! Shortcut number two!
 
 41
-00:02:55,682 --> 00:02:58,260
-Cody: Hey! I'm a carrot, not a mud pie!
+00:02:19,000 --> 00:02:21,860
+What would YOU do? Say A, B, or C out loud!
 
 42
-00:02:59,600 --> 00:03:02,436
-Benny: Okay... maybe that was too much water.
+00:02:34,596 --> 00:02:37,729
+Hmm. Benny's choice is about to make a BIG splash.
 
 43
-00:03:02,776 --> 00:03:03,979
-So THAT'S how it happened!
+00:02:41,300 --> 00:02:43,793
+Benny: Operation Super Splash! Grow, seeds, GROW!
 
 44
-00:03:04,319 --> 00:03:05,432
-Benny: Sorry, Cody.
+00:02:44,133 --> 00:02:46,814
+Brij: Benny, wait! That's a whole week of water!
 
 45
-00:03:05,772 --> 00:03:08,276
-Cody: It's okay! Mud is good for my roots.
+00:02:48,514 --> 00:02:50,535
+Cody: Hey! I'm a carrot, not a mud pie!
 
 46
-00:03:09,316 --> 00:03:13,505
-Benny: My garden's gone. I'm just not a garden banana.
+00:02:51,875 --> 00:02:54,204
+Benny: Okay... maybe that was too much water.
 
 47
-00:03:13,505 --> 00:03:14,182
-Benny: I quit.
+00:02:54,544 --> 00:02:55,773
+So THAT'S how it happened!
 
 48
-00:03:15,222 --> 00:03:18,512
-Mama Clover: Oh, my stars and butter! What happened?
+00:02:56,113 --> 00:02:56,982
+Benny: Sorry, Cody.
 
 49
-00:03:18,852 --> 00:03:23,165
-Benny: I tried shortcuts. One hole. All the water.
+00:02:57,322 --> 00:02:59,681
+Cody: It's okay! Mud is good for my roots.
 
 50
-00:03:23,805 --> 00:03:28,488
-Mama Clover: Oh, sweet pea. A muddy mistake is something you did.
+00:03:00,721 --> 00:03:03,709
+Benny: My garden's gone. I'm just not a garden banana.
 
 51
-00:03:28,488 --> 00:03:29,540
-Mama Clover: Not who you are.
+00:03:03,709 --> 00:03:04,332
+Benny: I quit.
 
 52
-00:03:29,760 --> 00:03:32,393
-Mama Clover: I don't make butter with one giant churn.
+00:03:05,372 --> 00:03:08,041
+Mama Clover: Oh, my stars and butter! What happened?
 
 53
-00:03:32,393 --> 00:03:35,689
-Mama Clover: It's churn, churn, churn, until the cream turns to butter.
+00:03:08,381 --> 00:03:11,270
+Benny: I tried shortcuts. One hole. All the water.
 
 54
-00:03:36,029 --> 00:03:37,149
-Benny: No butter shortcuts?
+00:03:11,910 --> 00:03:15,756
+Mama Clover: Oh, sweet pea. A muddy mistake is something you did.
 
 55
-00:03:37,489 --> 00:03:41,263
-Mama Clover: Not one! And remember your brown spots?
+00:03:15,756 --> 00:03:16,982
+Mama Clover: Not who you are.
 
 56
-00:03:41,263 --> 00:03:42,541
-Mama Clover: Sweetness takes time.
+00:03:17,202 --> 00:03:19,532
+Mama Clover: I don't make butter with one giant churn.
 
 57
-00:03:42,761 --> 00:03:46,789
-Mama Clover: Go see Grandpa Bo. He has a surprising story about water.
+00:03:19,532 --> 00:03:22,707
+Mama Clover: It's churn, churn, churn, until the cream turns to butter.
 
 58
-00:03:47,129 --> 00:03:49,514
-A story about water? After THIS?
+00:03:23,047 --> 00:03:24,194
+Benny: No butter shortcuts?
 
 59
-00:03:49,514 --> 00:03:51,475
-Have YOU ever wanted to quit after a mistake?
+00:03:24,534 --> 00:03:27,497
+Mama Clover: Not one! And remember your brown spots?
 
 60
-00:03:56,705 --> 00:04:02,335
-Grandpa Bo: Hmm-hmm. Benny! You look like you wrestled a puddle...
+00:03:27,497 --> 00:03:28,900
+Mama Clover: Sweetness takes time.
 
 61
-00:04:02,335 --> 00:04:03,506
-Grandpa Bo: and the puddle won.
+00:03:29,120 --> 00:03:33,187
+Mama Clover: Go see Grandpa Bo. He has a surprising story about water.
 
 62
-00:04:03,846 --> 00:04:05,747
-Benny: I wanted my garden to grow fast.
+00:03:33,527 --> 00:03:35,965
+A story about water? After THIS?
 
 63
-00:04:07,387 --> 00:04:11,680
-Grandpa Bo: See this little brook? Long ago, a mountain of hard rock
+00:03:35,965 --> 00:03:38,054
+Have YOU ever wanted to quit after a mistake?
 
 64
-00:04:11,680 --> 00:04:12,800
-Grandpa Bo: stood in its way.
+00:03:43,288 --> 00:03:47,704
+Grandpa Bo: Hmm-hmm. Benny! You look like you wrestled a puddle...
 
 65
-00:04:13,020 --> 00:04:17,046
-Grandpa Bo: So it kept flowing. Drop by drop.
+00:03:47,704 --> 00:03:48,864
+Grandpa Bo: and the puddle won.
 
 66
-00:04:17,046 --> 00:04:20,279
-Grandpa Bo: Day by day. For a thousand years.
+00:03:49,204 --> 00:03:51,088
+Benny: I wanted my garden to grow fast.
 
 67
-00:04:20,579 --> 00:04:23,012
-Grandpa Bo: Until it carved a canyon right through the mountain!
+00:03:52,728 --> 00:03:56,979
+Grandpa Bo: See this little brook? Long ago, a mountain of hard rock
 
 68
-00:04:23,352 --> 00:04:26,050
-Benny: Through a MOUNTAIN? It's just a little stream!
+00:03:56,979 --> 00:03:57,969
+Grandpa Bo: stood in its way.
 
 69
-00:04:26,390 --> 00:04:30,183
-Grandpa Bo: It wasn't strong water. It was steady water.
+00:03:58,189 --> 00:04:01,208
+Grandpa Bo: So it kept flowing. Drop by drop.
 
 70
-00:04:30,523 --> 00:04:32,292
-Remember the question in your pocket?
+00:04:01,208 --> 00:04:04,033
+Grandpa Bo: Day by day. For a thousand years.
 
 71
-00:04:32,292 --> 00:04:32,945
-Listen...
+00:04:04,333 --> 00:04:07,394
+Grandpa Bo: Until it carved a canyon right through the mountain!
 
 72
-00:04:33,285 --> 00:04:36,186
-Grandpa Bo: Hard work isn't one giant splash.
+00:04:07,734 --> 00:04:09,885
+Benny: Through a MOUNTAIN? It's just a little stream!
 
 73
-00:04:36,186 --> 00:04:40,691
-Grandpa Bo: It's a little, every day. Little by little, day by day —
+00:04:10,225 --> 00:04:13,618
+Grandpa Bo: It wasn't strong water. It was steady water.
 
 74
-00:04:39,726 --> 00:04:42,259
-Grandpa Bo: hard work grows the sweetest fruit.
+00:04:13,958 --> 00:04:15,980
+Remember the question in your pocket?
 
 75
-00:04:42,599 --> 00:04:46,352
-Benny: I used ALL the water at once. The stream used a little,
+00:04:15,980 --> 00:04:16,604
+Listen...
 
 76
-00:04:46,352 --> 00:04:47,058
-Benny: every day!
+00:04:16,944 --> 00:04:19,748
+Grandpa Bo: Hard work isn't one giant splash.
 
 77
-00:04:47,278 --> 00:04:50,564
-Benny: Ten Tiny Minutes a day! And a sun sticker on a chart,
+00:04:19,748 --> 00:04:24,514
+Grandpa Bo: It's a little, every day. Little by little, day by day —
 
 78
-00:04:50,564 --> 00:04:51,241
-Benny: every time!
+00:04:24,514 --> 00:04:26,062
+Grandpa Bo: hard work grows the sweetest fruit.
 
 79
-00:04:51,461 --> 00:04:54,863
-Benny: I want to be a hard worker. A little-every-day banana!
+00:04:26,402 --> 00:04:29,241
+Benny: I used ALL the water at once. The stream used a little,
 
 80
-00:04:55,203 --> 00:04:57,997
-Grandpa Bo: Then plant these sunflower seeds.
+00:04:29,241 --> 00:04:29,889
+Benny: every day!
 
 81
-00:04:57,997 --> 00:04:59,841
-Grandpa Bo: Roots first, then fruits.
+00:04:30,109 --> 00:04:32,854
+Benny: Ten Tiny Minutes a day! And a sun sticker on a chart,
 
 82
-00:05:03,400 --> 00:05:05,575
-Benny: Ten Tiny Minutes... GO!
+00:04:32,854 --> 00:04:33,556
+Benny: every time!
 
 83
-00:05:05,994 --> 00:05:09,184
-Brij: One seed per hole, a hand apart.
+00:04:33,776 --> 00:04:36,452
+Benny: I want to be a hard worker. A little-every-day banana!
 
 84
-00:05:09,184 --> 00:05:11,183
-Brij: Measure twice, plant once!
+00:04:36,792 --> 00:04:39,256
+Grandpa Bo: Then plant these sunflower seeds.
 
 85
-00:05:11,523 --> 00:05:15,677
-Dig. Drop. Pat. A little water, not a flood.
+00:04:39,256 --> 00:04:41,020
+Grandpa Bo: Roots first, then fruits.
 
 86
-00:05:15,677 --> 00:05:16,277
-Then...
+00:04:44,567 --> 00:04:46,436
+Benny: Ten Tiny Minutes... GO!
 
 87
-00:05:17,213 --> 00:05:18,377
-Benny: My first sun sticker!
+00:04:46,856 --> 00:04:49,190
+Brij: One seed per hole, a hand apart.
 
 88
-00:05:22,147 --> 00:05:25,010
-Day three, ding! Day four, ding!
+00:04:49,190 --> 00:04:50,826
+Brij: Measure twice, plant once!
 
 89
-00:05:25,010 --> 00:05:27,469
-Day five... tiny green sprouts!
+00:04:51,166 --> 00:04:55,058
+Dig. Drop. Pat. A little water, not a flood.
 
 90
-00:05:27,809 --> 00:05:30,189
-Benny: Little by little! Are you counting with me?
+00:04:55,058 --> 00:04:55,658
+Then...
 
 91
-00:05:33,909 --> 00:05:37,777
-Benny: My arms are sore. Weeds everywhere.
+00:04:56,598 --> 00:04:57,680
+Benny: My first sun sticker!
 
 92
-00:05:37,777 --> 00:05:39,891
-Benny: And Ruby's garden is bigger than mine.
+00:05:01,450 --> 00:05:03,590
+Day three, ding! Day four, ding!
 
 93
-00:05:40,231 --> 00:05:43,239
-Look. A little storm cloud over Benny's head.
+00:05:03,590 --> 00:05:06,050
+Day five... tiny green sprouts!
 
 94
-00:05:43,579 --> 00:05:47,275
-Benny: Twenty-one more days? That's bananas!
+00:05:06,390 --> 00:05:08,288
+Benny: Little by little! Are you counting with me?
 
 95
-00:05:47,275 --> 00:05:50,859
-Benny: Maybe I'm not a hard worker. Maybe I'll quit.
+00:05:12,008 --> 00:05:14,370
+Benny: My arms are sore. Weeds everywhere.
 
 96
-00:05:52,199 --> 00:05:55,184
-This is called the dip: the muddy middle, when the finish
+00:05:14,370 --> 00:05:16,408
+Benny: And Ruby's garden is bigger than mine.
 
 97
-00:05:55,184 --> 00:05:58,539
-feels far away. Every hard worker meets the dip.
+00:05:16,748 --> 00:05:19,467
+Look. A little storm cloud over Benny's head.
 
 98
-00:06:00,458 --> 00:06:02,793
-Benny is in the dip. What do YOU think he'll do?
+00:05:19,807 --> 00:05:22,374
+Benny: Twenty-one more days? That's bananas!
 
 99
-00:06:16,145 --> 00:06:19,494
-Let's find out. And listen for some very special words.
+00:05:22,374 --> 00:05:24,984
+Benny: Maybe I'm not a hard worker. Maybe I'll quit.
 
 100
-00:06:25,350 --> 00:06:28,849
-Benny: I'm just not good at gardening. You're all naturals.
+00:05:26,324 --> 00:05:29,302
+This is called the dip: the muddy middle, when the finish
 
 101
-00:06:29,189 --> 00:06:32,738
-Ruby: Naturals? My arms were sore too!
+00:05:29,302 --> 00:05:32,000
+feels far away. Every hard worker meets the dip.
 
 102
-00:06:32,738 --> 00:06:34,030
-Ruby: I just kept going.
+00:05:33,917 --> 00:05:36,395
+Benny is in the dip. What do YOU think he'll do?
 
 103
-00:06:34,370 --> 00:06:37,152
-Cody: Look at all those suns! You kept going even when it was
+00:05:47,934 --> 00:05:51,179
+Let's find out. And listen for some very special words.
 
 104
-00:06:37,152 --> 00:06:37,752
-Cody: hard!
+00:05:57,017 --> 00:05:59,783
+Benny: I'm just not good at gardening. You're all naturals.
 
 105
-00:06:37,934 --> 00:06:40,509
-Brij: And Ten Tiny Minutes is a smart plan!
+00:06:00,123 --> 00:06:02,415
+Ruby: Naturals? My arms were sore too!
 
 106
-00:06:40,849 --> 00:06:44,117
-Benny: So I'm not bad at it... I'm just not good at it YET?
+00:06:02,415 --> 00:06:03,455
+Ruby: I just kept going.
 
 107
-00:06:44,457 --> 00:06:45,057
-Ruby: Core-rect!
+00:06:03,795 --> 00:06:06,592
+Cody: Look at all those suns! You kept going even when it was
 
 108
-00:06:45,595 --> 00:06:48,177
-Benny: Okay. Just ten tiny minutes.
+00:06:06,592 --> 00:06:07,192
+Cody: hard!
 
 109
-00:06:48,677 --> 00:06:51,477
-Did you hear the special words? "You kept going even when
+00:06:07,194 --> 00:06:09,612
+Brij: And Ten Tiny Minutes is a smart plan!
 
 110
-00:06:51,477 --> 00:06:54,071
-it was hard!" Try saying them to a friend!
+00:06:09,952 --> 00:06:12,891
+Benny: So I'm not bad at it... I'm just not good at it YET?
 
 111
-00:06:58,211 --> 00:07:03,346
-Grandpa Bo: Hmm-hmm. Harvest Day! The prize goes to...
+00:06:13,231 --> 00:06:13,848
+Ruby: Core-rect!
 
 112
-00:07:03,346 --> 00:07:04,870
-Grandpa Bo: Brij's perfect rows!
+00:06:14,388 --> 00:06:16,335
+Benny: Okay. Just ten tiny minutes.
 
 113
-00:07:05,290 --> 00:07:07,665
-Benny: Hooray, Brij! You earned it!
+00:06:16,835 --> 00:06:19,743
+Did you hear the special words? "You kept going even when
 
 114
-00:07:08,005 --> 00:07:11,453
-Grandpa Bo: Benny, you didn't win. How do you feel?
+00:06:19,743 --> 00:06:22,015
+it was hard!" Try saying them to a friend!
 
 115
-00:07:11,793 --> 00:07:16,520
-Benny: From mud soup... to sunflowers. They're small.
+00:06:26,155 --> 00:06:30,428
+Grandpa Bo: Hmm-hmm. Harvest Day! The prize goes to...
 
 116
-00:07:16,520 --> 00:07:20,441
-Benny: But they're MINE. I grew them, ten tiny minutes at a time.
+00:06:30,428 --> 00:06:32,122
+Grandpa Bo: Brij's perfect rows!
 
 117
-00:07:21,161 --> 00:07:23,510
-See that glow? That's earned pride.
+00:06:32,542 --> 00:06:34,158
+Benny: Hooray, Brij! You earned it!
 
 118
-00:07:23,510 --> 00:07:25,936
-Nobody can give it to you. You grow it.
+00:06:34,498 --> 00:06:37,460
+Grandpa Bo: Benny, you didn't win. How do you feel?
 
 119
-00:07:26,276 --> 00:07:30,174
-Grandpa Bo: Hmm-hmm. A trophy stays on a shelf.
+00:06:37,800 --> 00:06:41,014
+Benny: From mud soup... to sunflowers. They're small.
 
 120
-00:07:30,174 --> 00:07:32,249
-Grandpa Bo: Earned pride goes everywhere with you.
+00:06:41,014 --> 00:06:44,073
+Benny: But they're MINE. I grew them, ten tiny minutes at a time.
 
 121
-00:07:32,589 --> 00:07:36,016
-Benny: Sweetest feeling ever. And I'm a banana.
+00:06:44,793 --> 00:06:47,013
+See that glow? That's earned pride.
 
 122
-00:07:36,016 --> 00:07:36,851
-Benny: I KNOW sweet!
+00:06:47,013 --> 00:06:49,256
+Nobody can give it to you. You grow it.
 
 123
-00:07:38,550 --> 00:07:40,528
-Big things grow from little steps.
+00:06:49,596 --> 00:06:52,879
+Grandpa Bo: Hmm-hmm. A trophy stays on a shelf.
 
 124
-00:07:40,528 --> 00:07:41,668
-Let's chant it together!
+00:06:52,879 --> 00:06:55,137
+Grandpa Bo: Earned pride goes everywhere with you.
 
 125
-00:07:42,068 --> 00:07:42,897
-Say it with me!
+00:06:55,477 --> 00:06:57,756
+Benny: Sweetest feeling ever. And I'm a banana.
 
 126
-00:07:43,197 --> 00:07:46,695
-Little by little, day by day — hard work grows the
+00:06:57,756 --> 00:06:58,482
+Benny: I KNOW sweet!
 
 127
-00:07:46,235 --> 00:07:47,147
-sweetest fruit.
+00:07:00,175 --> 00:07:02,067
+Big things grow from little steps.
 
 128
-00:07:47,547 --> 00:07:48,316
-Now YOU say it!
+00:07:02,067 --> 00:07:03,283
+Let's chant it together!
 
 129
-00:07:53,759 --> 00:07:55,345
-One more time, all together!
+00:07:03,683 --> 00:07:04,479
+Say it with me!
 
 130
-00:07:55,645 --> 00:07:59,284
-Everyone: Little by little, day by day — hard work grows the
-
-131
-00:07:59,042 --> 00:08:00,061
-Everyone: sweetest fruit.
-
-132
-00:08:00,361 --> 00:08:01,033
-Wonderful!
-
-133
-00:08:02,800 --> 00:08:06,620
-Grandpa Bo: Hmm-hmm. Benny took the steady road.
-
-134
-00:08:06,620 --> 00:08:08,000
-Grandpa Bo: A true hard worker!
-
-135
-00:08:08,220 --> 00:08:09,597
-Grandpa Bo: Look up, everyone.
-
-136
-00:08:13,416 --> 00:08:15,591
-The fifth Virtue Fruit is glowing!
-
-137
-00:08:15,591 --> 00:08:17,445
-Orange, like the sunrise.
-
-138
-00:08:17,785 --> 00:08:18,385
-Everyone: Wooooow!
-
-139
-00:08:18,688 --> 00:08:21,186
-Gigi: Leaping lettuce! Benny's fruit!
-
-140
-00:08:21,526 --> 00:08:24,570
-Benny: Little by little, day by day — hard work grows the
-
-141
-00:08:24,251 --> 00:08:25,069
-Benny: sweetest fruit!
-
-142
-00:08:25,409 --> 00:08:29,708
-Grandpa Bo: The Fruit of Hard Work. Five fruits glow...
-
-143
-00:08:29,708 --> 00:08:32,637
-Grandpa Bo: halfway there! Five to go.
-
-144
-00:08:34,142 --> 00:08:36,152
-Quiz time! Let's see what you remember!
-
-145
-00:08:54,935 --> 00:08:57,790
-Too much at once makes a mess. Good things grow little by
-
-146
-00:08:57,790 --> 00:08:58,390
-little.
-
-147
-00:09:17,078 --> 00:09:20,498
-Steady beats strong! Small steps every day add up to big
-
-148
-00:09:20,498 --> 00:09:21,098
-things.
-
-149
-00:09:41,283 --> 00:09:43,991
-Praising effort helps us keep trying, even in the muddy
-
-150
-00:09:43,991 --> 00:09:44,591
-middle.
-
-151
-00:09:45,065 --> 00:09:48,338
-Amazing remembering! You're a Virtue Valley superstar!
-
-152
-00:09:50,942 --> 00:09:54,394
-Your Hard Work Mission! Pick one hard thing, like tidying
-
-153
-00:09:54,394 --> 00:09:58,215
-up or reading practice. Say "Ten Tiny Minutes!" and do a
-
-154
-00:09:58,215 --> 00:09:59,268
-little every day!
-
-155
-00:10:02,275 --> 00:10:03,885
-Welcome to the Grown-Ups' Corner.
-
-156
-00:10:03,885 --> 00:10:06,611
-In Carol Dweck's research, children praised for effort
-
-157
-00:10:06,611 --> 00:10:09,183
-chose harder challenges and kept trying longer after
-
-158
-00:10:09,183 --> 00:10:11,596
-setbacks than children praised for being smart.
-
-159
-00:10:12,096 --> 00:10:15,247
-Tonight, ask: what feels hard for you right now?
-
-160
-00:10:15,247 --> 00:10:17,424
-Then do ten tiny minutes on it, together.
-
-161
-00:10:19,672 --> 00:10:22,850
-Next time on Virtue Valley... the Sunrise Balloon leaves
-
-162
-00:10:22,850 --> 00:10:25,903
-when the Bell Tower rings nine. Not one minute later!
-
-163
-00:10:26,943 --> 00:10:29,643
-Benny: I'll be early! Ten tiny minutes early!
-
-164
-00:10:29,983 --> 00:10:33,081
-Cody: Pfft! I'm the fastest carrot around.
-
-165
-00:10:33,081 --> 00:10:36,610
-Cody: I'll leave at five to nine! Me, late?
-
-166
-00:10:36,610 --> 00:10:37,210
-Cody: Never!
-
-167
-00:10:37,524 --> 00:10:40,664
-Fastest carrot... or famous last words?
-
-168
-00:10:40,664 --> 00:10:43,224
-Find out in... The Balloon Leaves at Nine!
-
-169
-00:10:45,325 --> 00:10:47,625
-That's all for today in Virtue Valley.
-
-170
-00:10:47,625 --> 00:10:48,378
-Remember...
-
-171
-00:10:48,678 --> 00:10:52,176
+00:07:04,779 --> 00:07:07,544
 Little by little, day by day — hard work grows the
 
-172
-00:10:51,716 --> 00:10:52,628
+131
+00:07:07,544 --> 00:07:08,373
 sweetest fruit.
 
+132
+00:07:08,773 --> 00:07:09,620
+Now YOU say it!
+
+133
+00:07:14,653 --> 00:07:16,201
+One more time, all together!
+
+134
+00:07:16,501 --> 00:07:19,502
+Everyone: Little by little, day by day — hard work grows the
+
+135
+00:07:19,502 --> 00:07:20,922
+Everyone: sweetest fruit.
+
+136
+00:07:21,222 --> 00:07:21,869
+Wonderful!
+
+137
+00:07:23,633 --> 00:07:26,728
+Grandpa Bo: Hmm-hmm. Benny took the steady road.
+
+138
+00:07:26,728 --> 00:07:28,252
+Grandpa Bo: A true hard worker!
+
+139
+00:07:28,472 --> 00:07:29,901
+Grandpa Bo: Look up, everyone.
+
+140
+00:07:33,721 --> 00:07:35,577
+The fifth Virtue Fruit is glowing!
+
+141
+00:07:35,577 --> 00:07:37,075
+Orange, like the sunrise.
+
+142
+00:07:37,415 --> 00:07:38,167
+Everyone: Wooooow!
+
+143
+00:07:38,507 --> 00:07:40,358
+Gigi: Leaping lettuce! Benny's fruit!
+
+144
+00:07:40,698 --> 00:07:43,676
+Benny: Little by little, day by day — hard work grows the
+
+145
+00:07:43,676 --> 00:07:44,276
+Benny: sweetest fruit!
+
+146
+00:07:44,596 --> 00:07:48,357
+Grandpa Bo: The Fruit of Hard Work. Five fruits glow...
+
+147
+00:07:48,357 --> 00:07:50,778
+Grandpa Bo: halfway there! Five to go.
+
+148
+00:07:52,267 --> 00:07:54,338
+Quiz time! Let's see what you remember!
+
+149
+00:08:11,466 --> 00:08:14,517
+Too much at once makes a mess. Good things grow little by
+
+150
+00:08:14,517 --> 00:08:15,117
+little.
+
+151
+00:08:31,905 --> 00:08:35,248
+Steady beats strong! Small steps every day add up to big
+
+152
+00:08:35,248 --> 00:08:35,848
+things.
+
+153
+00:08:54,087 --> 00:08:56,965
+Praising effort helps us keep trying, even in the muddy
+
+154
+00:08:56,965 --> 00:08:57,565
+middle.
+
+155
+00:08:57,848 --> 00:09:00,834
+Amazing remembering! You're a Virtue Valley superstar!
+
+156
+00:09:03,442 --> 00:09:06,911
+Your Hard Work Mission! Pick one hard thing, like tidying
+
+157
+00:09:06,911 --> 00:09:10,236
+up or reading practice. Say "Ten Tiny Minutes!" and do a
+
+158
+00:09:10,236 --> 00:09:11,033
+little every day!
+
+159
+00:09:14,025 --> 00:09:15,864
+Welcome to the Grown-Ups' Corner.
+
+160
+00:09:15,864 --> 00:09:19,146
+In Carol Dweck's research, children praised for effort
+
+161
+00:09:19,146 --> 00:09:22,092
+chose harder challenges and kept trying longer after
+
+162
+00:09:22,092 --> 00:09:24,616
+setbacks than children praised for being smart.
+
+163
+00:09:25,116 --> 00:09:27,791
+Tonight, ask: what feels hard for you right now?
+
+164
+00:09:27,791 --> 00:09:29,942
+Then do ten tiny minutes on it, together.
+
+165
+00:09:32,172 --> 00:09:35,503
+Next time on Virtue Valley... the Sunrise Balloon leaves
+
+166
+00:09:35,503 --> 00:09:38,482
+when the Bell Tower rings nine. Not one minute later!
+
+167
+00:09:39,522 --> 00:09:41,583
+Benny: I'll be early! Ten tiny minutes early!
+
+168
+00:09:41,923 --> 00:09:44,568
+Cody: Pfft! I'm the fastest carrot around.
+
+169
+00:09:44,568 --> 00:09:47,029
+Cody: I'll leave at five to nine! Me, late?
+
+170
+00:09:47,029 --> 00:09:47,629
+Cody: Never!
+
+171
+00:09:47,970 --> 00:09:50,986
+Fastest carrot... or famous last words?
+
+172
+00:09:50,986 --> 00:09:53,629
+Find out in... The Balloon Leaves at Nine!
+
 173
-00:10:53,028 --> 00:10:54,640
-See you next time, little hearts!
+00:09:55,442 --> 00:09:59,440
+Brij: Did you love today's story? Ask a grown-up to tap LIKE...
 
 174
-00:10:54,940 --> 00:10:55,698
+00:09:59,440 --> 00:10:01,639
+Brij: and SUBSCRIBE, so we can grow together!
+
+175
+00:10:01,989 --> 00:10:03,028
+Benny: See you soon, friends!
+
+176
+00:10:05,533 --> 00:10:07,659
+That's all for today in Virtue Valley.
+
+177
+00:10:07,659 --> 00:10:08,313
+Remember...
+
+178
+00:10:08,613 --> 00:10:11,378
+Little by little, day by day — hard work grows the
+
+179
+00:10:11,378 --> 00:10:12,207
+sweetest fruit.
+
+180
+00:10:12,607 --> 00:10:14,076
+See you next time, little hearts!
+
+181
+00:10:14,376 --> 00:10:15,209
 Everyone: Bye-bye!
 
