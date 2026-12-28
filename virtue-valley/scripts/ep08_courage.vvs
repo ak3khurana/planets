@@ -161,7 +161,7 @@ NARRATOR: Let's find out!
 @cast cody 0.86 joyful
 @prop rope 0.6
 ALL (joyful, music, shout): Boom, boom, thunder! We're not scared of you! La-la-LAAA!
-@enter shelly 0.18 from=left worried
+@enter shelly 0.235 from=left worried
 @give lantern shelly
 SHELLY (worried, whisper): Um... everyone?
 BENNY (joyful, wiggle, shout): Boom-boom-BANANA!

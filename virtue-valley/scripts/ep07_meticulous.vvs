@@ -131,9 +131,9 @@ BRIJ (determined): Let us ask Grandpa Bo. I'll show you my notebook's secret.
 @cast bo 0.72 happy
 @cast ruby 0.58 happy
 @sfx knock
-@enter gigi 0.44 from=left sad
-@enter brij 0.3 from=left thinking
-@enter benny 0.16 from=left tired
+@enter gigi 0.45 from=left sad
+@enter brij 0.32 from=left thinking
+@enter benny 0.22 from=left tired
 @give notebook brij
 BO (thinking): Hmm-hmm. Come in! Now, where are my spectacles?
 RUBY (happy, point): On your head, Grandpa Bo!

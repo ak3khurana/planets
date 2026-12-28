@@ -162,14 +162,14 @@ BO (joyful): Hmm-hmm-ha! So they are! Sometimes what we search for was with us a
 # ---------------------------------------------------------------- ACT 4 — SHOW RESPECT, THEN NAME IT; THE OLD SONG
 === STORY | setting=cottage | time=day | music=playful | chapter="The Book of Grandpa Bo"
 @caption The next morning...
-@cast bo 0.52 happy
-@prop book 0.26 y=table
-@prop honey_cakes 0.78 y=table
+@cast bo 0.72 happy
+@prop book 0.4 y=table
+@prop honey_cakes 0.48 y=table
 @sfx knock
-@enter shelly 0.2 from=left happy
-@enter brij 0.34 from=left happy
-@enter gigi 0.68 from=right loving
-@enter benny 0.84 from=right excited
+@enter shelly 0.25 from=left happy
+@enter brij 0.58 from=right happy
+@enter gigi 0.84 from=right loving
+@enter benny 0.94 from=right excited
 GIGI (loving, wave): Take your time, Grandpa. No hurry at all.
 BRIJ (happy, point): Please, take the best seat, by the fire. I measured!
 BENNY (proud, bow): I came early, with honey cakes!

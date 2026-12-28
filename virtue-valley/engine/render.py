@@ -671,7 +671,7 @@ class Renderer:
         night = st.time in ("night", "sunset", "dawn") or st.weather in ("storm", "rain") or sc.interior
         for (lx, ly, lr, lc, flick) in sc.lights:
             f = 0.85 + 0.15 * math.sin(t * 9 + lx) * math.sin(t * 5.3) if flick else 1.0
-            glow(c, lx, ly, lr * f, lc, (0.55 if night else 0.25) * f)
+            glow(c, lx, ly, lr * f, lc, (0.4 if sc.interior else 0.55 if night else 0.25) * f)
         if sc.fruits:
             fxlib.draw_fruit_glow(c, sc, st.fruits_lit, st.seed_t, t, self.ep)
             if st.blossom_t is not None:
@@ -683,19 +683,21 @@ class Renderer:
         for pr in st.props:
             if pr["id"] == "lantern" and night:
                 x, y = self.prop_pos(st, pr, t)
-                glow(c, x, y - 46, 260, "#ffc861", 0.5)
+                glow(c, x, y - 46, 260, "#ffc861", 0.3 if sc.interior else 0.5)
         if st.fireflies:
             fxlib.draw_fireflies(c, t)
         if st.lanterns_t is not None:
             fxlib.draw_sky_lanterns(c, t - st.lanterns_t)
         st.particles.draw(c, t)
         c.restore()
-        if st.rain:
+        if st.rain and not st.scene.interior:      # indoors we only hear the storm
             fxlib.draw_rain(c, t, heavy=st.weather == "storm")
         for lt in st.lightning:
             if 0 <= t - lt < 0.5:
                 u = (t - lt) / 0.5
                 a = (1 - u) * (0.75 if u > 0.15 or int(t * 30) % 2 else 0.3)
+                if st.scene.interior:
+                    a *= 0.45
                 c.drawPaint(fill("#e8f0ff", alpha=a))
 
     def prop_pos(self, st, pr, t):
