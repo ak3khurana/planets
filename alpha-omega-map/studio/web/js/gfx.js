@@ -278,6 +278,44 @@ const DRAW = {
     }
     g.restore();
   },
+  // sing-along lyrics: lines = [[[syllable, t0, t1], ...], ...] (seconds from it.t); "-" joins a syllable to the next
+  lyrics(g, u, it) {
+    const dur = it.dur ?? 30, a = env(u, dur, 0.3, 0.6);
+    if (a <= 0) return;
+    const lines = it.lines;
+    // a line comes in 0.7 s before its first syllable, but never before the last syllable of the line before it
+    const start = lines.map((l, i) => i === 0 ? l[0][1] - 0.7 : Math.max(lines[i - 1][lines[i - 1].length - 1][1] + 0.12, l[0][1] - 0.7));
+    let li = -1;
+    for (let i = 0; i < lines.length; i++) if (u >= start[i]) li = i;
+    if (li < 0) return;
+    const line = lines[li];
+    const tIn = start[li], tOut = li + 1 < lines.length ? start[li + 1] : dur;
+    const la = clamp((u - tIn) / 0.25, 0, 1) * clamp((tOut - u) / 0.2, 0, 1);
+    g.save(); g.globalAlpha = a * la;
+    g.font = '64px Luckiest'; g.textBaseline = 'alphabetic';
+    // build words from syllables
+    const parts = line.map(([s, t0, t1]) => ({ s: s.replace(/-$/, ''), join: s.endsWith('-'), t0, t1 }));
+    let total = 0;
+    const widths = parts.map((q, i) => { const w = g.measureText(q.s + (q.join || i === parts.length - 1 ? '' : ' ')).width; total += w; return w; });
+    const y = it.y ?? 1000;
+    let x = W / 2 - total / 2;
+    // pill behind
+    g.fillStyle = 'rgba(29,27,58,0.72)'; rrect(g, x - 40, y - 74, total + 80, 100, 50); g.fill();
+    let ballX = null, ballY = 0;
+    parts.forEach((q, i) => {
+      const sung = u >= q.t0;
+      g.lineWidth = 9; g.strokeStyle = '#120f28'; g.strokeText(q.s, x, y);
+      g.fillStyle = sung ? C.lgold : C.parch; g.fillText(q.s, x, y);
+      const sw = g.measureText(q.s).width;
+      if (u >= q.t0 - 0.05 && u < q.t1 + 0.05) { const k = clamp((u - q.t0) / Math.max(0.1, q.t1 - q.t0), 0, 1); ballX = x + sw / 2; ballY = y - 84 - Math.sin(Math.PI * Math.min(1, k * 1.6)) * 22; }
+      x += widths[i];
+    });
+    if (ballX !== null) {
+      g.fillStyle = C.scarlet; g.beginPath(); g.arc(ballX, ballY, 13, 0, 7); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.arc(ballX - 4, ballY - 4, 4, 0, 7); g.fill();
+    }
+    g.restore();
+  },
   // big centered title (location cards, segment titles)
   title(g, u, it) {
     const dur = it.dur ?? 3, a = env(u, dur, 0.3, 0.5);

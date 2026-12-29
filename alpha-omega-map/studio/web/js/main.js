@@ -8,10 +8,13 @@ import { Scene } from './timeline.js';
 import { ROOM } from './sets/livingroom.js';
 import { Gfx, loadFonts } from './gfx.js';
 import { buildDeep } from './sets/deep.js';
+import { buildTitles, buildPassage } from './sets/mapworld.js';
 
 const SETS = {
   livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
   deep: (stage) => ({ set: buildDeep(stage), bounds: null }),
+  titles: (stage) => ({ set: buildTitles(stage), bounds: null }),
+  passage: (stage) => ({ set: buildPassage(stage), bounds: null }),
 };
 
 const params = new URLSearchParams(location.search);

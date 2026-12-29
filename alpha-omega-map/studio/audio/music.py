@@ -315,9 +315,49 @@ def divide():
     return bpm, [(CELESTA, 0, hi, {"vol": 90, "pan": 90}), (HARP, 1, lo, {"vol": 100, "pan": 40}), (STRINGS, 2, st, {"vol": 95})], 24
 
 
+def _theme_notes():
+    """Melody, chords and bass of the series theme from its MIDI (beats at 140 bpm)."""
+    m = mido.MidiFile(os.path.join(os.path.dirname(os.path.dirname(HERE)), "production", "series", "music", "theme_open_the_map.midi"))
+    out = []
+    for tr in m.tracks[1:4]:
+        t, on, notes = 0, {}, []
+        for msg in tr:
+            t += msg.time
+            if msg.type == "note_on" and msg.velocity > 0:
+                on[msg.note] = t
+            elif msg.type in ("note_off", "note_on") and msg.note in on:
+                t0 = on.pop(msg.note)
+                notes.append((t0 / m.ticks_per_beat, (t - t0) / m.ticks_per_beat, msg.note))
+        out.append(sorted(notes))
+    return out
+
+
+def theme():
+    # the main-title theme, fully orchestrated: trumpet and flute sing the tune, strings and choir carry the chords,
+    # a driving bass and drums, a cymbal swell in and a big ending
+    mel, chords, bass = _theme_notes()
+    end = max(b + d for b, d, n in mel)
+    tune = [(b, d * 0.95, n, 104) for b, d, n in mel]
+    flute = [(b, d * 0.95, n + 12, 82) for b, d, n in mel]
+    st = [(b, d, n, 78) for b, d, n in chords]
+    choir = [(b, d, n, 62) for b, d, n in chords if b >= 20]
+    bs = [(b, min(d, 0.9), n - 12, 100) for b, d, n in bass]
+    dr = []
+    for b in range(4, int(end)):
+        dr.append((b, 0.2, 36 if b % 2 == 0 else 38, 96 if b % 2 == 0 else 84))
+        dr += [(b, 0.1, 42, 58), (b + 0.5, 0.1, 42, 50)]
+    perc = [(0, 4, 49, 70), (4, 2, 49, 115), (20, 2, 49, 110), (end - 1, 4, 49, 120), (end - 1, 0.5, 36, 127)]
+    timp = [(2.75 + k * 0.125, 0.1, p("A1"), 50 + k * 7) for k in range(10)] + [(end - 1, 2, p("D2"), 120)]
+    hits = seq("r:4 D4+A4+D5:1", vel=110) + [(end - 1, 4, n, 118) for n in (p("D3"), p("A3"), p("D4"), p("F#4"), p("A4"), p("D5"))]
+    gl = [(b, 0.5, n + 24, 50) for b, d, n in mel if b >= 20]
+    return 140, [(TRUMPET, 0, tune, {"vol": 112}), (FLUTE, 1, flute, {"vol": 80, "rev": 70}), (STRINGS, 2, st, {"vol": 100}),
+                 (CHOIR, 3, choir, {"vol": 85, "rev": 100}), (ACBASS, 4, bs, {"vol": 105}), (0, 9, dr + perc, {"vol": 100}),
+                 (TIMP, 5, timp, {"vol": 110}), (BRASS, 6, hits, {"vol": 115}), (GLOCK, 7, gl, {"vol": 75})], end + 3
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
-        "spirit": spirit, "light": light, "divide": divide}
+        "spirit": spirit, "light": light, "divide": divide, "theme": theme}
 
 if __name__ == "__main__":
     import sys
