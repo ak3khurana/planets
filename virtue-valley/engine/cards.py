@@ -485,7 +485,7 @@ def logo(c, cx, cy, s, t, t_in=0.0, tagline=True, alpha=1.0):
         u = t - t_in - 1.4
         if u > 0:
             a = clamp(u / 0.5, 0, 1) * alpha
-            draw_text(c, "Little Hearts, Big Values", 0, 250, font("fredoka", 58, 600), "#ffffff", "center",
+            draw_text(c, series.cfg()["title"], 0, 250, font("fredoka", 58, 600), "#ffffff", "center",
                       outline_color="#3a1f4d", outline_w=9, alpha=a, shadow=(0, 6, "#1a1028", 0.3, 3))
     c.restore()
 
@@ -976,7 +976,7 @@ def outro_card(r, c, plan, t, rel, state):
             draw_text(c, nt, 960, 570, font("title", 84), "#ffffff", "center", outline_color="#2a1640", outline_w=10, alpha=a)
         else:
             draw_text(c, "Thank you for watching the whole series!", 960, 520, font("title", 64), "#ffffff", "center", outline_color="#2a1640", outline_w=10, alpha=a)
-        draw_text(c, "Little Hearts, Big Values", 960, 680, font("fredoka", 44, 600), "#ffffff", "center", alpha=a * 0.9)
+        draw_text(c, series.cfg()["title"], 960, 680, font("fredoka", 44, 600), "#ffffff", "center", alpha=a * 0.9)
 
 
 # ------------------------------------------------------------------ LIKE & SUBSCRIBE

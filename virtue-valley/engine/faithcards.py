@@ -402,7 +402,22 @@ def _diagram_seeds(c, plan, t, steps, col, r):
     if R > 1:
         glow(c, cx, cy, R * 1.5, col, 0.35)
         c.drawCircle(cx, cy, R, fill(shader=rad(cx - R * 0.3, cy - R * 0.3, R * 1.3, [mix(col, "#ffffff", 0.45), col, shade(col, -0.3)])))
-        c.drawCircle(cx, cy, R * 0.84, fill(shader=rad(cx, cy, R * 0.84, ["#fffdf3", mix(col, "#fff6dc", 0.75)])))
+        c.drawCircle(cx, cy, R * 0.84, fill(shader=rad(cx, cy, R * 0.84, ["#fffdf3", mix(col, "#fff6dc", 0.62)])))
+        # juicy cross-section: segment lines, a star-shaped core and little juice cells
+        for j in range(10):
+            a_ = math.pi * 2 * j / 10 + 0.3
+            c.drawLine(cx + math.cos(a_) * R * 0.3, cy + math.sin(a_) * R * 0.3,
+                       cx + math.cos(a_) * R * 0.8, cy + math.sin(a_) * R * 0.8, stroke(mix(col, "#ffffff", 0.35), 5, 0.45))
+        rnd = random.Random(3)
+        for j in range(46):
+            a_, d_ = rnd.uniform(0, math.pi * 2), rnd.uniform(0.34, 0.78)
+            c.drawOval(skia.Rect.MakeXYWH(cx + math.cos(a_) * R * d_ - 7, cy + math.sin(a_) * R * d_ - 4, 14, 8),
+                       fill(mix(col, "#ffffff", 0.5), alpha=0.35))
+        core = [(cx + math.cos(math.pi * 2 * j / 10 - math.pi / 2) * R * (0.5 if j % 2 == 0 else 0.28),
+                 cy + math.sin(math.pi * 2 * j / 10 - math.pi / 2) * R * (0.5 if j % 2 == 0 else 0.28)) for j in range(10)]
+        c.drawPath(smooth_closed(core, 0.25), fill(mix(col, "#fff6dc", 0.4), alpha=0.75))
+        c.drawPath(smooth_closed(core, 0.25), stroke(mix(col, "#ffffff", 0.2), 4, 0.6))
+        c.drawCircle(cx - R * 0.42, cy - R * 0.5, R * 0.1, fill("#ffffff", alpha=0.55))
         c.drawCircle(cx, cy, R, stroke(shade(col, -0.45), 8))
         c.drawPath(smooth_open([(cx, cy - R), (cx - 10, cy - R - 50), (cx + 50, cy - R - 70)]), stroke("#4f9a3a", 10))
         c.drawPath(smooth_closed([(cx + 10, cy - R - 40), (cx + 80, cy - R - 90), (cx + 60, cy - R - 20)]), fill("#5cbf4a"))

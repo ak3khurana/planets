@@ -55,13 +55,19 @@ def main():
     import render
     from PIL import Image, ImageDraw
     times = [resolve(plan, w) for w in a.when]
-    frames = []
-    for t in times:
-        seg = next(s for s in plan.segments if s.start <= t < s.end)
+    # one pass per segment for all of its requested times (a segment is always simulated from its start)
+    got = {}
+    for seg in plan.segments:
+        ts = [t for t in times if seg.start <= t < seg.end]
+        if not ts:
+            continue
         r = render.Renderer(plan, plan.number)
         r.next_title = "Next Title"
-        imgs = r.render_segment(seg, None, preview_times=[t])
-        frames.append((t, seg.type, imgs[0][1]))
+        imgs = r.render_segment(seg, None, preview_times=ts)
+        fr = {round(t * render.FPS): img for t, img in imgs}
+        for t in ts:
+            got[t] = (seg.type, fr[round(t * render.FPS)])
+    frames = [(t, got[t][0], got[t][1]) for t in times]
     base, _ = os.path.splitext(a.out)
     tiles = []
     for i, (t, typ, img) in enumerate(frames):

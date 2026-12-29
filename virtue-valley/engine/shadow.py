@@ -18,6 +18,8 @@ SX0, SX1, SY0, SY1 = 330, 1590, 64, 700
 GY = 646                     # puppet ground line on the screen
 INK = "#120a07"
 SPEED = {"walk": 0.2, "run": 0.42, "slow": 0.1}
+PSCALE = 1.25                # every puppet is drawn this much bigger than its design size
+LIN = skia.SamplingOptions(skia.FilterMode.kLinear)
 
 MOODS = {   # centre, middle, edge of the lit cloth; puppet ink
     "day": ("#fff6dc", "#ffd98e", "#c4813a", INK),
@@ -29,6 +31,11 @@ MOODS = {   # centre, middle, edge of the lit cloth; puppet ink
 PEOPLE = {"man", "woman", "boy", "girl", "elder", "king", "soldier", "shepherd", "priest", "jesus", "lame"}
 ANIMALS = {"sheep", "lamb", "donkey", "lion", "dove", "camel", "elephant", "giraffe"}
 ONE_SHOT = {"jump": 0.8, "bow": 1.4, "wave": 1.8, "shake": 1.0, "fall": 0.55}
+
+
+def _rgb(hx):
+    hx = hx.lstrip("#")
+    return int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16)
 
 
 def sx(x):
@@ -152,9 +159,9 @@ def draw_person(c, kind, t, q, col, eye_col, seed=0):
     if small:
         c.scale(0.72, 0.72)
     if q["lying"]:
-        c.translate(-10, -14)
+        c.translate(0, -34)
         c.rotate(-90)
-        c.translate(0, -60)
+        c.translate(0, 85)
     elif q["rot"]:
         c.rotate(q["rot"])
     c.translate(q["jit"] * math.sin(t * 57), -q["hop"])
@@ -224,11 +231,6 @@ def draw_person(c, kind, t, q, col, eye_col, seed=0):
         c.drawPath(smooth_closed([(-20, -16), (-4, -34), (14, -30), (-10, -22)], 0.4), fill(col))   # crest
     if kind == "priest":
         c.drawPath(smooth_closed([(-14, -10), (-10, -36), (0, -42), (10, -36), (14, -10)], 0.4), fill(col))
-    if q["sleep"]:
-        f = font("title", 22)
-        for k in range(3):
-            u = (t * 0.6 + k / 3) % 1
-            draw_text(c, "z", 20 + 14 * k + 8 * u, -30 - 40 * u, f, eye_col, "center", alpha=0.8 * (1 - u))
     c.restore()
     # front arm (+ props)
     hx, hy = _limb(c, 6, sh_y + 6, q["af"], 26, 25, 16, 8.5, col)
@@ -325,7 +327,7 @@ def draw_animal(c, kind, t, p, col, eye_col):
         legs((-40, -22, 22, 40), -60, 58, 16)
         c.drawOval(skia.Rect.MakeLTRB(-64, -132 + dy, 52, -50 + dy), fill(col))
         c.drawOval(skia.Rect.MakeLTRB(30, -140 + dy, 86, -86 + dy), fill(col))
-        c.drawOval(skia.Rect.MakeLTRB(22, -134 + dy, 54, -88 + dy), fill(shade(col, 0.08)))
+        c.drawPath(smooth_open([(30, -128 + dy), (20, -110 + dy), (26, -92 + dy), (44, -90 + dy)]), stroke(eye_col, 2.2, 0.4))
         sw = 6 * math.sin(t * 1.6)
         c.drawPath(smooth_open([(80, -104 + dy), (96, -80 + dy), (92 + sw, -50 + dy), (100 + sw, -40 + dy)]), stroke(col, 11))
         c.drawLine(-62, -110 + dy, -72, -80 + dy, stroke(col, 3))
@@ -461,15 +463,59 @@ def draw_object(c, kind, t, p, col, eye_col, state):
 
 
 def boat_rock(state, t, p):
-    amp = 9 if state["storm"] else 2.2
+    amp = 13 if state["storm"] else 2.2
     return amp * math.sin(t * (2.1 if state["storm"] else 0.9) + p.x * 5)
+
+
+def boat_heave(state, t, p):
+    amp = 16 if state["storm"] else 4
+    return amp * math.sin(t * (1.6 if state["storm"] else 0.8) + p.x * 3 + 1.1)
+
+
+_CLOUDS = {}
+
+
+def cloud_path(k):
+    """A cut-paper storm cloud silhouette (flat-bottomed), cached."""
+    if k in _CLOUDS:
+        return _CLOUDS[k]
+    rnd = random.Random(40 + k)
+    path = skia.Path()
+    w = rnd.uniform(220, 320)
+    n = 5
+    for i in range(n):
+        cx = -w / 2 + w * i / (n - 1)
+        r = rnd.uniform(44, 70) * (1.25 if 0 < i < n - 1 else 0.85)
+        path.addCircle(cx, -r * 0.55 - (18 if i in (1, 2) else 0), r)
+    path.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w / 2 - 30, -40, w / 2 + 30, 6), 20, 20))
+    path = skia.Op(path, skia.Path(), skia.PathOp.kUnion_PathOp) or path
+    base = skia.Path(); base.addRect(skia.Rect.MakeLTRB(-w, -300, w, 6))
+    path = skia.Op(path, base, skia.PathOp.kIntersect_PathOp) or path
+    _CLOUDS[k] = path
+    return path
 
 
 # ====================================================================== backdrops
 _BD_CACHE = {}
 
 
-def _hills(c, y, amp, seed, alpha, col="#000000"):
+class _Layer:
+    """Draw opaque black shapes that land on the screen at one alpha (no darker overlaps)."""
+
+    def __init__(self, c, alpha):
+        self.c, self.alpha = c, alpha
+
+    def __enter__(self):
+        p = skia.Paint()
+        p.setAlphaf(self.alpha)
+        self.c.saveLayer(None, p)
+        return self.c
+
+    def __exit__(self, *a):
+        self.c.restore()
+
+
+def _hills(c, y, amp, seed):
     rnd = random.Random(seed)
     pts = [(SX0 - 40, SY1 + 40)]
     x = SX0 - 40
@@ -477,42 +523,45 @@ def _hills(c, y, amp, seed, alpha, col="#000000"):
         pts.append((x, y - amp * (0.5 + 0.5 * math.sin(x / 140 + seed) * math.cos(x / 230 + seed * 2)) - rnd.uniform(0, amp * 0.2)))
         x += 60
     pts.append((SX1 + 40, SY1 + 40))
-    path = skia.Path()
-    path.moveTo(*pts[0])
-    for q in pts[1:]:
-        path.lineTo(*q)
-    path.close()
-    c.drawPath(path, fill(col, alpha=alpha))
+    c.drawPath(smooth_closed(pts, 0.25), fill("#000000"))
 
 
-def _ground(c, alpha=0.95):
+def _ground(c):
     path = skia.Path()
     path.moveTo(SX0 - 40, GY + 4)
     for k in range(0, 31):
         x = SX0 - 40 + k * 46
         path.lineTo(x, GY + 2 + 3 * math.sin(k * 1.7))
     path.lineTo(SX1 + 40, SY1 + 40); path.lineTo(SX0 - 40, SY1 + 40); path.close()
-    c.drawPath(path, fill("#000000", alpha=alpha))
+    c.drawPath(path, fill("#000000"))
 
 
-def _tree(c, x, y, s, alpha):
-    c.drawRect(skia.Rect.MakeLTRB(x - 6 * s, y - 80 * s, x + 6 * s, y), fill("#000000", alpha=alpha))
-    for (bx, by, r) in ((-30, -100, 34), (0, -124, 42), (30, -100, 34), (0, -90, 34)):
-        c.drawCircle(x + bx * s, y + by * s, r * s, fill("#000000", alpha=alpha))
+def _tree(c, x, y, s):
+    c.drawPath(poly([(x - 9 * s, y), (x - 5 * s, y - 84 * s), (x + 5 * s, y - 84 * s), (x + 9 * s, y)]), fill("#000000"))
+    c.drawLine(x, y - 60 * s, x - 22 * s, y - 92 * s, stroke("#000000", 5 * s))
+    for (bx, by, r) in ((-34, -104, 34), (0, -130, 44), (34, -104, 36), (0, -92, 34), (-16, -124, 30), (20, -122, 30)):
+        c.drawCircle(x + bx * s, y + by * s, r * s, fill("#000000"))
 
 
-def _palm_bd(c, x, y, s, alpha):
-    c.drawPath(smooth_open([(x, y), (x + 10 * s, y - 100 * s), (x + 24 * s, y - 200 * s)]), stroke("#000000", 10 * s, alpha))
+def _palm_bd(c, x, y, s):
+    c.drawPath(smooth_open([(x, y), (x + 10 * s, y - 100 * s), (x + 24 * s, y - 200 * s)]), stroke("#000000", 10 * s))
     for k in range(7):
         ang = -2.6 + k * 0.72
         tx, ty = x + 24 * s, y - 200 * s
         c.drawPath(smooth_open([(tx, ty), (tx + math.cos(ang) * 50 * s, ty + math.sin(ang) * 26 * s - 8 * s),
-                                (tx + math.cos(ang) * 92 * s, ty + math.sin(ang) * 42 * s + 24 * s)]), stroke("#000000", 7 * s, alpha))
+                                (tx + math.cos(ang) * 92 * s, ty + math.sin(ang) * 42 * s + 24 * s)]), stroke("#000000", 7 * s))
 
 
-def _flat_house(c, x, y, w, h, alpha, door=True):
-    c.drawRect(skia.Rect.MakeLTRB(x - w / 2, y - h, x + w / 2, y), fill("#000000", alpha=alpha))
-    c.drawRect(skia.Rect.MakeLTRB(x - w / 2 - 6, y - h - 8, x + w / 2 + 6, y - h + 2), fill("#000000", alpha=alpha))
+def _flat_house(c, x, y, w, h, door=True):
+    c.drawRect(skia.Rect.MakeLTRB(x - w / 2, y - h, x + w / 2, y), fill("#000000"))
+    c.drawRect(skia.Rect.MakeLTRB(x - w / 2 - 6, y - h - 8, x + w / 2 + 6, y - h + 2), fill("#000000"))
+    c.drawRect(skia.Rect.MakeLTRB(x - w / 2 + 4, y - h - 22, x - w / 2 + 16, y - h - 6), fill("#000000"))   # roof parapet post
+
+
+def _windows(c, x, y, w, h, col="#000000"):
+    """Cut little lit windows out of a house (draw with kClear)."""
+    p = skia.Paint(); p.setBlendMode(skia.BlendMode.kClear)
+    c.drawRect(skia.Rect.MakeLTRB(x - 12, y - h * 0.62, x + 12, y - h * 0.62 + 18), p)
 
 
 def backdrop_image(name):
@@ -522,97 +571,128 @@ def backdrop_image(name):
     c = surf.getCanvas()
     c.clear(skia.ColorTRANSPARENT)
     seed = zlib.crc32(name.encode()) % 97
+    clear = skia.Paint(); clear.setBlendMode(skia.BlendMode.kClear)
     if name in ("road", "pasture", "field", "garden", "village", "desert", "city", "mountain", "sea"):
-        if name == "mountain":
-            c.drawPath(poly([(SX0 - 40, SY1), (520, 260), (700, 380), (900, 170), (1180, 420), (1380, 300), (SX1 + 40, SY1)]),
-                       fill("#000000", alpha=0.16))
-            c.drawPath(poly([(SX0 - 40, SY1), (600, 420), (820, 330), (1060, 470), (1300, 400), (SX1 + 40, SY1)]),
-                       fill("#000000", alpha=0.3))
-        elif name == "desert":
-            for k, (y, a) in enumerate(((520, 0.14), (580, 0.26))):
+        # far haze
+        with _Layer(c, 0.16):
+            if name == "mountain":
+                c.drawPath(poly([(SX0 - 40, SY1), (520, 260), (700, 380), (900, 170), (1180, 420), (1380, 300), (SX1 + 40, SY1)]),
+                           fill("#000000"))
+            elif name == "desert":
                 path = skia.Path(); path.moveTo(SX0 - 40, SY1)
                 for i in range(0, 15):
-                    x = SX0 - 40 + i * 100
-                    path.lineTo(x, y - 40 * math.sin(i * 0.9 + k * 2) ** 2)
+                    path.lineTo(SX0 - 40 + i * 100, 520 - 40 * math.sin(i * 0.9) ** 2)
                 path.lineTo(SX1 + 40, SY1); path.close()
-                c.drawPath(path, fill("#000000", alpha=a))
-            _palm_bd(c, 1440, GY, 0.9, 0.9)
-        elif name == "sea":
-            _hills(c, 520, 40, seed, 0.18)
-        else:
-            _hills(c, 520, 70, seed, 0.14)
-            _hills(c, 580, 50, seed + 5, 0.26)
-        if name == "city":
-            for k in range(9):
-                x = 430 + k * 125
-                h = 70 + (k * 37) % 60
-                c.drawRect(skia.Rect.MakeLTRB(x - 50, 560 - h, x + 50, 600), fill("#000000", alpha=0.42))
-                if k % 3 == 1:
-                    c.drawOval(skia.Rect.MakeLTRB(x - 34, 560 - h - 40, x + 34, 560 - h + 20), fill("#000000", alpha=0.42))
-            c.drawRect(skia.Rect.MakeLTRB(SX0 - 40, 560, SX1 + 40, 610), fill("#000000", alpha=0.5))
-            for k in range(26):
-                c.drawRect(skia.Rect.MakeLTRB(SX0 - 30 + k * 50, 548, SX0 - 10 + k * 50, 562), fill("#000000", alpha=0.5))
-        if name == "village":
-            for k, (x, w, h) in enumerate(((470, 120, 90), (620, 100, 120), (1300, 130, 100), (1460, 110, 80))):
-                _flat_house(c, x, 610, w, h, 0.42)
-            _palm_bd(c, 760, 610, 0.7, 0.42)
-        if name in ("road", "pasture"):
-            _tree(c, 470, 600, 0.9, 0.4)
-            _tree(c, 1450, 610, 1.1, 0.4)
-        if name == "garden":
-            for k, x in enumerate((420, 620, 1300, 1500)):
-                _tree(c, x, 640, 1.2 + 0.2 * (k % 2), 0.55)
-        if name == "field":
-            for k in range(70):
-                x = SX0 + k * 19
-                h = 60 + 18 * math.sin(k * 1.3)
-                c.drawLine(x, GY + 4, x + 4, GY - h, stroke("#000000", 3, 0.7))
-                c.drawOval(skia.Rect.MakeLTRB(x, GY - h - 16, x + 8, GY - h + 4), fill("#000000", alpha=0.7))
-        if name != "sea":
-            _ground(c)
-        if name == "road":
-            for x in (520, 1380):
-                c.drawPath(smooth_closed([(x - 40, GY + 4), (x - 30, GY - 22), (x + 6, GY - 30), (x + 36, GY - 14), (x + 40, GY + 4)], 0.4),
-                           fill("#000000", alpha=0.95))
-        if name == "pasture":
-            for k in range(40):
-                x = SX0 + k * 32 + 8 * math.sin(k)
-                c.drawPath(poly([(x - 8, GY + 4), (x, GY - 16 - 6 * (k % 3)), (x + 8, GY + 4)]), fill("#000000", alpha=0.95))
+                c.drawPath(path, fill("#000000"))
+            else:
+                _hills(c, 520 if name != "sea" else 528, 70 if name != "sea" else 40, seed)
+        # middle distance
+        with _Layer(c, 0.3):
+            if name == "mountain":
+                c.drawPath(poly([(SX0 - 40, SY1), (600, 420), (820, 330), (1060, 470), (1300, 400), (SX1 + 40, SY1)]),
+                           fill("#000000"))
+            elif name == "desert":
+                path = skia.Path(); path.moveTo(SX0 - 40, SY1)
+                for i in range(0, 15):
+                    path.lineTo(SX0 - 40 + i * 100, 580 - 40 * math.sin(i * 0.9 + 2) ** 2)
+                path.lineTo(SX1 + 40, SY1); path.close()
+                c.drawPath(path, fill("#000000"))
+            elif name != "sea":
+                _hills(c, 580, 50, seed + 5)
+        # scenery cut-outs
+        with _Layer(c, 0.5):
+            if name == "city":
+                c.drawRect(skia.Rect.MakeLTRB(SX0 - 40, 560, SX1 + 40, 612), fill("#000000"))
+                for k in range(26):
+                    c.drawRect(skia.Rect.MakeLTRB(SX0 - 30 + k * 50, 546, SX0 - 10 + k * 50, 562), fill("#000000"))
+                for k in range(9):
+                    x = 430 + k * 125
+                    h = 70 + (k * 37) % 60
+                    c.drawRect(skia.Rect.MakeLTRB(x - 46, 560 - h, x + 46, 600), fill("#000000"))
+                    if k % 3 == 1:
+                        c.drawOval(skia.Rect.MakeLTRB(x - 34, 560 - h - 40, x + 34, 560 - h + 20), fill("#000000"))
+                        c.drawLine(x, 560 - h - 40, x, 560 - h - 62, stroke("#000000", 3))
+                    c.drawRect(skia.Rect.MakeLTRB(x - 10, 560 - h + 18, x + 10, 560 - h + 36), clear)
+            if name == "village":
+                for k, (x, w, h) in enumerate(((470, 120, 90), (620, 100, 120), (1300, 130, 100), (1460, 110, 80))):
+                    _flat_house(c, x, 612, w, h)
+                    _windows(c, x, 612, w, h)
+                _palm_bd(c, 760, 612, 0.7)
+            if name in ("road", "pasture"):
+                _tree(c, 470, 604, 0.9)
+                _tree(c, 1450, 612, 1.1)
+            if name == "garden":
+                for k, x in enumerate((420, 620, 1300, 1500)):
+                    _tree(c, x, 644, 1.2 + 0.2 * (k % 2))
+            if name == "desert":
+                _palm_bd(c, 1440, GY, 0.9)
+        # the stage floor and anything on it
+        with _Layer(c, 0.96):
+            if name == "field":
+                for k in range(70):
+                    x = SX0 + k * 19
+                    h = 60 + 18 * math.sin(k * 1.3)
+                    c.drawLine(x, GY + 4, x + 4, GY - h, stroke("#000000", 3))
+                    c.drawOval(skia.Rect.MakeLTRB(x, GY - h - 16, x + 8, GY - h + 4), fill("#000000"))
+            if name != "sea":
+                _ground(c)
+            if name == "road":
+                for x in (520, 1380):
+                    c.drawPath(smooth_closed([(x - 40, GY + 4), (x - 30, GY - 22), (x + 6, GY - 30), (x + 36, GY - 14), (x + 40, GY + 4)], 0.4),
+                               fill("#000000"))
+            if name == "pasture":
+                for k in range(40):
+                    x = SX0 + k * 32 + 8 * math.sin(k)
+                    c.drawPath(poly([(x - 8, GY + 4), (x, GY - 16 - 6 * (k % 3)), (x + 8, GY + 4)]), fill("#000000"))
     elif name == "palace_hall":
-        c.drawRect(skia.Rect.MakeLTRB(SX0 - 40, SY0 - 40, SX1 + 40, SY0 + 60), fill("#000000", alpha=0.85))
-        for k in range(6):
-            x = SX0 + 110 + k * 210
-            c.drawOval(skia.Rect.MakeLTRB(x - 100, SY0 + 10, x + 100, SY0 + 170), fill("#000000", alpha=0.85))
-        for x in (SX0 + 30, SX1 - 30):
-            c.drawRect(skia.Rect.MakeLTRB(x - 36, SY0, x + 36, SY1), fill("#000000", alpha=0.9))
-            c.drawRect(skia.Rect.MakeLTRB(x - 50, SY0 + 60, x + 50, SY0 + 84), fill("#000000", alpha=0.9))
-        for x in (720, 1200):
-            c.drawLine(x, SY0 + 60, x, 250, stroke("#000000", 2, 0.8))
-            c.drawPath(poly([(x - 24, 250), (x + 24, 250), (x + 12, 290), (x - 12, 290)]), fill("#000000", alpha=0.85))
-        c.drawRect(skia.Rect.MakeLTRB(SX0 - 40, GY + 2, SX1 + 40, SY1 + 40), fill("#000000", alpha=0.95))
-        for k in range(16):
-            c.drawLine(SX0 + k * 90, GY + 2, SX0 + k * 90 - 30, SY1, stroke("#ffffff", 1.5, 0.08))
+        # back wall with three tall arched windows letting the lantern light through
+        with _Layer(c, 0.4):
+            c.drawRect(skia.Rect.MakeLTRB(SX0 - 40, SY0 - 40, SX1 + 40, GY + 4), fill("#000000"))
+            for x in (620, 960, 1300):
+                win = skia.Path()
+                win.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(x - 70, 200, x + 70, 540), 70, 70))
+                c.drawPath(win, clear)
+                c.drawLine(x, 200, x, 540, stroke("#000000", 6))
+                c.drawLine(x - 70, 380, x + 70, 380, stroke("#000000", 6))
+        with _Layer(c, 0.9):
+            # pillars, swagged drapes, hanging lamps, floor
+            for x in (SX0 + 30, SX1 - 30, 790, 1130):
+                w_ = 36 if x in (SX0 + 30, SX1 - 30) else 22
+                c.drawRect(skia.Rect.MakeLTRB(x - w_, SY0, x + w_, GY), fill("#000000"))
+                c.drawRect(skia.Rect.MakeLTRB(x - w_ - 14, SY0 + 70, x + w_ + 14, SY0 + 92), fill("#000000"))
+                c.drawRect(skia.Rect.MakeLTRB(x - w_ - 14, GY - 26, x + w_ + 14, GY), fill("#000000"))
+            c.drawRect(skia.Rect.MakeLTRB(SX0 - 40, SY0 - 40, SX1 + 40, SY0 + 40), fill("#000000"))
+            xs = [SX0, 790, 1130, SX1]
+            for x0, x1 in zip(xs, xs[1:]):
+                sw = skia.Path()
+                sw.moveTo(x0, SY0 + 30); sw.quadTo((x0 + x1) / 2, SY0 + 190, x1, SY0 + 30); sw.close()
+                c.drawPath(sw, fill("#000000"))
+            for x in (620, 1300):
+                c.drawLine(x, SY0 + 40, x, 200, stroke("#000000", 2))
+                c.drawPath(poly([(x - 24, 200), (x + 24, 200), (x + 12, 240), (x - 12, 240)]), fill("#000000"))
+            c.drawRect(skia.Rect.MakeLTRB(SX0 - 40, GY + 2, SX1 + 40, SY1 + 40), fill("#000000"))
     elif name == "cave":
-        _ground(c)
-        arch = skia.Path()
-        arch.addRect(skia.Rect.MakeLTRB(SX0 - 40, SY0 - 40, SX1 + 40, SY1 + 40))
-        inner = smooth_closed([(SX0 + 60, GY + 10), (SX0 + 120, 330), (520, 190), (820, 130), (1120, 150), (1400, 230),
-                               (SX1 - 80, 380), (SX1 - 50, GY + 10)], 0.4)
-        arch.addPath(inner)
-        arch.setFillType(skia.PathFillType.kEvenOdd)
-        c.drawPath(arch, fill("#000000", alpha=0.9))
-        rnd = random.Random(seed)
-        for k in range(12):
-            x = rnd.uniform(SX0 + 140, SX1 - 140)
-            c.drawPath(poly([(x - 14, 150 + rnd.uniform(0, 40)), (x, 210 + rnd.uniform(0, 60)), (x + 14, 150 + rnd.uniform(0, 40))]),
-                       fill("#000000", alpha=0.6))
+        with _Layer(c, 0.92):
+            _ground(c)
+            arch = skia.Path()
+            arch.addRect(skia.Rect.MakeLTRB(SX0 - 40, SY0 - 40, SX1 + 40, SY1 + 40))
+            inner = smooth_closed([(SX0 + 60, GY + 10), (SX0 + 120, 330), (520, 190), (820, 130), (1120, 150), (1400, 230),
+                                   (SX1 - 80, 380), (SX1 - 50, GY + 10)], 0.4)
+            arch.addPath(inner)
+            arch.setFillType(skia.PathFillType.kEvenOdd)
+            c.drawPath(arch, fill("#000000"))
+            rnd = random.Random(seed)
+            for k in range(12):
+                x = rnd.uniform(SX0 + 140, SX1 - 140)
+                c.drawPath(poly([(x - 14, 150 + rnd.uniform(0, 40)), (x, 210 + rnd.uniform(0, 60)), (x + 14, 150 + rnd.uniform(0, 40))]),
+                           fill("#000000"))
     img = surf.makeImageSnapshot()
     _BD_CACHE[name] = img
     return img
 
 
 def draw_waves(c, t, storm, col):
-    amp = 16 if storm else 6
+    amp = 30 if storm else 6
     for k in range(3):
         y0 = 572 + k * 34
         path = skia.Path(); path.moveTo(SX0 - 40, SY1 + 40)
@@ -659,11 +739,11 @@ def chrome_back(cols_key=None):
     return _CHROME["back"]
 
 
-def draw_frame_and_curtains(c, open_u, t):
+def draw_frame_and_curtains(c, open_u, t, cache=True):
     """Wooden proscenium, valance and curtains. open_u: 0 closed .. 1 open."""
-    key = "front" if open_u >= 0.999 else None
+    key = "front" if open_u >= 0.999 and cache else None
     if key and key in _CHROME:
-        c.drawImage(_CHROME[key], 0, 0)
+        c.drawImage(_CHROME[key], 0, 0, LIN)
         return
     surf = skia.Surface(W, H) if key else None
     cc = surf.getCanvas() if key else c
@@ -679,10 +759,9 @@ def draw_frame_and_curtains(c, open_u, t):
     for (x, y) in ((SX0 - 23, SY0 - 18), (SX1 + 23, SY0 - 18)):
         cc.drawCircle(x, y, 12, fill("#e8b84a")); cc.drawCircle(x, y, 12, stroke("#6a4410", 3))
     # curtains
-    lw = lerp(960 - 120, 210, open_u)          # visible width of each curtain inside the arch
-    _curtain(cc, 120, 120 + max(150, lw + 240 * open_u * 0 + (SX0 - 120) * open_u + (1 - open_u) * (840 - 120 + 120)), -1, open_u)
-    rx0 = W - (120 + max(150, (SX0 - 120) * open_u + (1 - open_u) * 840))
-    _curtain(cc, rx0, W - 120, 1, open_u)
+    cw = lerp(960 - 120, SX0 + 34 - 120, open_u)       # width of each curtain (meet in the middle when closed)
+    _curtain(cc, 120, 120 + cw, -1, open_u)
+    _curtain(cc, W - 120 - cw, W - 120, 1, open_u)
     # tie-back ropes when open
     if open_u > 0.6:
         a = (open_u - 0.6) / 0.4
@@ -711,7 +790,7 @@ def draw_frame_and_curtains(c, open_u, t):
         cc.drawPath(rrect_path(x - 16, SY1 + 30, 32, 16, 6), fill("#2a1808"))
     if key:
         _CHROME[key] = surf.makeImageSnapshot()
-        c.drawImage(_CHROME[key], 0, 0)
+        c.drawImage(_CHROME[key], 0, 0, LIN)
 
 
 def footlights(c, t):
@@ -895,8 +974,8 @@ def draw_screen(c, state, t):
     mood = state["mood"]
     if mood in ("day", "dawn", "sunset"):
         sy = {"day": 200, "dawn": 470, "sunset": 430}[mood]
-        glow(c, 1340, sy, 200, "#ffffff", 0.55)
-        c.drawCircle(1340, sy, 52, fill("#fffdf2", alpha=0.85))
+        glow(c, 1340, sy, 260, "#fff8e0", 0.75)
+        c.drawCircle(1340, sy, 56, fill(shader=rad(1340, sy, 56, ["#ffffff", "#fffbe8", mix(centre, "#ffffff", 0.5)])))
     elif mood == "night":
         glow(c, 1360, 190, 160, "#ffffff", 0.35)
         moon = skia.Path(); moon.addCircle(1360, 190, 46)
@@ -909,14 +988,19 @@ def draw_screen(c, state, t):
             tw = 0.5 + 0.5 * math.sin(t * 2 + k)
             c.drawCircle(x, y, 1.6 + rnd.random() * 1.4, fill("#ffffff", alpha=0.35 + 0.5 * tw))
     if mood == "storm" or state["storm"]:
-        for k in range(5):
-            x = (SX0 - 300 + (k * 340 + t * (60 + 20 * k))) % (SX1 - SX0 + 600) + SX0 - 300
-            y = 110 + (k % 3) * 50
-            for (bx, by, r) in ((0, 0, 60), (60, -20, 70), (130, 0, 60), (60, 20, 60)):
-                c.drawCircle(x + bx, y + by, r, fill("#000000", alpha=0.35))
+        sa = 0.92 if state["storm"] else 0.6
+        span = SX1 - SX0 + 700
+        for k in range(6):
+            x = (k * 300 + t * (34 + 12 * k)) % span + SX0 - 350
+            y = 262 + (k % 3) * 40 + 6 * math.sin(t * 0.7 + k)
+            c.save(); c.translate(x, y); c.scale(1.0 + 0.12 * (k % 2), 1.0)
+            c.drawPath(cloud_path(k), fill(ink, alpha=sa * (0.75 if k % 3 == 2 else 1.0)))
+            c.restore()
     c.translate(*shake)
     # backdrop + water
-    c.drawImage(backdrop_image(state["backdrop"]), 0, 0)
+    bp = skia.Paint()
+    bp.setColorFilter(skia.ColorFilters.Blend(skia.Color(*_rgb(mix(ink, edge, 0.32))), skia.BlendMode.kSrcIn))
+    c.drawImage(backdrop_image(state["backdrop"]), 0, 0, LIN, bp)
     if state["backdrop"] == "sea":
         draw_waves(c, t, state["storm"], "#000000")
     # rainbow (light through coloured gels)
@@ -932,18 +1016,27 @@ def draw_screen(c, state, t):
     P = state["puppets"]
     order = sorted(state["order"], key=lambda k: (0 if P[k].kind not in PEOPLE | ANIMALS and P[k].kind not in ("boat", "ark") else
                                                   2 if P[k].kind in ("boat", "ark") else 1, P[k].ymode == "back" and -1 or 0))
+    boats = [b for b in P.values() if b.kind in ("boat", "ark")]
     for k in order:
         p = P[k]
         x = sx(p.x_at(t))
         y = p.base_y()
         rise = ease_out(clamp((t - p.born) / 0.5, 0, 1))
         y += (1 - rise) * 260
-        if p.kind in PEOPLE | ANIMALS and p.ymode == "water":
-            boats = [b for b in P.values() if b.kind in ("boat", "ark")]
-            if boats:
-                b = min(boats, key=lambda b: abs(b.x_at(t) - p.x_at(t)))
-                y -= 20
-                y += math.sin(boat_rock(state, t, b) * 0.05) * 30
+        s = p.scale * PSCALE * (1.15 if p.kind in PEOPLE else 1.0)
+        pivot = None
+        if p.kind in ("boat", "ark"):
+            y += boat_heave(state, t, p)
+        elif p.kind in PEOPLE | ANIMALS and p.ymode == "water" and boats:
+            # crew ride in the nearest boat: kept inside the hull, rocking and heaving with it
+            b = min(boats, key=lambda b: abs(b.x_at(t) - p.x_at(t)))
+            bx, bs = sx(b.x_at(t)), b.scale * PSCALE
+            by = b.base_y() + boat_heave(state, t, b) + (1 - ease_out(clamp((t - b.born) / 0.5, 0, 1))) * 260
+            half = (230 if b.kind == "ark" else 150) * bs
+            lim = max(0.0, half - 92 * s) if p.act in ("lie", "sleep") else half * 0.6
+            x = bx + clamp(x - bx, -lim, lim)
+            y = by - 16 * bs + (1 - rise) * 260
+            pivot = (bx, by, boat_rock(state, t, b))
         if p.kind == "dove" and p.ymode == "high":
             y += 8 * math.sin(t * 3)
         # walking odometer
@@ -952,17 +1045,23 @@ def draw_screen(c, state, t):
         if prev is not None:
             p.walk_dist += abs(cur - prev)
         state["px_prev"][k] = cur
-        gl = p.glow if t >= p.glow_t else 1 - p.glow
         gl = clamp((t - p.glow_t) / 0.7, 0, 1) if p.glow else (1 - clamp((t - p.glow_t) / 0.7, 0, 1)) * (p.glow_t > 0)
         holy = 0.55 if p.kind == "jesus" else 0.0
         g = max(gl, holy)
+        c.save()
+        if pivot:
+            c.translate(pivot[0], pivot[1]); c.rotate(pivot[2]); c.translate(-pivot[0], -pivot[1])
         if g > 0.01:
-            r0 = 150 * p.scale * (1.6 if p.kind in ("vine", "ark", "palace") else 1.0)
-            glow(c, x, y - 90 * p.scale, r0 * (1 + 0.04 * math.sin(t * 3)), "#fffbea", 0.9 * g)
-            glow(c, x, y - 90 * p.scale, r0 * 0.55, "#ffffff", 0.7 * g)
+            r0 = 150 * p.scale * PSCALE * (1.6 if p.kind in ("vine", "ark", "palace") else 1.0)
+            glow(c, x, y - 90 * s, r0 * (1 + 0.04 * math.sin(t * 3)), "#fffbea", 0.9 * g)
+            glow(c, x, y - 90 * s, r0 * 0.55, "#ffffff", 0.7 * g)
         c.save()
         c.translate(x, y)
-        s = p.scale * (1.15 if p.kind in PEOPLE else 1.0)
+        if p.kind in PEOPLE | ANIMALS and rise > 0.99:
+            # a puppet on a rod is never perfectly still: tiny sway and bob from the puppeteer's hand
+            ph = (zlib.crc32(k.encode()) % 100) / 16.0
+            c.translate(0, -2.0 * abs(math.sin(t * 1.9 + ph)))
+            c.rotate(1.1 * math.sin(t * 1.3 + ph))
         c.scale(s * p.face, s)
         if p.kind in PEOPLE:
             q = _pose(p, t)
@@ -972,10 +1071,18 @@ def draw_screen(c, state, t):
         else:
             draw_object(c, p.kind, t, p, ink, centre, state)
         c.restore()
+        if p.kind in PEOPLE and p.act == "sleep" and rise > 0.5:
+            hx, hy = x - 85 * s * p.face, y - 40 * s
+            f = font("title", int(30 * s / 1.4))
+            for zk in range(3):
+                u = (t * 0.55 + zk / 3) % 1
+                draw_text(c, "z", hx - p.face * (16 + 18 * zk + 10 * u) * s / 1.4, hy - (30 + 70 * u) * s / 1.4, f, ink,
+                          "center", alpha=0.85 * (1 - u))
+        c.restore()
         # puppet rod
         if p.kind in PEOPLE | ANIMALS and p.ymode != "water" and rise > 0.2:
-            hx = x + 16 * p.face * p.scale
-            c.drawLine(hx, y - 70 * p.scale, hx + 40 * p.face, SY1 + 20, stroke("#000000", 2.4, 0.45))
+            hx = x + 16 * p.face * s
+            c.drawLine(hx, y - 60 * s, hx + 40 * p.face, SY1 + 20, stroke("#000000", 2.4, 0.45))
     # doves in flight, hearts
     for (et, fx, tgt) in state["fx"]:
         u = t - et
@@ -1026,7 +1133,7 @@ def draw_screen(c, state, t):
     c.save()
     c.clipRect(skia.Rect.MakeLTRB(SX0, SY0, SX1, SY1))
     c.drawRect(skia.Rect.MakeLTRB(SX0, SY0, SX1, SY1),
-               fill(shader=rad(960, 380, 900, ["#00000000", "#00000000", "#000000"], [0, 0.62, 1]), alpha=0.5))
+               fill(shader=rad(960, 380, 900, ["#00000000", "#00000000", "#000000"], [0, 0.66, 1]), alpha=0.38))
     c.restore()
 
 
@@ -1043,7 +1150,7 @@ def draw_audience(r, c, plan, state, t):
     for cid, x, facing in adults:
         m, le = mouth_for(plan, cid, t)
         emo = getattr(le.mods, "emotion", None) if le and le.mods is not None else None
-        draw_char(c, cid, x, 1110, 0.9, t, emo or ("loving" if cid == "bo" else "happy"), mouth=m, speaking=le is not None,
+        draw_char(c, cid, x, 1175, 0.9, t, emo or ("loving" if cid == "bo" else "happy"), mouth=m, speaking=le is not None,
                   facing=facing, look=(0.5 * facing, -0.1), phase=0.6 if cid == "bo" else 1.4)
     for i, cid in enumerate(kids):
         m, le = mouth_for(plan, cid, t)
@@ -1057,11 +1164,11 @@ def draw_audience(r, c, plan, state, t):
         if le is not None and le.mods is not None:
             emo = getattr(le.mods, "emotion", None) or emo
         look = (0.0, 0.25) if le is not None else ((960 - x) / 1500, -0.7)
-        draw_char(c, cid, x, 1150, 0.74, t, emo, mouth=m, speaking=le is not None, facing=1 if x < 960 else -1,
+        draw_char(c, cid, x, 1098, 0.74, t, emo, mouth=m, speaking=le is not None, facing=1 if x < 960 else -1,
                   look=look, phase=i * 0.9)
         if cid in state["asleep"]:
             from fxlib import draw_emote
-            draw_emote(c, "zzz", x, 900, (t % 2.0) + 0.2)
+            draw_emote(c, "zzz", x, 840, (t % 2.0) + 0.2)
     # warm, dim theatre light on the audience
     p = skia.Paint()
     p.setColor4f(skia.Color4f(0.82, 0.74, 0.7, 1.0))
@@ -1072,12 +1179,48 @@ def draw_audience(r, c, plan, state, t):
     glow(c, 960, 760, 900, centre, 0.22)
 
 
+def _line_now(plan, t):
+    for le in plan.lines:
+        if le.start <= t < le.end:
+            return le
+    return None
+
+
+def camera(state, plan, t, rel):
+    """Push in on the screen while the story is told; pull back to the audience when a friend
+    speaks, at scene changes (curtain swish) and at the start and end."""
+    from cards import KIDS
+    le = _line_now(plan, t)
+    if le is not None and le.speaker in KIDS:
+        state["kid_t"] = t
+    remain = plan.end - t
+    wide = (rel < 3.6 or remain < 2.6 or t - state.get("kid_t", -9) < 0.9
+            or (state["swish"] is not None and -0.3 <= t - state["swish"] < 1.4))
+    target = 1.0 if wide else 1.27
+    z = state.get("zoom", 1.0)
+    dt = t - state.get("zoom_t", t)
+    z += (target - z) * (1 - math.exp(-dt * 2.4))
+    state["zoom"], state["zoom_t"] = z, t
+    u = clamp((z - 1) / 0.27, 0, 1)
+    people = [sx(p.x_at(t)) for p in state["puppets"].values() if p.kind in PEOPLE | ANIMALS]
+    fx = 960 + (0.22 * (sum(people) / len(people) - 960) if people else 0)
+    half = 960 / max(z, 1e-3)
+    fx = clamp(fx, half, W - half)
+    fy = 384 + 6 * math.sin(t * 0.21)
+    fx, fy = lerp(960, fx, u), lerp(540, fy, u)
+    vh = 540 / max(z, 1e-3)
+    return z, fx, clamp(fy, vh, H - vh)
+
+
 def parable_card(r, c, plan, t, rel, state):
     if not state.get("_shadow"):
         state["_shadow"] = True
         _init(r, plan, state)
     apply_events(state, plan, t)
-    c.drawImage(chrome_back(), 0, 0)
+    z, fx, fy = camera(state, plan, t, rel)
+    c.save()
+    c.translate(960, 540); c.scale(z, z); c.translate(-fx, -fy)
+    c.drawImage(chrome_back(), 0, 0, LIN)
     draw_screen(c, state, t)
     # curtains: closed title card, opening, swish at scene changes, closing at the end
     open_u = ease(clamp((rel - 1.9) / 1.3, 0, 1))
@@ -1086,7 +1229,7 @@ def parable_card(r, c, plan, t, rel, state):
         open_u = min(open_u, 1 - 0.92 * math.sin(math.pi * u))
     remain = plan.end - t
     open_u = min(open_u, ease(clamp((remain - 0.1) / 1.2, 0, 1)))
-    draw_frame_and_curtains(c, open_u, t)
+    draw_frame_and_curtains(c, open_u, t, cache=z < 1.005)
     footlights(c, t)
     if open_u < 0.98 and rel < 4:
         a = clamp(1 - open_u * 1.6, 0, 1) * clamp(rel / 0.4, 0, 1)
@@ -1100,6 +1243,7 @@ def parable_card(r, c, plan, t, rel, state):
                   outline_color="#3a0610", outline_w=6)
         _book_icon(c, 960, 200, a)
     draw_audience(r, c, plan, state, t)
+    c.restore()
 
 
 def _book_icon(c, x, y, a):
