@@ -163,6 +163,29 @@ def synth(name, dur=None):
     if name.startswith("wind"):
         n = int((dur or 10) * SR); t = np.arange(n) / SR
         return bp(noise(n), 200, 1200) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.17 * t))
+    if name == "screech":
+        n = int(0.9 * SR); t = np.arange(n) / SR
+        f = 2200 + 900 * np.sin(np.pi * t / 0.9) - 600 * t
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sign(np.sin(3 * ph))) * (1 + 0.4 * np.sin(2 * np.pi * 38 * t))
+        return bp(x + noise(n) * 0.3, 900, 7000) * np.minimum(1, t / 0.03) * np.minimum(1, (0.9 - t) / 0.2) * 0.5
+    if name == "boing":
+        n = int(0.5 * SR); t = np.arange(n) / SR
+        f = 180 + 260 * np.exp(-t / 0.08) + 40 * np.sin(2 * np.pi * 14 * t) * np.exp(-t / 0.2)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.18) * 0.8
+    if name == "bonk":
+        n = int(0.5 * SR); t = np.arange(n) / SR
+        x = np.sin(2 * np.pi * 320 * t) * np.exp(-t / 0.06) + np.sin(2 * np.pi * 820 * t) * np.exp(-t / 0.03) * 0.5
+        return x + lp(noise(n), 900) * np.exp(-t / 0.02)
+    if name == "slide":
+        n = int(1.4 * SR); t = np.arange(n) / SR
+        return bp(noise(n), 1200, 6000) * np.sin(np.pi * t / 1.4) * 0.5
+    if name == "flap":
+        n = int(0.8 * SR); x = np.zeros(n)
+        for k in range(4):
+            i = int(k * 0.18 * SR); m = int(0.12 * SR)
+            x[i:i + m] += lp(noise(m), 700) * env(m, 0.01, 0.04)
+        return x
     n = int(0.3 * SR)
     return bp(noise(n), 300, 3000) * env(n, 0.001, 0.05)
 

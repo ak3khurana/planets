@@ -30,6 +30,7 @@ export class Scene {
   _end(t) { this.dur = Math.max(this.dur, t); }
 
   place(who, x, z, yaw, o = {}) {
+    if (!this.tracks[who]) return this;
     const t = this.T(o);
     const yw = typeof yaw === 'number' ? yaw * D2R : Math.atan2(yaw[0] - x, yaw[1] - z);
     this.tracks[who].places.push({ t, x, z, yaw: yw, mode: 'cut', y: o.y || 0 });
@@ -38,6 +39,7 @@ export class Scene {
   }
   move(who, x, z, o = {}) {
     const tr = this.tracks[who], t0 = this.T(o);
+    if (!tr) return t0 + (o.dur ?? 1);
     const prev = tr.root(t0);
     const dur = o.dur ?? Math.max(0.6, Math.hypot(x - prev.x, z - prev.z) / (o.mode === 'run' ? 2.2 : tr.quad ? 1.4 : 1.0));
     let yaw = o.yaw !== undefined ? (typeof o.yaw === 'number' ? o.yaw * D2R : Math.atan2(o.yaw[0] - x, o.yaw[1] - z)) : Math.atan2(x - prev.x, z - prev.z);
@@ -50,6 +52,7 @@ export class Scene {
   seatY(who, h) { const m = this.chars[who].meta; const hip = m.bones[0].pos[1]; return h + 0.045 * m.height - hip; }
   turn(who, yaw, o = {}) {
     const tr = this.tracks[who], t0 = this.T(o);
+    if (!tr) return this;
     const p = tr.root(t0);
     const yw = typeof yaw === 'number' ? yaw * D2R : Math.atan2(yaw[0] - p.x, yaw[1] - p.z);
     tr.places.push({ t: t0 + (o.dur ?? 0.5), from: t0, x: p.x, z: p.z, yaw: yw, mode: 'slide', y: p.y });
@@ -122,7 +125,8 @@ export class Scene {
   music(file, o = {}) { this.audio.push({ type: 'music', file, t: this.T(o), gain: o.gain ?? 0.5, fadeIn: o.fadeIn ?? 1, fadeOut: o.fadeOut ?? 1.5, dur: o.dur, offset: o.offset ?? 0 }); return this; }
   // props: hold in a hand, or put somewhere (world pos + Euler degrees)
   prop(name, obj) { this.props[name] = { obj, keys: [] }; return this; }
-  hold(name, who, side = 'R', o = {}) { this.props[name].keys.push({ t: this.T(o), who, side, off: o.off || [0, -0.06, 0.02], rot: o.rot || [0, 0, 0] }); this.props[name].keys.sort((a, b) => a.t - b.t); return this; }
+  hold(name, who, side = 'R', o = {}) {
+    if (!this.chars[who]) return this; this.props[name].keys.push({ t: this.T(o), who, side, off: o.off || [0, -0.06, 0.02], rot: o.rot || [0, 0, 0] }); this.props[name].keys.sort((a, b) => a.t - b.t); return this; }
   put(name, pos, rot = [0, 0, 0], o = {}) { this.props[name].keys.push({ t: this.T(o), pos, rot, dur: o.dur ?? 0, arc: o.arc || 0, hide: o.hide }); this.props[name].keys.sort((a, b) => a.t - b.t); return this; }
   // per-frame custom behaviour (must be a pure function of t)
   every(fn) { this.hooks.push(fn); return this; }

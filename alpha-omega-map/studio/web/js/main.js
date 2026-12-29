@@ -9,12 +9,15 @@ import { ROOM } from './sets/livingroom.js';
 import { Gfx, loadFonts } from './gfx.js';
 import { buildDeep } from './sets/deep.js';
 import { buildTitles, buildPassage } from './sets/mapworld.js';
+import { buildMargins, buildLab } from './sets/margins.js';
 
 const SETS = {
   livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
   deep: (stage) => ({ set: buildDeep(stage), bounds: null }),
   titles: (stage) => ({ set: buildTitles(stage), bounds: null }),
   passage: (stage) => ({ set: buildPassage(stage), bounds: null }),
+  margins: async (stage) => ({ set: await buildMargins(stage), bounds: null }),
+  lab: async (stage) => ({ set: await buildLab(stage), bounds: null }),
 };
 
 const params = new URLSearchParams(location.search);
@@ -78,10 +81,14 @@ window.api = {
   async scene(id) {
     const mod = await import(`./episode/${id}.js`);
     const stage = new Stage(W, H, +(params.get('msaa') || 4));
-    const { set, bounds } = mod.set ? SETS[mod.set](stage) : { set: null, bounds: null };
+    const { set, bounds } = mod.set ? await SETS[mod.set](stage) : { set: null, bounds: null };
     if (set) stage.scene.add(set.root);
     const chars = {};
-    for (const n of mod.cast) { const c = await Character.load(n); stage.scene.add(c.root); chars[n] = c; }
+    for (const n of mod.cast) {
+      let c;
+      try { c = await Character.load(n); } catch (e) { console.warn('missing character', n); continue; }   // creatures still being built are skipped
+      stage.scene.add(c.root); chars[n] = c;
+    }
     const lines = await (await fetch(`assets/episode/${mod.episode || 's01e01'}/lines.json`)).json();
     if (!window.gfx) { await loadFonts(); window.gfx = new Gfx(); }
     const S = new Scene({ stage, set, chars, lines, bounds });

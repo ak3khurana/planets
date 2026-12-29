@@ -15,16 +15,23 @@ async function loadData(name) {
   return cache[name];
 }
 
-function irisTexture(color) {
+// Creature eye options (from face meta, all optional): slit (vertical slit pupil, reptiles), irisSize / pupilSize
+// (degrees of the eyeball, default 46 / 20), sclera (eye-white color, for animal eyes with little or no white).
+// With any of them set, colors are written in true sRGB (the original path keeps the humans' look unchanged).
+function irisTexture(color, opt = {}) {
   const S = 256, cv = document.createElement('canvas');
   cv.width = cv.height = S;
   const g = cv.getContext('2d'), img = g.createImageData(S, S);
-  const c = new THREE.Color(color), light = c.clone().lerp(new THREE.Color('#e8b878'), 0.35);
-  const pupilA = 20, irisA = 46;
+  const creature = !!(opt.slit || opt.sclera || opt.irisSize);
+  let c = new THREE.Color(color), light = c.clone().lerp(new THREE.Color('#e8b878'), 0.35);
+  if (creature) { light = c.clone().lerp(new THREE.Color('#fff2c0'), 0.18).convertLinearToSRGB(); c = c.clone().convertLinearToSRGB(); }
+  const pupilA = opt.pupilSize ?? 20, irisA = opt.irisSize ?? 46;
+  const sc = opt.sclera ? new THREE.Color(opt.sclera).convertLinearToSRGB() : null;
   for (let y = 0; y < S; y++) {
     const ang = (y / S) * 180;
     for (let x = 0; x < S; x++) {
       let r = 250, gg = 248, b = 244;
+      if (sc) { r = sc.r * 255; gg = sc.g * 255; b = sc.b * 255; }
       const streak = 0.85 + 0.15 * Math.sin(x / S * Math.PI * 2 * 23) * Math.sin(x / S * Math.PI * 2 * 7 + 1);
       if (ang < irisA + 1.2) {
         const t = THREE.MathUtils.clamp((ang - pupilA) / (irisA - pupilA), 0, 1);
@@ -32,7 +39,10 @@ function irisTexture(color) {
         let ir = col.r * 255, ig = col.g * 255, ib = col.b * 255;
         const edge = THREE.MathUtils.clamp((irisA + 1.2 - ang) / 1.2, 0, 1); // soft iris edge
         r = r * (1 - edge) + ir * edge; gg = gg * (1 - edge) + ig * edge; b = b * (1 - edge) + ib * edge;
-        const pe = THREE.MathUtils.clamp((pupilA + 1 - ang) / 1.6, 0, 1);
+        // slit pupil: an ellipse, narrow across and tall (x on the canvas is the angle around the view axis)
+        const phi = x / S * Math.PI * 2;
+        const pd = opt.slit ? Math.hypot(Math.cos(phi) * ang / 0.2, Math.sin(phi) * ang) : ang;
+        const pe = THREE.MathUtils.clamp((pupilA + 1 - pd) / 1.6, 0, 1);
         r = r * (1 - pe) + 8 * pe; gg = gg * (1 - pe) + 6 * pe; b = b * (1 - pe) + 6 * pe;
       } else {
         const sh = 1 - Math.min(1, (ang - irisA) / 140) * 0.12; // faint shading toward the back
@@ -90,6 +100,42 @@ function patternTexture(kind, base) {
       for (let k = 0; k < 3; k++) { if (rnd() < 0.5) x += (rnd() - 0.5) * 220; else y += (rnd() - 0.5) * 220; g.lineTo(x, y); }
       g.stroke(); g.fillStyle = 'rgba(255,220,170,0.6)'; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill();
     }
+  } else if (kind === 'scales' || kind === 'feathers') {
+    // creatures: overlapping scallops, lighter in the middle and darker at the rim (kept subtle). Rows are drawn
+    // top to bottom so each row overlaps the one above; spacing divides the tile so it repeats seamlessly.
+    const fe = kind === 'feathers', r = fe ? 32 : 16, dy = fe ? 32 : 16;
+    for (let row = -2; row <= S / dy + 1; row++) for (let col = -1; col <= S / (2 * r) + 1; col++) {
+      const x = col * 2 * r + (row & 1 ? r : 0), y = row * dy, h = fe ? r * 1.5 : r;
+      const gr = g.createRadialGradient(x, y - h * 0.2, 0, x, y, h * 1.02);
+      gr.addColorStop(0.0, fe ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.09)');
+      gr.addColorStop(0.7, 'rgba(255,255,255,0.0)'); gr.addColorStop(1, fe ? 'rgba(0,0,0,0.16)' : 'rgba(0,0,0,0.22)');
+      g.fillStyle = base; g.beginPath(); g.ellipse(x, y, r * 1.02, h, 0, 0, Math.PI); g.fill();
+      g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r * 1.02, h, 0, 0, Math.PI); g.fill();
+      if (fe) { g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h * 0.9); g.stroke(); }
+    }
+  } else if (kind === 'stripes') {
+    // zebra-like: bold, slightly wavy dark bands that taper and fork now and then (base color shows between)
+    let seed = 17; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = '#17161a';
+    const N = 6, P = S / N;
+    for (let i = 0; i < N; i++) {
+      const y0 = i * P, w = P * (0.36 + rnd() * 0.14), ph = rnd() * 6.28, ph2 = rnd() * 6.28;
+      for (const off of [-S, 0, S]) {
+        g.beginPath();
+        for (let x = 0; x <= S; x += 8) g.lineTo(x, off + y0 + 9 * Math.sin(x / S * Math.PI * 2 + ph) + 5 * Math.sin(x / S * Math.PI * 6 + ph2));
+        for (let x = S; x >= 0; x -= 8) g.lineTo(x, off + y0 + w * (0.75 + 0.25 * Math.sin(x / S * Math.PI * 4 + ph2)) + 9 * Math.sin(x / S * Math.PI * 2 + ph));
+        g.fill();
+      }
+    }
+  } else if (kind === 'wrinkle') {
+    // elephant skin: soft horizontal folds and a faint crackle
+    let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 900; i++) {
+      const x = rnd() * S, y = rnd() * S, l = 10 + rnd() * 34, dark = rnd() < 0.7;
+      g.strokeStyle = dark ? `rgba(30,25,30,${0.07 + rnd() * 0.10})` : `rgba(255,255,255,${0.05 + rnd() * 0.06})`;
+      g.lineWidth = 1 + rnd() * 1.6; g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo(x + l * 0.5, y + (rnd() - 0.5) * 8, x + l, y + (rnd() - 0.5) * 6); g.stroke();
+    }
   }
   const t = new THREE.CanvasTexture(cv);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -133,6 +179,47 @@ function addGlow(mat, color, strength) {
   });
 }
 
+// Kami's color change, shown as light moving through the skin rather than paint (material flag `shift`).
+// Character.setTint(color, amount) and setPlaid(amount) drive it: amount 0..1 sweeps the change from the
+// head (+z) to the tail with a glowing front; changed skin keeps a faint inner light and an iridescent sparkle.
+// setTint's third argument `from` is the colour already in the skin, so a new colour sweeps over the last one.
+function addShift(mat) {
+  const U = (mat.userData.shift = { tint: { value: new THREE.Color('#ffffff') }, amt: { value: 0 }, plaid: { value: 0 },
+    zr: { value: new THREE.Vector2(-0.3, 0.3) }, from: { value: new THREE.Color('#ffffff') }, fromOn: { value: 0 } });
+  mat.userData.hooks = mat.userData.hooks || [];
+  mat.userData.key = (mat.userData.key || '') + '|shift';
+  mat.userData.hooks.push((sh) => {
+    Object.assign(sh.uniforms, { shTint: U.tint, shAmt: U.amt, shPlaid: U.plaid, shZ: U.zr, shFrom: U.from, shFromOn: U.fromOn });
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vShP; varying vec3 vShN;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShP = position; vShN = normal;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec3 vShP; varying vec3 vShN; uniform vec3 shTint, shFrom; uniform float shAmt, shPlaid, shFromOn; uniform vec2 shZ;
+        float shFront(float a) { return mix(shZ.y + 0.03, shZ.x - 0.03, a); }
+        float shMask(float a) { if (a <= 0.001) return 0.0; if (a >= 0.999) return 1.0;   // exact ends, whatever shZ is
+          float f = shFront(a); return smoothstep(f - 0.015, f + 0.015, vShP.z); }
+        vec3 shBand(float s) { s = fract(s); vec3 c = vec3(0.62, 0.05, 0.06);
+          if (s < 0.32) c = vec3(0.03, 0.17, 0.09); if (abs(s - 0.16) < 0.03) c = vec3(0.04, 0.05, 0.25);
+          if (abs(s - 0.64) < 0.022) c = vec3(0.95, 0.75, 0.2); return c; }
+        vec3 shTartan(vec2 q) { q /= 0.05; return 0.5 * (shBand(q.x) + shBand(q.y)) * (0.85 + 0.15 * step(0.5, fract((q.x + q.y) * 6.0))); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float shT = shMask(shAmt), shP = shMask(shPlaid);
+        float shL = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
+        diffuseColor.rgb = mix(diffuseColor.rgb, shFrom * (0.55 + 0.9 * shL), shFromOn * 0.85);   // the previous colour
+        diffuseColor.rgb = mix(diffuseColor.rgb, shTint * (0.55 + 0.9 * shL), shT * 0.85);
+        vec3 shW = pow(abs(normalize(vShN)), vec3(4.0)); shW /= (shW.x + shW.y + shW.z);
+        vec3 shPl = shTartan(vShP.yz) * shW.x + shTartan(vShP.xz) * shW.y + shTartan(vShP.xy) * shW.z;
+        diffuseColor.rgb = mix(diffuseColor.rgb, shPl, shP * 0.9);`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        float shE = 0.0;
+        if (shAmt > 0.001 && shAmt < 0.999) shE += exp(-pow((vShP.z - shFront(shAmt)) / 0.02, 2.0));
+        if (shPlaid > 0.001 && shPlaid < 0.999) shE += exp(-pow((vShP.z - shFront(shPlaid)) / 0.02, 2.0));
+        float shS = pow(0.5 + 0.5 * sin(vShP.x * 420.0) * sin(vShP.y * 390.0 + vShP.z * 170.0), 8.0);
+        totalEmissiveRadiance += shTint * (shE * 0.9 + shT * (0.10 + 0.25 * shS)) + shFrom * (shFromOn * (1.0 - shT) * (0.10 + 0.25 * shS));`);
+  });
+}
+
 function finishHooks(mat) {
   const hooks = mat.userData.hooks;
   if (hooks) {
@@ -151,9 +238,12 @@ function makeMaterial(m) {
     sheen: m.sheen ?? 0, sheenColor: new THREE.Color(m.sheenColor || '#ffffff'), sheenRoughness: 0.6,
     clearcoat: m.clearcoat ?? 0, clearcoatRoughness: 0.15,
   });
-  if (m.pattern) addTriplanar(mat, patternTexture(m.pattern, m.color), ({ stars: 7, plaid: 5, hair: 6, circuit: 3, fur: 9 })[m.pattern] || 3);
+  // m.patternScale (repeats per meter) overrides the default, so big and small creatures share one pattern
+  if (m.pattern) addTriplanar(mat, patternTexture(m.pattern, m.color), m.patternScale ||
+    ({ stars: 7, plaid: 5, hair: 6, circuit: 3, fur: 9, scales: 3, feathers: 4, stripes: 2.5, wrinkle: 4 })[m.pattern] || 3);
   if (m.skin) { mat.emissive = new THREE.Color('#5a1e10'); mat.emissiveIntensity = 0.10; }
   if (m.glow) addGlow(mat, m.glow, 1.0);
+  if (m.shift) addShift(mat);
   finishHooks(mat);
   return mat;
 }
@@ -237,9 +327,12 @@ export class Character {
     const head = this.bones.head;
     const hp = this.meta.bones.find(b => b.name === 'head').pos;
     const r = F.eyeR;
-    const irisTex = irisTexture(F.iris);
+    const irisTex = irisTexture(F.iris, F);   // F.slit / F.irisSize / F.pupilSize / F.sclera for creature eyes
     const eyeMat = new THREE.MeshPhysicalMaterial({ map: irisTex, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03, envMap: ENV.map, envMapIntensity: 0.8 });
-    const lidMat = makeMaterial({ color: F.lid, roughness: 0.5, sheen: 0.35, sheenColor: '#ffb08a', skin: true });
+    // F.eyeGlow: eyes faintly lit from within (Drakon's acid-gold eyes stay readable in the dark)
+    if (F.eyeGlow) { eyeMat.emissiveMap = irisTex; eyeMat.emissive = new THREE.Color('#ffffff'); eyeMat.emissiveIntensity = F.eyeGlow; }
+    // F.lidMat: creatures give their lids the body's own material (scales, feathers) instead of skin
+    const lidMat = makeMaterial(F.lidMat || { color: F.lid, roughness: 0.5, sheen: 0.35, sheenColor: '#ffb08a', skin: true });
     const lashMat = new THREE.MeshStandardMaterial({ color: '#1a100c', roughness: 0.6 });
     const glintMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
     const eyes = [];
@@ -363,7 +456,8 @@ export class Character {
     if (!this.face) return;
     const f = this.state.face;
     const blink = THREE.MathUtils.clamp(f.blink, 0, 1);
-    const top = THREE.MathUtils.lerp(f.lidTop, 0, blink);
+    // F.lidScale (creatures): <1 keeps the upper lids lower in every expression (a villain's half-lidded scheming)
+    const top = THREE.MathUtils.lerp(f.lidTop * (this.face.F.lidScale ?? 1), 0, blink);
     for (const e of this.face.eyes) {
       const yaw = THREE.MathUtils.clamp(f.gazeYaw, -35, 35) * D2R, pitch = THREE.MathUtils.clamp(f.gazePitch, -25, 25) * D2R;
       e.ball.rotation.set(-pitch, yaw, 0);
@@ -373,6 +467,26 @@ export class Character {
       const loA = THREE.MathUtils.lerp(62, 12, THREE.MathUtils.clamp(f.lidBot + blink * 0.25, 0, 1)) - f.gazePitch * 0.2;
       e.loPivot.rotation.set(loA * D2R, 0, 0);
       e.glints.forEach(g => (g.visible = blink < 0.5));
+    }
+    // jaw lip sync (creatures with a `jaw` bone): rest x pose x open, so calling this twice in a frame is harmless.
+    // meta.jawOpen = degrees at open 1 (X axis, positive opens downward).
+    const jaw = this.bones.jaw;
+    if (jaw && this.meta.jawOpen) {
+      const r = this.state.pose.jaw || [0, 0, 0];
+      jaw.quaternion.copy(jaw.userData.rest)
+        .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0] * D2R, r[1] * D2R, r[2] * D2R, 'YXZ')))
+        .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.max(0, f.open) * this.meta.jawOpen * D2R));
+    }
+    // sculpted brows (creatures with brow.L / brow.R bones): lift by browUp (+browL/R) * meta.browLift meters and
+    // tilt by browAngle * meta.browTilt degrees (+ = worried, inner ends up). Set from rest each call, so idempotent.
+    for (const [n, s] of [['brow.L', 1], ['brow.R', -1]]) {
+      const b = this.bones[n];
+      if (!b) continue;
+      const rest = b.userData.restPos || (b.userData.restPos = b.position.clone());
+      const up = (f.browUp + (s > 0 ? f.browL || 0 : f.browR || 0)) * (this.meta.browLift ?? 0.02);
+      b.position.set(rest.x, rest.y + up, rest.z);
+      b.quaternion.copy(b.userData.rest).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1),
+        -s * f.browAngle * (this.meta.browTilt ?? 12) * D2R));
     }
     this.paintFace();
   }
@@ -415,6 +529,8 @@ export class Character {
       g.quadraticCurveTo(cx, cy - w * 0.16, outer[0], outer[1]);
       g.stroke();
     }
+    // F.noMouth: creatures with a jaw bone or beak show the mouth in geometry, so nothing is painted
+    if (F.noMouth) { this.faceTex.needsUpdate = true; return; }
     // mouth
     const mw = F.mouthW * px * (1 + 0.25 * f.wide - 0.4 * f.round);
     const cx = U(F.mouth[0]) + f.sideMouth * F.mouthW * px * 0.25, cy = V(F.mouth[1]);
@@ -454,6 +570,42 @@ export class Character {
   update() {
     this.applyPose();
     this.applyFace();
+  }
+
+  // Secondary motion for creatures (only when meta.sway is set, so the family, Truth and Selah are unchanged):
+  // tail1..3 and trunk1..3 sway gently on top of the pose. A pure function of t; perform() calls it after the pose.
+  secondary(t) {
+    const amp = this.meta.sway;
+    if (!amp) return;
+    const s = this.name.length * 1.37;
+    const add = (n, x, y) => {
+      const b = this.bones[n];
+      if (b) b.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x * D2R, y * D2R, 0, 'YXZ')));
+    };
+    for (let i = 1; i <= 3; i++) {
+      add('tail' + i, amp * 1.5 * Math.sin(t * 0.9 - i * 0.6 + s), amp * 4.5 * Math.sin(t * 1.25 - i * 0.7 + s));
+      add('trunk' + i, amp * 3.5 * Math.sin(t * 0.8 - i * 0.55 + s), amp * 3 * Math.sin(t * 0.6 - i * 0.8 + s));
+    }
+  }
+
+  // Kami (materials with `shift`): color change as light in the skin. amount 0..1 sweeps it from head to tail.
+  shiftMats() {
+    return Object.values(this.meshes).map(m => m.material).filter(m => m.userData.shift);
+  }
+  // from: the colour already showing (null = his own skin), so green -> gold sweeps gold over green, not over turquoise.
+  setTint(color, amount = 1, from = null) {
+    for (const m of this.shiftMats()) {
+      const U = m.userData.shift;
+      U.tint.value.set(color); U.amt.value = amount;
+      U.fromOn.value = from ? 1 : 0; if (from) U.from.value.set(from);
+      if (this.meta.shiftZ) U.zr.value.set(...this.meta.shiftZ);
+    }
+  }
+  setPlaid(amount = 1) {
+    for (const m of this.shiftMats()) {
+      m.userData.shift.plaid.value = amount;
+      if (this.meta.shiftZ) m.userData.shift.zr.value.set(...this.meta.shiftZ);
+    }
   }
 
   worldOf(bone, offset = [0, 0, 0]) {

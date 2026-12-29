@@ -355,9 +355,43 @@ def theme():
                  (TIMP, 5, timp, {"vol": 110}), (BRASS, 6, hits, {"vol": 115}), (GLOCK, 7, gl, {"vol": 75})], end + 3
 
 
+def rollcall():
+    # Ark Crew roll call: bouncy marimba and pizzicato over a light drum groove in G, 116 bpm, with a "ding" on each
+    # downbeat of every 4 bars so new animals land on the music
+    bpm, bars = 116, 24
+    prog = ["G", "C", "D", "G", "Em", "C", "D", "D"]
+    tri = {"G": ("G2", "G4 B4 D5 B4"), "C": ("C3", "G4 C5 E5 C5"), "D": ("D3", "F#4 A4 D5 A4"), "Em": ("E3", "G4 B4 E5 B4")}
+    mar, bass, dr, pz = [], [], [], []
+    for b in range(bars):
+        c = prog[b % 8]; root, ar = tri[c]; b0 = b * 4
+        notes = ar.split()
+        for k in range(8):
+            mar.append((b0 + k * 0.5, 0.35, p(notes[k % 4]) + (12 if k in (3, 7) else 0), 78 if k % 2 == 0 else 62))
+        bass += seq(f"{root}:1 r:.5 {root}:.5 {root}:1 r:1", start=b0, vel=92, stacc=0.6)
+        dr += [(b0, 0.2, 36, 90), (b0 + 2, 0.2, 36, 80), (b0 + 1, 0.2, 38, 70), (b0 + 3, 0.2, 38, 76)]
+        dr += [(b0 + k * 0.5, 0.1, 42, 44) for k in range(8)]
+        if b % 2 == 1:
+            pz += seq("D5:.5 B4:.5 G4:.5 B4:.5", start=b0 + 2, vel=60)
+    gl = [(b * 4, 1.5, p("G6"), 70) for b in range(0, bars, 4)]
+    return bpm, [(MARIMBA, 0, mar, {"vol": 105}), (ACBASS, 1, bass, {"vol": 100}), (0, 9, dr, {"vol": 90}), (PIZZ, 2, pz, {"vol": 85}),
+                 (GLOCK, 3, gl, {"vol": 80})], bars * 4
+
+
+def margins():
+    # arriving in the Margins: warm, sunny strings and flute over harp, D major, unhurried
+    bpm = 88
+    harp = []
+    for i, ch in enumerate(["D3 A3 D4 F#4 A4", "G2 D3 G3 B3 D4", "B2 F#3 B3 D4 F#4", "A2 E3 A3 C#4 E4"] * 2):
+        for k, n in enumerate(ch.split()):
+            harp.append((i * 4 + k * 0.33, 1.4, p(n), 60))
+    st = seq("D4+F#4+A4:4 D4+G4+B4:4 D4+F#4+B4:4 C#4+E4+A4:4 D4+F#4+A4:4 D4+G4+B4:4 D4+F#4+B4:4 C#4+E4+A4:4", vel=52)
+    fl = seq("r:4 A5:1.5 B5:.5 A5:1 F#5:1 D5:2 E5:1 F#5:1 G5:2 F#5:1 E5:1 D5:3 r:1 A5:1.5 B5:.5 D6:1 B5:1 A5:2 G5:1 F#5:1 E5:4", vel=64)
+    return bpm, [(HARP, 0, harp, {"vol": 95}), (STRINGS, 1, st, {"vol": 90}), (FLUTE, 2, fl, {"vol": 90, "rev": 80})], 32
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
-        "spirit": spirit, "light": light, "divide": divide, "theme": theme}
+        "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins}
 
 if __name__ == "__main__":
     import sys
