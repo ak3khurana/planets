@@ -288,7 +288,7 @@ export function mapScroll() {
   const base = []; for (let i = 0; i < pos.count; i++) base.push([pos.getX(i) + 0.5, pos.getZ(i)]);
   const R0 = 0.06;   // radius of the full roll
   // u 0..1 unrolled; pulse 0..1 first waypoint heartbeat; blaze 0..1 the first waypoint flares; race 0..1 thread glint
-  g.userData.update = (t, { u = 0, pulse = 0, blaze = 0, race = -1, egg = 1 } = {}) => {
+  g.userData.update = (t, { u = 0, pulse = 0, blaze = 0, race = -1, egg = 1, pulseAt = 0 } = {}) => {
     const L = Math.max(0.0005, u * MAP_LEN);
     const rB = Math.max(0.024, R0 * Math.sqrt(Math.max(0, 1 - u))), rA = 0.024 + 0.004;
     for (let i = 0; i < pos.count; i++) {
@@ -308,11 +308,11 @@ export function mapScroll() {
       const s = dots[i], x = fx * MAP_LEN;
       const shown = x < L - 0.05;
       let a = shown ? 0.25 : 0;
-      if (i === 0) a = shown ? 0.3 + 0.7 * pulse * (0.5 + 0.5 * Math.sin(t * 6.3)) + blaze * 2 : 0;
+      if (i === pulseAt) a = shown ? 0.3 + 0.7 * pulse * (0.5 + 0.5 * Math.sin(t * 6.3)) + (i === 0 ? blaze * 2 : 0) : 0;
       if (i === 8) a = shown ? 0.35 * egg * (0.6 + 0.4 * Math.sin(t * 1.3)) : 0;   // the Lamb on the throne
       s.position.set(x, 0.02, (fy - 0.5) * MAP_W);
       s.material.opacity = Math.min(1, a);
-      s.scale.setScalar(0.09 + (i === 0 ? 0.12 * pulse + 1.6 * blaze : 0));
+      s.scale.setScalar(0.09 + (i === pulseAt ? 0.12 * pulse : 0) + (i === 0 ? 1.6 * blaze : 0));
     });
     runner.visible = race >= 0 && race <= 1;
     if (runner.visible) {

@@ -177,6 +177,41 @@ def synth(name, dur=None):
         n = int(0.5 * SR); t = np.arange(n) / SR
         x = np.sin(2 * np.pi * 320 * t) * np.exp(-t / 0.06) + np.sin(2 * np.pi * 820 * t) * np.exp(-t / 0.03) * 0.5
         return x + lp(noise(n), 900) * np.exp(-t / 0.02)
+    if name == "splash":   # a burst of water out of the Map, then droplets pattering down
+        n = int(1.6 * SR); t = np.arange(n) / SR
+        x = bp(noise(n), 250, 7000) * env(n, 0.004, 0.22) * 1.2 + lp(noise(n), 300) * env(n, 0.01, 0.15) * 0.8
+        for _ in range(60):
+            i = int(rng.uniform(0.08, 1.4) * SR); m = int(0.03 * SR)
+            if i + m < n:
+                f = rng.uniform(900, 2600); tt = np.arange(m) / SR
+                x[i:i + m] += np.sin(2 * np.pi * f * tt * (1 + 2.5 * tt / 0.03)) * np.exp(-tt / 0.008) * rng.uniform(0.05, 0.25) * np.exp(-t[i] / 0.7)
+        return x
+    if name == "birds_morning":   # chirps and the odd trill, scattered
+        n = int((dur or 10) * SR); x = np.zeros(n)
+        k = 0.0
+        while k < n / SR - 1:
+            k += rng.uniform(0.25, 1.1)
+            f0 = rng.uniform(2600, 4200); reps = int(rng.integers(1, 5)); gap = rng.uniform(0.07, 0.13); L = rng.uniform(0.05, 0.11)
+            for r in range(reps):
+                i = int((k + r * gap) * SR); m = int(L * SR)
+                if i + m >= n:
+                    break
+                tt = np.arange(m) / SR
+                f = f0 * (1 + 0.35 * np.sin(np.pi * tt / L)) * (1.1 if r % 2 else 1.0)
+                x[i:i + m] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / L) ** 2 * rng.uniform(0.15, 0.45)
+        return x
+    if name == "truck_away":   # a diesel idling, a gear change, then pulling away down the street
+        n = int((dur or 7) * SR); t = np.arange(n) / SR; T = n / SR
+        f = 48 + 14 * np.clip((t - 0.8) / 2.0, 0, 1) - 8 * np.clip((t - 2.9) / 0.4, 0, 1) + 10 * np.clip((t - 3.3) / 2.5, 0, 1)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = sum(np.sin(h * ph) / h ** 0.7 for h in range(1, 9)) * (1 + 0.35 * np.sin(ph * 0.5))
+        x = lp(x, 900) + lp(noise(n), 500) * 0.5
+        amp = np.clip(t / 0.3, 0, 1) * np.clip(1 - (t - 1.2) / (T - 1.2), 0.02, 1) ** 1.6
+        return x * amp * 0.5
+    if name == "rustle":   # leaves parting in the hedge
+        n = int(1.2 * SR); t = np.arange(n) / SR
+        am = np.abs(lp(noise(n), 18)); am /= am.max() or 1
+        return bp(noise(n), 1400, 7500) * am * np.sin(np.pi * t / 1.2) * 0.6
     if name == "slide":
         n = int(1.4 * SR); t = np.arange(n) / SR
         return bp(noise(n), 1200, 6000) * np.sin(np.pi * t / 1.4) * 0.5
