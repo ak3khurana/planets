@@ -55,6 +55,7 @@ BIBLE_DOCS = [
 EXTRA_DOCS = [
     (ROOT / "PRODUCTION_ROADMAP.md", "production-roadmap", "Production roadmap"),
     (ROOT / "companion" / "STEWARDS_SEED_JOURNAL.md", "seed-journal", "Steward's Seed Journal"),
+    (ROOT / "FACT_CHECK_QUEUE.md", "fact-check-queue", "Fact-check queue"),
 ]
 
 FIELD = lambda label: re.compile(r"^- \*\*" + re.escape(label) + r"[^*]*:\*\*\s*(.+)$", re.M)  # noqa: E731
@@ -240,7 +241,7 @@ HERO_SVG = """
  <path d="M4 -36 v-26" stroke="#4f8a33" stroke-width="3"/><g fill="#ffd23f"><circle cx="4" cy="-64" r="4"/><circle cx="-4" cy="-56" r="3"/><circle cx="11" cy="-55" r="3"/></g>
  <circle cx="-72" cy="6" r="15" fill="#a3925f"/><circle cx="-77" cy="3" r="5.5" fill="none" stroke="#2b2b2b" stroke-width="2"/><circle cx="-66" cy="3" r="5.5" fill="none" stroke="#2b2b2b" stroke-width="2"/>
 </g>
-<g transform="translate(560 200) rotate(-8)">
+<g transform="translate(625 100) rotate(-8)">
  <path d="M-26 6 q-30 6 -46 26 q22 -4 40 -14z" fill="var(--scarf)"/>
  <ellipse cx="0" cy="0" rx="26" ry="18" fill="#8a5a3a"/><ellipse cx="4" cy="6" rx="16" ry="10" fill="#ead7b6"/>
  <path d="M-8 -6 q-6 -40 30 -46 q-4 30 -14 46z" fill="#6e4429"/><circle cx="22" cy="-8" r="12" fill="#8a5a3a"/>

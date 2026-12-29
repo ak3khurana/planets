@@ -59,7 +59,13 @@ python3 harvest-hollow/tools/build_site.py        # rebuild the website and epis
 ```
 
 ## Status
-**Version 1: first complete English draft.** Before animation, the scripts go through expert review (theology, finance, child development), table reads, and kid testing. See [`PRODUCTION_ROADMAP.md`](PRODUCTION_ROADMAP.md). Items tagged `[VERIFY AT PRODUCTION]` must be re-checked at recording time, and items tagged `[LOCALIZE]` must be adapted for each language and region.
+**Version 1: first complete English draft.** All 120 scripts are written and pass both checks:
+- `tools/validate.py`: 120/120 pass, 195,698 spoken words in total. Every episode has all 11 segments and at least one source card.
+- `tools/check_scripture.py`: 276 cited KJV quotations match. Another 359 uncited KJV-style quotes, plus every line spoken by a Bible figure, were found verbatim in the KJV.
+
+Facts that need a human expert's check (history, statistics, attributions, rules that vary by country) are listed by episode in [`FACT_CHECK_QUEUE.md`](FACT_CHECK_QUEUE.md).
+
+Before animation, the scripts go through expert review (theology, finance, child development), table reads, and kid testing. See [`PRODUCTION_ROADMAP.md`](PRODUCTION_ROADMAP.md). Items tagged `[VERIFY AT PRODUCTION]` must be re-checked at recording time, and items tagged `[LOCALIZE]` must be adapted for each language and region.
 
 *This series is educational. It is not individual financial, tax, legal, or insurance advice.*
 
