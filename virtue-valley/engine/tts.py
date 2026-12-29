@@ -114,7 +114,10 @@ def speakable(text, rules=None):
     t = re.sub(r"\.{3,}", "...", t)
     # shouted ALL-CAPS words are read as words, not spelled out
     t = re.sub(r"\b([A-Z][A-Z'\-]+)\b", lambda m: m.group(1) if m.group(1) in SMALL_CAPS else m.group(1).lower(), t)
-    for a, b in (PRONOUNCE if rules is None else rules):
+    if rules is None:
+        import series
+        rules = PRONOUNCE + (PRONOUNCE_S2 if series.ACTIVE > 1 else [])
+    for a, b in rules:
         t = re.sub(a, b, t)
     return t
 
@@ -140,6 +143,10 @@ PRONOUNCE = [
     (r"(?i)\bsooo+\b", "so-o-o"), (r"(?i)\bslowww+\b", "slo-o-ow"), (r"(?i)\bspec-ta-cles\b", "spek-tuh-kuls"),
     (r"\bthe LORD\b", "the Lord"), (r"\bThe LORD\b", "The Lord"), (r"\bLORD\b", "Lord"),
     (r"\bMephibosheth\b", "Meh-fib-oh-sheth"), (r"\bBoaz\b", "Bo-az"),
+]
+# Rules added after Series 1 was rendered. They apply from Series 2 on only, so Series 1's voice
+# clips (and therefore every segment timing of its finished episodes) stay exactly as they are.
+PRONOUNCE_S2 = [
     (r"\bCore-rect\b", "Core rect"), (r"\bcore-rect\b", "core rect"),   # else "core-ect"
 ]
 
