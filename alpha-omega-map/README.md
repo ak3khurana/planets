@@ -14,6 +14,7 @@ discovers Grandpa's living map of the whole Bible. **Selah the Lamb** guides the
 
 | Path | What it is |
 |---|---|
+| `video/S1E1_Let_There_Be_Light.mp4` | **The finished pilot episode, 30:15**, 1280×720, with English subtitles (toggle them in your player) |
 | `episodes/s01e01/script.py` | **Pilot, "Let There Be Light" (Genesis 1:1–5)**: the full ~30-minute screenplay, written in a small screenplay language that drives voices, animation and on-screen Scripture |
 | `episodes/s01e01/SCRIPT.md` | The same pilot as a readable screenplay with timecodes |
 | `docs/SERIES_BIBLE.md` | Characters, world, rules, format, theology and science guardrails, style guide, theme song |

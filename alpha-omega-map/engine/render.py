@@ -649,11 +649,12 @@ def bg_deep(c, fr, cast):
     bot = A.hexs(A.mixc("#0a0d22", "#f2a65a", L))
     c.drawRect(skia.Rect.MakeLTRB(0, 0, W, hz), A.P(shader=A.linear(0, 0, 0, hz, [(0, top, 1), (0.7, mid, 1), (1, bot, 1)])))
     if L > 0.01:
-        A.glow(c, W / 2, 120, 900 * L, "#ffffff", 0.75 * L, core=0.12)
+        # sourceless radiance: no sun or moon disc (the sun is not made until Day 4)
+        A.glow(c, W / 2, -220, 1250 * L, "#ffffff", 0.7 * L)
         for k in range(14):
             ang = math.pi * (k / 13) + math.sin(t * 0.2 + k) * 0.02
-            x1, y1 = W / 2 + math.cos(ang) * 1400, 120 + math.sin(ang) * 1400
-            c.drawLine(W / 2, 120, x1, y1, A.P("#fffbe8", 0.08 * L, stroke=40))
+            x1, y1 = W / 2 + math.cos(ang) * 1500, -220 + math.sin(ang) * 1500
+            c.drawLine(W / 2, -220, x1, y1, A.P("#fffbe8", 0.07 * L, stroke=46))
     # evening -> night -> morning cycle (no sun yet on day one!)
     if fr.get("evening"):
         e = fr.since("evening")
@@ -687,7 +688,8 @@ def bg_deep(c, fr, cast):
             A.glow(c, x + 70, y - 8, 90, "#ffffff", 0.12 * a)
     # portal home (a glowing doorway on the right)
     if fr.get("portal"):
-        a = A.smooth(fr.since("portal") / 1.5)
+        # Drakon's darkness smothers the doorway while he blocks it
+        a = A.smooth(fr.since("portal") / 1.5) * (1 - 0.85 * fr.ramp("drakon_block", 1.4, 0.0))
         px, py = PORTAL
         A.glow(c, px, py - 40, 260 * a, "#fff1b8", 0.7 * a)
         rect = skia.Rect.MakeLTRB(px - 62, py - 40 - 190 * a, px + 62, py + 130)
@@ -765,7 +767,7 @@ def fg_deep(c, fr, cast):
         lights.append((MAPPROP[0], MAPPROP[1], 300, 0.9))
     lights.append((630, 650, 520, 0.6))
     if fr.get("portal"):
-        lights.append((PORTAL[0], PORTAL[1] - 40, 420, 1.0))
+        lights.append((PORTAL[0], PORTAL[1] - 40, 420, 1.0 - 0.85 * fr.ramp("drakon_block", 1.4, 0.0)))
     if fr.get("eternity_torch") and "eternity" in cast:
         lights.append((cast["eternity"]["x"] * W + 400, 300, 300, 0.8))
     if fr.get("drakon"):
@@ -1381,6 +1383,18 @@ def render_chunk(tl_path, f0, f1, out):
     p.wait()
 
 
+def _chunk_ok(path, frames):
+    """True if a chunk from an earlier run is already complete (lets a build resume)."""
+    if not os.path.exists(path):
+        return False
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
+                        "stream=nb_read_packets", "-of", "csv=p=0", path], capture_output=True, text=True)
+    try:
+        return int(r.stdout.strip()) == frames
+    except ValueError:
+        return False
+
+
 def render_video(tl, build, workers=4, preview=None):
     tl_path = os.path.join(build, "timeline.pkl")
     total = int(tl["duration"] * FPS)
@@ -1392,7 +1406,7 @@ def render_video(tl, build, workers=4, preview=None):
     k = max(1, workers * 3)
     bounds = [f_start + n * i // k for i in range(k + 1)]
     chunks = [os.path.join(build, f"chunk_{i:02d}.mp4") for i in range(k)]
-    procs, queue = [], list(range(k))
+    procs, queue = [], [i for i in range(k) if not _chunk_ok(chunks[i], bounds[i + 1] - bounds[i])]
     import time
     t0 = time.time()
     while queue or procs:
@@ -1426,7 +1440,7 @@ def render_video(tl, build, workers=4, preview=None):
         cmd += ["-i", subs, "-map", "0:v", "-map", "1:a", "-map", "2:s", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng"]
     else:
         cmd += ["-map", "0:v", "-map", "1:a"]
-    cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart",
+    cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-t", f"{n / FPS:.3f}", "-movflags", "+faststart",
             "-metadata", f"title=The Alpha & Omega Map — {m['code']}: {m['title']}", out]
     subprocess.run(cmd, check=True)
     return out

@@ -13,6 +13,8 @@ import skia
 @functools.lru_cache(maxsize=4096)
 def _rgb(h):
     h = h.lstrip("#")
+    if len(h) == 3:
+        h = "".join(ch * 2 for ch in h)
     return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
 
 
