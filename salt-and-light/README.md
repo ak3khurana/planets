@@ -1,5 +1,7 @@
 # SALT & LIGHT
 
+> **Superseded.** This 2D pilot and its 25–30-minute format have been replaced by [Lantern Harbor · *Pinch & Lumi*](../lantern-harbor/README.md): a musical, 3D series with episodes of up to 15 minutes. This folder is kept as an archive and story bank.
+
 *An animated faith-and-science series for kids, teens and families: 5 seasons × 50 episodes × 25–30 minutes.*
 
 > *"You are the light of the world… let your light shine before men; that they may see your good works, and glorify your Father who is in heaven."* — Matthew 5:14–16 (WEB)
