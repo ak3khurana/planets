@@ -1,0 +1,40 @@
+{
+ "set": "bench",
+ "variant": "night_moon",
+ "cam": "wide",
+ "W": 2880,
+ "H": 1215,
+ "layers": [
+  {
+   "name": "bg",
+   "file": "bench_night_moon_wide_bg.png",
+   "scale": 0.6
+  },
+  {
+   "name": "floor",
+   "file": "bench_night_moon_wide_floor.png",
+   "scale": 1.0
+  },
+  {
+   "name": "fg",
+   "file": "bench_night_moon_wide_fg.png",
+   "scale": 1.0
+  }
+ ],
+ "stage": {
+  "x0": 1440.0,
+  "y0": 907.5000384449959,
+  "ppu": 83.33335876464844,
+  "ppu_z": 83.33331987261772
+ },
+ "stage_y4": {
+  "x0": 1440.0,
+  "y0": 864.6428900957108,
+  "ppu": 71.42864227294922
+ },
+ "stage_y8": {
+  "x0": 1440.0,
+  "y0": 832.5000469386578,
+  "ppu": 62.50001907348633
+ }
+}

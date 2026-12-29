@@ -1,0 +1,45 @@
+{
+ "set": "mela",
+ "variant": "day",
+ "cam": "close",
+ "W": 2560,
+ "H": 1215,
+ "layers": [
+  {
+   "name": "bg",
+   "file": "mela_day_close_bg.png",
+   "scale": 0.6
+  },
+  {
+   "name": "mid",
+   "file": "mela_day_close_mid.png",
+   "scale": 1.0
+  },
+  {
+   "name": "floor",
+   "file": "mela_day_close_floor.png",
+   "scale": 1.0
+  },
+  {
+   "name": "fg",
+   "file": "mela_day_close_fg.png",
+   "scale": 1.0
+  }
+ ],
+ "stage": {
+  "x0": 1280.0,
+  "y0": 996.9181110709906,
+  "ppu": 169.3121337890625,
+  "ppu_z": 169.3121836334467
+ },
+ "stage_y4": {
+  "x0": 1280.0,
+  "y0": 910.3807832300663,
+  "ppu": 131.68716430664062
+ },
+ "stage_y8": {
+  "x0": 1280.0,
+  "y0": 855.3115466237068,
+  "ppu": 107.744140625
+ }
+}

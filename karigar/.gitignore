@@ -1,0 +1,4 @@
+build/
+voice/checkpoints/
+__pycache__/
+*.pyc

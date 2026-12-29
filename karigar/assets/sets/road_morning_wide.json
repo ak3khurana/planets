@@ -1,0 +1,45 @@
+{
+ "set": "road",
+ "variant": "morning",
+ "cam": "wide",
+ "W": 4320,
+ "H": 1215,
+ "layers": [
+  {
+   "name": "bg",
+   "file": "road_morning_wide_bg.png",
+   "scale": 0.6
+  },
+  {
+   "name": "mid",
+   "file": "road_morning_wide_mid.png",
+   "scale": 1.0
+  },
+  {
+   "name": "floor",
+   "file": "road_morning_wide_floor.png",
+   "scale": 1.0
+  },
+  {
+   "name": "fg",
+   "file": "road_morning_wide_fg.png",
+   "scale": 1.0
+  }
+ ],
+ "stage": {
+  "x0": 2160.0,
+  "y0": 948.2408313453197,
+  "ppu": 74.07402992248535,
+  "ppu_z": 74.07407015562057
+ },
+ "stage_y4": {
+  "x0": 2160.0,
+  "y0": 908.1536619365215,
+  "ppu": 65.35946846008301
+ },
+ "stage_y8": {
+  "x0": 2160.0,
+  "y0": 876.5059518814087,
+  "ppu": 58.47953796386719
+ }
+}

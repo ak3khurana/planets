@@ -1,0 +1,40 @@
+{
+ "set": "bench",
+ "variant": "night_lamp",
+ "cam": "close",
+ "W": 2560,
+ "H": 1215,
+ "layers": [
+  {
+   "name": "bg",
+   "file": "bench_night_lamp_close_bg.png",
+   "scale": 0.6
+  },
+  {
+   "name": "floor",
+   "file": "bench_night_lamp_close_floor.png",
+   "scale": 1.0
+  },
+  {
+   "name": "fg",
+   "file": "bench_night_lamp_close_fg.png",
+   "scale": 1.0
+  }
+ ],
+ "stage": {
+  "x0": 1280.0,
+  "y0": 999.126493781805,
+  "ppu": 206.11923217773438,
+  "ppu_z": 206.11915960907936
+ },
+ "stage_y4": {
+  "x0": 1280.0,
+  "y0": 898.0616225302219,
+  "ppu": 152.92709350585938
+ },
+ "stage_y8": {
+  "x0": 1280.0,
+  "y0": 838.4592421352863,
+  "ppu": 121.55746459960938
+ }
+}

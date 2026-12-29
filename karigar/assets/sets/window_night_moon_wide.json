@@ -1,0 +1,35 @@
+{
+ "set": "window",
+ "variant": "night_moon",
+ "cam": "wide",
+ "W": 2160,
+ "H": 1215,
+ "layers": [
+  {
+   "name": "bg",
+   "file": "window_night_moon_wide_bg.png",
+   "scale": 0.6
+  },
+  {
+   "name": "floor",
+   "file": "window_night_moon_wide_floor.png",
+   "scale": 1.0
+  }
+ ],
+ "stage": {
+  "x0": 1080.0,
+  "y0": 920.4546272009611,
+  "ppu": 92.04543113708496,
+  "ppu_z": 92.04545728862286
+ },
+ "stage_y4": {
+  "x0": 1080.0,
+  "y0": 872.307785153389,
+  "ppu": 77.8846549987793
+ },
+ "stage_y8": {
+  "x0": 1080.0,
+  "y0": 837.0000949501991,
+  "ppu": 67.5
+ }
+}

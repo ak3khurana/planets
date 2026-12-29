@@ -1,0 +1,45 @@
+{
+ "set": "slope",
+ "variant": "afternoon",
+ "cam": "wide",
+ "W": 2880,
+ "H": 1215,
+ "layers": [
+  {
+   "name": "bg",
+   "file": "slope_afternoon_wide_bg.png",
+   "scale": 0.6
+  },
+  {
+   "name": "mid",
+   "file": "slope_afternoon_wide_mid.png",
+   "scale": 1.0
+  },
+  {
+   "name": "floor",
+   "file": "slope_afternoon_wide_floor.png",
+   "scale": 1.0
+  },
+  {
+   "name": "fg",
+   "file": "slope_afternoon_wide_fg.png",
+   "scale": 1.0
+  }
+ ],
+ "stage": {
+  "x0": 1440.0,
+  "y0": 948.240795135498,
+  "ppu": 74.07411575317383,
+  "ppu_z": 74.07407015562057
+ },
+ "stage_y4": {
+  "x0": 1440.0,
+  "y0": 908.1536619365215,
+  "ppu": 65.35955429077148
+ },
+ "stage_y8": {
+  "x0": 1440.0,
+  "y0": 876.505915671587,
+  "ppu": 58.47953796386719
+ }
+}

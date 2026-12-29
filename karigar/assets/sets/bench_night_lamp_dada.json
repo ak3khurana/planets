@@ -1,0 +1,40 @@
+{
+ "set": "bench",
+ "variant": "night_lamp",
+ "cam": "dada",
+ "W": 2560,
+ "H": 1215,
+ "layers": [
+  {
+   "name": "bg",
+   "file": "bench_night_lamp_dada_bg.png",
+   "scale": 0.6
+  },
+  {
+   "name": "floor",
+   "file": "bench_night_lamp_dada_floor.png",
+   "scale": 1.0
+  },
+  {
+   "name": "fg",
+   "file": "bench_night_lamp_dada_fg.png",
+   "scale": 1.0
+  }
+ ],
+ "stage": {
+  "x0": 1280.0,
+  "y0": 1200.09272871539,
+  "ppu": 69.716796875,
+  "ppu_z": 69.71677483990788
+ },
+ "stage_y4": {
+  "x0": 1280.0,
+  "y0": 1137.7145079150796,
+  "ppu": 62.37823486328125
+ },
+ "stage_y8": {
+  "x0": 1280.0,
+  "y0": 1087.2179019078612,
+  "ppu": 56.4373779296875
+ }
+}
