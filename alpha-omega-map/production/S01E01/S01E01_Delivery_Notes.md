@@ -98,7 +98,7 @@ The scene's cameras are placed automatically from where people stand when each s
 | 14:07 Act Three | Pride's arm crossed Grace's face | Eternity's point of view, looking down at his scared little sister with Truth pressed to her |
 | 14:38 Act Three | Drakon's "God" close-up showed only the underside of his snout | Low and in front, his gold eyes looking down at Grace, and at us |
 | 15:54 Act Four | The camera for Grace's line sat inside Blessing in the heap | From Mom's side of the heap |
-| 16:15 Act Four | A dark band from the bench shelf crossed Blessing's close-up | A camera placed beside the lamp |
+| 16:28 Act Four | A dark band from the bench shelf crossed Blessing's close-up | A camera placed beside the lamp |
 | 18:33 Act Four | Dad's "Light. 1958." was all hair and ceiling | The map's view from inside the chest, up into his awed face |
 
 Judged fine and kept: the lamp flickers at 0:48, the page flurry at 5:31, the wipe at 1:20, the white flash at the Lab door (9:23), the colour burst when the lamp lights (16:30), and the eye in the hedge at the end of the tag.
