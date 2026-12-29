@@ -50,7 +50,7 @@ def render_video(tl_path, out_mp4, workers=4, chunk_s=60):
         outs = list(ex.map(lambda j: render_chunk(tl_path, j[0], j[1], os.path.join(cdir, f"c{j[0]:07d}.mp4")), jobs))
     lst = os.path.join(cdir, "list.txt")
     with open(lst, "w") as f:
-        f.writelines(f"file '{o}'\n" for o in outs)
+        f.writelines(f"file '{os.path.abspath(o)}'\n" for o in outs)
     sh(f"ffmpeg -y -loglevel error -f concat -safe 0 -i {lst} -c copy {out_mp4}")
     return out_mp4
 
@@ -106,17 +106,20 @@ def song_cuts(build, song_dir, episode_video):
         sh(f'node {COMP}/banner.js "{title}" "आनंद बगिया · छोटा दाऊद, बड़ा परमेश्वर" {ban}')
         body = os.path.join(build, f"song_{key}_body.mp4")
         # picture from the episode, sound from the clean song master; banner fades in at 0.8 s and out at 6 s
-        sh(f"ffmpeg -y -loglevel error -ss {t0:.3f} -t {d:.3f} -i {episode_video} -i {ban} "
-           f"-itsoffset {s['t0'] - t0:.3f} -i {os.path.join(song_dir, key + '.wav')} "
+        # the still banner must be looped into a stream, or it is a single frame at t=0 and never fades in;
+        # the song is delayed with real silence (not a start offset) so the audio track starts at 0
+        lead_ms = int(round((s["t0"] - t0) * 1000))
+        sh(f"ffmpeg -y -loglevel error -ss {t0:.3f} -t {d:.3f} -i {episode_video} -loop 1 -framerate {FPS} -t 7 -i {ban} "
+           f"-i {os.path.join(song_dir, key + '.wav')} "
            f"-filter_complex \"[1:v]format=rgba,fade=in:st=0.8:d=0.5:alpha=1,fade=out:st=6:d=0.6:alpha=1[b];"
-           f"[0:v][b]overlay=0:0:shortest=0:eof_action=pass,fade=in:st=0:d=0.4[v];"
-           f"[2:a]apad,atrim=0:{d:.3f},afade=out:st={d - 0.5:.3f}:d=0.5,aresample=48000[a]\" "
+           f"[0:v][b]overlay=0:0:eof_action=pass,fade=in:st=0:d=0.4[v];"
+           f"[2:a]adelay={lead_ms}:all=1,apad,atrim=0:{d:.3f},afade=out:st={d - 0.5:.3f}:d=0.5,aresample=48000[a]\" "
            f"-map \"[v]\" -map \"[a]\" -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 {body}")
         out = os.path.join(build, "songs", f"{i:02d}_{key}.mp4")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         lst = os.path.join(build, f"song_{key}.txt")
         with open(lst, "w") as f:
-            f.write(f"file '{body}'\nfile '{end}'\n")
+            f.write(f"file '{os.path.abspath(body)}'\nfile '{os.path.abspath(end)}'\n")
         sh(f"ffmpeg -y -loglevel error -f concat -safe 0 -i {lst} -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p "
            f"-c:a aac -b:a 192k -ar 48000 -movflags +faststart {out}")
         outs.append(out)
