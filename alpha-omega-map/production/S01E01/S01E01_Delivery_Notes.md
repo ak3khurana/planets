@@ -1,0 +1,137 @@
+# S1E1 "Let There Be Light": delivery notes
+
+**Files** (written to `studio/out/render/`, which is not committed because the files are too large for git):
+
+| File | Use |
+|---|---|
+| `S01E01_master.mp4` | Edit master. 1080p24, x264 crf 18, AAC 192k. Roughly 5 GB, because the film grain is kept. |
+| `S01E01_Let_There_Be_Light_1080p.mp4` | Upload copy. 1080p24, crf 21, 12 Mb/s cap. |
+| `S01E01_Let_There_Be_Light_720p_review.mp4` | Review copy for phones and sharing. 720p, 3 Mb/s cap. |
+
+**Runtime:** 21:54. This is about two minutes over the 15–20 minute target. See "Trimming to 20:00" below.
+
+---
+
+## Chapters (paste into the YouTube description)
+
+```
+0:00 Cold open: the storm
+1:01 Main titles
+1:34 Episode 1: Let There Be Light
+1:39 Act One: lights out
+5:27 Into the Map
+5:38 Act Two: before the first day
+7:50 The Margins: meet the Ark Crew
+9:19 The Light Lab + Selah Stop quiz
+12:48 Act Three: the path home
+15:39 Act Four: let there be light
+18:40 The Scarlet Thread
+19:47 Memory Meadow: the Genesis 1:1 song
+20:44 The morning after
+21:34 Memory verse + next time
+```
+
+---
+
+## YouTube description (Made for Kids)
+
+```
+The lights go out in a thunderstorm, and Grace is scared of the dark. A glowing
+scroll pulls the family into the Alpha & Omega Map, all the way back to the very
+first words of the Bible: "In the beginning God created the heaven and the earth."
+
+Join Grace, her puppy Truth, Blessing, Eternity, Mom and Dad, and Selah the lamb
+as they watch God speak light into the darkness. Along the way they meet a
+brand-new friend, build a light in the Light Lab, and learn the Memory Meadow song.
+
+Bible passage: Genesis 1:1-5
+Memory verse: "In the beginning God created the heaven and the earth." (Genesis 1:1, KJV)
+Big idea: God's light is stronger than any darkness, and Jesus is the Light of the world (John 8:12).
+
+Play along: every time Truth the puppy growls, someone is telling a lie. Count them!
+
+Next time: Day Two, the waters above and the waters below. Read ahead with your
+family: Genesis 1:6-8.
+
+Scripture quotations are from the King James Version (public domain).
+
+[chapters]
+
+[credits: see below]
+```
+
+Mark the video **Made for Kids**. That turns off YouTube's end screens, cards and channel watermark. The episode already includes its own watermark and end slate, so nothing is lost.
+
+---
+
+## The Waymarker cards (new in this cut)
+
+These bumpers come from the "Pen and Flame" tavern-sign reference. The reference works because it is a real, crafted object hanging in its own world, with an iconic silhouette on top and a soft, out-of-focus background. Our version:
+
+- **The board is a piece of the Map.** It is a carved wooden board between two scroll rollers. The letters are cut into the wood and gilded.
+- **The Lamb stands over the sign** in iron, where the reference has its dragon. That is the series in one picture: the Lamb wins.
+- **The scarlet thread** is wound round the right-hand chain. It is the series' running symbol.
+- **The sign lives in each segment's own world.** It hangs in the Margins, the Light Lab or Memory Meadow, with a depth-of-field blur behind it, so it never looks like a flat graphic.
+- **It moves like a kids' show.** The sign swings in on its chains, the rider board wobbles, the iron lamb hops with a "baa", a glint crosses the gold, and the kids shout the segment's name.
+
+There are four cards:
+
+| Card | Board | Rider board | Shout |
+|---|---|---|---|
+| Episode title | LET THERE BE LIGHT | EPISODE 1 · GENESIS 1:1-5 | "Episode one... Let there be light!" |
+| The Margins | THE MARGINS | MEET THE ARK CREW | "The Margins!" |
+| The Light Lab | THE LIGHT LAB | HOW DOES LIGHT WORK? | "The Light Lab!" |
+| Memory Meadow | MEMORY MEADOW | SING IT: GENESIS 1:1 | "Memory Meadow!" |
+
+The sign is one reusable 3D object (`studio/web/js/waymarker.js` with `episode/bumper.js`). A new segment card for any later episode needs only a few lines of code.
+
+---
+
+## Trimming to 20:00 (recommended before upload)
+
+Cuts that keep the story and the teaching intact:
+
+1. **Light Lab (3:29 now):** cut the "light is fast" globe beat (lines 122–124: the race round the globe, the sun's 8 minutes 20 seconds, the internet riding on light). That saves about 30 s. The candle box, the prism, Kami's colours and the quiz all stay.
+2. **Light Lab:** shorten "what Truth sees" (lines 133–135). That saves about 15 s.
+3. **Act One (3:48 now):** tighten the workbench scene after Dad goes next door. Keep Eternity taking the dead lamp to the bench, because Act Four pays it off. That saves about 30 s.
+4. **The Margins (1:29 now):** merge two Ark Crew entrances (Joey's overshoot and Dusty refusing to move). That saves about 15 s.
+5. **Act Three (2:51 now):** trim the run between "the ink spills" and Eternity stepping in front. That saves about 15 s.
+
+Together these bring the runtime to about 20:00. Each cut is a few lines in the matching `studio/web/js/episode/s01e01_*.js` file, followed by a re-render of that part only. Once the real cast is recorded, recheck the runtime: child actors usually read slower than the placeholder voices.
+
+---
+
+## Before public release
+
+1. **Voices are placeholders.** They are neural text-to-speech voices that lock timing and performance for the animators. Replace them with the cast's recorded lines from the recording script, `S01E01_Let_There_Be_Light_Recording_Script.md`. The timing sheet gives every line's start time.
+2. **Replace or relicense eight share-alike sound effects.** These are CC BY-SA: rain_loop, thunder_crack, thunder_far, dog_bark, dog_bark2, spark_pop, whoosh and footsteps_wood. Putting a CC BY-SA sound into a video makes the video an adaptation, so either replace them with CC0 or licensed library sounds (recommended), or release the episode under CC BY-SA. Details are in `studio/audio/sfx/CREDITS.md`.
+3. **Check the name and handle.** Clear the channel name, YouTube handle and trademark before upload (see `../series/BRAND_KIT.md`).
+
+---
+
+## Credits block (required attribution; paste into the description)
+
+```
+Sound effects via Wikimedia Commons:
+- Dog growl: Faragó T, Pongrácz P, Miklósi Á, Huber L, Virányi Z, Range F (2010),
+  PLoS ONE, doi:10.1371/journal.pone.0015175, CC BY 2.5
+- Snare roll: Kevin MacLeod (incompetech.com), Licensed under Creative Commons:
+  By Attribution 3.0
+- Wind: luc de bruijn, CC BY 3.0
+- Heartbeat: HerbertBoland, CC BY 3.0
+- Rain, thunder, dog barks, spark, whoosh, footsteps: Shirleen.Kay, Jud McCranie,
+  Amuzujoe, Amada44, Subhashish Panigrahi, Rushenb, Hippocampuz, CC BY-SA 3.0/4.0
+  (delete this line once those sounds are replaced)
+- Public-domain and CC0 sounds: PDSounds.org contributors, Knites, Darklanlan
+
+Music and stingers:
+- Original score rendered with the FluidR3_GM SoundFont by Frank Wen (MIT licence)
+- Instrument samples from the FluidR3_GM SoundFont by Frank Wen
+  (via gleitz/midi-js-soundfonts), CC BY 3.0
+- "Amazing Grace" (public domain) piano arrangement rendered with Salamander Grand
+  Piano V3 samples by Alexander Holm, CC BY 3.0
+
+Scripture: King James Version (public domain).
+```
+
+The full source list is in `studio/audio/sfx/CREDITS.md` and `assets/CREDITS.md`.
