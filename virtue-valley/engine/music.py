@@ -427,6 +427,34 @@ def compose(cue):
         melody(s, 2, ch, 4, 64, MINOR, center=71, vel=62, seed=seed, density=0.6, rest_prob=0.25, legato=0.7)
         bass(s, 3, ch, 4, "walk", 36, 62)
         return s
+    if cue == "reverent":
+        # prayer / verse: slow, hushed, hymn-like.  Harp + celesta + soft choir, no percussion at all.
+        s = Song(62)
+        ch = prog("D G/D D A/C# Bm G D/A A D G Em A D Bm G A", 3)
+        s.inst(0, 46, 76, 54, 80)       # harp
+        s.inst(1, 52, 54, 64, 100)      # choir aahs
+        s.inst(2, 49, 50, 70, 100)      # slow strings
+        s.inst(3, 8, 62, 76, 90)        # celesta
+        arp(s, 0, ch, 4, 0.5, 50, 44, "updown", octaves=2, accent=4)
+        pad(s, 1, ch, 4, 57, 69, 34)
+        pad(s, 2, ch, 4, 45, 57, 32)
+        melody(s, 3, ch, 4, 62, MAJOR, center=78, vel=44, seed=seed, density=0.3, rest_prob=0.45, legato=1.0)
+        return s
+    if cue == "parable":
+        # once-upon-a-time storytelling: lilting 6/8-feel in 3, harp, flute, pizzicato, warm low strings.
+        s = Song(84, 3)
+        ch = prog("G C G D Em C D G C Am D G Em C D D", 3)
+        s.inst(0, 46, 82, 50, 70)       # harp
+        s.inst(1, 73, 76, 72, 80)       # flute
+        s.inst(2, 45, 66, 60, 40)       # pizz
+        s.inst(3, 42, 64, 64, 70)       # cello
+        s.inst(4, 68, 60, 40, 70)       # oboe answer
+        arp(s, 0, ch, 3, 0.5, 55, 48, "up", octaves=2, accent=6)
+        melody(s, 1, ch, 3, 67, MAJOR, center=79, vel=62, seed=seed, density=0.55, rest_prob=0.25, legato=0.9)
+        melody(s, 4, ch, 3, 67, MAJOR, center=72, vel=44, seed=seed + 11, density=0.3, rest_prob=0.55, legato=0.9)
+        comp(s, 2, ch, 3, [1, 2], 55, 67, 40, 0.3)
+        bass(s, 3, ch, 3, "root", 36, 58)
+        return s
     raise ValueError(cue)
 
 
@@ -639,7 +667,7 @@ def add_vox(audio, song):
 
 JINGLES = ("intro", "outro")
 
-CUES = ["theme", "pastoral", "playful", "tension", "sad", "wonder", "triumph", "night", "think", "storm", "warm", "mystery"]
+CUES = ["theme", "pastoral", "playful", "tension", "sad", "wonder", "triumph", "night", "think", "storm", "warm", "mystery", "reverent", "parable"]
 
 
 def render_cue(cue, force=False):

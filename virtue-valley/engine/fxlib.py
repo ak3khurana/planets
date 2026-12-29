@@ -325,6 +325,43 @@ def draw_golden_blossom(c, sc, u):
         c.drawPath(star_path(x + math.cos(a + u * 0.1) * d, y + math.sin(a + u * 0.1) * d * 0.7, 9 * tw + 3, 4 * tw + 1, 4), fill("#fff6c8", alpha=0.85 * tw * min(1, u)))
 
 
+def draw_vine_glory(c, sc, u, t):
+    """Series finale: the whole Spirit Vine bursts into golden light (u = seconds since the fx; persistent)."""
+    if u < 0 or not sc.vine:
+        return
+    cx, cy = 960, (sc.beam_y or 320) + 40
+    b = clamp(u / 1.2, 0, 1)
+    if u < 7:
+        glow(c, 960, 540, 1400 * b, "#ffe9a0", 0.5 * b * (1 - clamp((u - 3.5) / 3.5, 0, 1)))
+    glow(c, cx, cy, 700 + 30 * math.sin(u * 2), "#ffd23f", 0.45 * min(1, u))
+    k = ease_out_back(clamp(u / 2.0, 0, 1))
+    c.save(); c.translate(cx, cy); c.rotate(u * 6)
+    for j in range(18):
+        c.rotate(360 / 18)
+        c.drawPath(poly([(0, -10), (900 * k, -40 * k), (900 * k, 40 * k), (0, 10)]),
+                   fill("#fff1a6", alpha=0.14, blend=skia.BlendMode.kScreen))
+    c.restore()
+    # light running along the vine
+    path = skia.Path()
+    path.moveTo(*sc.vine[0])
+    for q in sc.vine[1:]:
+        path.lineTo(*q)
+    c.drawPath(path, stroke("#fff1a6", 14, 0.65 * min(1, u), blur=6))
+    meas = skia.PathMeasure(path, False)
+    L = meas.getLength()
+    for j in range(10):
+        d = ((u * 260 + j * L / 10) % L)
+        pos, _tan = meas.getPosTan(d)
+        c.drawPath(star_path(pos.x(), pos.y(), 16, 6, 4), fill("#ffffff", alpha=0.9 * min(1, u)))
+    r = random.Random(91)
+    for j in range(40):
+        a = r.uniform(0, 2 * math.pi)
+        d = r.uniform(120, 760)
+        tw = 0.5 + 0.5 * math.sin(u * 3 + r.uniform(0, 6))
+        c.drawPath(star_path(cx + math.cos(a + u * 0.05) * d, cy + 140 + math.sin(a + u * 0.05) * d * 0.5, 9 * tw + 3, 4 * tw + 1, 4),
+                   fill("#fff6c8", alpha=0.85 * tw * min(1, u)))
+
+
 # ------------------------------------------------------------------ guilt stone
 def draw_stone(c, s, t):
     size = s["size"]
@@ -420,10 +457,19 @@ def draw_emote(c, kind, x, y, u):
         if int(u * 6) % 2 == 0:
             c.drawPath(poly([(-6, 12), (8, 12), (-2, 32), (12, 32), (-12, 62), (-4, 38), (-16, 38)]), fill("#ffe066", alpha=a))
     elif kind == "anger":
-        for j in range(4):
-            c.save(); c.rotate(j * 90 + 45)
-            c.drawPath(smooth_open([(6, 6), (22, 4), (26, 22)]), stroke("#ff3d3d", 7, a))
-            c.restore()
+        # a jagged red "GRR!" burst with two steam puffs (mirror-symmetric, never a pinwheel)
+        k = 1 + 0.06 * math.sin(u * 14)
+        pts = []
+        for j in range(16):
+            ang = math.pi * 2 * j / 16
+            rr = (50 if j % 2 == 0 else 34) * k
+            pts.append((math.cos(ang) * rr * 1.25, math.sin(ang) * rr))
+        c.drawPath(poly(pts), fill("#ff3d3d", alpha=a))
+        c.drawPath(poly(pts), stroke("#8a0f0f", 4, a))
+        draw_text(c, "GRR!", 0, 12, font("title", 30), "#ffffff", "center", alpha=a)
+        for side in (-1, 1):
+            v = (u * 1.3 + (0.5 if side > 0 else 0)) % 1
+            c.drawCircle(side * 58, -40 - 40 * v, 12 + 10 * v, fill("#ffffff", alpha=a * 0.8 * (1 - v)))
     elif kind == "tear":
         d = smooth_closed([(0, -24), (13, 4), (0, 18), (-13, 4)])
         c.drawPath(d, fill("#8fd3ff", alpha=a))

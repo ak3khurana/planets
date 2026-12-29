@@ -166,7 +166,7 @@ def mouth_for(plan, cid, t):
 
 
 def draw_char(c, cid, x, y, s, t, emotion="happy", mouth=0.0, speaking=False, facing=1, look=(0.0, 0.05),
-              wave=False, bounce=0.0, arms=None, action=None, phase=0.0, hop_t=None, cheer=False):
+              wave=False, bounce=0.0, arms=None, action=None, phase=0.0, hop_t=None, cheer=False, closed_eyes=False):
     """Card characters: breathing, sway, speech bobs, bouncy dancing with squash & stretch."""
     ch = CAST[cid]
     p = Pose(t=t, emotion=emotion, mouth=float(mouth), speaking=speaking, look=look)
@@ -211,6 +211,10 @@ def draw_char(c, cid, x, y, s, t, emotion="happy", mouth=0.0, speaking=False, fa
                 wsx *= 1 - 0.05 * (1 - abs(2 * v - 1)) * 0.5
                 p.arm_l = max(p.arm_l, 60 + 70 * math.sin(math.pi * v))
                 p.arm_r = max(p.arm_r, 60 + 70 * math.sin(math.pi * v))
+    if closed_eyes:
+        p.blink = 1.0
+        p.head_rot += 7
+        p.look = (0.0, 0.6)
     if speaking:
         dy -= 6 * mouth
         p.head_dy -= 5 * mouth
@@ -502,12 +506,18 @@ def render_card(r, plan, t, dt, state):
     c = r.surf.getCanvas()
     rel = t - plan.start
     remain = plan.end - t
+    import faithcards
+    import shadow
     fn = {"TITLE": title_card, "QUESTION": question_card, "MANTRA": mantra_card, "QUIZ": quiz_card,
-          "MISSION": mission_card, "GROWNUPS": grownups_card, "OUTRO": outro_card, "CTA": cta_card}[plan.type]
+          "MISSION": mission_card, "GROWNUPS": grownups_card, "OUTRO": outro_card, "CTA": cta_card,
+          "VERSE": faithcards.verse_card, "DIAGRAM": faithcards.diagram_card, "PRAYER": faithcards.prayer_card,
+          "PARABLE": shadow.parable_card}[plan.type]
     c.save()
     fn(r, c, plan, t, rel, state)
     c.restore()
-    if plan.type not in ("TITLE", "OUTRO"):
+    if plan.type == "PRAYER":
+        pass                      # the prayer card shows the words itself
+    elif plan.type not in ("TITLE", "OUTRO"):
         skip = None
         if plan.type in ("MANTRA",):
             skip = r.header["MANTRA"]

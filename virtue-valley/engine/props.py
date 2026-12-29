@@ -336,5 +336,191 @@ def draw_prop(c, pid, t=0.0, state=None):
             c.drawPath(smooth_closed([(-8, 0), (-10, -30), (0, -40), (10, -30), (8, 0)]), stroke("#b08a10", 2))
             c.restore()
         c.drawOval(ellipse(0, -2, 14, 6), fill("#e8c030"))
+    elif pid in S2_PROPS:
+        S2_PROPS[pid](c, t)
     else:
         c.drawCircle(0, -20, 20, fill("#ff00ff"))
+
+
+# ====================================================================== Series 2 props
+def _kite(c, t, broken=False):
+    sw = 0 if broken else 6 * math.sin(t * 1.7)
+    c.save()
+    c.rotate(-24 if broken else sw * 0.8)
+    body = poly([(0, -150), (52, -92), (0, -10), (-52, -92)])
+    c.drawPath(body, fill(shader=lin(-52, -150, 52, -10, ["#ff5c8a", "#ffb21a", "#5cc8ff"])))
+    c.drawLine(0, -150, 0, -10, stroke("#ffffff", 3, 0.8)); c.drawLine(-52, -92, 52, -92, stroke("#ffffff", 3, 0.8))
+    if broken:
+        c.drawPath(poly([(6, -120), (22, -98), (8, -86), (20, -64)]), stroke(INK, 3))
+        c.drawPath(poly([(30, -110), (52, -92), (34, -86)]), fill("#3a2a20", alpha=0.25))
+    c.drawPath(body, stroke(INK, 2.6, 0.85))
+    tail = [(0, -10)] + [(10 * math.sin(k * 1.3 + t * (0 if broken else 3)), -10 + k * 22) for k in range(1, 6)]
+    c.drawPath(smooth_open(tail), stroke("#5a3c22", 2.5))
+    for k in range(1, 5):
+        x, y = tail[k]
+        c.drawPath(poly([(x, y - 7), (x + 9, y), (x, y + 7), (x - 9, y)]), fill(("#ff5c8a", "#ffe04a", "#5cd65c", "#9b6bff")[k - 1]))
+    c.restore()
+    if not broken:
+        c.drawPath(smooth_open([(0, -10), (-60, 60), (-110, 160)]), stroke("#ffffff", 1.6, 0.7))
+
+
+def _nest(c, t):
+    c.drawOval(ellipse(0, -18, 62, 24), fill(shader=rad(0, -24, 70, ["#b08850", "#8a6438", "#5e4022"])))
+    rnd = random.Random(4)
+    for k in range(22):
+        a = rnd.uniform(0, math.pi)
+        c.drawLine(-60 + k * 5.6, -26 + rnd.uniform(-8, 10), -50 + k * 5.6 + rnd.uniform(-12, 12), -6 + rnd.uniform(-6, 8),
+                   stroke("#6b4a28", 2.4, 0.8))
+    # baby bird peeking
+    bob = 3 * math.sin(t * 4)
+    c.drawCircle(8, -46 + bob, 20, fill(shader=rad(2, -52, 26, ["#e8f2ff", "#9fc6ff", "#6a9ae0"])))
+    c.drawCircle(15, -52 + bob, 3.6, fill(INK)); c.drawCircle(16, -53 + bob, 1.2, fill("#ffffff"))
+    c.drawPath(poly([(24, -48 + bob), (38, -44 + bob), (24, -40 + bob)]), fill("#ffb21a"))
+    c.drawPath(smooth_open([(-4, -64 + bob), (0, -72 + bob), (6, -64 + bob)]), stroke("#6a9ae0", 2.5))
+    c.drawOval(ellipse(0, -14, 64, 16), stroke("#5e4022", 3, 0.7))
+
+
+def _pot(c, x=0):
+    c.drawPath(poly([(x - 34, -56), (x + 34, -56), (x + 26, 0), (x - 26, 0)]), fill(shader=lin(x - 34, 0, x + 34, 0, ["#c9653a", "#e88a5a", "#b0502a"])))
+    c.drawPath(rrect_path(x - 40, -66, 80, 16, 5), fill("#d9744a"))
+    c.drawPath(poly([(x - 34, -56), (x + 34, -56), (x + 26, 0), (x - 26, 0)]), stroke(INK, 2.2, 0.7))
+
+
+def _seedling(c, t):
+    _pot(c)
+    sw = 3 * math.sin(t * 1.6)
+    c.drawPath(smooth_open([(0, -60), (2 + sw, -96)]), stroke("#4f9a3c", 5))
+    for sgn in (-1, 1):
+        c.drawPath(smooth_closed([(2 + sw, -94), (2 + sw + sgn * 26, -112), (2 + sw + sgn * 12, -90)], 0.5), fill("#62c04e"))
+
+
+def _flowerpot(c, t):
+    _pot(c)
+    for k, (dx, h, col) in enumerate(((-18, 110, "#ff8fb8"), (2, 140, "#ffd23f"), (22, 116, "#ffffff"))):
+        sw = 3 * math.sin(t * 1.5 + k)
+        c.drawPath(smooth_open([(dx * 0.4, -60), (dx + sw, -h)]), stroke("#4f9a3c", 4))
+        c.drawPath(smooth_closed([(dx * 0.6, -80), (dx * 0.6 + 18, -92), (dx * 0.6 + 6, -76)], 0.5), fill("#62c04e"))
+        for j in range(6):
+            a = j / 6 * math.tau + t * 0.3
+            c.drawCircle(dx + sw + math.cos(a) * 12, -h + math.sin(a) * 12, 9, fill(col))
+        c.drawCircle(dx + sw, -h, 7, fill("#ffb21a" if col != "#ffd23f" else "#a85d00"))
+
+
+def _easel(c, ruined, t):
+    c.drawLine(-50, 0, -20, -200, stroke("#8a6038", 7)); c.drawLine(50, 0, 20, -200, stroke("#8a6038", 7))
+    c.drawLine(0, -180, 0, 0, stroke("#7a5230", 6))
+    c.drawPath(rrect_path(-78, -196, 156, 120, 6), fill("#fffdf4"))
+    c.drawPath(rrect_path(-78, -196, 156, 120, 6), stroke("#8a6038", 6))
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(-74, -192, 74, -80))
+    c.drawRect(skia.Rect.MakeLTRB(-74, -192, 74, -130), fill("#9fd8ff"))
+    c.drawRect(skia.Rect.MakeLTRB(-74, -130, 74, -80), fill("#8fd16b"))
+    c.drawCircle(40, -165, 14, fill("#ffd23f"))
+    for k in range(3):
+        c.drawCircle(-46 + k * 34, -120, 9, fill(("#ff5c8a", "#ffffff", "#b98cff")[k]))
+    c.drawPath(smooth_closed([(-20, -100), (-8, -150), (10, -150), (20, -100)], 0.4), fill("#ff4d5e"))
+    if ruined:
+        for k, (x, w, col) in enumerate(((-40, 26, "#5a8fd8"), (-6, 34, "#8a5ad8"), (30, 22, "#5a8fd8"))):
+            c.drawPath(smooth_closed([(x - w / 2, -196), (x + w / 2, -196), (x + w / 3, -120 + 20 * k), (x, -96 + 10 * k),
+                                      (x - w / 3, -120 + 20 * k)], 0.4), fill(col, alpha=0.85))
+    c.restore()
+
+
+def _toy_lamb(c, t):
+    c.save(); c.scale(1.5, 1.5)
+    _toy_lamb_body(c, t)
+    c.restore()
+
+
+def _toy_lamb_body(c, t):
+    for k in range(8):
+        a = k / 8 * math.tau
+        c.drawCircle(math.cos(a) * 26, -38 + math.sin(a) * 16, 15.5, fill("#b8a8a0"))
+    for k in range(8):
+        a = k / 8 * math.tau
+        c.drawCircle(math.cos(a) * 26, -38 + math.sin(a) * 16, 14, fill("#fff8f0"))
+    c.drawOval(ellipse(0, -38, 30, 20), fill("#fff8f0"))
+    c.drawOval(ellipse(30, -48, 14, 12), fill("#ffd9e4"))
+    c.drawCircle(34, -50, 2.4, fill(INK))
+    for lx in (-16, -4, 10, 20):
+        c.drawLine(lx, -24, lx, -4, stroke("#ffd9e4", 5))
+    c.drawPath(smooth_closed([(22, -58), (14, -66), (24, -62)], 0.4), fill("#ff8fb8"))
+    c.drawOval(ellipse(0, -38, 34, 22), stroke("#d8c8c0", 2, 0.6))
+
+
+def _bread(c, t):
+    c.drawPath(smooth_closed([(-60, 0), (-64, -30), (-30, -52), (30, -52), (64, -30), (60, 0)], 0.4),
+               fill(shader=rad(-10, -40, 80, ["#f6c36a", "#d9913a", "#a8642a"])))
+    for k in range(3):
+        c.drawPath(smooth_open([(-30 + k * 26, -46), (-20 + k * 26, -30)]), stroke("#fbe3b0", 4))
+    c.drawPath(smooth_closed([(-60, 0), (-64, -30), (-30, -52), (30, -52), (64, -30), (60, 0)], 0.4), stroke(INK, 2.2, 0.6))
+
+
+def _umbrella(c, t):
+    c.drawLine(0, 0, 0, -150, stroke("#5a3c22", 5))
+    c.drawPath(smooth_open([(0, 0), (0, 10), (-14, 10)]), stroke("#5a3c22", 5))
+    top = skia.Path(); top.moveTo(-90, -140)
+    for k in range(6):
+        x0 = -90 + k * 30
+        top.quadTo(x0 + 15, -128, x0 + 30, -140)
+    top.cubicTo(80, -230, -80, -230, -90, -140); top.close()
+    c.drawPath(top, fill(shader=lin(-90, 0, 90, 0, ["#ff5c8a", "#ffd23f", "#5cc8ff"])))
+    c.drawPath(top, stroke(INK, 2.4, 0.8))
+
+
+def _blanket(c, t):
+    c.drawPath(poly([(-150, 0), (150, 0), (120, -40), (-120, -40)]), fill("#ff6b6b"))
+    for k in range(5):
+        c.drawLine(-140 + k * 70, 0, -112 + k * 58, -40, stroke("#ffffff", 8, 0.8))
+    c.drawLine(-135, -20, 135, -20, stroke("#ffffff", 8, 0.8))
+    c.drawPath(poly([(-150, 0), (150, 0), (120, -40), (-120, -40)]), stroke(INK, 2, 0.6))
+
+
+def _sandcastle(c, t, broken=False):
+    sand = ["#f6dca0", "#e8c27a", "#c9a05a"]
+    if broken:
+        c.drawPath(smooth_closed([(-110, 0), (-90, -40), (-40, -60), (10, -48), (60, -70), (110, -24), (120, 0)], 0.4),
+                   fill(shader=rad(0, -40, 130, sand)))
+        c.drawPath(poly([(40, -70), (56, -100), (60, -68)]), fill("#e8c27a"))
+        c.drawLine(56, -100, 64, -130, stroke("#8a6038", 2.5))
+        c.drawPath(poly([(64, -130), (84, -124), (64, -118)]), fill("#ff5c8a"))
+        return
+    c.drawPath(rrect_path(-100, -60, 200, 60, 6), fill(shader=lin(0, -60, 0, 0, sand)))
+    for x in (-80, 0, 80):
+        h = 130 if x == 0 else 100
+        c.drawPath(rrect_path(x - 26, -h, 52, h, 4), fill(shader=lin(0, -h, 0, 0, sand)))
+        for k in range(3):
+            c.drawRect(skia.Rect.MakeLTRB(x - 26 + k * 20, -h - 10, x - 14 + k * 20, -h), fill("#e8c27a"))
+    c.drawLine(0, -140, 0, -176, stroke("#8a6038", 2.5))
+    c.drawPath(poly([(0, -176), (24, -168), (0, -160)]), fill("#ff5c8a"))
+    c.drawPath(rrect_path(-14, -40, 28, 40, 14), fill("#a8803a"))
+
+
+def _medal(c, t):
+    c.drawPath(poly([(-20, -120), (-6, -120), (8, -60), (-8, -60)]), fill("#3d7bff"))
+    c.drawPath(poly([(20, -120), (6, -120), (-8, -60), (8, -60)]), fill("#ff4d5e"))
+    c.drawCircle(0, -40, 34, fill(shader=rad(-10, -50, 44, ["#fff1a6", "#ffd23f", "#c98a00"])))
+    c.drawCircle(0, -40, 34, stroke("#a06a00", 3))
+    from characters import star
+    star(c, 0, -40, 16, "#fff6c8")
+    s_ = 0.5 + 0.5 * math.sin(t * 3)
+    c.drawCircle(-14, -54, 5 * s_, fill("#ffffff", alpha=0.8))
+
+
+def _bible(c, t):
+    c.drawPath(rrect_path(-56, -24, 112, 24, 5), fill("#e8d8b0"))
+    c.drawPath(rrect_path(-60, -40, 120, 20, 6), fill(shader=lin(0, -40, 0, -20, ["#9a2030", "#6a1020"])))
+    c.drawPath(rrect_path(-60, -4, 120, 8, 4), fill("#6a1020"))
+    c.drawLine(-50, -12, 50, -12, stroke("#ffd76a", 2))
+    c.drawRect(skia.Rect.MakeLTRB(-4, -38, 4, -22), fill("#ffd76a"))
+    c.drawRect(skia.Rect.MakeLTRB(-10, -33, 10, -27), fill("#ffd76a"))
+    c.drawPath(smooth_closed([(30, -4), (36, -4), (38, 22), (33, 16), (28, 22)], 0.3), fill("#e0303a"))
+    glow(c, 0, -20, 70, "#fff1b8", 0.25)
+
+
+S2_PROPS = {
+    "kite": lambda c, t: _kite(c, t), "kite_broken": lambda c, t: _kite(c, t, True), "nest": _nest,
+    "seedling": _seedling, "flowerpot": _flowerpot, "painting": lambda c, t: _easel(c, False, t),
+    "painting_ruined": lambda c, t: _easel(c, True, t), "toy_lamb": _toy_lamb, "bread_loaf": _bread,
+    "umbrella": _umbrella, "picnic_blanket": _blanket, "sandcastle": lambda c, t: _sandcastle(c, t),
+    "sandcastle_broken": lambda c, t: _sandcastle(c, t, True), "medal": _medal, "bible": _bible,
+}

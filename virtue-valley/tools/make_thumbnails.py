@@ -27,6 +27,7 @@ import skia  # noqa: E402
 
 import cards  # noqa: E402
 import fxlib  # noqa: E402
+import series  # noqa: E402
 from art import (H, W, draw_text, fill, font, glow, hexc, lin, mix, poly, rad, shade,  # noqa: E402
                  smooth_closed, stroke)
 from characters import CAST, Pose  # noqa: E402
@@ -514,10 +515,201 @@ def hero_and_props(c, num, accent):
     raise ValueError(num)
 
 
+# ------------------------------------------------------------------ Series 2: The Fruit of the Spirit
+# One strong face + one story object + two-line question, same grammar as Series 1, plus a
+# gold "FRUIT OF THE SPIRIT" ribbon so the series is recognisable at a glance in a feed.
+EP2 = {
+    1: dict(scene=("forest", "day", "clear", "whole"), text=["WHO WILL", "STOP?"]),
+    2: dict(scene=("meadow", "day", "cloudy", "whole"), text=["WORST", "DAY EVER?"]),
+    3: dict(scene=("cottage", "night", "storm", "whole"), text=["CODY'S", "SECRET FEAR"]),
+    4: dict(scene=("garden", "day", "clear", "whole"), text=["JUST ONE", "PEEK?!"]),
+    5: dict(scene=("fair", "day", "clear", "whole"), text=["KIND", "TO HER?!"]),
+    6: dict(scene=("orchard", "day", "clear", "whole"), text=["WIN OR", "HELP?"]),
+    7: dict(scene=("meadow", "day", "rain", "whole"), text=["JUST SKIP", "ONCE?"]),
+    8: dict(scene=("pond", "day", "clear", "whole"), text=["CODY,", "STOP!"]),
+    9: dict(scene=("fair", "day", "clear", "whole"), text=["SPLASH FOR", "SPLASH?"]),
+    10: dict(scene=("vine_arbor", "sunset", "clear", "whole"), text=["CAN IT BE", "SAVED?"]),
+}
+
+
+def series_ribbon(c, text="FRUIT OF THE SPIRIT"):
+    """Gold ribbon under the badge: the series brand."""
+    f = font("title", 40)
+    tw = f.measureText(text)
+    x0, y0, h = 46, 228, 62
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0 + 5, y0 + 8, tw + 64, h), 18, 18), fill("#000000", alpha=0.3, blur=6))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0 - 6, y0 - 6, tw + 76, h + 12), 22, 22), fill(INK))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x0, y0, tw + 64, h), 18, 18),
+                fill(shader=lin(0, y0, 0, y0 + h, ["#fff3b0", "#ffc531", "#e8961a"])))
+    draw_text(c, text, x0 + 32 + tw / 2, y0 + h * 0.72, f, "#ffffff", "center", outline_color="#7a3d00", outline_w=8)
+
+
+def broken_branch(c, x, y, s):
+    """A snapped-off vine branch with drooping leaves (Series 2 finale)."""
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    c.rotate(-14)
+    br = skia.Path()
+    br.moveTo(-190, 10)
+    br.cubicTo(-90, -30, 40, 30, 170, -10)
+    c.drawPath(br, stroke("#3b2414", 40))
+    c.drawPath(br, stroke("#7a4a26", 30))
+    c.drawPath(br, stroke("#a86c3a", 8, 0.7))
+    # jagged snapped end
+    c.drawPath(poly([(160, -28), (196, -20), (182, -8), (204, 2), (176, 8), (160, 8)]), fill("#e9c58f"))
+    for i, (lx, ang) in enumerate([(-130, 120), (-60, 70), (10, 115), (80, 65), (130, 110)]):
+        c.save()
+        c.translate(lx, -6 + 10 * math.sin(lx / 50))
+        c.rotate(ang)
+        leaf = skia.Path()
+        leaf.moveTo(0, 0)
+        leaf.cubicTo(20, -24, 70, -22, 96, 0)
+        leaf.cubicTo(70, 22, 20, 24, 0, 0)
+        c.drawPath(leaf, fill("#93a63c" if i % 2 else "#b4b24a"))
+        c.drawPath(leaf, stroke("#3b2414", 5))
+        c.drawLine(4, 0, 84, 0, stroke("#5c6b22", 3))
+        c.restore()
+    c.drawCircle(-150, 40, 22, fill("#8f5bd6"))
+    c.drawCircle(-122, 54, 20, fill("#7d49c4"))
+    c.drawCircle(-150, 40, 22, stroke("#3b2414", 4))
+    c.drawCircle(-122, 54, 20, stroke("#3b2414", 4))
+    c.restore()
+
+
+def hero_and_props_s2(c, num, accent):
+    if num == 1:      # Benny stuck in the mud; Brij's helping hand reaches in
+        sticker(c, lambda k: prop(k, "mud", 640, 1080, 4.6), outer=10, inner=6)
+        sticker(c, lambda k: char(k, "benny", 620, 1200, 2.9, "hurt", arms=(150, 150), rot=-8,
+                                  look=(0.8, -0.5), tears=0.6), outer=17, inner=10)
+        sticker(c, lambda k: char(k, "brij", 1430, 1180, 2.05, "worried", arms=(30, 150), look=(-0.9, 0.2),
+                                  facing=-1), outer=13, inner=8)
+        emote(c, "heart", 1250, 640, 1.5)
+        emote(c, "question", 840, 260)
+        return 620, 440
+    if num == 2:      # Ruby, furious, and her snapped kite
+        sticker(c, lambda k: (burst(k, 1400, 830, 250, "#ffe066", n=13, rot=10),
+                              prop(k, "kite_broken", 1400, 900, 3.6, rot=-10)), outer=12, inner=7)
+        sticker(c, lambda k: char(k, "ruby", 600, 1150, 3.45, "angry", arms=(90, 20), head_rot=-6,
+                                  look=(0.9, 0.1)))
+        emote(c, "anger", 820, 250)
+        return 600, 430
+    if num == 3:      # Cody, scared in the storm, clutching a lantern
+        lightning(c, 1500, 470, 1.25)
+        sticker(c, lambda k: char(k, "cody", 620, 1180, 3.2, "scared", arms=(40, 52), look=(0.6, -0.3),
+                                  holding="lantern", hold_s=1.25, shock=0.9))
+        glow(c, 860, 760, 260, "#ffd36b", 0.55)
+        emote(c, "sweat", 840, 250)
+        return 620, 430
+    if num == 4:      # Gigi tempted to dig up her seed
+        sticker(c, lambda k: (glow(k, 1420, 880, 220, "#c9ff9a", 0.7), prop(k, "seedling", 1420, 1000, 3.4)),
+                outer=12, inner=7)
+        sparkles(c, [(1290, 700, 30), (1580, 760, 24), (1520, 620, 20)])
+        sticker(c, lambda k: char(k, "gigi", 600, 1170, 3.3, "sneaky", arms=(90, 60), head_rot=8,
+                                  look=(0.95, 0.4)))
+        emote(c, "question", 830, 250)
+        return 600, 420
+    if num == 5:      # Shelly, left out, with her painting
+        sticker(c, lambda k: prop(k, "painting", 1420, 980, 2.6, rot=6), outer=12, inner=7)
+        sticker(c, lambda k: char(k, "shelly", 600, 1170, 3.3, "hurt", arms=(30, 30), look=(0.7, 0.3),
+                                  tears=0.7))
+        emote(c, "tear", 820, 270)
+        return 600, 420
+    if num == 6:      # Gigi: the medal or the friend?
+        sticker(c, lambda k: (glow(k, 1420, 820, 240, "#fff1a6", 0.8), prop(k, "medal", 1420, 900, 3.4)),
+                outer=12, inner=7)
+        sparkles(c, [(1290, 650, 30), (1590, 720, 32), (1540, 600, 20)])
+        sticker(c, lambda k: char(k, "gigi", 600, 1170, 3.3, "worried", arms=(60, 30), head_rot=-6,
+                                  look=(0.9, -0.1)))
+        emote(c, "question", 830, 250)
+        return 600, 420
+    if num == 7:      # Benny in the rain, umbrella, a promise to keep
+        sticker(c, lambda k: char(k, "benny", 620, 1160, 3.0, "worried", arms=(120, 40), look=(0.6, -0.3),
+                                  holding="umbrella", hold_s=1.4))
+        sticker(c, lambda k: (burst(k, 1420, 830, 220, "#9fd8ff", n=12, rot=6),
+                              prop(k, "flowerpot", 1420, 980, 3.0, rot=4)), outer=12, inner=7)
+        emote(c, "sweat", 820, 230)
+        return 620, 400
+    if num == 8:      # Cody about to grab the baby bird's nest
+        sticker(c, lambda k: (glow(k, 1420, 860, 220, "#fff1a6", 0.7), prop(k, "nest", 1420, 940, 3.6)),
+                outer=12, inner=7)
+        sticker(c, lambda k: char(k, "cody", 640, 1170, 3.1, "angry", arms=(150, 120), rot=6,
+                                  look=(0.95, 0.3)))
+        emote(c, "exclaim", 1530, 620, 1.7)
+        return 640, 410
+    if num == 9:      # Ruby and her ruined painting
+        sticker(c, lambda k: prop(k, "painting_ruined", 1420, 1000, 2.6, rot=-6), outer=12, inner=7)
+        splash(c, 1330, 720, 1.4)
+        sticker(c, lambda k: char(k, "ruby", 600, 1150, 3.45, "angry", arms=(150, 20), head_rot=-4,
+                                  look=(0.9, 0.2)))
+        emote(c, "anger", 820, 250)
+        return 600, 430
+    if num == 10:     # the broken branch on the Spirit Vine; all nine fruits glowing
+        cols = [series.color(i, 2) for i in range(1, 10)]
+        for i, col in enumerate(cols):
+            a = math.pi * (1.08 + 0.84 * i / 8)
+            fx, fy = 1330 + math.cos(a) * 300, 900 + math.sin(a) * 280
+            glow(c, fx, fy, 80, col, 0.5)
+            fxlib.fruit_shape(c, fx, fy, 46, col, True)
+        sticker(c, lambda k: broken_branch(k, 1330, 860, 1.5), outer=12, inner=7)
+        sticker(c, lambda k: char(k, "gigi", 600, 1170, 3.3, "worried", arms=(60, 60), look=(0.9, -0.2),
+                                  head_rot=-5))
+        emote(c, "question", 830, 250)
+        return 600, 420
+    raise ValueError(num)
+
+
+def thumbnail_s2(path, out_dir, h, num):
+    sid = int(h.get("SERIES", 2))
+    cfg = EP2[num]
+    col = series.color(num, sid)
+    accent = series.accent(num, sid)
+    setting, tm, wt, br = cfg["scene"]
+    surf = skia.Surface(W, H)
+    c = surf.getCanvas()
+    bg = cards.scene_still(setting, tm, wt, br, blur=2.5)
+    p = skia.Paint()
+    night = tm == "night"
+    p.setColorFilter(saturate(1.45 if not night else 1.25, 1.06 if not night else 1.45))
+    c.save()
+    c.translate(960, 540)
+    c.scale(1.12, 1.12)
+    c.translate(-960, -540)
+    c.drawImage(bg, 0, 0, SAMPLING, p)
+    c.restore()
+    if wt in ("storm", "rain"):
+        fxlib.draw_rain(c, 0.37, heavy=wt == "storm")
+    hx, hy = 620, 420
+    light = mix(col, "#ffffff", 0.55)
+    sunburst(c, hx, hy, light, col, n=20, alpha=0.30 if not night else 0.22, rot=4)
+    glow(c, hx, hy, 620, "#ffffff", 0.45 if not night else 0.3)
+    c.drawPaint(fill(shader=rad(960, 520, 1250, [hexc("#000000", 0), hexc(shade(accent, -0.6), 0.15),
+                                                 hexc(shade(accent, -0.75), 0.75)], [0, 0.6, 1])))
+    hero_and_props_s2(c, num, accent)
+    big_text(c, cfg["text"], 1235, 290, accent, maxw=690, max_size=235)
+    badge(c, num, h["VIRTUE"].upper(), accent)
+    series_ribbon(c)
+    cards.logo(c, 205, 955, 0.48, 9.0, 0.0, tagline=False)
+    action_rail(c)
+    img = surf.makeImageSnapshot()
+    small = skia.Surface(1280, 720)
+    sc = small.getCanvas()
+    sc.scale(1280 / W, 720 / H)
+    sc.drawImage(img, 0, 0, skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+    base = os.path.join(out_dir, f"Virtue_Valley_S{sid:02d}E{num:02d}_thumbnail")
+    simg = small.makeImageSnapshot()
+    simg.save(base + ".png")
+    simg.save(base + ".jpg", skia.kJPEG, 92)
+    return base + ".jpg"
+
+
 def thumbnail(path, out_dir):
     ep, _errs = parse(path)
     h = ep.header
     num = int(h["EPISODE"])
+    if int(h.get("SERIES", 1) or 1) > 1:
+        series.set_active(int(h["SERIES"]))
+        return thumbnail_s2(path, out_dir, h, num)
     cfg = EP[num]
     col = VIRTUE_COLORS[num - 1]
     accent = col if col != "#dde8ff" else "#8aa6e8"

@@ -586,6 +586,8 @@ class Renderer:
         # props (not held)
         for pr in st.props:
             if pr["holder"] is None:
+                if sc.beam_y is not None and pr["y"] < GROUND_Y - 100:      # hangs from the arbor beam
+                    c.drawLine(pr["x"], sc.beam_y + 14, pr["x"], pr["y"] - 70 * pr["scale"], stroke("#5a3c22", 3))
                 c.save()
                 c.translate(pr["x"], pr["y"])
                 s = pr["scale"] * min(1.0, 0.6 + (t - pr["t"]) * 4) if t - pr["t"] < 0.1 else pr["scale"]

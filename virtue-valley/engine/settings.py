@@ -43,6 +43,8 @@ class Scene:
     water: tuple = None                                # (x0, y0, x1, y1) world rect for shimmer/ripples
     fruits: list = field(default_factory=list)         # virtue tree fruit positions (world)
     blossom: tuple = None                              # virtue tree golden blossom pos
+    vine: list = field(default_factory=list)           # spirit vine path along the arbor beam (Series 2)
+    beam_y: float = None
     fire: tuple = None                                 # (x, y, scale)
     table_y: float = None
     shelf_y: float = None
@@ -327,6 +329,61 @@ def virtue_tree(c, x, y, s=1.0):
     return [(x + fx * s, y + fy * s) for fx, fy in FRUIT_SLOTS], (x, y - 690 * s)
 
 
+def vine_arbor(c, x, y, s=1.0):
+    """The Spirit Vine on its wooden arbor (Series 2). Returns (fruit slots, vine path points, beam y)."""
+    beam = y - 500 * s
+    lx, rx = x - 520 * s, x + 520 * s
+    soft_shadow(c, x, y + 6, 640 * s, 26 * s, 0.22)
+    wood = ["#7a5230", "#a87a4c", "#8a6038", "#5e3c20"]
+    for px in (lx, rx):
+        c.drawPath(rrect_path(px - 22 * s, beam - 10 * s, 44 * s, y - beam + 14 * s, 8 * s),
+                   fill(shader=lin(px - 22 * s, 0, px + 22 * s, 0, wood, [0, 0.35, 0.7, 1])))
+        c.drawPath(rrect_path(px - 22 * s, beam - 10 * s, 44 * s, y - beam + 14 * s, 8 * s), stroke("#3a2410", 3, 0.7))
+        c.drawPath(rrect_path(px - 34 * s, y - 16 * s, 68 * s, 22 * s, 6 * s), fill("#6a4a2a"))
+    for k in range(7):          # rafters
+        rxk = lx - 60 * s + k * (rx - lx + 120 * s) / 6
+        c.drawPath(rrect_path(rxk - 10 * s, beam - 52 * s, 20 * s, 60 * s, 5 * s), fill("#8a6038"))
+    c.drawPath(rrect_path(lx - 90 * s, beam - 24 * s, rx - lx + 180 * s, 36 * s, 10 * s),
+               fill(shader=lin(0, beam - 24 * s, 0, beam + 12 * s, ["#b0824e", "#7a5230"])))
+    c.drawPath(rrect_path(lx - 90 * s, beam - 24 * s, rx - lx + 180 * s, 36 * s, 10 * s), stroke("#3a2410", 3, 0.7))
+    # the vine: a gnarled trunk up the left post, then along the beam
+    trunk = [(lx + 40 * s, y + 4), (lx + 10 * s, y - 120 * s), (lx + 46 * s, y - 250 * s), (lx + 6 * s, y - 380 * s),
+             (lx + 40 * s, beam + 6 * s)]
+    along = [(lx + 40 * s, beam + 6 * s), (x - 260 * s, beam + 30 * s), (x, beam + 10 * s), (x + 260 * s, beam + 34 * s),
+             (rx - 10 * s, beam + 8 * s), (rx + 60 * s, beam + 40 * s)]
+    c.drawPath(smooth_open(trunk), stroke("#4a2e18", 30 * s))
+    c.drawPath(smooth_open(trunk), stroke("#6e4a2c", 18 * s))
+    c.drawPath(smooth_open(along), stroke("#4a2e18", 16 * s))
+    c.drawPath(smooth_open(along), stroke("#6e4a2c", 9 * s))
+    rnd = random.Random(21)
+    greens = ["#3f8f5a", "#4ea36a", "#62b878", "#3a8050", "#57ad70"]
+    for i in range(70):           # leaves along the beam and down the post
+        if i < 54:
+            u = rnd.uniform(0, 1)
+            cx_ = lx - 60 * s + u * (rx - lx + 140 * s)
+            cy_ = beam + rnd.uniform(-46, 46) * s
+        else:
+            cx_ = lx + rnd.uniform(-30, 70) * s
+            cy_ = rnd.uniform(beam, y - 140 * s)
+        r = rnd.uniform(26, 44) * s
+        g = greens[i % len(greens)]
+        c.drawPath(smooth_closed([(cx_, cy_ - r), (cx_ + r, cy_ - r * 0.2), (cx_ + r * 0.5, cy_ + r * 0.8),
+                                  (cx_ - r * 0.5, cy_ + r * 0.8), (cx_ - r, cy_ - r * 0.2)], 0.4),
+                   fill(shader=rad(cx_ - r * 0.3, cy_ - r * 0.4, r * 1.5, [shade(g, 0.25), g, shade(g, -0.25)])))
+        c.drawLine(cx_, cy_ - r * 0.6, cx_, cy_ + r * 0.6, stroke(shade(g, -0.35), 2, 0.5))
+    for k in range(12):           # curly tendrils
+        tx = lx + k * (rx - lx) / 11
+        c.drawPath(smooth_open([(tx, beam + 30 * s), (tx + 14 * s, beam + 60 * s), (tx - 6 * s, beam + 80 * s),
+                                (tx + 8 * s, beam + 92 * s)]), stroke("#4f9a3c", 3 * s, 0.8))
+    slots = []
+    for i in range(9):
+        fx = x - 440 * s + i * 110 * s
+        fy = beam + (78 if i % 2 == 0 else 120) * s + 14 * math.sin(i * 1.3) * s
+        c.drawLine(fx, beam + 20 * s, fx, fy - 28 * s, stroke("#4a2e18", 4 * s))
+        slots.append((fx, fy))
+    return slots, along, beam
+
+
 # ------------------------------------------------------------------ settings
 def build(setting, time="day", weather="clear", bridge="whole"):
     layers = {}
@@ -370,6 +427,17 @@ def build(setting, time="day", weather="clear", bridge="whole"):
         meadow_flowers(near, -200, 2100, gy - 30, H + 60, 90, seed=8)
         grass_tufts(fg, -200, 2100, H - 30, H + 100, 40, seed=9, s=1.6)
         meadow_flowers(fg, -200, 2100, H, H + 120, 14, seed=10, s=1.8)
+    elif setting == "vine_arbor":
+        far_valley(far, time, seed=16)
+        hl = skia.Path(); hl.moveTo(-PAD_X, 880); hl.cubicTo(400, 740, 1500, 740, W + PAD_X, 880); hl.lineTo(W + PAD_X, H + PAD_Y); hl.lineTo(-PAD_X, H + PAD_Y); hl.close()
+        near.drawPath(hl, fill(shader=lin(0, 750, 0, H, ["#a2da78", "#62b04a"])))
+        sc.fruits, sc.vine, sc.beam_y = vine_arbor(near, 960, 812, 1.0)
+        sc.blossom = None
+        for i in range(12):
+            a = i / 11
+            near.drawCircle(260 + a * 1400, 850 + 30 * (2 * a - 1) ** 2, 7, fill("#d9c49a"))
+        meadow_flowers(near, -100, 2000, 820, H + 40, 70, seed=17)
+        grass_tufts(fg, -200, 2100, H - 20, H + 100, 36, seed=18, s=1.6)
     elif setting == "virtue_tree":
         far_valley(far, time, seed=12)
         hl = skia.Path(); hl.moveTo(-PAD_X, 900); hl.cubicTo(300, 720, 1600, 720, W + PAD_X, 900); hl.lineTo(W + PAD_X, H + PAD_Y); hl.lineTo(-PAD_X, H + PAD_Y); hl.close()

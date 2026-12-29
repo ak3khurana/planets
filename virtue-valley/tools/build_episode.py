@@ -2,6 +2,7 @@
 """Build one Virtue Valley episode: audio mix + parallel segment rendering + mux, SRT and chapters.
 
 usage: build_episode.py scripts/ep01_honesty.vvs [--workers 4] [--force]
+       build_episode.py scripts/s02/e01_love.vvs --out output/s02
 """
 import argparse
 import glob
@@ -65,6 +66,18 @@ def write_srt(plan, path):
             f.write(f"{i}\n{fmt_srt(s)} --> {fmt_srt(e)}\n{line}\n\n")
 
 
+def next_title(script_path, num):
+    """Title of episode num+1 from the same folder (scripts/ for Series 1, scripts/s02/ ...)."""
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(script_path)), "*.vvs"))):
+        with open(f, encoding="utf-8") as fh:
+            head = fh.read(800)
+        m = re.search(r"^EPISODE:\s*(\d+)", head, re.M)
+        t = re.search(r"^TITLE:\s*(.+)$", head, re.M)
+        if m and t and int(m.group(1)) == num + 1:
+            return t.group(1).strip()
+    return None
+
+
 def chapters(plan, first="A Big Problem!"):
     """YouTube chapters: every chapter must last at least 10 s. When one is too short,
     merge it into the next (keep the later, more specific title)."""
@@ -97,11 +110,11 @@ def main():
     num = PLAN.number
     title = ep.header["TITLE"]
     # next episode title for the end slate
-    nxt = sorted(glob.glob(os.path.join(ROOT, "scripts", f"ep{num + 1:02d}_*.vvs")))
-    if nxt:
-        e2, _ = parse(nxt[0])
-        NEXT_TITLE = e2.header["TITLE"]
-    build = os.path.join(ROOT, "build", f"ep{num:02d}")
+    import series
+    sid = series.ACTIVE
+    NEXT_TITLE = next_title(a.script, num)
+    tag = f"ep{num:02d}" if sid == 1 else f"s{sid:02d}e{num:02d}"
+    build = os.path.join(ROOT, "build", tag)
     SEGDIR = os.path.join(build, "segments")
     os.makedirs(SEGDIR, exist_ok=True)
     os.makedirs(a.out, exist_ok=True)
@@ -127,12 +140,17 @@ def main():
             f.write(f"file '{os.path.join(SEGDIR, f'seg{i:02d}.mp4')}'\n")
     video = os.path.join(build, "video.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video], check=True)
-    base = f"Virtue_Valley_Ep{num:02d}_{slug(title)}"
+    if sid == 1:
+        base = f"Virtue_Valley_Ep{num:02d}_{slug(title)}"
+        long_title = f"Virtue Valley — Episode {num}: {title}"
+    else:
+        base = f"Virtue_Valley_S{sid:02d}E{num:02d}_{slug(title)}"
+        long_title = f"Virtue Valley — {series.cfg()['title']} {num}: {title}"
     final = os.path.join(a.out, base + ".mp4")
     dur = round(PLAN.duration * FPS) / FPS
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", wav, "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}",
-                    "-metadata", f"title=Virtue Valley — Episode {num}: {title}",
+                    "-metadata", f"title={long_title}",
                     "-metadata", "artist=Virtue Valley", "-metadata", "language=eng",
                     "-movflags", "+faststart", final], check=True)
     write_srt(PLAN, os.path.join(a.out, base + ".en.srt"))

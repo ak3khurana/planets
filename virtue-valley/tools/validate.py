@@ -19,10 +19,12 @@ def main(paths):
             label = seg.params.get("chapter", seg.params.get("setting", ""))
             print(f"   {seg.type:10s} {label[:38]:38s} {words:5d} words  ~{t:6.1f}s")
         print(f"   TOTAL spoken words: {total_w}   estimated length: {int(total_t // 60)}:{int(total_t % 60):02d}")
-        if not (930 <= total_w <= 1060):
-            print(f"   WARNING: spoken words {total_w} outside target 950–1050")
-        if not (585 <= total_t <= 645):
-            print("   WARNING: estimated length outside 9:45–10:45")
+        sid = int(ep.header.get("SERIES", 1) or 1)
+        w_lo, w_hi, t_lo, t_hi = (930, 1060, 585, 645) if sid == 1 else (1200, 1600, 720, 900)
+        if not (w_lo <= total_w <= w_hi):
+            print(f"   WARNING: spoken words {total_w} outside target {w_lo}–{w_hi}")
+        if not (t_lo <= total_t <= t_hi):
+            print(f"   WARNING: estimated length outside {t_lo // 60}:{t_lo % 60:02d}–{t_hi // 60}:{t_hi % 60:02d}")
         if errors:
             bad += 1
             print(f"   {len(errors)} ERROR(S):")
