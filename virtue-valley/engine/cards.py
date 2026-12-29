@@ -546,7 +546,9 @@ def title_card(r, c, plan, t, rel, state):
         c.drawPaint(fill("#ffffff", alpha=0.8 * (1 - rel / 0.6)))
     # logo: big, then rises
     up = ease(clamp((rel - 5.3) / 0.8, 0, 1))
-    logo(c, 960, 300 - 155 * up, 1.0 - 0.42 * up, rel, 0.3, tagline=True, alpha=1.0)
+    # final size/place keeps the sprout ~66 px from the top: inside the title-safe area
+    # (from Series 2 on, the series name rides in the ribbon over the badge instead of the tagline)
+    logo(c, 960, 300 - 132 * up, 1.0 - 0.46 * up, rel, 0.3, tagline=series.ACTIVE == 1, alpha=1.0)
     # characters pop in
     order = ["bo", "gigi", "shelly", "ruby", "clover", "benny", "cody", "brij"]
     xs = [200, 410, 610, 800, 1120, 1310, 1510, 1720]
@@ -563,7 +565,7 @@ def title_card(r, c, plan, t, rel, state):
     u = rel - 5.7
     if u > 0:
         k = ease_out_back(clamp(u / 0.6, 0, 1))
-        c.save(); c.translate(960, 500); c.scale(k, k)
+        c.save(); c.translate(960, 510); c.scale(k, k)
         ep = r.ep
         col = r.color
         glow(c, 0, 0, 340, col, 0.45)
