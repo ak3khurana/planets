@@ -347,3 +347,121 @@ export async function buildLab(stage) {
   };
   return set;
 }
+
+// ---------------------------------------------------------------- the path to the door home (Act Three)
+// The Margins at the end of the first day: the great page of Day One glowing beside the path, its far edge lifting
+// like a page being turned; the Door Home at the end of the scarlet thread; the ink Drakon rises out of; then the
+// first morning flooding everything with light that has no sun.
+export async function buildPath(stage) {
+  const set = await buildMargins(stage);
+  const { root } = set;
+  const scene = stage.scene;
+  set.globe.visible = false;
+  const sky = root.children.find(c => c.material && c.material.uniforms && c.material.uniforms.top);
+  const U = sky.material.uniforms;
+  const C = (h) => new THREE.Color(h);
+  const SKY = {
+    top: [U.top.value.clone(), C('#3a2f6a'), C('#141436'), C('#f2d690')],
+    hor: [U.hor.value.clone(), C('#e08a5a'), C('#46305e'), C('#fbeac0')],
+    glow: [U.glow.value.clone(), C('#ffae60'), C('#5a3a7a'), C('#ffffff')],
+    fog: [scene.fog.color.clone(), C('#b07a72'), C('#2c2448'), C('#ecd9a8')],
+  };
+  // clear the grass off the path and from under the page
+  const PAGE = { x0: -6.5, x1: 3.5, z0: -5.8, z1: -1.7 };
+  const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+  root.traverse(o => {
+    if (!o.isInstancedMesh) return;
+    for (let i = 0; i < o.count; i++) {
+      o.getMatrixAt(i, m4); m4.decompose(p, q, sc);
+      const onPage = p.x > PAGE.x0 - 0.2 && p.x < PAGE.x1 + 0.2 && p.z > PAGE.z0 - 0.2 && p.z < PAGE.z1 + 0.2;
+      const onPath = Math.abs(p.z) < 0.75 && p.x > -10 && p.x < 9.5;
+      if (onPage || onPath) { sc.setScalar(0); o.setMatrixAt(i, m4.compose(p, q, sc)); }
+    }
+    o.instanceMatrix.needsUpdate = true;
+  });
+  // the great page of the first day
+  const pageTex = canvasTex(2048, 820, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#f6e6bc'); gr.addColorStop(1, '#ead29a');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#c9a25a'; g.lineWidth = 10; g.strokeRect(30, 30, w - 60, h - 60);
+    g.strokeStyle = '#C0161D'; g.lineWidth = 4; g.strokeRect(48, 48, w - 96, h - 96);
+    g.fillStyle = '#8a5a1a'; g.font = 'bold 120px Georgia, serif'; g.textAlign = 'center';
+    g.fillText('DAY ONE', w / 2, 200);
+    g.font = 'italic 64px Georgia, serif'; g.fillStyle = '#5a3a1a';
+    g.fillText('And God said, Let there be light: and there was light.', w / 2, 330);
+    g.fillText('And God called the light Day,', w / 2, 440);
+    g.fillText('and the darkness he called Night.', w / 2, 530);
+    g.font = '44px Georgia, serif'; g.fillStyle = 'rgba(90,58,26,0.55)';
+    g.fillText('Genesis 1:3-5', w / 2, 640);
+    const r = rng(77); g.strokeStyle = 'rgba(232,197,106,0.9)'; g.lineWidth = 3;
+    for (let i = 0; i < 14; i++) { const x = 120 + r() * (w - 240), y = 90 + r() * (h - 180); g.beginPath(); g.arc(x, y, 6 + r() * 10, 0, 7); g.stroke(); }
+  });
+  const PW = PAGE.x1 - PAGE.x0, PD = PAGE.z1 - PAGE.z0;
+  const pageGeo = new THREE.PlaneGeometry(PW, PD, 60, 20); pageGeo.rotateX(-Math.PI / 2);
+  const P0 = Float32Array.from(pageGeo.attributes.position.array);
+  const pageMat = new THREE.MeshStandardMaterial({ map: pageTex, emissive: C('#ffffff'), emissiveMap: pageTex, emissiveIntensity: 0.55, roughness: 0.9, side: THREE.DoubleSide });
+  const page = new THREE.Mesh(pageGeo, pageMat); page.position.set((PAGE.x0 + PAGE.x1) / 2, 0.05, (PAGE.z0 + PAGE.z1) / 2);
+  page.receiveShadow = true; page.castShadow = true; root.add(page);
+  const pageL = new THREE.PointLight('#ffe2a0', 6, 9, 1.5); pageL.position.set(-1.5, 1.2, -3.0); root.add(pageL);
+  const pageGlow = glowSprite('#ffe2a0', 9, 0.25); pageGlow.position.set(-1.5, 0.6, -3.8); root.add(pageGlow);
+  // the Door Home: a doorway made of light at the end of the path
+  const DX = 8.2;
+  const door = new THREE.Group(); door.position.set(DX, 0, 0); root.add(door);
+  const goldM = new THREE.MeshStandardMaterial({ color: '#e8c56a', roughness: 0.35, metalness: 0.6, emissive: C('#ffcf6a'), emissiveIntensity: 0.4 });
+  for (const s of [-1, 1]) { const pl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.6, 0.28), goldM); pl.position.set(0, 1.3, s * 0.92); pl.castShadow = true; door.add(pl); }
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.14, 12, 40, Math.PI), goldM); arch.position.y = 2.6; arch.rotation.y = Math.PI / 2; door.add(arch);
+  const fillM = new THREE.MeshBasicMaterial({ color: '#fff4d0', transparent: true, opacity: 0.9, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+  const fillShape = new THREE.Shape(); fillShape.moveTo(-0.8, 0); fillShape.lineTo(0.8, 0); fillShape.lineTo(0.8, 2.6); fillShape.absarc(0, 2.6, 0.8, 0, Math.PI, false); fillShape.lineTo(-0.8, 0);
+  const fill = new THREE.Mesh(new THREE.ShapeGeometry(fillShape, 24), fillM); fill.rotation.y = Math.PI / 2; door.add(fill);
+  const doorGlow = glowSprite('#fff0c0', 6, 0.7); doorGlow.position.set(-0.2, 1.7, 0); door.add(doorGlow);
+  const doorL = new THREE.PointLight('#fff0c8', 8, 10, 1.5); doorL.position.set(-0.6, 1.6, 0); door.add(doorL);
+  // the scarlet thread along the path to the door
+  const tp = []; for (let i = 0; i <= 60; i++) { const x = -11 + i / 60 * (DX + 11); tp.push(new THREE.Vector3(x, 0.035, Math.sin(x * 0.55) * 0.18)); }
+  const threadM = new THREE.MeshStandardMaterial({ color: '#C0161D', roughness: 0.4, emissive: C('#ff2030'), emissiveIntensity: 0.35 });
+  const thread = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tp), 240, 0.022, 8), threadM); root.add(thread);
+  // ink spilling across the path
+  const inkTex = canvasTex(256, 256, (g, w, h) => {
+    const r = rng(12); const rg = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    rg.addColorStop(0, 'rgba(22,12,44,0.95)'); rg.addColorStop(0.5, 'rgba(26,14,50,0.85)'); rg.addColorStop(1, 'rgba(26,14,50,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9; i++) { const a = r() * 7, d = 40 + r() * 40, rr = 20 + r() * 26; const g2 = g.createRadialGradient(w / 2 + Math.cos(a) * d, h / 2 + Math.sin(a) * d, 0, w / 2 + Math.cos(a) * d, h / 2 + Math.sin(a) * d, rr); g2.addColorStop(0, 'rgba(26,14,48,0.8)'); g2.addColorStop(1, 'rgba(26,14,48,0)'); g.fillStyle = g2; g.fillRect(0, 0, w, h); }
+  });
+  const ink = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: inkTex, transparent: true, depthWrite: false, roughness: 0.15, metalness: 0.2, color: '#ffffff' }));
+  ink.rotation.x = -Math.PI / 2; ink.position.set(2.8, 0.045, 0); ink.renderOrder = 2; root.add(ink);
+  // morning: a light with no sun
+  const dawn = new THREE.DirectionalLight('#fff4dc', 0); dawn.position.set(-2, 12, 3); root.add(dawn, dawn.target);
+  const L = set.lights;
+  const base = set.update;
+  set.state = { ...set.state, eve: 0, morning: 0, turn: 0, ink: 0, inkX: 2.8, inkLen: 1, door: 1 };
+  Object.assign(set, { page, door, thread, ink, DX, PAGE });
+  const k3 = (arr, e, m) => { const c = new THREE.Color(); if (e < 0.5) c.copy(arr[0]).lerp(arr[1], e * 2); else c.copy(arr[1]).lerp(arr[2], (e - 0.5) * 2); return c.lerp(arr[3], m); };
+  set.update = (t) => {
+    base(t);
+    const s = set.state, e = clamp(s.eve, 0, 1), m = clamp(s.morning, 0, 1);
+    U.top.value.copy(k3(SKY.top, e, m)); U.hor.value.copy(k3(SKY.hor, e, m)); U.glow.value.copy(k3(SKY.glow, e, m));
+    scene.fog.color.copy(k3(SKY.fog, e, m)); scene.background.copy(scene.fog.color);
+    const night = smooth(0.35, 1, e) * (1 - m);
+    L.hemi.intensity = lerp(1.0, 0.55, night) + m * 0.3;
+    L.hemi.color.set('#fff2d0').lerp(C('#8a86d0'), night); L.hemi.groundColor.set('#b8954a').lerp(C('#3a2a5a'), night);
+    L.sun.intensity = 2.3 * (1 - smooth(0.0, 0.8, e)) * (1 - m) + 0.0;
+    L.sun.color.set('#fff0d0').lerp(C('#ff9a50'), smooth(0, 0.5, e));
+    L.rim.intensity = lerp(0.9, 1.4, night); L.rim.color.set('#ffd9a0').lerp(C('#8a7aff'), night);
+    dawn.intensity = m * 1.5;
+    pageMat.emissiveIntensity = lerp(0.55, 0.42, e) + m * 0.1; pageL.intensity = lerp(4, 6, night) + m * 2;
+    threadM.emissiveIntensity = 0.35 + night * 0.6 + m * 3.5;
+    fillM.opacity = 0.9 * s.door; doorL.intensity = 8 * s.door; doorGlow.material.opacity = 0.7 * s.door;
+    ink.visible = s.ink > 0.01; ink.position.x = s.inkX; ink.scale.set(Math.max(0.01, 3.6 * s.ink * s.inkLen), Math.max(0.01, 3.0 * s.ink), 1);
+    ink.material.opacity = Math.min(1, s.ink * 1.5) * (1 - m);
+    // the far end of the page lifts like a page being turned
+    const A = pageGeo.attributes.position;
+    for (let i = 0; i < A.count; i++) {
+      const x = P0[i * 3], z = P0[i * 3 + 2];
+      const u = (x + PW / 2) / PW;
+      const lift = s.turn * Math.pow(smooth(0.45, 1, u), 2) * 3.2 * (0.85 + 0.15 * ((z + PD / 2) / PD));
+      A.setXYZ(i, x - lift * 0.35, lift, z);
+    }
+    A.needsUpdate = true; pageGeo.computeVertexNormals();
+    stage.bloom.strength = 0.35 + m * 0.08;
+  };
+  return set;
+}

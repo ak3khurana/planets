@@ -253,13 +253,13 @@
     "pattern": "fur",
     "patternScale": 11
    },
-   "count": 4002,
+   "count": 4004,
    "tris": 8000,
    "position": 1837324,
-   "normal": 1885348,
-   "skinIndex": 1933372,
-   "skinWeight": 1965388,
-   "index": 2029420
+   "normal": 1885372,
+   "skinIndex": 1933420,
+   "skinWeight": 1965452,
+   "index": 2029516
   },
   {
    "name": "ears",
@@ -273,11 +273,11 @@
    },
    "count": 1503,
    "tris": 2998,
-   "position": 2125420,
-   "normal": 2143456,
-   "skinIndex": 2161492,
-   "skinWeight": 2173516,
-   "index": 2197564
+   "position": 2125516,
+   "normal": 2143552,
+   "skinIndex": 2161588,
+   "skinWeight": 2173612,
+   "index": 2197660
   },
   {
    "name": "nose",
@@ -288,11 +288,11 @@
    },
    "count": 602,
    "tris": 1200,
-   "position": 2233540,
-   "normal": 2240764,
-   "skinIndex": 2247988,
-   "skinWeight": 2252804,
-   "index": 2262436
+   "position": 2233636,
+   "normal": 2240860,
+   "skinIndex": 2248084,
+   "skinWeight": 2252900,
+   "index": 2262532
   },
   {
    "name": "bamboo",
@@ -303,11 +303,11 @@
    },
    "count": 1251,
    "tris": 2498,
-   "position": 2276836,
-   "normal": 2291848,
-   "skinIndex": 2306860,
-   "skinWeight": 2316868,
-   "index": 2336884
+   "position": 2276932,
+   "normal": 2291944,
+   "skinIndex": 2306956,
+   "skinWeight": 2316964,
+   "index": 2336980
   },
   {
    "name": "bambooNodes",
@@ -317,11 +317,11 @@
    },
    "count": 1249,
    "tris": 2498,
-   "position": 2366860,
-   "normal": 2381848,
-   "skinIndex": 2396836,
-   "skinWeight": 2406828,
-   "index": 2426812
+   "position": 2366956,
+   "normal": 2381944,
+   "skinIndex": 2396932,
+   "skinWeight": 2406924,
+   "index": 2426908
   },
   {
    "name": "bambooLeaves",
@@ -332,11 +332,11 @@
    },
    "count": 1534,
    "tris": 3064,
-   "position": 2456788,
-   "normal": 2475196,
-   "skinIndex": 2493604,
-   "skinWeight": 2505876,
-   "index": 2530420
+   "position": 2456884,
+   "normal": 2475292,
+   "skinIndex": 2493700,
+   "skinWeight": 2505972,
+   "index": 2530516
   }
  ],
  "height": 1.2,

@@ -9,7 +9,7 @@ import { ROOM } from './sets/livingroom.js';
 import { Gfx, loadFonts } from './gfx.js';
 import { buildDeep } from './sets/deep.js';
 import { buildTitles, buildPassage } from './sets/mapworld.js';
-import { buildMargins, buildLab } from './sets/margins.js';
+import { buildMargins, buildLab, buildPath } from './sets/margins.js';
 
 const SETS = {
   livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
@@ -18,6 +18,7 @@ const SETS = {
   passage: (stage) => ({ set: buildPassage(stage), bounds: null }),
   margins: async (stage) => ({ set: await buildMargins(stage), bounds: null }),
   lab: async (stage) => ({ set: await buildLab(stage), bounds: null }),
+  path: async (stage) => ({ set: await buildPath(stage), bounds: null }),
 };
 
 const params = new URLSearchParams(location.search);
