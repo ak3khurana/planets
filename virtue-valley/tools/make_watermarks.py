@@ -21,7 +21,7 @@ import fxlib  # noqa: E402
 OUT = os.path.join(ROOT, "branding", "watermarks")
 INK = "#3a1f4d"
 # placement on a 1920x1080 frame: anchored to the top-right corner
-MARGIN_R, MARGIN_T = 26, 22
+MARGIN_R, MARGIN_T = 96, 54          # inside the 5% title-safe area (matches apply_watermark.py)
 
 
 def sprout(c, x, y, s, a=1.0, outline=None):
@@ -183,11 +183,13 @@ DESIGNS = [
 ]
 
 
-MAXW = 136      # the Series 1 fruit counter ends at x=1758: stay right of it (1920 - 26 - 136 = 1758)
+# The corner the engine keeps free for the watermark (engine/cards.py BRAND_ZONE):
+# x 1684-1824, y 54-154, i.e. right of the fruit counter and inside the title-safe area.
+MAXW, MAXH = 140, 100
 
 
 def fit(size):
-    k = min(1.0, MAXW / size[0])
+    k = min(1.0, MAXW / size[0], MAXH / size[1])
     return k, (round(size[0] * k), round(size[1] * k))
 
 

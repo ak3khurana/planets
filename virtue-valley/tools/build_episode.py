@@ -6,6 +6,7 @@ usage: build_episode.py scripts/ep01_honesty.vvs [--workers 4] [--force]
 """
 import argparse
 import glob
+import json
 import multiprocessing as mp
 import os
 import re
@@ -92,6 +93,16 @@ def chapters(plan, first="A Big Problem!"):
     return ch
 
 
+def logo_off(plan):
+    """Ranges (s) when the corner watermark steps aside: the opening fade from black, and the
+    title card and end slate, which already show the big logo."""
+    out = [[-1.0, 1.5]]
+    for s in plan.segments:
+        if s.type in ("TITLE", "OUTRO"):
+            out.append([round(s.start, 3), round(s.end + 1.0, 3)])
+    return out
+
+
 def watermark_choice():
     """The channel watermark design (1-5) from branding/watermark.txt; None if absent or 'none'.
     VV_WATERMARK overrides it (0 = no watermark)."""
@@ -167,6 +178,9 @@ def main():
     with open(os.path.join(build, "chapters.txt"), "w") as f:
         for t, name in chapters(PLAN):
             f.write(f"{fmt_chapter(t)} {name}\n")
+    os.makedirs(os.path.join(ROOT, "build", "masters"), exist_ok=True)
+    with open(os.path.join(ROOT, "build", "masters", base + ".json"), "w") as f:
+        json.dump({"logo_off": logo_off(PLAN)}, f)
     wm = watermark_choice()
     if wm:
         t0 = time.time()

@@ -13,6 +13,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -20,7 +21,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WM_DIR = os.path.join(ROOT, "branding", "watermarks")
 MASTERS = os.path.join(ROOT, "build", "masters")
-MARGIN_R, MARGIN_T = 26, 22          # same placement as make_watermarks.py previews
+# Inside the broadcast title-safe area (5% margins), so TVs that overscan and players that crop
+# never cut it. The engine keeps this corner free (cards.BRAND_ZONE). Same as make_watermarks.py.
+MARGIN_R, MARGIN_T = 96, 54
+FADE = 0.5                           # seconds for the watermark to fade out / back in
 
 
 def design_png(n):
@@ -37,6 +41,45 @@ def tags(path):
     return json.loads(out.stdout).get("format", {}).get("tags", {})
 
 
+def episode_script(video):
+    """scripts/ep01_*.vvs for ..._Ep01_..., scripts/s02/e03_*.vvs for ..._S02E03_..."""
+    b = os.path.basename(video)
+    m = re.search(r"_S(\d\d)E(\d\d)_", b)
+    if m:
+        hits = glob.glob(os.path.join(ROOT, "scripts", f"s{m.group(1)}", f"e{m.group(2)}_*.vvs"))
+    else:
+        m = re.search(r"_Ep(\d\d)_", b)
+        hits = glob.glob(os.path.join(ROOT, "scripts", f"ep{m.group(1)}_*.vvs")) if m else []
+    return hits[0] if hits else None
+
+
+def logo_ranges(video):
+    """Times when the big Virtue Valley logo is on screen (title card, end slate) plus the
+    opening fade from black: the corner watermark steps aside then. Read from the sidecar that
+    build_episode writes, else worked out from the episode's script."""
+    side = os.path.join(MASTERS, os.path.splitext(os.path.basename(video))[0] + ".json")
+    if os.path.exists(side):
+        return json.load(open(side))["logo_off"]
+    script = episode_script(video)
+    if not script:
+        return []
+    sys.path.insert(0, os.path.join(ROOT, "engine"))
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from script import parse
+    from timeline import compile_episode
+    from build_episode import logo_off
+    ep, errs = parse(script)
+    return logo_off(compile_episode(ep)) if not errs else []
+
+
+def alpha_expr(ranges):
+    ws = [f"clip(min((T-({a:.3f}))/{FADE},({b:.3f}-T)/{FADE}),0,1)" for a, b in ranges]
+    m = ws[0]
+    for w in ws[1:]:
+        m = f"max({m},{w})"
+    return f"alpha(X,Y)*(1-{m})"
+
+
 def stamp(video, png, n, crf):
     t = tags(video)
     os.makedirs(MASTERS, exist_ok=True)
@@ -46,8 +89,15 @@ def stamp(video, png, n, crf):
     elif not os.path.exists(master):
         sys.exit(f"{video} is already stamped and has no clean master in {MASTERS}")
     tmp = video + ".wm.part.mp4"
-    cmd = ["ffmpeg", "-v", "error", "-y", "-i", master, "-i", png,
-           "-filter_complex", f"[0:v][1:v]overlay=W-w-{MARGIN_R}:{MARGIN_T}:format=auto,format=yuv420p[v]",
+    ranges = logo_ranges(video)
+    if ranges:
+        wm = f"[1:v]format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='{alpha_expr(ranges)}'[w];"
+        src = ["-loop", "1", "-framerate", "24", "-i", png]
+    else:
+        wm = "[1:v]format=rgba[w];"
+        src = ["-i", png]
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", master] + src + [
+           "-filter_complex", wm + f"[0:v][w]overlay=W-w-{MARGIN_R}:{MARGIN_T}:format=auto:shortest=1,format=yuv420p[v]",
            "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
            "-crf", str(crf), "-x264-params", "keyint=48:min-keyint=24", "-c:a", "copy",
            "-map_metadata", "0", "-metadata", f"comment=vv_watermark={n}",

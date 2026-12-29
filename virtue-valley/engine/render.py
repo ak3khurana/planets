@@ -931,8 +931,6 @@ class Renderer:
             c.drawPaint(fill("#ffffff", alpha=st.flash))
         # overlays
         rel = t - plan.start
-        if plan.type == "COLD_OPEN":
-            cards.letterbox(c, ease(rel / 0.8) * ease((plan.end - t) / 0.5 + 0.0))
         if plan.type == "TEASER":
             cards.teaser_banner(c, rel)
         if plan.chapter:

@@ -380,14 +380,14 @@ def _nest(c, t):
     c.drawOval(ellipse(0, -14, 64, 16), stroke("#5e4022", 3, 0.7))
 
 
-def _pot(c, x=0):
+def _clay_pot(c, x=0):
     c.drawPath(poly([(x - 34, -56), (x + 34, -56), (x + 26, 0), (x - 26, 0)]), fill(shader=lin(x - 34, 0, x + 34, 0, ["#c9653a", "#e88a5a", "#b0502a"])))
     c.drawPath(rrect_path(x - 40, -66, 80, 16, 5), fill("#d9744a"))
     c.drawPath(poly([(x - 34, -56), (x + 34, -56), (x + 26, 0), (x - 26, 0)]), stroke(INK, 2.2, 0.7))
 
 
 def _seedling(c, t):
-    _pot(c)
+    _clay_pot(c)
     sw = 3 * math.sin(t * 1.6)
     c.drawPath(smooth_open([(0, -60), (2 + sw, -96)]), stroke("#4f9a3c", 5))
     for sgn in (-1, 1):
@@ -395,7 +395,7 @@ def _seedling(c, t):
 
 
 def _flowerpot(c, t):
-    _pot(c)
+    _clay_pot(c)
     for k, (dx, h, col) in enumerate(((-18, 110, "#ff8fb8"), (2, 140, "#ffd23f"), (22, 116, "#ffffff"))):
         sw = 3 * math.sin(t * 1.5 + k)
         c.drawPath(smooth_open([(dx * 0.4, -60), (dx + sw, -h)]), stroke("#4f9a3c", 4))

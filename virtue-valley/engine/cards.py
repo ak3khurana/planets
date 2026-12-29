@@ -404,14 +404,20 @@ def fruit_row(c, cx, cy, n_lit, r, t, new_idx=None, new_u=9.0):
             c.drawCircle(x, cy, r * 0.75, stroke("#ffffff", 3, 0.6))
 
 
+# The top-right corner (x 1684-1824, y 54-154) is kept free for the channel watermark, which sits
+# inside the broadcast title-safe area (5% margins: 96 px from the right, 54 px from the top).
+BRAND_ZONE = (1684, 54, 1824, 154)
+COUNTER_X, COUNTER_Y = 1330, 96       # small counter spans x 1072-1588, y 58-165
+
+
 def fruit_counter(c, n_lit, u, virtue, big=True):
     if u < 0:
         return
     if big:
         a = clamp(u / 0.3, 0, 1)
         shrink = ease(clamp((u - 6.0) / 0.8, 0, 1))
-        cx = 960 + (1500 - 960) * shrink
-        cy = 120 + (70 - 120) * shrink
+        cx = 960 + (COUNTER_X - 960) * shrink
+        cy = 120 + (COUNTER_Y - 120) * shrink
         s = 1 - 0.45 * shrink
         c.save()
         c.translate(cx, cy)
@@ -434,7 +440,7 @@ def fruit_counter(c, n_lit, u, virtue, big=True):
         if a <= 0:
             return
         c.save()
-        c.translate(1500, 70)
+        c.translate(COUNTER_X, COUNTER_Y)
         c.scale(0.55, 0.55)
         panel(c, -470, -70, 940, 196, 40, "#1a1028", 0.62 * a, border="#ffffff", bw=3)
         cf = series.cfg()
@@ -750,7 +756,7 @@ def quiz_card(r, c, plan, t, rel, state):
     col = r.color if r.color != "#dde8ff" else "#8aa6e8"
     bokeh(c, rel, "#fff1a6", 20, 13, 0.12)
     k = ease_out_back(clamp(rel / 0.5, 0, 1))
-    c.save(); c.translate(1200, 92); c.scale(k, k)
+    c.save(); c.translate(1120, 92); c.scale(k, k)
     ribbon(c, 0, 0, "QUIZ TIME!", "#ff8a2b", 66)
     c.restore()
     qs = plan.card.get("q", [])
@@ -760,7 +766,7 @@ def quiz_card(r, c, plan, t, rel, state):
             cur = i
     done = sum(1 for qd in qs if t >= qd["reveal"])
     for j in range(3):
-        x = 1700 + (j - 1) * 70
+        x = 1530 + (j - 1) * 70           # clear of the watermark corner
         lit = j < done
         c.drawPath(star_path(x, 95, 30, 13, 5), fill("#ffd23f" if lit else "#ffffff", alpha=1.0 if lit else 0.35))
         c.drawPath(star_path(x, 95, 30, 13, 5), stroke("#8a5a00" if lit else "#ffffff", 3, 0.8))
@@ -833,9 +839,9 @@ def mission_card(r, c, plan, t, rel, state):
     col = r.color if r.color != "#dde8ff" else "#8aa6e8"
     k = ease_out_back(clamp(rel / 0.6, 0, 1))
     c.save()
-    c.translate(1170, 540)
+    c.translate(1160, 576)                # top-right corner stays below the watermark
     c.rotate(-2.0)
-    c.scale(k, k)
+    c.scale(k * 0.96, k * 0.96)
     # notebook page
     c.drawPath(rrect_path(-640 + 10, -400 + 16, 1280, 800, 26), fill("#1a1028", alpha=0.3, blur=12))
     c.drawPath(rrect_path(-640, -400, 1280, 800, 26), fill("#fffdf4"))

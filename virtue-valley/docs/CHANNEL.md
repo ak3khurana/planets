@@ -151,7 +151,7 @@ Each new series gets its own playlist with the same pattern: series title, the v
 |---|---|---|
 | Channel banner | `branding/channel_banner_2560x1440.jpg` (also `.png`) | 2560×1440. Logo and tagline sit inside the 1235×338 area every device shows; the cast fills the 1546×423 desktop strip; the full valley shows on TVs. `branding/channel_banner_guides.jpg` marks the safe areas. |
 | Profile picture | `branding/profile_picture_800.png` | 800×800; YouTube crops it to a circle |
-| Watermark (5 options) | `branding/watermarks/wm1…wm5_*.png` (+ `_4x.png` masters) | Burned into the top-right corner of each episode, 26 px from the edge. The chosen design number lives in `branding/watermark.txt`; `tools/build_episode.py` stamps it on every new episode. To change finished episodes: `python3 tools/apply_watermark.py --design N output/*.mp4` (clean masters are kept in `build/masters/`, so watermarks never stack). |
+| Watermark (5 options) | `branding/watermarks/wm1…wm5_*.png` (+ `_4x.png` masters) | Burned into the top-right corner of each episode, inside the broadcast title-safe area (96 px from the right, 54 px from the top), so TV overscan or phone cropping never cuts it. The engine keeps that corner free of other graphics, and the watermark fades out while the big logo is on screen (title card, end slate). The chosen design number lives in `branding/watermark.txt`; `tools/build_episode.py` stamps it on every new episode. To change finished episodes: `python3 tools/apply_watermark.py --design N output/*.mp4` (clean masters are kept in `build/masters/`, so watermarks never stack). |
 | Thumbnails | `output/*_thumbnail.jpg` | 1280×720 |
 | Episode metadata | `output/*_youtube.md` | Title, description with chapters, tags, upload settings |
 
