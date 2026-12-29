@@ -203,7 +203,6 @@ BO (joyful): There it was! He lifted it onto his shoulders and carried it home, 
 @scene village mood=sunset
 @puppet shep shepherd 0.35 facing=right
 @pact shep carry
-@puppet lost lamb 0.42 facing=right
 @puppet n1 man 0.72 facing=left
 @puppet n2 woman 0.84 facing=left
 @pact n1 wave
@@ -211,7 +210,7 @@ BO (joyful): At home, he called his friends and neighbours. "Rejoice with me, fo
 @pact n2 jump
 @pfx hearts
 BO (loving, look=camera): And Jesus said that heaven is full of joy like that, whenever one lost person turns back to God.
-@pfx glow lost
+@pfx glow shep
 SHELLY (loving, whisper): He never stopped looking for the little one.
 
 # ---------------------------------------------------------------- RESOLUTION — deeper than happy; found in the reeds

@@ -7,698 +7,650 @@ This is Gigi. And this... is a very big problem.
 Gigi: Uh-oh. Uh-oh... UH-OH.
 
 3
-00:00:07,394 --> 00:00:09,995
-That cracked blue pot belongs to Mama Clover.
+00:00:07,394 --> 00:00:10,457
+That cracked blue pot belongs to Mama Clover. It was her
 
 4
-00:00:09,995 --> 00:00:12,933
-It was her grandmother's. And Mama Clover is coming
+00:00:10,497 --> 00:00:14,202
+grandmother's. And Mama Clover is coming back... right now.
 
 5
-00:00:12,933 --> 00:00:14,202
-back... right now.
-
-6
 00:00:14,622 --> 00:00:16,506
 Gigi: Leaping lettuce! What do I do?!
 
+6
+00:00:16,846 --> 00:00:19,475
+Gigi is about to make a tiny choice that will grow
+
 7
-00:00:16,846 --> 00:00:20,156
-Gigi is about to make a tiny choice that will grow bigger,
+00:00:19,515 --> 00:00:22,722
+bigger, and bigger, and BIGGER. How did it all begin?
 
 8
-00:00:20,156 --> 00:00:22,722
-and bigger, and BIGGER. How did it all begin?
+00:00:24,608 --> 00:00:27,029
+Gigi: Hi friends! If you love Virtue Valley,
 
 9
-00:00:24,608 --> 00:00:27,986
-Gigi: Hi friends! If you love Virtue Valley, ask a grown-up to
+00:00:27,069 --> 00:00:29,830
+Gigi: ask a grown-up to tap LIKE... and SUBSCRIBE!
 
 10
-00:00:27,986 --> 00:00:31,272
-Gigi: tap LIKE... and SUBSCRIBE! Then you'll never miss a Virtue
+00:00:29,870 --> 00:00:31,680
+Gigi: Then you'll never miss a Virtue Fruit!
 
 11
-00:00:31,272 --> 00:00:31,872
-Gigi: Fruit!
-
-12
-00:00:31,902 --> 00:00:33,427
+00:00:31,902 --> 00:00:33,432
 Benny: Yay! Tap, tap, hooray!
 
-13
-00:00:40,908 --> 00:00:43,948
+12
+00:00:40,950 --> 00:00:43,990
 Virtue Valley! Episode One: The Cracked Honey Pot.
 
-14
-00:00:49,175 --> 00:00:52,136
+13
+00:00:49,217 --> 00:00:52,137
 Grandpa Bo: Hmm-hmm. Good morning, little ones!
 
-15
-00:00:52,136 --> 00:00:55,664
+14
+00:00:52,177 --> 00:00:55,705
 Grandpa Bo: I'm Grandpa Bo, keeper of the Great Virtue Tree.
 
+15
+00:00:55,925 --> 00:00:59,585
+Grandpa Bo: Long ago, when our valley was warm and kind,
+
 16
-00:00:55,884 --> 00:01:00,246
-Grandpa Bo: Long ago, its Golden Blossom kept our valley warm and
+00:00:59,625 --> 00:01:03,557
+Grandpa Bo: its Golden Blossom glowed. Then the blossom faded.
 
 17
-00:01:00,246 --> 00:01:02,643
-Grandpa Bo: kind. Then the blossom faded.
+00:01:03,777 --> 00:01:06,262
+Grandpa Bo: But the legend says when ten virtues are
 
 18
-00:01:02,863 --> 00:01:06,873
-Grandpa Bo: But the legend says when ten virtues are truly LIVED here,
+00:01:06,302 --> 00:01:09,907
+Grandpa Bo: truly LIVED here, ten Virtue Fruits will glow,
 
 19
-00:01:06,873 --> 00:01:10,618
-Grandpa Bo: ten Virtue Fruits will glow, and the Golden Blossom will
+00:01:09,947 --> 00:01:12,136
+Grandpa Bo: and the Golden Blossom will bloom again!
 
 20
-00:01:10,618 --> 00:01:11,222
-Grandpa Bo: bloom again!
-
-21
-00:01:11,562 --> 00:01:13,660
+00:01:12,476 --> 00:01:14,533
 Right now, zero fruits are glowing.
 
-22
-00:01:13,660 --> 00:01:15,278
+21
+00:01:14,573 --> 00:01:16,192
 Which virtue will light up first?
 
+22
+00:01:16,532 --> 00:01:20,660
+Grandpa Bo: Today's virtue is Honesty. Here's my question:
+
 23
-00:01:15,618 --> 00:01:20,597
-Grandpa Bo: Today's virtue is Honesty. Here's my question: is honesty
+00:01:20,700 --> 00:01:24,148
+Grandpa Bo: is honesty just not telling lies? Or is it
 
 24
-00:01:20,597 --> 00:01:24,588
-Grandpa Bo: just not telling lies? Or is it something more?
+00:01:24,188 --> 00:01:28,016
+Grandpa Bo: something more? Keep that question in your pocket.
 
 25
-00:01:24,588 --> 00:01:27,102
-Grandpa Bo: Keep that question in your pocket.
+00:01:32,247 --> 00:01:36,373
+Gigi: Good morning, Mama Clover! Ooh! Do I smell... HONEY CAKES?
 
 26
-00:01:31,330 --> 00:01:34,705
-Gigi: Good morning, Mama Clover! Ooh! Do I smell...
-
-27
-00:01:34,705 --> 00:01:35,456
-Gigi: HONEY CAKES?
-
-28
-00:01:35,797 --> 00:01:39,043
+00:01:36,713 --> 00:01:39,960
 Mama Clover: Good morning, Gigi! They need ten minutes to cool.
 
-29
-00:01:39,383 --> 00:01:41,594
+27
+00:01:40,300 --> 00:01:42,511
 Gigi: TEN minutes? That's like a hundred years!
 
-30
-00:01:41,934 --> 00:01:45,587
+28
+00:01:42,851 --> 00:01:46,464
 Mama Clover: Patience, little one. And no climbing my shelves today.
 
-31
-00:01:45,587 --> 00:01:48,103
+29
+00:01:46,504 --> 00:01:48,980
 Mama Clover: That blue honey pot was my grandmother's.
 
-32
-00:01:48,103 --> 00:01:49,883
+30
+00:01:49,020 --> 00:01:50,800
 Mama Clover: It's my most precious treasure.
 
-33
-00:01:50,223 --> 00:01:51,980
+31
+00:01:51,140 --> 00:01:52,897
 Gigi: I won't climb. I promise!
 
-34
-00:01:52,320 --> 00:01:55,909
+32
+00:01:53,237 --> 00:01:56,670
 Benny: Mmm... honey cakes... five more minutes...
 
+33
+00:01:57,090 --> 00:02:01,185
+Mama Clover: That sleepy Benny! I'm off to deliver the milk. Back soon!
+
+34
+00:02:01,875 --> 00:02:04,375
+Now Gigi was alone with the honey cakes,
+
 35
-00:01:56,329 --> 00:01:59,503
-Mama Clover: That sleepy Benny! I'm off to deliver the milk.
+00:02:04,415 --> 00:02:06,782
+and one snoring banana. Then she spotted
 
 36
-00:01:59,503 --> 00:02:00,424
-Mama Clover: Back soon!
+00:02:06,822 --> 00:02:08,755
+honey drizzle on the very top shelf.
 
 37
-00:02:01,114 --> 00:02:03,712
-Now Gigi was alone with the honey cakes.
-
-38
-00:02:03,712 --> 00:02:06,497
-Then she spotted honey drizzle on the very top shelf.
-
-39
-00:02:06,837 --> 00:02:09,228
+00:02:09,095 --> 00:02:11,446
 Gigi: The perfect topping! One teeny climb.
 
-40
-00:02:09,228 --> 00:02:10,460
+38
+00:02:11,486 --> 00:02:12,719
 Gigi: Goats are GREAT climbers!
 
-41
-00:02:10,800 --> 00:02:13,405
-Wait! What did Gigi just promise?
+39
+00:02:13,059 --> 00:02:16,518
+Wait! What did Gigi just promise? Do you remember?
 
-42
-00:02:13,405 --> 00:02:14,259
-Do you remember?
-
-43
-00:02:14,979 --> 00:02:16,644
+40
+00:02:17,238 --> 00:02:18,902
 Gigi: Almost... got it...
 
-44
-00:02:17,644 --> 00:02:19,243
+41
+00:02:19,902 --> 00:02:21,501
 Gigi: Oh no. Oh no, no, no!
 
-45
-00:02:21,958 --> 00:02:24,320
+42
+00:02:24,208 --> 00:02:26,530
 Thump, thump, thump goes Gigi's heart.
 
-46
-00:02:24,320 --> 00:02:27,180
+43
+00:02:26,570 --> 00:02:29,430
 What would YOU do? Say A, B, or C out loud!
 
-47
-00:02:39,985 --> 00:02:43,651
+44
+00:02:42,235 --> 00:02:45,901
 Hmm. It's not so easy, is it? Let's see what Gigi does.
 
-48
-00:02:47,917 --> 00:02:49,910
+45
+00:02:50,167 --> 00:02:52,160
 Mama Clover: I'm back! Now, who wants...
 
-49
-00:02:50,630 --> 00:02:54,066
+46
+00:02:52,880 --> 00:02:56,316
 Mama Clover: Oh, my stars and butter. My grandmother's honey pot!
 
-50
-00:02:54,286 --> 00:02:58,124
+47
+00:02:56,536 --> 00:03:00,374
 Mama Clover: It's cracked. Gigi, dear... what happened?
 
-51
-00:02:58,464 --> 00:03:00,692
+48
+00:03:00,714 --> 00:03:02,942
 This is the moment. The choice.
 
-52
-00:03:01,032 --> 00:03:04,936
+49
+00:03:03,282 --> 00:03:07,186
 Gigi: I... um... maybe... the wind did it?
 
-53
-00:03:05,956 --> 00:03:08,873
+50
+00:03:08,206 --> 00:03:11,083
 Look! A grey stone appeared next to Gigi.
 
-54
-00:03:08,873 --> 00:03:11,614
+51
+00:03:11,123 --> 00:03:13,864
 Hiding the truth can feel like carrying a heavy stone.
 
-55
-00:03:11,954 --> 00:03:14,590
+52
+00:03:14,204 --> 00:03:16,840
 Mama Clover: The wind? But the windows are closed.
 
-56
-00:03:15,630 --> 00:03:19,203
-Cody: Whoa! Your pot! And look, a banana peel by the shelf!
+53
+00:03:17,880 --> 00:03:20,673
+Cody: Whoa! Your pot! And look, a banana
 
-57
-00:03:19,203 --> 00:03:20,161
-Cody: I know who did it!
+54
+00:03:20,713 --> 00:03:22,475
+Cody: peel by the shelf! I know who did it!
 
-58
-00:03:20,501 --> 00:03:21,820
+55
+00:03:22,751 --> 00:03:24,070
 Benny: Huh? Who did what?
 
-59
-00:03:22,160 --> 00:03:24,336
+56
+00:03:24,410 --> 00:03:26,886
 Cody: You slipped on your peel and bumped the shelf, Benny!
 
-60
-00:03:24,676 --> 00:03:26,693
+57
+00:03:26,926 --> 00:03:28,943
 Benny: Me? No! I was asleep!
 
-61
-00:03:27,913 --> 00:03:30,042
+58
+00:03:30,163 --> 00:03:32,292
 Did you see? The stone grew bigger.
 
-62
-00:03:30,382 --> 00:03:33,884
+59
+00:03:32,632 --> 00:03:36,134
 Mama Clover: Benny, dear... maybe you should go home for a while.
 
-63
-00:03:34,224 --> 00:03:36,939
+60
+00:03:36,474 --> 00:03:39,189
 Benny: But... I didn't... okay.
 
-64
-00:03:37,629 --> 00:03:40,937
+61
+00:03:39,879 --> 00:03:43,187
 Gigi opened her mouth... and then she closed it again.
 
-65
-00:03:46,783 --> 00:03:49,406
+62
+00:03:49,033 --> 00:03:51,616
 All afternoon, the stone followed Gigi.
 
-66
-00:03:49,406 --> 00:03:51,808
+63
+00:03:51,656 --> 00:03:54,058
 When she hopped, it hopped. And it grew heavier.
 
+64
+00:03:55,098 --> 00:03:57,683
+Shelly: Gigi! Want to play leapfrog?
+
+65
+00:03:57,723 --> 00:03:59,588
+Shelly: You're the best leaper in the valley!
+
+66
+00:03:59,928 --> 00:04:03,111
+Gigi: Not today, Shelly. My legs feel... heavy.
+
 67
-00:03:52,848 --> 00:03:56,852
-Shelly: Gigi! Want to play leap-frog? You're the best leaper in
+00:04:03,451 --> 00:04:06,225
+Shelly: You haven't smiled all day. And Benny's
 
 68
-00:03:56,852 --> 00:03:57,452
-Shelly: the valley!
+00:04:06,265 --> 00:04:09,700
+Shelly: sitting all alone. He says nobody believes him.
 
 69
-00:03:57,725 --> 00:04:00,372
-Gigi: Not today, Shelly. My legs feel...
-
-70
-00:04:00,372 --> 00:04:00,972
-Gigi: heavy.
-
-71
-00:04:01,249 --> 00:04:05,479
-Shelly: You haven't smiled all day. And Benny's sitting all alone.
-
-72
-00:04:05,479 --> 00:04:07,497
-Shelly: He says nobody believes him.
-
-73
-00:04:08,717 --> 00:04:10,144
+00:04:10,920 --> 00:04:12,347
 Gigi: The stone is SO heavy now.
 
-74
-00:04:10,834 --> 00:04:13,865
-Have YOU ever felt heavy inside after hiding something?
+70
+00:04:13,037 --> 00:04:14,907
+Have YOU ever felt heavy inside after
 
-75
-00:04:13,865 --> 00:04:16,059
-That feeling is trying to tell you something.
+71
+00:04:14,947 --> 00:04:17,128
+hiding something? That feeling is trying
 
-76
-00:04:16,059 --> 00:04:16,933
-What is it saying?
+72
+00:04:17,168 --> 00:04:19,136
+to tell you something. What is it saying?
 
-77
-00:04:18,773 --> 00:04:20,467
+73
+00:04:20,976 --> 00:04:22,670
 Gigi: I need to talk to Grandpa Bo.
 
-78
-00:04:26,233 --> 00:04:30,629
-Grandpa Bo: Hmm-hmm. Little Gigi. You're walking like you're carrying
+74
+00:04:28,400 --> 00:04:31,636
+Grandpa Bo: Hmm-hmm. Little Gigi. You're walking
 
-79
-00:04:30,629 --> 00:04:31,404
-Grandpa Bo: a mountain.
+75
+00:04:31,676 --> 00:04:33,571
+Grandpa Bo: like you're carrying a mountain.
 
-80
-00:04:31,744 --> 00:04:35,457
+76
+00:04:33,911 --> 00:04:37,624
 Gigi: Grandpa Bo... what if somebody told a teeny, tiny lie?
 
+77
+00:04:37,964 --> 00:04:42,201
+Grandpa Bo: Hmm-hmm. Once, on a snowy hill, a tiny snowball
+
+78
+00:04:42,241 --> 00:04:46,035
+Grandpa Bo: began to roll. Small enough to hold in one hoof.
+
+79
+00:04:46,335 --> 00:04:49,916
+Grandpa Bo: But it rolled, and rolled, and grew... until at the
+
+80
+00:04:49,956 --> 00:04:53,834
+Grandpa Bo: bottom it was as big as a barn! Nobody could stop it.
+
 81
-00:04:35,797 --> 00:04:40,911
-Grandpa Bo: Hmm-hmm. Once, on a snowy mountain, a tiny snowball began
-
-82
-00:04:40,911 --> 00:04:44,113
-Grandpa Bo: to roll. Small enough to hold in one hoof.
-
-83
-00:04:44,413 --> 00:04:47,172
-Grandpa Bo: But it rolled, and rolled, and grew...
-
-84
-00:04:47,172 --> 00:04:50,418
-Grandpa Bo: until at the bottom it was as big as a barn!
-
-85
-00:04:50,418 --> 00:04:51,912
-Grandpa Bo: Nobody could stop it.
-
-86
-00:04:52,252 --> 00:04:54,936
+00:04:54,174 --> 00:04:56,858
 Gigi: A lie is like that snowball! It keeps getting bigger!
 
-87
-00:04:55,276 --> 00:04:59,852
-Grandpa Bo: Hmm-hmm. And the sooner you stop a snowball, the easier it
+82
+00:04:57,198 --> 00:04:59,625
+Grandpa Bo: Hmm-hmm. And the sooner you stop
 
-88
-00:04:59,852 --> 00:05:00,452
-Grandpa Bo: is.
+83
+00:04:59,665 --> 00:05:02,029
+Grandpa Bo: a snowball, the easier it is.
 
-89
-00:05:00,447 --> 00:05:03,160
-Gigi: But I'm scared. What if Mama Clover doesn't love me
+84
+00:05:02,369 --> 00:05:03,906
+Gigi: But I'm scared. What if Mama
 
-90
-00:05:03,160 --> 00:05:03,760
-Gigi: anymore?
+85
+00:05:03,946 --> 00:05:05,483
+Gigi: Clover doesn't love me anymore?
 
-91
-00:05:03,901 --> 00:05:08,401
+86
+00:05:05,823 --> 00:05:10,283
 Grandpa Bo: A mistake is something you DID. It is not who you ARE.
 
-92
-00:05:08,401 --> 00:05:11,123
+87
+00:05:10,323 --> 00:05:13,045
 Grandpa Bo: And you can make a new choice right now.
 
+88
+00:05:13,385 --> 00:05:16,031
+Remember the question in your pocket? Listen...
+
+89
+00:05:16,371 --> 00:05:19,186
+Grandpa Bo: Honesty is letting the truth come out, even
+
+90
+00:05:19,226 --> 00:05:22,010
+Grandpa Bo: when it's hard. Especially when it's hard.
+
+91
+00:05:22,230 --> 00:05:24,264
+Grandpa Bo: When the truth feels stuck, take a
+
+92
+00:05:24,304 --> 00:05:26,628
+Grandpa Bo: Brave Breath. Let's do it together.
+
 93
-00:05:11,463 --> 00:05:13,485
-Remember the question in your pocket?
-
-94
-00:05:13,485 --> 00:05:14,109
-Listen...
-
-95
-00:05:14,449 --> 00:05:17,807
-Grandpa Bo: Honesty is letting the truth come out, even when it's
-
-96
-00:05:17,807 --> 00:05:20,088
-Grandpa Bo: hard. Especially when it's hard.
-
-97
-00:05:20,308 --> 00:05:23,353
-Grandpa Bo: When the truth feels stuck, take a Brave Breath.
-
-98
-00:05:23,353 --> 00:05:24,706
-Grandpa Bo: Let's do it together.
-
-99
-00:05:25,046 --> 00:05:29,074
+00:05:26,968 --> 00:05:30,996
 Breathe in... two... three... four.
 
-100
-00:05:31,794 --> 00:05:35,430
-And breathe out... two... three...
+94
+00:05:33,716 --> 00:05:37,956
+And breathe out... two... three... four.
 
-101
-00:05:35,430 --> 00:05:36,034
-four.
+95
+00:05:40,796 --> 00:05:42,884
+Gigi: I want to be an honest goat. Not just
 
-102
-00:05:38,874 --> 00:05:41,900
-Gigi: I want to be an honest goat. Not just a goat who doesn't
+96
+00:05:42,924 --> 00:05:45,158
+Gigi: a goat who doesn't lie. An HONEST goat.
 
-103
-00:05:41,900 --> 00:05:43,236
-Gigi: lie. An HONEST goat.
-
-104
-00:05:43,576 --> 00:05:48,272
+97
+00:05:45,498 --> 00:05:50,193
 Grandpa Bo: Hmm-hmm. Then go, little one. Roots first, then fruits.
 
-105
-00:05:50,167 --> 00:05:53,373
+98
+00:05:52,083 --> 00:05:55,289
 Gigi is at the bakery door. What do YOU think she will do?
 
-106
-00:06:05,831 --> 00:06:07,046
+99
+00:06:07,748 --> 00:06:08,963
 Let's find out together.
 
-107
-00:06:12,692 --> 00:06:16,402
+100
+00:06:14,608 --> 00:06:18,319
 Gigi: Mama Clover? Benny? I need to tell you something.
 
-108
-00:06:17,622 --> 00:06:20,108
+101
+00:06:19,539 --> 00:06:21,985
 Gigi: It wasn't the wind. And it wasn't Benny.
 
-109
-00:06:20,108 --> 00:06:23,046
+102
+00:06:22,025 --> 00:06:24,962
 Gigi: It was me. I climbed the shelf and broke your pot.
 
-110
-00:06:23,266 --> 00:06:25,804
-Gigi: Then I got scared, and Benny got blamed.
+103
+00:06:25,182 --> 00:06:28,984
+Gigi: Then I got scared, and Benny got blamed. I'm so, so sorry.
 
-111
-00:06:25,804 --> 00:06:27,068
-Gigi: I'm so, so sorry.
-
-112
-00:06:27,408 --> 00:06:29,421
+104
+00:06:29,324 --> 00:06:31,337
 What do you think Mama Clover will say?
 
-113
-00:06:31,261 --> 00:06:33,551
+105
+00:06:33,177 --> 00:06:35,468
 Mama Clover: Oh, Gigi. Come here.
 
-114
-00:06:34,071 --> 00:06:37,691
-Mama Clover: I'm sad about the pot. But I'm so proud of you for telling
+106
+00:06:35,988 --> 00:06:38,759
+Mama Clover: Thank you for telling me. I'm sad about the pot,
 
-115
-00:06:37,691 --> 00:06:41,488
-Mama Clover: me. A pot can be mended. Trust is harder to mend, and you
+107
+00:06:38,799 --> 00:06:41,688
+Mama Clover: but so proud of you. A pot can be mended.
 
-116
-00:06:41,488 --> 00:06:42,350
-Mama Clover: kept ours whole.
+108
+00:06:41,728 --> 00:06:44,705
+Mama Clover: Trust is harder to mend, and your truth mended ours.
 
-117
-00:06:44,570 --> 00:06:47,463
+109
+00:06:46,925 --> 00:06:49,818
 Look! The heavy stone is crumbling into sparkles!
 
-118
-00:06:47,803 --> 00:06:50,676
-Gigi: It's gone! I feel light as a dandelion fluff!
+110
+00:06:50,158 --> 00:06:52,784
+Gigi: It's gone! I feel light as dandelion fluff!
 
-119
-00:06:50,896 --> 00:06:53,020
-Gigi: Benny, I'm sorry you got blamed.
+111
+00:06:53,004 --> 00:06:56,076
+Gigi: Benny, I'm sorry you got blamed. That wasn't fair.
 
-120
-00:06:53,020 --> 00:06:53,967
-Gigi: That wasn't fair.
+112
+00:06:56,416 --> 00:06:58,772
+Benny: I forgive you, Gigi. That was brave!
 
-121
-00:06:54,307 --> 00:06:57,893
-Benny: Thanks, Gigi. That was brave. I'm just a sleepy banana!
+113
+00:06:58,812 --> 00:07:01,183
+Benny: I'm just a sleepy banana. That's bananas!
 
-122
-00:06:57,893 --> 00:06:58,756
-Benny: That's bananas!
-
-123
-00:06:59,096 --> 00:07:01,080
+114
+00:07:01,523 --> 00:07:03,506
 Gigi: Mama Clover, how can I help fix it?
 
-124
-00:07:01,420 --> 00:07:04,685
-Mama Clover: My grandmother's trick! We fill the cracks with golden
+115
+00:07:03,846 --> 00:07:07,457
+Mama Clover: Benny, I'm sorry I didn't listen. Now, my grandmother's
 
-125
-00:07:04,685 --> 00:07:05,285
-Mama Clover: honey-wax.
+116
+00:07:07,497 --> 00:07:09,953
+Mama Clover: trick! We fill the cracks with golden honey-wax.
 
-126
-00:07:06,182 --> 00:07:09,340
+117
+00:07:10,853 --> 00:07:13,971
 Mama Clover: Look! The golden lines show where it broke...
 
-127
-00:07:09,340 --> 00:07:10,955
+118
+00:07:14,011 --> 00:07:15,630
 Mama Clover: and where it was mended with love.
 
-128
-00:07:11,295 --> 00:07:13,688
+119
+00:07:15,965 --> 00:07:18,359
 Gigi: Just like the truth! It fixed what was broken!
 
-129
-00:07:15,383 --> 00:07:18,382
-Gigi learned something so important, let's make it a
+120
+00:07:20,050 --> 00:07:22,258
+Gigi learned something so important.
 
-130
-00:07:18,382 --> 00:07:18,982
-chant!
+121
+00:07:22,298 --> 00:07:23,408
+Let's make it a chant!
 
-131
-00:07:19,089 --> 00:07:19,885
+122
+00:07:23,808 --> 00:07:24,808
 Say it with me!
 
-132
-00:07:20,185 --> 00:07:21,934
+123
+00:07:24,904 --> 00:07:26,653
 Tell the truth, set your heart free!
 
-133
-00:07:22,334 --> 00:07:23,182
+124
+00:07:27,053 --> 00:07:28,053
 Now YOU say it!
 
-134
-00:07:26,093 --> 00:07:27,640
+125
+00:07:30,812 --> 00:07:32,359
 One more time, all together!
 
-135
-00:07:27,940 --> 00:07:30,060
+126
+00:07:32,659 --> 00:07:34,779
 Everyone: Tell the truth, set your heart free!
 
-136
-00:07:30,360 --> 00:07:31,006
+127
+00:07:35,079 --> 00:07:36,079
 Wonderful!
 
-137
-00:07:32,758 --> 00:07:37,514
-Grandpa Bo: Hmm-hmm. Gigi carried a heavy stone today, and bravely put
+128
+00:07:37,467 --> 00:07:40,376
+Grandpa Bo: Hmm-hmm. Gigi carried a heavy stone
 
-138
-00:07:37,514 --> 00:07:38,114
-Grandpa Bo: it down.
+129
+00:07:40,416 --> 00:07:42,705
+Grandpa Bo: today, and bravely put it down.
 
-139
-00:07:38,216 --> 00:07:39,645
+130
+00:07:42,925 --> 00:07:44,354
 Grandpa Bo: Look up, everyone.
 
-140
-00:07:43,465 --> 00:07:45,649
+131
+00:07:48,174 --> 00:07:50,317
 The very first Virtue Fruit is glowing!
 
-141
-00:07:45,649 --> 00:07:48,133
+132
+00:07:50,357 --> 00:07:52,841
 Golden like honey. Golden like the truth.
 
-142
-00:07:48,473 --> 00:07:49,225
+133
+00:07:53,181 --> 00:07:54,181
 Everyone: Wooooow!
 
-143
-00:07:49,565 --> 00:07:53,266
+134
+00:07:54,239 --> 00:07:57,901
 Grandpa Bo: The Fruit of Honesty. One fruit glows...
 
-144
-00:07:53,266 --> 00:07:56,871
+135
+00:07:57,941 --> 00:08:01,546
 Grandpa Bo: nine more to go. Which virtue will light up next?
 
-145
-00:07:58,392 --> 00:08:00,463
+136
+00:08:03,058 --> 00:08:05,130
 Quiz time! Let's see what you remember!
 
-146
-00:08:17,496 --> 00:08:20,402
-Hiding the truth feels heavy, and it gets heavier the
+137
+00:08:22,163 --> 00:08:24,303
+Hiding the truth feels heavy, and it
 
-147
-00:08:20,402 --> 00:08:21,260
-longer we carry it.
+138
+00:08:24,343 --> 00:08:26,057
+gets heavier the longer we carry it.
 
-148
-00:08:38,230 --> 00:08:40,661
-A lie starts small, then grows bigger.
+139
+00:08:42,896 --> 00:08:46,177
+A lie starts small, then grows bigger. Stop it early!
 
-149
-00:08:40,661 --> 00:08:41,510
-Stop it early!
-
-150
-00:09:00,000 --> 00:09:03,290
+140
+00:09:04,666 --> 00:09:07,956
 Own it, say sorry, help fix it. The bravest words of all!
 
-151
-00:09:03,890 --> 00:09:06,876
+141
+00:09:08,556 --> 00:09:11,543
 Amazing remembering! You're a Virtue Valley superstar!
 
-152
-00:09:09,483 --> 00:09:12,517
+142
+00:09:14,150 --> 00:09:17,144
 Your Honesty Mission! If you make a mistake this week,
 
-153
-00:09:12,517 --> 00:09:15,164
+143
+00:09:17,184 --> 00:09:19,791
 take a Brave Breath and say the bravest words.
 
-154
-00:09:15,164 --> 00:09:16,831
+144
+00:09:19,831 --> 00:09:21,498
 Feel how light your heart becomes!
 
-155
-00:09:19,817 --> 00:09:21,655
-Welcome to the Grown-Ups' Corner.
+145
+00:09:24,483 --> 00:09:27,194
+Welcome to the Grown-Ups' Corner. Research shows that
 
-156
-00:09:21,655 --> 00:09:24,462
-Research shows that stories where honesty is praised make
+146
+00:09:27,234 --> 00:09:29,861
+stories where honesty is praised make children more
 
-157
-00:09:24,462 --> 00:09:28,070
-children more truthful; stories about punishing lies do
+147
+00:09:29,901 --> 00:09:33,378
+truthful; stories about punishing lies do not. So
 
-158
-00:09:28,070 --> 00:09:30,805
-not. So Mama Clover thanks Gigi first.
+148
+00:09:33,418 --> 00:09:35,472
+Mama Clover thanks Gigi first.
 
-159
-00:09:31,305 --> 00:09:34,251
+149
+00:09:35,972 --> 00:09:38,877
 Tonight, ask: when is telling the truth hard for you?
 
-160
-00:09:34,251 --> 00:09:36,323
+150
+00:09:38,917 --> 00:09:40,989
 Then share a time it was hard for you, too.
 
-161
-00:09:38,467 --> 00:09:41,760
-Next time on Virtue Valley... the Great Riddle Race!
+151
+00:09:43,133 --> 00:09:45,517
+Next time on Virtue Valley... the Great
 
-162
-00:09:41,760 --> 00:09:43,353
-And Ruby REALLY wants to win.
+152
+00:09:45,557 --> 00:09:48,019
+Riddle Race! And Ruby REALLY wants to win.
 
-163
-00:09:43,693 --> 00:09:45,703
+153
+00:09:48,359 --> 00:09:50,369
 Ruby: First place, here I come. Core-rect!
 
-164
-00:09:46,123 --> 00:09:49,213
-But when a scroll full of secret answers rolls right to
+154
+00:09:50,789 --> 00:09:52,634
+But when a scroll full of secret
 
-165
-00:09:49,213 --> 00:09:49,813
-her feet...
+155
+00:09:52,674 --> 00:09:54,293
+answers rolls right to her feet...
 
-166
-00:09:49,930 --> 00:09:52,749
+156
+00:09:54,596 --> 00:09:57,416
 Ruby: Nobody's watching. Nobody would ever know...
 
-167
-00:09:53,089 --> 00:09:55,620
-What will Ruby do? Find out in...
+157
+00:09:57,756 --> 00:10:01,504
+What will Ruby do? Find out in... Shiny on the Outside!
 
-168
-00:09:55,620 --> 00:09:56,837
-Shiny on the Outside!
+158
+00:10:03,317 --> 00:10:05,888
+Benny: Did you love today's story? Ask a grown-up to tap
 
-169
-00:09:58,650 --> 00:10:01,937
-Benny: Did you love today's story? Ask a grown-up to tap LIKE...
+159
+00:10:05,928 --> 00:10:08,522
+Benny: LIKE... and SUBSCRIBE, so we can grow together!
 
-170
-00:10:01,937 --> 00:10:03,855
-Benny: and SUBSCRIBE, so we can grow together!
-
-171
-00:10:04,205 --> 00:10:05,344
+160
+00:10:08,872 --> 00:10:10,011
 Gigi: See you soon, friends!
 
-172
-00:10:07,825 --> 00:10:09,951
-That's all for today in Virtue Valley.
+161
+00:10:12,492 --> 00:10:15,271
+That's all for today in Virtue Valley. Remember...
 
-173
-00:10:09,951 --> 00:10:10,604
-Remember...
-
-174
-00:10:10,904 --> 00:10:12,653
+162
+00:10:15,571 --> 00:10:17,320
 Tell the truth, set your heart free!
 
-175
-00:10:13,053 --> 00:10:14,522
+163
+00:10:17,720 --> 00:10:19,291
 See you next time, little hearts!
 
-176
-00:10:14,822 --> 00:10:15,655
+164
+00:10:19,489 --> 00:10:20,489
 Everyone: Bye-bye!
 

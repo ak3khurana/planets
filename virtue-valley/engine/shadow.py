@@ -101,7 +101,7 @@ def _pose(p, t):
         shot = p.shot[0]
         su = (t - p.shot[1]) / ONE_SHOT[shot]
     q = dict(bend=0.0, drop=0.0, af=8.0, ab=-8.0, head=0.0, legs="stand", hop=0.0, rot=0.0, jit=0.0, lying=False,
-             sleep=False, item=False, stride=0.0)
+             sleep=False, item=False, stride=0.0, fb=16, bb=14, carry=False)
     if act == "kneel":
         q.update(drop=30, legs="kneel", af=14, ab=10)
     elif act == "pray":
@@ -114,8 +114,8 @@ def _pose(p, t):
         q.update(af=165 + 6 * math.sin(t * 3), ab=160 + 6 * math.cos(t * 3), head=-10)
     elif act == "point":
         q.update(af=92, ab=-12)
-    elif act == "carry":
-        q.update(af=78, ab=72, bend=6)
+    elif act == "carry":        # a lamb across the shoulders, legs held at the chest
+        q.update(af=40, fb=110, ab=30, bb=110, bend=4, carry=True)
     elif act == "hug":
         q.update(af=74, ab=70, bend=10)
     elif act == "cower":
@@ -148,6 +148,20 @@ def _pose(p, t):
             q["af"] += 22 * math.sin(ph + math.pi)
             q["ab"] += 22 * math.sin(ph)
     return q
+
+
+def _carried_lamb(c, bx, by, col, eye_col):
+    """A lamb lying across a person's shoulders: fleece over the back, head looking back,
+    front legs hanging over the chest where the hands hold them."""
+    for i in range(9):
+        a = i / 9 * math.tau
+        c.drawCircle(bx + math.cos(a) * 26, by + math.sin(a) * 10, 10, fill(col))
+    c.drawOval(skia.Rect.MakeLTRB(bx - 30, by - 12, bx + 30, by + 12), fill(col))
+    for dx in (0, 7):
+        c.drawLine(bx + 24 + dx, by + 6, bx + 36 + dx, by + 20, stroke(col, 5))
+    c.drawOval(skia.Rect.MakeLTRB(bx - 54, by - 20, bx - 28, by - 2), fill(col))     # head
+    c.drawOval(skia.Rect.MakeLTRB(bx - 34, by - 24, bx - 26, by - 8), fill(col))     # ear
+    c.drawCircle(bx - 46, by - 12, 2.0, fill(eye_col))
 
 
 def draw_person(c, kind, t, q, col, eye_col, seed=0):
@@ -199,7 +213,7 @@ def draw_person(c, kind, t, q, col, eye_col, seed=0):
     if kind == "jesus":    # sash
         c.drawLine(-12, sh_y + 6, 18, sh_y + 52, stroke(eye_col, 2.2, 0.35))
     # back arm
-    hx, hy = _limb(c, -4, sh_y + 6, q["ab"], 26, 25, 14, 8, col)
+    hx, hy = _limb(c, -4, sh_y + 6, q["ab"], 26, 25, q["bb"], 8, col)
     c.drawCircle(hx, hy, 5, fill(col))
     # head
     hy0 = sh_y - 22
@@ -232,8 +246,10 @@ def draw_person(c, kind, t, q, col, eye_col, seed=0):
     if kind == "priest":
         c.drawPath(smooth_closed([(-14, -10), (-10, -36), (0, -42), (10, -36), (14, -10)], 0.4), fill(col))
     c.restore()
+    if q["carry"]:
+        _carried_lamb(c, -12, sh_y - 4, col, eye_col)
     # front arm (+ props)
-    hx, hy = _limb(c, 6, sh_y + 6, q["af"], 26, 25, 16, 8.5, col)
+    hx, hy = _limb(c, 6, sh_y + 6, q["af"], 26, 25, q["fb"], 8.5, col)
     c.drawCircle(hx, hy, 5.5, fill(col))
     if q["item"]:
         c.drawCircle(hx + 9, hy - 4, 9, fill(col))
@@ -1017,9 +1033,12 @@ def draw_screen(c, state, t):
     order = sorted(state["order"], key=lambda k: (0 if P[k].kind not in PEOPLE | ANIMALS and P[k].kind not in ("boat", "ark") else
                                                   2 if P[k].kind in ("boat", "ark") else 1, P[k].ymode == "back" and -1 or 0))
     boats = [b for b in P.values() if b.kind in ("boat", "ark")]
+    carriers = [sx(b.x_at(t)) for b in P.values() if b.kind in PEOPLE and b.act == "carry"]
     for k in order:
         p = P[k]
         x = sx(p.x_at(t))
+        if p.kind in ("lamb", "sheep") and any(abs(x - cx) < 190 for cx in carriers):
+            continue          # it is up on the carrier's shoulders
         y = p.base_y()
         rise = ease_out(clamp((t - p.born) / 0.5, 0, 1))
         y += (1 - rise) * 260

@@ -92,6 +92,16 @@ def chapters(plan, first="A Big Problem!"):
     return ch
 
 
+def watermark_choice():
+    """The channel watermark design (1-5) from branding/watermark.txt; None if absent or 'none'.
+    VV_WATERMARK overrides it (0 = no watermark)."""
+    v = os.environ.get("VV_WATERMARK")
+    if v is None:
+        p = os.path.join(ROOT, "branding", "watermark.txt")
+        v = open(p).read().split()[0] if os.path.exists(p) else ""
+    return int(v) if v.isdigit() and 1 <= int(v) <= 5 else None
+
+
 def main():
     global PLAN, NEXT_TITLE, SEGDIR, FORCE
     ap = argparse.ArgumentParser()
@@ -157,6 +167,12 @@ def main():
     with open(os.path.join(build, "chapters.txt"), "w") as f:
         for t, name in chapters(PLAN):
             f.write(f"{fmt_chapter(t)} {name}\n")
+    wm = watermark_choice()
+    if wm:
+        t0 = time.time()
+        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "apply_watermark.py"),
+                        "--design", str(wm), final], check=True)
+        print(f"  watermark {wm} stamped in {time.time() - t0:.0f}s", flush=True)
     size = os.path.getsize(final) / 1e6
     print(f"DONE {final} ({size:.0f} MB, {dur / 60:.2f} min) in {(time.time() - t_all) / 60:.1f} min", flush=True)
 

@@ -140,6 +140,7 @@ PRONOUNCE = [
     (r"(?i)\bsooo+\b", "so-o-o"), (r"(?i)\bslowww+\b", "slo-o-ow"), (r"(?i)\bspec-ta-cles\b", "spek-tuh-kuls"),
     (r"\bthe LORD\b", "the Lord"), (r"\bThe LORD\b", "The Lord"), (r"\bLORD\b", "Lord"),
     (r"\bMephibosheth\b", "Meh-fib-oh-sheth"), (r"\bBoaz\b", "Bo-az"),
+    (r"\bCore-rect\b", "Core rect"), (r"\bcore-rect\b", "core rect"),   # else "core-ect"
 ]
 
 
