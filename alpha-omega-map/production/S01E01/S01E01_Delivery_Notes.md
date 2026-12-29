@@ -4,7 +4,7 @@
 
 | File | Use |
 |---|---|
-| `S01E01_master.mp4` | Edit master. 1080p24, x264 crf 18, AAC 192k. Roughly 5 GB, because the film grain is kept. |
+| `fin_<part>.mp4` | Masters, one per part, all at 1080p24. They join in the order given in `order.txt`. `final.py` rebuilds both copies below from them. |
 | `S01E01_Let_There_Be_Light_1080p.mp4` | Upload copy. 1080p24, crf 21, 12 Mb/s cap. |
 | `S01E01_Let_There_Be_Light_720p_review.mp4` | Review copy for phones and sharing. 720p, 3 Mb/s cap. |
 
