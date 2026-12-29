@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Light series guide</title>
+<meta name="claude:search" content="Episode guide for Salt &amp; Light, an animated faith-based series for kids, teens and families: five seasons and 250 episodes of 25 to 30 minutes each. Browse seasons, arcs and episodes, search every episode, and open any one to read its story, science lab, hero file, scripture, mission and cliffhanger. Night-sky lighthouse look with gold beam, stills from the pilot, and a map of which lessons each season teaches. A TV series bible and show guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E1B3D;--deep:#091330;--panel:#15244d;--line:#26386b;--ink:#F3F5FB;--soft:#B9C3DE;--gold:#FFC24B;--coral:#FF6B6B;--cyan:#3FE0FF;--green:#4CC38A;--orange:#FF9F43;--paper:#F4E9D4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.08;margin:0}
+a{color:var(--gold)}
+img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+strong{color:#fff;font-weight:800}
+em{font-style:italic}
+
+/* hero */
+#hero{background:radial-gradient(120% 90% at 85% 10%,#1d3170 0%,var(--deep) 60%);padding-bottom:clamp(20px,3vw,40px)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(40px,6vw,64px);color:var(--gold)}
+#hero h1 span{color:#fff}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin:16px 0 22px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none}
+.facts li{display:flex;flex-direction:column}
+.facts b{font:700 clamp(28px,3.4vw,40px)/1 Fredoka,sans-serif;color:#fff}
+.facts small{color:var(--soft);font-size:14px}
+.verse{margin:22px 0 0;color:var(--paper);font-style:italic;font-size:15px;border-left:3px solid var(--gold);padding-left:12px}
+.verse cite{display:block;font-style:normal;color:var(--soft);font-size:13px;margin-top:4px}
+figure{margin:0}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,194,75,.25)}
+.shot figcaption{font-size:13px;color:var(--soft);padding:8px 2px 0}
+#hero .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(22px,3vw,36px)}
+.strip figure{border-radius:10px;overflow:hidden;background:var(--panel)}
+.strip figcaption{font-size:13px;color:var(--soft);padding:7px 10px 9px;line-height:1.35}
+.strip figcaption b{color:#fff;display:block;font-size:14px}
+
+/* lesson map */
+#lessons{background:var(--bg)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+.sub{color:var(--soft);margin:8px 0 24px;max-width:46em}
+.map{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,minmax(36px,72px));gap:6px;align-items:center}
+.row>span:first-child{font-weight:600}
+.row i{height:30px;border-radius:7px;background:var(--line);opacity:.45;display:block}
+.row i.on{opacity:.5}
+.row i.main{opacity:1;box-shadow:inset 0 0 0 3px #fff}
+.row.head>span{font:700 14px Fredoka,sans-serif;text-align:center;color:var(--soft)}
+.row.head>span:first-child{text-align:start}
+.keyline{font-size:14px;color:var(--soft);margin-top:12px}
+.keyline i{display:inline-block;width:18px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+
+/* format */
+#format{background:var(--deep)}
+.steps{display:flex;gap:4px;margin-top:20px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+.step{flex:var(--w) 0 0;min-width:78px;padding:10px 10px 12px;border-radius:8px;background:var(--panel);border-top:4px solid var(--c)}
+.step b{display:block;font:700 15px Fredoka,sans-serif;color:#fff}
+.step small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.step em{display:block;font-style:normal;color:var(--c);font-size:13px;font-weight:800}
+
+/* guide */
+#guide{background:var(--bg);padding-top:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 520px}
+.tabs button{font:600 15px Nunito,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#0E1B3D;font-weight:800}
+.tabs button:hover{border-color:var(--c)}
+input[type=search]{font:16px Nunito,sans-serif;min-height:44px;flex:1 1 240px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--deep);color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.bar{position:static}}
+
+.season{padding-top:clamp(24px,3vw,40px)}
+.shead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);border-left:6px solid var(--c);padding-left:clamp(14px,2vw,24px)}
+.shead .no{font:700 15px Fredoka,sans-serif;color:var(--c)}
+.shead h2{margin:4px 0 10px}
+.god{font-size:18px;color:var(--paper)}
+.god strong,.god em{color:var(--paper)}
+.les{color:var(--soft)}
+.refrain{background:var(--panel);border-radius:12px;padding:16px 18px;font-size:15px}
+.refrain h4{font-size:16px;color:var(--c);margin-bottom:6px}
+.syn{margin:22px 0 6px;max-width:72ch;font-size:17px}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:18px 0 8px}
+.extras details{background:var(--deep);border-radius:10px;padding:0 14px}
+.extras summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.extras .md{padding-bottom:12px;font-size:15px}
+.md table{border-collapse:collapse;width:100%;font-size:14px}
+.md td,.md th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:start;vertical-align:top}
+.md blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--c)}
+.md ul,.md ol{padding-left:22px;margin:6px 0}
+.md p{margin:6px 0}
+.tw{overflow-x:auto}
+
+.arc{margin-top:clamp(26px,3vw,40px)}
+.arc h3{font-size:clamp(22px,2.4vw,28px)}
+.arc h3 span{color:var(--c)}
+.arc>p{color:var(--soft);margin:4px 0 12px;max-width:70ch}
+.eps{display:grid;gap:8px}
+.ep{background:var(--panel);border-radius:12px;border:1px solid transparent}
+.ep[open]{border-color:var(--c);background:#182a58}
+.ep summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:12px;padding:12px 14px;align-items:start}
+.ep summary::-webkit-details-marker{display:none}
+.ep .code{font:700 15px Fredoka,sans-serif;color:var(--c);padding-top:2px}
+.ep .t{font:700 18px/1.2 Fredoka,sans-serif;color:#fff;display:block}
+.ep .t small{font:800 12px Nunito,sans-serif;color:#0E1B3D;background:var(--c);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.ep .lg{display:block;color:var(--soft);font-size:15px;margin-top:3px}
+.ep .chev{color:var(--c);font-weight:800;transition:transform .2s}
+.ep[open] .chev{transform:rotate(90deg)}
+.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;padding:2px 14px 16px 90px}
+.body .story{grid-column:1/-1}
+.body h5{font:700 14px Fredoka,sans-serif;margin:0 0 2px;color:var(--k)}
+.body p{margin:0;font-size:15px}
+.body .clue{grid-column:1/-1;background:var(--deep);border-radius:8px;padding:10px 12px}
+.none{color:var(--soft);padding:24px 0}
+.status{color:var(--soft);padding:30px 0}
+
+footer{background:var(--deep);color:var(--soft);font-size:14px}
+footer p{max-width:80ch;margin:6px 0}
+
+@media(max-width:760px){
+ #hero .wrap,.shead{grid-template-columns:minmax(0,1fr)}
+ #hero .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .body{grid-template-columns:minmax(0,1fr);padding-left:14px}
+ .ep summary{grid-template-columns:52px minmax(0,1fr) 18px;gap:8px}
+ .row{grid-template-columns:minmax(0,1fr) repeat(5,26px);gap:4px}
+ .row.head>span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header id="hero" class="band">
+ <div class="wrap">
+  <div>
+   <h1>Salt <span>&amp;</span> Light</h1>
+   <p class="lede">An animated series for kids, teens and families, set in the river town of Harbor Hill. Five friends and a holographic drone learn to follow Jesus by how they treat people: with words, with hands, and with the world God made. Every episode mixes a cliffhanger mystery with real science, psychology, history and Scripture.</p>
+   <ul class="facts">
+    <li><b>5</b><small>seasons</small></li>
+    <li><b>250</b><small>episodes</small></li>
+    <li><b>25–30</b><small>minutes each</small></li>
+    <li><b>26:44</b><small>pilot, fully produced</small></li>
+   </ul>
+   <p class="verse">“Even so, let your light shine before men; that they may see your good works, and glorify your Father who is in heaven.”<cite>Matthew 5:16, World English Bible</cite></p>
+  </div>
+  <figure class="shot">
+   <img src="img/title.jpg" width="1280" height="720" alt="The Salt and Light title card: a lighthouse sweeping its gold beam over a night harbor">
+   <figcaption>The title card of the pilot, S1E01 “The Whisper”, rendered by the series pipeline.</figcaption>
+  </figure>
+ </div>
+ <div class="wrap strip">
+  <figure><img src="img/post.jpg" width="640" height="360" alt="An anonymous post accusing the new kid of stealing"><figcaption><b>Cold open</b>One anonymous post, 11:47 p.m.</figcaption></figure>
+  <figure><img src="img/hallway.jpg" width="640" height="360" alt="Eli, Maya and Arjun in the school hallway"><figcaption><b>Act 1</b>The rumor reaches the hallway.</figcaption></figure>
+  <figure><img src="img/lab.jpg" width="640" height="360" alt="Spark Lab hologram showing how a rumor spreads"><figcaption><b>Spark Lab</b>How a rumor moves through a network.</figcaption></figure>
+  <figure><img src="img/vault.jpg" width="640" height="360" alt="Word Vault scripture card"><figcaption><b>Word Vault</b>What the Bible says about words.</figcaption></figure>
+ </div>
+</header>
+
+<section id="lessons" class="band">
+ <div class="wrap">
+  <h2>Every lesson has a home season</h2>
+  <p class="sub">Each season is built around God and one big lesson. The lessons don't end with their season: once a lesson is learned, the crew keeps practicing it in later stories. A bright outlined square marks the season where a lesson is the main focus; a faded square means the lesson comes back there.</p>
+  <div class="map" id="map"></div>
+  <p class="keyline"><i style="background:var(--gold);box-shadow:inset 0 0 0 2px #fff"></i> main focus <i style="background:var(--gold);opacity:.5;margin-left:14px"></i> practiced <i style="background:var(--line);opacity:.45;margin-left:14px"></i> not a focus</p>
+ </div>
+</section>
+
+<section id="format" class="band">
+ <div class="wrap">
+  <h2>Inside one episode</h2>
+  <p class="sub">Every episode follows the same shape, so viewers know where the science, the hero story and the Scripture will land. It always ends on a hook. These timings are from the produced pilot.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section id="guide" class="band">
+ <div class="bar">
+  <div class="wrap">
+   <div class="tabs" id="tabs" role="tablist" aria-label="Seasons"></div>
+   <input type="search" id="q" placeholder="Search all 250 episodes" aria-label="Search episodes">
+  </div>
+ </div>
+ <div class="wrap" id="out"><p class="status" id="status">Loading the episode guide…</p></div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Scripture quotations are from the World English Bible (public domain). Studies, dates and figures in the science and history segments come from the episode guides and should be checked against their sources before broadcast.</p>
+  <p>The pilot was made with an automated pipeline: a script, synthetic voices, procedural music, and 2D animation drawn frame by frame in code. The other episodes can be produced the same way once their full scripts are written.</p>
+ </div>
+</footer>
+
+<script>
+{
+const SEASON_COLORS=['#FFC24B','#FF6B6B','#3FE0FF','#FF9F43','#4CC38A'];
+const LESSONS=[
+ ['Don’t tease; be compassionate and kind',[2,1,1,1,1]],
+ ['Keep the secrets you’re trusted with (loyalty)',[2,1,1,1,0]],
+ ['Don’t start or spread rumors; ask the person first',[2,1,1,0,1]],
+ ['If you started a rumor, stop it and apologize',[2,1,1,1,0]],
+ ['Love people who are different, of other faiths or none',[1,2,1,1,1]],
+ ['Visit and help people who are sick, hurt or in hospital',[1,0,2,1,1]],
+ ['Go to people with leprosy: touch, serve, share the gospel',[1,0,2,0,0]],
+ ['Help people struggling with addiction, drugs and weakness',[0,0,1,2,0]],
+ ['Volunteer and serve your community',[1,1,1,1,2]],
+ ['Care for nature and God’s creation (stewardship)',[0,0,0,0,2]],
+];
+const STEPS=[
+ ['Cold open','The hook',0,71.7,'#FF6B6B'],
+ ['Title','',71.7,85.2,'#FFC24B'],
+ ['Act 1','The problem',85.2,397.2,'#B9C3DE'],
+ ['Spark Lab','Science and psychology',397.2,730.8,'#3FE0FF'],
+ ['Act 2','It gets worse',730.8,875.5,'#B9C3DE'],
+ ['Hero File','A true story',875.5,1068,'#FF9F43'],
+ ['Word Vault','Scripture',1068,1252.6,'#FFC24B'],
+ ['Act 3','Making it right',1252.6,1463.4,'#B9C3DE'],
+ ['Mission','Your challenge',1463.4,1504.9,'#4CC38A'],
+ ['Next time','Cliffhanger',1504.9,1604,'#FF6B6B'],
+];
+const FIELDS=[['story','Story','#FFFFFF'],['lab','Spark Lab: the science','#3FE0FF'],['hero','Hero File: a true story','#FF9F43'],['vault','Word Vault: Scripture','#FFC24B'],['mission','Mission card','#4CC38A'],['clue','Clue and cliffhanger','#FF6B6B']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g,'$1<em>$2</em>');
+const mmss=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
+
+function md(src){
+ const out=[];const L=src.split('\n');let i=0;
+ while(i<L.length){
+  const l=L[i];
+  if(!l.trim()){i++;continue}
+  if(l.trim().startsWith('|')){const rows=[];while(i<L.length&&L[i].trim().startsWith('|')){rows.push(L[i].trim());i++}
+   const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+   const body=rows.filter((r,k)=>k&&!/^\|[\s:|-]+\|$/.test(r));
+   out.push('<div class="tw"><table><thead><tr>'+cells(rows[0]).map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+cells(r).map(c=>'<td>'+inl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');continue}
+  if(l.startsWith('>')){const q=[];while(i<L.length&&L[i].startsWith('>')){q.push(L[i].replace(/^>\s?/,''));i++}out.push('<blockquote>'+md(q.join('\n'))+'</blockquote>');continue}
+  if(/^\s*([-*]|\d+\.)\s/.test(l)){const ol=/^\s*\d+\./.test(l);const it=[];while(i<L.length&&/^\s*([-*]|\d+\.)\s/.test(L[i])){it.push(L[i].replace(/^\s*([-*]|\d+\.)\s+/,''));i++}
+   out.push((ol?'<ol>':'<ul>')+it.map(x=>'<li>'+inl(x)+'</li>').join('')+(ol?'</ol>':'</ul>'));continue}
+  if(/^#{1,6}\s/.test(l)){out.push('<p><strong>'+inl(l.replace(/^#+\s*/,''))+'</strong></p>');i++;continue}
+  if(/^-{3,}$/.test(l.trim())){i++;continue}
+  const p=[];while(i<L.length&&L[i].trim()&&!/^(\||>|\s*([-*]|\d+\.)\s|#)/.test(L[i])){p.push(L[i]);i++}
+  out.push('<p>'+inl(p.join(' '))+'</p>');
+ }
+ return out.join('');
+}
+
+$('map').innerHTML='<div class="row head"><span>Lesson</span>'+SEASON_COLORS.map((c,k)=>'<span>S'+(k+1)+'</span>').join('')+'</div>'+
+ LESSONS.map(([t,v])=>'<div class="row"><span>'+esc(t)+'</span>'+v.map((x,k)=>'<i class="'+(x?'on':'')+(x==2?' main':'')+'" style="'+(x?'background:'+SEASON_COLORS[k]:'')+'" title="Season '+(k+1)+(x==2?': main focus':x?': practiced':'')+'"></i>').join('')+'</div>').join('');
+$('steps').innerHTML=STEPS.map(([n,d,a,b,c])=>'<div class="step" style="--w:'+Math.max(b-a,40).toFixed(0)+';--c:'+c+'"><em>'+mmss(a)+'</em><b>'+n+'</b><small>'+d+'</small></div>').join('');
+
+let DATA=null,cur=1;
+const sc=n=>SEASON_COLORS[n-1];
+
+function epHTML(e){
+ return '<details class="ep" id="'+e.id+'" style="--c:'+sc(e.s)+'"><summary><span class="code">S'+e.s+' E'+String(e.e).padStart(2,'0')+'</span><span><span class="t">'+esc(e.title)+(e.note?'<small>'+esc(e.note.toLowerCase().replace(/^./,c=>c.toUpperCase()))+'</small>':'')+'</span><span class="lg">'+inl(e.logline)+'</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="body">'+
+  FIELDS.map(([k,h,c])=>e[k]?'<div class="'+k+'" style="--k:'+c+'"><h5>'+h+'</h5><p>'+inl(e[k])+'</p></div>':'').join('')+'</div></details>';
+}
+
+function seasonHTML(s){
+ const refr=s.sections.find(x=>/refrain/i.test(x.h));
+ const syn=s.sections.find(x=>/synopsis/i.test(x.h));
+ const rest=s.sections.filter(x=>x!==refr&&x!==syn);
+ return '<article class="season" style="--c:'+sc(s.n)+'"><div class="shead"><div><div class="no">Season '+s.n+' · '+s.arcs.reduce((a,b)=>a+b.eps.length,0)+' episodes</div><h2>'+esc(s.title)+'</h2><p class="god">'+inl(s.god)+'</p><p class="les">'+inl(s.lessons)+'</p></div>'+
+  (refr?'<div class="refrain md"><h4>'+esc(refr.h.replace(/^Season Refrain:?\s*/,'Season refrain ').trim())+'</h4>'+md(refr.md)+'</div>':'')+'</div>'+
+  (syn?'<div class="syn md">'+md(syn.md)+'</div>':'')+
+  '<div class="extras">'+rest.map(x=>'<details class="md"><summary>'+esc(x.h)+'</summary><div class="md">'+md(x.md)+'</div></details>').join('')+'</div>'+
+  s.arcs.map(a=>'<section class="arc"><h3><span>Arc '+a.n+'</span> · '+esc(a.name)+'</h3>'+(a.tag?'<p>'+inl(a.tag)+'</p>':'<p></p>')+'<div class="eps">'+a.eps.map(epHTML).join('')+'</div></section>').join('')+'</article>';
+}
+
+function tabs(){
+ $('tabs').innerHTML=DATA.seasons.map(s=>'<button role="tab" id="tab'+s.n+'" style="--c:'+sc(s.n)+'" aria-selected="'+(s.n===cur&&!$('q').value.trim())+'" data-n="'+s.n+'">S'+s.n+' · '+esc(s.title)+'</button>').join('');
+}
+
+function show(n,epId){
+ cur=n;$('q').value='';tabs();
+ const s=DATA.seasons.find(x=>x.n===n)||DATA.seasons[0];
+ $('out').innerHTML=seasonHTML(s);
+ if(epId){const d=$(epId);if(d){d.open=true;d.scrollIntoView({block:'start'})}}
+}
+
+function search(q){
+ const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+ const hits=[];
+ for(const s of DATA.seasons)for(const a of s.arcs)for(const e of a.eps){
+  const hay=[e.id,'s'+e.s+'e'+e.e,e.title,e.logline,e.story,e.lab,e.hero,e.vault,e.mission,e.clue].join(' ').toLowerCase();
+  if(terms.every(t=>hay.includes(t)))hits.push(e);
+ }
+ tabs();
+ $('out').innerHTML='<div class="season"><h3 style="font-size:24px">'+hits.length+' episode'+(hits.length===1?'':'s')+' match “'+esc(q)+'”</h3><div class="eps" style="margin-top:14px">'+(hits.length?hits.map(epHTML).join(''):'<p class="none">Nothing matches. Try a Bible book, a person, or a word like “rumor”.</p>')+'</div></div>';
+}
+
+function route(){
+ const h=location.hash.slice(1);
+ let m=h.match(/^season-([1-5])$/);if(m)return show(+m[1]);
+ m=h.match(/^s([1-5])e(\d{2})$/);if(m)return show(+m[1],h);
+ show(cur);
+}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;
+ if(location.hash==='#season-'+n)show(n);else location.hash='season-'+n;
+ $('guide').scrollIntoView({block:'start'})});
+$('q').addEventListener('input',()=>{const q=$('q').value.trim();if(!DATA)return;if(q)search(q);else show(cur)});
+addEventListener('hashchange',()=>DATA&&route());
+
+(async()=>{
+ try{
+  const r=await fetch('episodes.json');
+  const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('status').textContent='Loading the episode guide… '+Math.round(got/1024)+' KB';}
+  const blob=new Blob(parts);DATA=JSON.parse(await blob.text());
+  const q=$('q').value.trim();
+  if(q){tabs();search(q)}else route();
+ }catch(err){$('status').textContent='The episode guide could not load. Reload the page to try again.'}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

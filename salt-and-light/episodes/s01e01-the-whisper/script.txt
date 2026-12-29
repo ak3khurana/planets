@@ -98,9 +98,19 @@ NARRATOR: Arjun didn't laugh. He just held his lunch bag a little closer to his 
 MAYA [annoyed]: Seriously, Eli? That's his lunch. His mom made that for him.
 ELI [defensive]: It was a joke! Everybody laughed.
 MAYA [sad]: Not everybody.
+@scene story bg=hallway chars=eli,maya,toby
+NARRATOR: Over by the water fountain, a seventh grader named Toby Walsh was writing in a beat-up green notebook. He writes in it all the time. Most people don't notice him at all.
+ELI [laugh]: Hey, Shakespeare! Writing another poem about your feelings? Don't cry on the pages, they'll get soggy.
+@sfx crowd_laugh
+NARRATOR: Toby didn't look up. He just turned the page, and kept writing.
+NARRATOR: Remember Toby, too. You're going to want to.
+MAYA [annoyed]: Eli. Two in one morning? New record.
+ELI [defensive]: What? He knows I'm kidding.
+@pause 0.4
 @scene story bg=hallway chars=lily,eli,maya
 LILY [excited]: Oh my gosh. You guys. Have you seen this?
 NARRATOR: Lily Chen. She runs the eighth-grade group chat, which means that if anything happens at Harbor Hill Middle School, Lily knows about it first.
+NARRATOR: Her life looks perfect online. Her older brother Jake used to be the best swimmer Harbor Hill ever had. Lately, nobody talks about Jake. Lily makes sure of that.
 @scene phone_post handle=@whisper.hh text="Guess who got kicked out of his last school for STEALING? The new kid. Arjun. Lock up your backpacks." time=11:47 PM views=412
 @cue post
 LILY [excited]: Somebody posted it last night. The new kid got kicked out of his old school. For stealing!
@@ -242,6 +252,18 @@ ELI [surprised]: Six times longer? Why?
 @cue brain
 SPARK [neutral]: Because false stories are usually more surprising. More shocking. More new. And human brains pay extra attention to surprising information. It grabs us, and it makes us want to pass it on.
 SPARK [neutral]: The truth is often less exciting. So the lie runs, while the truth walks.
+@pause 0.4
+@scene lab_brain
+SPARK [neutral]: Bonus data. Why does gossip feel so good to share?
+@cue talk
+SPARK [neutral]: In nineteen ninety-seven, psychologist Robin Dunbar and his team listened in on everyday conversations in cafes and common rooms. They found that about two-thirds of the time, people were talking about social topics. Who did what. Who likes who. Who said what about whom.
+@cue reward
+SPARK [neutral]: Humans are social creatures. Sharing news about people makes us feel connected, and important, and in the know. When you're the one with the juicy story, everybody leans in.
+@cue test
+SPARK [excited]: But here is a simple test. Before you talk about someone, ask yourself: would I say this exact thing if they were standing right here, next to me? If the answer is no... it's probably gossip.
+ELI [thinking]: So basically, if Arjun had been standing right there...
+SPARK [neutral]: Would you have sent the cartoon?
+ELI [ashamed]: ...No. Definitely not.
 @pause 0.4
 @scene lab_formula
 SPARK [neutral]: Allport and Postman even wrote a simple formula for rumors. The strength of a rumor equals importance, times ambiguity.
@@ -463,6 +485,12 @@ ELI [laugh]: Okay, now you're just bragging.
 @pause 0.5
 NARRATOR: It wasn't fixed. Not completely. Some people never saw the correction. Trust takes much longer to rebuild than it takes to break.
 NARRATOR: But it was a start.
+@pause 0.4
+ARJUN [shy]: Maya? Can I ask you something?
+MAYA [kind]: Anything.
+ARJUN [shy]: If I tell you something private again someday... will you keep it?
+MAYA [serious]: You don't have to decide that today. Trust is something I have to earn back. So let me show you. Not just tell you.
+ARJUN [happy]: Okay. Show me.
 @pause 0.6
 @scene story bg=cafeteria chars=eli,arjun,maya mood=warm
 @music warm
@@ -509,10 +537,10 @@ SPARK [neutral]: Unknown. I am analyzing the account. It has only posted one tim
 @sfx buzz
 @pause 0.6
 SPARK [worried]: Correction. Two times.
-@scene phone_post handle=@whisper.hh text="Cute apology, Eli. You think you stopped me? Next week: a secret about someone at the Lighthouse... Sleep tight." time=11:58 PM photo=passport
+@scene phone_post handle=@whisper.hh text="Cute apology, Eli; very touching. You think you stopped me? Next week: a secret about someone at the Lighthouse. Sleep tight." time=11:58 PM photo=passport
 @cue post
 @sfx ding
-WHISPER [whisper]: Cute apology, Eli. You think you stopped me? Next week, a secret about someone at the Lighthouse. Sleep tight.
+WHISPER [whisper]: Cute apology, Eli. Very touching. You think you stopped me? Next week, a secret about someone at the Lighthouse. Sleep tight.
 @cue photo
 @sfx sting
 NARRATOR: Attached was a photo. An old, faded passport, stamped India, nineteen eighty-five. And the name on it...
@@ -521,6 +549,10 @@ NARRATOR: Ruth Alvarez.
 @scene story bg=eli_room chars=eli,spark mood=night
 ELI [surprised]: That's Ms. Ruth's passport! How did they get that?
 SPARK [worried]: Eli. I traced the signal the post came from.
+SPARK [thinking]: Also, I noticed something odd. Whisper used a semicolon in a text message. Correctly.
+ELI [surprised]: Who uses semicolons in a text?
+SPARK [neutral]: Statistically? Almost no one. Adding it to the clue board.
+@cue clue
 @scene radar
 @sfx radar
 @pause 1.0
