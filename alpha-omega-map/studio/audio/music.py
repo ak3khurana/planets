@@ -430,10 +430,107 @@ def think():
     return bpm, [(0, 9, tick + sw, {"vol": 100}), (PIZZ, 0, pz, {"vol": 95})], 10
 
 
+def arp(chords, beats_each=4, vel=48, pattern=(0, 1, 2, 1), step=1.0, start=0.0, bass=True):
+    """broken-chord piano: chords like 'C3 G3 E4' per bar; root held in the bass"""
+    out, t = [], start
+    for ch in chords:
+        ns = [p(x) for x in ch.split()]
+        if bass:
+            out.append((t, beats_each, ns[0], vel - 6))
+        k = 0
+        b = 0.0
+        while b < beats_each - 1e-6:
+            idx = pattern[k % len(pattern)] + 1
+            out.append((t + b, step * 1.6, ns[min(idx, len(ns) - 1)], vel - (8 if k % 2 else 0)))
+            b += step; k += 1
+        t += beats_each
+    return out
+
+
+def pad(chords, beats_each=4, vel=36, start=0.0, octave_up=False):
+    out, t = [], start
+    for ch in chords:
+        for x in ch.split()[1:]:
+            out.append((t, beats_each, p(x) + (12 if octave_up else 0), vel))
+        t += beats_each
+    return out
+
+
+def home():
+    # back on the rug, same second they left: a sly, happy pizzicato walk with clarinet (F major)
+    bpm = 108
+    bass = seq("F2:1 A2:1 C3:1 A2:1 Bb2:1 D3:1 F3:1 D3:1 C3:1 E3:1 G3:1 E3:1 F2:1 C3:1 F3:1 r:1" * 1 +
+               " F2:1 A2:1 C3:1 A2:1 Bb2:1 D3:1 F3:1 D3:1 G2:1 Bb2:1 C3:1 E3:1 F2:2 r:2", vel=70, stacc=0.5)
+    cl = seq("r:2 C5:.5 D5:.5 F5:1 r:1 D5:.5 F5:.5 Bb5:1 A5:.5 G5:.5 E5:2 r:2 C5:.5 D5:.5 F5:1 "
+             "r:2 C5:.5 D5:.5 F5:1 r:1 F5:.5 G5:.5 A5:1 Bb5:.5 G5:.5 E5:1 C5:1 F5:2 r:2", vel=62, stacc=0.7)
+    gl = seq("r:7 A6:.5 r:8.5 r:7 C7:.5 r:8.5", vel=50)
+    return bpm, [(PIZZ, 0, bass, {"vol": 100}), (CLAR, 1, cl, {"vol": 92, "rev": 50}), (GLOCK, 2, gl, {"vol": 70})], 32
+
+
+def gospel():
+    # the couch: tender piano and strings under the conversation (C major), sparse so every word is heard
+    bpm = 63
+    prog = ["C3 G3 C4 E4", "A2 E3 A3 C4", "F2 C3 F3 A3", "G2 D3 G3 B3",
+            "E2 C3 G3 C4", "F2 C3 F3 A3", "D3 A3 D4 F4", "G2 D3 F3 B3",
+            "A2 E3 A3 C4", "E2 B2 E3 G3", "F2 C3 F3 A3", "C3 G3 C4 E4",
+            "F2 C3 F3 A3", "G2 D3 G3 B3", "A2 E3 A3 C4", "F2 C3 F3 A3",
+            "C3 G3 C4 E4", "F2 C3 A3 C4", "G2 D3 G3 B3", "C3 G3 C4 E4",
+            "A2 E3 A3 C4", "F2 C3 F3 A3", "G2 D3 G3 B3", "C3 G3 C4 E4", "C3 G3 C4 E4", "C3 G3 C4 E4"]
+    pno = arp(prog, vel=44, pattern=(0, 1, 2, 1), step=1.0)
+    mel = seq("r:32 E5:2 D5:1 C5:1 D5:4 r:4 G5:2 F5:1 E5:1 D5:4 r:4 C5:2 B4:1 A4:1 G4:4 r:4 F5:2 E5:1 D5:1 C5:4 r:4 "
+              "r:16 E5:2 F5:1 G5:1 A5:3 G5:1 F5:2 E5:2 D5:4 C5:8", vel=40)
+    st = pad(prog, vel=30)
+    sw = [(0, 11, 30), (16, 11, 70), (48, 11, 95), (80, 11, 80), (100, 11, 40)]
+    return bpm, [(PIANO, 0, pno, {"vol": 96, "rev": 85}), (STRINGS, 1, st, {"vol": 74, "cc": sw}), (FLUTE, 2, mel, {"vol": 62, "rev": 90})], 104
+
+
+def prayer():
+    # heads bowed: a soft hymn chorale, choir pad and piano (F major)
+    bpm = 56
+    prog = ["F2 C3 F3 A3 C4", "Bb2 D3 F3 Bb3 D4", "C3 E3 G3 C4 E4", "F2 C3 F3 A3 C4",
+            "D3 A3 D4 F4", "Bb2 F3 Bb3 D4", "C3 G3 C4 E4", "F2 C3 F3 A3 F4"]
+    pno = []
+    t = 0
+    for ch in prog:
+        ns = [p(x) for x in ch.split()]
+        pno += [(t, 4, n, 42) for n in ns]
+        t += 4
+    ch = pad(prog, vel=34)
+    return bpm, [(PIANO, 0, pno, {"vol": 92, "rev": 90}), (CHOIR, 1, ch, {"vol": 70, "rev": 100})], 32
+
+
+def mystery():
+    # "That's... my father's handwriting." a harp rises, celesta asks a question, a low cello holds it open
+    bpm = 60
+    harp = [(i * 0.12, 1.5, p(n), 62) for i, n in enumerate("D3 A3 D4 E4 G#4 A4 D5 E5".split())]
+    cel = seq("r:1.5 A5:.5 G#5:.5 E5:.5 D6:2 C#6:1 r:1 G#5:3", vel=60)
+    vc = seq("D2:10", vel=52)
+    st = seq("r:1 D4+G#4+C#5:9", vel=34)
+    sw = [(0, 11, 30), (3, 11, 90), (10, 11, 40)]
+    return bpm, [(HARP, 0, harp, {"vol": 96, "rev": 90}), (CELESTA, 1, cel, {"vol": 100, "rev": 100}),
+                 (CELLO, 2, vc, {"vol": 90, "cc": sw}), (STRINGS, 3, st, {"vol": 80, "cc": sw})], 10
+
+
+def thread():
+    # the Scarlet Thread: simple piano only, unhurried (D major)
+    bpm = 66
+    prog = ["D3 A3 D4 F#4", "B2 F#3 B3 D4", "G2 D3 G3 B3", "A2 E3 A3 C#4",
+            "F#2 D3 F#3 A3", "G2 D3 G3 B3", "E2 B2 E3 G3", "A2 E3 G3 C#4",
+            "B2 F#3 B3 D4", "G2 D3 G3 B3", "D3 A3 D4 F#4", "A2 E3 A3 C#4",
+            "G2 D3 G3 B3", "A2 E3 A3 C#4", "D3 A3 D4 F#4", "D3 A3 D4 F#4"]
+    lh = arp(prog, vel=40, pattern=(0, 1, 2, 1), step=1.0)
+    rh = seq("F#5:2 E5:1 D5:1 D5:2 C#5:1 B4:1 B4:2 A4:1 G4:1 A4:4 "
+             "A4:2 B4:1 C#5:1 D5:2 B4:2 G4:2 E5:2 C#5:4 "
+             "D5:2 F#5:1 E5:1 D5:2 B4:2 A4:2 F#5:2 E5:4 "
+             "D5:2 B4:1 G4:1 A4:2 C#5:2 D5:8", vel=50)
+    return bpm, [(PIANO, 0, lh + rh, {"vol": 100, "rev": 90})], 64
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
         "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
-        "lab": lab, "quiz": quiz, "think": think}
+        "lab": lab, "quiz": quiz, "think": think, "home": home, "gospel": gospel,
+        "prayer": prayer, "mystery": mystery, "thread": thread}
 
 if __name__ == "__main__":
     import sys
