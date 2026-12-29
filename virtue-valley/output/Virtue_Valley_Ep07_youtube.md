@@ -12,7 +12,7 @@ When the bridge over Babbling Brook washes away the day before the Harvest Festi
 In this 10-minute animated story, children (and grown-ups!) learn METICULOUSNESS with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
 ✨ Today's chant: "Measure twice, cut once — small details make a big difference."
-🎯 Your mission: When I finish a job, I will say, "Let me check it one more time," and check it again.
+🎯 Mission: When I finish a job, I will say, "Let me check it one more time," and check it again.
 🧠 Pause-and-think questions, a 3-question quiz, and a Grown-Ups' Corner with research-based tips.
 
 CHAPTERS
@@ -23,14 +23,14 @@ CHAPTERS
 2:40 Chapter 2: The Potato Test
 3:32 Chapter 3: For Want of a Nail
 4:54 Chapter 4: Measure Twice, Cut Once
-5:32 Think About It!
+5:32 What Will Happen Next?
 5:49 Chapter 5: The Hidden Crack
-6:56 Say It Together
+6:55 Say It Together
 7:19 The Virtue Fruit
 7:51 Quiz Time!
-9:02 Your Mission
-9:30 Next Time
-10:00 Goodbye!
+9:12 Grown-Ups' Corner
+9:31 Next Time
+10:01 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Simple checklists help even experts catch small mistakes (Atul Gawande, The Checklist Manifesto).
@@ -51,4 +51,5 @@ Virtue Valley, kids cartoon, moral stories for kids, character education, values
 - Category: Education.
 - Language: English; upload the `.en.srt` file as English subtitles (also burned into the video).
 - Thumbnail: `Virtue_Valley_Ep07_thumbnail.jpg` (1280×720).
-- Add to playlist "Virtue Valley — Little Hearts, Big Values" in episode order; set an end screen to the next episode.
+- Add to playlist "Virtue Valley — Little Hearts, Big Values" in episode order.
+- Note: YouTube turns off comments, end screens, cards and the notification bell on *Made for kids* videos. Point to the next episode in the description and the playlist instead, and invite parents to talk back on the channel's Community posts or your website.

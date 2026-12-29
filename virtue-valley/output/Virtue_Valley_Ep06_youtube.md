@@ -9,10 +9,10 @@ Fastest But Late?! ⏰ The Balloon Leaves at Nine | Punctuality for Kids | Virtu
 ```
 Speedy Cody the carrot is sure the fastest runner in the valley can never be late, until his "just one more thing" morning grounds the once-a-year Sunrise Balloon and he learns that being on time is how we show friends they matter.
 
-In this 11-minute animated story, children (and grown-ups!) learn PUNCTUALITY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
+In this 10-minute animated story, children (and grown-ups!) learn PUNCTUALITY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
 ✨ Today's chant: "Plan ahead, leave early — being on time shows I care."
-🎯 Your mission: When I need to be somewhere, I will plan backwards, add a cushion of time, and leave early.
+🎯 Mission: When I need to be somewhere, I will plan backwards, add a cushion of time, and leave early.
 🧠 Pause-and-think questions, a 3-question quiz, and a Grown-Ups' Corner with research-based tips.
 
 CHAPTERS
@@ -22,15 +22,16 @@ CHAPTERS
 2:07 What Would You Do?
 2:27 Chapter 2: The Shortcut That Wasn't
 3:11 Chapter 3: Twenty Minutes Times Four
-4:41 Chapter 4: Backwards Planning
-5:56 Think About It!
-6:18 Chapter 5: Quarter to Six
-7:24 Say It Together
-7:43 The Virtue Fruit
-8:11 Quiz Time!
-9:17 Your Mission
-9:46 Next Time
-10:15 Goodbye!
+4:42 Chapter 4: Backwards Planning
+5:57 What Will Happen Next?
+6:19 Chapter 5: Quarter to Six
+7:25 Say It Together
+7:45 The Virtue Fruit
+8:12 Quiz Time!
+9:18 Your Mission
+9:29 Grown-Ups' Corner
+9:49 Next Time
+10:18 Goodbye!
 
 FOR PARENTS & TEACHERS
 • The planning fallacy: we tend to underestimate how long our own tasks take (Kahneman & Tversky).
@@ -43,7 +44,7 @@ Collect all ten Virtue Fruits! This is episode 6 of 10. Watch in order to see th
 
 ## Tags
 
-Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, animated stories, preschool, kindergarten, good manners, family values, stories with morals, cartoon for kids, punctuality, punctuality for kids, punctuality story, Grandpa Bo, Gigi the goat
+Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, animated stories, preschool, kindergarten, good manners, family values, stories with morals, cartoon for kids, punctuality, punctuality for kids, punctuality story, Grandpa Bo, Cody the carrot
 
 ## Upload settings
 
@@ -51,4 +52,5 @@ Virtue Valley, kids cartoon, moral stories for kids, character education, values
 - Category: Education.
 - Language: English; upload the `.en.srt` file as English subtitles (also burned into the video).
 - Thumbnail: `Virtue_Valley_Ep06_thumbnail.jpg` (1280×720).
-- Add to playlist "Virtue Valley — Little Hearts, Big Values" in episode order; set an end screen to the next episode.
+- Add to playlist "Virtue Valley — Little Hearts, Big Values" in episode order.
+- Note: YouTube turns off comments, end screens, cards and the notification bell on *Made for kids* videos. Point to the next episode in the description and the playlist instead, and invite parents to talk back on the channel's Community posts or your website.

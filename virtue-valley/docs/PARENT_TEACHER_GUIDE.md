@@ -76,8 +76,8 @@
 
 **Grown-ups' notes:**
 
-- Integrity is consistency: the same values in public and in private, practised until habit.
-- Identity language helps: "Don't be a cheater" beats "Don't cheat" (Bryan, Adams & Monin, 2013).
+- Integrity is consistency: the same values in public and in private, practised until they become habits.
+- Before a choice, identity language helps: "Don't be a cheater" beats "Don't cheat" (Bryan, Adams & Monin, 2013).
 - Ask "How did it feel inside?" so the reward stays internal, not a prize.
 
 ## Episode 3 · Compassion — *Benny's Brown Spots*
@@ -118,9 +118,9 @@
 
 **Quiz answers:**
 
-1. What clue did the Secret Kindness Keeper leave behind? — **B: A tiny white wool thread**. It was Shelly's wool! Good detectives notice small things.
-2. What did the Kindness Keeper get for being kind? — **C: Sunshine inside**. There is no badge. Kindness is its own sunshine.
-3. How was Cody kind to Gigi, even after she teased him? — **B: He returned her scarf in secret**. Being kind when it's hard makes the biggest ripples of all.
+1. What clue did the secret helper leave behind? — **B: A tiny white wool thread**. It was Shelly's wool! Good detectives notice small things.
+2. What did Shelly get for being kind? — **C: Sunshine inside**. There is no badge. Kindness is its own sunshine.
+3. How was Cody kind to Gigi after she teased him? — **B: He returned her scarf in secret**. Being kind when it's hard makes the biggest ripples of all.
 
 **Mission:** When I notice someone who needs help, I will do one kind deed, even if no one sees.
 
@@ -132,7 +132,7 @@
 
 ## Episode 5 · Hard Work — *Benny's Shortcut Garden*
 
-**Story:** When shortcut-loving Benny the banana floods his Harvest Garden Contest plot into a puddle of mud, a butter churn, a patient little stream and ten tiny minutes a day teach him that the sweetest things are grown, not rushed.
+**Story:** When shortcut-loving Benny the banana floods his Harvest Garden Contest plot into mud soup, it takes a butter churn, a patient little stream and ten tiny minutes a day to teach him that the sweetest things are grown, not rushed.
 
 **Chant:** "Little by little, day by day — hard work grows the sweetest fruit."
 
@@ -193,7 +193,7 @@
 
 **Quiz answers:**
 
-1. Why did Gigi's half of the bridge wobble? — **B: She rushed and skipped details**. Rushing skipped measuring and knot-testing. Small details hold big things up!
+1. Why did Gigi's half of the bridge wobble? — **B: She rushed and skipped details**. Gigi rushed and skipped measuring and knot-testing. Small details hold big things up!
 2. What does "meticulous" mean? — **B: Careful with every little detail**. Meticulous means careful with every detail, so the job is done right.
 3. What did Gigi say before she found the hidden crack? — **C: "Let me check it one more time."**. Checking one more time catches tiny mistakes before they grow big.
 

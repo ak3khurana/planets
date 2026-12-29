@@ -12,25 +12,26 @@ When curious Gigi the goat cracks Mama Clover's treasured honey pot and lets sle
 In this 10-minute animated story, children (and grown-ups!) learn HONESTY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
 ✨ Today's chant: "Tell the truth, set your heart free!"
-🎯 Your mission: When I make a mistake, I will take a Brave Breath and say: "It was me. I'm sorry. How can I help?"
+🎯 Mission: When I make a mistake, I will take a Brave Breath and say: "It was me. I'm sorry. How can I help?"
 🧠 Pause-and-think questions, a 3-question quiz, and a Grown-Ups' Corner with research-based tips.
 
 CHAPTERS
 0:00 A Big Problem!
 0:48 The Virtue Tree
 1:28 Chapter 1: Honey Cake Morning
-2:20 What Would You Do?
-2:44 Chapter 2: The Wind Did It?
-3:42 Chapter 3: The Heavy Stone
-4:21 Chapter 4: The Snowball on the Hill
-5:49 Think About It!
-6:08 Chapter 5: The Bravest Words
-7:14 Say It Together
-7:32 The Virtue Fruit
-7:57 Quiz Time!
-9:08 Your Mission
-9:37 Next Time
-10:06 Goodbye!
+2:23 What Would You Do?
+2:46 Chapter 2: The Wind Did It?
+3:45 Chapter 3: The Heavy Stone
+4:23 Chapter 4: The Snowball on the Hill
+5:51 What Will Happen Next?
+6:09 Chapter 5: The Bravest Words
+7:19 Say It Together
+7:36 The Virtue Fruit
+8:02 Quiz Time!
+9:12 Your Mission
+9:23 Grown-Ups' Corner
+9:42 Next Time
+10:11 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Children hide mistakes mostly out of fear. A calm first reaction makes truth safe to tell.
@@ -51,4 +52,5 @@ Virtue Valley, kids cartoon, moral stories for kids, character education, values
 - Category: Education.
 - Language: English; upload the `.en.srt` file as English subtitles (also burned into the video).
 - Thumbnail: `Virtue_Valley_Ep01_thumbnail.jpg` (1280×720).
-- Add to playlist "Virtue Valley — Little Hearts, Big Values" in episode order; set an end screen to the next episode.
+- Add to playlist "Virtue Valley — Little Hearts, Big Values" in episode order.
+- Note: YouTube turns off comments, end screens, cards and the notification bell on *Made for kids* videos. Point to the next episode in the description and the playlist instead, and invite parents to talk back on the channel's Community posts or your website.
