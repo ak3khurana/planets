@@ -98,6 +98,7 @@ export const EXPR = {
   awe: { smile: 0.15, lidTop: 1.0, lidBot: 0.05, browUp: 0.8, browAngle: 0.3, open: 0.35, round: 0.6 },
   surprised: { smile: 0.0, lidTop: 1.0, lidBot: 0.0, browUp: 1.0, browAngle: 0.0, open: 0.45, round: 0.8 },
   fear: { smile: -0.4, lidTop: 1.0, lidBot: 0.05, browUp: 0.7, browAngle: 0.9, open: 0.15 },
+  scared: { smile: -0.65, lidTop: 1.0, lidBot: 0.05, browUp: 0.85, browAngle: 0.9, open: 0.1, round: 0.55 },
   worried: { smile: -0.2, lidTop: 0.85, lidBot: 0.15, browUp: 0.4, browAngle: 0.8 },
   sad: { smile: -0.6, lidTop: 0.55, lidBot: 0.25, browUp: 0.2, browAngle: 1.0 },
   hurt: { smile: -0.45, lidTop: 0.6, lidBot: 0.3, browUp: 0.3, browAngle: 0.9 },

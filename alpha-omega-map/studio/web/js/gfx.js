@@ -49,7 +49,22 @@ function stampCanvas(text, color, sub) {
   const cv = document.createElement('canvas'), g = cv.getContext('2d');
   g.font = '132px Luckiest';
   const tw = g.measureText(text).width;
-  const w = Math.ceil(tw + 140), h = sub ? 300 : 240;
+  // the line under the stamp word wraps (never wider than 900 px) and the stamp grows to hold it
+  let lines = [], sw = 0;
+  if (sub) {
+    g.font = '700 50px Fredoka';
+    let cur = '';
+    for (const word of sub.split(' ')) {
+      const t = cur ? cur + ' ' + word : word;
+      if (cur && g.measureText(t).width > 900) { lines.push(cur); cur = word; } else cur = t;
+    }
+    lines.push(cur);
+    // 'LIE #1: "..."' reads best split at the colon, with the whole lie on one line
+    const k = sub.indexOf(': ');
+    if (lines.length > 1 && k > 0 && g.measureText(sub.slice(k + 2)).width <= 1000) lines = [sub.slice(0, k + 1), sub.slice(k + 2)];
+    sw = Math.max(...lines.map(l => g.measureText(l).width));
+  }
+  const w = Math.ceil(Math.max(tw + 140, sw + 200)), h = sub ? 240 + 60 * lines.length : 240;
   cv.width = w; cv.height = h;
   g.fillStyle = 'rgba(255,250,240,0.92)'; rrect(g, 12, 12, w - 24, h - 24, 26); g.fill();
   g.strokeStyle = color; g.fillStyle = color;
@@ -57,7 +72,7 @@ function stampCanvas(text, color, sub) {
   g.lineWidth = 5; rrect(g, 34, 34, w - 68, h - 68, 14); g.stroke();
   g.font = '132px Luckiest'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(text, w / 2, sub ? 128 : h / 2 + 8);
-  if (sub) { g.font = '700 50px Fredoka'; g.fillText(sub, w / 2, 222); }
+  if (sub) { g.font = '700 50px Fredoka'; lines.forEach((l, i) => g.fillText(l, w / 2, 222 + i * 60)); }
   // rubber-stamp wear: knock out speckles and a few scratches
   g.globalCompositeOperation = 'destination-out';
   const r = rng(text.length * 97 + 13);

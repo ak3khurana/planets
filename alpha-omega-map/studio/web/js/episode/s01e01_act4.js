@@ -211,7 +211,8 @@ export async function build(S, { stage, set, chars }) {
   S.cam({ pos: [-1.0, 0.62, 0.7], look: [-2.45, 1.3, -0.95], fov: 40 }, { t: l177.t1 + 0.3 });
   const l178 = S.at(l177.t1 + 1.1).line(178, { face: 'thinking', energy: 0.7, look: false });
   S.gest('mom', 'tilt', { t: l178.t0 + 0.3, dur: 0.8 });
-  const l179 = S.line(179, { cam: { pos: [-0.85, 0.72, -0.1], look: [-0.1, 0.6, -0.5], fov: 36 }, face: 'sheepish', energy: 0.6, to: 'mom', gap: 0.15 });
+  // Grace from Mom's side of the heap, low (the camera here before sat inside Blessing, who lies between them)
+  const l179 = S.line(179, { cam: { pos: [-0.99, 0.62, -0.96], look: [-0.1, 0.45, -0.42], fov: 36, to: { pos: [-0.92, 0.6, -0.9] } }, face: 'sheepish', energy: 0.6, to: 'mom', gap: 0.15 });
   S.gest('grace', 'tilt', { t: l179.t0 + 0.4, dur: 0.8 });
   S.pose('eternity', { spine: [-30, 0, 0], chest: [-10, 0, 0], head: [16, 0, 0], 'thigh.L': [-50, 0, 10], 'thigh.R': [-55, 0, -10], 'shin.L': [80, 0, 0], 'shin.R': [80, 0, 0],
     armL: W('hips', [0.25, 0.12, -0.1], [0.6, -0.3, 1], [0, -40, 0]), armR: W('head', [-0.12, 0.08, -0.08], [0.3, 1, -0.3], [0, 0, 0]), rootYrel: -0.86 }, { t: l179.t1, blend: 0.4 });
@@ -311,7 +312,8 @@ export async function build(S, { stage, set, chars }) {
   S.pose(KIDS, 'leanIn', { t: l186.t1 + 0.3, blend: 0.4 });
   S.move('grace', 1.75, -1.25, { t: l186.t1, dur: 0.6, yaw: [LAMP.x, LAMP.z] });
   S.look(KIDS, lampTop, { t: l186.t1 + 0.3 }).face(KIDS, 'awe', { t: l186.t1 + 0.4 });
-  const l187 = S.at(l186.t1 + 0.6).line(187, { cam: { frame: 'blessing', size: 'MCU', side: -10, height: 0.03 }, face: 'awe', energy: 0.8, look: false, gap: 0.15 });
+  // Blessing's close-up: a placed camera beside the lamp (the auto-framed one tucked under the bench shelf)
+  const l187 = S.at(l186.t1 + 0.6).line(187, { cam: { pos: [0.98, 1.1, -2.05], look: [0.85, 1.0, -1.32], fov: 36 }, face: 'awe', energy: 0.8, look: false, gap: 0.15 });
   S.pose('blessing', { armR: W('world', [LAMP.x + 0.04, LAMP.y + 0.24, LAMP.z + 0.06], [0.6, -1, -0.2], [0, -80, 0]) }, { t: l187.t1 - 0.4, blend: 0.3 });
   const l188 = S.line(188, { cam: { pos: [1.15, 1.05, -2.1], look: [1.25, 1.1, -1.2], fov: 60 }, face: 'joy', energy: 1.3, look: false });
   // Click. The Sunrise Lamp fills the room; the rainbow sweeps the ceiling; Truth chases it again.
@@ -536,7 +538,8 @@ export async function build(S, { stage, set, chars }) {
   S.key('pageGlow', 0, { t: 0 }).key('pageGlow', 1, { t: tCl + 1.0, dur: 1.5 });
   S.face('dad', 'surprised', { t: tCl + 1.4 }).pose('dad', { spine: [30, 0, 0], chest: [14, 0, 0], head: [22, 0, 0], armR: W('world', [CH.x + 0.15, 0.98, CH.z - 0.22], [0.6, -1, -0.2], [0, -80, 0]) }, { t: tCl + 1.4, blend: 0.8 });
   S.pose('dad', { spine: [6, 0, 0], chest: [4, 0, 0], head: [8, 0, 0] }, { t: tCl + 3.4, blend: 1.0 });
-  const l217 = S.at(tCl + 4.1).line(217, { cam: { pos: [CH.x + 0.62, 1.22, CH.z + 0.2], look: [CH.x + 0.02, 1.6, CH.z + 0.68], fov: 36, to: { pos: [CH.x + 0.56, 1.24, CH.z + 0.26] } }, face: 'awe', energy: 0.3, look: false, gain: 0.95 });
+  // the map's view from inside the chest, up into his face (the camera before was below and beside his bent head: all hair and ceiling)
+  const l217 = S.at(tCl + 4.1).line(217, { cam: { pos: [CH.x + 0.16, 0.86, CH.z + 0.12], look: [CH.x + 0.01, 1.51, CH.z + 0.57], fov: 40, to: { fov: 37 } }, face: 'awe', energy: 0.3, look: false, gain: 0.95 });
   // the three kids look at each other
   const tK = l217.t1 + 0.4;
   S.cam({ pos: [-0.75, 1.12, 0.45], look: [-2.6, 0.95, -0.1], fov: 44, to: { pos: [-0.9, 1.1, 0.35] } }, { t: tK });

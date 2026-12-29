@@ -208,14 +208,17 @@ export async function build(S, { stage, set, chars }) {
   S.sfx('dog_whine', { t: t + 2.5, gain: 0.4 }).sfx('rustle', { t: t + 3.0, gain: 0.3 });
   S.look('eternity', DOOR, { t }).face('eternity', 'thinking', { t });
   S.cam({ frame: 'eternity', size: 'CU', side: 40, height: 0.0 }, { t: t - 0.1 });
-  S.cam({ pos: [-1.1, 1.55, -0.3], look: DOOR, fov: 22 }, { t: t + 1.0 });
+  // over his shoulder: the glowing door, and Drakon and the raptors standing between him and it
+  // (a straight look at the door from Eternity's eyes is all Drakon's legs: he stands on that line)
+  S.cam({ pos: [-2.4, 1.6, -1.6], look: [4.0, 2.0, 0.5], fov: 48, to: { pos: [-2.2, 1.6, -1.45] } }, { t: t + 1.0 });
   S.look('eternity', 'blessing', { t: t + 2.2 });
   S.cam({ frame: 'blessing', size: 'MCU', side: -26 }, { t: t + 2.2 });
   S.face('blessing', 'sad', { t: t + 2.2 }).look('blessing', 'eternity', { t: t + 2.0 });
   S.move('truth', K1.grace[0] + 0.25, K1.grace[1] + 0.12, { t: t + 2.4, dur: 0.6, yaw: 90 });
   S.pose('grace', 'hug', { t: t + 3.0, blend: 0.5 }).face('grace', 'scared', { t: t + 3.0 });
   S.look('eternity', 'grace', { t: t + 3.3 });
-  S.cam({ frame: 'grace', size: 'MS', side: -20, height: -0.05 }, { t: t + 3.3 });
+  // his point of view: looking down at his scared little sister with Truth pressed to her (the auto-framed shot had Pride's arm across her face)
+  S.cam({ pos: [-0.93, 1.47, 0.17], look: [-1.28, 0.66, 0.84], fov: 38, to: { fov: 34 } }, { t: t + 3.3 });
   S.cam({ frame: 'eternity', size: 'CU', side: 36 }, { t: t + 4.8 });
   S.face('eternity', 'sad', { t: t + 4.9 });
   S.at(t + 5.6);
@@ -264,7 +267,8 @@ export async function build(S, { stage, set, chars }) {
   S.at(t + 2.6);
   const l164 = S.line(164, { cam: { pos: [-0.95, 1.85, 2.5], look: [-0.1, 2.15, 0.62], fov: 36 }, face: 'mischief', energy: 0.5, look: false });
   S.cam({ pos: [GR[0] + 0.85, 0.95, GR[1] + 0.75], look: [GR[0], 0.86, GR[1]], fov: 40 }, { t: at(l164, 164, /Nobody/i) - 0.2 });
-  S.cam({ pos: [-0.75, 2.05, 1.55], look: [-0.1, 2.2, 0.62], fov: 30 }, { t: at(l164, 164, /God/) - 0.5 });
+  // low and in front of the lowered head, his eyes down on Grace (and on us); the camera here before sat under his snout
+  S.cam({ pos: [-1.6, 1.25, 1.35], look: [-0.15, 2.1, 0.62], fov: 34, to: { pos: [-1.45, 1.32, 1.27], fov: 32 } }, { t: at(l164, 164, /God/) - 0.5 });
   t = l164.t1 + 0.1;
   S.gfx('lie', { t, dur: 1.7 }).sfx('lie_buzz', { t, gain: 0.5 });
   S.gest('truth', 'bark', { t: t + 0.1, dur: 0.4 }).sfx('dog_growl', { t: t + 0.15, gain: 0.55 });

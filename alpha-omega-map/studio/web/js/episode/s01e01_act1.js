@@ -201,6 +201,9 @@ async function partA(S, { stage, set }) {
   // Mom kneels to her level
   const GK = [RP.grace[0] + 0.42, RP.grace[1] + 0.12];
   S.move('mom', GK[0], GK[1], { t: l26.t1 - 0.4, dur: 1.2, yaw: RP.grace });
+  // as she comes over, cut to the overhead of the prayer circle, so she never walks through Grace's close-up camera
+  const GM = [(RP.grace[0] + GK[0]) / 2, (RP.grace[1] + GK[1]) / 2];
+  S.cam({ pos: [GM[0] + 0.2, 2.4, GM[1] + 0.3], look: [GM[0], 0.5, GM[1]], fov: 46, to: { pos: [GM[0] + 0.12, 2.3, GM[1] + 0.22] } }, { t: l26.t1 - 0.45 });
   S.pose('mom', 'kneel', { t: l26.t1 + 0.6, blend: 0.6 });
   S.turn('grace', [GK[0], GK[1]], { t: l26.t1, dur: 0.6 });
   S.look('mom', 'grace', { t: l26.t1 }).look('grace', 'mom', { t: l26.t1 + 0.4 });
@@ -486,7 +489,9 @@ async function partD(S, c, b, w) {
   S.key('pulse', 0, { t: 0 }).key('pulse', 1, { t: tP, dur: 1.0 });
   S.sfx('heartbeat', { t: tP + 0.2, gain: 0.5 }).sfx('heartbeat', { t: tP + 1.15, gain: 0.5 });
   const MID = onMap(0.12, 0.5);
-  S.cam({ pos: [MID[0] - 1.25, 1.05, MID[1] + 1.15], look: [MID[0] + 0.15, 0.35, MID[1] - 0.05], fov: 42, to: { pos: [MID[0] - 1.1, 1.0, MID[1] + 1.0] } }, { t: tP - 0.3 });
+  // cameras around the Map are swung 36 degrees off Eternity's side of it, so he never stands in the lens
+  const ROT = (c, o, y, deg = -36) => { const a = deg * D2R, x = o[0] * Math.cos(a) - o[1] * Math.sin(a), z = o[0] * Math.sin(a) + o[1] * Math.cos(a); return [c[0] + x, y, c[1] + z]; };
+  S.cam({ pos: ROT(MID, [-1.25, 1.15], 1.05), look: [MID[0] + 0.15, 0.35, MID[1] - 0.05], fov: 42, to: { pos: ROT(MID, [-1.1, 1.0], 1.0) } }, { t: tP - 0.3 });
   for (const n of ['eternity', 'blessing', 'grace']) S.pose(n, 'leanIn', { t: tP, blend: 0.6 });
   // whispering
   const l50 = S.at(tP + 1.3).line(50, { cam: { frame: 'eternity', size: 'MCU', side: 0, fov: 32, auto: false }, face: 'whisper', look: false, gain: 0.8 });
@@ -508,8 +513,8 @@ async function partD(S, c, b, w) {
   S.music('cue:selah', { t: tS + 2.8, gain: 0.3, fadeIn: 1.0 });
   for (const n of ['eternity', 'blessing', 'grace']) { S.pose(n, 'stand', { t: tS, blend: 0.6 }); S.look(n, [WP0[0], 0.5, WP0[1]], { t: tS }); }
   S.face(['eternity', 'blessing', 'grace'], 'awe', { t: tS + 0.4 });
-  const SW = { pos: [WP0[0] - 0.9, 0.7, WP0[1] + 1.25], look: [WP0[0], 0.45, WP0[1]], fov: 40 };
-  S.cam({ ...SW, to: { pos: [WP0[0] - 0.75, 0.6, WP0[1] + 1.05] } }, { t: tS });
+  const SW = { pos: ROT(WP0, [-0.9, 1.25], 0.7), look: [WP0[0], 0.45, WP0[1]], fov: 40 };
+  S.cam({ ...SW, to: { pos: ROT(WP0, [-0.75, 1.05], 0.6) } }, { t: tS });
   S.key('vis.selah', 1, { t: tS + 2.8 });
   S.key('selahScale', 0.4, { t: 0 }).key('selahScale', 1, { t: tS + 2.8, dur: 0.6, ease: 'out' });
   const sDir = [(P.grace[0] + P.eternity[0]) / 2 - WP0[0], (P.grace[1] + P.eternity[1]) / 2 - WP0[1]];
@@ -582,13 +587,13 @@ async function partD(S, c, b, w) {
   const EM = onMap(0.24, 1.4);
   const tA2 = S.move('eternity', EM[0], EM[1], { t: tA + 0.4, dur: 1.0, mode: 'run', yaw: onMap(0.16, 0.5) });
   S.pose('eternity', { armR: W('spine', [0.1, -0.05, 0.25], [0.6, -1, -0.2], [0, -80, 0]) }, { t: tA + 0.6, blend: 0.3 });
-  const l64 = S.at(tA2 + 0.1).line(64, { cam: { frame: 'eternity', size: 'MS', side: 0, fov: 34, auto: false }, face: 'proud', look: false });
+  const l64 = S.at(tA2 + 0.1).line(64, { cam: { pos: [EM[0] + 1.26, 1.35, EM[1] + 0.32], look: [EM[0], 1.18, EM[1]], fov: 34 }, face: 'proud', look: false });
   S.pose('eternity', 'stand', { t: l64.t1, blend: 0.5 });
   // everyone kneels and puts a hand on the Map
   for (const n of ['eternity', 'blessing', 'grace']) S.pose(n, 'kneelBoth', { t: l64.t1 + 0.2, blend: 0.5 });
   const l65 = S.at(l64.t1 + 0.4).line(65, { cam: SL({ side: 0, size: 'MS' }), face: 'joy', look: false });
   S.music('stop', { t: l65.t0, fadeOut: 0.6 });
-  const l66 = S.line(66, { who: ['eternity', 'blessing', 'grace'], cam: { pos: [MID[0] - 1.0, 0.95, MID[1] + 0.95], look: [WP0[0], 0.3, WP0[1]], fov: 46, to: { pos: [WP0[0] - 0.45, 0.6, WP0[1] + 0.45], fov: 40 } }, face: 'joy', look: false, energy: 1.3 });
+  const l66 = S.line(66, { who: ['eternity', 'blessing', 'grace'], cam: { pos: [WP0[0] - 0.3, 2.25, WP0[1] + 0.55], look: [WP0[0], 0.1, WP0[1]], fov: 46, to: { pos: [WP0[0] - 0.2, 1.75, WP0[1] + 0.38], fov: 40 } }, face: 'joy', look: false, energy: 1.3 });
   S.music('cue:openmap', { t: l66.t0 - 0.1, gain: 0.45, fadeIn: 0.05 });
   // the first waypoint blazes; the room peels away; WHOOSH
   S.key('blaze', 0, { t: 0 }).key('blaze', 1, { t: l66.t1 - 0.2, dur: 0.6, ease: 'in' });
