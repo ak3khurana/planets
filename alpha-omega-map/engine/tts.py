@@ -11,36 +11,25 @@ import numpy as np
 
 SR = 44100
 
-# voice, rate, pitch, post-effect (ffmpeg -af chain) and speed factor the effect applies
+# Voice casting (Microsoft neural voices via edge-tts). No pitch-warping or echo
+# effects: every character keeps a clean, natural voice. Only Drakon gets a light
+# warm EQ and a small room so he sounds big and smooth (a sly villain, not a monster).
 VOICES = {
-    "narrator": dict(voice="en-US-ChristopherNeural", rate="-8%", pitch="-2Hz"),
-    "selah":    dict(voice="en-US-AndrewNeural", rate="-12%", pitch="+2Hz",
-                     fx="aecho=0.8:0.6:60|120:0.25|0.12"),
-    "dad":      dict(voice="en-US-GuyNeural", rate="-3%", pitch="-2Hz"),
-    "mom":      dict(voice="en-US-JennyNeural", rate="-2%", pitch="+0Hz"),
-    "eternity": dict(voice="en-US-BrianNeural", rate="+4%", pitch="+16Hz"),
-    "blessing": dict(voice="en-US-EmmaNeural", rate="+4%", pitch="+12Hz"),
-    "grace":    dict(voice="en-US-AnaNeural", rate="-4%", pitch="+4Hz"),
-    "drakon":   dict(voice="en-US-EricNeural", rate="-6%", pitch="-12Hz",
-                     fx="asetrate=44100*0.80,aresample=44100,aecho=0.8:0.7:90|180:0.35|0.2,"
-                        "lowshelf=g=6:f=150", speed=0.80),
-    "doubt":    dict(voice="en-US-SteffanNeural", rate="+10%", pitch="+20Hz",
-                     fx="vibrato=f=6:d=0.35,highpass=f=250"),
-    "fear":     dict(voice="en-US-RogerNeural", rate="+12%", pitch="-6Hz",
-                     fx="vibrato=f=9:d=0.5,aecho=0.8:0.5:40:0.3"),
-    "pride":    dict(voice="en-US-GuyNeural", rate="-6%", pitch="+8Hz",
-                     fx="vibrato=f=4:d=0.25"),
-    "echo":     dict(voice="en-US-RogerNeural", rate="+8%", pitch="+30Hz"),
-    "eb":       dict(voice="en-KE-ChilembaNeural", rate="-8%", pitch="-8Hz"),
-    "kami":     dict(voice="en-ZA-LeahNeural", rate="+4%", pitch="+6Hz"),
-    "pear":     dict(voice="en-NZ-MollyNeural", rate="-6%", pitch="+10Hz"),
-    "pemba":    dict(voice="en-IE-EmilyNeural", rate="+4%", pitch="+18Hz"),
-    "olive":    dict(voice="en-GB-HollieNeural", rate="-4%", pitch="-4Hz"),
-    "zeke":     dict(voice="en-ZA-LukeNeural", rate="+6%", pitch="+6Hz"),
-    "mei":      dict(voice="en-HK-YanNeural", rate="+0%", pitch="+12Hz"),
-    "joey":     dict(voice="en-AU-WilliamMultilingualNeural", rate="+8%", pitch="+16Hz"),
-    "soar":     dict(voice="en-CA-LiamNeural", rate="-4%", pitch="-6Hz"),
-    "dusty":    dict(voice="en-IE-ConnorNeural", rate="-2%", pitch="-8Hz"),
+    "narrator": dict(voice="en-US-ChristopherNeural", rate="-6%", pitch="-2Hz"),
+    "selah":    dict(voice="en-US-AndrewNeural", rate="-5%", pitch="+0Hz"),
+    "dad":      dict(voice="en-US-GuyNeural", rate="-2%", pitch="-3Hz"),
+    "mom":      dict(voice="en-US-AvaMultilingualNeural", rate="+0%", pitch="+0Hz"),
+    "eternity": dict(voice="en-US-BrianMultilingualNeural", rate="+4%", pitch="+8Hz"),
+    "blessing": dict(voice="en-US-EmmaMultilingualNeural", rate="+3%", pitch="-8Hz"),
+    "grace":    dict(voice="en-US-AnaNeural", rate="+0%", pitch="+0Hz"),
+    "drakon":   dict(voice="en-GB-OliverNeural", rate="-8%", pitch="-10Hz",
+                     fx="lowshelf=g=4:f=180,aecho=0.85:0.35:35:0.18"),
+    "doubt":    dict(voice="en-US-SteffanNeural", rate="+6%", pitch="+6Hz"),
+    "fear":     dict(voice="en-NZ-MitchellNeural", rate="+12%", pitch="+14Hz"),
+    "pride":    dict(voice="en-AU-WilliamMultilingualNeural", rate="-4%", pitch="-4Hz"),
+    "echo":     dict(voice="en-US-RogerNeural", rate="+8%", pitch="+12Hz"),
+    "eb":       dict(voice="en-KE-ChilembaNeural", rate="-6%", pitch="-8Hz"),
+    "kami":     dict(voice="en-TZ-ElimuNeural", rate="+4%", pitch="+6Hz"),
 }
 
 CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "build", "tts")

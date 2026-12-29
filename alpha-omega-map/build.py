@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build an episode: voices -> timeline -> soundtrack -> frames -> MP4.
+"""Build an episode: voices -> timeline -> acting + camera bake -> soundtrack -> frames -> MP4.
 
-    python3 build.py episodes/s01e01 [--stage timeline|audio|video|all] [--preview START DUR]
+    python3 build.py episodes/s01e01 [--stage timeline|anim|audio|video|all]
+                                     [--preview START DUR] [--stills T T ...] [--workers 4]
 """
 import argparse
 import importlib.util
-import json
 import os
 import pickle
 import sys
@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--preview", nargs=2, type=float, default=None)
     ap.add_argument("--stills", nargs="*", type=float, default=None)
+    ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
 
     ep_dir = os.path.abspath(args.episode)
@@ -46,19 +47,25 @@ def main():
     tl["meta"] = meta
     pickle.dump(tl, open(tl_path, "wb"))
     m, s = divmod(tl["duration"], 60)
-    print(f"timeline: {len(tl['says'])} lines, {len(tl['scenes'])} scenes, {int(m)}m{s:04.1f}s  ({time.time()-t0:.1f}s)")
+    print(f"timeline: {len(tl['says'])} lines, {len(tl['scenes'])} scenes, {int(m)}m{s:04.1f}s  "
+          f"({time.time() - t0:.1f}s)", flush=True)
     if args.stage == "timeline":
         return
 
-    from engine import mix, render
+    from engine import render
+    render.prepare(tl, build)
+    if args.stage == "anim":
+        return
     if args.stills is not None:
-        render.stills(tl, args.stills, os.path.join(build, "stills"))
+        for p in render.stills(build, args.stills, os.path.join(build, "stills")):
+            print(p)
         return
     if args.stage in ("audio", "all"):
+        from engine import mix
         mix.build_audio(tl, build)
         mix.write_subtitles(tl, os.path.join(build, "subtitles.srt"))
     if args.stage in ("video", "all"):
-        out = render.render_video(tl, build, workers=args.workers, preview=args.preview)
+        out = render.render_video(tl, build, workers=args.workers, preview=args.preview, resume=args.resume)
         print("wrote", out)
 
 
