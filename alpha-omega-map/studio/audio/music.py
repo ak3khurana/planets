@@ -259,8 +259,65 @@ def openmap():
                  (0, 9, perc + dr, {"vol": 100}), (CHOIR, 6, seq("r:4 D4+A4+D5:20 D4+F#4+A4+D5:4", vel=60), {"vol": 75})], 28
 
 
+def spirit():
+    # the Spirit moves on the water: low strings and soft choir "oo" in D, a harp shimmer that rises and falls
+    bpm = 60
+    st = seq("D2+A2+D3:8 B1+F#2+D3:8 G1+D2+B2:8 A1+E2+C#3:8", vel=52)
+    ch = seq("A3+D4:8 B3+D4:8 B3+D4:8 C#4+E4:8", vel=44)
+    harp = []
+    for i, n in enumerate("D4 F#4 A4 D5 F#5 A5 D6 A5 F#5 D5 A4 F#4".split() * 2):
+        harp.append((4 + i * 0.5, 2, p(n), 40 + 25 * np.sin(i / 23 * np.pi)))
+    cel = seq("r:12 A5:2 F#5:2 D6:4 r:4 C#6:2 E6:2 A5:6", vel=40)
+    swell = [(0, 11, 40), (6, 11, 90), (16, 11, 110), (28, 11, 70)]
+    return bpm, [(STRINGS, 0, st, {"vol": 100, "cc": swell, "rev": 110}), (CHOIR, 1, ch, {"vol": 80, "rev": 120}),
+                 (HARP, 2, harp, {"vol": 85, "rev": 100}), (CELESTA, 3, cel, {"vol": 70, "rev": 110})], 32
+
+
+def light():
+    # "Let there be light": timpani hit, full orchestra and choir on a huge D major chord, held and blooming,
+    # then a bright, flowing underscore (pizzicato, glockenspiel, flute singing the theme) for the joy that follows
+    bpm = 100
+    big = "D3+A3+D4+F#4+A4+D5"
+    hit = seq(f"{big}:7", vel=122)
+    choir = seq("D4+F#4+A4+D5:7", vel=110) + seq("D4+A4+D5:4 D4+G4+B4:4 D4+F#4+A4:4 C#4+E4+A4:4", start=8, vel=58) * 1
+    timp = [(0, 0.5, p("D2"), 127)] + [(6 + k * 0.125, 0.1, p("A1"), 60 + k * 6) for k in range(8)] + [(7, 1, p("D2"), 100)]
+    perc = [(0, 4, 49, 127), (0, 0.3, 36, 127), (7, 3, 49, 90)]
+    brass = seq("D3+A3+D4+F#4:7", vel=124)
+    # flowing underscore from beat 8
+    prog = [("D", "D3", "D5 F#5 A5 F#5"), ("G", "G2", "D5 G5 B5 G5"), ("D", "D3", "F#5 A5 D6 A5"), ("A", "A2", "E5 A5 C#6 A5")] * 4
+    pz, gl, bass, pad = [], [], [], []
+    for i, (c, r, ar) in enumerate(prog):
+        b0 = 8 + i * 4
+        notes = ar.split()
+        for k in range(8):
+            pz.append((b0 + k * 0.5, 0.3, p(notes[k % 4]) - 12, 70))
+        gl.append((b0, 1, p(notes[0]) + 12, 55))
+        bass += seq(f"{r}:1 {r}:1 {r}:1 {r}:1", start=b0, vel=70, stacc=0.6)
+        pad += seq({"D": "D4+F#4+A4", "G": "D4+G4+B4", "A": "C#4+E4+A4"}[c] + ":4", start=b0, vel=46)
+    tune = seq("r:24 D5:1.5 A4:.5 B4:1 D5:1 A4:2 r:2 B4:1 D5:1 C#5:1 B4:1 A4:4 "
+               "F#5:1.5 E5:.5 D5:1 B4:1 A4:2 r:2 B4:1 C#5:1 D5:2 r:4 "
+               "D5:1.5 A4:.5 B4:1 D5:1 A4:2 r:2 G5:1 F#5:1 E5:1 C#5:1 D5:6", vel=72)
+    swell = [(0, 11, 127), (4, 11, 100), (8, 11, 80)]
+    return bpm, [(BRASS, 0, brass, {"vol": 120}), (STRINGS, 1, hit + pad, {"vol": 110, "cc": swell}), (CHOIR, 2, choir, {"vol": 110, "rev": 110}),
+                 (TIMP, 3, timp, {"vol": 120}), (0, 9, perc, {"vol": 110}), (PIZZ, 4, pz, {"vol": 95}), (GLOCK, 5, gl, {"vol": 85}),
+                 (ACBASS, 6, bass, {"vol": 90}), (FLUTE, 7, tune, {"vol": 95, "rev": 80}), (HORN, 8, seq(f"D3+A3+D4:7", vel=118), {"vol": 110})], 72
+
+
+def divide():
+    # light and dark ordered, not fighting: harp and celesta answer each other high (light) and low (dark),
+    # strings breathe in a slow, steady pulse
+    bpm = 72
+    hi, lo = [], []
+    for i in range(12):
+        hi += [(i * 2 + k * 0.25, 0.8, p(n), 62) for k, n in enumerate("D5 F#5 A5 D6".split())]
+        lo += [(i * 2 + 1 + k * 0.25, 0.8, p(n), 56) for k, n in enumerate("D3 A3 D4 F#4".split())]
+    st = seq("D3+A3+F#4:4 B2+F#3+D4:4 G2+D3+B3:4 A2+E3+C#4:4 D3+A3+F#4:4 G2+D3+B3:4", vel=56)
+    return bpm, [(CELESTA, 0, hi, {"vol": 90, "pan": 90}), (HARP, 1, lo, {"vol": 100, "pan": 40}), (STRINGS, 2, st, {"vol": 95})], 24
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
-        "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap}
+        "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
+        "spirit": spirit, "light": light, "divide": divide}
 
 if __name__ == "__main__":
     import sys

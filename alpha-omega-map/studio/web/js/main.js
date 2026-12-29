@@ -7,8 +7,12 @@ import { POSES, QPOSES, EXPR, Track, perform } from './acting.js';
 import { Scene } from './timeline.js';
 import { ROOM } from './sets/livingroom.js';
 import { Gfx, loadFonts } from './gfx.js';
+import { buildDeep } from './sets/deep.js';
 
-const SETS = { livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }) };
+const SETS = {
+  livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
+  deep: (stage) => ({ set: buildDeep(stage), bounds: null }),
+};
 
 const params = new URLSearchParams(location.search);
 const W = +(params.get('w') || 1920), H = +(params.get('h') || 1080);

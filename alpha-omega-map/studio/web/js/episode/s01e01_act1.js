@@ -116,7 +116,7 @@ async function partA(S, { stage, set }) {
   S.look('truth', 'grace', { t: 0 });
 
   // ---------------------------------------------------------------- 0:00 a match of light in the dark
-  S.sfx('rain_loop', { t: 0, gain: 0.3, dur: 200 });
+  S.sfx('rain_loop', { t: 0, gain: 0.3, dur: 232 });
   S.sfx('thunder_far', { t: 0.2, gain: 0.35 });
   S.key('candleA', 0, { t: 0 }).key('candleA', 1, { t: 1.3, dur: 0.35, ease: 'out' });
   S.sfx('click_switch', { t: 1.15, gain: 0.35 }).sfx('whoosh', { t: 1.28, gain: 0.18, rate: 1.8 });
@@ -638,7 +638,7 @@ function hooks(S, c) {
     const L = set.lights;
     const vi = Sc.val('violet', t, 0);
     L.hemi.color.set('#5a68b8').lerp(new THREE.Color('#5b3a7a'), vi * 0.7); L.hemi.groundColor.set('#241a2e'); L.hemi.intensity = 0.5 * Sc.val('ambient', t, 1);
-    L.key.intensity = 0; L.rim.intensity = 0.55; L.rim.color.set('#8fa6e8');
+    L.key.intensity = 0; L.key.visible = false; L.rim.intensity = 0.55; L.rim.color.set('#8fa6e8');
     L.windowLight.intensity = 1.1 + set.state.flash * 6 + Sc.val('violet', t, 0) * 0.0;
     // Mom's phone torch: in her hand, aimed where she points it
     const mom = Sc.chars.mom;

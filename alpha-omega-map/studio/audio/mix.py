@@ -249,6 +249,14 @@ def voice_fx(x, who):
     return x
 
 
+def movavg(x, k):
+    """Centered moving average (same length) in O(n), for long signals where np.convolve is too slow."""
+    c = np.concatenate([[0.0], np.cumsum(x)])
+    n = len(x); h = k // 2
+    lo = np.clip(np.arange(n) - h, 0, n); hi = np.clip(np.arange(n) - h + k, 0, n)
+    return (c[hi] - c[lo]) / k
+
+
 def put(bus, x, t, gain=1.0):
     s = int(round(t * SR))
     if s < 0:
@@ -301,7 +309,7 @@ def main(plan_path, out_path):
     # dialogue: high-pass, light compression, room
     sos = butter(2, 90, "high", fs=SR, output="sos")
     dia = sosfilt(sos, dia, axis=0)
-    rms = np.sqrt(np.convolve((dia[:, 0] ** 2), np.ones(2400) / 2400, mode="same")) + 1e-6
+    rms = np.sqrt(np.maximum(movavg(dia[:, 0] ** 2, 2400), 0)) + 1e-6
     thr = 0.12
     comp = np.where(rms > thr, (thr / rms) ** 0.35, 1.0)
     dia *= comp[:, None]
@@ -309,8 +317,7 @@ def main(plan_path, out_path):
     wet = np.stack([fftconvolve(dia[:, c], ir)[:n] for c in range(2)], 1)
     dia = dia + wet * 0.12
     # duck music under dialogue (smooth 150 ms attack / 500 ms release)
-    k = np.ones(int(0.3 * SR)) / int(0.3 * SR)
-    duck = np.clip(np.convolve(voice_env, k, mode="same") * 1.5, 0, 1)
+    duck = np.clip(movavg(voice_env, int(0.3 * SR)) * 1.5, 0, 1)
     mus *= (1 - 0.55 * duck)[:, None]
     mix = dia * 1.0 + mus * 0.9 + fx * 0.8
     # loudness: put dialogue RMS near -20 dBFS, then limit peaks at -1 dBFS
@@ -321,7 +328,7 @@ def main(plan_path, out_path):
     lim = 0.89
     g = np.minimum(1, lim / np.maximum(peak, 1e-9))
     w = int(0.005 * SR)
-    g = -np.convolve(-g, np.ones(w) / w, mode="same")  # smooth the gain
+    g = movavg(g, w)  # smooth the gain
     g = np.minimum.reduce([np.roll(g, s) for s in range(-w, w + 1, w // 4)])
     mix *= g[:, None]
     mix = np.clip(mix, -0.98, 0.98)
