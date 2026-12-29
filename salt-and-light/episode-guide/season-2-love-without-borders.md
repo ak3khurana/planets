@@ -74,7 +74,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Logline:** Hateful words in neon-green paint cover Harbor Hill's brand-new Hindu temple, and the whole town has to decide what kind of neighbors it is.
 
-**Story:** Cold open, 5:47 a.m.: from the window above Uncle Raj's laundromat, Arjun watches paint drip down the temple wall. By seven the crew arrives with buckets and brushes. By nine, so do neighbors from Harbor Hill Community Church, the mosque and the synagogue, plus the high-school wrestling team, led by their charming captain, Cole Pruitt, who poses for the newspaper photo. Toby hovers at the edge, sure he isn't wanted, until Arjun hands him a brush. In Act 3 the wall shines again, Mrs. Mehta serves chai and poha to everyone, and Pandit Joshi thanks a crowd of every faith and none.
+**Story:** Cold open, 5:47 a.m. on the temple's opening day: from the window above Uncle Raj's laundromat, Arjun watches paint drip down the temple wall. By seven the crew arrives with buckets and brushes. By nine, so do neighbors from Harbor Hill Community Church, the mosque and the synagogue, plus the high-school wrestling team, led by their charming captain, Cole Pruitt, who poses for the newspaper photo. Toby hovers at the edge, sure he isn't wanted, until Arjun hands him a brush. In Act 3 the wall shines again, Mrs. Mehta serves chai and poha to everyone, and Pandit Joshi thanks a crowd of every faith and none.
 
 **SPARK LAB:** Why fear of the unfamiliar can curdle into hate. The amygdala can flag the unfamiliar as a threat before the thinking brain catches up. But Zajonc's mere-exposure studies (1968) showed that the more often we encounter something, the more we tend to like it. Contact turns strangers into neighbors.
 
@@ -90,9 +90,9 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Logline:** Toby has been forgiven. So why won't anyone let him sit down?
 
-**Story:** Cold open: Toby crosses the cafeteria with his tray while whispers of "@whisper" follow him and every seat is "saved." Brooke Sanders leads a freeze-out, Lily can't look at him, and by Act 2 Toby is ready to quit the crew before he's really joined it. In Act 3 Eli pulls out the empty chair at the crew's table. He means to apologize for years of jokes and caricatures, but the words stick, and he cracks a joke instead. Toby sits down anyway. Eli's unfinished apology becomes a thread that runs through the series.
+**Story:** Cold open: Toby crosses the cafeteria with his tray while whispers of "@whisper" follow him and every seat is "saved." Brooke Sanders leads a freeze-out, Lily can't look at him, and by Act 2 Toby is ready to quit the crew before he's really joined it. Eli apologized to Toby at the Lighthouse, and now he learns that saying sorry in private is easier than standing with someone in public. In Act 3 Eli crosses the cafeteria in front of everyone, pulls out the empty chair at the crew's table, and says loudly enough for the room to hear, "He's with us." Toby sits down.
 
-**SPARK LAB:** The pain of being left out. In the "Cyberball" study by Eisenberger, Lieberman & Williams (2003), people excluded from a simple online ball-toss game showed activity in brain regions that overlap with those that process physical pain. Exclusion isn't "just feelings." The brain treats it as hurt.
+**SPARK LAB:** The liking gap. In a study by Boothby, Cooney, Sandstrom & Clark (2018), people who had just talked with a stranger consistently underestimated how much the other person liked them and enjoyed the conversation, and the gap lasted for months among new college roommates. Toby assumes nobody wants him. Often, people like us more than we think.
 
 **HERO FILE:** Pee Wee Reese and Jackie Robinson, 1947. When some Brooklyn Dodgers circulated a petition against playing with Robinson, the Kentucky-born captain Pee Wee Reese refused to sign it. Teammates later described Reese putting an arm around Robinson in front of a jeering crowd; historians debate exactly when it happened. A statue in Brooklyn honors the moment.
 
@@ -108,9 +108,9 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: the crew finds Toby skipping stones at the river. Lily, whom @whisper's posts embarrassed most publicly, admits she's still furious: "Forgiving him doesn't mean I trust him." Ms. Ruth helps them untangle three different things: forgiveness (a gift you give), trust (rebuilt over time) and reconciliation (a road two people walk together). In Act 3 Lily tells Toby honestly how his posts hurt her, then says, "I'm choosing to forgive you. Trust will take time." Toby answers, "That's fair," and means it.
 
-**SPARK LAB:** Why trust takes longer than forgiveness. In a trust game run by Schweitzer, Hershey & Bradlow (2006), trust broken by unfair actions could be rebuilt through apology and consistent fair play. But when the betrayal involved lies, trust never fully recovered during the study. Deception leaves deeper cracks, so rebuilding takes patience on both sides.
+**SPARK LAB:** How trust is rebuilt. In lab experiments by McCullough, Pedersen, Tabak & Carter (2014), people who had been wronged forgave more and wanted revenge less when the offender made conciliatory gestures: an apology plus some form of repayment. The gestures worked partly by showing that the offender was less likely to hurt them again. Forgiveness can be given as a gift, but trust grows from changed behavior.
 
-**HERO FILE:** Corrie ten Boom's family hid Jewish neighbors in a secret room in Haarlem until they were betrayed, and her sister Betsie died at Ravensbrück. In 1947, after Corrie spoke in Munich, a former Ravensbrück guard asked for her forgiveness. As she told the story, she prayed for help and took his hand.
+**HERO FILE:** In 1981 Pope John Paul II was shot in St. Peter's Square by Mehmet Ali Ağca. Days later, from his hospital bed, he said he had forgiven "the brother who shot me," and in 1983 he visited Ağca in his Rome prison cell and spoke with him privately. Forgiveness didn't erase the consequences: Ağca still served his prison sentence.
 
 **WORD VAULT:** Matthew 18:21–22 (forgive "seventy times seven"); Colossians 3:13; Ephesians 4:32. Gospel: we forgive because God forgave us first, at enormous cost to Himself.
 
@@ -124,9 +124,9 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: Toby stuffs years of notebooks into a dumpster behind the school. Mr. Grant, the science teacher, fishes out a crumpled poem and is stunned by how good it is. In Act 2 Toby tells Pastor Dan, "I'm not someone who did a bad thing. I *am* bad," while the crew races to furnish an empty apartment for the arriving family. In Act 3 Toby climbs back into the dumpster to rescue his notebooks. Mr. Grant, no churchgoer, tells him: "I don't know much about grace, but I know a writer when I read one."
 
-**SPARK LAB:** Self-compassion fuels repair. In experiments by Breines & Chen (2012), people who thought about a past wrong with self-compassion (honest, kind understanding instead of self-attack) were more motivated to make amends and avoid repeating the mistake than people who simply boosted their self-esteem. Beating yourself up doesn't make you better. Honest grace does.
+**SPARK LAB:** The spotlight effect. In a study by Gilovich, Medvec & Savitsky (2000), students sent into a room wearing an embarrassing T-shirt guessed that about half the people there noticed it. Only about a quarter actually did. Shame convinces us that everyone is staring and judging, but far fewer people are fixed on our worst moment than we fear.
 
-**HERO FILE:** John Newton captained slave ships before he wrote "Amazing Grace" (1772). Later he publicly confessed his part in the slave trade in *Thoughts upon the African Slave Trade* (1788) and encouraged William Wilberforce's fight to end it. Grace didn't erase Newton's past. It turned him toward repair.
+**HERO FILE:** By 1741 the composer George Frideric Handel was deep in debt, his operas were out of fashion, and many in London thought he was finished. In about three weeks he set passages of Scripture to music and created *Messiah*. Its first performance, in Dublin in 1742, raised money to free men from debtors' prison and to support local hospitals.
 
 **WORD VAULT:** John 18:15–27 and John 21:15–19: Peter denied Jesus three times, and the risen Jesus asked him three times, "Do you love me?" and then gave him a job. Romans 8:1 (no condemnation). Gospel: Jesus carries our shame and calls us by a new name.
 
@@ -202,7 +202,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Logline:** "Ew, what is that smell?" Four words start a cafeteria war over food, accents and who gets to belong.
 
-**Story:** Cold open: Amira opens a container of za'atar flatbread, a boy named Brandon fake-gags, and the table erupts. By Act 1 the teasing has spread to Arjun's tiffin, Maya's jollof rice and the way Amira rolls her R's. Eli recognizes his own old comedy act in Brandon, and it stings, because he still hasn't apologized to Toby. Maya admits she once laughed at Arjun's accent, and she apologizes. In Act 3, instead of roasting Brandon, Eli uses humor to lift people up: a cafeteria "Taste Test Championship" judged by the lunch staff. Brandon sneaks back for thirds of Mrs. Mehta's chakli.
+**Story:** Cold open: Amira opens a container of za'atar flatbread, a boy named Brandon fake-gags, and the table erupts. By Act 1 the teasing has spread to Arjun's tiffin, Maya's jollof rice and the way Amira rolls her R's. Eli recognizes his own old comedy act in Brandon, the one that once made Toby a target, and it stings. Maya admits she once laughed at Arjun's accent, and she apologizes. In Act 3, instead of roasting Brandon, Eli uses humor to lift people up: a cafeteria "Taste Test Championship" judged by the lunch staff. Brandon sneaks back for thirds of Mrs. Mehta's chakli.
 
 **SPARK LAB:** Accent and belonging. Kinzler, Shutts, DeJesus & Spelke (2009) found that 5-year-olds chose friends by accent even more than by race. We're wired early to notice "different," which is exactly why kindness has to be a choice. A bonus fact: kids often need many tastes of a new food before they like it (Birch & Marlin, 1982).
 
@@ -222,7 +222,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** Darley & Batson's "Good Samaritan" study (1973). Princeton seminary students, some on their way to give a talk on the Good Samaritan, passed a groaning man in a doorway. Only about 10 percent of those in a big hurry stopped, compared with 63 percent of those who had time to spare. Some literally stepped over him.
 
-**HERO FILE:** In 2007 a young stranger had a seizure and fell onto the New York subway tracks. Wesley Autrey jumped down and covered him as a train rolled over them both, and both survived. Autrey said he'd just seen someone who needed help.
+**HERO FILE:** On January 13, 1982, Air Florida Flight 90 crashed into the icy Potomac River in Washington, D.C. When a survivor, Priscilla Tirado, was too weak to hold on to a rescue line, Lenny Skutnik, an office worker on his way home, pulled off his coat and boots, dove into the freezing water, and dragged her to shore. Two weeks later, President Reagan honored him in the State of the Union address.
 
 **WORD VAULT:** Luke 10:25–37. The road from Jerusalem to Jericho drops about 1,000 meters through rocky wilderness. A priest and a Levite passed by; a despised Samaritan stopped, bandaged the man and paid for his care. Gospel: early Christians saw Jesus as the true Good Samaritan, who found us half-dead on the road and paid for our healing.
 
@@ -259,7 +259,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** Pity isn't respect. The Stereotype Content Model of Fiske, Cuddy, Glick & Xu (2002) found that people often see older adults and people with disabilities as "warm but less competent," which breeds pity instead of respect. Disability is common: the CDC estimates that more than 1 in 4 US adults has one.
 
-**HERO FILE:** Fanny Crosby lost her sight as a baby, yet she wrote more than 8,000 hymns, including "Blessed Assurance." She refused to be pitied. She once said that if she'd been offered her sight she wouldn't take it, because the first face she would ever see would be her Savior's.
+**HERO FILE:** Louis Braille lost his sight in early childhood after an accident in his father's workshop. At the Paris school for blind youth, students had only a few huge books with raised letters. At 15, Braille adapted a military "night writing" code into the six-dot system that now bears his name, giving blind people the power to read and write for themselves. He was also a church organist and a man of deep faith.
 
 **WORD VAULT:** 2 Samuel 9 (and 4:4): King David searched out Jonathan's son Mephibosheth, disabled since age five and living in obscure Lo-debar. David restored his land and gave him a permanent seat at the king's table, "like one of the king's sons." Gospel: we are all Mephibosheth, invited to the King's table by grace, not pity.
 
@@ -307,7 +307,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** Saying is believing. In a classic study by Higgins & Rholes (1978), people who slanted their description of someone to please their audience later remembered that person the way they had described him, not the way he really was. The words we choose shape what other people believe, and they also reshape our own memories. That's why a writer has to guard the truth.
 
-**HERO FILE:** John Bunyan, a tinker, spent about twelve years in Bedford jail (1660–1672) for preaching without a license, and he made shoelaces to support his family. During and after his imprisonment he wrote *The Pilgrim's Progress* (1678), one of the most translated books in history.
+**HERO FILE:** Phillis Wheatley was kidnapped from West Africa as a small child and enslaved in Boston, where she learned to read and began writing poetry. When her book *Poems on Various Subjects, Religious and Moral* came out in 1773, many people refused to believe an enslaved African girl could have written it, so the book opened with a signed statement from 18 leading Bostonians, John Hancock among them, vouching that she was the author. Someone had to vouch for her. After that, her words spoke for themselves.
 
 **WORD VAULT:** Philemon 10–11: the runaway Onesimus was once "useless" but is now "useful," and Paul vouched for him. 2 Corinthians 5:17; Proverbs 18:21 (death and life are in the power of the tongue). Gospel: Jesus can rewrite anyone's story.
 
@@ -337,7 +337,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: the crew gathers at the top of the Lighthouse for a meteor shower while Nora waits downstairs, texting jokes and pretending she doesn't mind. In Act 2 Nora leads an "access audit" of Harbor Hill. There are no curb cuts on the riverfront, the temple entrance has only steps, and the library elevator is broken. The crew learns ramp math. In Act 3, church volunteers, Uncle Raj and Samir Haddad build a ramp at the Lighthouse, and Eli and SPARK rig a live feed from the telescope to a big screen downstairs. Nora names the first star she sees.
 
-**SPARK LAB:** The curb-cut effect (Blackwell, 2017). Curb cuts were built for wheelchair users, but they also help strollers, bikes, suitcases and delivery carts. Under the Americans with Disabilities Act (1990), a ramp should be no steeper than 1:12, meaning one inch of rise for every twelve inches of length.
+**SPARK LAB:** Why ramps work. A ramp is an inclined plane: it trades distance for force. On a 1:12 slope (one inch of rise for every twelve inches of length), pushing a wheelchair uphill takes only about one-twelfth of the force needed to lift it straight up, not counting friction. That's why the 2010 ADA Standards for Accessible Design set 1:12 as the steepest slope allowed for a ramp.
 
 **HERO FILE:** Judith Heumann helped lead the 1977 Section 504 sit-in, in which disabled activists occupied a federal building in San Francisco for nearly a month to demand that a disability-rights law be enforced. Local churches, synagogues and the Black Panthers brought food, and the regulations were signed.
 
@@ -369,7 +369,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: the crew sings carols at Maplewood, where Eugene sings bass, badly and loudly. Amira tells Maya that the Qur'an honors Isa (Jesus) as a prophet born of the virgin Maryam, which Maya never knew. In an honest, respectful talk they explore what they share and where they differ: Christians believe Jesus is God the Son, who became human. Rabbi Leah lights the synagogue's Hanukkah menorah, and Pastor Dan points out that Jesus walked in the temple at the Feast of Dedication. Meanwhile Eli wrestles with a question: "Do I believe this, or do my parents?" In Act 3, at the Christmas Eve candlelight service, Arjun, the Haddads and Mr. Grant sit quietly in the back row as guests. In the dark, Eli prays his first prayer that is truly his own.
 
-**SPARK LAB:** Why singing together bonds us. Vickhoff and colleagues (2013) found that choir singers' heart rates fell into sync as they sang. Pearce, Launay & Dunbar (2015) found that group singing helps strangers bond quickly.
+**SPARK LAB:** Why singing together bonds us. Pearce, Launay & Dunbar (2015) followed adult-education classes and found that singing classes bonded faster than crafts or creative-writing classes. Researchers call it the "ice-breaker effect": singing with strangers quickly makes them feel like a group.
 
 **HERO FILE:** The Christmas Truce of 1914. Along parts of the Western Front, British and German soldiers sang carols, among them "Silent Night" ("Stille Nacht"), exchanged small gifts, buried their dead together, and in some places kicked a football around in no-man's-land.
 
@@ -387,7 +387,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** Revenge isn't as sweet as it looks. Brain scans (de Quervain et al., 2004) show that punishing someone who cheated activates the brain's reward areas. But Carlsmith, Wilson & Gilbert (2008) found that people who got to punish a cheater felt *worse* afterward than people who didn't, because they kept dwelling on it.
 
-**HERO FILE:** In 1956, Waorani warriors in Ecuador killed Elisabeth Elliot's husband, Jim, and four other missionaries. Two years later Elisabeth, her 3-year-old daughter Valerie, and Rachel Saint, sister of the slain pilot, went to live among the Waorani. Several of the warriors later became Christians.
+**HERO FILE:** Jacob DeShazer, an American airman captured after the 1942 Doolittle Raid, spent forty months as a prisoner of war in Japan, much of it in solitary confinement. When he was finally allowed to read a Bible, he became a Christian and chose to forgive his captors. In 1948 he returned to Japan as a missionary and served there for about thirty years. His pamphlet about forgiveness later helped lead Mitsuo Fuchida, the pilot who led the attack on Pearl Harbor, to faith.
 
 **WORD VAULT:** Jonah 1–4: Jonah ran from God's call to Nineveh, capital of brutal Assyria, and then sulked when God showed the city mercy. The book ends with God's question about caring for 120,000 people and many animals (4:10–11). Matthew 12:40; Romans 5:10. Gospel: we were God's enemies too, and He came for us anyway.
 
@@ -400,13 +400,13 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 ## ARC 3 · THE SECOND SIGN (E21–E30)
 *Doubt, debate and a second attack. The town learns how fast a lie can run, and the crew learns the hardest version of "Before you believe it, ask it."*
 
-### S2E21 — "The 2-4-6 Trap"
+### S2E21 — "The Evidence Trap"
 
 **Logline:** Toby's theory feels airtight. Mr. Grant is about to show him how a smart brain fools itself.
 
-**Story:** Cold open: Toby doesn't hit Publish. He deletes the post, prints out the Clue Board and takes it to Officer Ruiz. This is the new Toby. She explains that four varsity athletes have last names ending in "-ler," so the sleeve proves nothing on its own. In class, Mr. Grant runs the 2-4-6 game, and both Toby and Maya fall for it. In Act 2 Mr. Grant asks Maya, "Isn't faith just believing without evidence?" Maya answers, "For me it's trust based on reasons, like trusting a friend you know." He respects the answer and admits that he wants reasons too. In Act 3 he tells the class that doubt can be honest, and Maya invites him to bring her his questions anytime.
+**Story:** Cold open: Toby doesn't hit Publish. He deletes the post, prints out the Clue Board and takes it to Officer Ruiz. This is the new Toby. She explains that four varsity athletes have last names ending in "-ler," so the sleeve proves nothing on its own. In class, Mr. Grant gives two teams the same mixed evidence about a made-up mystery, and each team walks away more certain it was right, Toby and Maya included. In Act 2 Mr. Grant asks Maya, "Isn't faith just believing without evidence?" Maya answers, "For me it's trust based on reasons, like trusting a friend you know." He respects the answer and admits that he wants reasons too. In Act 3 he tells the class that doubt can be honest, and Maya invites him to bring her his questions anytime.
 
-**SPARK LAB:** Wason's 2-4-6 task (1960). When told that "2-4-6" fits a hidden rule, most people tested only sequences that confirmed their guess, such as 8-10-12, and rarely discovered the actual rule: any three ascending numbers. This is confirmation bias, and it's how rumors and false accusations get started.
+**SPARK LAB:** Biased assimilation. In a classic study by Lord, Ross & Lepper (1979), supporters and opponents of the death penalty read the same two studies, one on each side. Each group rated the study that agreed with them as more convincing, and both groups left more certain than before. Our brains grade evidence on a curve that favors what we already believe, which is how rumors and false accusations take hold.
 
 **HERO FILE:** Georges Lemaître, a Belgian Catholic priest and physicist, proposed in 1927 that the universe is expanding, and in 1931 that it began from a "primeval atom," the idea that became the Big Bang theory. As Lemaître later recalled, Einstein at first called his physics "abominable." The evidence won.
 
@@ -422,9 +422,9 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: Maya demolishes a classmate in a practice round and leaves him humiliated. She's right, and nobody wants to talk to her. In Act 2 Ms. Ruth tells her, "Being right isn't the same as being loving," and Maya scraps her "gotcha" slides. In Act 3, on debate day, she listens first and asks Mr. Grant about his own story. He grew up in a church where his questions were shushed, and his mother still plays the hymns he walked away from. Maya tells him she's sorry that happened, then calmly shares why she believes science and faith fit together. Nobody declares a winner. Mr. Grant says, "Best conversation we've ever had in this room."
 
-**SPARK LAB:** Intellectual humility. Leary and colleagues (2017) found that people high in intellectual humility, meaning they recognize they might be wrong, paid closer attention to the strength of evidence and judged people who changed their minds less harshly.
+**SPARK LAB:** Conversational receptiveness. Yeomans and colleagues (2020) found that in disagreements, people who used "receptive" language (acknowledging the other view, naming points of agreement, speaking positively) were rated by the other side as more trustworthy and as better teammates, and their conversations were less likely to escalate. How you disagree matters as much as what you believe.
 
-**HERO FILE:** Francis Collins, a physician and geneticist, was an atheist in his twenties until a patient asked him what he believed. He read C. S. Lewis's *Mere Christianity* and became a Christian at 27. He later led the Human Genome Project, completed in 2003, and directed the US National Institutes of Health from 2009 to 2021.
+**HERO FILE:** James Clerk Maxwell, the Scottish physicist who showed in the 1860s that electricity, magnetism and light are deeply connected, was also a devoted Christian. When Cambridge's Cavendish Laboratory opened under his leadership, words from Psalm 111:2 ("the works of the Lord are great") were carved in Latin over its doors, a choice credited to Maxwell. He saw science as a way of exploring God's works.
 
 **WORD VAULT:** 1 Peter 3:15–16 (give a reason for your hope, with gentleness and respect); James 1:19; Colossians 4:5–6 (let your speech be gracious, "seasoned with salt," which is where the show gets its name). Gospel: the goal isn't to win an argument but to love a person toward the truth.
 
@@ -470,9 +470,9 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open at dawn: graffiti covers the mosque, the sign is smashed, and the crown is back. Amira stands frozen. She has seen buildings broken before. The temple community arrives with buckets. In Act 2 the 7th-grade group chat explodes with Benji Kessler's name. People point to the lime can in his hallway, the kid on a bike at the temple, the flyer he tore down, and "…LER." Eli confronts Benji in the hallway in front of everyone: "Was it you?" Benji says nothing and runs. In Act 3 Lily remembers the 4 Rules, and Toby checks the facts. On the night of the temple attack, Benji was at a sleepover, and parents can confirm it. The crew posts a correction in the chat, and Eli apologizes to Benji without excuses. "It wasn't me," Benji whispers. He looks terrified, but not of them.
 
-**SPARK LAB:** How rumors bend. In Allport & Postman's classic experiments (1947), the description of a picture got shorter, sharper and twisted toward listeners' expectations as it passed from person to person. In many retellings of one scene, a razor held by a white man ended up in the hand of a Black man. Prejudice rewrites rumors, which is why "everyone's saying it" proves nothing.
+**SPARK LAB:** What makes rumors spread. Ralph Rosnow's research on rumor (reviewed in 1991) found that rumors spread fastest when people feel anxious and uncertain, and that anxiety was one of the strongest predictors of whether someone passed a rumor along. After a frightening event, a simple answer ("It's Benji!") feels like relief, even when it's false.
 
-**HERO FILE:** In 1894 Captain Alfred Dreyfus, a Jewish officer in the French army, was falsely convicted of treason amid anti-Jewish prejudice and sent to Devil's Island. The writer Émile Zola's open letter "J'accuse…!" (1898) helped expose the truth, and Dreyfus was fully cleared in 1906.
+**HERO FILE:** In 1996 security guard Richard Jewell spotted a suspicious backpack at the Atlanta Olympics and helped clear people away before it exploded, saving lives. Within days, news outlets reported that he was the FBI's focus, and much of the country believed he was the bomber. He was officially cleared months later, and the real bomber eventually confessed, but Jewell's reputation took years to recover.
 
 **WORD VAULT:** Exodus 23:1 (do not spread a false report); Proverbs 18:17 (the first to speak seems right until someone asks questions); John 7:51 (Nicodemus asked whether the law judges a man without hearing him first). Gospel: Jesus was falsely accused and condemned (Mark 14:55–59) so that guilty people could go free.
 
@@ -486,7 +486,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: before Benji speaks, Ms. Ruth kneels beside him. "I'll keep private everything I can. But if someone is being hurt, I have to tell people who can help. That's a promise too." Benji tells her that since his dad lost his job and Grandpa died, his dad drinks and rages, and last week he broke a door. His brother Wyatt (16) takes the worst of it. In Act 2 Ms. Ruth calls the school counselor that night, and a social worker and Benji's mom make a safety plan. Meanwhile the whole town repairs the mosque, and Arjun's family returns the favor with buckets and chai. In Act 3 Benji paints the mosque wall beside Amira, Imam Hassan thanks him, and Benji smiles for the first time all season.
 
-**SPARK LAB:** Adverse childhood experiences. The CDC–Kaiser ACE Study (Felitti et al., 1998), which surveyed more than 17,000 adults, linked hard childhood experiences to health problems later in life. Harvard's Center on the Developing Child reports that the most common factor among children who become resilient is at least one stable, caring relationship with a supportive adult.
+**SPARK LAB:** One caring adult. Emmy Werner followed every child born on the Hawaiian island of Kauai in 1955 for decades (Werner & Smith, 1992). About one in three of the children who faced serious hardship grew into capable, caring adults, and a key protective factor was a close bond with at least one caring adult, often a grandparent, teacher or mentor. A trusted adult can change the course of a life.
 
 **HERO FILE:** During World War II, Muslim and Christian Albanian families sheltered Jewish refugees as a matter of *besa*, a sacred promise of honor. Albania ended the war with more Jews than it had at the start, and Yad Vashem has honored dozens of Albanians as Righteous Among the Nations.
 
@@ -573,7 +573,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** First impressions mislead. Willis & Todorov (2006) found that people judge how trustworthy a face looks within a tenth of a second, and that more time mostly made them more confident rather than more accurate. Snap judgments feel like knowledge, but they're guesses.
 
-**HERO FILE:** Eric Liddell won Olympic gold in the 400 meters in 1924 after refusing to run the 100-meter heats on a Sunday. As a missionary in China, he was held in the Weihsien internment camp during World War II, where he taught and coached the children. He urged a teenager, Stephen Metcalf, to pray for the Japanese guards and gave him his running shoes. Liddell died in the camp in 1945. Metcalf later served as a missionary in Japan.
+**HERO FILE:** On December 20, 1943, German fighter pilot Franz Stigler pulled alongside a shattered American B-17 bomber, saw its wounded crew, and could not bring himself to shoot. Instead he escorted the plane past German guns and out over the North Sea, then saluted and turned away. Its pilot, Charlie Brown, searched for him for decades. In 1990 the two former enemies met, and they remained close friends for the rest of their lives.
 
 **WORD VAULT:** Matthew 5:43–48; Luke 6:27–36; Romans 5:8, 10. Gospel: Jesus loved us while we were still His enemies.
 
@@ -589,7 +589,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** Family ties and second chances. Duwe & Clark (2013) followed thousands of people released from Minnesota prisons and found that those who had received visits had about a 13 percent lower risk of being reconvicted of a new felony. About 5 million US children have had a parent in prison or jail (Annie E. Casey Foundation, 2016).
 
-**HERO FILE:** Elizabeth Fry, a Quaker, began visiting the overcrowded women's section of London's Newgate Prison in 1813, where women and children lived in filth. She started a school and sewing work there, read Scripture with the prisoners, and pushed for prison reform across Europe. She appeared on the Bank of England's £5 note from 2002 to 2016.
+**HERO FILE:** Mary Kay Beard, a former bank robber, became a Christian while serving time in an Alabama prison. She noticed mothers there saving small donated items so they could give their children something at Christmas. After her release she founded Angel Tree (1982), which helps churches deliver Christmas gifts to children of incarcerated parents in the parent's name. It has since reached millions of children.
 
 **WORD VAULT:** Hebrews 13:3 (remember prisoners as if you were in prison with them); Matthew 25:36, 40; Acts 16:25–34 (Paul and Silas sang in prison, and the jailer's household believed); Luke 4:18. Gospel: Jesus came to set captives free, inside and out.
 
@@ -651,7 +651,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: after the vigil, an edited video mocks the crew praying and makes fun of Amira's and Arjun's faiths too. The comments pile on, and Eli sketches a savage comeback cartoon. In Act 2 Toby, who knows anonymous accounts better than anyone, traces the video to Drew Hendricks and could expose him to the whole school in a minute. Maya is called a "Bible thumper" and wants to fire back. In Act 3 the crew stands up for their friends' faiths, not just their own. Eli posts a different cartoon instead, a gentle roast of the crew itself that has the whole school laughing *with* them. Toby gives the evidence to Ms. Ruth, not the internet.
 
-**SPARK LAB:** Venting doesn't drain anger. Bushman (2002) had angry people hit a punching bag while thinking about the person who had angered them. Afterward they were more aggressive, not less. Doing nothing at all calmed people better than "letting it out."
+**SPARK LAB:** Humor that bonds vs. humor that cuts. Martin and colleagues (2003) found that "affiliative" humor, which brings people together, and self-enhancing humor were linked to better relationships and well-being, while aggressive humor that puts others down was linked to hostility and worse relationships. Eli's talent is the same either way. The aim makes the difference.
 
 **HERO FILE:** In 1743 a mob in Wednesbury, England, dragged the preacher John Wesley through the streets, shouting and striking him. He stayed calm and spoke to them kindly. By the end of the night, one of the mob's own leaders had become his protector, vowing that no one would touch a hair of Wesley's head. Wesley recorded the night in his journal.
 
@@ -699,7 +699,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: the adults set the plan. Officer Ruiz and a partner hide near the greenhouse, Samir and Pastor Dan watch the gate, and the crew waits upstairs with Ms. Ruth and their parents behind locked doors. In Act 2 the crew prays for safety, for Cole and Drew, and for Wyatt, and Ms. Ruth teaches them to pray for enemies by name. The hours crawl by while SPARK runs the beam. In Act 3, at 11:52 p.m., Cole and Drew creep up with spray cans and a crowbar. Wyatt steps out of the shadows into the beam and blocks the greenhouse door. "Not this. Not her." Cole shoves him, and Wyatt wrenches the can out of his hand. Officer Ruiz's flashlight snaps on.
 
-**SPARK LAB:** How a lighthouse beam reaches 20 miles. Augustin Fresnel's lens, first installed at France's Cordouan Lighthouse in 1823, uses rings of glass prisms to bend scattered lamplight into a single powerful beam, with far less glass than an ordinary lens would need.
+**SPARK LAB:** How eyes adjust to the dark. Classic experiments by Hecht, Haig & Chase (1937) showed that the eye's cone cells adapt to darkness in about 7 to 10 minutes, while rod cells take 20 to 30 minutes to reach full sensitivity. Rods barely respond to red light, which is why SPARK switches to a dim red glow during the night watch.
 
 **HERO FILE:** In 1838 Grace Darling, a 22-year-old lighthouse keeper's daughter on England's Farne Islands, spotted survivors of the wrecked steamship *Forfarshire* clinging to a rock in a storm. She and her father rowed out through heavy seas and saved nine people.
 
@@ -736,7 +736,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: a trained facilitator opens the restorative circle at the temple. Arjun describes waking up to the graffiti, Mrs. Mehta explains why her family came to America, and Amira describes fleeing a war only to find hate here too. Wyatt apologizes without excuses: "I did it. It was wrong. I want to fix it." Drew shrugs through it. In Act 2 weeks of work follow: repainting the temple's back wall, rebuilding the mosque sign, planting marigolds. Drew grumbles, and Samir works beside him without a word of blame. In Act 3 Mrs. Mehta hands Wyatt a cup of chai and a plate of poha. "You must be hungry." Wyatt breaks down. The next morning Drew shows up an hour early.
 
-**SPARK LAB:** What makes an apology work. Lewicki, Polin & Lount (2016) tested six parts of an apology. Acknowledging responsibility mattered most, followed by offering to repair the damage. Asking for forgiveness mattered least.
+**SPARK LAB:** What helps people forgive. A meta-analysis by Fehr, Gelfand & Nag (2010), combining 175 studies, found that receiving a sincere apology and feeling empathy for the offender were among the strongest predictors of forgiveness. Owning what you did, out loud, opens the door.
 
 **HERO FILE:** Thomas Tarrants was a young Klansman who terrorized Black and Jewish communities in Mississippi until he was shot and captured during an attempted bombing in 1968. In prison he read the Gospels and became a Christian. He spent his life working for racial reconciliation, and in 1994 he co-wrote a book called *He's My Brother* with John Perkins, the previous episode's Hero File.
 
@@ -752,9 +752,9 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: Wyatt visits Room 14, because Eugene knew his grandfather. Over chess, Wyatt tells the story. Grandpa died, Dad lost his job and started drinking and blaming "outsiders," and Cole was the only one who made Wyatt feel he belonged. In Act 2 Pastor Dan tells Wyatt his own story of addiction and grace. "Hurt people hurt people," Wyatt says. "And healed people help heal people," Pastor Dan answers. The crew learns that understanding someone's pain isn't the same as excusing what they did. In Act 3 Wyatt apologizes to Benji for the fear and for making him carry secrets. Then he asks Pastor Dan for a Bible.
 
-**SPARK LAB:** Teens, friends and risk. Gardner & Steinberg (2005) found that teenagers took more risks in a driving video game when friends were watching, while adults barely changed. Brain imaging by Chein and colleagues (2011) showed that the presence of peers lights up teens' reward systems. Choose friends who make you better.
+**SPARK LAB:** Teens, friends and risk. In a brain-scanning study by Chein, Albert, O'Brien, Uckert & Steinberg (2011), teenagers took more risks in a driving game when they knew friends were watching, and the brain's reward regions responded more strongly. Adults didn't show the same effect. Peers can push a good kid toward a bad choice, so choose friends who make you better.
 
-**HERO FILE:** In 1958 Nicky Cruz led the Mau Maus, a violent Brooklyn gang. When the street preacher David Wilkerson told him that Jesus loved him, Nicky threatened to kill him. Wilkerson answered that even if Nicky cut him into a thousand pieces, every piece would still love him. Nicky became a Christian and spent his life reaching troubled young people.
+**HERO FILE:** Daryl Davis, a Black musician, has spent decades sitting down with members of the Ku Klux Klan, asking questions and listening. Some of those conversations became friendships, and by his own count about 200 people have left the Klan, some of them handing him their robes. His question to them: "How can you hate me if you don't even know me?"
 
 **WORD VAULT:** Luke 15:11–32: when the prodigal son came home, his father ran to meet him. 2 Corinthians 5:17. Gospel: nobody is too far gone for the Father's welcome.
 
@@ -768,7 +768,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Story:** Cold open: a late-night talk at the Lighthouse. Arjun says many paths lead up the same mountain. Maya says she believes Jesus is the only way. Amira says Islam is God's final message. Mr. Grant, dropping off seedlings, says he isn't sure there's a mountain at all. Voices rise, and Amira and Maya walk out in opposite directions. In Act 2 days of silence follow. Ms. Ruth tells them, "You can disagree deeply and love deeply. That's not weakness. That's maturity." In Act 3 a storm rips the roof off the greenhouse two weeks before the walk. Rebuilding it together, the crew writes "friendship rules for big conversations": listen to understand, say it back, no mocking, stay friends. Maya tells Amira that she still believes what she believes, and that she loves her. "Same," says Amira. "Both parts."
 
-**SPARK LAB:** Sherif's Robbers Cave study (1954). At a summer camp, 22 boys split into the "Eagles" and the "Rattlers" turned hostile through competition, and working together toward shared "superordinate goals," such as fixing the camp's water supply, helped ease the conflict. A modern caution: historian Gina Perry (2018) documented researcher manipulation and an earlier failed version of the study, so the details deserve care.
+**SPARK LAB:** The jigsaw classroom. In newly desegregated schools in Austin, Texas, psychologist Elliot Aronson (1971) put students into small mixed groups in which each student held one piece of the lesson, so everyone needed everyone. Compared with regular classes, jigsaw students liked each other more, showed less prejudice and gained self-esteem. Shared goals turn rivals into teammates.
 
 **HERO FILE:** In 2003 Leymah Gbowee, a Christian social worker, brought Christian and Muslim women of Liberia together to pray and protest for peace. Dressed in white, they sat at a fish market for months. They didn't agree about God, but they agreed about peace, and their pressure helped end Liberia's civil war. Gbowee shared the 2011 Nobel Peace Prize.
 
@@ -786,7 +786,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** You're not alone. In a brain-imaging study by Coan, Schaefer & Davidson (2006), women facing the threat of a mild shock showed less threat-related brain activity while holding a loved one's hand, and some benefit even from a stranger's hand. Facing hard things together changes how the brain handles fear.
 
-**HERO FILE:** George Müller cared for more than 10,000 orphans in Bristol, England, in the 1800s without ever asking anyone for money. He prayed and recorded the answers. He also kept praying for particular friends to come to faith, some of them for decades.
+**HERO FILE:** In the late 1950s a young Dutchman known as Brother Andrew drove a car loaded with Bibles toward a communist border where Bibles were banned. As he told it in *God's Smuggler*, he prayed, "Lord, You made blind eyes see. Now make seeing eyes blind," and the guards waved him through without opening his bags. He spent his life praying for and serving persecuted Christians.
 
 **WORD VAULT:** 1 Timothy 2:1–4; Colossians 1:9–12; Philippians 4:6–7; Luke 11:1–13. Gospel: prayer is talking with a Father who loves our friends more than we ever could.
 
@@ -834,7 +834,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** Hunger in America. USDA data show that about 1 in 7 US households (13.5 percent) were food insecure in 2023, meaning they didn't always have enough food for an active, healthy life. Meanwhile, an estimated 30 to 40 percent of the US food supply goes to waste.
 
-**HERO FILE:** In 1865 William and Catherine Booth began preaching to and serving the poorest people of London's East End. Their mission became the Salvation Army, known for feeding the hungry and sheltering the homeless while sharing the gospel. Catherine was a powerful preacher at a time when few women were allowed in the pulpit.
+**HERO FILE:** In 1967 John van Hengel, a volunteer at a church soup kitchen in Phoenix, met a mother who fed her children from grocery-store dumpsters. She wished there were a "bank" for food, so he started one: St. Mary's Food Bank, the world's first, which rescued good food that stores would have thrown away. His idea grew into the network now called Feeding America.
 
 **WORD VAULT:** John 6:1–14 (a boy's five loaves and two fish fed thousands); Isaiah 58:10; Proverbs 25:21 (if your enemy is hungry, give him bread). Gospel: Jesus feeds us when we have nothing to offer.
 
@@ -866,7 +866,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **SPARK LAB:** Walking in step builds teamwork. Wiltermuth & Heath (2009) found that people who walked or sang in sync with one another cooperated more in group games afterward than people who didn't. Moving together helps people feel like one team.
 
-**HERO FILE:** Ida B. Wells was born into slavery in Mississippi in 1862 and became a fearless journalist. After three of her friends were murdered by a mob in Memphis in 1892, she investigated and published the truth, even after a mob destroyed her newspaper's office. A devoted Christian, she later helped found the NAACP. She showed that carefully written truth can change a nation.
+**HERO FILE:** Jacob Riis arrived in New York from Denmark in 1870 and was so poor that he sometimes slept in police lodging houses. He became a newspaper reporter, carried new flash-powder cameras into the city's darkest tenements, and published *How the Other Half Lives* (1890). His careful, truthful reporting, driven by his Christian faith, pushed the city to clean up slums and build parks and schools.
 
 **WORD VAULT:** Hebrews 10:24–25 (spur one another on to love and good works); Matthew 5:14–16; Amos 5:24. Gospel: the light of Jesus is meant to be carried into the streets, together.
 
@@ -878,7 +878,7 @@ Spoken over every Mission Card, one beat per crew member: **Listen** first. **Le
 
 **Logline:** The whole town comes to the Lighthouse to celebrate the year Harbor Hill learned to love without borders. Not everyone will make it to the end of the party.
 
-**Story:** Cold open at the end-of-school-year party in the Lighthouse garden: the Mehtas' chai, the Haddads' ma'amoul, Rabbi Leah's challah, Eugene's harmonica, Nora's livestream, Micah teaching ASL to Dadi over a video call, and Sam's honey. In Act 2 Arjun gives a toast: "When our temple was covered in hate, you came with buckets." He says he's still searching, "but I know where I'm looking." Wyatt presents a painting to the temple, and Eli unveils a new mural with every face from the season. Mr. Grant tells Toby he's proud to know him. In Act 3 Eli finally pulls Toby aside to give him the apology he has owed him since E02, and Maya's scream cuts him off.
+**Story:** Cold open at the end-of-school-year party in the Lighthouse garden: the Mehtas' chai, the Haddads' ma'amoul, Rabbi Leah's challah, Eugene's harmonica, Nora's livestream, Micah teaching ASL to Dadi over a video call, and Sam's honey. In Act 2 Arjun gives a toast: "When our temple was covered in hate, you came with buckets." He says he's still searching, "but I know where I'm looking." Wyatt presents a painting to the temple, and Eli unveils a new mural with every face from the season. Mr. Grant tells Toby he's proud to know him. In Act 3 Eli pulls Toby aside to show him a new sketchbook page: the two of them, drawn as equals at the top of the Lighthouse. Before Toby can answer, Maya's scream cuts through the party.
 
 **SPARK LAB:** Serving others is good for you, too. A meta-analysis by Okun, Yeung & Brown (2013) found that older adults who volunteered had about a 24 percent lower risk of dying during the study periods. These studies show a link, not proof of cause, but the pattern is striking.
 

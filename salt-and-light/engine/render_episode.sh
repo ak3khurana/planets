@@ -31,5 +31,5 @@ echo "== 3/3 muxing"
 ffmpeg -y -v error -f concat -safe 0 -i "$BUILD/chunks/list.txt" -i "$BUILD/audio.wav" -i "$BUILD/subtitles.srt" -i "$BUILD/chapters.txt" \
   -map 0:v -map 1:a -map 2:s -map_metadata 3 -c:v copy \
   -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k -c:s mov_text \
-  -metadata title="Salt & Light - $EP" -metadata:s:s:0 language=eng -movflags +faststart -shortest "$OUT/$EP.mp4"
+  -metadata title="Salt & Light - $EP" -metadata:s:s:0 language=eng -movflags +faststart "$OUT/$EP.mp4"
 ls -la "$OUT/$EP.mp4"
