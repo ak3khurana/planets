@@ -185,9 +185,87 @@ def maybe():
     return bpm, [(BASSOON, 0, seq("F3:.75 E3:.75 Eb3:.75 D3:2", vel=90), {"vol": 110}), (PIZZ, 1, seq("r:4.25 D2+A2:.5", vel=100), {"vol": 110})], 5
 
 
-CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe}
+def candle():
+    # candlelight in the blackout: soft piano and strings, D major turning to B minor
+    bpm = 66
+    pno = seq("r:1 A4:1 D5:1 F#5:1 E5:2 D5:1 A4:1 B4:2 A4:1 F#4:1 G4:2 A4:2", vel=52)
+    pno += seq("D3+A3:4 G2+D3:4 B2+F#3:4 A2+E3:4", vel=44)
+    st = seq("F#4+A4:4 D4+G4:4 D4+F#4:4 C#4+E4:4", vel=40)
+    return bpm, [(PIANO, 0, pno, {"vol": 100, "rev": 80}), (STRINGS, 1, st, {"vol": 80, "cc": [(0, 11, 30), (6, 11, 80), (15, 11, 50)]})], 16
+
+
+def hurt():
+    # after "I don't NEED your help": a lonely oboe over a bare cello
+    bpm = 60
+    return bpm, [(OBOE, 0, seq("r:1 F#4:1.5 E4:.5 D4:2 B3:2 C#4:1 D4:1 E4:3", vel=60), {"vol": 90, "rev": 80}),
+                 (CELLO, 1, seq("B2:4 G2:4 E2:2 F#2:2", vel=50), {"vol": 90})], 12
+
+
+def drakon():
+    # the eyes in the window: low string cluster, tremolo, a slow timpani heartbeat and a low choir
+    bpm = 50
+    low = seq("D2+Eb2:12", vel=58)
+    trem = seq("r:2 A3+Bb3:10", vel=42)
+    timp = seq("D2:1 r:2 D2:1 r:2 D2:1 r:2 D2:1 r:2", vel=56, stacc=0.4)
+    choir = seq("r:4 D3+F3+Ab3:8", vel=40)
+    sw = [(0, 11, 40), (6, 11, 110), (12, 11, 70)]
+    return bpm, [(CELLO, 0, low, {"vol": 120, "cc": sw}), (TREM, 1, trem, {"vol": 90, "cc": sw}), (TIMP, 2, timp, {"vol": 100}),
+                 (CHOIR, 3, choir, {"vol": 70})], 12
+
+
+def chest():
+    # the glowing chest: celesta and harp, a little mystery (D lydian)
+    bpm = 72
+    cel = seq("A5:.5 D6:.5 G#5:.5 E6:.5 A5:.5 D6:.5 F#6:1 r:1 E6:.5 B5:.5 G#5:.5 E5:.5 A5:2", vel=58)
+    harp = [(i * 0.25, 1.0, p(n), 60) for i, n in enumerate("D3 A3 E4 G#4 D3 A3 E4 G#4 E3 B3 F#4 A4 D3 A3 F#4 A4".split())]
+    st = seq("D4+A4:4 E4+B4:4 D4+A4:4", vel=36)
+    return bpm, [(CELESTA, 0, cel, {"vol": 100, "rev": 90}), (HARP, 1, harp, {"vol": 90}), (STRINGS, 2, st, {"vol": 80})], 12
+
+
+def selah():
+    # Selah's warm theme: flute over harp and strings; "pause, and listen" ends on a held chord
+    bpm = 70
+    fl = seq("A4:1 D5:1 F#5:2 E5:1 D5:.5 E5:.5 F#5:2 r:1 A5:1 G5:1 F#5:1 E5:2 D5:1 B4:1 A4:3 r:1"
+             " D5:1 F#5:1 A5:2 B5:1 A5:1 F#5:2 G5:1 F#5:1 E5:1 D5:4", vel=62)
+    harp = []
+    for i, ch in enumerate(["D3 A3 D4 F#4", "B2 F#3 B3 D4", "G2 D3 G3 B3", "A2 E3 A3 C#4"] * 2):
+        for k, n in enumerate(ch.split()):
+            harp.append((i * 4 + k * 0.5, 1.5, p(n), 58))
+            harp.append((i * 4 + 2 + k * 0.5, 1.5, p(n), 52))
+    st = seq("D4+F#4:4 B3+D4:4 G3+D4:4 A3+C#4:4 D4+F#4:4 B3+D4:4 G3+B3:4 A3+D4:4", vel=40)
+    return bpm, [(FLUTE, 0, fl, {"vol": 95, "rev": 80}), (HARP, 1, harp, {"vol": 90}), (STRINGS, 2, st, {"vol": 85})], 32
+
+
+def openmap():
+    # "OPEN THE MAP!": cymbal swell and brass hit, then the theme's chorus ("Al-pha! O-me-ga!") at full tilt
+    bpm = 140
+    hit = seq("D4+A4+D5+F#5:3", vel=115)
+    tune = seq("r:4 D5:1 A4:1 B4:.5 D5:1 A4:.5 r:.5 B4:.5 D5:1 C#5:.5 B4:.5 A4:1 "
+               "F#4:.5 B4:1 A4:.5 B4:.5 D5:1 B4:.5 A4:.5 C#5:1 B4:.5 A4:.5 C#5:1.5 "
+               "D5:1 D5:.5 C#5:.5 B4:1 A4:.5 B4:.5 D5:1 B4:.5 A4:.5 A4:2 B4:1 A4:.5 B4:.5 C#5:1 B4:.5 C#5:.5 D5:4", vel=108)
+    chords = ["D", "G", "D", "Bm", "G", "A", "D", "G", "A", "D"]
+    roots = {"D": ("D2", "D4+F#4+A4"), "G": ("G2", "D4+G4+B4"), "A": ("A2", "C#4+E4+A4"), "Bm": ("B2", "D4+F#4+B4")}
+    bass, st, dr = [], [], []
+    for i, c in enumerate(chords):
+        b0 = 4 + i * 2
+        r, ch = roots[c]
+        bass += seq(f"{r}:.5 {r}:.5 {r}:.5 {r}:.5", start=b0, vel=96, stacc=0.7)
+        st += seq(f"{ch}:2", start=b0, vel=80)
+        dr += [(b0, 0.2, 36, 100), (b0 + 1, 0.2, 38, 90), (b0 + 0.5, 0.2, 42, 60), (b0 + 1.5, 0.2, 42, 60)]
+    perc = [(0, 3, 49, 120), (4, 2, 49, 100), (24, 4, 49, 110), (0, 0.3, 36, 120)]
+    timp = seq("D2:.25 D2:.25 D2:.25 D2:.25 A2:1", vel=110, start=2.5)
+    return bpm, [(BRASS, 0, hit, {"vol": 120}), (TRUMPET, 1, tune, {"vol": 110}), (HORN, 2, tune, {"vol": 80}),
+                 (STRINGS, 3, st + hit, {"vol": 105}), (ACBASS, 4, bass, {"vol": 100}), (TIMP, 5, timp, {"vol": 110}),
+                 (0, 9, perc + dr, {"vol": 100}), (CHOIR, 6, seq("r:4 D4+A4+D5:20 D4+F#4+A4+D5:4", vel=60), {"vol": 75})], 28
+
+
+CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
+        "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap}
 
 if __name__ == "__main__":
+    import sys
     for name, fn in CUES.items():
+        if len(sys.argv) > 1 and name not in sys.argv[1:]:
+            continue
         bpm, parts, beats = fn()
         render(name, bpm, parts, beats)

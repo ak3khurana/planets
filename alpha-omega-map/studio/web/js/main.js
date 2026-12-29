@@ -6,6 +6,7 @@ import { buildLivingRoom, SPOTS } from './sets/livingroom.js';
 import { POSES, QPOSES, EXPR, Track, perform } from './acting.js';
 import { Scene } from './timeline.js';
 import { ROOM } from './sets/livingroom.js';
+import { Gfx, loadFonts } from './gfx.js';
 
 const SETS = { livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }) };
 
@@ -75,10 +76,17 @@ window.api = {
     const chars = {};
     for (const n of mod.cast) { const c = await Character.load(n); stage.scene.add(c.root); chars[n] = c; }
     const lines = await (await fetch(`assets/episode/${mod.episode || 's01e01'}/lines.json`)).json();
+    if (!window.gfx) { await loadFonts(); window.gfx = new Gfx(); }
     const S = new Scene({ stage, set, chars, lines, bounds });
     await mod.build(S, { THREE, stage, set, chars });
     window.stage = stage; window.S = S; window.set = set; window.chars = Object.values(chars);
-    return { dur: S.dur, audio: S.audioPlan() };
+    return { dur: S.dur, audio: S.audioPlan(), gfx: S.gfxItems.map(g => [g.t, g.t + (g.dur ?? 3) + 0.05]) };
+  },
+  // the graphics layer alone, as a transparent PNG (null when nothing is on screen)
+  overlay(t) {
+    const items = window.S.gfxItems;
+    if (!window.gfx.active(items, t).length) return null;
+    return window.gfx.draw(items, t).toDataURL('image/png');
   },
   frame(t, q = 0.92) {
     window.S.evaluate(t);

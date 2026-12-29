@@ -1,0 +1,370 @@
+// On-screen graphics: stamps, verse cards, quiz panel, fact cards, name tags, titles and the end slate.
+// Drawn on a transparent 1920x1080 canvas as a pure function of time, then laid over the picture in the
+// finishing pass so text stays sharp. Colors and fonts follow production/series/BRAND_KIT.md.
+const C = {
+  gold: '#E8C56A', parch: '#F3E3BD', scarlet: '#C0161D', night: '#1D1B3A', lgold: '#FFCF3F', sky: '#7EC8F2',
+  red: '#E8343B', green: '#1F9D55',
+};
+const W = 1920, H = 1080;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sm = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const outBack = (x) => { x = clamp(x, 0, 1); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const outCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+
+export async function loadFonts() {
+  const list = [['Luckiest', 'LuckiestGuy-Regular.ttf', {}], ['Fredoka', 'Fredoka[wdth,wght].ttf', { weight: '300 700' }],
+    ['Lora', 'Lora[wght].ttf', { weight: '400 700' }], ['Lora', 'Lora-Italic[wght].ttf', { style: 'italic', weight: '400 700' }],
+    ['Baloo', 'Baloo2[wght].ttf', { weight: '400 800' }]];
+  for (const [fam, file, desc] of list) {
+    const f = new FontFace(fam, `url("assets/fonts/${encodeURIComponent(file)}")`, desc);
+    await f.load(); document.fonts.add(f);
+  }
+}
+
+function rrect(g, x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+// in, hold, out envelope for an item that starts at 0 and lasts `dur`
+function env(u, dur, tin = 0.3, tout = 0.3) { return clamp(u / tin, 0, 1) * clamp((dur - u) / tout, 0, 1); }
+
+function wrap(g, text, maxW) {
+  const words = text.split(/\s+/), lines = [];
+  let cur = [];
+  for (const w of words) {
+    const test = [...cur, w].join(' ');
+    if (cur.length && g.measureText(test).width > maxW) { lines.push(cur); cur = [w]; } else cur.push(w);
+  }
+  if (cur.length) lines.push(cur);
+  return lines;
+}
+
+// ---------------------------------------------------------------- stamps (LIE DETECTED, BUSTED)
+const stampCache = {};
+function stampCanvas(text, color, sub) {
+  const key = text + color + (sub || '');
+  if (stampCache[key]) return stampCache[key];
+  const cv = document.createElement('canvas'), g = cv.getContext('2d');
+  g.font = '132px Luckiest';
+  const tw = g.measureText(text).width;
+  const w = Math.ceil(tw + 140), h = sub ? 300 : 240;
+  cv.width = w; cv.height = h;
+  g.fillStyle = 'rgba(255,250,240,0.92)'; rrect(g, 12, 12, w - 24, h - 24, 26); g.fill();
+  g.strokeStyle = color; g.fillStyle = color;
+  g.lineWidth = 14; rrect(g, 12, 12, w - 24, h - 24, 26); g.stroke();
+  g.lineWidth = 5; rrect(g, 34, 34, w - 68, h - 68, 14); g.stroke();
+  g.font = '132px Luckiest'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, w / 2, sub ? 128 : h / 2 + 8);
+  if (sub) { g.font = '700 50px Fredoka'; g.fillText(sub, w / 2, 222); }
+  // rubber-stamp wear: knock out speckles and a few scratches
+  g.globalCompositeOperation = 'destination-out';
+  const r = rng(text.length * 97 + 13);
+  for (let i = 0; i < 320; i++) { g.globalAlpha = 0.25 + r() * 0.5; g.beginPath(); g.arc(r() * w, r() * h, 0.6 + r() * 2.0, 0, 7); g.fill(); }
+  g.lineWidth = 2;
+  for (let i = 0; i < 8; i++) { g.globalAlpha = 0.35; g.beginPath(); const x = r() * w, y = r() * h; g.moveTo(x, y); g.lineTo(x + 40 + r() * 90, y + (r() - 0.5) * 16); g.stroke(); }
+  return (stampCache[key] = cv);
+}
+
+function drawStamp(g, u, it, text, color) {
+  const dur = it.dur ?? 1.7;
+  const a = clamp(u / 0.06, 0, 1) * clamp((dur - u) / 0.25, 0, 1);
+  if (a <= 0) return;
+  const s = lerp(2.3, 1, outBack(u / 0.2)) * (it.scale ?? 1);
+  const cv = stampCanvas(text, color, it.sub);
+  const shake = u > 0.18 && u < 0.5 ? Math.sin(u * 90) * (0.5 - u) * 22 : 0;
+  g.save();
+  g.translate((it.x ?? 0.5) * W + shake, (it.y ?? 0.3) * H);
+  g.rotate((it.rot ?? -9) * Math.PI / 180);
+  g.scale(s, s);
+  g.globalAlpha = a;
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 18; g.shadowOffsetY = 6;
+  g.drawImage(cv, -cv.width / 2, -cv.height / 2);
+  g.restore();
+}
+
+function edgePulse(g, u, dur, color) {
+  const a = clamp(u / 0.1, 0, 1) * clamp((dur - u) / 0.4, 0, 1) * (0.55 + 0.45 * Math.cos(u * Math.PI * 2 * 2.2));
+  if (a <= 0) return;
+  const gr = g.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, W * 0.62);
+  gr.addColorStop(0, 'rgba(0,0,0,0)');
+  gr.addColorStop(1, color.replace('A', String(0.55 * a)));
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+
+// ---------------------------------------------------------------- items
+const DRAW = {
+  lie(g, u, it) {
+    edgePulse(g, u, it.dur ?? 1.7, 'rgba(232,52,59,A)');
+    drawStamp(g, u, it, 'LIE DETECTED!', C.red);
+  },
+  busted(g, u, it) {
+    edgePulse(g, u, it.dur ?? 1.7, 'rgba(31,157,85,A)');
+    drawStamp(g, u, { ...it, rot: it.rot ?? 7 }, 'BUSTED!', C.green);
+  },
+  // LIES BUSTED n/4 in the top left: `n` busted so far, `from` the count before this item started (for the tick-in)
+  score(g, u, it) {
+    const a = env(u, it.dur ?? 4, 0.35, 0.4);
+    if (a <= 0) return;
+    const total = it.total ?? 4, n = it.n ?? 0;
+    const x = 70 - (1 - outCubic(u / 0.4)) * 520, y = 66;
+    g.save(); g.globalAlpha = a;
+    g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 16; g.shadowOffsetY = 5;
+    g.fillStyle = C.night; rrect(g, x, y, 470, 92, 46); g.fill();
+    g.shadowColor = 'transparent';
+    g.lineWidth = 5; g.strokeStyle = C.gold; rrect(g, x, y, 470, 92, 46); g.stroke();
+    g.fillStyle = C.parch; g.font = '38px Luckiest'; g.textBaseline = 'middle'; g.fillText('LIES BUSTED', x + 34, y + 50);
+    for (let i = 0; i < total; i++) {
+      const cx = x + 300 + i * 40, cy = y + 46;
+      const on = i < n - 1 || (i === n - 1 && u > (it.tick ?? 0.6));
+      const pop = i === n - 1 ? outBack((u - (it.tick ?? 0.6)) / 0.25) : 1;
+      g.beginPath(); g.arc(cx, cy, 15, 0, 7); g.fillStyle = on ? C.green : 'rgba(243,227,189,0.25)'; g.fill();
+      if (on) {
+        g.save(); g.translate(cx, cy); g.scale(pop, pop);
+        g.strokeStyle = '#fff'; g.lineWidth = 5; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(-7, 0); g.lineTo(-2, 6); g.lineTo(8, -6); g.stroke(); g.restore();
+      }
+    }
+    g.restore();
+  },
+  // scripture card with the words lighting up as they are spoken: words = [[word, start, end], ...] relative to it.t
+  verse(g, u, it) {
+    const dur = it.dur ?? 6, a = env(u, dur, 0.35, 0.35);
+    if (a <= 0) return;
+    const yOff = (1 - outCubic(u / 0.45)) * 90 + (1 - clamp((dur - u) / 0.35, 0, 1)) * 40;
+    const big = it.big;
+    g.save(); g.globalAlpha = a;
+    g.font = `italic 500 ${big ? 60 : 50}px Lora`;
+    const maxW = big ? 1400 : 1320;
+    const lines = wrap(g, it.text, maxW);
+    const lh = big ? 82 : 68;
+    const bw = Math.min(maxW, Math.max(...lines.map(l => g.measureText(l.join(' ')).width))) + 140;
+    const bh = lines.length * lh + 120;
+    const bx = (W - bw) / 2, by = (it.y ?? (big ? 0.5 : 0.78)) * H - bh / 2 + yOff;
+    // card
+    g.shadowColor = 'rgba(0,0,0,0.4)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+    const pg = g.createLinearGradient(0, by, 0, by + bh); pg.addColorStop(0, '#f8ecce'); pg.addColorStop(1, '#ecd8a8');
+    g.fillStyle = pg; rrect(g, bx, by, bw, bh, 26); g.fill();
+    g.shadowColor = 'transparent';
+    g.strokeStyle = C.gold; g.lineWidth = 6; rrect(g, bx + 10, by + 10, bw - 20, bh - 20, 20); g.stroke();
+    // scarlet thread along the bottom
+    g.strokeStyle = C.scarlet; g.lineWidth = 4; g.beginPath();
+    for (let x = bx + 40; x <= bx + bw - 40; x += 8) g.lineTo(x, by + bh - 30 + Math.sin(x * 0.03) * 3);
+    g.stroke();
+    // reference tab
+    g.font = '700 34px Fredoka';
+    const rw = g.measureText(it.ref).width + 60;
+    g.fillStyle = C.night; rrect(g, bx + bw / 2 - rw / 2, by - 26, rw, 56, 28); g.fill();
+    g.fillStyle = C.lgold; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(it.ref, bx + bw / 2, by + 2);
+    // words
+    g.font = `italic 500 ${big ? 60 : 50}px Lora`;
+    g.textAlign = 'left';
+    const toks = lines.flat();
+    const times = it.words ? mapTimes(toks, it.words) : null;
+    let k = 0;
+    lines.forEach((ln, li) => {
+      const lw = g.measureText(ln.join(' ')).width;
+      let x = W / 2 - lw / 2;
+      const y = by + 72 + li * lh;
+      for (const w of ln) {
+        const ww = g.measureText(w + ' ').width;
+        let col = C.night, alpha = 1;
+        if (times) {
+          const [t0, t1] = times[k];
+          if (u < t0) alpha = 0.42; else if (u < t1 + 0.15) { col = C.scarlet; }
+        }
+        g.globalAlpha = a * alpha; g.fillStyle = col; g.fillText(w, x, y);
+        if (times && u >= times[k][0] && u < times[k][1] + 0.15) { g.fillRect(x, y + 30, g.measureText(w).width, 4); }
+        x += ww; k++;
+      }
+    });
+    g.restore();
+  },
+  fact(g, u, it) {
+    const dur = it.dur ?? 5, a = env(u, dur, 0.3, 0.3);
+    if (a <= 0) return;
+    const x = W - 770 + (1 - outBack(u / 0.45)) * 820, y = it.y ?? 150;
+    g.save(); g.globalAlpha = a;
+    g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 24; g.shadowOffsetY = 8;
+    g.fillStyle = C.night; rrect(g, x, y, 700, 300, 30); g.fill(); g.shadowColor = 'transparent';
+    g.strokeStyle = C.sky; g.lineWidth = 5; rrect(g, x + 8, y + 8, 684, 284, 24); g.stroke();
+    g.fillStyle = C.sky; g.font = '700 34px Fredoka'; g.textBaseline = 'middle'; g.fillText(it.title, x + 40, y + 52);
+    const v = it.value * outCubic((u - 0.3) / (it.count ?? 1.6));
+    const txt = (it.fmt ? it.fmt(v) : Math.round(v).toLocaleString('en-US'));
+    g.font = '800 104px Baloo'; g.lineWidth = 10; g.strokeStyle = '#0d0c20'; g.strokeText(txt, x + 40, y + 150);
+    g.fillStyle = C.lgold; g.fillText(txt, x + 40, y + 150);
+    const nw = g.measureText(txt).width;
+    if (it.unit) { g.font = '700 40px Fredoka'; g.fillStyle = C.parch; g.fillText(it.unit, x + 56 + nw, y + 160); }
+    if (it.sub) { g.font = '500 32px Fredoka'; g.fillStyle = C.parch; wrap(g, it.sub, 620).forEach((l, i) => g.fillText(l.join(' '), x + 40, y + 232 + i * 38)); }
+    g.restore();
+  },
+  tryit(g, u, it) {
+    const dur = it.dur ?? 4, a = env(u, dur, 0.25, 0.3);
+    if (a <= 0) return;
+    const s = outBack(u / 0.35);
+    g.save(); g.globalAlpha = a; g.translate(W * (it.x ?? 0.27), H * (it.y ?? 0.18)); g.rotate(-0.05); g.scale(s, s);
+    g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
+    g.fillStyle = C.lgold; rrect(g, -330, -70, 660, 140, 70); g.fill(); g.shadowColor = 'transparent';
+    g.strokeStyle = C.night; g.lineWidth = 8; rrect(g, -330, -70, 660, 140, 70); g.stroke();
+    g.fillStyle = C.night; g.font = '72px Luckiest'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TRY IT AT HOME!', 0, 8);
+    if (it.sub) { g.font = '600 38px Fredoka'; const sw = g.measureText(it.sub).width + 60; g.fillStyle = C.night; rrect(g, -sw / 2, 92, sw, 64, 32); g.fill(); g.fillStyle = '#fff'; g.fillText(it.sub, 0, 126); }
+    g.restore();
+  },
+  // quiz panel: q, options [a, b, c], answer index, ring = seconds counted down from `ringAt`, reveal at `reveal`
+  quiz(g, u, it) {
+    const dur = it.dur ?? 10, a = env(u, dur, 0.35, 0.4);
+    if (a <= 0) return;
+    const yOff = (1 - outBack(u / 0.5)) * 500;
+    g.save(); g.globalAlpha = a; g.translate(0, yOff);
+    // header
+    g.font = '64px Luckiest'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = C.scarlet; rrect(g, W / 2 - 330, 560, 660, 96, 48); g.fill();
+    g.fillStyle = '#fff'; g.fillText(it.title || 'SELAH STOP!', W / 2, 614);
+    g.shadowColor = 'rgba(0,0,0,0.4)'; g.shadowBlur = 30; g.shadowOffsetY = 10;
+    g.fillStyle = C.parch; rrect(g, 210, 660, W - 420, 380, 34); g.fill(); g.shadowColor = 'transparent';
+    g.strokeStyle = C.gold; g.lineWidth = 6; rrect(g, 222, 672, W - 444, 356, 26); g.stroke();
+    g.fillStyle = C.night; g.font = '600 50px Fredoka';
+    wrap(g, it.q, W - 640).forEach((l, i, arr) => g.fillText(l.join(' '), W / 2 - 60, 735 + i * 58 - (arr.length - 1) * 20));
+    const rv = it.reveal !== undefined && u >= it.reveal;
+    const n = it.options.length, ow = (W - 560 - (n - 1) * 30) / n;
+    it.options.forEach((o, i) => {
+      const x = 280 + i * (ow + 30), y = 840;
+      const right = i === it.answer;
+      const pop = rv && right ? 1 + 0.08 * Math.sin(clamp((u - it.reveal) / 0.3, 0, 1) * Math.PI) : 1;
+      g.save(); g.translate(x + ow / 2, y + 70); g.scale(pop, pop);
+      g.globalAlpha = a * (rv && !right ? 0.4 : 1);
+      g.fillStyle = rv && right ? C.green : C.night; rrect(g, -ow / 2, -62, ow, 124, 30); g.fill();
+      g.fillStyle = C.lgold; g.beginPath(); g.arc(-ow / 2 + 64, 0, 40, 0, 7); g.fill();
+      g.fillStyle = C.night; g.font = '54px Luckiest'; g.fillText('ABC'[i], -ow / 2 + 64, 4);
+      g.fillStyle = '#fff'; g.font = '600 40px Fredoka'; g.textAlign = 'left';
+      const ls = wrap(g, o, ow - 150);
+      ls.forEach((l, k) => g.fillText(l.join(' '), -ow / 2 + 122, 2 + (k - (ls.length - 1) / 2) * 44));
+      g.textAlign = 'center';
+      if (rv && right) { g.strokeStyle = '#fff'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(ow / 2 - 80, 0); g.lineTo(ow / 2 - 62, 18); g.lineTo(ow / 2 - 34, -20); g.stroke(); }
+      g.restore();
+    });
+    // countdown ring
+    if (it.ringAt !== undefined) {
+      const left = clamp((it.ring ?? 5) - (u - it.ringAt), 0, it.ring ?? 5);
+      if (u >= it.ringAt && !rv) {
+        const cx = W - 300, cy = 700;
+        g.fillStyle = C.night; g.beginPath(); g.arc(cx, cy, 78, 0, 7); g.fill();
+        g.strokeStyle = 'rgba(243,227,189,0.25)'; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, 60, 0, 7); g.stroke();
+        g.strokeStyle = left < 1.5 ? C.red : C.lgold; g.lineCap = 'round';
+        g.beginPath(); g.arc(cx, cy, 60, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left / (it.ring ?? 5)); g.stroke();
+        g.fillStyle = '#fff'; g.font = '800 72px Baloo'; g.fillText(String(Math.ceil(left - 1e-6) || 0), cx, cy + 6);
+      }
+    }
+    g.restore();
+  },
+  // name tag for the roll call: name, place, color
+  name(g, u, it) {
+    const dur = it.dur ?? 2.5, a = env(u, dur, 0.2, 0.3);
+    if (a <= 0) return;
+    const x = (it.x ?? 90) - (1 - outBack(u / 0.4)) * 700, y = it.y ?? 820;
+    g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(-0.03);
+    g.font = '86px Luckiest';
+    const nw = g.measureText(it.text).width;
+    g.font = '600 38px Fredoka';
+    const pw = it.place ? g.measureText(it.place).width : 0;
+    const w = Math.max(nw, pw) + 90;
+    g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 18; g.shadowOffsetY = 6;
+    g.fillStyle = it.color || C.scarlet; rrect(g, 0, 0, w, it.place ? 170 : 120, 24); g.fill(); g.shadowColor = 'transparent';
+    g.fillStyle = '#fff'; g.font = '86px Luckiest'; g.textBaseline = 'middle'; g.fillText(it.text, 45, 66);
+    if (it.place) {
+      g.fillStyle = C.night; rrect(g, 30, 118, pw + 30, 50, 25); g.fill();
+      g.fillStyle = C.parch; g.font = '600 38px Fredoka'; g.fillText(it.place, 45, 144);
+    }
+    g.restore();
+  },
+  // big centered title (location cards, segment titles)
+  title(g, u, it) {
+    const dur = it.dur ?? 3, a = env(u, dur, 0.3, 0.5);
+    if (a <= 0) return;
+    const s = lerp(0.85, 1, outBack(u / 0.5)) + u * 0.01;
+    g.save(); g.globalAlpha = a; g.translate(W / 2, H * (it.y ?? 0.42)); g.scale(s, s);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `${it.size ?? 130}px Luckiest`;
+    g.lineJoin = 'round'; g.lineWidth = 22; g.strokeStyle = C.night; g.strokeText(it.text, 0, 0);
+    const gr = g.createLinearGradient(0, -60, 0, 60); gr.addColorStop(0, '#FFE58A'); gr.addColorStop(1, C.gold);
+    g.fillStyle = gr; g.fillText(it.text, 0, 0);
+    if (it.sub) { g.font = '600 46px Fredoka'; g.lineWidth = 10; g.strokeText(it.sub, 0, 110); g.fillStyle = C.parch; g.fillText(it.sub, 0, 110); }
+    g.restore();
+  },
+  logo(g, u, it) {
+    const dur = it.dur ?? 4, a = env(u, dur, 0.2, 0.5);
+    if (a <= 0) return;
+    const s = outBack(u / 0.6);
+    g.save(); g.globalAlpha = a; g.translate(W / 2, H * (it.y ?? 0.45)); g.scale(s, s);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    // Alpha and Omega flanking the title
+    g.font = 'bold 150px Lora'; g.lineWidth = 16; g.strokeStyle = C.night;
+    for (const [ch, x] of [['Α', -660], ['Ω', 660]]) { g.strokeText(ch, x, 30); g.fillStyle = C.scarlet; g.fillText(ch, x, 30); }
+    g.font = '64px Luckiest'; g.lineWidth = 14; g.strokeText('THE', 0, -112); g.fillStyle = C.parch; g.fillText('THE', 0, -112);
+    g.font = '150px Luckiest'; g.lineWidth = 26; g.strokeText('ALPHA & OMEGA', 0, 0);
+    const gr = g.createLinearGradient(0, -70, 0, 70); gr.addColorStop(0, '#FFF0A8'); gr.addColorStop(0.5, C.lgold); gr.addColorStop(1, '#D89A2A');
+    g.fillStyle = gr; g.fillText('ALPHA & OMEGA', 0, 0);
+    g.font = '190px Luckiest'; g.lineWidth = 28; g.strokeText('MAP', 0, 160); g.fillStyle = gr; g.fillText('MAP', 0, 160);
+    // the scarlet thread draws itself underneath
+    const k = clamp((u - 0.4) / 1.0, 0, 1);
+    g.strokeStyle = C.scarlet; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath();
+    for (let x = -560; x <= -560 + 1120 * k; x += 10) g.lineTo(x, 262 + Math.sin(x * 0.012) * 14);
+    g.stroke();
+    // a sparkle sweeping across
+    const sx = lerp(-800, 800, clamp((u - 0.8) / 0.9, 0, 1));
+    if (u > 0.8 && u < 1.7) { const sg = g.createRadialGradient(sx, -20, 0, sx, -20, 120); sg.addColorStop(0, 'rgba(255,255,240,0.9)'); sg.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = sg; g.globalCompositeOperation = 'lighter'; g.fillRect(sx - 120, -140, 240, 240); }
+    g.restore();
+  },
+  // memory verse: huge card, words light up as sung/spoken
+  memory(g, u, it) { DRAW.verse(g, u, { ...it, big: true, y: it.y ?? 0.5 }); },
+  // full-screen end slate (the video's last 20 seconds)
+  endslate(g, u, it) {
+    const a = clamp(u / 0.6, 0, 1);
+    g.save(); g.globalAlpha = a;
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2a2560'); bg.addColorStop(1, C.night);
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const r = rng(7);
+    for (let i = 0; i < 120; i++) { const x = r() * W, y = r() * H, tw = 0.5 + 0.5 * Math.sin(u * 2 + i); g.fillStyle = `rgba(255,230,160,${0.15 + 0.35 * tw})`; g.beginPath(); g.arc(x, y, 1 + r() * 2.5, 0, 7); g.fill(); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.font = '84px Luckiest'; g.fillStyle = C.lgold; g.fillText(it.head || 'NEXT ON THE MAP', W / 2, 120);
+    g.font = '600 44px Fredoka'; g.fillStyle = C.parch; g.fillText(it.next || '', W / 2, 200);
+    // two end-screen video slots and a subscribe circle
+    for (const x of [W / 2 - 520, W / 2 + 120]) {
+      g.strokeStyle = C.gold; g.lineWidth = 6; rrect(g, x, 300, 400 * 1.0, 225, 18); g.stroke();
+      g.fillStyle = 'rgba(232,197,106,0.10)'; rrect(g, x, 300, 400, 225, 18); g.fill();
+    }
+    g.fillStyle = C.scarlet; g.beginPath(); g.arc(W / 2 - 100 + 50, 760, 110, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.font = '44px Luckiest'; g.fillText('SUBSCRIBE', W / 2 - 50, 765);
+    g.font = 'italic 500 46px Lora'; g.fillStyle = C.parch;
+    g.fillText(it.verse || '"In the beginning God created the heaven and the earth." Genesis 1:1', W / 2, 960);
+    g.restore();
+  },
+  // a quick color wash (e.g. the white of "Let there be light" on top of everything)
+  wash(g, u, it) {
+    const a = clamp(u / (it.in ?? 0.2), 0, 1) * clamp(((it.dur ?? 1) - u) / (it.out ?? 0.6), 0, 1) * (it.amt ?? 1);
+    if (a <= 0) return;
+    g.fillStyle = it.color || '#fff'; g.globalAlpha = a; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+  },
+};
+
+// spread spoken word times over the card's words (they can differ in count from the recording)
+function mapTimes(toks, words) {
+  if (words.length === toks.length) return words.map(w => [w[1], w[2]]);
+  const t0 = words[0][1], t1 = words[words.length - 1][2];
+  return toks.map((_, i) => [lerp(t0, t1, i / toks.length), lerp(t0, t1, (i + 1) / toks.length)]);
+}
+
+export class Gfx {
+  constructor() {
+    this.cv = document.createElement('canvas'); this.cv.width = W; this.cv.height = H;
+    this.g = this.cv.getContext('2d');
+  }
+  active(items, t) { return items.filter(it => t >= it.t && t < it.t + (it.dur ?? 3) + 0.05); }
+  draw(items, t) {
+    const g = this.g;
+    g.clearRect(0, 0, W, H);
+    for (const it of this.active(items, t)) { g.save(); DRAW[it.kind](g, t - it.t, it); g.restore(); }
+    return this.cv;
+  }
+}

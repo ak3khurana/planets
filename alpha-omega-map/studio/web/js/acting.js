@@ -48,6 +48,13 @@ export const POSES = {
   crouch: { spine: [25, 0, 0], chest: [10, 0, 0], head: [-25, 0, 0], 'thigh.L': [-95, 0, 6], 'thigh.R': [-95, 0, -6],
     'shin.L': [130, 0, 0], 'shin.R': [130, 0, 0], 'foot.L': [-30, 0, 0], 'foot.R': [-30, 0, 0],
     arms: A([0.02, 0.1, 0.12], [0.6, -0.3, -1], [0, -60, 0], 'shin.%'), rootYrel: -0.52 },
+  // one knee down (Mom at Grace's level), both knees down (at the chest), sitting on the floor hugging knees
+  kneel: { spine: [4, 0, 0], 'thigh.L': [-82, 0, 6], 'shin.L': [84, 0, 0], 'foot.L': [-4, 0, 0], 'thigh.R': [4, 0, -4], 'shin.R': [92, 0, 0],
+    'foot.R': [-30, 0, 0], armL: A([0.0, 0.16, 0.1], [0.6, -0.3, -1], [0, -60, 0], 'shin.%'), armR: A([0.05, -0.9, 0.12]), rootYrel: -0.46 },
+  kneelBoth: { spine: [10, 0, 0], chest: [4, 0, 0], 'thigh.L': [-6, 0, 5], 'thigh.R': [-6, 0, -5], 'shin.L': [96, 0, 0], 'shin.R': [96, 0, 0],
+    'foot.L': [-35, 0, 0], 'foot.R': [-35, 0, 0], arms: A([0.12, -0.75, 0.35], [0.5, -0.4, -1], [0, -50, 0]), rootYrel: -0.47 },
+  sitFloor: { spine: [14, 0, 0], chest: [8, 0, 0], head: [-6, 0, 0], 'thigh.L': [-55, 0, 8], 'thigh.R': [-55, 0, -8], 'shin.L': [125, 0, 0], 'shin.R': [125, 0, 0],
+    'foot.L': [-20, 0, 0], 'foot.R': [-20, 0, 0], arms: A([0.06, 0.12, 0.2], [0.6, -0.3, -1], [0, -70, 0], 'shin.%'), rootYrel: -0.88 },
   sit: { spine: [-6, 0, 0], 'thigh.L': [-88, 0, 4], 'thigh.R': [-88, 0, -4], 'shin.L': [88, 0, 0], 'shin.R': [88, 0, 0],
     arms: A([-0.02, 0.12, -0.2], [0.5, -0.3, -1], [0, -50, 0], 'shin.%') },
   sitLean: { spine: [10, 0, 0], chest: [6, 0, 0], 'thigh.L': [-88, 0, 4], 'thigh.R': [-88, 0, -4], 'shin.L': [88, 0, 0], 'shin.R': [88, 0, 0],
@@ -104,6 +111,9 @@ export const EXPR = {
   focused: { smile: 0.0, lidTop: 0.62, lidBot: 0.3, browUp: -0.3, browAngle: -0.3, sideMouth: 0.3 },
   calm: { smile: 0.35, lidTop: 0.68, lidBot: 0.3, browUp: 0.05, browAngle: 0.1 },
   gasp: { smile: 0.2, lidTop: 1.0, lidBot: 0.0, browUp: 1.0, browAngle: 0.2, open: 0.6, round: 0.7 },
+  prayer: { smile: 0.1, lidTop: 0.03, lidBot: 0.3, browUp: 0.15, browAngle: 0.35 },
+  angry: { smile: -0.5, lidTop: 0.7, lidBot: 0.35, browUp: -0.6, browAngle: -1.0, open: 0.1 },
+  whisper: { smile: 0.1, lidTop: 0.95, lidBot: 0.1, browUp: 0.6, browAngle: 0.25, round: 0.3 },
 };
 const FACE_KEYS = ['smile', 'lidTop', 'lidBot', 'browUp', 'browAngle', 'open', 'round', 'sideMouth', 'browL', 'browR', 'blush'];
 
@@ -343,6 +353,7 @@ export function perform(ch, perf, t) {
   ch.state.face.gazeYaw = 0; ch.state.face.gazePitch = 0;
   ch.applyPose();
   if (!ch.meta.quad) solveArms(ch, pose.ik);
+  if (ch.secondary) ch.secondary(t);   // creatures: tail / trunk sway (no-op without meta.sway)
   // head look-at, split across neck, head and eyes
   if (gaze) {
     ch.root.updateMatrixWorld(true);
@@ -384,7 +395,7 @@ export function solveArms(ch, ik) {
       tw += w;
     };
     for (const [spec, w] of L.base) acc(spec, w);
-    if (tw < 1) acc(DOWN, 1 - tw);
+    if (tw < 1) acc(ch.meta.armDown || DOWN, 1 - tw);   // meta.armDown: a creature's own resting arm (T-rex arms, folded wings)
     pos.divideScalar(tw); pole.divideScalar(tw); h[0] /= tw; h[1] /= tw; h[2] /= tw;
     const d = L.d;
     if (d[0] || d[1] || d[2]) pos.add(new THREE.Vector3(d[0] * sx * La, d[1] * La, d[2] * La).applyQuaternion(cq));

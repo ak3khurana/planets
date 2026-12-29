@@ -118,6 +118,51 @@ def synth(name, dur=None):
         n = int(0.9 * SR); t = np.arange(n) / SR
         f = 900 - 300 * t
         return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.9) * 0.3
+    if name == "dog_growl":
+        n = int(1.4 * SR); t = np.arange(n) / SR
+        f = 95 + 15 * np.sin(2 * np.pi * 3 * t)
+        buzz = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))
+        x = bp(buzz * 0.5 + noise(n) * 0.3, 120, 1400)
+        return x * np.minimum(1, t / 0.15) * np.minimum(1, (1.4 - t) / 0.3)
+    if name == "lie_buzz":
+        n = int(0.55 * SR); t = np.arange(n) / SR
+        x = sum(np.sign(np.sin(2 * np.pi * f * t)) for f in (110, 116.5)) * 0.4
+        return lp(x, 2500) * np.minimum(1, t / 0.01) * np.minimum(1, (0.55 - t) / 0.05)
+    if name == "drakon_breath":
+        n = int(2.6 * SR); t = np.arange(n) / SR
+        x = lp(noise(n), 500) * np.sin(np.pi * np.clip(t / 2.6, 0, 1)) ** 1.5
+        return x + lp(noise(n), 120) * np.sin(np.pi * t / 2.6) * 1.5
+    if name in ("door_open", "door_close", "creak"):
+        n = int((0.9 if name != "door_close" else 0.5) * SR); t = np.arange(n) / SR
+        x = np.zeros(n)
+        if name != "door_close":
+            f = 420 + 180 * np.sin(2 * np.pi * 1.3 * t)
+            x += bp(np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 + noise(n) * 0.5), 300, 2500) * 0.4 * np.sin(np.pi * t / t[-1])
+        if name != "creak":
+            s = 0 if name == "door_close" else int(0.7 * SR)
+            m = min(n - s, int(0.25 * SR))
+            x[s:s + m] += lp(noise(m), 300) * env(m, 0.001, 0.06) * 2.5
+        return x
+    if name == "book_close":
+        n = int(0.3 * SR)
+        return lp(noise(n), 900) * env(n, 0.0008, 0.03) * 2
+    if name == "heartbeat":
+        n = int(2.0 * SR); x = np.zeros(n); t = np.arange(int(0.18 * SR)) / SR
+        thump = np.sin(2 * np.pi * 55 * t) * np.exp(-t / 0.05)
+        for k in range(2):
+            for s in (0.0, 0.28):
+                i = int((k * 1.0 + s) * SR)
+                x[i:i + len(thump)] += thump * (1 if s == 0 else 0.7)
+        return lp(x, 200)
+    if name == "match_strike":
+        n = int(0.8 * SR); t = np.arange(n) / SR
+        return bp(noise(n), 1500, 9000) * np.exp(-t / 0.12) + bp(noise(n), 300, 2000) * np.minimum(1, t / 0.1) * np.exp(-t / 0.4) * 0.3
+    if name == "page_flip":
+        n = int(0.35 * SR); t = np.arange(n) / SR
+        return bp(noise(n), 1500, 8000) * np.sin(np.pi * t / 0.35) ** 2 * 0.8
+    if name.startswith("wind"):
+        n = int((dur or 10) * SR); t = np.arange(n) / SR
+        return bp(noise(n), 200, 1200) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.17 * t))
     n = int(0.3 * SR)
     return bp(noise(n), 300, 3000) * env(n, 0.001, 0.05)
 
@@ -169,6 +214,41 @@ def room_ir(seconds=0.45, bright=4000):
     return ir / np.sqrt((ir ** 2).sum())
 
 
+def pitch(x, semis):
+    """Resample to shift pitch (and length) by semis; formant shift is wanted for big villains."""
+    r = 2 ** (semis / 12)
+    idx = np.arange(0, len(x) - 1, r)
+    return np.stack([np.interp(idx, np.arange(len(x)), x[:, c]) for c in range(x.shape[1])], 1)
+
+
+_IR = {}
+
+
+def voice_fx(x, who):
+    if who == "drakon":
+        # big, low, close and a little gritty, in a dark hall
+        x = pitch(x, -3.5)
+        sub = sosfilt(butter(2, 160, "low", fs=SR, output="sos"), x, axis=0)
+        x = x + sub * 0.6
+        x = np.tanh(x * 2.2) / 2.2
+        ir = _IR.setdefault("hall", room_ir(1.8, 2500))
+        wet = np.stack([fftconvolve(x[:, c], ir) for c in range(2)], 1)
+        out = np.zeros((len(wet), 2)); out[:len(x)] += x
+        return out + wet * 0.28
+    if who == "narrator":
+        ir = _IR.setdefault("warm", room_ir(1.1, 5000))
+        wet = np.stack([fftconvolve(x[:, c], ir) for c in range(2)], 1)
+        out = np.zeros((len(wet), 2)); out[:len(x)] += x
+        return out + wet * 0.10
+    if who in ("doubt", "fear", "pride"):
+        x = np.tanh(x * 1.6) / 1.6
+        return x
+    if who == "selah":
+        low = sosfilt(butter(2, 300, "low", fs=SR, output="sos"), x, axis=0)
+        return x + low * 0.25
+    return x
+
+
 def put(bus, x, t, gain=1.0):
     s = int(round(t * SR))
     if s < 0:
@@ -189,6 +269,7 @@ def main(plan_path, out_path):
     for e in events:
         if e["type"] == "voice":
             x = load(os.path.join(VOICE, e["file"] + ".wav"), tempo=e.get("rate") or 1.0)
+            x = voice_fx(x, (e.get("who") or "").lower())
             put(dia, x, e["t"], e.get("gain", 1.0))
             s = int(e["t"] * SR)
             voice_env[max(0, s):min(n, s + len(x))] = 1

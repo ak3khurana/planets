@@ -19,7 +19,7 @@ export class Scene {
     this.bounds = bounds || null;
     this.tracks = {};
     for (const [n, c] of Object.entries(chars)) this.tracks[n] = new Track(n, { quad: !!c.meta.quad, kid: c.meta.height < 1.4 });
-    this.cams = []; this.audio = []; this.chan = {}; this.props = {}; this.hooks = [];
+    this.cams = []; this.audio = []; this.chan = {}; this.props = {}; this.hooks = []; this.post = []; this.gfxItems = [];
     this.cursor = 0; this.dur = 0; this.lastCut = -9;
   }
 
@@ -126,6 +126,10 @@ export class Scene {
   put(name, pos, rot = [0, 0, 0], o = {}) { this.props[name].keys.push({ t: this.T(o), pos, rot, dur: o.dur ?? 0, arc: o.arc || 0, hide: o.hide }); this.props[name].keys.sort((a, b) => a.t - b.t); return this; }
   // per-frame custom behaviour (must be a pure function of t)
   every(fn) { this.hooks.push(fn); return this; }
+  // like every(), but runs after the set has updated its own lights (to override them)
+  after(fn) { this.post.push(fn); return this; }
+  // on-screen graphics (see gfx.js): S.gfx('lie', {t, dur, ...})
+  gfx(kind, o = {}) { this.gfxItems.push({ kind, ...o, t: this.T(o) }); return this; }
   end(extra = 0) { this.dur = Math.max(this.dur, this.cursor + extra); return this.dur; }
 
   // ---------------------------------------------------------------- evaluation
@@ -198,6 +202,7 @@ export class Scene {
     for (const fn of this.hooks) fn(t, this);
     if (this.set && this.set.update) this.set.update(t);
     this.camera(t);
+    for (const fn of this.post) fn(t, this);
     const g = this.stage.grade.uniforms;
     g.seed.value = (t * 24) % 97;
     g.fade.value = this.val('fade', t, 0);
