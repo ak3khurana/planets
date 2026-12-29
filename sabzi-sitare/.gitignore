@@ -1,0 +1,6 @@
+# regenerable intermediates
+cache/
+build/
+engine/node_modules/
+engine/__pycache__/
+*.pyc

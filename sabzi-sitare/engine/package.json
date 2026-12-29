@@ -1,0 +1,10 @@
+{
+  "name": "sabzi-sitare-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frame renderer for the Sabzi Sitare Hindi kids' series (Skia canvas -> ffmpeg).",
+  "main": "render/main.js",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
