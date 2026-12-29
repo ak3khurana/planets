@@ -7,7 +7,6 @@
 | `fin_<part>.mp4` | Masters, one per part, all at 1080p24. They join in the order given in `order.txt`. `final.py` rebuilds both copies below from them. |
 | `S01E01_Let_There_Be_Light_1080p.mp4` | Upload copy. 1080p24, crf 21, 12 Mb/s cap. |
 | `S01E01_Let_There_Be_Light_720p_review.mp4` | Review copy for phones and sharing. 720p, 3 Mb/s cap. |
-
 | `S01E01_Let_There_Be_Light.en.srt` | Closed captions, English (in this folder). Upload them to YouTube as **English** subtitles. |
 | `S01E01_Thumbnail_A_No_Sun.jpg` | Thumbnail, concept A from the brand kit (in this folder). |
 
@@ -80,6 +79,29 @@ Mark the video **Made for Kids**. That turns off YouTube's end screens, cards an
 | Every part's length matches its timeline | Yes, all 16 parts, to the frame. |
 | Captions | 352 cues: speaker names when the speaker changes, at most two rows of 42 characters, `[Truth growls]` for every lie detected, and the song lyrics. |
 | Thumbnail | It passes the 160-pixel test, it shows a true moment (Act Two, 1:09), and the brand corner sits bottom-left with the bottom-right left clear. |
+| Single-frame glitches (a scan of every frame for luma spikes) | Three found and repaired in `final.py`. The cold open had a hand flash at frame 639 and a black two-thirds at 1016. Act Three's first frame was unfaded. |
+| Shot by shot (387 shots on 13 contact sheets) | Ten shots were broken, and each was fixed in the scene code and re-rendered. See the list below. |
+| Faces match the moment | One bug fixed. Act Three asked five times for a "scared" face that did not exist, so Grace wore a mild smile through her most frightening moments. Now she looks scared. Act Three re-rendered. |
+| On-screen text fits | The BUSTED stamp clipped its long lie lines. It now wraps at the colon (Light Lab and Act Three). |
+
+**The ten shots fixed in the shot-by-shot check**
+
+The scene's cameras are placed automatically from where people stand when each shot begins. These ten broke because someone moved into the shot afterwards, or a creature stood between the camera and its subject.
+
+| Where | What was wrong | Now |
+|---|---|---|
+| 2:19 Act One | Mom walked through Grace's close-up camera | An overhead of the prayer circle as Mom crosses |
+| 4:15 and 4:25 Act One | Eternity's back filled two Map shots | The cameras swing 36° around the Map |
+| 5:21 Act One | The camera sat inside Blessing's head | A placed camera |
+| 5:25 Act One | "OPEN THE MAP!" was blocked | An overhead pushing down onto the Map |
+| 14:05 Act Three | Eternity looks at the door, and the frame was only Drakon's legs | Over his shoulder: Drakon and the raptors stand between him and the glowing door |
+| 14:07 Act Three | Pride's arm crossed Grace's face | Eternity's point of view, looking down at his scared little sister with Truth pressed to her |
+| 14:38 Act Three | Drakon's "God" close-up showed only the underside of his snout | Low and in front, his gold eyes looking down at Grace, and at us |
+| 15:54 Act Four | The camera for Grace's line sat inside Blessing in the heap | From Mom's side of the heap |
+| 16:15 Act Four | A dark band from the bench shelf crossed Blessing's close-up | A camera placed beside the lamp |
+| 18:33 Act Four | Dad's "Light. 1958." was all hair and ceiling | The map's view from inside the chest, up into his awed face |
+
+Judged fine and kept: the lamp flickers at 0:48, the page flurry at 5:31, the wipe at 1:20, the white flash at the Lab door (9:23), the colour burst when the lamp lights (16:30), and the eye in the hedge at the end of the tag.
 
 ## The Waymarker cards (new in this cut)
 
