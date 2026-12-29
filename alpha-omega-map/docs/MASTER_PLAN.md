@@ -233,10 +233,10 @@ All named characters stay: Dad, Mom, Eternity, Blessing, Grace, Truth and Selah 
   - The same God who said "Let there be light" can shine in our hearts (2 Corinthians 4:6).
 - A short, simple prayer that any child can pray with a parent. "For whosoever shall call upon the name of the Lord shall be saved" (Romans 10:13).
 
-**Memory Verse Song (15:45–16:30).** Genesis 1:3:
-> *And God said* (clap clap) *"Let there be light!"* (clap clap) *And there was light!* (clap clap) *Genesis one, three!*
+**Memory Verse Song (15:45–16:30).** Genesis 1:1, the first verse of the Bible, as the Season 1 guide planned:
+> *In the beginning* (clap clap) *God created* (clap clap) *the heaven* (whoosh!) *and the earth!* (stomp stomp) *Genesis one, one!*
 
-The song is led by Eb the elephant, with a trumpet finale.
+The song is led by Eb the elephant, with a trumpet finale. (The full production script, with the final version of every beat, is in `production/S01E01/`.)
 
 **Tag (16:30–17:00).**
 - Morning. The power hums back on. Grace throws open the curtains: "Good morning, Day!" The garden glows with sunlight, and plants drink in the light to make their food.
@@ -299,6 +299,8 @@ The composer's brief:
 ---
 
 ## 9. The decision: production path
+
+**Decided (December 2026): Path 1.** The studio-ready package is in `production/`.
 
 | Path | Who makes the final pictures and voices | What I deliver | Honest result |
 |---|---|---|---|

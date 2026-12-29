@@ -28,7 +28,7 @@
 ### Episode 1 · Let There Be Light
 **Waypoint 1 · Genesis 1:1–5** · **Ark Crew / guests:** Selah (debut); the raptors Doubt, Fear and Pride (debut); Kami (in the Lab); Echo (both Selah Stops); Eb (memory verse); the full **Ark Crew Around the World** roll call (Pemba, Olive, Zeke, Mei, Joey, Soar, Dusty and Echo) · **Fruit that ripens:** **Peace (Pear)**, first ripening. Grace trusted God instead of being afraid.
 
-> **Pilot canon.** This entry summarizes the produced pilot script, `episodes/s01e01/SCRIPT.md`. Where they differ, the script governs.
+> **Superseded for production.** Episode 1 is now the 17-minute shooting script in `production/S01E01/S01E01_Let_There_Be_Light.fountain`. Where this entry differs, that script governs. The differences and the reasons are listed in `production/README.md`.
 
 **Logline.** The night before the science fair, a storm knocks out the power and the Sunrise Lamp Eternity built for Grace won't light. Three kids find a glowing golden Map in Grandpa's cedar chest, and a small shining lamb leads them into the first moments of creation, where God speaks light into the dark.
 
