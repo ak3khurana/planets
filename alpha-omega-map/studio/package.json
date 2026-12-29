@@ -1,0 +1,8 @@
+{
+  "name": "alpha-omega-studio",
+  "private": true,
+  "description": "Renders The Alpha & Omega Map episodes with three.js in headless Chromium.",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

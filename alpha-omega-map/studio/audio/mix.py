@@ -1,0 +1,247 @@
+"""Mix a scene's audio plan (exported by the timeline) into a 48 kHz stereo WAV.
+
+python3 mix.py <plan.json> <out.wav>
+
+Buses: dialogue (with a little room reverb), music (ducked under dialogue), effects and ambience.
+The master is loudness-matched to about -16 LUFS-ish (RMS of the dialogue) and peak-limited at -1 dBFS.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import numpy as np
+import soundfile as sf
+from scipy.signal import butter, sosfilt, fftconvolve
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STUDIO = os.path.dirname(HERE)
+SR = 48000
+VOICE = os.path.join(STUDIO, "cache", "voice")
+SFX = os.path.join(HERE, "sfx")
+MUSIC = os.path.join(HERE, "music")
+
+
+def load(path, rate=1.0, tempo=1.0):
+    """Load as float stereo at 48 kHz. rate changes speed and pitch; tempo changes speed only."""
+    if rate != 1.0 or tempo != 1.0 or not path.endswith(".wav"):
+        fd, tmp = tempfile.mkstemp(suffix=".wav")
+        os.close(fd)
+        af = []
+        if rate != 1.0:
+            af.append(f"asetrate={int(SR * rate)},aresample={SR}")
+        if tempo != 1.0:
+            t = tempo
+            while t > 2.0:
+                af.append("atempo=2.0"); t /= 2.0
+            af.append(f"atempo={t:.4f}")
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ar", str(SR)] + (["-af", ",".join(af)] if af else []) + [tmp]
+        subprocess.run(cmd, check=True)
+        x, sr = sf.read(tmp, always_2d=True)
+        os.remove(tmp)
+    else:
+        x, sr = sf.read(path, always_2d=True)
+        if sr != SR:
+            return load(path + "", rate, tempo) if False else _resample(x, sr)
+    if x.shape[1] == 1:
+        x = np.repeat(x, 2, axis=1)
+    return x[:, :2].astype(np.float64)
+
+
+def _resample(x, sr):
+    from scipy.signal import resample_poly
+    from math import gcd
+    g = gcd(SR, sr)
+    return resample_poly(x, SR // g, sr // g, axis=0)
+
+
+# ---------------------------------------------------------------- synthesized stand-ins (used only if a file is missing)
+def synth(name, dur=None):
+    rng = np.random.default_rng(abs(hash(name)) % 2 ** 32)
+    def env(n, a, d):
+        t = np.arange(n) / SR
+        return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / d)
+    def noise(n):
+        return rng.standard_normal(n)
+    def bp(x, lo, hi):
+        return sosfilt(butter(2, [lo, hi], "band", fs=SR, output="sos"), x)
+    def lp(x, f):
+        return sosfilt(butter(2, f, "low", fs=SR, output="sos"), x)
+    if name.startswith("rain"):
+        n = int((dur or 20) * SR)
+        x = bp(noise(n), 800, 9000) * 0.15
+        drops = rng.integers(0, n - 2000, int(n / SR * 60))
+        for d in drops:
+            x[d:d + 600] += bp(noise(600), 2000, 6000) * env(600, 0.0005, 0.004) * rng.uniform(0.1, 0.4)
+        return x
+    if name.startswith("thunder"):
+        n = int(5 * SR)
+        x = lp(noise(n), 220 if "far" in name else 600) * env(n, 0.005 if "crack" in name else 0.3, 1.4)
+        if "crack" in name:
+            x[:int(0.25 * SR)] += bp(noise(int(0.25 * SR)), 1500, 8000) * env(int(0.25 * SR), 0.001, 0.05) * 2
+        return x
+    if name == "spark_pop":
+        n = int(0.6 * SR)
+        x = bp(noise(n), 1500, 12000) * env(n, 0.0005, 0.03) * 2
+        x[:int(0.08 * SR)] += lp(noise(int(0.08 * SR)), 300) * 3
+        return x
+    if name == "electric_hum":
+        n = int(2.5 * SR); t = np.arange(n) / SR
+        x = sum(np.sin(2 * np.pi * 60 * k * t) / k for k in range(1, 12)) * 0.3
+        x *= (1 + 0.5 * np.sign(np.sin(2 * np.pi * 7 * t))) * np.minimum(1, t / 0.2) * np.minimum(1, (2.5 - t) / 0.3)
+        return x
+    if name == "click_switch":
+        n = int(0.08 * SR)
+        return bp(noise(n), 2000, 8000) * env(n, 0.0002, 0.006) * 2
+    if name == "whoosh":
+        n = int(0.6 * SR); t = np.arange(n) / SR
+        return bp(noise(n), 500, 4000) * np.sin(np.pi * t / 0.6) ** 2
+    if name == "sizzle":
+        n = int(1.2 * SR); t = np.arange(n) / SR
+        return bp(noise(n), 3000, 12000) * np.minimum(1, t / 0.05) * np.exp(-t / 0.6) * 0.8
+    if name == "drumroll":
+        n = int(2.2 * SR); x = np.zeros(n)
+        for i, s in enumerate(range(0, n - 3000, int(SR / 16))):
+            x[s:s + 3000] += bp(noise(3000), 150, 5000) * env(3000, 0.0005, 0.02) * (0.5 + 0.5 * i / 35)
+        return x
+    if name == "chime":
+        n = int(2.5 * SR); t = np.arange(n) / SR
+        return sum(np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, d in [(1568, 1.2), (2349, 0.8), (3136, 0.5)]) * 0.3
+    if name.startswith("dog_bark"):
+        n = int(0.35 * SR); t = np.arange(n) / SR
+        f0 = 520 if name == "dog_bark" else 600
+        f = f0 * (1 + 0.3 * np.exp(-t / 0.05))
+        ph = 2 * np.cumsum(np.pi * f / SR)
+        x = np.sign(np.sin(ph)) * 0.3 + bp(noise(n), 800, 3000) * 0.4
+        return bp(x, 400, 3500) * env(n, 0.005, 0.08)
+    if name == "dog_whine":
+        n = int(0.9 * SR); t = np.arange(n) / SR
+        f = 900 - 300 * t
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.9) * 0.3
+    n = int(0.3 * SR)
+    return bp(noise(n), 300, 3000) * env(n, 0.001, 0.05)
+
+
+def sfx(name, dur=None, rate=1.0):
+    path = os.path.join(SFX, name + ".wav")
+    if os.path.exists(path):
+        x = load(path, rate=rate or 1.0)
+    else:
+        x = synth(name, dur)
+        x = np.repeat(x[:, None], 2, axis=1)
+        if rate and rate != 1.0:
+            idx = np.arange(0, len(x) - 1, rate)
+            x = np.stack([np.interp(idx, np.arange(len(x)), x[:, c]) for c in range(2)], 1)
+        x = x / (np.abs(x).max() or 1) * 0.7
+    if dur and len(x) < dur * SR:  # loop with crossfades
+        n, xf = int(dur * SR), int(0.5 * SR)
+        out = np.zeros((n, 2)); pos = 0
+        ramp = np.linspace(0, 1, xf)[:, None]
+        while pos < n:
+            seg = x.copy()
+            if pos > 0:
+                seg[:xf] *= ramp
+            if len(seg) > xf:
+                seg[-xf:] *= ramp[::-1]
+            m = min(len(seg), n - pos)
+            out[pos:pos + m] += seg[:m]
+            pos += len(seg) - xf
+        x = out
+    elif dur:
+        x = x[:int(dur * SR)].copy()
+        f = int(0.3 * SR)
+        x[-f:] *= np.linspace(1, 0, f)[:, None]
+    return x
+
+
+def room_ir(seconds=0.45, bright=4000):
+    rng = np.random.default_rng(7)
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    ir = rng.standard_normal(n) * np.exp(-t / (seconds / 5))
+    ir = sosfilt(butter(2, bright, "low", fs=SR, output="sos"), ir)
+    ir[:int(0.012 * SR)] = 0
+    return ir / np.sqrt((ir ** 2).sum())
+
+
+def put(bus, x, t, gain=1.0):
+    s = int(round(t * SR))
+    if s < 0:
+        x = x[-s:]; s = 0
+    e = min(len(bus), s + len(x))
+    if e > s:
+        bus[s:e] += x[:e - s] * gain
+
+
+def main(plan_path, out_path):
+    plan = json.load(open(plan_path))
+    dur = plan["dur"]
+    n = int((dur + 0.5) * SR)
+    dia, mus, fx = np.zeros((n, 2)), np.zeros((n, 2)), np.zeros((n, 2))
+    voice_env = np.zeros(n)
+    events = sorted(plan["events"], key=lambda e: e["t"])
+    music_ev = [e for e in events if e["type"] == "music"]
+    for e in events:
+        if e["type"] == "voice":
+            x = load(os.path.join(VOICE, e["file"] + ".wav"), tempo=e.get("rate") or 1.0)
+            put(dia, x, e["t"], e.get("gain", 1.0))
+            s = int(e["t"] * SR)
+            voice_env[max(0, s):min(n, s + len(x))] = 1
+        elif e["type"] == "sfx":
+            x = sfx(e["name"], e.get("dur"), e.get("rate") or 1.0)
+            put(fx, x, e["t"], e.get("gain", 1.0))
+    # music: each cue plays until it ends, the next cue starts (0.4 s crossfade) or a stop event fades it
+    for i, e in enumerate(music_ev):
+        if e["file"] == "stop":
+            continue
+        name = e["file"]
+        path = os.path.join(MUSIC, name[4:] + ".wav") if name.startswith("cue:") else os.path.join(STUDIO, name)
+        x = load(path)[int(e.get("offset", 0) * SR):]
+        nxt = music_ev[i + 1] if i + 1 < len(music_ev) else None
+        end = len(x)
+        if e.get("dur"):
+            end = min(end, int(e["dur"] * SR))
+        if nxt:
+            fo = nxt.get("fadeOut", 0.4) if nxt["file"] == "stop" else 0.4
+            end = min(end, int((nxt["t"] - e["t"] + fo) * SR))
+            x = x[:end].copy()
+            f = min(int(fo * SR), len(x))
+            if f > 0:
+                x[-f:] *= np.linspace(1, 0, f)[:, None]
+        fi = int(e.get("fadeIn", 0.05) * SR)
+        if fi > 0:
+            x[:fi] *= np.linspace(0, 1, min(fi, len(x)))[:, None][:len(x[:fi])]
+        put(mus, x, e["t"], e.get("gain", 0.5))
+    # dialogue: high-pass, light compression, room
+    sos = butter(2, 90, "high", fs=SR, output="sos")
+    dia = sosfilt(sos, dia, axis=0)
+    rms = np.sqrt(np.convolve((dia[:, 0] ** 2), np.ones(2400) / 2400, mode="same")) + 1e-6
+    thr = 0.12
+    comp = np.where(rms > thr, (thr / rms) ** 0.35, 1.0)
+    dia *= comp[:, None]
+    ir = room_ir()
+    wet = np.stack([fftconvolve(dia[:, c], ir)[:n] for c in range(2)], 1)
+    dia = dia + wet * 0.12
+    # duck music under dialogue (smooth 150 ms attack / 500 ms release)
+    k = np.ones(int(0.3 * SR)) / int(0.3 * SR)
+    duck = np.clip(np.convolve(voice_env, k, mode="same") * 1.5, 0, 1)
+    mus *= (1 - 0.55 * duck)[:, None]
+    mix = dia * 1.0 + mus * 0.9 + fx * 0.8
+    # loudness: put dialogue RMS near -20 dBFS, then limit peaks at -1 dBFS
+    voiced = voice_env > 0
+    ref = np.sqrt((dia[voiced] ** 2).mean()) if voiced.any() else np.sqrt((mix ** 2).mean())
+    mix *= 0.1 / max(ref, 1e-6)
+    peak = np.abs(mix).max(axis=1)
+    lim = 0.89
+    g = np.minimum(1, lim / np.maximum(peak, 1e-9))
+    w = int(0.005 * SR)
+    g = -np.convolve(-g, np.ones(w) / w, mode="same")  # smooth the gain
+    g = np.minimum.reduce([np.roll(g, s) for s in range(-w, w + 1, w // 4)])
+    mix *= g[:, None]
+    mix = np.clip(mix, -0.98, 0.98)
+    sf.write(out_path, mix[:int(dur * SR)].astype(np.float32), SR, subtype="PCM_16")
+    print(f"mixed {out_path}: {dur:.1f} s, peak {np.abs(mix).max():.2f}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

@@ -1,0 +1,193 @@
+"""Underscore cues for S01E01, written as MIDI and rendered with FluidSynth (FluidR3 General MIDI soundfont).
+
+Each cue is a list of parts: (program, channel, notes) with notes as (beat, length_in_beats, midi_pitch, velocity).
+Run: python3 music.py  ->  audio/music/<cue>.wav (48 kHz stereo)
+"""
+import os
+import subprocess
+import mido
+import numpy as np
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "music")
+SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
+
+N = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
+N.update({"Db": 1, "Eb": 3, "Gb": 6, "Ab": 8, "Bb": 10})
+
+
+def p(name):
+    """'C4' -> 60"""
+    name = name.strip()
+    k = 2 if len(name) > 2 and name[1] in "#b" else 1
+    return 12 * (int(name[k:]) + 1) + N[name[:k]]
+
+
+def seq(text, start=0.0, vel=80, stacc=1.0):
+    """'C5:1 D5:.5 r:.5 E5:2' -> notes; r is a rest; chords as C4+E4+G4:2"""
+    out, t = [], start
+    for tok in text.split():
+        name, d = tok.split(":")
+        d = float(d)
+        if name != "r":
+            for nm in name.split("+"):
+                out.append((t, d * stacc, p(nm), vel))
+        t += d
+    return out
+
+
+def write_mid(path, bpm, parts, beats):
+    mid = mido.MidiFile(ticks_per_beat=480)
+    tempo = mido.bpm2tempo(bpm)
+    meta = mido.MidiTrack()
+    meta.append(mido.MetaMessage("set_tempo", tempo=tempo, time=0))
+    meta.append(mido.MetaMessage("end_of_track", time=int(beats * 480)))
+    mid.tracks.append(meta)
+    for prog, ch, notes, *rest in parts:
+        opts = rest[0] if rest else {}
+        tr = mido.MidiTrack()
+        ev = []
+        if ch != 9:
+            ev.append((0, mido.Message("program_change", program=prog, channel=ch)))
+        ev.append((0, mido.Message("control_change", control=7, value=opts.get("vol", 100), channel=ch)))
+        ev.append((0, mido.Message("control_change", control=10, value=opts.get("pan", 64), channel=ch)))
+        ev.append((0, mido.Message("control_change", control=91, value=opts.get("rev", 60), channel=ch)))
+        for (b, d, n, v) in notes:
+            ev.append((int(b * 480), mido.Message("note_on", note=n, velocity=int(v), channel=ch)))
+            ev.append((int((b + d) * 480) - 1, mido.Message("note_off", note=n, velocity=0, channel=ch)))
+        for cc in opts.get("cc", []):  # (beat, control, value)
+            ev.append((int(cc[0] * 480), mido.Message("control_change", control=cc[1], value=int(cc[2]), channel=ch)))
+        ev.sort(key=lambda e: (e[0], 0 if e[1].type == "note_off" else 1))
+        last = 0
+        for t, m in ev:
+            tr.append(m.copy(time=max(0, t - last)))
+            last = max(last, t)
+        mid.tracks.append(tr)
+    mid.save(path)
+
+
+def render(name, bpm, parts, beats, tail=2.0, gain=1.0):
+    os.makedirs(OUT, exist_ok=True)
+    mpath = os.path.join(OUT, name + ".mid")
+    wpath = os.path.join(OUT, name + ".wav")
+    write_mid(mpath, bpm, parts, beats)
+    subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.6", "-r", "48000", "-F", wpath + ".tmp.wav", SF2, mpath], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    x, sr = sf.read(wpath + ".tmp.wav")
+    os.remove(wpath + ".tmp.wav")
+    n = int((beats * 60 / bpm + tail) * sr)
+    x = x[:n]
+    fade = int(0.4 * sr)
+    x[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    peak = np.abs(x).max() or 1
+    x = x / peak * 0.7 * gain
+    sf.write(wpath, x.astype(np.float32), sr, subtype="PCM_16")
+    print(f"{name}: {len(x) / sr:.1f} s")
+
+
+# General MIDI programs
+PIZZ, STRINGS, TREM, HARP, TIMP, CELESTA, GLOCK, VIBES, CLAR, BASSOON, FLUTE, OBOE = 45, 48, 44, 46, 47, 8, 9, 11, 71, 70, 73, 68
+TRUMPET, BRASS, HORN, ACBASS, CHOIR, PIANO, MARIMBA, CELLO = 56, 61, 60, 32, 52, 0, 12, 42
+
+
+def workshop():
+    # C major, playful tinkering: pizzicato bass and off-beat chords, staccato clarinet tune, woodblocks
+    bpm = 116
+    prog = ["C", "F", "G", "C", "A", "F", "G", "C"]
+    bass, stabs = [], []
+    chords = {"C": ("C3", "G2", "E4+G4+C5"), "F": ("F2", "C3", "F4+A4+C5"), "G": ("G2", "D3", "D4+G4+B4"), "A": ("A2", "E3", "E4+A4+C5")}
+    for i, c in enumerate(prog):
+        r, f, ch = chords[c]
+        bass += seq(f"{r}:1 {f}:1 {r}:1 {f}:1", start=i * 4, vel=88, stacc=0.6)
+        stabs += seq(f"r:.5 {ch}:.5 r:.5 {ch}:.5 r:.5 {ch}:.5 r:.5 {ch}:.5", start=i * 4, vel=62, stacc=0.5)
+    mel = seq("E5:.5 G5:.5 E5:.5 C5:.5 D5:1 r:1 "
+              "F5:.5 A5:.5 F5:.5 C5:.5 E5:1 r:1 "
+              "D5:.5 E5:.5 F5:.5 G5:.5 A5:.5 G5:.5 F5:.5 D5:.5 "
+              "E5:.5 C5:.5 G4:1 C5:1 r:1 "
+              "A4:.5 C5:.5 E5:.5 A5:.5 G5:1 r:1 "
+              "F5:.5 E5:.5 D5:.5 C5:.5 A4:1 r:1 "
+              "B4:.5 D5:.5 G5:.5 F5:.5 E5:.5 D5:.5 B4:.5 G4:.5 "
+              "C5:1 G4:.5 E4:.5 C4:1 r:1", vel=84, stacc=0.55)
+    glock = seq("r:12 G6:.5 E6:.5 C6:1 r:18 C7:.5 G6:.5 E6:.5 C6:1.5", vel=60)
+    wood = []
+    for b in range(32):
+        wood.append((b + 0.5, 0.2, 76, 50 if b % 2 else 64))
+    return bpm, [(PIZZ, 0, bass, {"vol": 110}), (PIZZ, 1, stabs, {"vol": 90, "pan": 80}), (CLAR, 2, mel, {"vol": 95, "pan": 50}),
+                 (GLOCK, 3, glock, {"vol": 80}), (0, 9, wood, {"vol": 60})], 32
+
+
+def fanfare():
+    # brass "ta-da-da-DAAA", cymbal, then a bouncy game-show vamp
+    bpm = 120
+    t3 = 1 / 3
+    brass = seq(f"G4+C5+E5:{t3} G4+C5+E5:{t3} G4+C5+E5:{t3} C5+E5+G5+C6:2.5 r:.5", vel=110)
+    tpt = seq(f"G5:{t3} G5:{t3} G5:{t3} C6:2.5", vel=105)
+    perc = [(3 - 0.02, 2.5, 49, 110), (0, 0.2, 38, 90), (t3, 0.2, 38, 90), (2 * t3, 0.2, 38, 95), (1, 0.3, 36, 110)]
+    # vamp from beat 4: walking bass + vibes, two times through C-Am-Dm-G
+    vb, vv, dr = [], [], []
+    walk = ["C3 E3 G3 A3", "A2 C3 E3 G3", "D3 F3 A3 C4", "G2 B2 D3 F3"]
+    ch = ["E4+G4+B4", "C4+E4+G4", "F4+A4+C5", "F4+G4+B4"]
+    for rep in range(2):
+        for i in range(4):
+            b0 = 4 + rep * 16 + i * 4
+            vb += seq(" ".join(n + ":1" for n in walk[i].split()), start=b0, vel=82, stacc=0.85)
+            vv += seq(f"r:.5 {ch[i]}:1 r:.5 {ch[i]}:1 r:1", start=b0, vel=58)
+            for k in range(4):
+                dr.append((b0 + k, 0.2, 42, 52))
+                dr.append((b0 + k + 0.66, 0.2, 42, 38))
+                if k % 2 == 1:
+                    dr.append((b0 + k, 0.2, 38, 40))
+    return bpm, [(BRASS, 0, brass, {"vol": 115}), (TRUMPET, 1, tpt, {"vol": 100}), (0, 9, perc + dr, {"vol": 90}),
+                 (ACBASS, 2, vb, {"vol": 105}), (VIBES, 3, vv, {"vol": 85, "pan": 76})], 36
+
+
+def countdown():
+    # three timpani hits rising, string tremolo crescendo, then a held suspended chord
+    bpm = 94
+    timp = seq("G2:1 A2:1 B2:1.5", vel=105)
+    trem = [(0, 3.6, p("G3"), 70), (0, 3.6, p("D4"), 70), (0, 3.6, p("G4"), 70), (1, 2.6, p("A4"), 74), (2, 1.6, p("C5"), 80)]
+    cresc = [(0.25 * i, 11, 40 + i * 6) for i in range(14)]
+    return bpm, [(TIMP, 0, timp, {"vol": 120}), (TREM, 1, trem, {"vol": 100, "cc": cresc})], 3.6
+
+
+def wonder():
+    # the lamp blooms: harp sweep, celesta arpeggios, warm strings and soft choir in D major
+    bpm = 84
+    harp = [(i * 0.07, 1.5, p(n), 70 + i * 2) for i, n in enumerate("D3 F#3 A3 D4 F#4 A4 D5 F#5 A5 D6".split())]
+    prog = [("D", "D3+A3+D4+F#4"), ("G", "G2+D3+G3+B3"), ("Bm", "B2+F#3+B3+D4"), ("A", "A2+E3+A3+C#4"), ("D", "D3+A3+D4+F#4")]
+    arps = {"D": "D5 F#5 A5 D6", "G": "D5 G5 B5 D6", "Bm": "D5 F#5 B5 D6", "A": "C#5 E5 A5 C#6"}
+    strings, cel, choir = [], [], []
+    for i, (c, v) in enumerate(prog):
+        b0 = 1 + i * 4
+        strings += seq(f"{v}:4", start=b0, vel=70 + 4 * i)
+        notes = arps[c].split()
+        for k in range(8):
+            cel.append((b0 + k * 0.5, 0.45, p(notes[k % 4]) + (12 if k >= 4 and c == "D" and i == 4 else 0), 64))
+        choir += seq(f"{v.split('+')[-1]}:4", start=b0, vel=46)
+    swell = [(0, 11, 50), (4, 11, 90), (12, 11, 115), (20, 11, 80)]
+    return bpm, [(HARP, 0, harp, {"vol": 110}), (STRINGS, 1, strings, {"vol": 100, "cc": swell}), (CELESTA, 2, cel, {"vol": 100, "pan": 80}),
+                 (CHOIR, 3, choir, {"vol": 70}), (GLOCK, 4, seq("r:17 D6:1 A6:3", vel=60), {"vol": 80})], 21
+
+
+def tension():
+    # after the blackout: low strings, a soft heartbeat on timpani
+    bpm = 60
+    low = seq("D2+A2:8", vel=60)
+    hi = seq("r:2 F4:4 E4:2", vel=38)
+    timp = seq("D2:1 r:1 D2:1 r:1 D2:1 r:1 D2:1 r:1", vel=48, stacc=0.4)
+    return bpm, [(STRINGS, 0, low, {"vol": 110, "cc": [(0, 11, 40), (2, 11, 100), (7, 11, 60)]}), (TREM, 1, hi, {"vol": 70}), (TIMP, 2, timp, {"vol": 90})], 8
+
+
+def maybe():
+    # comic button for "...Maybe?": bassoon wah-wah and a pizzicato pluck
+    bpm = 100
+    return bpm, [(BASSOON, 0, seq("F3:.75 E3:.75 Eb3:.75 D3:2", vel=90), {"vol": 110}), (PIZZ, 1, seq("r:4.25 D2+A2:.5", vel=100), {"vol": 110})], 5
+
+
+CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe}
+
+if __name__ == "__main__":
+    for name, fn in CUES.items():
+        bpm, parts, beats = fn()
+        render(name, bpm, parts, beats)

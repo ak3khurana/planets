@@ -1,0 +1,8 @@
+node_modules/
+out/
+cache/
+__pycache__/
+web/assets/chars/*.bin
+audio/music/*.wav
+audio/music/*.mid
+audio/sfx/*.wav
