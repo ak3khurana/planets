@@ -202,6 +202,10 @@ export async function build(S, { stage, set, chars }) {
   S.music('stop', { t: t + 0.4, fadeOut: 1.2 });
   // the most important acting in the episode: a long beat with no music. He decides.
   t += 1.9;
+  // no music, but never dead air: a low wind, Eternity's heartbeat, Truth's whimper as he presses to Grace, the hug
+  S.sfx('wind_low', { t: t - 1.4, gain: 0.22, dur: 8.2 });
+  S.sfx('heartbeat', { t: t + 0.3, gain: 0.35 }).sfx('heartbeat', { t: t + 1.35, gain: 0.3 }).sfx('heartbeat', { t: t + 4.6, gain: 0.22 });
+  S.sfx('dog_whine', { t: t + 2.5, gain: 0.4 }).sfx('rustle', { t: t + 3.0, gain: 0.3 });
   S.look('eternity', DOOR, { t }).face('eternity', 'thinking', { t });
   S.cam({ frame: 'eternity', size: 'CU', side: 40, height: 0.0 }, { t: t - 0.1 });
   S.cam({ pos: [-1.1, 1.55, -0.3], look: DOOR, fov: 22 }, { t: t + 1.0 });

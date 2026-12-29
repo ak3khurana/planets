@@ -8,6 +8,11 @@
 | `S01E01_Let_There_Be_Light_1080p.mp4` | Upload copy. 1080p24, crf 21, 12 Mb/s cap. |
 | `S01E01_Let_There_Be_Light_720p_review.mp4` | Review copy for phones and sharing. 720p, 3 Mb/s cap. |
 
+| `S01E01_Let_There_Be_Light.en.srt` | Closed captions, English (in this folder). Upload them to YouTube as **English** subtitles. |
+| `S01E01_Thumbnail_A_No_Sun.jpg` | Thumbnail, concept A from the brand kit (in this folder). |
+
+**Sound:** every part is matched to **-16 LUFS**, and the joined mix is peak-limited to **-1.9 dBFS**. This came after a check found the parts ranging from -26 LUFS (the main titles) to -14.7 LUFS, with peaks up to -0.2 dBFS. YouTube plays everything at about -14 LUFS, so the episode will sound even, with headroom to spare.
+
 **Runtime:** 21:54. This is about two minutes over the 15–20 minute target. See "Trimming to 20:00" below.
 
 ---
@@ -63,6 +68,18 @@ Scripture quotations are from the King James Version (public domain).
 Mark the video **Made for Kids**. That turns off YouTube's end screens, cards and channel watermark. The episode already includes its own watermark and end slate, so nothing is lost.
 
 ---
+
+## Basics checks done on this cut
+
+| Check | Result |
+|---|---|
+| Loudness, part to part | Fixed. The titles were 10 dB quiet, and the song and cards 3–4 dB quiet. Every part now sits at -16 LUFS. |
+| Peaks | Fixed. A limiter holds peaks at -1.9 dBFS, so nothing distorts after AAC or YouTube encoding. |
+| Dead air (more than 1.2 s quieter than -42 dB) | One gap, found in Act Three: 4.9 s in Eternity's silent "he decides" beat. The beat stays, but now a low wind, his heartbeat, Truth's whimper and the hug fill it. The other two gaps are song and title tails, which is fine. |
+| Black or near-black frames | None. The darkest moment averages 31/255 luma: dark, never black. |
+| Every part's length matches its timeline | Yes, all 16 parts, to the frame. |
+| Captions | 352 cues: speaker names when the speaker changes, at most two rows of 42 characters, `[Truth growls]` for every lie detected, and the song lyrics. |
+| Thumbnail | It passes the 160-pixel test, it shows a true moment (Act Two, 1:09), and the brand corner sits bottom-left with the bottom-right left clear. |
 
 ## The Waymarker cards (new in this cut)
 
