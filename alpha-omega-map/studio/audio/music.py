@@ -526,11 +526,71 @@ def thread():
     return bpm, [(PIANO, 0, lh + rh, {"vol": 100, "rev": 90})], 64
 
 
+def _midi_notes(path, track):
+    m = mido.MidiFile(path)
+    tpb, t, on, out = m.ticks_per_beat, 0, {}, []
+    for msg in m.tracks[track]:
+        t += msg.time
+        if msg.type == "note_on" and msg.velocity > 0:
+            on[msg.note] = t
+        elif msg.type in ("note_off", "note_on") and msg.note in on:
+            b = on.pop(msg.note)
+            out.append((b / tpb, (t - b) / tpb, msg.note))
+    return sorted(out)
+
+
+MEMORY_MID = os.path.join(HERE, "..", "..", "production", "series", "music", "memory_verse_genesis_1_1.midi")
+MEMORY_INTRO = 4.0   # beats of groove before the first sung note
+
+
+def memory():
+    # Memory Verse Song "In the Beginning" (Genesis 1:1): the melody from the lead sheet, sung by a kids' "ooh" choir
+    # doubled by flute, with guitar strums, pizzicato bass, a stompy groove and the claps and stomps built in. 112 bpm.
+    bpm, I = 112, MEMORY_INTRO
+    mel = [(b + I, d, n) for b, d, n in _midi_notes(MEMORY_MID, 1)]
+    ch = [(b + I, d, n) for b, d, n in _midi_notes(MEMORY_MID, 2)]
+    bs = [(b + I, d, n) for b, d, n in _midi_notes(MEMORY_MID, 3)]
+    end = max(b + d for b, d, n in mel)
+    voice = [(b, d * 0.95, n + 12, 100) for b, d, n in mel]
+    flute = [(b, d * 0.9, n + 12, 78) for b, d, n in mel]
+    gl = [(b, 0.4, n + 24, 46) for b, d, n in mel if b >= I + 24]
+    gtr = []
+    for b, d, n in ch:
+        for k in range(int(max(1, round(d)))):
+            gtr.append((b + k, 0.45, n, 74)); gtr.append((b + k + 0.5, 0.3, n, 56))
+    st = [(b, d, n - 12, 60) for b, d, n in ch]
+    bass = [(b, min(d, 0.9), n, 96) for b, d, n in bs]
+    dr = []
+    for b in range(0, int(end) + 2):
+        dr.append((b, 0.2, 36, 92 if b % 2 == 0 else 0))
+        if b % 2 == 1: dr.append((b, 0.2, 54, 70))
+        dr += [(b, 0.1, 82, 46), (b + 0.5, 0.1, 82, 34)]
+    dr = [x for x in dr if x[3] > 0]
+    claps = [I + x for x in (3.5, 4.5, 8.5, 9.5)]
+    dr += [(c, 0.2, 39, 120) for c in claps] + [(c, 0.2, 39, 100) for c in claps]
+    for c in (I + 15.5, I + 16.5):
+        dr += [(c, 0.3, 36, 127), (c, 0.3, 41, 120), (c, 0.3, 43, 110)]
+    dr += [(I + 12.4, 1.2, 55, 70)]   # a splash for "the heaven" (the whoosh is a sound effect on top)
+    dr += [(end, 3, 49, 118), (end, 0.4, 36, 127)]
+    fin = [(end, 3, n, 100) for n in (p("G3"), p("D4"), p("G4"), p("B4"), p("D5"), p("G5"))]
+    return bpm, [(53, 0, voice, {"vol": 112, "rev": 80}), (FLUTE, 1, flute, {"vol": 70, "rev": 70}), (25, 2, gtr, {"vol": 90}),
+                 (STRINGS, 3, st + fin, {"vol": 80}), (PIZZ, 4, bass, {"vol": 110}), (0, 9, dr, {"vol": 105}), (GLOCK, 5, gl, {"vol": 70}),
+                 (BRASS, 6, [(end, 3, n, 110) for n in (p("G3"), p("B3"), p("D4"), p("G4"))], {"vol": 100})], end + 4
+
+
+def trunk():
+    # Eb's delighted elephant trumpet: a brassy rising blast
+    bpm = 120
+    tp = [(0, 0.3, p("G4"), 100), (0.25, 0.3, p("B4"), 108), (0.5, 0.3, p("D5"), 116), (0.75, 2.2, p("G5"), 124)]
+    hn = [(0.75, 2.2, p("G4"), 100), (0.75, 2.2, p("D4"), 96)]
+    return bpm, [(TRUMPET, 0, tp, {"vol": 120, "rev": 50}), (HORN, 1, hn, {"vol": 110})], 3.5
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
         "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
         "lab": lab, "quiz": quiz, "think": think, "home": home, "gospel": gospel,
-        "prayer": prayer, "mystery": mystery, "thread": thread}
+        "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "trunk": trunk}
 
 if __name__ == "__main__":
     import sys
