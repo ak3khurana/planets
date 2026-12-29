@@ -212,6 +212,16 @@ def synth(name, dur=None):
         n = int(1.2 * SR); t = np.arange(n) / SR
         am = np.abs(lp(noise(n), 18)); am /= am.max() or 1
         return bp(noise(n), 1400, 7500) * am * np.sin(np.pi * t / 1.2) * 0.6
+    if name == "chains":   # iron chain links rattling as the sign swings: clinks with ringing, inharmonic partials
+        n = int(1.4 * SR); t = np.arange(n) / SR; x = np.zeros(n)
+        for k in range(14):
+            i = int((0.04 + k * 0.08 + rng.uniform(-0.02, 0.02)) * SR); m = int(0.25 * SR)
+            if i + m >= n:
+                break
+            tt = np.arange(m) / SR; f = rng.uniform(2100, 3600)
+            c = sum(np.sin(2 * np.pi * f * r * tt) / (1 + j) for j, r in enumerate((1.0, 2.76, 5.4, 8.93)))
+            x[i:i + m] += (c * np.exp(-tt / 0.04) + bp(noise(m), 3000, 9000) * np.exp(-tt / 0.006) * 0.6) * np.exp(-k * 0.12) * rng.uniform(0.5, 1)
+        return x
     if name == "slide":
         n = int(1.4 * SR); t = np.arange(n) / SR
         return bp(noise(n), 1200, 6000) * np.sin(np.pi * t / 1.4) * 0.5

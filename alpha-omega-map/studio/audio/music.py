@@ -586,11 +586,24 @@ def trunk():
     return bpm, [(TRUMPET, 0, tp, {"vol": 120, "rev": 50}), (HORN, 1, hn, {"vol": 110})], 3.5
 
 
+def sign():
+    # the Waymarker sign swinging in: a plucky lift-off, a glockenspiel calling the theme's first notes, a timpani
+    # landing as the sign settles, and a little shimmer as the gold letters catch the light
+    bpm = 120
+    pz = seq("G3+D4+B4:.5 r:.5 C4+E4+G4:.5 r:.5 D4+A4+F#4:.5 r:.5 G3+D4+G4:2", vel=96, stacc=0.5)
+    gl = seq("r:.5 D5:.5 G5:.5 B5:.5 D6:.5 r:.5 G6:2", vel=84)
+    timp = [(0, 0.4, p("G2"), 70)] + [(2.0 + i * 0.125, 0.12, p("D2"), 40 + i * 9) for i in range(8)] + [(3.0, 1.5, p("G2"), 118)]
+    br = seq("r:3 G3+B3+D4+G4:1.5", vel=92)
+    cel = seq("r:3.5 G6:.25 B6:.25 D7:1", vel=58)
+    return bpm, [(PIZZ, 0, pz, {"vol": 104}), (GLOCK, 1, gl, {"vol": 92, "rev": 60}), (TIMP, 2, timp, {"vol": 116}),
+                 (BRASS, 3, br, {"vol": 100}), (CELESTA, 4, cel, {"vol": 90, "rev": 90})], 5
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
         "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
         "lab": lab, "quiz": quiz, "think": think, "home": home, "gospel": gospel,
-        "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "trunk": trunk}
+        "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "trunk": trunk, "sign": sign}
 
 if __name__ == "__main__":
     import sys

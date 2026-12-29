@@ -1,0 +1,22 @@
+{
+ "sign_title": {
+  "voice": "1b112187355ab92d",
+  "dur": 3.371,
+  "who": "NARRATOR"
+ },
+ "sign_margins": {
+  "voice": "4e446dd17c14032c",
+  "dur": 1.009,
+  "who": "KIDS"
+ },
+ "sign_lab": {
+  "voice": "2696e91ad616c681",
+  "dur": 1.0,
+  "who": "KIDS"
+ },
+ "sign_meadow": {
+  "voice": "9a7af1423fc803ae",
+  "dur": 1.042,
+  "who": "KIDS"
+ }
+}

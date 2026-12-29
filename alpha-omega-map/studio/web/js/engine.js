@@ -5,6 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ENV } from './character.js';
 
@@ -62,6 +63,13 @@ export class Stage {
     this.grade = new ShaderPass(GradeShader);
     this.composer.addPass(this.grade);
     this.frame = 0;
+  }
+
+  // depth of field: the subject at `focus` metres stays sharp and the world behind it goes soft (added on first use)
+  dof(focus = 3, aperture = 0.002, maxblur = 0.01) {
+    if (!this.bokeh) { this.bokeh = new BokehPass(this.scene, this.camera, { focus, aperture, maxblur }); this.composer.insertPass(this.bokeh, 1); }
+    const u = this.bokeh.uniforms; u.focus.value = focus; u.aperture.value = aperture; u.maxblur.value = maxblur;
+    return this.bokeh;
   }
 
   render() {
