@@ -122,8 +122,13 @@ def synth(name, dur=None):
     return bp(noise(n), 300, 3000) * env(n, 0.001, 0.05)
 
 
+LIBRARY = os.path.join(os.path.dirname(STUDIO), "assets", "sfx")
+
+
 def sfx(name, dur=None, rate=1.0):
     path = os.path.join(SFX, name + ".wav")
+    if not os.path.exists(path):
+        path = os.path.join(LIBRARY, name + ".wav")
     if os.path.exists(path):
         x = load(path, rate=rate or 1.0)
     else:
