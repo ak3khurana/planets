@@ -10,8 +10,8 @@ import tts
 from script import KIDS, spoken_lines
 
 FPS = 24
-GAP_SAME = 0.22
-GAP_CHANGE = 0.34
+GAP_SAME = 0.27
+GAP_CHANGE = 0.39
 LEAD = 0.55
 TAIL = 0.5
 CHAPTER_LEAD = 2.0

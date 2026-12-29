@@ -25,6 +25,13 @@ YOFF = {"ground": 0, "mid": -150, "high": -240}
 ACTION_DUR = {"jump": 0.9, "hop": 0.55, "bounce": 1.4, "shake": 0.7, "tremble": 1.6, "nod": 0.8, "headshake": 0.9,
               "shrink": 1.6, "spin": 0.6, "wiggle": 1.0, "lean": 1.3, "wave": 1.5, "cheer": 1.3, "point": 1.6,
               "sigh": 1.5, "bow": 1.4, "hug": 2.0}
+NAME_RX = {cid: re.compile(rx) for cid, rx in {
+    "gigi": r"\bGigi\b", "shelly": r"\bShelly\b", "ruby": r"\bRuby\b", "benny": r"\bBenny\b",
+    "cody": r"\bCody\b", "brij": r"\bBrij\b", "clover": r"\b(?:Mama )?Clover\b",
+    "bo": r"\b(?:Grandpa )?Bo\b", "applewood": r"\b(?:Mother )?Applewood\b"}.items()}
+# half-width of each character as drawn, arms raised (measured from the art)
+HALF_EXTENT = {"gigi": 113, "shelly": 95, "ruby": 129, "benny": 110, "cody": 113, "brij": 121,
+               "clover": 133, "bo": 174}
 STRONG = {"scared", "sad", "surprised", "guilty", "joyful", "angry", "hurt", "excited", "loving"}
 
 _scene_cache = {}
@@ -786,24 +793,89 @@ class Renderer:
             fxlib.draw_emote(c, a.emote, a.x + 30 * a.facing, y + ch.head_top() + 10, t - a.emote_t)
 
     # ------------------------------------------------ camera direction
+    def mentioned(self, st, le):
+        """Visible characters a narrator line names, in order of mention."""
+        hits = []
+        for cid, rx in NAME_RX.items():
+            a = st.actors.get(cid)
+            if a is None or not a.visible or not (-60 < a.x < 1980):
+                continue
+            mt = rx.search(le.text)
+            if mt:
+                hits.append((mt.start(), cid))
+        return [cid for _, cid in sorted(hits)]
+
     def shot_for(self, st, le):
-        """Decide shot type for a line: wide / medium / close."""
-        if le is None or le.speaker in ("NARRATOR", "HOST", "ALL") or not le.actors:
-            return "wide"
-        m = le.mods
-        if m is not None and m.shot:
-            return m.shot
+        """Decide the shot for a line: (wide / medium / close / two, focus actor ids)."""
+        if le is None:
+            return "wide", []
         idx = next((i for i, l in enumerate(st.lines) if l is le), 0)
+        h = (le.start * 7.31 + idx * 3.7) % 1.0
+        m = le.mods
+        if le.speaker in ("NARRATOR", "HOST") or not le.actors:
+            # the narrator frames who it is talking about; the scene's opening line stays wide
+            if idx == 0 or le.speaker == "HOST" or not le.text:
+                return "wide", []
+            who = self.mentioned(st, le)
+            if len(who) == 1 and h < 0.8:
+                return "medium", who
+            if len(who) == 2 and abs(st.actors[who[0]].x - st.actors[who[1]].x) < 640 and h < 0.7:
+                return "two", who
+            return "wide", []
+        if le.speaker == "ALL":
+            return "wide", []
+        if m is not None and m.shot:
+            return m.shot, [le.actors[0]]
         first_char = next((i for i, l in enumerate(st.lines) if l.actors and l.speaker not in ("ALL",)), 0)
         if idx == first_char:
-            return "wide"
-        h = (le.start * 7.31 + idx * 3.7) % 1.0
+            return "wide", []
+        if le.actors[0] == "applewood":
+            return "medium", ["applewood"]
         strong = m is not None and (m.emotion in STRONG or m.action is not None or m.delivery == "shout")
-        if le.actors and le.actors[0] == "applewood":
-            return "medium"
         if strong:
-            return "close" if h < 0.38 else ("medium" if h < 0.9 else "wide")
-        return "medium" if h < 0.55 else ("close" if h < 0.7 else "wide")
+            return ("close" if h < 0.45 else ("medium" if h < 0.95 else "wide")), [le.actors[0]]
+        return ("medium" if h < 0.62 else ("close" if h < 0.83 else "wide")), [le.actors[0]]
+
+    @staticmethod
+    def half_w(a):
+        # measured drawn half-extent (ears, horns, raised arms), plus a little air
+        return HALF_EXTENT.get(a.id, a.ch.width * 0.62 + 18) + 8
+
+    def fit_edges(self, acts, keep, cx, z):
+        """No half-cut characters: everyone on screen is either whole (at most 3% clipped) or out (at most an 8% sliver).
+        Keeps the actors in `keep` fully in frame; moves the camera as little as possible,
+        widening the shot only when no position works."""
+        cand_acts = [a for a in acts if a.id != "applewood" and not a.move and -400 < a.x < 2320]
+        for _ in range(5):
+            hw = 960 / z
+            lo_c, hi_c = hw - PAD_X * 0.8, 1920 - hw + PAD_X * 0.8
+            if lo_c > hi_c:
+                lo_c = hi_c = 960
+            k_lo, k_hi = lo_c, hi_c
+            for a in cand_acts:
+                if a.id in keep:
+                    hwa = self.half_w(a) + 30
+                    k_lo, k_hi = max(k_lo, a.x + hwa - hw), min(k_hi, a.x - hwa + hw)
+            if k_lo <= k_hi:
+                rules = []
+                pts = {clamp(cx, k_lo, k_hi), k_lo, k_hi}
+                for a in cand_acts:
+                    if a.id in keep:
+                        continue
+                    hwa = self.half_w(a)
+                    w = 2 * hwa
+                    lo, hi = a.x - hwa, a.x + hwa
+                    ok = [(-1e9, lo + 0.08 * w - hw), (hi - 0.03 * w - hw, lo + 0.03 * w + hw), (hi - 0.08 * w + hw, 1e9)]
+                    rules.append(ok)
+                    for a0, b0 in ok:
+                        pts.update((a0 - 1, b0 + 1, a0 + 1, b0 - 1))
+                good = [p for p in pts if k_lo <= p <= k_hi and all(any(a0 <= p <= b0 for a0, b0 in r) for r in rules)]
+                if good:
+                    return min(good, key=lambda p: abs(p - cx)), z
+            if z <= 1.0:
+                break
+            z = max(1.0, z * 0.9)
+        return cx, z
 
     def direct(self, st, cam, t, le, plan):
         """Set camera target; returns (smoothing tau, cut?)."""
@@ -819,38 +891,62 @@ class Renderer:
             bx, by = st.scene.blossom
             cam.set(bx, by + 300, 1.25)
             return 0.9, False
-        xs = [a.x for a in acts if -60 < a.x < 1980]
+        on = [a for a in acts if -60 < a.x < 1980]
+        xs = [a.x for a in on]
         if not xs:
             cam.set(960, 540, 1.0)
             return 0.8, False
-        lo, hi = min(xs), max(xs)
+        lo = min(a.x - self.half_w(a) for a in on)
+        hi = max(a.x + self.half_w(a) for a in on)
         props_x = [pr["x"] for pr in st.props if pr["holder"] is None and abs(pr["x"] - (lo + hi) / 2) < 500]
         if props_x:
-            lo, hi = min(lo, min(props_x)), max(hi, max(props_x))
-        span = hi - lo + 700
-        zw = clamp(1920 / span, 1.0, 1.15 if len(xs) > 1 else 1.3)
+            lo, hi = min(lo, min(props_x) - 60), max(hi, max(props_x) + 60)
+        span = hi - lo + 420
+        idx = next((i for i, l in enumerate(st.lines) if l is le), 0) if le is not None else 0
+        opening = le is None or idx == 0
+        zw = clamp(1920 / span, 1.0, (1.12 if opening else 1.24) if len(xs) > 1 else 1.3)
         moving = any(a.move for a in acts)
-        shot = "wide" if moving else self.shot_for(st, le)
+        shot, focus = ("wide", []) if moving else self.shot_for(st, le)
+        focus = [f for f in focus if f in st.actors and st.actors[f].visible]
         target = None
-        if shot != "wide" and le is not None and le.actors:
-            a = st.actors.get(le.actors[0])
-            if a is not None and a.visible:
-                h = a.ch.height
-                if a.id == "applewood":
-                    target = (a.x, GROUND_Y - 400, 1.22)
-                elif shot == "close":
-                    z = clamp(540 * 0.95 / (h * 0.78), 1.35, 1.8)
-                    target = (a.x + 50 * a.facing, GROUND_Y + a.yo - h * 0.56, z)
+        keep = set(a.id for a in on) if shot == "wide" else set(focus)
+        if shot == "two" and len(focus) == 2:
+            a, b = st.actors[focus[0]], st.actors[focus[1]]
+            l2 = min(a.x - self.half_w(a), b.x - self.half_w(b))
+            h2 = max(a.x + self.half_w(a), b.x + self.half_w(b))
+            z = clamp(1920 / (h2 - l2 + 380), 1.15, 1.45)
+            target = ((l2 + h2) / 2, ground_cy(z), z)
+        elif shot != "wide" and focus:
+            a = st.actors[focus[0]]
+            h = a.ch.height
+            if a.id == "applewood":
+                target = (a.x, GROUND_Y - 400, 1.22)
+                keep = set()
+            elif shot == "close":
+                z = clamp(540 * 0.95 / (h * 0.78), 1.35, 1.8)
+                target = (a.x + 50 * a.facing, GROUND_Y + a.yo - h * 0.56, z)
+            else:
+                # medium: the character fills a good share of the frame, with look room toward the partner
+                z = clamp(0.47 * 1080 / h, 1.3, 1.55)
+                others = [o for o in on if o.id != a.id and o.id != "applewood"]
+                partner = None
+                if le is not None and le.actors and le.actors[0] == a.id:
+                    if st.last_speaker and st.last_speaker != a.id and st.last_speaker in st.actors \
+                            and st.actors[st.last_speaker].visible:
+                        partner = st.actors[st.last_speaker]
+                if partner is None and others:
+                    partner = min(others, key=lambda o: abs(o.x - a.x))
+                if partner is not None and abs(partner.x - a.x) < 620:
+                    cxm = a.x * 0.66 + partner.x * 0.34
+                    keep.add(partner.id)
+                elif partner is not None:
+                    cxm = a.x + 150 * (1 if partner.x > a.x else -1)
                 else:
-                    others = [o for o in acts if o.id != a.id and o.id != "applewood"]
-                    if others:
-                        o = min(others, key=lambda o: abs(o.x - a.x))
-                        cxm = a.x * 0.7 + o.x * 0.3 if abs(o.x - a.x) < 700 else a.x + 120 * a.facing
-                    else:
-                        cxm = a.x + 80 * a.facing
-                    z = 1.32 if h < 380 else 1.24
-                    target = (cxm, ground_cy(z) + a.yo * 0.8, z)
+                    cxm = a.x + 90 * a.facing
+                target = (cxm, ground_cy(z) + a.yo * 0.8, z)
         if target is None:
+            shot = "wide"
+            keep = set(a.id for a in on)
             target = ((lo + hi) / 2 + 34 * math.sin(t * 0.21), ground_cy(zw), zw + 0.015 * math.sin(t * 0.13))
         # slow creeping push-in during every shot, and a punch-in on big lines
         tx_, ty_, tz_ = target
@@ -865,8 +961,15 @@ class Renderer:
                 punch = 1 + 0.1 * clamp(lt / 0.16, 0, 1)
                 snappy = lt < 0.35
         z2 = tz_ * push * punch
-        if shot == "wide" or target[1] == ground_cy(tz_):
-            ty_ = ground_cy(z2)
+        if not moving:
+            tx_, z_fit = self.fit_edges(on, keep, tx_, min(z2, 2.0))
+            if z_fit < z2 - 1e-6:
+                tz_ = tz_ * z_fit / z2
+                z2 = z_fit
+                if shot not in ("close",):
+                    ty_ = ground_cy(tz_)
+        if shot in ("wide", "two") or target[1] == ground_cy(target[2]):
+            ty_ = ground_cy(z2) + (ty_ - ground_cy(tz_))
         else:
             ty_ = ty_ - (z2 - tz_) * 40
         cam.set(tx_, ty_, z2)

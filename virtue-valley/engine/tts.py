@@ -45,6 +45,9 @@ EMO = {
 }
 DELIVERY = {"whisper": (0.95, 0.0, -5.0), "shout": (1.05, 1.2, 3.0), "slow": (0.86, 0.0, 0.0),
             "fast": (1.14, 0.3, 0.0)}
+# kid-friendly pace: every voice a touch slower (never faster than before), no line faster than
+# PACE_HI, and a little more air after each sentence so young listeners can keep up
+PACE, PACE_LO, PACE_HI, PAUSE_ADD = 0.94, 0.8, 1.02, 0.06
 
 _kokoro = None
 _styles = {}
@@ -93,9 +96,15 @@ def params(speaker, emotion=None, delivery=None):
     voice = v["voice"]
     if delivery == "whisper":
         voice = voice + ",af_nicole:" + ("0.8" if speaker not in ("bo", "benny", "cody", "brij") else "0.35")
-    return dict(voice=voice, speed=round(v["speed"] * sp, 3), semis=round(v["semis"] + se, 2),
+    speed = v["speed"] * sp
+    paced = speed * PACE
+    if paced > PACE_HI:
+        paced = PACE_HI
+    elif paced < PACE_LO:
+        paced = min(speed, PACE_LO)
+    return dict(voice=voice, speed=round(paced, 3), semis=round(v["semis"] + se, 2),
                 formant=v["formant"], gain=g, air=v["air"], whisper=delivery == "whisper",
-                shout=delivery == "shout")
+                shout=delivery == "shout", pause=PAUSE_ADD)
 
 
 def _key(text, p):
@@ -313,6 +322,7 @@ def render_line(text, p):
         audio_parts.append(a)
         t += len(a) / sr
         if pause:
+            pause += p.get("pause", 0.0)
             audio_parts.append(np.zeros(int(pause * sr), np.float32))
             t += pause
     a = np.concatenate(audio_parts) if audio_parts else np.zeros(int(0.3 * KSR), np.float32)

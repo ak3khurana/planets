@@ -12,6 +12,7 @@ SR = 48000
 DIALOGUE_RMS = 0.085
 MUSIC_BED = 0.36       # music gain with no speech
 MUSIC_DUCK = 0.13      # music gain under speech
+DUCK_LEAD = 0.18       # seconds the duck starts before each line
 JINGLE_BED = 1.15      # intro / outro jingle with no speech: up front, a few dB under dialogue
 XFADE = 1.6
 
@@ -73,7 +74,8 @@ def build_audio(plan, out_wav):
                 x = x * (0.95 / pk)
             _place(dlg, x, le.start)
             i = int(le.start * SR)
-            speech[i:i + len(a)] = 1.0
+            # look-ahead: the music starts ducking a beat before the first syllable, never on top of it
+            speech[max(0, i - int(DUCK_LEAD * SR)):i + len(a)] = 1.0
     # a small shared "room" glues the cast together like one studio session
     try:
         import pedalboard as pb
