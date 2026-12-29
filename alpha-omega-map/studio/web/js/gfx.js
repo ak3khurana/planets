@@ -258,6 +258,30 @@ const DRAW = {
     }
     g.restore();
   },
+  // confetti burst for a right answer: pieces shoot up from two bottom corners and flutter down
+  confetti(g, u, it) {
+    const dur = it.dur ?? 3.2;
+    if (u < 0 || u > dur) return;
+    const cols = [C.scarlet, C.lgold, C.green, C.sky, '#ffffff', '#ff8fb0'];
+    const hs = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+    g.save();
+    for (let i = 0; i < 180; i++) {
+      const side = i % 2 ? 1 : -1;
+      const x0 = W / 2 + side * (W / 2 - 40), y0 = H + 20;
+      const vx = -side * (300 + hs(i, 1) * 900), vy = -(1100 + hs(i, 2) * 900);
+      const tt = Math.max(0, u - hs(i, 3) * 0.25);
+      const drag = 1 - Math.exp(-tt * 2.2);
+      const x = x0 + vx * drag / 2.2 + Math.sin(tt * (3 + hs(i, 4) * 4) + i) * 30;
+      const y = y0 + vy * drag / 2.2 + 260 * tt * tt * 0.5 + 120 * tt;
+      const a = clamp((dur - u) / 0.6, 0, 1);
+      if (y > H + 40 || a <= 0) continue;
+      g.save(); g.translate(x, y); g.rotate(tt * (4 + hs(i, 5) * 8)); g.scale(1, Math.cos(tt * (6 + hs(i, 6) * 6)));
+      g.globalAlpha = a; g.fillStyle = cols[i % cols.length];
+      if (i % 3 === 0) { g.beginPath(); g.arc(0, 0, 9, 0, 7); g.fill(); } else g.fillRect(-12, -6, 24, 12);
+      g.restore();
+    }
+    g.restore();
+  },
   // name tag for the roll call: name, place, color
   name(g, u, it) {
     const dur = it.dur ?? 2.5, a = env(u, dur, 0.2, 0.3);

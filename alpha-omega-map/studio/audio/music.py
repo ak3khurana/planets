@@ -389,9 +389,51 @@ def margins():
     return bpm, [(HARP, 0, harp, {"vol": 95}), (STRINGS, 1, st, {"vol": 90}), (FLUTE, 2, fl, {"vol": 90, "rev": 80})], 32
 
 
+def lab():
+    # the Light Lab: curious, sparkly science underscore in F. Vibes and celesta ostinato, pizzicato bass, soft pad,
+    # light shaker; no melody to fight the dialogue. 100 bpm, 32 bars (~77 s), loops cleanly.
+    bpm, bars = 100, 32
+    prog = ["F", "Dm", "Bb", "C", "F", "Am", "Bb", "C"]
+    ch = {"F": ("F2", "F4 A4 C5 A4", "F3+A3+C4"), "Dm": ("D3", "D4 F4 A4 F4", "D3+F3+A3"), "Bb": ("Bb2", "D4 F4 Bb4 F4", "Bb2+D3+F3"),
+          "C": ("C3", "E4 G4 C5 G4", "C3+E3+G3"), "Am": ("A2", "C4 E4 A4 E4", "A2+C3+E3")}
+    vib, cel, bass, pad, dr = [], [], [], [], []
+    for b in range(bars):
+        c = prog[b % 8]; root, ar, chord = ch[c]; b0 = b * 4
+        notes = ar.split()
+        for k in range(8):
+            vib.append((b0 + k * 0.5, 0.45, p(notes[k % 4]), 58 if k % 2 else 70))
+        if b % 2 == 1:
+            cel += [(b0 + 2 + k * 0.25, 0.3, p(n) + 12, 52) for k, n in enumerate(notes)]
+        bass += seq(f"{root}:1.5 {root}:.5 r:1 {root}:1", start=b0, vel=80, stacc=0.5)
+        pad += seq(f"{chord}:4", start=b0, vel=38)
+        dr += [(b0 + k * 0.5, 0.1, 70, 34 + (12 if k % 2 else 0)) for k in range(8)]
+    return bpm, [(VIBES, 0, vib, {"vol": 92}), (CELESTA, 1, cel, {"vol": 80, "rev": 90}), (PIZZ, 2, bass, {"vol": 96}),
+                 (STRINGS, 3, pad, {"vol": 70}), (0, 9, dr, {"vol": 70})], bars * 4
+
+
+def quiz():
+    # SELAH STOP! game-show sting: brass hits and a drum fill, 2 bars at 132 bpm
+    bpm = 132
+    br = seq("C4+E4+G4+C5:.5 r:.5 C4+E4+G4+C5:.5 r:.25 D4+F4+A4+D5:.25 r:.5 E4+G4+C5+E5:1.5 r:.5 F4+A4+C5+F5:.5 G4+B4+D5+G5:2.5", vel=104)
+    dr = [(k * 0.25, 0.1, 38, 70 + k * 3) for k in range(8)] + [(2.0, 0.3, 49, 110), (2.0, 0.2, 36, 110), (5.5, 0.4, 49, 115), (5.5, 0.3, 36, 115)]
+    gl = seq("r:5.5 C6:.25 E6:.25 G6:.25 C7:1", vel=80)
+    return bpm, [(BRASS, 0, br, {"vol": 115}), (0, 9, dr, {"vol": 100}), (GLOCK, 1, gl, {"vol": 90})], 8
+
+
+def think():
+    # five-second thinking clock: woodblock tick-tock every half second over a pizzicato pulse that climbs, then a
+    # little cymbal swell into the reveal. 120 bpm, 10 beats = 5.0 s.
+    bpm = 120
+    tick = [(k * 1.0, 0.1, 76 if k % 2 == 0 else 77, 96) for k in range(10)]
+    pz = seq("C4:1 C4:1 D4:1 D4:1 E4:1 E4:1 F4:1 F#4:1 G4:1 G#4:1", vel=70, stacc=0.4)
+    sw = [(8.0, 2.0, 49, 60)]
+    return bpm, [(0, 9, tick + sw, {"vol": 100}), (PIZZ, 0, pz, {"vol": 95})], 10
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
-        "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins}
+        "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
+        "lab": lab, "quiz": quiz, "think": think}
 
 if __name__ == "__main__":
     import sys

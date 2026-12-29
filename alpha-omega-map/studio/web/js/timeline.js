@@ -218,6 +218,9 @@ export class Scene {
     const cam = this.stage.camera;
     let i = -1;
     for (let k = 0; k < this.cams.length; k++) if (this.cams[k].t <= t) i = k;
+    // a shot that frames a character not in the scene falls back to the last shot that can be drawn
+    const ok = (c) => !(c.frame || c.two || c.group || c.ots) || [c.frame, ...(c.two || c.group || c.ots || [])].filter(Boolean).every(n => this.chars[n]);
+    while (i >= 0 && !ok(this.cams[i])) i--;
     if (i < 0) return;
     const s = this.cams[i];
     const tEnd = i + 1 < this.cams.length ? this.cams[i + 1].t : this.dur;

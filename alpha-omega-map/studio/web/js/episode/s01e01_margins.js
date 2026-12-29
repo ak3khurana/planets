@@ -24,10 +24,10 @@ export async function build(S, { stage, set, chars }) {
   const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 0.45, 8), std('#7aa84a', 0.6)); bamboo.add(stalk);
   for (const y of [-0.1, 0.08]) { const n = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.006, 6, 12), std('#5a8a3a', 0.6)); n.rotation.x = Math.PI / 2; n.position.y = y; bamboo.add(n); }
   const lf = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.16), new THREE.MeshStandardMaterial({ color: '#5aa84a', side: THREE.DoubleSide })); lf.position.set(0.04, 0.22, 0); lf.rotation.z = -0.6; bamboo.add(lf);
-  set.root.add(bamboo); S.prop('bamboo', bamboo);
+  set.root.add(bamboo); S.prop('bamboo', bamboo); bamboo.visible = has('mei');
 
   // ---------------------------------------------------------------- blocking
-  const K = { grace: [-0.45, 1.9], eternity: [0.65, 2.15], blessing: [-1.45, 2.25], selah: [-0.05, 2.7], truth: [0.05, 1.45] };
+  const K = { grace: [-1.0, 1.95], eternity: [1.35, 2.2], blessing: [-2.05, 2.35], selah: [0.15, 2.9], truth: [-0.45, 1.6] };
   const CREW = { pemba: [-2.75, -0.5], olive: [-1.95, -0.95], zeke: [-0.85, -1.35], mei: [0.35, -1.4], joey: [1.45, -1.15], soar: [2.4, -0.8], dusty: [3.25, -0.3] };
   // kids start up on the page
   const start = { grace: [-0.4, 6.6], eternity: [0.7, 6.9], blessing: [-1.4, 7.0], selah: [0.0, 7.4], truth: [0.15, 6.4] };
@@ -62,16 +62,16 @@ export async function build(S, { stage, set, chars }) {
   S.sfx('flap', { t: tLand - 0.4, gain: 0.5 });
   const onHead = [tLand, null];
 
-  const l92 = S.at(tLand + 0.3).line(92, { cam: { pos: [K.eternity[0] + 0.25, 2.0, K.eternity[1] - 1.9], look: [K.eternity[0], 1.95, K.eternity[1]], fov: 42 }, face: 'joy', energy: 1.3 });
+  const l92 = S.at(tLand + 0.3).line(92, { cam: { pos: [K.eternity[0] + 0.6, 1.3, K.eternity[1] - 3.1], look: [K.eternity[0], 1.62, K.eternity[1]], fov: 42 }, face: 'joy', energy: 1.3, noLook: ['eternity'] });
   S.pose('echo', 'cheer', { t: l92.t0, blend: 0.3 }).pose('echo', 'stand', { t: l92.t1 - 0.4, blend: 0.4 });
-  S.look('eternity', [K.eternity[0], 4, K.eternity[1]], { t: l92.t0 + 0.3 }).face('eternity', 'sheepish', { t: l92.t0 + 1.2 });
-  const l93 = S.line(93, { cam: { frame: 'grace', size: 'MCU', side: 10 }, face: 'joy', to: 'echo', energy: 1.1, gap: 0.15 });
+  S.look('eternity', [K.eternity[0] + 0.3, 3.6, K.eternity[1] - 1.4], { t: l92.t0 + 0.3 }).face('eternity', 'sheepish', { t: l92.t0 + 1.2 });
+  const l93 = S.line(93, { cam: { pos: [-0.4, 1.0, 0.8], look: [-1.0, 1.0, 1.95], fov: 40 }, face: 'joy', to: 'echo', energy: 1.1, gap: 0.15 });
   S.gest('grace', 'bounce', { t: l93.t0, dur: 0.6 });
-  const l94 = S.line(94, { cam: { pos: [K.eternity[0] - 0.2, 2.0, K.eternity[1] - 1.6], look: [K.eternity[0], 2.0, K.eternity[1]], fov: 38 }, face: 'mischief', energy: 1.2, gap: 0.25 });
-  const l95 = S.line(95, { face: 'angry', energy: 1.0, gap: 0.35 });
+  const l94 = S.line(94, { cam: { pos: [K.eternity[0] - 0.45, 1.45, K.eternity[1] - 2.3], look: [K.eternity[0], 1.68, K.eternity[1]], fov: 42 }, face: 'mischief', energy: 1.2, gap: 0.25, noLook: ['eternity'] });
+  const l95 = S.line(95, { face: 'angry', energy: 1.0, gap: 0.35, noLook: ['eternity'] });
   S.gest('echo', 'shake', { t: l95.t0, dur: 0.6 });
   S.face('grace', 'mischief', { t: l95.t1 }).gest('grace', 'tilt', { t: l95.t1, dur: 0.6 });
-  const l96 = S.line(96, { face: 'sheepish', energy: 0.7, gap: 0.3 });
+  const l96 = S.line(96, { face: 'sheepish', energy: 0.7, gap: 0.3, noLook: ['eternity'] });
   // "ARK CREW! ROLL CALL!" Echo flies up onto the globe to emcee
   const l97 = S.line(97, { cam: { pos: [1.4, 1.6, 4.6], look: [0.2, 1.8, -1.6], fov: 46 }, face: 'joy', energy: 1.5, gap: 0.2 });
   const tUp = l97.t1 - 0.6;
@@ -86,17 +86,20 @@ export async function build(S, { stage, set, chars }) {
   S.face(['eternity'], 'joy', { t: tUp });
 
   // the roll call: each animal comes in its own way; the globe turns its continent toward us and lights it
-  const LINEUP = { pos: [0.35, 1.45, 3.6], look: [0.3, 0.9, -1.2], fov: 52 };
-  const globeCam = { pos: [0.15, 2.4, -1.35], look: [GLOBE[0], GLOBE[1], GLOBE[2]], fov: 46 };
+  const LINEUP = { pos: [0.1, 1.95, 4.9], look: [0.25, 0.55, -1.0], fov: 46 };
+  const globeCam = { pos: [0.25, 2.55, -0.35], look: [GLOBE[0], GLOBE[1] + 0.05, GLOBE[2]], fov: 44, to: { pos: [0.2, 2.5, -0.6] } };
+  const REACT = { pos: [-0.35, 1.25, -0.4], look: [-0.4, 1.15, 2.2], fov: 54 };
   S.key('litAmt', 0, { t: 0 }).key('face', 0, { t: 0 });
   const lits = [];
   const callout = (who, n, cont, color, place, extra = {}) => {
     const l = S.line(n, { cam: extra.cam || { frame: who, size: extra.size || 'MCU', side: extra.side ?? 8, height: extra.height ?? 0 }, face: extra.face || 'joy', energy: extra.energy ?? 1.2, gap: extra.gap ?? 0.25, look: false });
     S.look(['grace', 'eternity', 'blessing', 'selah'], who, { t: l.t0 - 0.2 });
+    if (who !== 'echo') S.look(who, [0.1, 1.25, 2.4], { t: l.t0 - 0.35 });
     const tg = l.t0 + (extra.tagAt ?? 0.4);
     S.gfx('name', { t: tg, dur: extra.tagDur ?? 2.6, text: who === 'echo' ? 'ECHO' : who.toUpperCase(), place: cont.toUpperCase(), color });
     S.sfx('ding_correct', { t: tg, gain: 0.3 });
     lits.push([tg, cont]);
+    if (L[n].dur > 3) { S.cam(globeCam, { t: tg + 0.55 }); S.cam(extra.cam || { frame: who, size: extra.size || 'MCU', side: (extra.side ?? 8) + 14, height: extra.height ?? 0 }, { t: tg + 1.9 }); }
     S.key('litAmt', 0, { t: tg - 0.05 }).key('litAmt', 1, { t: tg, dur: 0.35 }).key('litAmt', 0, { t: tg + 2.8, dur: 0.5 });
     return l;
   };
@@ -144,6 +147,9 @@ export async function build(S, { stage, set, chars }) {
   S.cam(LINEUP, { t: t - 0.1 });
   const hop = (x0, x1, t0, n) => { for (let k = 0; k < n; k++) { S.gest('joey', 'hop', { t: t0 + k * 0.42, dur: 0.42, amt: 1.4 }); S.sfx('boing', { t: t0 + k * 0.42, gain: 0.35, rate: 1 + (k % 2) * 0.1 }); } S.move('joey', x1, CREW.joey[1], { t: t0, dur: n * 0.42, yaw: x1 > x0 ? 90 : -90 }); return t0 + n * 0.42; };
   let tj = hop(-8, 9, t, 6);
+  S.cam(REACT, { t: tj + 0.2 }).face(['grace', 'blessing', 'eternity'], 'happy', { t: tj });
+  S.look(['grace', 'blessing', 'eternity'], [6, 1, 0], { t: tj }).look(['grace', 'blessing', 'eternity'], [2, 1, -1], { t: tj + 0.9 });
+  S.cam(LINEUP, { t: tj + 1.0 });
   tj = hop(9, CREW.joey[0], tj + 0.5, 3);
   S.turn('joey', 0, { t: tj, dur: 0.3 });
   S.at(tj + 0.2);
@@ -159,6 +165,7 @@ export async function build(S, { stage, set, chars }) {
   S.pose('soar', 'stand', { t: t + 1.65, blend: 0.2 }).face('soar', 'surprised', { t: t + 1.6 });
   S.move('soar', CREW.soar[0], CREW.soar[1], { t: t + 2.3, dur: 1.2, yaw: -10 });
   S.face(['grace', 'blessing', 'eternity'], 'surprised', { t: t + 1.6 });
+  S.cam(REACT, { t: t + 1.85 }).gest(['grace', 'blessing'], 'flinch', { t: t + 1.6, dur: 0.5 });
   S.at(t + 3.4);
   const l105 = callout('soar', 105, 'North America', '#1d1b3a', 'North America', { side: 10, face: 'sheepish', energy: 0.7 });
   S.gest('soar', 'tilt', { t: l105.t0 + 0.3, dur: 1.2 });
@@ -175,18 +182,18 @@ export async function build(S, { stage, set, chars }) {
   callout('dusty', 108, 'Middle East', '#8a5a2a', 'Middle East', { side: 0, face: 'calm', energy: 0.6 });
   S.pose('grace', 'stand', { t: S.cursor - 1, blend: 0.4 });
   // ECHO: South America!
-  callout('echo', 109, 'South America', '#C0161D', 'South America', { cam: { pos: [0.4, 2.9, -0.9], look: [GLOBE[0], 3.3, GLOBE[2]], fov: 50 }, face: 'joy', energy: 1.6 });
+  callout('echo', 109, 'South America', '#C0161D', 'South America', { cam: { frame: 'echo', size: 'MCU', side: 6, height: 0.05 }, face: 'joy', energy: 1.6 });
   S.pose('echo', 'cheer', { t: S.cursor - 5, blend: 0.3 }).pose('echo', 'stand', { t: S.cursor - 0.5, blend: 0.4 });
   // Grace spins: "Animals from everywhere!"
   const tSp = S.cursor;
   S.pose('grace', { armL: W('chest', [0.5, 0.18, 0.12], [0, -1, -0.5], [0, -10, 0]), armR: W('chest', [-0.5, 0.18, 0.12], [0, -1, -0.5], [0, 10, 0]) }, { t: tSp - 0.2, blend: 0.3 });
   for (let k = 1; k <= 4; k++) S.turn('grace', 180 + k * 90, { t: tSp + (k - 1) * 0.4, dur: 0.4 });
-  S.cam({ pos: [-0.5, 1.6, 4.4], look: [-0.2, 0.8, 0.2], fov: 50 }, { t: tSp - 0.1 });
+  S.cam({ pos: [-0.65, 1.15, 0.15], look: [-1.0, 1.0, 1.95], fov: 50 }, { t: tSp - 0.1 });
   S.at(tSp + 0.2);
   S.line(110, { face: 'joy', look: false, energy: 1.3, gap: 0.4 });
   S.pose('grace', 'stand', { t: S.cursor, blend: 0.4 });
   // "Now... to the LAB!"
-  const l111 = S.line(111, { cam: { pos: [0.6, 2.7, -0.6], look: [GLOBE[0], 3.35, GLOBE[2]], fov: 44 }, face: 'joy', energy: 1.4 });
+  const l111 = S.line(111, { cam: { frame: 'echo', size: 'MS', side: -10, height: 0.1 }, face: 'joy', energy: 1.4 });
   S.pose('echo', 'point', { t: l111.t0 + 0.6, blend: 0.3 });
   S.music('stop', { t: l111.t1, fadeOut: 0.8 });
   S.gfx('wash', { t: l111.t1 + 0.1, dur: 1.2, in: 0.7, out: 0.01, color: '#dff2ff' });
@@ -200,12 +207,13 @@ export async function build(S, { stage, set, chars }) {
     set.state.lit = lit; set.state.litAmt = Sc.val('litAmt', tt, 0);
     set.state.spin = tt * 0.6; set.state.face = set.state.litAmt > 0.02 ? 0.25 : null;
     set.update(tt);
+    if (has('echo')) chars.echo.root.scale.setScalar(0.72);
     // Echo rides on Eternity's head
     if (has('echo') && tt >= onHead[0] && tt < onHead[1]) {
       const e = chars.eternity; e.root.updateMatrixWorld(true);
       e.bones.head.getWorldPosition(v);
-      chars.echo.root.position.set(v.x, v.y + 0.14, v.z);
-      chars.echo.root.rotation.y = e.root.rotation.y + Math.PI;
+      chars.echo.root.position.set(v.x, v.y + 0.2, v.z);
+      chars.echo.root.rotation.y = e.root.rotation.y + 0.35;
     }
     pageGlow.material.opacity = 0.35 * (1 - smooth(3, 6, tt));
   });
