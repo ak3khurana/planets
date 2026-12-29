@@ -61,7 +61,7 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E01: "The Night the Meadow Went Quiet"
 - **Big idea:** The world belongs to God, so when part of it is hurting, it's our business to notice.
 - **Story:** On Firefly Night the whole town climbs the hill with its brightest Watch Lights, but Zip flashes his signal over the meadow again and again and nothing answers. Embarrassed, he does his old "Okay, bye!" and zips away, and from high above he sees what nobody has noticed: a mat of floating rubbish (the Drift) choking the bay, and a pale ghost-shape where the reef used to glow. In Act 3, instead of leaving the story as he always does, he comes back and asks for one minute of darkness with every lamp covered, which costs a frightened town (Lumi most of all) its feeling of safety. In the silence a single faint flash answers him; the central literal metaphor is Zip's flash, unanswered until the town makes room for the dark.
-- **Story Light:** John 1:1–5: in the beginning was the Word; all things were made through Him; the light shines in the darkness.
+- **Story Light:** Psalm 8:1–9: looking up at the moon and the stars, David wonders why God cares about people at all, yet God has crowned them with glory and given them His works to look after: sheep and cattle, the birds of the sky and the fish of the sea. Beacon closes on Jesus, the true Son of Man, crowned with glory (Hebrews 2:9).
 - **Songs:**
   - "Firefly Night" (Zip and the town, bouncy festival march): "Climb the hill and bring a light, it's the night the meadow sings!"
   - "Whose World Is This?" (Beacon, sea shanty, this season's theme verse, call-and-response): "Who hung the moon and who taught the tide? (Whose world is this?) It's His, and we keep it!"
@@ -74,7 +74,7 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E02: "The Jar in the Oldest Room"
 - **Big idea:** What we're given to keep belongs to someone else, so we look after it their way, not ours.
 - **Story:** Behind the ivy door is Beacon's oldest room, where a wax-sealed clay jar on a dusty shelf is labelled in Sava's handwriting, "For when the meadow forgets." Pinch wants to be the one who saves the meadow, so when nobody's looking he pries the seal off to peek, and the old wax crumbles and seeds spill across the damp stone floor, the one thing a sleeping seed must be kept from. He has to tell Beacon he opened something that wasn't his. In Act 3 the friends gather every seed by lamplight, and Old Tallow gives a little of his own wax, which shortens him, to seal the jar again until Sava's "when" comes.
-- **Story Light:** Genesis 2:8–15: the Lord God plants a garden and puts the man in it "to cultivate and keep it." Beacon paints it as the work of the One through whom all things were made, closing on Colossians 1:16.
+- **Story Light:** Genesis 2:8–15: the Lord God plants a garden and puts the man in it "to cultivate and keep it." Beacon paints it as the work of the Son, through whom God made the worlds, closing on Hebrews 1:2.
 - **Songs:**
   - "Found It First" (Pinch, stomp-clap): "Finders keepers, that's the rule, I found it first so it's mine to use!"
   - "Given to Keep" (Beacon, hymn, Story Light): "He planted a garden and gave it away: 'Tend it and keep it,' He said."
@@ -100,10 +100,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E04: "Pale Isn't Gone"
 - **Big idea:** When part of God's world is hurting, hope tells the whole truth: pale isn't gone.
 - **Story:** The Gulls fly over the reef, see it white and silent, and do what they've always done ("Did you hear? The reef is DEAD!"), and within a day nobody comes to the beach clean and a grey doom-fog settles on the water. Bobbin, the lighted bell buoy anchored by the reef, rings until the Gulls come back to look properly, and Pinch, waterproof with his cap screwed tight, is lowered on a rope and finds faint threads of colour along the reef's edge. In Act 3 the Gulls do the harder thing: they fly round the whole town admitting they were wrong, and that the reef can still come back if the water clears. The central literal metaphor is the doom-fog, which thins as the true news spreads.
-- **Story Light:** Mark 5:21–24, 35–43: Jesus says of Jairus's daughter, "The child is not dead, but is asleep." They laugh at Him, until He takes her by the hand.
+- **Story Light:** Ezekiel 37:1–14: in a valley of dry bones God asks Ezekiel, "Can these bones live?" When Ezekiel speaks God's word and the wind of God's Spirit blows, the bones stand up alive. Beacon closes on the Spirit who raised Jesus from the dead and gives life (Romans 8:11).
 - **Songs:**
   - "Did You Hear? (Doom-Wop)" (the Gulls): "Did you hear? Did you hear? The reef is done, the end is near!"
-  - "Only Asleep" (Beacon, gentle ballad, Story Light): "They laughed when He told them, 'She's only asleep'..."
+  - "Can These Bones Live?" (Beacon, gentle ballad, Story Light): "'Can these bones live?' 'Lord, only You know'..."
   - "Did You Hear? (True News)" (the Gulls, slower and brighter): "Did you hear? It's pale, not gone! Grab a bucket, come along!"
 - **Zip's Spark:** Coral gets its colour, and much of its food, from tiny algae living inside it. When coral is stressed by water that's too warm, too dirty or too murky, it pushes them out and turns white: that's called bleaching. If the water gets better in time, the algae can come back. In the climax Pinch's look at the reef's edge shows it isn't too late.
 - **Mission:** Take a "good news walk": find three healthy, growing things outside and thank God for each one.
@@ -126,10 +126,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E06: "Granny Rosemary Remembers"
 - **Big idea:** Older people carry memories worth honouring, so we listen to them with patience.
 - **Story:** To find out what the meadow used to look like, Jyoti visits Granny Rosemary, the old herb pot who has kept the hill garden longer than anyone can remember, but Granny tells the same part three times and drifts off mid-sentence. Jyoti is in a hurry, so she finishes Granny's sentences, giggles, and finally blurts that Granny already said that. Granny goes quiet and hurt, and the memory is gone for the day. In Act 3 Jyoti comes back the next evening with nowhere else to be, sits down and hums the old tune Granny used to sing on the hill, and Granny begins to sing along and to remember.
-- **Story Light:** Luke 2:25–38: old Simeon and old Anna have waited for years in the temple, and they are the ones who recognise the baby Jesus.
+- **Story Light:** Psalm 78:1–7: God's people promise not to hide from their children what their parents told them, the wonders God has done, so that the next generation will know Him and hope in Him. Beacon closes on Jesus, the same yesterday, today and forever (Hebrews 13:8).
 - **Songs:**
   - "Hurry Up, Granny!" (Jyoti, bouncy and impatient): "Tick, tock, quick, quick, Granny, what's the end?"
-  - "My Eyes Have Seen" (Beacon with a small choir, hymn, Story Light): "My eyes have seen Your salvation, Lord..."
+  - "Tell the Children" (Beacon with a small choir, hymn, Story Light): "What our grandparents told us we won't hide; we'll tell the children, so they'll know."
   - "The Summer the Fireflies Sang" (Granny Rosemary, cracked and sweet, folk waltz; the first time we hear the season's meadow melody): "Oh, the meadow was gold and the night was deep, the summer the fireflies sang..."
 - **Zip's Spark:** Songs we learned long ago often stay safe in memory even when other memories fade, because music uses many parts of the brain at once. In the climax the old tune opens Granny's memory where questions couldn't.
 - **Mission:** Ask a grandparent or an older neighbour what the outdoors looked like when they were little, and listen all the way to the end.
@@ -152,7 +152,7 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E08: "The Watch Lights"
 - **Big idea:** We don't have to keep every light blazing out of fear, because God keeps watch over us in the dark.
 - **Story:** The town votes on switching off the Watch Lights over the meadow one night a week, and Lumi, who has never stopped being afraid of the dark, votes no; the vote is lost by one. Then she sees Flint's boat packed at the jetty, because he's leaving so the town can feel safe enough to turn its lights down, and she realises her fear is pushing away a friend who is still learning that he belongs. In Act 3 she asks him to stay one night with her on the dark end of the jetty, both of them afraid, and as their eyes slowly adjust they see the stars come out, then a flash over the meadow. Lumi asks for the vote again, and this time she says yes.
-- **Story Light:** Genesis 28:10–17: alone at night with a stone for a pillow, Jacob dreams of a stairway to heaven and wakes saying, "Surely Yahweh is in this place, and I didn't know it." Beacon closes on Jesus, who says He is that stairway (John 1:51).
+- **Story Light:** Genesis 28:10–17: alone at night with a stone for a pillow, Jacob dreams of a stairway to heaven and wakes saying, "Surely Yahweh is in this place, and I didn't know it." Beacon closes on Jesus, the one go-between who brings heaven and earth together (1 Timothy 2:5).
 - **Songs:**
   - "Every Lamp Lit" (Lumi, folk, small and honest): "Every lamp lit, every one, till the night is gone."
   - "Stairway in the Dark" (Beacon, ballad, Story Light): "A stone for a pillow and stars for a roof, and heaven came down where he lay."
@@ -165,10 +165,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E09: "The Logbook"
 - **Big idea:** Writing down what God has done helps us remember it when we start to forget.
 - **Story:** The logbook is Beacon's own, and he can't remember most of what's in it: he stopped writing years ago ("I'll remember"), and now he's ashamed of how much is gone. Pinch, desperate for clues, tries to peel the stuck pages apart, and one tears clean through the middle of a word. In Act 3 Beacon lets Old Brass and the friends do it the slow way, with blotting paper between every page, pressed flat and dried for three days. On the last page to come free, in Beacon's younger handwriting, is the entry they need, and Beacon starts a new logbook that same night.
-- **Story Light:** Luke 24:13–35: two sad friends walk to Emmaus with Jesus beside them, having forgotten everything He told them, until He opens the Scriptures and breaks the bread. Then they say, "Weren't our hearts burning within us?"
+- **Story Light:** Psalm 77:11–20: on a sleepless night the psalmist decides to remember God's wonders of old: the waters saw Him and trembled, His lightning lit up the world, and He led His people through the sea like a flock. Beacon closes on "Remember Jesus Christ, risen from the dead" (2 Timothy 2:8).
 - **Songs:**
   - "No Need to Write It Down" (Beacon, slow shanty, a little rueful): "No need to write it down, I said, it's all here in my head..."
-  - "Burning on the Road" (Beacon and Lumi, folk duet, Story Light): "Wasn't our heart burning, burning on the road?"
+  - "I Will Remember the Wonders" (Beacon and Lumi, folk duet, Story Light): "In the long night I'll remember the wonders You have done."
   - "Page by Page" (Old Brass and the friends, patient work song): "Blot it and press it and wait, little one; the slow way's the way it gets done."
 - **Zip's Spark:** Paper is made of tiny plant fibres. When it's wet, the fibres swell and stick together, and pulling them apart tears them. Dried slowly and flat, with blotting paper between the pages, they let go without ripping. In the climax the slow way saves the page.
 - **Mission:** Start a "creation thank-you book": each day this week, draw one thing God made that you're thankful for.
@@ -178,10 +178,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E10: "Bring Your Own Bowl"
 - **Big idea:** Choosing things we can use again, instead of throwing them away, keeps God's world cleaner.
 - **Story:** Mei and Lin's noodle stall serves every supper in a shiny throwaway wrapper, and the Drift is full of them, so the twins switch to washable bowls and ask everyone to bring their own. Nobody does: the queue shrinks, the takings drop, the stall nearly closes, and for the first time in their lives the twins can't finish each other's songs, because they're too busy blaming each other. In Act 3 they say sorry to each other and the Gulls carry the news round town. At supper time a parade of bowls comes down the hill: chipped bowls, mended bowls, borrowed bowls, even Old Brass's old tin helmet.
-- **Story Light:** John 2:1–11: at a wedding in Cana, Jesus has six ordinary stone water jars filled to the brim, and turns the water into the best wine of the feast.
+- **Story Light:** Jeremiah 18:1–6: Jeremiah watches a potter at his wheel; when the clay pot goes wrong, the potter doesn't throw the clay away but shapes it into a new pot. Beacon closes on the treasure God puts in clay jars: the light of Jesus's face (2 Corinthians 4:6–7).
 - **Songs:**
   - "Slurp It and Toss It" (Mei and Lin, fast swing duet): "Slurp it and toss it, the wrapper's the best!"
-  - "Six Stone Jars" (Beacon, waltz, Story Light): "Six old jars by the kitchen door, fill them to the brim and then some more."
+  - "Round Goes the Wheel" (Beacon, waltz, Story Light): "The pot came out wrong, so he shaped it again; not a scrap thrown away from the clay in his hand."
   - "Bring Your Own Bowl" (Mei, Lin and the whole town, march with clinking-bowl percussion; the echo line is for viewers): "Big bowl, small bowl, (cracked bowl too!) bring your bowl, we'll fill it for you!"
 - **Zip's Spark:** Many wrappers are made of plastic, and plastic doesn't rot away like a leaf does. Sun and waves break it into smaller and smaller pieces called microplastics, which can stay in the sea for a very long time. In the climax the washable bowls mean no new wrappers join the Drift.
 - **Mission:** Pack a snack or lunch in a box you can wash and use again, and carry a water bottle you can refill.
@@ -191,27 +191,27 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E11: "The Great Haul"
 - **Big idea:** Big jobs get done when everyone works side by side, and nobody has to earn their place by doing it alone.
 - **Story:** Flint has quietly restored the harbor's old lifeboat, the one he crewed as a teenage lantern, and to make up for the past he tries to drag the whole Drift away from the reef alone before anyone wakes. The net is far too heavy and the lifeboat starts to tip, and Flint, who once believed nobody could ever help him, has to signal the shore for help. The whole fleet rows out: Beacon's fishing boats, the twins in a washtub, the Gulls overhead. In Act 3 they find a lost net in the Drift that is still catching fish, cut the fish free together, and tow the Drift into the harbor, where the whole town sorts it by hand on the quay.
-- **Story Light:** Luke 5:1–11: after a night of catching nothing, Peter lets down his nets at Jesus's word. The catch is so big that the nets start to break and he has to call his partners in the other boat. Then he falls at Jesus's knees, "I'm a sinful man," and Jesus says, "Don't be afraid."
+- **Story Light:** Ecclesiastes 4:9–12: two are better than one; if one falls, the other lifts him up, and a cord of three strands isn't quickly broken. Beacon paints two fishermen hauling one net, closing on Jesus's promise to be there when two or three gather in His name (Matthew 18:20).
 - **Songs:**
   - "One Lantern, One Boat" (Flint, low and stubborn work shanty): "One lantern, one boat, one rope, one night, I'll put it right."
-  - "Call the Other Boat" (Beacon and the fleet, sea shanty, Story Light): "Haul away, the nets are breaking, (call your partners!) haul away!"
+  - "A Cord of Three" (Beacon and the fleet, sea shanty, Story Light): "If one falls down, the other lifts him up; (a cord of three!) won't break!"
   - "Every Lantern" (the whole fleet; Flint's shanty reprised in full harmony): "Every lantern, every boat, every rope tonight!"
 - **Zip's Spark:** Lost fishing nets, called ghost nets, can keep catching fish and other sea creatures for years after they're lost. In the climax the fleet cuts the fish out of a ghost net before towing it away.
 - **Mission:** With your family or friends, do a team litter pick at a park, beach or playground. Wear gloves, and leave anything sharp for a grown-up.
 - **Memory verse:** Ecclesiastes 4:9, "Two are better than one, because they have a good reward for their labor."
 - **Hook:** Sorting rubbish on the quay, Flint suddenly remembers what the clay lamp in that far port told him: "A meadow doesn't need new seeds. It needs its own back."
 
-### S5E12: "A Dimly Burning Wick"
+### S5E12: "The Day of Small Things"
 - **Big idea:** A small, steady light does more good than a big blaze that burns out.
 - **Story:** In a crate from the black ship's wreck, sorted out of the Drift, Wick finds one sealed vial of Glimmer in the same week the summer fair announces a Brightest Light contest. The old pull comes back hard, and after carrying the vial for a whole day he tells Old Tallow at the Lamp Circle, even though it means everyone knows how close he came; the vial goes into Old Brass's lockbox. Wick enters the contest with his own small flame, and Fizz and the blazers laugh him off the stage. In Act 3 Granny Rosemary wanders into the dark meadow, and while the big blazes gutter and burn out in the night wind, Wick's trimmed, steady flame lasts long enough to find her, curled up in Moss's tuft.
-- **Story Light:** Matthew 12:15–21: Jesus heals the crowds quietly, and Matthew remembers Isaiah's words about Him: a bruised reed He won't break, a dimly burning wick He won't quench.
+- **Story Light:** Zechariah 4:1–10: the prophet sees a golden lampstand whose seven lamps never go out, because two olive trees beside it pour in their oil day and night; God says His work is done "Not by might, nor by power, but by my Spirit," and asks, "Who despises the day of small things?" Beacon closes on Jesus's promise that the Father will give us the Counselor, the Spirit of truth, to be with us forever (John 14:16–17).
 - **Songs:**
   - "Brightest Light" (Fizz and the blazers, flashy fanfare): "Bigger, brighter, louder, higher! Who's the brightest fire?"
-  - "Bruised Reed" (Beacon with cello, hymn, Story Light): "He won't break the bruised reed, He won't snuff the smoking wick."
+  - "Not by Might" (Beacon with cello, hymn, Story Light): "Not by might, not by power, but drop by drop, by His Spirit, the little lamp burns on."
   - "Small and Steady" (Wick, soft folk-rock, his song for the season): "I don't need to blaze, I just need to stay... steady."
 - **Zip's Spark:** A candle flame is fed by melted wax climbing up the wick. A wick that's too long makes a big, smoky, flickering flame that wastes wax and burns out fast; a trimmed wick burns small, clean and long. In the climax Wick's trimmed flame outlasts every blaze.
 - **Mission:** If you ever find broken glass, a strange bottle or anything sharp outside, don't touch it. Tell a trusted grown-up straight away.
-- **Memory verse:** Isaiah 42:3, "He won’t break a bruised reed. He won’t quench a dimly burning wick. He will faithfully bring justice."
+- **Memory verse:** Philippians 1:6, "being confident of this very thing, that he who began a good work in you will complete it until the day of Jesus Christ."
 - **Hook:** Wrapped in Wick's scarf, Granny murmurs: "She told me the jar would tell you what to do when the day came. The jar has more to say."
 
 ### S5E13: "The Cork in the Drift"
@@ -230,10 +230,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E14: "Uncle Sings Anyway"
 - **Big idea:** All creation praises God in its own voice, and so can we.
 - **Story:** For the Keeping Day choir, Uncle Diya, the worst singer in the harbor, is kindly asked to "just mouth the words," so he takes himself off to the old pond where he used to sing with the frogs as a boy. The pond is silent, choked with wrappers and soap scum from the washing stones; Uncle clears it alone for a week, too sad to sing, and still the frogs don't come back. Then Jyoti and the twins join him and they move the washing stones away from the water, and one night there's a single croak, then a whole chorus. In Act 3 the choir rehearses at the pond, Uncle sings with the frogs, loud and wonderfully wrong, and nobody asks him to mouth anything ever again.
-- **Story Light:** Luke 19:37–40: as Jesus rides into Jerusalem the crowd shouts praise. When some tell Him to quiet them, He says that if they kept silent, the stones would cry out.
+- **Story Light:** Psalm 148:1–13: sun and moon, shining stars, sea creatures and the deep, fire and hail, mountains and trees, wild animals and birds, kings and children all praise the name of the Lord. Beacon closes on every creature in heaven, on earth and in the sea singing to the Lamb (Revelation 5:13).
 - **Songs:**
   - "Just Mouth the Words" (the choir, a prim little parody hymn): "Just mouth the words, dear, softly, so..."
-  - "The Stones Would Shout" (Beacon and full choir, gospel shanty, Story Light): "If they kept silent, (the stones would shout!) Hosanna!"
+  - "Praise Him, Sun and Moon" (Beacon and full choir, gospel shanty, Story Light): "Praise Him, sun and moon! (Praise Him!) Sea creatures and the deep!"
   - "Croak and Sing" (Uncle Diya and the frogs, joyful and off-key on purpose): "Croak and sing, everything, every breath and every wing!"
 - **Zip's Spark:** Frogs drink and take in air partly through their thin skin, so dirty water harms them quickly. A loud frog chorus is a sign of a healthy pond. In the climax the frogs' return tells the town the pond is clean again.
 - **Mission:** Go outside at dusk with a grown-up, keep very still and listen. Name three creatures you can hear praising God in their own voice.
@@ -243,10 +243,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E15: "The Crab Who Never Said a Word"
 - **Big idea:** God sees quiet, unseen service, and we should learn to see it too.
 - **Story:** Every morning a heap of rubbish sits beside the rock pools, so the town decides the Grumpy Crab has been hoarding it, shoos him away, and plans to fence off the pools. Lumi, who notices everyone who hides, stays up all night under the dock and sees the truth: every night the crab drags rubbish out of the pools, and he has done it for years. Standing up for him costs her, because she has to tell an angry town meeting they were wrong about someone who can't (or won't) speak for himself. In Act 3 the whole town comes to the rock pools at low tide to help, and the crab, silent as ever, lets them.
-- **Story Light:** Mark 12:41–44: Jesus sits near the temple treasury and notices what nobody else does: a poor widow dropping in two tiny coins, which is everything she has.
+- **Story Light:** Malachi 3:16–17: when people who love God speak quietly with one another, the Lord listens and hears, and a book of memory is written before Him: "They shall be mine." Beacon closes on Jesus's promise that even a cup of water given in His name won't lose its reward (Mark 9:41).
 - **Songs:**
   - "Blame the Crab" (the Gulls and the town, swing): "Who made the mess? We'd hate to be rude, but the crab's got that look and that grumpy attitude!"
-  - "Two Small Coins" (Beacon, tender ballad, Story Light): "Nobody saw but the One who sees..."
+  - "Written in His Book" (Beacon, tender ballad, Story Light): "Nobody saw but the One who sees, and He wrote it in His book."
   - "Thank the Crab" (Lumi and the town; the "Blame the Crab" tune turned warm): "Who cleaned the pools when no one would? The crab, the crab, the crab was good!"
 - **Zip's Spark:** Rock pools are home to crabs, anemones, snails and tiny fish. If you lift a rock to look underneath, put it back gently the same way up, or the creatures under it can dry out or get eaten. In the climax the town cleans the pools and turns every rock back.
 - **Mission:** Say a real thank-you to someone who serves quietly: a bin collector, a cleaner, a crossing guard or a school cook.
@@ -282,10 +282,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E18: "Turtle Night"
 - **Big idea:** Making room for others to find their way is love, not hiding.
 - **Story:** Lumi, who has spent four seasons learning to shine, finally has a place of honour: every night her flame lights the beach steps. When Zip finds a turtle nest hatching in the dunes and asks every light on the beach road to go dark, Lumi refuses, because turning down feels exactly like crawling back under the basket. That night the first hatchlings scramble up the sand toward her flame instead of the sea. In Act 3 Lumi dims to almost nothing and sits trembling in the dark, and the hatchlings turn toward the moonlight on the water and run home.
-- **Story Light:** John 13:1–15: on His last night, Jesus, who has all things in His hands, takes off His outer robe, kneels, and washes His friends' feet.
+- **Story Light:** Psalm 131:1–3: David says his heart isn't proud and his eyes aren't lofty; he has calmed and quieted his soul, like a little child resting with its mother. Beacon closes on Jesus, who calls Himself "gentle and humble in heart" (Matthew 11:29).
 - **Songs:**
   - "Don't Ask Me to Hide" (Lumi, folk ballad, the boldest she has ever sung): "I spent so long under the basket, don't ask me to go back."
-  - "The Towel and the Basin" (Beacon, hymn, Story Light): "The Lord of all knelt on the floor..."
+  - "Quiet as a Child" (Beacon, hymn, Story Light): "I have calmed and quieted my soul, like a little one at rest."
   - "Salt and Light (Lumi's verse, reprise)" (Lumi in the dark, very low, with a new last line): "...every little light has a place to glow, and tonight my place is low."
 - **Zip's Spark:** Sea turtle hatchlings find the sea by heading for the brightest, lowest horizon, which on a natural beach is moonlight and starlight on the water. Bright lights on land can lead them the wrong way. In the climax Lumi's dark lets the moon do its job.
 - **Mission:** Make a "Lights Out" sign for your bedroom door, to remind everyone to switch off when they leave.
@@ -321,10 +321,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E21: "Beacon Doesn't Know"
 - **Big idea:** Wise people keep learning, even from the young.
 - **Story:** Beacon won't hear of Zip's idea ("Sava came from across the sea; those are seeds from the Land of Morning!") and wants to scatter the whole jar over the meadow at once. Zip warns that plants brought from far away can sometimes crowd out the plants local creatures need, but Beacon, who has been right about most things for a very long time, waves him off, and Zip zips away hurt. Beacon is left with an uncomfortable thought: he might be wrong, and he has never once asked Zip to teach him anything. In Act 3 he climbs down from his pride and asks Zip to show him, and together they decide to find out where the seeds came from before a single one goes into the ground.
-- **Story Light:** Luke 2:41–52: twelve-year-old Jesus stays behind in the temple, sitting among the teachers, listening to them and asking them questions, and everyone is amazed at His understanding.
+- **Story Light:** Jeremiah 1:4–10: God calls young Jeremiah, who protests, "I am a child," and God answers, "Don't say, 'I am a child'... I have put my words in your mouth." Beacon closes on Jesus thanking His Father for showing these things to little children (Matthew 11:25).
 - **Songs:**
   - "Been Around" (Beacon, proud shanty): "I've been around since your grandma's grandma, I've seen every tide come in!"
-  - "Listening, Asking" (Lumi, folk, Story Light): "Three days they searched, and there He sat, listening, asking, learning."
+  - "Don't Say 'I'm Only Young'" (Lumi, folk, Story Light): "Don't say 'I'm only young'; I've put My words on your tongue."
   - "Been Around (Reprise)" (Beacon, softer, to Zip): "I've been around... long enough to know I don't know."
 - **Zip's Spark:** Plants carried from far away can sometimes spread so fast that they crowd out the local plants, and local creatures usually do best on the plants they grew up with. In the climax this is why Beacon agrees to wait before planting.
 - **Mission:** Find out the name of one wild plant or flower that grows naturally where you live.
@@ -347,7 +347,7 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E23: "Batten Down"
 - **Big idea:** Wise keepers get ready before the storm, for people and for creatures.
 - **Story:** Beacon warns that the biggest storm in years is coming, but it's market day and the Gulls laugh it off ("It'll blow over!"), so loose sacks, nets and half-sorted Drift are left lying on the quay. Pinch begs Beacon to move Sava's jar out of the low oldest room, but Beacon says it has been safe there for forty years. By evening the birds are flying low and the town finally scrambles, tying down boats, carrying sacks indoors, covering Moss's tuft with a sheltering crate, and opening the lighthouse to anyone whose home sits low by the water. In Act 3 most of the work is done when the wind arrives, except that the half-sorted Drift on the quay is still loose.
-- **Story Light:** Genesis 7:1–16: Noah brings his family and every kind of creature into the ark, and the Lord shuts the door behind them. Beacon closes on Jesus, who calls Himself the door to safety (John 10:9).
+- **Story Light:** Genesis 7:1–16: Noah brings his family and every kind of creature into the ark, and the Lord shuts the door behind them. Beacon closes on Christ, through whose rising we are carried safely through, as Noah's family was (1 Peter 3:20–21).
 - **Songs:**
   - "It'll Blow Over" (the Gulls, breezy swing): "Blow over, blow over, it's only a breeze!"
   - "In They Went" (Beacon and a children's choir, counting shanty, Story Light): "In they went, (two by two!) every kind of creature, me and you."
@@ -358,12 +358,12 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 - **Hook:** Lightning splits the sky. In the flash the friends see the loose Drift sliding off the quay toward the reef, and Flint's lantern rowing the lifeboat out alone into the storm after it.
 
 ### S5E24: "The Great Storm (Part 1)"
-- **Big idea:** When the storm is bigger than we are, Jesus is still Lord of the wind and the waves.
+- **Big idea:** When the storm is bigger than we are, God is still our refuge, and Jesus is with us in it.
 - **Story:** Flint tows the Drift away from the reef through towering seas, and Beacon has to keep his beam rock-steady all night to guide him through the channel Flint once knew blindfolded. Waves break over the headland and burst through the old ivy door, and the oldest room floods. Beacon, who refused to move the jar, can do nothing but keep shining while the friends wade in and find the shelf empty. At dawn Flint limps home with the reef safe and the Drift beached on the far shingle, and Beacon says the hardest words of his long life: "I was wrong about the jar."
-- **Story Light:** Mark 4:35–41: in a great storm the disciples wake Jesus ("Teacher, don't you care that we are dying?"), and He rebukes the wind: "Peace! Be still!"
+- **Story Light:** Psalm 46:1–7: God is our refuge and strength; though the waters roar and the mountains shake we won't be afraid, for there is a river that makes God's city glad, and the Lord of Armies is with us. Beacon closes on Jesus's promise, "I am with you always" (Matthew 28:20).
 - **Songs:**
   - "Hold the Light" (Beacon, deep storm shanty): "Hold the light, hold the light, I'll hold it through the night."
-  - "The Sea Lay Down" (Beacon and Lumi, hymn sung over the gale, Story Light): "'Don't You care?' cried the frightened men. 'Peace, be still,' said He, and the sea lay down."
+  - "Though the Waters Roar" (Beacon and Lumi, hymn sung over the gale, Story Light): "Though the waters roar and the mountains shake, we will not fear, for God is here."
   - "Hold the Light (Reprise)" (Flint, far out, flashing the old lifeboat signal back at the beam): "I see it, I see it, I'm coming in."
 - **Zip's Spark:** Wind makes waves. The stronger the wind, and the longer it blows across open water, the bigger the waves get, and floating things are pushed downwind. In the climax Zip works out from the wind which way the jar must have drifted.
 - **Mission:** After a windy day, go out with a grown-up and pick up the litter the wind has scattered.
@@ -373,10 +373,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E25: "The Great Storm (Part 2)"
 - **Big idea:** God's tender care is over every creature, so we go after the one who's caught.
 - **Story:** Only the Gulls can reach the drifting rubbish in time, but Gus, slow as always, flies straight into an almost invisible tangle of old fishing line and is caught fast, flapping in the swell. Gilly and Gully can't free him without being caught too, so for once they don't sing: they fly home screaming for help. In Act 3 the whole harbor goes out (Flint's lifeboat, the fleet, Old Brass with his snips, Pinch calling directions from the bow), cuts Gus free strand by strand, and brings the jar home too. It has cost them, because the jar's base has cracked open and a third of the seeds are soaked in salt water, but inside the broken base, safe in a twist of wax, is a folded letter from Sava.
-- **Story Light:** Matthew 14:22–33: Jesus walks to His friends across the stormy sea; Peter steps out, starts to sink and cries, "Lord, save me!", and Jesus immediately reaches out His hand and catches him.
+- **Story Light:** Psalm 18:16–19: in deep trouble David cries out, and the Lord reaches down from on high, takes hold of him and draws him out of many waters, "because he delighted in me." Beacon closes on Christ, who rescues us out of the dark (Colossians 1:13–14).
 - **Songs:**
   - "Did You Hear? (Mayday)" (Gilly and Gully; the Gull hook turned frantic, no swing): "Did you hear? Did you hear? Gus is caught, come quick, come here!"
-  - "He Caught Him" (Beacon, ballad, Story Light): "'Lord, save me!' And His hand was already there."
+  - "He Drew Me Out" (Beacon, ballad, Story Light): "He reached down from on high and drew me out of deep waters."
   - "Strand by Strand" (the rescuers, steady rowing shanty; Gus joins on the last line, one beat late as always, and everyone laughs with relief): "Strand by strand, hand by hand, bring him home to land."
 - **Zip's Spark:** Old fishing line is strong and almost invisible. Birds and sea animals can get tangled in it and can't get free by themselves, which is why line should always go in a bin. In the climax the rescuers cut Gus free one strand at a time.
 - **Mission:** If you see string, fishing line or balloon ribbon outside, pick it up with a grown-up and put it in a bin.
@@ -399,10 +399,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E27: "Downstream"
 - **Big idea:** What we put into the world upstream lands on our neighbours downstream, so love them as yourself.
 - **Story:** Sava's map says the tallest meadow grass grew at the stream bend, but the meadow stream has slowed to a smelly trickle, because for years Old Tallow has kept the chapel tidy by tipping his leaves and supper scraps into it "because it carries them away." The pile has dammed the stream at the bend, so the meadow below is drying out and the Diyas' washing pool stinks. It costs Old Tallow his pride to admit it at the Lamp Circle, where he's usually the one doing the listening. In Act 3 he leads the dig himself, the stream runs clear again, and he starts the town's first proper leaf heap instead.
-- **Story Light:** Mark 12:28–34: a teacher of the law asks Jesus which commandment is the most important, and Jesus answers: love God with all you are, and love your neighbour as yourself.
+- **Story Light:** Ezekiel 34:17–19: God asks the strong sheep why they drink the clear water and then muddy the rest with their feet, so the weaker sheep must drink what they have fouled. Beacon closes on Jesus's golden rule: do to others what you'd want them to do to you (Matthew 7:12).
 - **Songs:**
   - "Away It Goes" (Old Tallow, creaky music-hall number): "Plop it in the water and away it goes!"
-  - "The Greatest Two" (Beacon, hymn, Story Light): "Love the Lord your God with all you are, and your neighbour as yourself."
+  - "Clear Water" (Beacon, hymn, Story Light): "Is it a small thing to drink the clear water, then muddy the rest with your feet?"
   - "Down It Goes" (Old Tallow and the diggers, work song; "Away It Goes" with its eyes opened): "Everything I send away goes down to someone's door."
 - **Zip's Spark:** A big heap of leaves and scraps rotting in slow water uses up the oxygen that fish and other water creatures need to breathe. In the climax clearing the heap lets the stream run fast and fresh again.
 - **Mission:** Help a neighbour sweep or rake leaves into a pile for compost, instead of into a drain or a stream.
@@ -425,10 +425,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E29: "Leave Some for the Birds"
 - **Big idea:** Take what you need and leave enough for others, God's creatures included.
 - **Story:** Pinch picks every blackberry on the hill for the autumn pie contest ("more berries, more pies, more prizes"). The next morning the thrushes and blackbirds are hopping hungrily around bare bushes, days before their long flights south. Pinch's pies win, but half the berries go mouldy in his crate before he can use them. In Act 3 he gives the rest away to neighbours, and with Lumi and Jyoti he plants berry bushes along the meadow edge and leaves the hill's seed heads standing for the birds.
-- **Story Light:** Exodus 16:13–21: God feeds His people in the wilderness with manna, enough for each day, and whatever they hoard goes bad. Beacon closes on Jesus, the bread of life (John 6:35).
+- **Story Light:** Psalm 147:7–11: God covers the sky with clouds, sends the rain, makes grass grow on the mountains, and gives food to the animals and to the young ravens when they call. Beacon closes on Jesus's warning that life isn't about having more and more things (Luke 12:15).
 - **Songs:**
   - "One for Me" (Pinch, greedy stomp-clap): "One for the pie and one for me and one for later, one, two, three!"
-  - "Enough for Today" (Beacon, hymn, Story Light): "Enough for today, enough for each one, gather it in when the morning has come."
+  - "Enough for Today" (Beacon, hymn, Story Light): "He feeds the young ravens whenever they call; there's enough for today, enough for us all."
   - "Enough" (Pinch, slow, sharing berries door to door; "One for Me" slowed right down): "One for the pie... and one for the birds... and that's enough."
 - **Zip's Spark:** In autumn many birds eat lots of berries and seeds to build up fat for the winter, or for long migration flights. In the climax the berries and seed heads Pinch leaves become the birds' fuel.
 - **Mission:** Leave the seed heads on garden flowers for the birds this autumn, or put out a few seeds on a feeder.
@@ -438,10 +438,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E30: "Lost Birds"
 - **Big idea:** Turning our lights down can help God's travelling creatures find their way.
 - **Story:** Night after night the migrating flocks circle the Watch Lights until tired birds drop onto roofs and the quay, and Zip can't get the town to switch off more than a handful of lamps, because the Watch Lights still feel safe. Then Granny Rosemary is lost again at dusk, and when Jyoti and Zip bring her home she says what nobody expected: "I know what it is to circle and circle and not find the way down." Her words do what Zip's facts couldn't. In Act 3 the town agrees to "Bird Nights" with every outside light off, and the next morning the sky is empty, because the flocks found the stars and flew on south.
-- **Story Light:** Luke 15:3–7: a shepherd leaves ninety-nine sheep to go after the one that's lost, and carries it home on his shoulders, rejoicing.
+- **Story Light:** Isaiah 40:26–31: God brings out the stars and calls each one by name, and not one is missing; He gives strength to the weary, and those who wait for Him mount up with wings like eagles. Beacon closes on Jesus, who longs to gather His people as a hen gathers her chicks under her wings (Luke 13:34).
 - **Songs:**
   - "Circling" (a circling woodwind melody for the birds, with Zip's anxious patter on top): "Round and round, they can't come down!"
-  - "The One That Was Lost" (Beacon, folk ballad, Story Light): "Ninety-nine safe, but one's out in the night..."
+  - "Every Star by Name" (Beacon, folk ballad, Story Light): "He calls every star by its name, and not one of them is missing."
   - "When I'm Lost" (Granny Rosemary and Jyoti, simple duet to the meadow melody): "When I'm lost, you come and find me..."
 - **Zip's Spark:** Many songbirds migrate at night and use the stars to help find their way. Bright lights on the ground can pull them off course and wear them out. In the climax the dark lets the flocks see the stars again.
 - **Mission:** Learn the name of one bird that visits where you live, and find out where it goes in winter.
@@ -451,10 +451,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E31: "The Sharing Shed"
 - **Big idea:** Sharing what we have means less waste and more neighbourliness.
 - **Story:** Wick wants a shiny new spade, rake and wheelbarrow of his own for the autumn planting, the best in town, because owning the best still feels like being somebody. He spends his candle-shop savings, then notices that every house on the hill has the same tools sitting unused in its shed. When a fallen tree blocks the meadow path, his new tools can't shift it, and Old Brass suggests something better: one big shared shed, and the town's longest iron bar. In Act 3 Wick gives his new tools to the Sharing Shed, and with the long bar as a lever a few small lamps roll the trunk aside together.
-- **Story Light:** Acts 4:32–35: the first believers share everything they have, so nobody among them is in need, while the apostles tell with great power of the risen Lord Jesus.
+- **Story Light:** Isaiah 58:6–11: God says the worship He wants is sharing your bread with the hungry and opening your home to those who have none; then your light will break out like the morning, and you will be like a watered garden. Beacon closes on the words of the Lord Jesus: "It is more blessed to give than to receive" (Acts 20:35).
 - **Songs:**
   - "All Mine" (Wick, swaggering pop): "Brand new, all mine, look at it shine!"
-  - "Nobody Went Without" (Beacon and choir, hymn, Story Light): "Nobody said 'it's mine,' and nobody went without."
+  - "Like a Watered Garden" (Beacon and choir, hymn, Story Light): "Share your bread, and your light will rise like the morning."
   - "Ours to Lend" (Wick and the town; "All Mine" as a cheerful march): "Take it, use it, (bring it back!) take it, use it, bring it back again!"
 - **Zip's Spark:** A lever is a long bar resting on a point. Push down on the long end, and the short end lifts something much heavier than you could lift on your own. In the climax the shared iron bar moves the trunk.
 - **Mission:** Lend a toy, book or tool to a friend, or borrow one instead of buying new.
@@ -464,10 +464,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E32: "The Oyster Beds"
 - **Big idea:** Every creature God made has a job, even the ones that look plain.
 - **Story:** To help clear the cloudy water over the reef, Flint and Bobbin want to rebuild the old oyster beds, but Pinch, who signed up for turtles and fireflies, is bored stiff ("They're rocks. Grey, lumpy rocks."). He skips his turn and talks the other kids into a game instead, and the tray of baby oysters they were meant to lay out dries up on the quay. In Act 3 Pinch is lowered by the reef and watches a single oyster turn the cloudy water clear around it. He goes back to the quay and lays out the next batch himself, every one.
-- **Story Light:** Mark 10:13–16: the disciples try to send children away as unimportant, and Jesus is indignant: "Allow the little children to come to me!"
+- **Story Light:** Proverbs 30:24–28: four things are small on the earth but very wise: the ants, the rock badgers, the locusts and the little lizard. Beacon closes on Jesus's tiny mustard seed, which grows into a tree where the birds make their nests (Matthew 13:31–32).
 - **Songs:**
   - "Boring!" (Pinch, sulky stomp): "Lumpy, grumpy, boring old shell!"
-  - "Don't Send Them Away" (Beacon and children's choir, Story Light): "Don't send them away, the small ones, the plain ones..."
+  - "Four Little Things" (Beacon and children's choir, Story Light): "Four little things, small on the earth, but wiser than the wise!"
   - "Brilliant!" (Pinch and Bobbin; "Boring!" turned bright, with bell): "Lumpy, bumpy, brilliant old shell!"
 - **Zip's Spark:** An oyster feeds by pumping seawater through its body and filtering out tiny bits; one oyster can clean many buckets of water a day, and an oyster bed gives crabs and little fish a home. In the climax Pinch watches the water clear around a single oyster.
 - **Mission:** Look under a stone or log for "plain" creatures (woodlice, worms, beetles), thank God for the job each one does, and put the stone back gently.
@@ -490,10 +490,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E34: "Granny's Garden"
 - **Big idea:** Serve people with them, not just for them: ask, listen and sit.
 - **Story:** Granny Rosemary can't manage her hill garden any more, so Jyoti and Pinch decide to surprise her with a "Garden of the Year" and weed it in a whirlwind while she naps. They pull out her rosemary and herb bushes as weeds: the very plants the bees love, which Granny has tended for fifty years. When Granny wakes she's heartbroken, and they realise they never once asked her, or sat with her. In Act 3 they spend a whole slow afternoon with her, and she shows them how to take cuttings from the few stems that are left, and they plant them together.
-- **Story Light:** Luke 10:38–42: Martha rushes about serving while her sister Mary sits at Jesus's feet and listens, and Jesus says Mary has chosen the good part.
+- **Story Light:** Psalm 92:12–15: those planted in the house of the Lord flourish like palm trees and cedars, and they still bear fruit in old age, full of sap and green. Beacon closes on Jesus, the true vine, in whom we bear fruit (John 15:5).
 - **Songs:**
   - "Surprise!" (Pinch and Jyoti, fast pop): "Weed it, sweep it, chop it, keep it moving!"
-  - "The Good Part" (Lumi, folk, Story Light): "Martha, Martha, sit with Me awhile."
+  - "Still Green" (Lumi, folk, Story Light): "Still bearing fruit when the hair turns grey, green as a tree by the house of the Lord."
   - "Slowly" (Granny Rosemary, Jyoti and Pinch, gentle waltz to the meadow melody): "Slowly, slowly, press it in the ground..."
 - **Zip's Spark:** Many herbs, like rosemary and mint, can grow a whole new plant from a cut stem: put the cutting in damp soil or water and it grows new roots. In the climax the cuttings save Granny's garden.
 - **Mission:** With a grown-up, put a cutting of mint, rosemary or a houseplant in water, watch it grow roots, and give it to an older neighbour.
@@ -529,10 +529,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E37: "The Longest Night"
 - **Big idea:** On a dark night the sky shows God's glory, and God's brightest light came into the world in the dark.
 - **Story:** For the winter feast on the longest night, Mei and Lin plan the brightest night market ever, with a thousand paper lanterns strung over the quay. But the harbor has been learning to keep its nights dark, and when Lin quietly asks whether the lanterns are really for the guests or just to beat last year, the twins fall out again before agreeing on an experiment: a starlight feast with one low lantern on each table. Customers grumble at first. In Act 3 Beacon dims his land-side lamp for an hour, the town looks up, and for the first time in years they see the Milky Way arching over the harbor.
-- **Story Light:** Matthew 2:1–11: wise men follow a star across the dark until it stops over the place where the child Jesus is, and they kneel and worship Him.
+- **Story Light:** Psalm 19:1–6: "The heavens declare the glory of God"; night after night the sky speaks without words, in every language on earth, and the sun runs across it "like a strong man rejoicing to run his course." Beacon closes on Jesus, "the Bright and Morning Star" (Revelation 22:16).
 - **Songs:**
   - "A Thousand Lanterns" (Mei and Lin, sparkling swing duet): "A thousand lanterns, red and gold, brighter than the stars, so we've been told!"
-  - "Under the Dark" (Beacon, carol, Story Light): "Over the desert, under the dark, they followed a star to a Child."
+  - "Night After Night" (Beacon, carol, Story Light): "Night after night the sky tells His glory; it hasn't a word, but the whole world hears."
   - "A Thousand Stars" (Mei, Lin and the town; "A Thousand Lanterns" slowed to a carol): "A thousand stars we never knew were there..."
 - **Zip's Spark:** Far from bright lights you can see thousands of stars on a clear night; in a brightly lit town you may see only a few dozen. In the climax the town dims its lights and the sky fills up.
 - **Mission:** On a clear night, go somewhere a bit darker with a grown-up and count the stars you can see. Pick a favourite.
@@ -542,10 +542,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E38: "Wick's Winter"
 - **Big idea:** When you've been helped, you can help someone else carry their load.
 - **Story:** Deep winter is hard for Flint, with no boats, no work and the cold and dark pressing in, and Wick notices his uncle has stopped coming to the Lamp Circle and sits alone on the black ship's wrecked timbers at the Rocks. Wick knows that look from the inside, and he's scared to say anything, because it would mean admitting his own hard week too. In Act 3 he goes anyway: he sits beside Flint on the cold Rocks, tells him the truth about his own craving, and walks with him to Doctor Clove and back to the Lamp Circle. Then the two of them run the Mending House warming room, sewing old wool sorted from the Drift into blankets for lamps whose oil is running low.
-- **Story Light:** Acts 9:10–19: the risen Jesus sends frightened Ananias to Saul, the man everyone fears. Ananias goes, lays his hands on him, and calls him "Brother Saul."
+- **Story Light:** Isaiah 35:1–7: the wilderness will blossom and rejoice; God's people are told to strengthen weak hands, steady shaking knees, and say to the fearful, "Be strong! Don't be afraid!" and streams break out in the desert. Beacon closes on the Father of our Lord Jesus Christ, who comforts us so that we can comfort others (2 Corinthians 1:3–4).
 - **Songs:**
   - "Just Leave Me Be" (Flint, low bluesy shanty): "Just leave me be on the rocks by the sea."
-  - "Brother Saul" (Beacon, ballad, Story Light): "He went to the door that he feared the most..."
+  - "Be Strong, Don't Fear" (Beacon, ballad, Story Light): "Steady the knees that shake and say, 'Be strong, don't fear,' and the desert will bloom."
   - "Small and Steady (Reprise)" (Wick and Flint; Wick's song from S5E12 as a duet): "I don't need to blaze, I just need to stay... with you."
 - **Zip's Spark:** Wool keeps you warm because its crinkly fibres trap air, and trapped air holds heat. In the climax old woollen scraps from the Drift become warm blankets.
 - **Mission:** With a grown-up, give a warm hat, scarf or coat you've outgrown to someone who needs it. And if something is weighing on you, tell a trusted grown-up.
@@ -581,7 +581,7 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E41: "Granny Forgets"
 - **Big idea:** God never forgets us, and love keeps remembering for those who can't.
 - **Story:** Doctor Clove tells the Diya family the honest truth: Granny Rosemary's forgetting will keep growing, and no medicine will make it go away, though love, calm and familiar things help. The next day Granny calls Jyoti "dear" and asks who she is, and Jyoti runs off and won't visit again. In Act 3 Jyoti goes back, and although Granny still doesn't know her name, she still knows exactly how to plant the rosemary cutting Jyoti brings, and they plant it together. Then Granny sings the meadow song all the way to the end, for the first time.
-- **Story Light:** Isaiah 49:14–16: God says that even if a mother could forget her own child, He will never forget His people: "I have engraved you on the palms of my hands." Beacon closes on the risen Jesus showing Thomas the marks in His hands (John 20:27).
+- **Story Light:** Isaiah 49:14–16: God says that even if a mother could forget her own child, He will never forget His people: "I have engraved you on the palms of my hands." Beacon closes on Jesus's promise that no one will snatch His sheep out of His hand (John 10:28).
 - **Songs:**
   - "Who Are You, Dear?" (Granny Rosemary, fragile, half-spoken): "Who are you, dear? You've such a kind face."
   - "Engraved" (Beacon with cello, Story Light): "Can a mother forget? Even she may forget, but I won't forget you."
@@ -594,11 +594,11 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E42: "Let It Rest"
 - **Big idea:** Letting a place rest is part of keeping it.
 - **Story:** The snow on the sown meadow is perfect for sledging, and when Flint, now the meadow's winter keeper, asks Pinch, Jyoti and the kids to sledge somewhere else, they call him a spoilsport and someone mutters about "the old smuggler" telling them what to do, so Flint walks away hurt. Then Zip shows the kids what their sledges did: they packed the snow into ice and pressed the soil hard over the sleeping seeds. In Act 3 the kids go to Flint and apologise. He helps them build the best sledge run in the harbor, on the far side of the hill, away from the meadow.
-- **Story Light:** Mark 6:30–32: when His tired friends come back from their work, Jesus says, "Come away into a deserted place, and rest awhile."
+- **Story Light:** Psalm 23:1–3: the Lord is my shepherd; He makes me lie down in green pastures, leads me beside still waters, and restores my soul. Beacon closes on Jesus, the Shepherd and Guardian of our souls (1 Peter 2:25).
 - **Songs:**
   - "Whoosh!" (the kids, fast and giddy): "Whoosh down the hill, whoosh down the hill, faster and faster and hold on still!"
-  - "Come Away and Rest" (Beacon, lullaby, Story Light): "Come away, come away, and rest awhile."
-  - "Lie Down, Little Seeds" (Flint, an unexpectedly gentle folk tune, paraphrasing Psalm 23:2; "Whoosh!" slowed to a lullaby): "Lie down, lie down, little seeds in the ground, in green pastures soon."
+  - "He Makes Me Lie Down" (Beacon, lullaby, Story Light): "He makes me lie down in the green, green grass; He leads me by waters still."
+  - "Lie Down, Little Seeds" (Flint, unexpectedly gentle, reprising Beacon's Story Light lullaby to the sleeping meadow): "Lie down, lie down, little seeds in the ground; you'll be green pastures soon."
 - **Zip's Spark:** When lots of feet or sledges press snow and soil hard (compaction), air and water can't get in, and seeds and roots struggle. In the climax the kids move the sledge run.
 - **Mission:** Stay off grass when it's very wet, frosty or newly sown, so it can rest and recover.
 - **Memory verse:** Psalm 23:2, "He makes me lie down in green pastures. He leads me beside still waters."
@@ -646,10 +646,10 @@ In Captain Beacon's oldest room the friends find a sealed clay jar of seeds labe
 ### S5E46: "Did You Hear? (The Good News)"
 - **Big idea:** The ones who once spread the fog can be the ones who carry the good news.
 - **Story:** A fog of discouragement creeps over the harbor: the meadow grass looks "ordinary," hardly anyone saw the one flash, and with every whisper of "all that work, and it's just weeds" the grey fog thickens, exactly as it did the night of the Rumor Fog. The Gulls know where fog comes from, and in front of the whole town they do the costly thing, confessing that they carried the first fog all those years ago and every doom-song since, before flying down every lane carrying only what's true. At first nobody believes them, because of who they are, until Gus's bird count, Bobbin's coloured reef and Moss's glow back them up. The whispers stop, the fog lifts, and the Gulls' long journey from rumor to good news is complete.
-- **Story Light:** John 20:1–18: weeping in the garden, Mary Magdalene thinks the risen Jesus is the gardener, until He says her name. She runs to tell the disciples, "I have seen the Lord!"
+- **Story Light:** Isaiah 52:7–10: how beautiful on the mountains are the feet of the one who brings good news, and the watchmen lift up their voices and sing together for joy. Beacon closes on the good news itself: Christ died for our sins and was raised on the third day (1 Corinthians 15:3–4).
 - **Songs:**
   - "Did You Hear? (Grey Whispers)" (the town, the original Gull hook in a minor key, whispered): "Did you hear? It's only weeds..."
-  - "Mary in the Garden" (Beacon and Lumi, tender duet, Story Light): "She thought He was the gardener, until He said her name."
+  - "On the Mountains" (Beacon and Lumi, tender duet, Story Light): "How beautiful on the mountains are the feet of the ones who bring good news!"
   - "Did You Hear? (The Good News)" (the Gulls in full swing with the whole harbor singing backup, and Gus, for the first time in five seasons, lands his line right on the beat): "Did you hear? Did you hear? The reef is back and the grass is here!"
 - **Zip's Spark:** News spreads fast when it's passed on. If each person tells three people, and each of them tells three more, then after ten rounds of telling more than fifty thousand people have heard. In the climax the Gulls start a chain of true news, and it outruns the whispers.
 - **Mission:** Tell three people one piece of good news about God's creation that you've seen this week.
