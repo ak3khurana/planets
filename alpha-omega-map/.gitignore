@@ -1,3 +1,8 @@
+tools/.cache/
+output/
+build/
+__pycache__/
+
 # Downloaded third-party media: kept out of git until each file's licence is reviewed
 assets/raw/
 assets/images/
