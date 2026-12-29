@@ -1,0 +1,9 @@
+{
+  "name": "anand-bagiya-comp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "2.5D compositor: sprites + plates + 2D faces -> frames",
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65"
+  }
+}

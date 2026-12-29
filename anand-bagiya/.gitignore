@@ -1,0 +1,8 @@
+# regenerable / heavy
+studio/cache/
+studio/build/
+studio/comp/node_modules/
+studio/assets/plates/*.png
+__pycache__/
+*.pyc
+*.tmp.mp4

@@ -1,0 +1,134 @@
+# आनंद बगिया · Anand Bagiya — Series Bible
+
+> **गीतों में बाइबल की कहानियाँ** — *Bible stories in songs*
+> Motto: **उसकी महिमा, हमारा आनंद** — *His glory, our joy*
+
+---
+
+## 1. Why this name
+
+**आनंद बगिया** means *the Garden of Joy*.
+
+- **Eden** (עֵדֶן) means *delight*. The Bible's story begins in a garden (Genesis 2). It turns in a garden (Gethsemane, John 18:1) and at an empty tomb in a garden (John 19:41). It ends beside the river and the tree of life (Revelation 22:1–2). A garden is the Bible's own picture of life with God.
+- "The chief end of man is to glorify God and to **enjoy** Him forever." *Enjoy* is **आनंद**. The name holds the purpose: joy in God, in the place where things grow.
+- Children are seeds. "राई का दाना… सब बीजों से छोटा… पर बढ़कर पेड़ हो जाता है" (Matthew 13:31–32).
+- It doesn't date. It names no technology, trend, show format or single character, so it can carry the vegetable stories now and other series for generations: songs, picture books, languages, stage shows.
+- It's easy for a three-year-old to say, and it's natural Hindi in every region.
+
+Before launch, check that the YouTube handle (`@AnandBagiya`), the domain and trademark class 41 (education/entertainment) are available.
+
+## 2. Premise
+
+Behind an ordinary Indian home there is a kitchen garden. Its vegetables are a family. Every evening, when the lamps come on, they gather under the old neem tree, and **नानी गोभी** opens her big storybook: "तो सुनो बच्चों…" As she reads, the garden turns into the world of the Bible, and the vegetables become its people.
+
+Every episode begins with a real problem a child faced that day, such as fear, jealousy, lying or feeling small. It ends with that child living out what the Bible story taught.
+
+The vegetables are a **repertory company** (बगिया कंपनी). The same lovable actors play different Bible characters in each story. This keeps the cast familiar across hundreds of episodes, and their own personalities add gentle comedy without ever bending the Scripture.
+
+## 3. Rules for sacred content
+
+1. **Faithful to Scripture.** Retell the events as the Bible records them, and quote key lines from the Hindi Bible (O.V./IRV) with the reference on screen. Simplify for children, but never contradict the text.
+2. **God is never a character on screen.** His presence is shown through light, wind, music and the Scripture read aloud.
+3. **Jesus is never played by a vegetable.** Stories of Jesus are told as Nani's illuminated storybook paintings (light, silhouette, gold leaf), with the vegetables as listeners and crowd.
+4. **Violence is handled as in a children's picture Bible**: no blood and no death on screen. Falls are shown with sound and dust, and consequences are stated gently.
+5. **Humour comes from the actors** (vanity, clumsiness, wordplay), never at the expense of God, Scripture, other faiths, castes, regions or real people.
+6. **Every child in India belongs.** The Hindi is warm and simple, and Urdu-origin words that are everyday Hindi are welcome. Family types and skin colours vary, and no region or community is a joke.
+
+## 4. The cast (बगिया कंपनी)
+
+| actor | vegetable | personality | voice design | pilot role |
+|---|---|---|---|---|
+| **नानी गोभी** | cauliflower grandmother. Her white florets are curly hair; she wears round gold spectacles and a leaf shawl | storyteller; warm, wise, playful, loves chai and riddles; "तो सुनो बच्चों…" | grandmotherly: soft female voice, slower, lower, slightly breathy | narrator |
+| **छोटू मटर** | a little pea with a curly tendril | the youngest lead; curious and kind, with a big heart, but worries he is too small; a natural singer | child: female voice, high pitch, formants raised | दाऊद (David) |
+| **भोलू कद्दू** | a big orange pumpkin | loud show-off, very funny, soft-hearted underneath; loves playing villains | big kid: male voice, lowered pitch and formants | गोलियत (Goliath) |
+| **बैंगन चाचा** | a tall, glossy eggplant | dramatic actor who insists on playing kings | theatrical baritone | राजा शाऊल (King Saul) |
+| **भिंडी तिकड़ी** (टिंकू, पिंकू, चिंकू) | three tall, slim okra brothers | posh trio who finish each other's sentences | one male voice at three pitches | the brothers एलीआब, अबीनादाब, शम्मा |
+| **आलू दादा** | an old potato with a big white moustache | gentle, slow, proud of every child | old man: low, slow, airy | यिशै (Jesse) |
+| **लहसुन बाबा** | a garlic bulb; his roots are a long white beard | quiet holy elder who listens before speaking | deep and calm | शमूएल (Samuel) |
+| ensemble | carrots and radishes (soldiers), red chillies (the hot-headed army), little cauliflower florets (the lambs) | | | |
+
+Design rules for appeal: big heads and eyes (eyes about ⅓ of the face width), pupils with two highlights, soft glossy 3D skin, rounded silhouettes readable in black, and one signature shape per character (tendril, ribs, florets, moustache, beard).
+
+## 5. Music identity
+
+- **Theme song "आनंद बगिया"** (about 40 s) opens every episode. It is call-and-response, and a toddler can join in by the second chorus.
+- Each episode has **4–5 story songs that move the plot**: one character or villain song, one counting or learning song, one Scripture song, and one anthem that carries the lesson.
+- **Closing blessing (Numbers 6:24–26)** is sung as a lullaby with the **same melody every episode**, a ritual families can keep at bedtime for life.
+- The sound blends Indian instruments (bansuri, santoor, sitar, tabla, dholak, harmonium) with an orchestra (strings, brass, timpani) for epic Bible moments.
+- Melody rules: a range of about an octave (C4–D5), so a child or parent can sing unaccompanied; strong repetition; a 4-beat hook in every chorus; Hindi word stress on the strong beat.
+- Every song is archived as melody, chords and lyrics, so it can be performed live, printed in a songbook or re-recorded by human singers.
+
+## 6. Episode structure (15–20 minutes)
+
+| | beat | about |
+|---|---|---|
+| 1 | Theme song | 0:40 |
+| 2 | The garden today: a child's problem | 1:30–2:00 |
+| 3 | "तो सुनो बच्चों…": the storybook transformation | 0:15 |
+| 4 | The Bible story in three acts, with 3–4 songs | 10–12:00 |
+| 5 | Back to the garden: the child lives the lesson (often a reprise) | 1:30–2:00 |
+| 6 | Memory verse: spoken, then repeated by the children, on screen with its reference | 0:30 |
+| 7 | Blessing lullaby and end card | 1:00 |
+
+## 7. Brand
+
+**Logo.** The wordmark **आनंद बगिया** in Baloo 2 ExtraBold, leaf green with a cream outline. A rising sun sits behind the **आ**, and a two-leaf sprout grows out of the headline stroke (शिरोरेखा) above **ब**. The mark used on its own is just the sun and sprout.
+
+**Colours.**
+
+| name | hex | use |
+|---|---|---|
+| Leaf | `#2E7D32` | wordmark, primary |
+| Sprout | `#7CB342` | accents |
+| Sun | `#FFC107` | the sun, highlights, title cards |
+| Sky | `#4FC3F7` | backgrounds |
+| Clay | `#D86A3D` | warm accents, festival |
+| Cream | `#FFF8E7` | outlines, paper, the storybook |
+
+**Watermark ("bug") burned into every video**
+- The sun-and-sprout mark plus the wordmark, in white with a soft 40% black shadow, at **72% opacity**.
+- Height **5.5% of the frame** (59 px at 1080p), placed **top-right** with a 3.5% margin.
+- Top-right keeps it clear of YouTube's own channel watermark (bottom-right), the progress bar and the lyric captions (bottom third).
+- Hidden during the first 5 seconds (the title card carries the brand) and the last 20 seconds (end-screen elements). It fades in and out over 0.5 seconds and never jumps.
+- Also upload a 150×150 transparent PNG of the sun-and-sprout mark as the YouTube **branding watermark** (Customisation → Branding), shown for the entire video. It doubles as a subscribe button.
+
+**Typography.** Baloo 2 for titles, Mukta for captions. Captions are at least 46 px at 1080p, cream with a dark outline, inside the bottom 20%.
+
+## 8. Thumbnail system
+
+A thumbnail must work at **168×94 px** on a phone. Squint at it: you should still see who it is, what they feel, and what the conflict is.
+
+1. **One hero face** with an exaggerated emotion (wide eyes, open mouth). The eyes should be at least 15% of the thumbnail height.
+2. **Scale contrast tells the story**, for example a tiny pea in front of a towering pumpkin. Keep the hero in the left third and the conflict in the right third.
+3. **At most 3 Hindi words**, in Baloo ExtraBold with a heavy dark outline, never over a face.
+4. **Complementary colours**: a warm hero against a cool sky, or the reverse. No grey.
+5. **Brand corner**: the sun-and-sprout mark, small, at bottom-left. No episode numbers, English text or clutter; those belong in the title.
+6. The same layout grammar every time, so the shelf of videos reads as one series. Compare two versions with YouTube's "Test & Compare".
+
+## 9. Release plan
+
+- **Long form:** one full story film every two weeks.
+- **Song cuts:** each story song released as its own 2–4 minute video, with lyrics on screen.
+- **Shorts:** 3–5 vertical moments per film, such as a chorus hook or a funny gag.
+- **Compilations:** "सारे गाने" jukeboxes, plus a bedtime-blessing loop.
+- **Made for Kids = Yes** on every upload. Captions in Hindi, plus an English subtitle track.
+- **Playlists:** stories in Bible order, songs, bedtime.
+
+## 10. A thousand-year legacy
+
+The children's works that have lasted for centuries are the Psalms, the parables, the Panchatantra and the oldest lullabies. What they share: **truth that does not age, melody and rhyme that live without paper or screen, simple shapes that any teller can retell, and communities that pass them on freely.** We build for that.
+
+1. **Content that does not age.** Scripture, universal childhood feelings and simple, well-made melodies. No memes, slang, gadgets or trends.
+2. **Songs that live without screens.** Every song should be singable by a mother without any instrument. Melodies are kept as sheet music and MusicXML, and there will be a printed songbook.
+3. **Keep the source, not just the output.** Scripts, lyrics, melodies, character models and the production engine are stored as plain, open formats (text, JSON, PNG, FLAC, MusicXML). Any future studio can regenerate every film at higher resolution, in new languages, or with human singers. A video file is a copy; the source is the work.
+4. **Every language of India.** All voices are generated from text, so each story can be produced in Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi, Kannada, Malayalam, Odia, Assamese, Urdu, Nepali and English, then far beyond.
+5. **Free to sing and teach.** Hymns lasted because churches could sing them freely. License the songs for free worship, school and family use, and the videos under CC BY-NC-ND 4.0, so they spread without being distorted.
+6. **Stewardship beyond any one person.** A trust holds the work under a written statement of faith. An editorial board (a theologian, a children's educator, a Hindi editor and a musician) reviews every script, and there is a written succession plan.
+7. **Redundant archives.** Keep the git repository (source and text), the Internet Archive (masters), offline cold copies (M-DISC or LTO) and a printed master book of scripts and scores in a church or library archive. Check the archives against checksums every year.
+8. **Roadmap.**
+   - Year 1: 12 Old Testament stories.
+   - Years 2–3: 24 more stories, plus a Psalms songbook.
+   - Years 3–4: the life of Jesus and the parables, told in storybook style, and the Acts of the Apostles.
+   - Year 5: a complete **52-story cycle**, one Sunday-school year, with lesson kits and colouring pages.
+   - Within a decade: 10 languages, picture books, and a stage show for Christmas and Easter.
+   - Beyond: the cast and songs become heritage, re-mastered from the source as technology changes, while the stories stay the same.

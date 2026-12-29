@@ -1,0 +1,515 @@
+[
+ {
+  "out": "00_chhota_daud_bada_parmeshwar.png",
+  "set": "elah_close",
+  "sky": "day",
+  "preset": "day",
+  "actors": [
+   {
+    "id": "goliath",
+    "x": 3.0,
+    "d": 3.4,
+    "view": "l",
+    "scale": 2.4,
+    "emotion": "booming",
+    "lookAt": "david",
+    "open": 0.7
+   },
+   {
+    "id": "david",
+    "x": -2.4,
+    "d": 0.2,
+    "view": "r",
+    "scale": 1.0,
+    "emotion": "brave",
+    "open": 0.55
+   }
+  ],
+  "props": [
+   {
+    "kind": "sling",
+    "on": "david",
+    "off": [
+     -0.46,
+     -0.5
+    ],
+    "scale": 0.7,
+    "layer": "front"
+   },
+   {
+    "kind": "spear",
+    "on": "goliath",
+    "off": [
+     0.5,
+     -0.3
+    ],
+    "rot": 0.08,
+    "scale": 0.85,
+    "layer": "back"
+   }
+  ],
+  "cam": {
+   "fit": "full",
+   "on": [
+    "goliath",
+    "david"
+   ],
+   "dy": 0.04
+  },
+  "glory": 0.25,
+  "words": [
+   {
+    "text": "छोटा दाऊद",
+    "scale": 0.8,
+    "fill": "#ffffff"
+   },
+   {
+    "text": "बड़ा परमेश्वर!",
+    "fill": "#FFD23F"
+   }
+  ],
+  "wordsX": 560,
+  "wordsY": 140,
+  "wordsSize": 140
+ },
+ {
+  "out": "01_aanand_bagiya.png",
+  "set": "garden_dusk",
+  "sky": "dusk",
+  "preset": "dusk",
+  "actors": [
+   {
+    "id": "bholu",
+    "x": 2.2,
+    "d": 2.2,
+    "view": "l",
+    "emotion": "joy",
+    "open": 0.8
+   },
+   {
+    "id": "tinku",
+    "x": 0.4,
+    "d": 3.2,
+    "view": "f",
+    "emotion": "joy",
+    "open": 0.6
+   },
+   {
+    "id": "nani",
+    "x": -3.6,
+    "d": 2.4,
+    "view": "r",
+    "emotion": "joy",
+    "open": 0.6
+   },
+   {
+    "id": "chhotu",
+    "x": -1.2,
+    "d": -0.6,
+    "view": "r",
+    "emotion": "joy",
+    "open": 0.9
+   }
+  ],
+  "cam": {
+   "fit": "full",
+   "on": [
+    "nani",
+    "chhotu",
+    "bholu"
+   ]
+  },
+  "particles": "sparkle",
+  "words": [
+   {
+    "text": "आनंद बगिया",
+    "fill": "#FFD23F"
+   }
+  ],
+  "wordsX": 960,
+  "wordsY": 150,
+  "wordsSize": 190
+ },
+ {
+  "out": "02_mera_charwaha.png",
+  "set": "hills",
+  "sky": "day",
+  "preset": "day",
+  "actors": [
+   {
+    "id": "david",
+    "x": -2.6,
+    "d": 0.4,
+    "view": "r",
+    "emotion": "joy",
+    "open": 0.7
+   },
+   {
+    "id": "lamb1",
+    "x": -0.6,
+    "d": 0.0,
+    "view": "l",
+    "emotion": "love"
+   },
+   {
+    "id": "lamb2",
+    "x": 1.4,
+    "d": 1.2,
+    "view": "l",
+    "emotion": "happy"
+   }
+  ],
+  "props": [
+   {
+    "kind": "harp",
+    "on": "david",
+    "off": [
+     -0.5,
+     -0.24
+    ],
+    "rot": -0.18,
+    "scale": 0.62,
+    "layer": "front"
+   }
+  ],
+  "cam": {
+   "fit": "full",
+   "on": [
+    "david",
+    "lamb2"
+   ]
+  },
+  "glory": 0.25,
+  "words": [
+   {
+    "text": "मेरा चरवाहा",
+    "fill": "#ffffff",
+    "stroke": "#1b3a6b"
+   }
+  ],
+  "wordsX": 1300,
+  "wordsY": 170,
+  "wordsSize": 170
+ },
+ {
+  "out": "03_main_hoon_goliath.png",
+  "set": "elah",
+  "sky": "day",
+  "preset": "day",
+  "actors": [
+   {
+    "id": "goliath",
+    "x": 1.4,
+    "d": 1.4,
+    "view": "f",
+    "scale": 1.6,
+    "emotion": "booming",
+    "open": 0.95,
+    "round": 0.1
+   },
+   {
+    "id": "carrot1",
+    "x": -3.6,
+    "d": -0.6,
+    "view": "r",
+    "emotion": "scared",
+    "open": 0.5,
+    "round": 0.9
+   }
+  ],
+  "props": [
+   {
+    "kind": "spear",
+    "on": "goliath",
+    "off": [
+     0.5,
+     -0.3
+    ],
+    "rot": 0.08,
+    "scale": 0.85,
+    "layer": "back"
+   }
+  ],
+  "cam": {
+   "fit": "full",
+   "on": [
+    "goliath",
+    "carrot1"
+   ]
+  },
+  "words": [
+   {
+    "text": "मैं हूँ",
+    "scale": 0.75,
+    "fill": "#ffffff"
+   },
+   {
+    "text": "गोलियत!",
+    "fill": "#FF6B3D"
+   }
+  ],
+  "wordsX": 330,
+  "wordsY": 160,
+  "wordsSize": 170
+ },
+ {
+  "out": "04_paanch_kankad.png",
+  "set": "brook",
+  "sky": "day",
+  "preset": "day",
+  "actors": [
+   {
+    "id": "david",
+    "x": 0.6,
+    "d": 1.8,
+    "view": "f",
+    "emotion": "excited",
+    "open": 0.85
+   }
+  ],
+  "props": [
+   {
+    "kind": "stone",
+    "on": "david",
+    "off": [
+     -0.62,
+     -0.62
+    ],
+    "scale": 1.35,
+    "layer": "front"
+   },
+   {
+    "kind": "stone",
+    "on": "david",
+    "off": [
+     -0.8,
+     -0.09
+    ],
+    "scale": 0.85,
+    "layer": "front"
+   },
+   {
+    "kind": "stone",
+    "on": "david",
+    "off": [
+     -0.52,
+     -0.09
+    ],
+    "scale": 0.85,
+    "layer": "front"
+   },
+   {
+    "kind": "stone",
+    "on": "david",
+    "off": [
+     -0.24,
+     -0.09
+    ],
+    "scale": 0.85,
+    "layer": "front"
+   },
+   {
+    "kind": "stone",
+    "on": "david",
+    "off": [
+     0.04,
+     -0.09
+    ],
+    "scale": 0.85,
+    "layer": "front"
+   },
+   {
+    "kind": "stone",
+    "on": "david",
+    "off": [
+     0.32,
+     -0.09
+    ],
+    "scale": 0.85,
+    "layer": "front"
+   }
+  ],
+  "cam": {
+   "fit": "medium",
+   "on": [
+    "david"
+   ],
+   "dx": -0.2,
+   "dy": 0.03
+  },
+  "words": [
+   {
+    "text": "पाँच",
+    "scale": 0.8,
+    "fill": "#ffffff"
+   },
+   {
+    "text": "कंकड़!",
+    "fill": "#FFD23F"
+   }
+  ],
+  "wordsX": 470,
+  "wordsY": 330,
+  "wordsSize": 210
+ },
+ {
+  "out": "05_mera_parmeshwar_bada_hai.png",
+  "set": "elah_close",
+  "sky": "gold",
+  "preset": "day",
+  "actors": [
+   {
+    "id": "david",
+    "x": -0.4,
+    "d": 1.4,
+    "view": "f",
+    "emotion": "joy",
+    "open": 0.9
+   },
+   {
+    "id": "goliath",
+    "x": 4.6,
+    "d": 3.6,
+    "view": "l",
+    "scale": 2.0,
+    "emotion": "dazed"
+   }
+  ],
+  "props": [
+   {
+    "kind": "stars",
+    "on": "goliath",
+    "off": [
+     0.0,
+     -1.05
+    ],
+    "scale": 1.0,
+    "layer": "front"
+   }
+  ],
+  "cam": {
+   "fit": "medium",
+   "on": [
+    "david"
+   ],
+   "dx": -0.18
+  },
+  "glory": 0.7,
+  "particles": "sparkle",
+  "words": [
+   {
+    "text": "मेरा परमेश्वर",
+    "scale": 0.7,
+    "fill": "#ffffff"
+   },
+   {
+    "text": "बड़ा है!",
+    "fill": "#FFD23F"
+   }
+  ],
+  "wordsX": 1400,
+  "wordsY": 180,
+  "wordsSize": 200
+ },
+ {
+  "out": "06_bada_hai_reprise.png",
+  "set": "garden_night",
+  "sky": "night",
+  "preset": "night",
+  "actors": [
+   {
+    "id": "chhotu",
+    "x": 5.6,
+    "d": 2.6,
+    "z": 0.7,
+    "view": "f",
+    "emotion": "brave",
+    "open": 0.7
+   }
+  ],
+  "cam": {
+   "fit": "medium",
+   "on": [
+    "chhotu"
+   ],
+   "dx": 0.2
+  },
+  "particles": "petals",
+  "words": [
+   {
+    "text": "मैं छोटा,",
+    "scale": 0.75,
+    "fill": "#ffffff"
+   },
+   {
+    "text": "वो बड़ा!",
+    "fill": "#FFD23F"
+   }
+  ],
+  "wordsX": 560,
+  "wordsY": 200,
+  "wordsSize": 190
+ },
+ {
+  "out": "07_aashish.png",
+  "set": "garden_night",
+  "sky": "night",
+  "preset": "night",
+  "actors": [
+   {
+    "id": "nani",
+    "x": -6.4,
+    "d": 2.6,
+    "view": "r",
+    "emotion": "warm",
+    "open": 0.4,
+    "round": 0.6
+   },
+   {
+    "id": "chhotu",
+    "x": -4.4,
+    "d": 1.4,
+    "view": "l",
+    "emotion": "sleepy"
+   },
+   {
+    "id": "chinku",
+    "x": -3.4,
+    "d": 2.4,
+    "view": "l",
+    "emotion": "sleepy"
+   }
+  ],
+  "props": [
+   {
+    "kind": "zzz",
+    "on": "chhotu",
+    "off": [
+     0.3,
+     -1.1
+    ],
+    "scale": 1.2,
+    "layer": "front"
+   }
+  ],
+  "cam": {
+   "fit": "full",
+   "on": [
+    "nani",
+    "chhotu"
+   ],
+   "dx": -0.12
+  },
+  "particles": "fireflies",
+  "words": [
+   {
+    "text": "आशीष",
+    "fill": "#FFE08A",
+    "stroke": "#1b1446"
+   }
+  ],
+  "wordsX": 1420,
+  "wordsY": 260,
+  "wordsSize": 240
+ }
+]
