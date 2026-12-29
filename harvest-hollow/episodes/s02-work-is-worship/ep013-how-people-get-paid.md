@@ -287,10 +287,10 @@
   - KJV quotations verified: Matthew 20:2, 20:6–7, 20:9, 20:12, 20:13, 20:15 (Jesus' parable, quoted exactly); Luke 10:7 (portion); Leviticus 19:13 (portion); Psalm 15:4 (portion). James 5:4 appears on the Source Card and in Sources only.
   - **Theology:** The parable (Matthew 20:1–16) is primarily about God's grace in the kingdom of heaven. The episode says so explicitly (Grandpa, in the Ring Window) and draws the secondary point (kept agreements; generosity is not injustice) carefully.
   - A denarius as a day's wage: Matthew 20:2 (consistent with Ep 10's Deep Dive).
-  - Smith's Book I, ch. 8 is paraphrased (no direct quotation).
+  - Smith's Book I, ch. 8 is paraphrased (no direct quotation). Smith: wages depend "every where upon the contract usually made between those two parties, whose interests are by no means the same." [VERIFIED R2, Dec 2026: *Wealth of Nations* I.viii, opening paragraph (Standard Ebooks / Wikisource texts)]
   - Cleaner-fish mutualism (e.g., cleaner wrasse at reef "cleaning stations") is well documented in marine biology.
   - **Sensitivity:** Otis's family is flood-affected; present generosity as neighborly love, not charity-as-pity. The "Family Job Agreement" explicitly allows non-money rewards, because families differ on paying for chores.
-  - Child-labor rules: Hollow summer jobs are make-believe; the Owl directs real teens to local rules [LOCALIZE] [VERIFY AT PRODUCTION].
+  - Child-labor rules: Hollow summer jobs are make-believe; the Owl directs real teens to local rules. The script states no specific ages or limits, so the line stays accurate as rules change. As of Dec 2026: in the US, the federal minimum age for most non-farm jobs is 14, and the stricter of federal or state law applies; in the UK, local councils set rules and permits, and some allow part-time work from 13. [VERIFIED R2, Dec 2026: US DOL YouthRules / WHD Fact Sheet #43; GOV.UK, "Child employment"] [LOCALIZE] [VERIFY AT PRODUCTION]
 - **Localization Notes:** Tipping customs vary widely (common in the US; less so in parts of Europe and Asia), so adjust the Owl's tips line [LOCALIZE]. "Pay slip" = "pay stub" (US) = "salary slip" (India). Coins work universally. Consider a local gloss for "denarius."
 - **Description-Box Disclaimer:** "This video is for educational purposes only and is not individual financial, tax, legal, or insurance advice. Rules and numbers vary by country and change over time; consult a qualified professional for your situation."
 

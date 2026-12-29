@@ -284,7 +284,7 @@
   - KJV quotations verified: Genesis 41:16, 41:34, 41:57; Proverbs 21:20. Genesis 41:49 ("as the sand of the sea") is quoted in part. Pip's line about the birds paraphrases Matthew 6:26 and is spoken in his own words, not presented as a quotation.
   - **Theology:** The episode deliberately holds Matthew 6:26 and 6:34 together with Genesis 41 and Proverbs 22:3: God provides *and* we plan; prudence without panic. Never imply that saving earns God's favor.
   - Clason's maxim ("a part of all you earn is yours to keep") is from *The Richest Man in Babylon* (1926). The book is fiction; Hootsworth says so.
-  - Franklin: *Poor Richard's Almanack* (1737) contains "A penny sav'd is Twopence clear." The modern "a penny saved is a penny earned" is a later rewording. Fact-check the spelling against a facsimile.
+  - Franklin: *Poor Richard's Almanack* (1737) contains "A penny sav'd is Twopence clear." The modern "a penny saved is a penny earned" is a later rewording. [VERIFIED R2, Dec 2026: Library of Congress, *Inside Adams* blog, "Ben Franklin: A Penny Sav'd is Twopence Clear" (2019), giving the 1737 couplet as "A Penny sav'd is Twopence clear, A Pin a day is a Groat a Year."]
   - The personal saving rate is a changing statistic; no number is given on screen [VERIFY AT PRODUCTION if one is added].
   - Squirrel scatter-hoarding and the germination of unrecovered nuts are well established (e.g., gray squirrels and oaks). Giant tortoise lifespans exceeding 150 years are documented. House sparrows do not cache food, which supports Pip's line.
   - Woolly-bear caterpillar forecasting is folklore; Hootsworth's line correctly says so.

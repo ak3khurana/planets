@@ -277,7 +277,7 @@
 - **Accuracy & Sensitivity Notes:**
   - KJV quotations verified: 1 Kings 5:6 (portion, Solomon's words to Hiram); 1 Kings 5:9 ("by sea in floats," Hiram's reply); Proverbs 22:29. "Mean" in the KJV of Proverbs 22:29 means low-ranking or obscure.
   - Proverbs 22:29 falls within the "words of the wise" section (Proverbs 22:17–24:22), so the script attributes it to "the book of Proverbs," not to Solomon by name.
-  - Smith quote: "Nothing is more useful than water" is from *WoN* Book I, ch. 4; the rest is paraphrased. Smith's five circumstances (Book I, ch. 10) are paraphrased. The marginal revolution (Jevons 1871, Menger 1871, Walras 1874) is standard history of economic thought. Becker's Nobel Prize: 1992.
+  - Smith quote: "Nothing is more useful than water" is from *WoN* Book I, ch. 4 ("Of the Origin and Use of Money"); the rest is paraphrased. Full sentence: "Nothing is more useful than water: but it will purchase scarce any thing... A diamond, on the contrary, has scarce any value in use." [VERIFIED R2, Dec 2026: Wikipedia, "Paradox of value" (quoting *WoN*, "Of the Origin and Use of Money"); Smith text excerpts via LitCharts/Adam Smith Works] Smith's five circumstances (Book I, ch. 10) are paraphrased. The marginal revolution (Jevons 1871, Menger 1871, Walras 1874) is standard history of economic thought. Becker's Nobel Prize: 1992.
   - Sowell is paraphrased, not quoted.
   - Diamond and graphite are both pure carbon (allotropes).
   - **Theology/Sensitivity:** The episode explicitly separates economic value from human worth (Genesis 1:27). Low-paid and unpaid work (parents, caregivers, volunteers) is never belittled. Avoid any suggestion that wealth signals God's favor.

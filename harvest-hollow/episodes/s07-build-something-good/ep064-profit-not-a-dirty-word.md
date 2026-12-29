@@ -183,7 +183,7 @@
 **PROFESSOR HOOTSWORTH:** F. A. Hayek added that prices and profits carry knowledge no single planner could ever gather, like a vast, silent conversation among millions of people.
 [SOURCE CARD: F. A. Hayek, "The Use of Knowledge in Society," *American Economic Review*, 1945]
 **PROFESSOR HOOTSWORTH:** And profit is often smaller than people think. Many grocery stores keep only about one to three cents of profit from each dollar of sales. Beanstalk kept ten coins out of forty, which is twenty-five percent. But notice: Benny paid himself just half a coin an hour. Count his labor at a fair wage, and his true profit is much thinner.
-[ON-SCREEN TEXT: Many grocery stores: about 1–3¢ profit per $1 of sales (VERIFY AT PRODUCTION; LOCALIZE currency)]
+[ON-SCREEN TEXT: Many grocery stores: about 1–3¢ profit per $1 of sales (LOCALIZE currency)]
 [ON-SCREEN TEXT: Beanstalk margin: 10 ÷ 40 = 25% (before a fair wage for Benny)]
 **PROFESSOR HOOTSWORTH:** Theologian Wayne Grudem argues that profit itself is morally good when it's earned by making things that truly help people. But Jesus asked the sharpest question of all: "For what shall it profit a man, if he shall gain the whole world, and lose his own soul?"
 [ON-SCREEN TEXT: Mark 8:36]
@@ -253,7 +253,7 @@
 - **Accuracy & Sensitivity Notes:**
   - KJV verified: Genesis 30:27, 30:30, 31:7; Proverbs 14:23; Mark 8:36; Luke 10:7 ("the labourer is worthy of his hire," quoted by Grandpa); 1 Timothy 6:10 referenced (paraphrased, "the love of money"). Context: Jacob served Laban about twenty years (Genesis 31:38, 41).
   - **Beanstalk math (computed):** 20 × 2 = 40 revenue; Ada's crew 20 + rent 4 + safety check 2 + Rope & Repair 4 = 30 costs; profit 10; margin 25%. Split 1 + 4 + 5 = 10. Benny's pay 5 coins ÷ 10 hours = 0.5 coin/hour.
-  - Grocery net margins of roughly 1–3% are commonly reported for US supermarkets [VERIFY AT PRODUCTION]; phrase as "many grocery stores."
+  - Grocery net margins of roughly 1–3% are commonly reported for US supermarkets; phrase as "many grocery stores." FMI (The Food Industry Association) put the industry's net margin at 1.6% in 2023, about 1% in 2019, and has described a roughly 1% margin as typical over decades. [VERIFIED R2, Dec 2026: Grocery Dive, "Grocery industry profit margins fall to pre-pandemic levels: FMI"; FMI Supermarket Facts.] [VERIFY AT PRODUCTION: current statistic; latest FMI figure.]
   - Mises, "Profit and Loss," was written for the Mont Pèlerin Society meeting in 1951 (later collected in *Planning for Freedom*). Hayek (1945) is *AER* 35(4). Both are paraphrased, not quoted.
   - Grudem's view is paraphrased (*Business for the Glory of God*, chapter on profit).
   - Guardrail: Grandpa explicitly rejects both "poverty-as-holiness" and "wealth-as-holiness."

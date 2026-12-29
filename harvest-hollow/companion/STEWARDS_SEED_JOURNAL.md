@@ -264,7 +264,7 @@ Each page has the memory verse, the big idea, the week's Steward Challenge, ques
   2. How did Benny's work add value to the acorn? What does our family's work add value to?
 - **🌳 Oaks ask:**
   1. Luther taught that ordinary work can be a calling. What work in your life (school, chores, a job) could you see as your vocation right now?
-  2. Sayers argued that shoddy work dishonors God. Can doing a job well be a form of worship even if the job has nothing "religious" about it? Where do you see that tension in modern work?
+  2. Sayers argued that no amount of piety makes up for shoddy work. Can doing a job well be a form of worship even if the job has nothing "religious" about it? Where do you see that tension in modern work?
 - **Family Activity (15–20 minutes): "The Value-Add Workshop."** Choose one ordinary thing: a plain paper bag, a smooth rock, a scrap of wood, or a bowl of muffin ingredients. Take a "before" photo. Work on it together to make it more useful or beautiful: decorate the bag as a gift bag, paint the rock as a paperweight, bake the muffins. Take an "after" photo. Then ask: Where did the extra value come from? Who will this bless? Finish by reading Colossians 3:23 together.
 - **Family Prayer:** "Dear God, thank You for working first, and for making us to work too. Help our family do every job, big or small, heartily, as for You. Bless our neighbors through the work of our hands. In Jesus' name, amen."
 
@@ -2564,7 +2564,7 @@ Each page has the memory verse, the big idea, the week's Steward Challenge, ques
   1. What happened to the glowing Sparkle Sprout seeds on day three?
   2. Why did Benny say no to the jet-pack?
 - **🌿 Saplings ask:**
-  1. Explain "Price is what you pay. Value is what you get" with an example from your own life.
+  1. Explain "Price is what you pay; value is what you get" with an example from your own life.
   2. The ten spies let fear bend the facts; Benny let excitement bend them. Which one tempts you more?
 - **🌳 Oaks ask:**
   1. Why would a research analyst's opinion be less trustworthy if their firm earned fees from the company they were rating? How do rules try to fix that?

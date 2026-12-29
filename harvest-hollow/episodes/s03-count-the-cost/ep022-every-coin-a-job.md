@@ -256,7 +256,7 @@
   - KJV verified: Exodus 35:21 (partial quote); Exodus 36:5; Exodus 36:7 (partial quote); Proverbs 21:5. Deuteronomy 16:14 is **paraphrased and marked**. Moses' proclamation (Exodus 36:6) is summarized, not quoted.
   - Grandpa explicitly guards against a prosperity reading ("God doesn't promise that every budget will overflow").
   - "Want" in Proverbs 21:5 (KJV) means lack or poverty; the episode explains this.
-  - Soman & Cheema (2011): field experiment with construction workers in rural India; partitioned envelopes increased saving, and envelopes printed with pictures of the workers' children increased it further. [Fact-checker: confirm the children's-photo detail against the paper.]
+  - Soman & Cheema (2011): field experiment with construction workers in rural India; partitioned envelopes increased saving, and envelopes printed with pictures of the workers' children increased it further. [VERIFIED R2, Dec 2026: CFPB, *Evidence-Based Strategies to Build Emergency Savings* (2020), summarizing the paper: participants got plain envelopes or envelopes with pictures of their children, and "both the visual reminders (pictures) and partitioning (multiple envelopes) improved savings"; the setting was an infrastructure-construction project in rural India.]
   - 50/30/20: described as "popularized in a 2005 personal-finance book," with no authors named (they include a living politician). Math checked: $3,000 → $1,500 / $900 / $600.
   - Larry Burkett (1939–2003) founded Christian Financial Concepts, which merged with Howard Dayton's Crown Ministries in 2000 to form Crown Financial Ministries.
   - Feast math checked: first draft 105; 105 + 10 + 10 = 125; 125 − 100 = 25 over; cuts 5 + 3 + 5 + 12 = 25; final 10 + 10 + 20 + 35 + 12 + 5 + 8 = 100. Pip: 1 + 3 + 2 + 3 + 1 = 10.
@@ -295,6 +295,6 @@
 - **Scripture (KJV):** Exodus 25:8–9; Exodus 35:4–29 (especially 35:21); Exodus 36:1–7; Deuteronomy 16:13–15 (paraphrased); Proverbs 21:5; Proverbs 3:9 (Seed from the Past context).
 - Soman, D., & Cheema, A. (2011). "Earmarking and Partitioning: Increasing Saving by Low-Income Households." *Journal of Marketing Research*, 48 (Special Issue), S14–S22.
 - Thaler, R. H. (1999). "Mental Accounting Matters." *Journal of Behavioral Decision Making*, 12(3), 183–206.
-- Burkett, L. *The Family Budget Workbook*. Northfield Publishing. [Fact-checker: confirm edition and year.]
+- Burkett, L. (1993). *The Family Budget Workbook: Gaining Control of Your Personal Finances*. Northfield Publishing (Moody Publishers). ISBN 978-1-881273-20-2. [VERIFIED R2, Dec 2026: Moody Publishers listing, published 10 Aug 1993. Not to be confused with Burkett's *Family Financial Workbook* (Moody, rev. ed. 2002).]
 - Crown Financial Ministries, budgeting resources (crown.org).
 - Seeley, T. D. (2010). *Honeybee Democracy*. Princeton University Press. (Honeybee colony life and division of labor.)

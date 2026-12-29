@@ -270,8 +270,8 @@
   - **History:** The Laws of Hammurabi (c. 1754 BC) include provisions on deposits and loans; "nearly four thousand years ago" is accurate. Mesopotamian temples and palaces functioned as storehouses and lenders. London goldsmith-bankers' receipts and notes in the 1600s are a standard part of banking history. The Bank of England was founded in 1694 (series bible verified).
   - Etymology of "bank" from Italian *banco/banca* ("bench, counter") is standard (OED).
   - **McLeay, Radia & Thomas (2014)**, *Bank of England Quarterly Bulletin* 2014 Q1: lending creates deposits. Hootsworth presents it fairly as the central bank's description, alongside the simpler textbook model.
-  - **US reserve requirements** were reduced to zero effective March 2020 [VERIFY AT PRODUCTION that this remains current].
-  - **Deceptive caching:** Steele et al. (2008), *Animal Behaviour*, reported gray squirrels making empty "caches" when watched by potential pilferers. Confirm the citation details.
+  - **US reserve requirements** were cut to zero percent, announced 15 March 2020 and effective 26 March 2020. The Fed says it has no current plans to bring them back. [VERIFIED R2, Dec 2026: Federal Reserve Board, "Reserve Requirements" page, federalreserve.gov/monetarypolicy/reservereq.htm; still zero as of that page in Dec 2026] [VERIFY AT PRODUCTION that this remains current]
+  - **Deceptive caching:** Steele et al. (2008), *Animal Behaviour* 75(2), 705–714, reported eastern gray squirrels digging and covering holes while still holding the nut ("deceptive caching"), more often when potential pilferers were near. When squirrels did this, human observers found the real acorn only about one time in ten. [VERIFIED R2, Dec 2026: Semantic Scholar record for Steele, Halkin, Smallwood, McKenna, Mitsopoulos & Beam (2008); National Wildlife Federation, "Baffling the Bandits" (2008), on Steele's study. Full paper not viewed.]
   - The 2%/6% spread example is illustrative, not a real rate; it's labeled "say" in dialogue.
   - **Sensitivity:** Some families are "unbanked" or distrust banks for good reasons. The episode presents banking as wise and helpful without shaming those who aren't using one.
 - **Localization Notes:** Kids' accounts generally require a parent or guardian on the account; rules and minimum ages vary by country [LOCALIZE]. Deposit insurance names are covered in Ep 39 (FDIC/DICGC/FSCS) [LOCALIZE]. "Exchangers" (KJV) may need a gloss in translation: "money-changers or bankers."
@@ -295,6 +295,6 @@
 - *The Code of Hammurabi* (c. 1754 BC). Trans. L. W. King (1915), available via the Yale Avalon Project.
 - McLeay, M., Radia, A., & Thomas, R. (2014). "Money Creation in the Modern Economy." *Bank of England Quarterly Bulletin*, 2014 Q1, 14–27.
 - Bank of England. "Our History" (founding, 1694), bankofengland.co.uk.
-- Board of Governors of the Federal Reserve System (2020). Press release on reserve requirement ratios, March 15, 2020 [VERIFY AT PRODUCTION].
+- Board of Governors of the Federal Reserve System (2020). Press release on reserve requirement ratios, March 15, 2020; see also "Reserve Requirements," federalreserve.gov/monetarypolicy/reservereq.htm.
 - Steele, M. A., et al. (2008). "Cache Protection Strategies of a Scatter-Hoarding Rodent: Do Tree Squirrels Engage in Behavioural Deception?" *Animal Behaviour*, 75(2), 705–714.
 - For older students: Sowell, T. *Basic Economics* (5th ed., 2014), chapters on banking and money.

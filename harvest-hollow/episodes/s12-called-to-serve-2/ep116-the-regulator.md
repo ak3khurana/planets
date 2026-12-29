@@ -232,7 +232,7 @@
 - **Pacing & Accessibility:** Red flags are shown with a flag icon *and* the word "RED FLAG," not color alone. Whistle SFX are kept at a comfortable volume. Caption all lyrics.
 - **Accuracy & Sensitivity Notes:**
   - KJV verified: Deuteronomy 16:19; 2 Chronicles 19:6–7 (quoted in part: "Take heed what ye do: for ye judge not for man, but for the LORD"; "nor respect of persons, nor taking of gifts"). Context: 2 Chronicles 18:1–19:11; Jehu the seer's rebuke in 19:2.
-  - SEC established by the Securities Exchange Act of 1934; FCA began operating 1 April 2013; SEBI established 1988 and given statutory powers by the SEBI Act 1992; RBI 1935. CAMS is awarded by ACAMS [VERIFY AT PRODUCTION].
+  - SEC established by the Securities Exchange Act of 1934; FCA began operating 1 April 2013; SEBI established 1988 and given statutory powers by the SEBI Act 1992; RBI 1935. CAMS is awarded by ACAMS [VERIFIED R2, Dec 2026: SEC transcript on sec.gov (June 6, 1934); GOV.UK, Financial Services Bill royal assent, and FSA 2012/13 annual report (FCA from 1 April 2013); Wikipedia "List of regulators in India" (SEBI statutory powers 30 January 1992; RBI 1 April 1935); acams.org CAMS pages].
   - Markopolos submitted warnings to the SEC beginning in 2000; SEC OIG report (Report No. OIG-509), August 2009 [VERIFY AT PRODUCTION].
   - Stigler (1971); Nobel Memorial Prize 1982.
   - Swan Upping: annual census of mute swans on the Thames, dating to the 12th century; today it emphasizes conservation and health checks.

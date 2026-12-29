@@ -188,7 +188,7 @@
 [MUSIC: Pizzicato "thinking" theme.]
 
 **PROFESSOR HOOTSWORTH:** Myth or fact? Not today. Today it's *Trick or True*. Sprouts, this part is for the big kids and grown-ups, but there's a glowing surprise at the end.
-**PROFESSOR HOOTSWORTH:** In the mid-1900s, psychologist B. F. Skinner found that animals pressed a lever most persistently when rewards came *unpredictably*, after an unknown number of tries. He called it a variable-ratio schedule. It's the engine inside slot machines, and inside Fenton's machine.
+**PROFESSOR HOOTSWORTH:** In the mid-1900s, psychologist B. F. Skinner and his colleague Charles Ferster found that animals, like pigeons pecking a key, kept at it most persistently when rewards came *unpredictably*, after an unknown number of tries. It's called a variable-ratio schedule. It's the engine inside slot machines, and inside Fenton's machine.
 [SOURCE CARD: C. B. Ferster & B. F. Skinner, *Schedules of Reinforcement*, 1957]
 **PROFESSOR HOOTSWORTH:** Today it often appears in video games as "loot boxes": paid mystery prizes. In a survey of more than seven thousand gamers, David Zendle and Paul Cairns found that the more people spent on loot boxes, the more severe their problem-gambling symptoms tended to be. That's a link, not proof of cause. But it's a warning worth hearing.
 [SOURCE CARD: Zendle & Cairns, "Video game loot boxes are linked to problem gambling," *PLoS ONE*, 2018]
@@ -262,8 +262,8 @@
 - **Accuracy & Sensitivity Notes:**
   - KJV verified: Genesis 27:19, 27:22, 29:25, 32:27, 32:28; Ephesians 4:25. Context verified: goat skins (27:16); Esau's anger and Jacob's flight to Haran (27:41–43); about twenty years away (31:38, 41); Jacob means "heel" or "supplanter" (25:26; 27:36); "I have seen God face to face" (32:30). God's words are used only as written in Genesis 32:28.
   - **Math (computed):** 40 × 3/10 = 12 coins/day; 40 × 5/10 = 20 coins/day. Beanstalk week: 18 × 2 = 36 revenue; Ada's crew 18 + fixed 10 = 28; profit 8. Two weeks of Beanstalk profit at this pace is 16, which is less than 20 ("more than Beanstalk makes in two weeks" is true at this week's pace).
-  - Ferster & Skinner (1957) is the standard source on variable-ratio schedules. Skinner's best-known work used pigeons and rats; we say "animals."
-  - Zendle & Cairns (2018), *PLoS ONE* 13(11): e0206767; survey of 7,422 gamers [VERIFY AT PRODUCTION]. The finding is correlational; the script says so.
+  - Ferster & Skinner (1957) is the standard source on variable-ratio schedules; Skinner studied schedules at length with pigeons pecking a key, so the script now says "animals, like pigeons pecking a key" instead of "pressed a lever," and credits Ferster as co-author. Variable-ratio schedules give the highest response rates and greatest resistance to extinction of the simple schedules, and slot machines pay out on one. [VERIFIED R2, Dec 2026: Wikipedia, "Reinforcement (psychology)"; Ferster & Skinner (1957), Appleton-Century-Crofts (WorldCat record).]
+  - Zendle & Cairns (2018), *PLoS ONE* 13(11): e0206767; survey of 7,422 gamers; loot-box spending was linked to problem-gambling severity (η² = 0.054). The finding is correlational; the script says so. A minor correction notice was published (*PLoS ONE* 2019, doi:10.1371/journal.pone.0214167). [VERIFIED R2, Dec 2026: PubMed abstract, doi:10.1371/journal.pone.0206767.]
   - "Dark patterns" was coined by Harry Brignull in 2010 (his site, now deceptive.design).
   - FTC standard paraphrased: ads must be truthful, non-deceptive, and evidence-based (FTC Act §5; FTC Policy Statement on Deception, 1983). [LOCALIZE: UK Advertising Standards Authority / CAP Code; India's ASCI; others.]
   - Wesley paraphrased from Sermon 50, "The Use of Money": gaining "all you can" is limited by not hurting our neighbor in body or soul. Not quoted verbatim.

@@ -103,7 +103,8 @@ def script_to_html(md_text: str) -> str:
 
 def md_to_html(text: str) -> str:
     text = re.sub(r"^ {2}(?=[-*] |\d+\. )", "    ", text, flags=re.M)  # 2-space nested lists -> 4
-    return markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
+    html = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
+    return html.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
 
 
 def parse_episode(path: Path, season_idx: int) -> dict:
@@ -152,7 +153,7 @@ nav.top .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 nav.top a{text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 0}
 nav.top a.home{font-family:Fraunces,Georgia,serif;font-size:19px;margin-right:auto}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:15px}td a,td code{overflow-wrap:anywhere}.scroll>table{min-width:640px}.fc td{overflow-wrap:anywhere}.fc :is(th,td):nth-child(-n+2){width:1%;white-space:nowrap;overflow-wrap:normal}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{font-weight:800}
 pre{overflow-x:auto;background:var(--leafbg);padding:14px;border-radius:10px;font-size:14px}code{overflow-wrap:anywhere;font-size:.92em}
 blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid var(--gold);background:var(--goldbg)}
@@ -333,6 +334,25 @@ def build_doc_page(md_path: Path, title: str) -> str:
     return page(title, search, body, depth=1)
 
 
+def build_factcheck_pages() -> None:
+    """Render factcheck/R2_SNN.md reports and link them from the fact-check queue page."""
+    reports = sorted((ROOT / "factcheck").glob("R2_S*.md"))
+    links = []
+    for rp in reports:
+        num = int(rp.stem.split("_S")[1])
+        slug = f"fact-check-s{num:02d}"
+        (SITE / "bible" / f"{slug}.html").write_text(
+            build_doc_page(rp, f"Round 2 fact-check: Season {num}").replace("<table>", '<table class="fc">'),
+            encoding="utf-8")
+        links.append(f'<li><a href="{slug}.html">Season {num}: {esc(SEASONS[num - 1][1])}</a></li>')
+    queue = SITE / "bible" / "fact-check-queue.html"
+    if reports and queue.exists():
+        html = queue.read_text(encoding="utf-8").replace('href="factcheck/"', 'href="#season-reports"')
+        section = ('<h2 id="season-reports">Round 2 reports by season</h2><ul>' + "".join(links) + "</ul>")
+        html = html.replace("</div></main>", section + "</div></main>", 1)
+        queue.write_text(html, encoding="utf-8")
+
+
 def build_index(eps: list[dict]) -> str:
     by_num = {e["num"]: e for e in eps}
     total_spoken = sum(e["spoken"] for e in eps)
@@ -443,6 +463,7 @@ def main() -> int:
     for path, slug, title in EXTRA_DOCS:
         if path.exists():
             (SITE / "bible" / f"{slug}.html").write_text(build_doc_page(path, title), encoding="utf-8")
+    build_factcheck_pages()
     (SITE / "index.html").write_text(build_index(eps), encoding="utf-8")
     write_episode_index(eps)
     print(json.dumps({"episodes": len(eps), "spoken_words": sum(e["spoken"] for e in eps), "site": str(SITE)}))

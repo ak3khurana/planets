@@ -22,7 +22,7 @@
 | **Legalism about tithing** | Present the tithe (10%) as a historic, biblical *starting point* for generous, firstfruits giving (Genesis 14:20; Proverbs 3:9; Malachi 3:10). Note that Christians differ on its New Covenant application, and that the New Testament emphasizes cheerful, generous, proportional giving (2 Corinthians 9:7; 1 Corinthians 16:2). Randy Alcorn calls the tithe "the training wheels of giving." |
 | **Fear-based prepping** | Prudence plus peace: prepare *and* trust (Proverbs 22:3 + Matthew 6:34). |
 | **Shaming families** | Many viewers' families are in debt or poverty. Speak with compassion; emphasize hope, grace, and small steps. |
-| **Political partisanship** | Teach enduring principles (property rights, rule of law, honest money, limited and accountable government, voluntary charity, personal responsibility, free exchange) **without naming living politicians or parties.** Show consequences through stories and history. Be charitable to those who disagree. |
+| **Political partisanship** | Teach enduring principles (property rights, rule of law, honest money, limited and accountable government, voluntary charity, personal responsibility, free exchange) **without naming living politicians or parties.** A living scholar who has also run for or held office (e.g., Hernando de Soto) may be cited for published research only, introduced by profession, never for campaigns or positions in office. Show consequences through stories and history. Be charitable to those who disagree. |
 | **Denominational disputes** | Stay within historic, broadly evangelical Christian orthodoxy (the Apostles' Creed). Avoid denominational distinctives. |
 
 ---
@@ -44,7 +44,7 @@
    - Otherwise **paraphrase ideas**: "Thomas Sowell taught that every choice involves trade-offs."
 3. **Well-documented quotes writers may use:**
    - Thomas Sowell: "There are no solutions. There are only trade-offs." (*A Conflict of Visions*, 1987)
-   - Thomas Sowell: "The first lesson of economics is scarcity: there is never enough of anything to fully satisfy all those who want it. The first lesson of politics is to disregard the first lesson of economics." (*Is Reality Optional?*, 1993)
+   - Thomas Sowell: "The first lesson of economics is scarcity: there is never enough of anything to fully satisfy all those who want it. The first lesson of politics is to disregard the first lesson of economics." (*Is Reality Optional?*, 1993). R2 note: sources disagree on whether the 1993 text has "fully" (the *Basic Economics* wording does). On screen, use the ellipsis form "The first lesson of economics is scarcity... The first lesson of politics is to disregard the first lesson of economics," or indirect speech.
    - Thomas Sowell's definition: economics is "the study of the use of scarce resources which have alternative uses." (*Basic Economics*)
    - John Wesley: "Gain all you can... save all you can... give all you can." (Sermon 50, "The Use of Money")
    - C. S. Lewis: "I am afraid the only safe rule is to give more than we can spare." (*Mere Christianity*, Book III, ch. 3)

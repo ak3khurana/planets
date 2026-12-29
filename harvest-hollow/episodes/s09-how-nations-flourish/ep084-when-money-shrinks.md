@@ -251,7 +251,7 @@
   - KJV verified: Isaiah 1:22 ("Thy silver is become dross, thy wine mixed with water"); Isaiah 1:23 (portion); Haggai 1:5 ("Consider your ways"); Haggai 1:6 (portion). Haggai's context (neglect of the temple, 1:4) is stated honestly. The script says Haggai "was talking about their hearts first" and uses the bag-with-holes as a *picture* that fits inflation, not as a prophecy about monetary policy.
   - Math (computed): 1,000 → 2,000 → 4,000 pennies with fixed goods gives about 1 → 2 → 4 pennies per loaf (the simple quantity-theory picture; the Owl notes real-world complications). Coat 20 → 40 → 80; 20 pennies buy ¼ coat. Rule of 72: 72 ÷ 3 = 24 years; the exact figure at 3% is about 23.4 years, and purchasing power after 24 years is about 0.49 of today's. Hazel is 10, so 10 + 24 = 34.
   - Rome: the denarius was nearly pure silver under Augustus. By the 260s–270s AD the antoninianus (the main "silver" coin) had only a few percent silver, often as a surface wash. [VERIFY AT PRODUCTION: keep the phrasing general.]
-  - Weimar: about 4.2 marks per US dollar in 1914; about 4.2 trillion per dollar by November 1923. Zimbabwe: hyperinflation peaked in 2008; the Z$100 trillion note was issued in January 2009 (the script says "early in 2009").
+  - Weimar: about 4.2 marks per US dollar in 1914; about 4.2 trillion per dollar by November 1923. Zimbabwe: hyperinflation peaked in 2008; the Z$100 trillion note was issued in January 2009 (the script says "early in 2009"). [VERIFIED R2, Dec 2026: Papiermark and German Bundestag "Hyperinflation" pages (4.2 → 4.2 trillion marks per dollar, Nov 1923); Hanke & Kwok, Cato Journal 2009 (peak mid-November 2008); Dawn, 16 Jan 2009 (Z$100 trillion note)]
   - Friedman (1963) quote per the approved list. Keynes (1919), ch. VI: "By a continuing process of inflation, governments can confiscate, secretly and unobserved, an important part of the wealth of their citizens." [VERIFY AT PRODUCTION: page reference.]
   - **Fairness:** The Deep Dive acknowledges supply shocks and quotes Keynes, so the case doesn't rest on one school. No living politicians or current policies are referenced.
   - Sterling silver = 92.5% silver. Pure silver is soft (fine silver is easily scratched or dented).
@@ -277,6 +277,6 @@
 - Friedman, M. (1963). *Inflation: Causes and Consequences*. Asia Publishing House.
 - Keynes, J. M. (1919). *The Economic Consequences of the Peace*, ch. VI. Macmillan.
 - Fergusson, A. (1975). *When Money Dies: The Nightmare of the Weimar Hyperinflation*. William Kimber.
-- Hanke, S. H., & Kwok, A. K. F. (2009). "On the Measurement of Zimbabwe's Hyperinflation." *Cato Journal*, 29(2). [VERIFY AT PRODUCTION]
+- Hanke, S. H., & Kwok, A. K. F. (2009). "On the Measurement of Zimbabwe's Hyperinflation." *Cato Journal*, 29(2), 353–364.
 - Harl, K. W. (1996). *Coinage in the Roman Economy, 300 B.C. to A.D. 700*. Johns Hopkins University Press.
 - Lusardi, A., & Mitchell, O. S. (2014). "The Economic Importance of Financial Literacy." *Journal of Economic Literature*, 52(1) (the "Big Three" questions include inflation).

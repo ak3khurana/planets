@@ -255,7 +255,7 @@
   - KJV quotations verified: Ezra 8:29 (portion, "Watch ye, and keep them"), Ezra 8:34, Proverbs 13:11. Ezra 8:21–23 (the fast; ashamed to ask for soldiers) is **paraphrased** and marked so. The amount of treasure is described generally; Ezra 8:26–27 lists the weights if production wants detail.
   - **Hales:** Thomas C. Hales announced his proof of the honeycomb conjecture in 1999; it was published in *Discrete & Computational Geometry* 25 (2001): 1–22. The conjecture concerns dividing a plane into equal-area regions with the least total perimeter. Real bee cells are 3D; keep the claim about walls and wax as stated.
   - **First cash machine:** Barclays, Enfield, 27 June 1967, using paper vouchers and a code. Widely documented by Barclays and the BBC.
-  - "About one-twelfth of a teaspoon of honey per worker bee in her lifetime" is a widely cited beekeeping figure (e.g., US National Honey Board). Verify before release.
+  - "About one-twelfth of a teaspoon of honey per worker bee in her lifetime" is an approximate average widely cited by public agencies (not confirmed on the National Honey Board's own site). [VERIFIED R2, Dec 2026: NASA HoneyBeeNet, "Honey Bee Basics" (citing Texas A&M); Indiana DNR kids' honeybee page; Maine DACF "Fun Bee Facts"]
   - **Kids' accounts** typically require a parent or guardian as joint owner or custodian. Grandpa Moss serves as the trusted grown-up "with their families' permission." Debit cards for children are available only in some countries and age ranges, and some come with parental controls [LOCALIZE].
   - Kids' debit cards are commonly set to decline rather than overdraw. For Oaks, production may add a note that some adult accounts allow overdrafts with fees [LOCALIZE].
 - **Localization Notes:** "Checking account" (US) = "current account" (UK, India, and many Commonwealth countries); the dialogue uses "checking (current)" on screen [LOCALIZE]. "Hive-Net" is the Hollow's online banking. The Barclays cash machine is a UK fact and works globally. In India, consider noting UPI as the dominant tap/scan payment method [LOCALIZE].
@@ -280,5 +280,5 @@
 - Barclays Group Archives. "The World's First Cash Machine" (Enfield, 27 June 1967).
 - Thaler, R. H. (1999). "Mental Accounting Matters." *Journal of Behavioral Decision Making*, 12(3), 183–206.
 - Soman, D., & Cheema, A. (2011). "Earmarking and Partitioning: Increasing Saving by Low-Income Households." *Journal of Marketing Research*, 48 (Special Issue), S14–S22.
-- National Honey Board (US). "Honey Facts" (honey production per bee) [VERIFY AT PRODUCTION].
+- NASA HoneyBeeNet, "Honey Bee Basics" (facts credited to the Texas A&M Honey Bee Information Site); Indiana Department of Natural Resources, "Honeybees" (kids' page).
 - For families: Dayton, H. (1996/2011). *Your Money Counts*. Crown Financial Ministries.

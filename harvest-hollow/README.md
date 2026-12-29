@@ -63,7 +63,7 @@ python3 harvest-hollow/tools/build_site.py        # rebuild the website and epis
 - `tools/validate.py`: 120/120 pass, 195,698 spoken words in total. Every episode has all 11 segments and at least one source card.
 - `tools/check_scripture.py`: 276 cited KJV quotations match. Another 359 uncited KJV-style quotes, plus every line spoken by a Bible figure, were found verbatim in the KJV.
 
-Facts that need a human expert's check (history, statistics, attributions, rules that vary by country) are listed by episode in [`FACT_CHECK_QUEUE.md`](FACT_CHECK_QUEUE.md).
+**Round 2 fact-check (Dec 2026):** 302 factual claims were checked against sources. 234 were confirmed, 39 corrected, and 17 softened. Eight items still need a book, an official page, or a reviewer's sign-off. See [`FACT_CHECK_QUEUE.md`](FACT_CHECK_QUEUE.md) and the per-season reports in [`factcheck/`](factcheck/).
 
 Before animation, the scripts go through expert review (theology, finance, child development), table reads, and kid testing. See [`PRODUCTION_ROADMAP.md`](PRODUCTION_ROADMAP.md). Items tagged `[VERIFY AT PRODUCTION]` must be re-checked at recording time, and items tagged `[LOCALIZE]` must be adapted for each language and region.
 

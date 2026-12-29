@@ -205,7 +205,7 @@
 [MUSIC: Pizzicato "thinking" theme.]
 
 **PROFESSOR HOOTSWORTH:** Whooo's ready to go deeper? Sprouts, this part is for your big brothers, sisters, and grown-ups, but don't fly off. There's a surprise at the end for you!
-**PROFESSOR HOOTSWORTH:** For centuries, many people assumed that only priests, monks, and nuns had a true "calling." In 1520 Martin Luther challenged that idea. He argued that the work of a farmer in his field, or a mother caring for her household, is not one bit less holy in God's sight than a monk's work, when it is done in faith (paraphrase).
+**PROFESSOR HOOTSWORTH:** For centuries, many people assumed that only priests, monks, and nuns had a true "calling." In 1520 Martin Luther challenged that idea. He argued that the work of a farmer in his field, or a woman doing her household tasks, is not one bit less holy in God's sight than a monk's work, when it is done in faith (paraphrase).
 [SOURCE CARD: Martin Luther, *The Babylonian Captivity of the Church*, 1520]
 **PROFESSOR HOOTSWORTH:** Myth or fact? Luther said, "The Christian shoemaker does his duty not by putting little crosses on the shoes, but by making good shoes." It's often credited to him, but no one has found it in his writings. It captures his idea well. Still... check your sources!
 **PROFESSOR HOOTSWORTH:** Os Guinness offers a helpful distinction. Our *primary* calling is to Someone: to God Himself. Our *secondary* callings, to a job, a family, a town, flow out of that first one (paraphrase).
@@ -277,10 +277,10 @@
 - **Pacing & Accessibility:** Story shots average ≥ 3 seconds. Hold each vocabulary card long enough to be read aloud twice. Branch labels must be distinguishable by shape and icon as well as color (color-blind safe). Caption all sung lyrics.
 - **Accuracy & Sensitivity Notes:**
   - KJV quotations checked: Ephesians 2:10; 1 Samuel 3:5 ("Here am I; for thou calledst me" / "I called not; lie down again"); 1 Samuel 3:10; 1 Samuel 3:15 ("opened the doors of the house of the LORD"); Colossians 3:23. "Precious" (1 Samuel 3:1) is explained as "rare." Ephesians 2:8–9 is paraphrased and marked.
-  - Luther: the 1520 *Babylonian Captivity* passage comparing monks' works with the work of a farmer and of a woman in her household is paraphrased and marked. The "Christian shoemaker" quote is presented as **unverified**, which matches current scholarship; [VERIFY AT PRODUCTION] before broadcast.
+  - Luther: the 1520 *Babylonian Captivity* passage (before God, the works of monks and priests are worth no more than those of a laborer in the field or a woman doing her household tasks; all works are measured by faith) is paraphrased and marked. [VERIFIED R2, Dec 2026: SEBTS Center for Faith & Culture, "Washing Diapers for God's Glory" (summarizing the passage); the full text in *Works of Martin Luther*, vol. II (Project Gutenberg), could not be opened from the R2 session, so check the exact translation if the wording is ever quoted] The "Christian shoemaker" quote is presented as **unverified**, which matches current scholarship. [VERIFIED R2, Dec 2026: F. Gaiser, "What Luther Didn't Say About Vocation," *Word & World* 25:4; The Gospel Coalition, "7 Famous Things Luther Never Actually Said"]
   - Guinness's primary/secondary calling distinction is paraphrased, not quoted.
   - Bee age polyethism (cleaning → nursing → comb-building → guarding → foraging) is well established; the exact sequence varies with colony needs.
-  - "The tallest flying bird in the world is a crane" (the sarus crane) sets up Ep 109's Wonder Fact.
+  - "The tallest flying bird in the world is a crane" (the sarus crane) sets up Ep 109's Wonder Fact. [VERIFIED R2, Dec 2026: Guinness World Records, "Tallest flying bird" (sarus crane, up to 1.8 m)]
   - No salaries are quoted. The episode models the season's rule: point to official sources.
   - Grace before works: Grandpa explicitly frames good works as a fruit of grace, not a way to earn God's love (Theology Standards §1.4).
 - **Localization Notes:** Swap the career-research sources by region [LOCALIZE]: US BLS *Occupational Outlook Handbook*; UK National Careers Service; India's National Career Service portal; Australia's Your Career; Canada's Job Bank. The "pajamas" joke and the paper-plate craft translate easily. "Intern" may need a local equivalent (e.g., "apprentice," "trainee").

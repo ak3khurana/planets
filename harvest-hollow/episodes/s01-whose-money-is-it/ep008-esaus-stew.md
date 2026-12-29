@@ -208,7 +208,7 @@
 [SOURCE CARD: Mischel, Shoda & Rodriguez, "Delay of Gratification in Children," *Science*, 1989]
 **PROFESSOR HOOTSWORTH:** But good scholars check again. In 2018, Tyler Watts, Greg Duncan, and Haonan Quan repeated the test with a much larger and more diverse group. The link was about half as strong, and it shrank further once they accounted for family background and early abilities. So: waiting isn't a crystal ball. It's a skill, and skills can grow.
 [SOURCE CARD: Watts, Duncan & Quan, "Revisiting the Marshmallow Test," *Psychological Science*, 2018]
-**PROFESSOR HOOTSWORTH:** My favorite study? Celeste Kidd and colleagues first had an adult either keep or break a small promise. Children who had just watched the adult keep their word waited about four times longer. Trust changes everything.
+**PROFESSOR HOOTSWORTH:** My favorite study? Celeste Kidd and colleagues first had an adult either keep or break a small promise. Children who had just seen the adult keep their word waited about four times longer than children who had seen it broken. Trust changes everything.
 [SOURCE CARD: Kidd, Palmeri & Aslin, "Rational Snacking," *Cognition*, 2013]
 **PROFESSOR HOOTSWORTH:** Which is why waiting on God isn't wishful thinking. "The LORD is good unto them that wait for him." We can wait because He is trustworthy.
 **PROFESSOR HOOTSWORTH:** Oaks, build waiting into your life: keep a 30-day list for big purchases, and unsubscribe from flash-sale messages. Make the stew harder to reach.
@@ -284,8 +284,8 @@
 - **Pacing & Accessibility:** Story shots ≥ 3 seconds; Ring Window holds 5–8 seconds. The stopwatch readings appear both as on-screen numerals and in dialogue. Caption the cake's whispers in italics as "(imagined)."
 - **Accuracy & Sensitivity Notes:**
   - KJV quotations verified: Genesis 25:30, 25:31, 25:32, 25:34 (portion); Hebrews 12:16 (portion); Hebrews 6:15 (portion); Galatians 6:9; Lamentations 3:25 (portion). The firstborn's double portion is from Deuteronomy 21:17. Abraham is Jacob and Esau's grandfather (Genesis 21:3; 25:19–26).
-  - Mischel's original Stanford preschool studies ran in the late 1960s and early 1970s; the 1989 *Science* paper summarizes the follow-ups. Watts, Duncan & Quan (2018) found an association about half the size of the original studies' and much smaller after controls. Confirm the exact phrasing.
-  - Kidd, Palmeri & Aslin (2013): children in the "reliable" condition waited roughly four times longer (means of about 12 vs. 3 minutes). Confirm figures before final mix.
+  - Mischel's original Stanford preschool studies ran in the late 1960s and early 1970s; the 1989 *Science* paper summarizes the follow-ups. Watts, Duncan & Quan (2018) found an association about half the size of the original studies' and much smaller after controls. [VERIFIED R2, Dec 2026: Watts, Duncan & Quan 2018, *Psychological Science* 29(7), abstract (PubMed 29799765): "only half the size of those reported in the original studies and was reduced by two thirds" with controls]
+  - Kidd, Palmeri & Aslin (2013): children in the "reliable" condition waited roughly four times longer (means of 12 min 2 s vs. 3 min 2 s; N = 28). The adult's "promise" was a promised set of better art supplies and stickers, delivered or not. [VERIFIED R2, Dec 2026: Kidd, Palmeri & Aslin 2013, *Cognition* 126(1), full text (PMC3730121)]
   - The Seed Lab's "scientists found waiting is a skill" summarizes Mischel's observation that distraction and reframing strategies helped children wait.
   - Periodical cicadas (genus *Magicicada*) emerge on 13- or 17-year cycles; nymphs feed on xylem sap from roots.
   - Sensitivity: the Owl stresses that waiting ability is not destiny (avoids implying "bad waiters" are doomed), and the Steward Challenge asks grown-ups to keep their promises.

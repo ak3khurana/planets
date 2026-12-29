@@ -260,7 +260,7 @@
   - KJV verified: Genesis 26:1 ("there was a famine in the land"), 26:2 ("Go not down into Egypt"), 26:12; Ecclesiastes 11:6; Proverbs 18:15. The Genesis 26:2 words are God's and are quoted exactly from Scripture.
   - Prosperity-gospel guardrail: Grandpa explicitly says God did not promise *us* Isaac's hundredfold harvest. Keep that line in every cut.
   - Math verified: 40 coins at 5% a year for 6 months = 1 coin. 5% nominal with 3% inflation = 1.94% real (rounded to "about two percent"). Lusardi–Mitchell answer: 1% interest with 2% inflation → you can buy less.
-  - Methuselah date palm: seed from Masada excavations, radiocarbon-dated to about 2,000 years old, germinated in 2005 (Sallon et al., *Science*, 2008).
+  - Methuselah date palm: seed from Masada excavations, radiocarbon-dated to about 2,000 years old, germinated in 2005 (Sallon et al., *Science*, 2008). [VERIFIED R2, Dec 2026: Sallon et al. 2008 abstract via PubMed, doi:10.1126/science.1153600; Wikipedia, "Judean date palm"]
   - "Many adults miss it": Lusardi & Mitchell report low correct-answer rates across countries; avoid quoting a specific percentage on screen unless verified [VERIFY AT PRODUCTION].
   - Investing is introduced as long-term and "with counsel"; no product, fund, or company is recommended.
 - **Localization Notes:** "Honeycomb Certificate" = CD (US), fixed deposit / FD (India), fixed-term bond or deposit (UK) [LOCALIZE]. Inflation and savings rates vary by country and year [LOCALIZE] [VERIFY AT PRODUCTION]. "Sock that went to college" is a pun on *stock*; dub teams may substitute a local wordplay.

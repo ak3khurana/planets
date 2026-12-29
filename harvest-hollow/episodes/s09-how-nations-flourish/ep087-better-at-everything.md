@@ -223,7 +223,7 @@
 **HAZEL:** Um... who's paying for all that?
 [ON-SCREEN TEXT: NEXT TIME: The Mayor Promised EVERYTHING]
 
-[VISUAL: Professor Hootsworth, cleaning his spectacles in the library.]
+[VISUAL: Professor Hootsworth, cleaning her spectacles in the library.]
 
 **PROFESSOR HOOTSWORTH:** Grown-ups, comparative advantage is one of the least intuitive ideas in all of economics, and your child just met it with honey and wool. Ask them to teach it back to you at dinner. If this episode was worth your family's ten minutes, would you share it with someone who loves a good puzzle? Little by little, faithful and true...
 **ALL:** *(off-screen)* ...that's how a mustard seed grows!
@@ -245,7 +245,7 @@
   - KJV verified: 1 Kings 5:6 (portion), 5:9 (portion: "thou shalt accomplish my desire, in giving food for my household"), 5:10 (full), 5:11 (narrated closely: "twenty thousand measures of wheat... and twenty measures of pure oil... year by year"), 5:12 (full).
   - **Lab math verified (python):** Hollow 4 honey or 2 wool per hour; Thistledown 1 or 1; 4 hours each. No trade: 10 honey + 6 wool. Specialization (Thistledown 4h wool; Hollow 3h honey + 1h wool): 12 honey + 6 wool. A trade of 2 wool for 3 honey (1 wool = 1.5 honey, between the opportunity costs of 1 and 2) leaves the Hollow at 9 + 4 and Thistledown at 3 + 2, so each gains 1 honey.
   - **Ricardo (1817), ch. 7:** England needs 100 workers a year for cloth and 120 for wine; Portugal 90 and 80. Without trade, 390 labor-years make 2 cloth + 2 wine; with specialization, 360. Ricardo's example is hypothetical, as the Owl's "imagined" signals.
-  - **Smith quotes** are from *WoN* Book IV, ch. 2 (standard modern spelling; the original continues "The taylor does not attempt to make his own shoes...").
+  - **Smith quotes** are from *WoN* Book IV, ch. 2 (standard modern spelling; the original continues "The taylor does not attempt to make his own shoes..."). Both quoted sentences match the 1776 text word for word; no spelling changes were needed. [VERIFIED R2, Dec 2026: Econlib and Project Gutenberg editions, *WoN* IV.ii; Wikiquote (Ch. II, p. 490)]
   - **Bastiat's petition** is satire, signaled by "joke petition."
   - **Fairness:** Autor, Dorn & Hanson (2013) is cited honestly, as evidence of concentrated local costs. The episode does not take a position on any current tariff or trade policy and names no country's present-day politics. "The China Syndrome" is the paper's actual title. The Owl does not editorialize on China.
   - Bee pollination and mutualism: well established. Avoid stating a specific percentage of crops that depend on bees unless verified [VERIFY AT PRODUCTION if added].

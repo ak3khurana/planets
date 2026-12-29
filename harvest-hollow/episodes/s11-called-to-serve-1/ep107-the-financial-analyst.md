@@ -13,7 +13,7 @@
   - 🌳 **Oaks (13+ & adults):** Describe sell-side, buy-side, credit, and corporate analyst roles. Explain the roots of the profession in Graham & Dodd (1934) and the "margin of safety." Describe the CFA Program and the 2003 research-analyst conflict settlement.
 - **New Vocabulary (max 3):** **Financial analyst**: a detective who studies businesses to estimate what they're really worth. **Value**: what something is truly worth, based on what it will earn; it's different from its *price*. **P/E ratio**: the price of one share divided by the yearly profit it earns.
 - **Wonder Fact (God's creation):** For centuries people used ferrets to search rabbit burrows, because a ferret's long, flexible body can follow every twist of a tunnel. That's where we get the phrase "to ferret out" the truth.
-- **Scholarly Anchors:** Numbers 13–14; Benjamin Graham & David Dodd, *Security Analysis* (1934); Benjamin Graham, *The Intelligent Investor* (1949), on the "margin of safety"; Warren Buffett's 2008 shareholder letter ("Price is what you pay. Value is what you get."); the CFA Institute's *Code of Ethics and Standards of Professional Conduct*; the 2003 Global Research Analyst Settlement.
+- **Scholarly Anchors:** Numbers 13–14; Benjamin Graham & David Dodd, *Security Analysis* (1934); Benjamin Graham, *The Intelligent Investor* (1949), on the "margin of safety"; Warren Buffett's 2008 shareholder letter ("Price is what you pay; value is what you get."); the CFA Institute's *Code of Ethics and Standards of Professional Conduct*; the 2003 Global Research Analyst Settlement.
 - **Learning-Science Techniques Used (≥6):** A1 Retrieval practice (Seed Recap); A2 Spaced repetition (a Seed from the Past from Ep 52; callbacks to Ep 26, 58, and 94); A4 Dual coding (two seed baskets with price tags and "profit" tags); A7 Concreteness fading (real seed packets → a seesaw diagram → 24 ÷ 2 = 12; 60 ÷ 1 = 60); A9 Content central to plot (Benny's report *is* the plot); A10 Modeling (Benny refuses the gift and redoes his work); A11 Curiosity gap (STRONG BUY, or not?); A13 Pause & Predict with misconception ("The popular, pricier one must be better"); A14 Participatory viewing; A16 Implementation intention; A17 Transfer (comparing unit prices at a real store).
 - **Craft Principles Used (≥3):** Veritasium (misconception-first on price vs. value); Mark Rober (a detective investigation with real evidence: the wilting test); Superbook (the twelve spies answer "Same facts, different reports: who's right?"); VeggieTales two-level humor ("A-HYPE-CHOO!"; "I watched a ten-second video"); Tuttle Twins (Graham's idea of value personified by Mr. Ferret's magnifying glass).
 - **Spiral Callbacks:** Ep 26 (the Fox's advertising tricks); Ep 52 (what a stock is); Ep 58 (investing vs. speculating; the Tulip-Coin bubble); Ep 94 (reading an annual report); Ep 101 (Benny's spinning Values needle); Ep 103 (professional skepticism).
@@ -84,8 +84,8 @@
 [MUSIC: Plucky "experiment" theme.]
 
 **BENNY:** Welcome to the Seed Lab! Today's tool of the trade: telling price from value!
-**MR. FERRET:** A wise investor named Warren Buffett once passed on a lesson from his teacher, Benjamin Graham: "Price is what you pay. Value is what you get."
-[ON-SCREEN TEXT: "Price is what you pay. Value is what you get." — Warren Buffett (crediting Benjamin Graham), 2008 letter]
+**MR. FERRET:** A wise investor named Warren Buffett once passed on a lesson from his teacher, Benjamin Graham: "Price is what you pay; value is what you get."
+[ON-SCREEN TEXT: "Price is what you pay; value is what you get." — Warren Buffett (crediting Benjamin Graham), 2008 letter]
 [ON-SCREEN TEXT: VALUE = what something is truly worth, based on what it will earn]
 **BENNY:** One share of Ant Hill Works costs twenty-four coins. Each share earned two coins of profit last year.
 **MR. FERRET:** So you pay twenty-four coins for two coins of yearly profit. Twenty-four divided by two?
@@ -244,10 +244,10 @@
   - KJV verified: Numbers 13:27 (portion), 13:30, 13:33 (portion), 14:9 (portion); Proverbs 18:17. Numbers 13:17–20, 13:23, 13:25, and 13:28 are paraphrased ("searched... forty days," the grape cluster on a staff, walled cities). Moses' instructions are marked "(paraphrase)."
   - Theology: Caleb's report is framed as faith in God's promise, not optimism or hype. Grandpa explicitly distinguishes them.
   - Math (computed): 24 ÷ 2 = 12; 60 ÷ 1 = 60; 100 ÷ 1.10 = 90.91 ≈ 91.
-  - Buffett quote: 2008 Berkshire Hathaway shareholder letter (on the series' approved list). In the letter Buffett introduces it as something "Ben Graham taught me," with a semicolon ("Price is what you pay; value is what you get."); the script credits Graham accordingly. [VERIFY AT PRODUCTION] exact punctuation.
+  - Buffett quote: 2008 Berkshire Hathaway shareholder letter (on the series' approved list). In the letter Buffett introduces it as something "Ben Graham taught me," with a semicolon ("Price is what you pay; value is what you get."); the script credits Graham accordingly. The on-screen text, Mr. Ferret's quoted line, the Episode Card, and the discussion guide now use the letter's semicolon. Mr. Ferret's later exclamation ("Price is what you pay. Value is what you get!") is his own line, not a quotation card. [VERIFIED R2, Dec 2026: letter text as reproduced by Monevator, "Warren Buffett's annual letter to shareholders 2008," and The Motley Fool, "The Wit and Wisdom of Warren Buffett 2008" (berkshirehathaway.com could not be reached from this session)]
   - Graham & Dodd, *Security Analysis* (1934); Graham, *The Intelligent Investor* (1949), whose final chapter is "Margin of Safety." Both were at Columbia.
-  - CFA Program [VERIFY AT PRODUCTION]: three levels; enrollment and work-experience requirements (currently 4,000 hours of qualifying experience for the charter); CFA Institute membership and an annual ethics attestation.
-  - 2003 Global Research Analyst Settlement: SEC, NASD, NYSE, and state regulators with ten (later twelve) firms, about $1.4 billion in total. [VERIFY AT PRODUCTION] the figures before broadcast.
+  - CFA Program: three exam levels; for the charter, at least 4,000 hours of qualifying investment-decision work completed over a minimum of 36 months (before, during, or after the program), plus professional references [VERIFIED R2, Dec 2026: cfainstitute.org, CFA Program and charter pages]. CFA Institute membership and an annual ethics attestation [VERIFY AT PRODUCTION].
+  - 2003 Global Research Analyst Settlement: the SEC, New York Attorney General, NASD, NASAA, NYSE, and state regulators with ten firms (finalized April 28, 2003; the SEC put total payments at "roughly $1.4 billion"). Deutsche Bank and Thomas Weisel settled on matching terms in August 2004, making twelve. [VERIFIED R2, Dec 2026: SEC press release 2003-54; SEC press release 2004-120]
   - "Ferret out" etymology: from the practice of "ferreting" (using ferrets to flush rabbits from burrows). Standard.
   - No real company or stock is recommended. Sparkle Sprout and Ant Hill Works are fictional.
 - **Localization Notes:** Unit-price labels exist in many countries (US, UK, EU, Australia), though not everywhere [LOCALIZE]: if a market lacks them, change the challenge to "divide price by weight." CFA is global; note local analyst credentials if desired (e.g., NISM's Research Analyst certification in India) [VERIFY AT PRODUCTION].
@@ -258,7 +258,7 @@
   1. What happened to the glowing Sparkle Sprout seeds on day three?
   2. Why did Benny say no to the jet-pack?
 - **🌿 Saplings ask:**
-  1. Explain "Price is what you pay. Value is what you get" with an example from your own life.
+  1. Explain "Price is what you pay; value is what you get" with an example from your own life.
   2. The ten spies let fear bend the facts; Benny let excitement bend them. Which one tempts you more?
 - **🌳 Oaks ask:**
   1. Why would a research analyst's opinion be less trustworthy if their firm earned fees from the company they were rating? How do rules try to fix that?

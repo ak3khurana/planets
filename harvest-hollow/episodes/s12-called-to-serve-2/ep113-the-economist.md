@@ -95,7 +95,7 @@
 
 **HAZEL:** Welcome to the Seed Lab! Today's Tool of the Trade: thinking like an **economist**!
 [ON-SCREEN TEXT: ECONOMIST = studies how people use limited resources and what choices really cost]
-**PROFESSOR HOOTSWORTH:** An economist's best tools are questions. Thomas Sowell often urged people to ask: "Compared to what? At what cost? What's the evidence?" And I add one more: "And then what?"
+**PROFESSOR HOOTSWORTH:** An economist's best tools are questions. Thomas Sowell suggested asking: "Compared to what? At what cost? What hard evidence do you have?" And I add one more: "And then what?"
 **PROFESSOR HOOTSWORTH:** Here's twelve hundred coins, and here's the Pavilion. That's what's *seen*. Now, the *unseen*.
 
 [VISUAL: She pulls back the curtain: a mended bridge railing, a stack of schoolbooks, a patched Hollow Chapel roof, all ghostly and see-through.]
@@ -182,7 +182,7 @@
 
 **PROFESSOR HOOTSWORTH:** Whooo's ready to go deeper? Sprouts, grown-up talk ahead, but stay for an owl surprise! Thomas Sowell was born in 1930 in North Carolina and grew up in Harlem. He left high school, worked odd jobs, and served in the Marine Corps during the Korean War. Then he studied at Howard and Harvard, earned a master's at Columbia and a PhD at the University of Chicago, and became a senior fellow at Stanford's Hoover Institution.
 [SOURCE CARD: Thomas Sowell, *A Personal Odyssey*, 2000]
-**PROFESSOR HOOTSWORTH:** As a young man he admired Marxism. What changed his mind? Evidence. He came to believe free markets help ordinary people flourish. He wrote, "The first lesson of economics is scarcity: there is never enough of anything to fully satisfy all those who want it."
+**PROFESSOR HOOTSWORTH:** As a young man he admired Marxism. What changed his mind? Evidence. He came to believe free markets help ordinary people flourish. He wrote that the first lesson of economics is scarcity: there is never enough of anything to satisfy everyone who wants it.
 **PROFESSOR HOOTSWORTH:** Henry Hazlitt put our Seed Lab in one sentence: "The art of economics consists in looking not merely at the immediate but at the longer effects of any act or policy."
 [SOURCE CARD: Henry Hazlitt, *Economics in One Lesson*, 1946]
 **PROFESSOR HOOTSWORTH:** Path to the profession. Start with a bachelor's in economics, plus lots of math and statistics, and learn to write clearly. Many economist jobs require a master's or a PhD. Economists work at universities, central banks like the Federal Reserve, the Bank of England, and the Reserve Bank of India, government agencies, businesses, and research institutes. Christian colleges such as Hillsdale and Grove City are known for free-market economics, and the Acton Institute joins faith and economics.
@@ -248,9 +248,9 @@
 - **Accuracy & Sensitivity Notes:**
   - Math verified with code: (100 − 40) = 60 per year; 1,200 ÷ 60 = 20 years; a 3-year payback requires 400 per year; (600 − 300) ÷ 60 = 5 years.
   - KJV verified: 1 Chronicles 12:32 (portion). Context: 1 Chronicles 12:23–38; Issachar's "heads... were two hundred."
-  - Sowell biography (born 1930, Gastonia, NC; raised in Harlem; left high school; Marine Corps in the Korean War era; Howard, Harvard A.B. 1958, Columbia M.A. 1959, Chicago Ph.D. 1968; Hoover Institution senior fellow from 1980; early Marxism) per *A Personal Odyssey* [VERIFY AT PRODUCTION]. The script avoids any statement about whether he is living. He is not a politician.
-  - Sowell's "first lesson of economics is scarcity" quote is from *Is Reality Optional?* (1993), as listed in the Theology & Accuracy standards. The "Compared to what? At what cost? What hard evidence?" questions are widely associated with Sowell but are phrased here as "often urged" [VERIFY AT PRODUCTION for exact wording and source].
-  - Hazlitt quote from *Economics in One Lesson* (1946), ch. 1 [VERIFY AT PRODUCTION].
+  - Sowell biography (born 1930, Gastonia, NC; raised in Harlem; left high school; Marine Corps in the Korean War era; Howard, Harvard A.B. 1958, Columbia M.A. 1959, Chicago Ph.D. 1968; Hoover Institution senior fellow from 1980; early Marxism) per *A Personal Odyssey* [VERIFIED R2, Dec 2026: Hoover Institution fellow profile; Wikipedia "Thomas Sowell" (born June 30, 1930; drafted into the Marines in 1951); Daily Signal, July 8, 2021, on his move from Marxism]. The script avoids any statement about whether he is living. He is not a politician.
+  - Sowell's "first lesson of economics is scarcity" line comes from *Is Reality Optional? and Other Essays* (1993), as cited by Mises Institute, FEE, AIER, and Don Boudreaux (Cafe Hayek). Wording varies by source: some versions add "fully" (as in *Basic Economics*). So the script gives it in indirect speech, with no quotation marks [VERIFIED R2, Dec 2026: attribution confirmed via multiple secondary sources; check the exact wording and page against the 1993 book if it is ever shown on screen].
+  - Hazlitt quote from *Economics in One Lesson* (1946), ch. 1, "The Lesson." The script quotes the first clause; the sentence goes on to trace consequences "for all groups" [VERIFIED R2, Dec 2026: Wikipedia "Economics in One Lesson"; FEE.org commentary].
   - The "economists end to end" joke is introduced as "an old joke," with no attribution (it is often misattributed).
   - Owl head rotation of about 270° is well documented.
   - The Professor's backstory is fiction, and the faraway valley is unnamed. Do not identify it with Thistledown (S9).

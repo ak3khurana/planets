@@ -21,7 +21,7 @@ nav.top .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 nav.top a{text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 0}
 nav.top a.home{font-family:Fraunces,Georgia,serif;font-size:19px;margin-right:auto}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:15px}td a,td code{overflow-wrap:anywhere}.scroll>table{min-width:640px}.fc td{overflow-wrap:anywhere}.fc :is(th,td):nth-child(-n+2){width:1%;white-space:nowrap;overflow-wrap:normal}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{font-weight:800}
 pre{overflow-x:auto;background:var(--leafbg);padding:14px;border-radius:10px;font-size:14px}code{overflow-wrap:anywhere;font-size:.92em}
 blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid var(--gold);background:var(--goldbg)}

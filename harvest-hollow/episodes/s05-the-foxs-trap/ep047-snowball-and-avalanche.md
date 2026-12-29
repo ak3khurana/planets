@@ -117,7 +117,7 @@
 
 [VISUAL: Watercolor. A plain stone room. The apostle PAUL, older, in chains, writes on a scroll by lamplight. Beside him sits ONESIMUS, a young man, real human, looking anxious.]
 
-**GRANDPA MOSS:** This young man is Onesimus. He had run away from his master, a man named Philemon. He may have owed Philemon money, or done him some wrong. He ran a long way, all the way to Rome. And there he met Paul, and he came to believe in Jesus.
+**GRANDPA MOSS:** This young man is Onesimus. He had run away from his master, a man named Philemon. He may have owed Philemon money, or done him some wrong. He ran a long way. Many Bible teachers think it was all the way to Rome. And there he met Paul, and he came to believe in Jesus.
 **BARNABY:** *(softly)* He ran away. Like I wanted to.
 **GRANDPA MOSS:** But Paul didn't help him hide. Paul sent him home, to face what he'd left behind. And Paul didn't send him alone. He sent a letter.
 
@@ -126,7 +126,7 @@
 **GRANDPA MOSS:** Paul wrote to Philemon, "If he hath wronged thee, or oweth thee ought, put that on mine account." And then, "I Paul have written it with mine own hand, I will repay it."
 [ON-SCREEN TEXT: Philemon 18–19]
 **PIP:** "Ought" means anything?
-**GRANDPA MOSS:** Anything at all. Paul said, "Whatever he owes, charge it to me." And he asked Philemon to welcome Onesimus back "not now as a servant, but above a servant, a brother beloved."
+**GRANDPA MOSS:** Anything at all. In kid words: "Whatever he owes, charge it to me." And he asked Philemon to welcome Onesimus back "not now as a servant, but above a servant, a brother beloved."
 [ON-SCREEN TEXT: Philemon 16]
 
 [VISUAL: Onesimus walks a long road, the letter tucked in his tunic. At a doorway, an older man, Philemon, reads it. His stern face softens. He opens his arms.]

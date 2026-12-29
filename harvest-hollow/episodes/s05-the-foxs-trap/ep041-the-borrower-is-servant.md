@@ -209,8 +209,8 @@
 [MUSIC: Pizzicato "thinking" theme.]
 
 **PROFESSOR HOOTSWORTH:** Whooo wants the long view? Sprouts, this bit is for the big kids and grown-ups. Hold on to your feathers, because there's a surprise for you at the end!
-**PROFESSOR HOOTSWORTH:** Our English word "debt" comes from the Latin *debitum*: "something owed." And modern households owe a great deal. In the United States alone, household debt is more than eighteen trillion dollars, most of it home mortgages, followed by car loans, student loans, and credit cards.
-[SOURCE CARD: Federal Reserve Bank of New York, *Quarterly Report on Household Debt and Credit*, 2025 [VERIFY AT PRODUCTION]]
+**PROFESSOR HOOTSWORTH:** Our English word "debt" comes from the Latin *debitum*: "something owed." And modern households owe a great deal. In the United States alone, household debt is more than nineteen trillion dollars, most of it home mortgages, followed by car loans, student loans, and credit cards.
+[SOURCE CARD: Federal Reserve Bank of New York, *Quarterly Report on Household Debt and Credit*, Q3 2026 [VERIFY AT PRODUCTION]]
 **PROFESSOR HOOTSWORTH:** The Christian financial teacher Larry Burkett made a careful point. In our words: the Bible never calls borrowing a sin, but it never treats debt as a blessing, either. Again and again, Scripture treats it as a danger to be handled with great caution.
 [SOURCE CARD: Larry Burkett, *Debt-Free Living*, 1989 (idea paraphrased)]
 **PROFESSOR HOOTSWORTH:** Why the caution? Because every loan is a promise about a future you cannot see. Proverbs puts it plainly: "Boast not thyself of to morrow; for thou knowest not what a day may bring forth."
@@ -283,8 +283,8 @@
   - KJV verified: Proverbs 22:7; Nehemiah 5:3; Proverbs 27:1 (KJV prints "to morrow" as two words). Nehemiah 5:1–5 is otherwise summarized, including verse 5's children "brought into bondage," told gently as "go work for the lenders."
   - Setting: Nehemiah's governorship began in the 20th year of Artaxerxes I (Nehemiah 2:1), about 445/444 BC. "Mid-400s BC" is safe.
   - Theological balance: the Nehemiah 5 families borrowed because of famine and taxes. The script explicitly says they were not foolish, so viewers in hardship are not shamed.
-  - Household debt figure: the NY Fed reported US household debt above $18 trillion during 2025 **[VERIFY AT PRODUCTION]** and update to the latest quarter.
-  - Burkett: the idea is paraphrased, not quoted. Confirm against *Debt-Free Living* (Moody, 1989) or Crown materials.
+  - Household debt figure: the NY Fed's Q3 2026 report (released 10 Nov 2026) put total US household debt at $19.1 trillion, with mortgages about $13.4T, auto loans $1.73T, student loans $1.66T, and credit cards $1.29T, so the order "mortgages, then car loans, student loans, credit cards" holds **[VERIFIED R2, Dec 2026: NY Fed Household Debt and Credit report, Q3 2026]**. The total changes every quarter: **[VERIFY AT PRODUCTION]** against the latest report and keep "more than nineteen trillion" only if it still holds.
+  - Burkett: the idea is paraphrased, not quoted. It matches his published teaching: "Borrowing is not prohibited in Scripture. It is discouraged. There are no positive references to borrowing" **[VERIFIED R2, Dec 2026: Larry Burkett, "A scriptural approach to church borrowing," Crosswalk]**. A theology reviewer may still compare it with *Debt-Free Living* (Moody, 1989).
   - Beaver teeth: incisors grow continuously; the orange enamel contains iron, which increases hardness and acid resistance (well documented in dental research on rodent enamel).
   - Ledger continuity: loan 500 coins; 30 weekly payments of 25; Saw Jar 120 kept; Steady-Saw costs 200 (four more weeks of saving at 20/week). Benny's offer: borrow 40, pay 5 × 10 = 50.
 - **Localization Notes:** Coins are universal. In the Deep Dive, the US household-debt figure can be swapped for local data (RBI household debt statistics in India, Bank of England data in the UK) [LOCALIZE]. "Mortgage" may need a local equivalent ("home loan").

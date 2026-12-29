@@ -269,7 +269,7 @@
 - **Pacing & Accessibility:** The porch-visit montage uses one 4–5 second shot per neighbor. Hold the acorn chart for at least 6 seconds and read the numbers aloud. Captions for all songs. The bar chart uses labels and quantities, not color alone.
 - **Accuracy & Sensitivity Notes:**
   - KJV verified: Acts 9:36, 9:39, 9:40 ("Tabitha, arise," Peter's words); Galatians 5:13. "Tabitha" (Aramaic) and "Dorcas" (Greek) both mean "gazelle," as Acts 9:36 itself notes ("by interpretation").
-  - Christensen's milkshake story is told in *Competing Against Luck* (2016) and in *HBR* (September 2016). We paraphrase it and give no sales figures.
+  - Christensen's milkshake story is told in *Competing Against Luck* (2016) and in Christensen, Hall, Dillon & Duncan, "Know Your Customers' 'Jobs to Be Done,'" *HBR* (September 2016). We paraphrase it and give no sales figures. Morning commuters "hired" the shake to fill a long, dull drive and stay full; its rivals included bagels, doughnuts, bananas, and candy bars. [VERIFIED R2, Dec 2026: HBS Working Knowledge, "Clay Christensen's Milkshake Marketing"; HBR reprint and Innosight excerpt of the September 2016 article.]
   - Christensen's view of measuring life by people touched is paraphrased from *How Will You Measure Your Life?* (2012; based on his 2010 *HBR* essay). Not quoted verbatim on screen.
   - Von Frisch shared the 1973 Nobel Prize in Physiology or Medicine with Konrad Lorenz and Nikolaas Tinbergen.
   - Tally math: 6 + 4 + 2 = 12; 10 of 12 chose gentle or on time (computed).

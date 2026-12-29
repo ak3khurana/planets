@@ -166,13 +166,13 @@
 
 **PROFESSOR HOOTSWORTH:** Whooo's ready for a story told from space? Sprouts, this part's for the big kids and grown-ups, but stay for a singing surprise!
 **PROFESSOR HOOTSWORTH:** This is the Korean peninsula at night. One people, one language, one long shared history until 1945. Then two very different systems. South Korea glows. North Korea is almost dark.
-**PROFESSOR HOOTSWORTH:** Economists Daron Acemoglu and James Robinson argue that the difference is institutions: whether the rules let ordinary people own, build, and keep what they earn, or let a powerful few take it. Their work shared the 2024 Nobel Prize in economics.
+**PROFESSOR HOOTSWORTH:** Economists Daron Acemoglu and James Robinson argue that the difference is institutions: whether the rules let ordinary people own, build, and keep what they earn, or let a powerful few take it. They shared the 2024 Nobel Prize in economics with Simon Johnson.
 [SOURCE CARD: Daron Acemoglu & James A. Robinson, *Why Nations Fail*, 2012]
 **PROFESSOR HOOTSWORTH:** Peruvian economist Hernando de Soto found that millions of poor families hold homes and land without legal title. He called it "dead capital": real wealth they can't borrow against or build on.
 [SOURCE CARD: Hernando de Soto, *The Mystery of Capital*, 2000]
 **PROFESSOR HOOTSWORTH:** And theologian Wayne Grudem and economist Barry Asmus make a Christian case that nations rise out of poverty by producing more, protected by property rights, the rule of law, and moral character.
 [SOURCE CARD: Wayne Grudem & Barry Asmus, *The Poverty of Nations*, 2013]
-**PROFESSOR HOOTSWORTH:** To be fair, scholars also weigh geography and culture, and most legal systems let governments take land for roads, but only with a fair hearing and fair payment. Still, the evidence for secure property is strong. By World Bank estimates, extreme poverty fell from more than one in three people in 1990 to roughly one in ten in recent years. [VERIFY AT PRODUCTION]
+**PROFESSOR HOOTSWORTH:** To be fair, scholars also weigh geography and culture, and most legal systems let governments take land for roads, but only with a fair hearing and fair payment. Still, the evidence for secure property is strong. By World Bank estimates, extreme poverty fell from more than two in five people in 1990 to roughly one in ten in recent years. [VERIFY AT PRODUCTION]
 **PROFESSOR HOOTSWORTH:** And now, Sprouts! When birds sing at sunrise, many are saying, "This territory is taken!" It's a musical property line!
 [VISUAL: Pip, perched on a branch outside the window, puffs up and sings.]
 **PIP:** *(singing)* This branch is MINE! *(beat, catching himself)* I mean... entrusted to me!
@@ -242,9 +242,9 @@
   - KJV verified: Proverbs 22:28; 1 Kings 21:3; Leviticus 25:23 (portion: "The land shall not be sold for ever: for the land is mine"); 1 Kings 21:19 (portion: "Thus saith the LORD, Hast thou killed, and also taken possession?"); Micah 4:4. Ahab's offer (21:2), sulking (21:4), Jezebel's plot (21:7–14), and Ahab's humbling (21:27–29) are narrated faithfully, not quoted. Ahab's later fate and the "dogs" prophecy (21:19b, 21:23) are deliberately omitted for young viewers.
   - **Theological balance:** Ep 1 taught that God owns everything. Grandpa's prayer ("You entrust each family with its part") and Leviticus 25:23 frame property rights as *stewardship under God*, not absolute ownership. Taking a neighbor's land is stealing from God's steward.
   - **Fairness on public takings:** The Owl notes that most legal systems allow taking land for genuine public needs (roads) with fair process and fair payment. The Willow Creek Charter mirrors that principle ("true common need... fair hearing... fair price freely judged"). The episode condemns *arbitrary* seizure, not all public works. No real-world laws, countries' current policies, or politicians are referenced.
-  - Acemoglu, Johnson & Robinson received the 2024 Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel "for studies of how institutions are formed and affect prosperity." *Why Nations Fail* is by Acemoglu & Robinson. Korea: divided in 1945; the night-light contrast is widely documented in satellite imagery (e.g., a 2014 ISS photograph).
+  - Acemoglu, Johnson & Robinson received the 2024 Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel "for studies of how institutions are formed and affect prosperity." *Why Nations Fail* is by Acemoglu & Robinson; the dialogue now names Johnson as co-laureate. [VERIFIED R2, Dec 2026: nobelprize.org, 2024 economic sciences press release] Korea: divided in 1945; the night-light contrast is widely documented in satellite imagery (e.g., a 2014 ISS photograph).
   - De Soto's "dead capital" is paraphrased (no dollar estimate given). Grudem & Asmus are paraphrased.
-  - World Bank: extreme poverty about 38% in 1990 at the $2.15/day (2017 PPP) line; under 10% by the late 2010s. The line was updated to $3.00/day (2021 PPP) in 2025, which shifts the levels. Keep "more than one in three" and "roughly one in ten." [VERIFY AT PRODUCTION]
+  - World Bank: at the current $3.00/day (2021 PPP) line (adopted June 2025), about 2.3 billion people, roughly 43–44% of the world, lived in extreme poverty in 1990 (hence "more than two in five"; the older $2.15 line gave about 38%). The *Poverty, Prosperity, and Planet Report 2026* (Oct 2026) puts the number at 811 million, about 1 in 10 (10.4% in 2024; 10.0% nowcast for 2026). [VERIFY AT PRODUCTION: re-check against the latest PIP release; values as of Oct 2026] [VERIFIED R2, Dec 2026: World Bank, June 2025 poverty-line update factsheet; World Bank poverty topic page; Our World in Data (World Bank PIP); World Bank PPP Report 2026 press release, 26 Oct 2026]
   - Radishes mature in roughly 3–5 weeks; apple trees take several years to bear (dwarf trees sooner, standard trees longer).
   - Bird song and territory: well established for many songbirds (robins, wrens, sparrows).
   - **Sensitivity:** Naboth's death is the hardest content of the season. The Grown-ups' Moment invites parents to talk about it. Some viewers have lost land or homes to injustice or conflict, so treat their experience with gravity, not as an abstraction.
@@ -270,5 +270,5 @@
 - de Soto, H. (2000). *The Mystery of Capital: Why Capitalism Triumphs in the West and Fails Everywhere Else*. Basic Books.
 - Grudem, W., & Asmus, B. (2013). *The Poverty of Nations: A Sustainable Solution*. Crossway.
 - The Royal Swedish Academy of Sciences (2024). Prize announcement: Acemoglu, Johnson & Robinson.
-- World Bank. *Poverty, Prosperity, and Planet Report* (2024) and Poverty and Inequality Platform. [VERIFY AT PRODUCTION]
+- World Bank. *Poverty, Prosperity, and Planet Report 2026* and Poverty and Inequality Platform ($3.00/day, 2021 PPP). [VERIFY AT PRODUCTION]
 - NASA Earth Observatory, nighttime imagery of the Korean peninsula. [VERIFY AT PRODUCTION]

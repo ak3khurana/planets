@@ -12,7 +12,7 @@
   - 🌳 **Oaks (13+ & adults):** Analyze the Hanoi rat bounty (1902) and the "cobra effect"; state Goodhart's law and Strathern's formulation; identify perverse incentives in grades, metrics, and policy; distinguish legal from good.
 - **New Vocabulary (max 3):** **Incentive**: a reward or cost that changes what people choose to do. **Unintended consequence**: a result nobody planned that comes from a rule or a choice.
 - **Wonder Fact (God's creation):** Many lizards, such as geckos and skinks, can drop their tails to escape a predator (scientists call it *autotomy*). The dropped tail keeps wiggling to distract the hunter, and the lizard grows a new one. (Harvest Hollow's Bristle-beetles are make-believe, but their trick is borrowed from real lizards.)
-- **Scholarly Anchors:** Michael G. Vann on the Hanoi rat bounty (2003; with Liz Clarke, *The Great Hanoi Rat Hunt*, Oxford, 2019); Horst Siebert, *Der Kobra-Effekt* (2001); Charles Goodhart (1975); Marilyn Strathern (1997); Thomas Sowell on incentives (*Basic Economics*).
+- **Scholarly Anchors:** Michael G. Vann on the Hanoi rat bounty (2003; with Liz Clarke, *The Great Hanoi Rat Hunt*, Oxford, 2018); Horst Siebert, *Der Kobra-Effekt* (2001); Charles Goodhart (1975); Marilyn Strathern (1997); Thomas Sowell on incentives (*Basic Economics*).
 - **Learning-Science Techniques Used (≥6, from Playbook Part A/B):** A1 Retrieval practice (Seed Recap); A2 Spaced repetition (Seed from the Past: Ep 73's deductible); A4 Dual coding (the reward-arrow maze); A7 Concreteness fading (wind-up mouse in an acorn-cap maze → reward diagram → 500 vs. 2,000 tails); A9 Content central to plot (the bounty *is* the incentive problem); A10 Modeling (Benny confesses and returns six coins); A11 Curiosity gap (cold open: "a beetle hotel?!"); A12 Open loop (acorn price cap); A13 Pause & Predict with misconception ("A bounty on beetles means fewer beetles"); A14 Participatory viewing; A15 Musical mnemonic; A16 Implementation intention; A19 Scaffolding (Benny discovers the flaw while teaching his own lab).
 - **Craft Principles Used (≥3, from Playbook Part C):** The Tuttle Twins (one big economic idea, incentives, dramatized with humor); Superbook (Paul's letter resolves Benny's "it's legal, so is it wrong?"); Mark Rober (a maze experiment with a surprising result); VeggieTales two-level humor (Fenton's "summer home in a loophole"; the Mayor's doily cabbages); Veritasium (misconception-first); Pixar Story Spine.
 - **Spiral Callbacks:** Ep 81 (the Bristle-beetles, the bounty poster, Hazel's Two Towns Notebook); Ep 79/80 (S8's close: the storm blew the beetles in); Ep 73 (deductibles as a wise incentive; moral hazard); Ep 72 (Galatians 6:2: bearing burdens for those who *can't*); Ep 70 (Fenton's repentance and restitution, echoed when Benny returns six coins); Ep 66 (Benny once refused a business that profited from harm).
@@ -258,8 +258,8 @@
 - **Accuracy & Sensitivity Notes:**
   - KJV verified: 2 Thessalonians 3:8, 3:10, 3:11 ("busybodies"), 3:12 (portion: "work, and eat their own bread"), 3:13 ("be not weary in well doing").
   - **Theological care:** 2 Thessalonians 3:10 addresses those *unwilling* to work ("would not"), not those unable to. The script states this explicitly twice, and Ep 89 (compassion) builds on it. Scripture does not state *why* some Thessalonians stopped working; many scholars connect it to expectations about Christ's return, but the script doesn't speculate. Paul's trade as a tentmaker is from Acts 18:3; 1 Thessalonians 2:9 and 2 Thessalonians 3:8 confirm he worked night and day in Thessalonica.
-  - Hanoi 1902: per Vann (2003) and Vann & Clarke (2019), the colonial administration paid a bounty per rat tail; tailless rats were then observed, and rat breeding was reported. The script does not state the bounty amount. Avoid gore.
-  - The "cobra effect" story is poorly documented; the script labels it a parable. Siebert's book popularized the term. [VERIFY AT PRODUCTION: Siebert publication details.]
+  - Hanoi 1902: per Vann (2003) and Vann & Clarke (2018), the colonial administration paid a bounty per rat tail; tailless rats were then observed, and rat breeding was reported. The script does not state the bounty amount. Avoid gore. [VERIFIED R2, Dec 2026: Vann interview, Saigoneer; Vann & Clarke, OUP 2018 (book year corrected from 2019)]
+  - The "cobra effect" story is poorly documented; the script labels it a parable. Siebert's book popularized the term. [VERIFIED R2, Dec 2026: Perlentaucher/EconBiz catalog, *Der Kobra-Effekt*, DVA, Stuttgart, 2001; historians find little evidence for the cobra story]
   - Goodhart (1975) is paraphrased. The quoted line is Strathern's (1997) wording, not Goodhart's; credit it correctly. [VERIFY AT PRODUCTION: Strathern citation.]
   - Row covers (fine insect netting) are a real, common garden practice.
   - Lizard tail autotomy is well established; not all lizards can do it, hence "many lizards."
@@ -283,8 +283,8 @@
 ## SOURCES & FURTHER READING
 - **Scripture (KJV):** 2 Thessalonians 3:6–13; 1 Thessalonians 2:9; Acts 18:3.
 - Vann, M. G. (2003). "Of Rats, Rice, and Race: The Great Hanoi Rat Massacre, an Episode in French Colonial History." *French Colonial History*, 4, 191–203.
-- Vann, M. G., & Clarke, L. (2019). *The Great Hanoi Rat Hunt: Empire, Disease, and Modernity in French Colonial Vietnam*. Oxford University Press.
-- Siebert, H. (2001). *Der Kobra-Effekt: Wie man Irrwege der Wirtschaftspolitik vermeidet*. Deutsche Verlags-Anstalt. [VERIFY AT PRODUCTION]
+- Vann, M. G., & Clarke, L. (2018). *The Great Hanoi Rat Hunt: Empire, Disease, and Modernity in French Colonial Vietnam*. Oxford University Press.
+- Siebert, H. (2001). *Der Kobra-Effekt: Wie man Irrwege der Wirtschaftspolitik vermeidet*. Deutsche Verlags-Anstalt.
 - Goodhart, C. A. E. (1975). "Problems of Monetary Management: The U.K. Experience." *Papers in Monetary Economics*, Reserve Bank of Australia.
 - Strathern, M. (1997). "'Improving Ratings': Audit in the British University System." *European Review*, 5(3), 305–321.
 - Sowell, T. *Basic Economics* (chapters on incentives and unintended consequences).

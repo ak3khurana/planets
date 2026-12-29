@@ -33,6 +33,9 @@ s10-faithful-stewards      s11-called-to-serve-1     s12-called-to-serve-2
   - `[ON-SCREEN TEXT: ...]` text graphics (kept short)
   - `[SOURCE CARD: Author, *Title*, Year]` in the Owl's Deep Dive
   - `[PAUSE: 3 sec. Viewer response beat]` participation pauses
+- **Inline review markers** may sit at the end of a dialogue line and are **never read aloud**. They are stripped from the recording script:
+  - `[LOCALIZE]` (or `[LOCALIZE: note]`) marks a line to adapt for each country or language.
+  - `[VERIFY AT PRODUCTION]` marks a time-sensitive fact (a rate, limit, law, or current statistic) to recheck in the week of recording.
 - Segment headers inside the script are level-3 headings with timecodes, **exactly** in this form:
   `### [0:00] COLD OPEN`
 

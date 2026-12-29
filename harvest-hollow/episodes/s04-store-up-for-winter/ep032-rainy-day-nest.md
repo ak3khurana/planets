@@ -269,7 +269,7 @@
 - **Accuracy & Sensitivity Notes:**
   - KJV quotations verified: Proverbs 6:6 (quoted by Ada), Proverbs 6:8, Acts 11:28, Acts 11:29. Acts 11:30 (Barnabas and Saul carried the relief) is described, not quoted.
   - Shah, Mullainathan & Shafir (2012), *Science* 338(6107): 682–685. The finding that scarcity focuses attention and leads to over-borrowing is from their lab experiments; it is described accurately and not overgeneralized. "Tunneling" is Mullainathan & Shafir's term in *Scarcity* (2013).
-  - **SHED statistic** [VERIFY AT PRODUCTION]: recent Federal Reserve SHED reports have found roughly 63% of adults would cover a $400 emergency with cash or its equivalent. Confirm the latest year's figure before release.
+  - **SHED statistic:** the latest report, *Economic Well-Being of U.S. Households in 2025* (Federal Reserve, released 13 May 2026; survey fielded October 2025), found 63% of adults would cover a hypothetical $400 emergency expense completely with cash or its equivalent. That share was unchanged from the previous three years and down from 68% in 2021, so "roughly six in ten" holds. [VERIFIED R2, Dec 2026: federalreserve.gov, 2026 report and press release other20260513a] [VERIFY AT PRODUCTION: re-check if a newer SHED report is out before release]
   - The 3–6 months guideline is a common rule of thumb, not a law; Hootsworth frames it that way.
   - Harvester ants (e.g., genera *Pogonomyrmex*, *Messor*) store seeds in underground granaries: well documented.
   - **Sensitivity:** Many viewing families live paycheck to paycheck. The script deliberately says "you're far from alone," shows Pip being helped without shame, and frames generosity and readiness as partners.
@@ -294,6 +294,6 @@
 - **Scripture (KJV):** Proverbs 6:6–8; Acts 11:27–30; Proverbs 22:3; 2 Corinthians 8:12–14.
 - Shah, A. K., Mullainathan, S., & Shafir, E. (2012). "Some Consequences of Having Too Little." *Science*, 338(6107), 682–685.
 - Mullainathan, S., & Shafir, E. (2013). *Scarcity: Why Having Too Little Means So Much*. Times Books.
-- Board of Governors of the Federal Reserve System. *Economic Well-Being of U.S. Households* (annual SHED report) [VERIFY AT PRODUCTION for the latest year].
+- Board of Governors of the Federal Reserve System. *Economic Well-Being of U.S. Households* (annual SHED report; latest as of Dec 2026: *Economic Well-Being of U.S. Households in 2025*, May 2026) [VERIFY AT PRODUCTION for the latest year].
 - Hölldobler, B., & Wilson, E. O. (1990). *The Ants*. Harvard University Press. (Seed-harvesting ants and granaries.)
 - For families: Blue, R. (1986/2016). *Master Your Money*. Moody.

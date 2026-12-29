@@ -146,9 +146,9 @@
 
 **GRANDPA MOSS:** *(narrating)* After 1602, people in Amsterdam traded shares of the Dutch East India Company in the open air, on a bridge and in the streets, until the city built a grand exchange hall.
 
-[VISUAL: The rings ripple. New York, 1792. Two dozen men in tricorn hats gather beneath a broad buttonwood tree on a dirt street called Wall Street.]
+[VISUAL: The rings ripple. New York, 1792, as the old story pictures it: two dozen men in tricorn hats gather beneath a broad buttonwood tree on a dirt street called Wall Street.]
 
-**GRANDPA MOSS:** In 1792, right after a frightening money panic, twenty-four brokers met under a buttonwood tree in New York and signed a short promise to one another about how they would trade. It became the seed of the New York Stock Exchange.
+**GRANDPA MOSS:** In 1792, right after a frightening money panic, twenty-four brokers in New York signed a short promise to one another about how they would trade. It's called the Buttonwood Agreement, after a buttonwood tree where, the story goes, they used to meet. It became the seed of the New York Stock Exchange.
 
 [VISUAL: The rings ripple again. Bombay, the 1850s. Brokers in turbans and caps confer in the deep shade of a sprawling banyan tree.]
 
@@ -272,7 +272,7 @@
 - **Pacing & Accessibility:** The cold-open chaos must still use 3+ second shots; convey frenzy through acting and sound, not fast cuts. Hold vocabulary cards for two read-throughs. Caption all lyrics.
 - **Accuracy & Sensitivity Notes:**
   - KJV verified: Proverbs 20:14. "Naught" means worthless or bad. Proverbs 20 falls within the "proverbs of Solomon" section (Proverbs 10:1–22:16).
-  - History verified: VOC founded 1602; early share trading in Amsterdam took place outdoors (on the Nieuwe Brug and nearby streets) before the exchange building opened around 1611 [VERIFY AT PRODUCTION]. The Buttonwood Agreement was signed May 17, 1792, by 24 brokers, after the Panic of 1792. Its actual content was a pledge about commissions and giving one another preference, so the script says "a short promise to one another about how they would trade" and does not claim it was a fair-dealing code. The Native Share & Stock Brokers' Association (1875) became the BSE, Asia's oldest exchange.
+  - History: VOC founded 1602; early share trading in Amsterdam took place in the open air on the Nieuwe Brug (New Bridge) over the Damrak and on Dam Square, before Hendrick de Keyser's exchange building opened in 1611 **[VERIFIED R2, Dec 2026: Lodewijk Petram, *The World's First Stock Exchange* (2014), as summarized by Euronext and *The Low Countries*]**. The Buttonwood Agreement was signed May 17, 1792, by 24 brokers, weeks after the Panic of March–April 1792; it pledged a minimum commission of one quarter percent and to "give preference to each other," so the script says "a short promise to one another about how they would trade" and does not claim it was a fair-dealing code. The NYSE dates its founding to it. That the brokers met or signed *under* the tree is legend: the name comes from their traditional meeting place, and historians call the tree story largely legendary, so the line now says "the story goes" and the visual is framed as the old story **[VERIFIED R2, Dec 2026: Wikipedia, "Buttonwood Agreement" and "Panic of 1792"; *Prospects* (Cambridge), "How the Buttonwood Tree Grew: The Making of a New York Stock Exchange Legend"; Library of Congress research guide, "Wall Street and the Stock Exchanges: Stock Exchanges"]**. The Native Share & Stock Brokers' Association (1875) became the BSE, Asia's oldest exchange.
   - Dow Jones Industrial Average first published 1896 with 12 companies. Sensex tracks 30 companies; FTSE 100 tracks 100 [VERIFY AT PRODUCTION].
   - Hayek (1945) uses the word "marvel" for the price system. Von Frisch shared the 1973 Nobel Prize in Physiology or Medicine.
   - Math verified: bid 10, ask 12, meeting at 11; 100 shares × 11 = 1,100 coins.
