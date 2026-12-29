@@ -20,12 +20,13 @@ function serve(port) {
         s.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
         s.end(d);
       });
-    }).listen(port, () => resolve(srv));
+    }).listen(port || 0, () => resolve(srv));
   });
 }
 
-async function open({ w = 1920, h = 1080, msaa = 4, port = 8800 + Math.floor(Math.random() * 100) } = {}) {
+async function open({ w = 1920, h = 1080, msaa = 4, port = 0 } = {}) {
   const srv = await serve(port);
+  port = srv.address().port;   // the OS picks a free port, so parallel renders never collide
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   page.on('console', (m) => { const t = m.text(); if (!/GPU stall|GL Driver/.test(t)) console.log('[page]', t); });
