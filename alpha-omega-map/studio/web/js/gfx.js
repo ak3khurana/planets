@@ -380,26 +380,73 @@ const DRAW = {
   },
   // memory verse: huge card, words light up as sung/spoken
   memory(g, u, it) { DRAW.verse(g, u, { ...it, big: true, y: it.y ?? 0.5 }); },
-  // full-screen end slate (the video's last 20 seconds)
+  // full-screen end slate (the video's last 20 seconds, burned in: "Made for Kids" videos get no end screens).
+  // Memory verse, then "Next time on the Map", then the logo; it opens on a hard cut (no fade up from black).
   endslate(g, u, it) {
-    const a = clamp(u / 0.6, 0, 1);
-    g.save(); g.globalAlpha = a;
-    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2a2560'); bg.addColorStop(1, C.night);
+    const T1 = it.verseDur ?? 7.5, T2 = T1 + (it.nextDur ?? 5.5);
+    g.save();
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2c2766'); bg.addColorStop(1, '#1D1B3A');
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     const r = rng(7);
-    for (let i = 0; i < 120; i++) { const x = r() * W, y = r() * H, tw = 0.5 + 0.5 * Math.sin(u * 2 + i); g.fillStyle = `rgba(255,230,160,${0.15 + 0.35 * tw})`; g.beginPath(); g.arc(x, y, 1 + r() * 2.5, 0, 7); g.fill(); }
+    for (let i = 0; i < 140; i++) { const x = r() * W, y = r() * H, tw = 0.5 + 0.5 * Math.sin(u * 2 + i); g.fillStyle = `rgba(255,230,160,${0.12 + 0.35 * tw})`; g.beginPath(); g.arc(x, y, 1 + r() * 2.5, 0, 7); g.fill(); }
+    // the scarlet thread drifting across the bottom
+    g.strokeStyle = C.scarlet; g.lineWidth = 7; g.lineCap = 'round'; g.globalAlpha = 0.85; g.beginPath();
+    for (let x = -20; x <= W + 20; x += 12) g.lineTo(x, H - 110 + Math.sin(x * 0.006 + u * 0.8) * 26);
+    g.stroke(); g.globalAlpha = 1;
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    g.font = '84px Luckiest'; g.fillStyle = C.lgold; g.fillText(it.head || 'NEXT ON THE MAP', W / 2, 120);
-    g.font = '600 44px Fredoka'; g.fillStyle = C.parch; g.fillText(it.next || '', W / 2, 200);
-    // two end-screen video slots and a subscribe circle
-    for (const x of [W / 2 - 520, W / 2 + 120]) {
-      g.strokeStyle = C.gold; g.lineWidth = 6; rrect(g, x, 300, 400 * 1.0, 225, 18); g.stroke();
-      g.fillStyle = 'rgba(232,197,106,0.10)'; rrect(g, x, 300, 400, 225, 18); g.fill();
+    const fade = (a0, a1) => clamp((u - a0) / 0.4, 0, 1) * clamp((a1 - u) / 0.4, 0, 1);
+    // 1. the memory verse
+    let a = fade(-1, T1);
+    if (a > 0) {
+      g.globalAlpha = a;
+      g.font = '92px Luckiest'; g.lineWidth = 16; g.strokeStyle = C.night; g.strokeText('MEMORY VERSE', W / 2, 170);
+      g.fillStyle = C.lgold; g.fillText('MEMORY VERSE', W / 2, 170);
+      g.font = 'italic 600 74px Lora';
+      const lines = wrap(g, it.verse || 'In the beginning God created the heaven and the earth.', 1500);
+      const toks = lines.flat(), per = Math.min(0.45, 4.2 / toks.length);
+      let k = 0;
+      lines.forEach((ln, li) => {
+        const lw = g.measureText(ln.join(' ')).width; let x = W / 2 - lw / 2; const y = 420 + li * 104;
+        g.textAlign = 'left';
+        for (const w of ln) {
+          const on = u > 0.6 + k * per;
+          g.fillStyle = on ? C.parch : 'rgba(243,227,189,0.35)'; g.fillText(w, x, y);
+          x += g.measureText(w + ' ').width; k++;
+        }
+        g.textAlign = 'center';
+      });
+      g.font = '700 54px Fredoka'; g.fillStyle = C.gold; g.fillText(it.ref || 'Genesis 1:1', W / 2, 440 + lines.length * 104 + 30);
+      g.font = '500 38px Fredoka'; g.fillStyle = 'rgba(243,227,189,0.8)'; g.fillText(it.verseNote || 'Say it with your family tonight!', W / 2, 440 + lines.length * 104 + 120);
     }
-    g.fillStyle = C.scarlet; g.beginPath(); g.arc(W / 2 - 100 + 50, 760, 110, 0, 7); g.fill();
-    g.fillStyle = '#fff'; g.font = '44px Luckiest'; g.fillText('SUBSCRIBE', W / 2 - 50, 765);
-    g.font = 'italic 500 46px Lora'; g.fillStyle = C.parch;
-    g.fillText(it.verse || '"In the beginning God created the heaven and the earth." Genesis 1:1', W / 2, 960);
+    // 2. next time on the Map: Day Two, the waters above and the waters below
+    a = fade(T1, T2);
+    if (a > 0) {
+      g.globalAlpha = a;
+      const v = u - T1;
+      g.font = '84px Luckiest'; g.lineWidth = 16; g.strokeStyle = C.night; g.strokeText(it.head || 'NEXT TIME ON THE MAP', W / 2, 190);
+      g.fillStyle = C.lgold; g.fillText(it.head || 'NEXT TIME ON THE MAP', W / 2, 190);
+      // a little picture: sky above, the firmament, the waters below
+      const px = W / 2, py = 520, pw = 760, ph = 330;
+      g.save(); rrect(g, px - pw / 2, py - ph / 2, pw, ph, 28); g.clip();
+      const sk = g.createLinearGradient(0, py - ph / 2, 0, py); sk.addColorStop(0, '#5aa8e8'); sk.addColorStop(1, '#bfe4ff');
+      g.fillStyle = sk; g.fillRect(px - pw / 2, py - ph / 2, pw, ph / 2);
+      const sea = g.createLinearGradient(0, py, 0, py + ph / 2); sea.addColorStop(0, '#2f7fc8'); sea.addColorStop(1, '#1c4f8a');
+      g.fillStyle = sea; g.fillRect(px - pw / 2, py, pw, ph / 2);
+      for (let k = 0; k < 4; k++) {
+        g.strokeStyle = `rgba(255,255,255,${0.5 - k * 0.1})`; g.lineWidth = 5; g.beginPath();
+        for (let x = px - pw / 2; x <= px + pw / 2; x += 8) g.lineTo(x, py + 40 + k * 32 + Math.sin(x * 0.03 + v * 3 + k) * 8);
+        g.stroke();
+      }
+      for (let k = 0; k < 3; k++) { const cx = px - 240 + k * 230 + Math.sin(v * 0.6 + k) * 20, cy = py - 100 + (k % 2) * 30; g.fillStyle = 'rgba(255,255,255,0.92)'; for (const [dx, dy, rr] of [[0, 0, 34], [36, -12, 40], [74, 0, 32]]) { g.beginPath(); g.arc(cx + dx, cy + dy, rr, 0, 7); g.fill(); } }
+      const sep = clamp(v / 1.2, 0, 1);
+      g.fillStyle = `rgba(255,236,170,${0.85 * sep})`; g.fillRect(px - pw / 2, py - 6 * sep, pw, 12 * sep);
+      g.restore();
+      g.strokeStyle = C.gold; g.lineWidth = 6; rrect(g, px - pw / 2, py - ph / 2, pw, ph, 28); g.stroke();
+      g.font = '600 58px Fredoka'; g.fillStyle = C.parch; g.fillText(it.next || 'Day Two: the waters above and the waters below!', W / 2, 805);
+      g.font = '500 38px Fredoka'; g.fillStyle = 'rgba(243,227,189,0.8)'; g.fillText(it.read || 'Read ahead: Genesis 1:6-8', W / 2, 885);
+    }
+    // 3. the logo
+    if (u > T2 - 0.2) { g.globalAlpha = 1; DRAW.logo(g, u - T2 + 0.2, { dur: (it.dur ?? 20) - T2 + 0.2, y: 0.42 }); }
     g.restore();
   },
   // a quick color wash (e.g. the white of "Let there be light" on top of everything)
