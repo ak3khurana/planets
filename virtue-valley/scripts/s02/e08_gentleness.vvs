@@ -16,7 +16,7 @@ THUMB_SETTING: pond
 @cast cody 0.78 worried facing=left
 @prop nest 0.62
 @sfx heartbeat
-NARRATOR (slow): A tiny baby bird, lying in the clover. Far too small to fly.
+NARRATOR (slow): A tiny baby bird, lying in the soft grass. Far too small to fly.
 @sfx birds
 CODY (worried, fast): I'll save it! I'll grab it, super fast, super strong!
 @move cody 0.68
@@ -114,7 +114,7 @@ NARRATOR: Cody gave the little willow a big, angry shove. And way up in the bran
 @emotion shelly surprised
 SHELLY (surprised, exclaim): The nest! It fell!
 @sfx birds
-NARRATOR: The nest landed softly in the clover. But a tiny baby bird tumbled out beside it.
+NARRATOR: The nest landed softly in the grass. But a tiny baby bird tumbled out beside it.
 @emotion cody scared
 CODY (scared, shot=close): Oh no. Oh no, no, no. Did I do that?
 NARRATOR: Don't worry. The baby bird isn't hurt. But it's very small, and very scared.
@@ -171,7 +171,7 @@ NARRATOR (slow, whisper): Slowly... softly... Cody scooped up the tiny bird... a
 @sfx sparkle
 @fx sparkles cody
 CODY (surprised, whisper, shot=close): I did it. Gently!
-BO (happy, nod): Now, up she goes.
+BO (happy, nod): Now, back up to Mama!
 @move bo 0.74
 @unprop nest
 @prop nest 0.84 y=high
@@ -191,18 +191,18 @@ BO (happy): Let me tell you a story from the Good Book. About the strongest One 
 @pact jesus sit
 @puppet d1 man 0.52 facing=left
 @puppet d2 man 0.6 facing=left
-BO (loving): One day, Jesus was teaching in a village, and crowds came to hear Him.
+BO (loving): One day, Jesus was teaching, and crowds came to hear Him.
 @puppet mom woman 0.04 facing=right
 @puppet boy boy 0.1 facing=right
 @puppet girl girl 0.16 facing=right
 @pmove mom 0.22
 @pmove boy 0.3
 @pmove girl 0.36
-NARRATOR: Some parents brought their little children, so Jesus could touch them and bless them.
+NARRATOR: Some people brought little children to Jesus, so He could touch them and bless them.
 @pmove d1 0.44
 @pact d1 raise
 @pact d2 point
-BO (thinking): But Jesus' helpers scolded the parents, and tried to send the children away.
+BO (thinking): But Jesus' helpers scolded those grown-ups, and tried to send the children away.
 @pact boy cower
 @pact girl cower
 @pmove mom 0.16 speed=slow
@@ -214,13 +214,14 @@ NARRATOR: What do YOU think Jesus will do?
 @pface d2 right
 BO (surprised): When Jesus saw it, He was not pleased with His helpers. He said, "Allow the little children to come to me! Don't forbid them, for God's Kingdom belongs to such as these."
 BO (thinking): And He said that everyone, even grown-ups, must welcome God's Kingdom like a little child.
-@pmove boy 0.7 speed=run
+@pmove d2 0.53 speed=slow
+@pmove boy 0.72 speed=run
 @pmove girl 0.66
 @pact jesus hug
 @pfx hearts
 BO (loving, slow): Then He took the children in His arms, laid His hands on them, and blessed them.
 @pact boy jump
-@pmove mom 0.5
+@pmove mom 0.28
 NARRATOR: No child was too little, or too wiggly, for Jesus. The strongest One of all, who calmed a storm with a word, was gentle with little children.
 CODY (thinking, whisper): Jesus was strong AND gentle. His helpers used shooing words. Jesus used welcoming words.
 BO (loving): Hmm-hmm. That's gentleness, Cody. Not weak. Strength, held gently, for someone smaller.
@@ -242,7 +243,7 @@ BENNY (angry, look=cody): What do YOU want?
 NARRATOR (whisper): Ooh. A harsh word. Will Cody throw another stick on the fire?
 @action cody sigh
 @pause 0.8
-CODY (loving, slow, look=benny, shot=close): Benny, I'm sorry I said "Get out of my way." I was too rough. You matter more than winning.
+CODY (loving, slow, look=benny, shot=close): Benny, I'm sorry I said "Get out of my way." I was too rough. You matter more than my rocket game.
 @pause 1
 @emotion benny surprised
 BENNY (surprised): You're... not shouting.
@@ -283,7 +284,7 @@ NARRATOR: Down this path... a harsh word. "Get out of my way!"
 @reveal l1
 BENNY (embarrassed): Then I shouted back. And the anger got bigger and BIGGER.
 @reveal l2
-SHELLY (sad): And everyone got hurt. Even my castle. Even the baby bird.
+SHELLY (sad): And everyone felt hurt. Then the nest fell, too.
 @reveal right
 NARRATOR: But down THIS path... a gentle answer. "I'm sorry. I was too rough."
 @reveal r1
@@ -301,7 +302,7 @@ BO (loving): Hmm-hmm. A harsh word stirs up anger. A gentle answer turns it away
 @cast gigi 0.84 happy
 @give bible bo
 NARRATOR: Remember the question in your pocket? Is gentle the same as weak?
-BO (loving, look=camera, shot=close): Hmm-hmm. Never! A mighty horse that learns to listen keeps all its strength. Gentleness is strength under control.
+BO (loving, look=camera, shot=close): Hmm-hmm. Never! A big, strong horse can learn to walk slow and soft. It is still strong! Gentleness is strength under control.
 GIGI (surprised, exclaim): Leaping lettuce! So being gentle is actually STRONG!
 BO (proud, point): Hmm-hmm. Look up, everyone.
 @fx seed_glow
@@ -345,6 +346,7 @@ NARRATOR: Your Gentleness Mission! When someone is grumpy with you this week, ta
 === GROWNUPS
 POINT: Children borrow our calm. A low, gentle voice from a grown-up helps a child's big feelings settle.
 POINT: Practise "gentle hands" with something fragile: a soap bubble, a flower, a pet. Name it: "Strong AND gentle."
+POINT: Safety: if your child finds a baby animal, teach them not to touch it, but to fetch a grown-up.
 POINT: After a harsh moment, coach the repair, not just the stop: "What gentle words could you try?"
 TALK: When is it hardest for you to use a gentle voice?
 TALK: Who has been gentle with you lately? How did it feel?

@@ -76,7 +76,7 @@ GIGI (angry, shout, shot=close): And YOU always have to be the fastest!
 @sfx crack
 @emote cody anger
 @emote gigi anger
-NARRATOR: Uh-oh. "You ALWAYS..." Words like that are sticks on a campfire. Watch the quarrel grow!
+NARRATOR: Uh-oh. "You ALWAYS..." Words like that are like sticks on a fire. They make a fight grow bigger!
 CODY (angry, point): Fine! Who's on Team Cody?
 RUBY (determined, nod): Slides are faster. Team Cody. Core-rect!
 BENNY (thinking): Does Team Cody have snacks? ...Team Cody!
@@ -88,7 +88,7 @@ CODY (determined, look=brij): Brij is on MY team!
 GIGI (determined, look=brij): No, Brij is on MY team!
 @action brij shake
 @emote brij sweat
-BRIJ (surprised, shout, shot=close): Please! I am an eggplant, not a tug-of-war rope!
+BRIJ (surprised, shout, shot=close): Please! I am a brinjal, not a tug-of-war rope!
 BRIJ (sad): I like BOTH plans. I won't choose.
 CODY (angry, look=gigi): Then Team Cody isn't talking to Team Gigi!
 GIGI (angry, look=cody): Team Gigi stopped talking FIRST! Hmph!
@@ -97,7 +97,7 @@ GIGI (angry, look=cody): Team Gigi stopped talking FIRST! Hmph!
 @face cody left
 @face gigi right
 @music sad
-NARRATOR: So no tree-house got built. Just two teams... and one sad eggplant in the middle.
+NARRATOR: So no tree-house got built. Just two teams... and one sad brinjal in the middle.
 BRIJ (sad, sigh, look=camera): I can mend a fence. But how do you mend a quarrel?
 
 # ---------------------------------------------------------------- CHOICE QUESTION
@@ -198,7 +198,7 @@ NARRATOR (whisper): The wind stopped. The waves lay down flat. And there was a g
 BO (loving): Jesus asked them, "Why are you so afraid? How is it that you have no faith?"
 @pact f1 lookup
 @pact f2 lookup
-NARRATOR: His friends whispered, "Who is this? Even the wind and the sea obey Him!"
+NARRATOR: His friends said to one another, "Who then is this, that even the wind and the sea obey Him?"
 BO (loving): Hmm-hmm. The storm was big. But the One in the boat was bigger. And He was with them the whole time.
 BRIJ (thinking, whisper): If Jesus can calm a storm... can He help calm a quarrel?
 
@@ -281,7 +281,7 @@ CODY (joyful, shout): I'm the SORRIEST carrot in the valley!
 BRIJ (joyful): It's a tie!
 @fx hearts
 BENNY (excited, look=shelly): So... can Team Cody have popcorn now?
-BO (happy, look=camera): Remember the question in your pocket? Can a heart have peace when thunder booms? Yes! Because God is in the boat with us.
+BO (happy, look=camera): Remember the question in your pocket? Can a heart have peace when thunder booms? Yes! Jesus stayed with His friends in the boat. And God stays with us.
 CODY (joyful, look=gigi): Peace inside...
 GIGI (joyful, look=cody): ...peace beside!
 
@@ -367,7 +367,7 @@ A: "Why does it matter to you?"
 B: "You ALWAYS...!"
 C: "I'm sorry."
 ANSWER: B
-WHY: "You always" words are sticks on a campfire. Listening words put it out.
+WHY: "You always" words make a fight grow. Listening helps it stop.
 Q: After breathing, what did Brij ask Cody and Gigi to do?
 A: Decide who was right
 B: Shake hands and forget it
@@ -385,7 +385,7 @@ ALL (loving): Amen!
 === MISSION
 TEXT: When a quarrel starts, I will stop, breathe and pray, listen first, and be quick to say sorry.
 NARRATOR: Your Peace Mission! When a quarrel starts: stop, breathe and pray. Listen first. Say sorry first.
-NARRATOR: And if a storm scares you, remember: God is in the boat with you.
+NARRATOR: And if a storm scares you, remember: God is with you, just as Jesus was with His friends in the boat.
 
 === GROWNUPS
 POINT: Coach, don't judge: when children take turns telling their side and repeating it back, they learn to solve conflicts themselves.

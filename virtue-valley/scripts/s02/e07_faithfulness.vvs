@@ -22,7 +22,7 @@ NARRATOR (slow): Rain. Wind. Puddles. And one small banana, holding one very sma
 BENNY (scared, shout): Whoa-whoa-WHOA! My umbrella wants to fly to the moon!
 @sfx splash
 @fx splash
-BENNY (sad, look=camera): And I just stepped in a puddle. A BIG one. My socks are soup.
+BENNY (sad, look=camera): And I just stepped in a puddle. A BIG one. My toes are all soggy.
 NARRATOR: Benny made a promise. Every evening, for a whole week. No matter what. But tonight...
 @music tension
 BENNY (tired, sigh, look=camera, shot=close): The bakery is SO far. Maybe... just this once... I could turn back?
@@ -171,13 +171,13 @@ BO (happy, point): Let me tell you a story from the Good Book. About a man who k
 @puppet king king 0.76 facing=left
 @puppet daniel elder 0.46 facing=right
 @pact king point
-BO (happy): Long ago, Daniel served a great king. He did every job, big or little, honestly and well.
+BO (happy): Daniel served a great king. He did every job honestly and well.
 @puppet m1 man 0.08 facing=right
 @pmove m1 0.24 speed=slow
-BO (thinking): Some jealous leaders hunted for something wrong with him. But they found nothing, because he was faithful.
+BO (thinking): Jealous leaders hunted for something wrong. They found nothing, because he was faithful.
 @pmove m1 0.62
 @pact king raise
-NARRATOR: So they tricked the king into a law: pray only to the king, or go to the lions!
+NARRATOR: So they tricked the king into a law. For thirty days, pray only to the king, or go to the lions!
 @sfx gulp
 CODY (surprised, whisper): Lions?! What will Daniel do?
 @pexit m1 left
@@ -187,14 +187,14 @@ CODY (surprised, whisper): Lions?! What will Daniel do?
 @pmove daniel 0.36
 @pface daniel left
 @pact daniel kneel
-BO (loving, slow): Daniel knew. But he went home, opened his window, knelt and prayed three times a day, thanking God, just as he always had.
+BO (loving, slow): Daniel knew. Still, he went home, knelt by his open window, and prayed three times a day, thanking God, just as he always had.
 @pact daniel pray
 BRIJ (thinking, whisper): Three times a day? That's twenty-one times a week!
 @puppet m1 man 0.62 facing=left
 @pact m1 point
 @puppet s1 soldier 0.9 facing=left
 @pmove s1 0.5
-BO (sad): They told the king. The king was very sad, but the law could not be changed.
+BO (sad): They told the king. The king tried to save him, but the law could not be changed.
 @pact daniel stand
 @pexit m1 left
 @pexit s1 right
@@ -214,7 +214,7 @@ SHELLY (surprised, whisper): The lions just... lay down!
 @mood dawn
 @puppet king king 0.02 facing=right
 @pmove king 0.22 speed=run
-NARRATOR: At sunrise, the king ran to the den. "Daniel! Was your God able to save you?"
+NARRATOR: Very early, the king hurried to the den. "Is your God able to deliver you from the lions?"
 @pact daniel lookup
 BO (joyful): Daniel called back, "My God has sent his angel, and has shut the lions' mouths!"
 @pact king jump
@@ -234,7 +234,7 @@ NARRATOR: Remember the beginning? Day five. Pouring rain. And Benny is facing...
 BENNY (tired, sigh): Maybe just this once. The rain will water them, right?
 @pause 0.8
 @emote benny idea
-BENNY (thinking, look=camera): Wait. They're INSIDE. Rain doesn't come inside. Hopefully!
+BENNY (thinking, look=camera): Wait. My daisies are INSIDE. The rain can't reach them!
 NARRATOR: Then Benny remembered Daniel, praying by his window, even with lions.
 BENNY (determined, look=camera): Daniel didn't skip, and he had LIONS. I've only got puddles.
 @music reverent
@@ -282,7 +282,7 @@ CLOVER (loving): Oh, Benny. Thank you for telling me. Come here.
 @move benny 0.6
 @action clover hug
 @fx hearts
-CLOVER (loving): You slipped once. Then you got back up and kept your promise, even in the pouring rain. Grandpa Bo told me!
+CLOVER (loving): You slipped once. Then you got back up and kept your promise, even in the pouring rain. Grandpa Bo met me on the road and told me!
 CLOVER (proud, look=benny): You were faithful with three little pots. So I can trust you with more. Will you help me bake the big Harvest Bread?
 BENNY (joyful, jump, look=camera): A real baker's helper? Me? That's bananas! Faithful in little...
 CLOVER (joyful): ...faithful in much! Moo-velous!
@@ -297,7 +297,7 @@ BO (loving): Jesus said something wonderful about little things. Let's hide it i
 STEP: left | Skip it "just once" | clock
 STEP: l1 | The daisies droop | tear
 STEP: l2 | My promise breaks | frown
-STEP: l3 | Trust gets thin | cloud
+STEP: l3 | Harder to trust me | cloud
 STEP: right | Keep my promise | hands
 STEP: r1 | The daisies bloom | sun
 STEP: r2 | People can trust me | heart
@@ -310,7 +310,7 @@ BENNY (sad): But my daisies drooped. Sir Sproutsalot flopped right over!
 @reveal l2
 NARRATOR: The promise snaps, like a little twig.
 @reveal l3
-NARRATOR: And trust gets thin, like ice on a pond. People wonder, "Can I count on you?"
+NARRATOR: And it gets harder to trust me. People wonder, "Can I count on you?"
 @reveal right
 BENNY (determined): Down THIS path, I keep my promise. Rain or shine!
 @reveal r1

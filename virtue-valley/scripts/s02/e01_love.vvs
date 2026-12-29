@@ -229,7 +229,7 @@ CODY (guilty, look=bo): Me too. I thought someone else would help.
 @enter benny 0.15 from=left hurt
 @action benny hop
 NARRATOR: And there they were. Hop, lean. Hop, lean.
-BENNY (happy, tired): Brij stopped for me. He splinted my ankle with his ruler!
+BENNY (happy, tired): Brij stopped for me. He held my ankle still with his ruler!
 BO (loving, look=benny): Just a twist. A few days' rest, and you'll be hopping again.
 @music sad
 @emotion ruby sad
@@ -243,13 +243,13 @@ BO (loving): Come and sit, everyone. Let me tell you a story from the Good Book.
 @music parable
 @scene road
 @puppet trav man 0.15 facing=right
-BO (thinking): Once, someone asked Jesus, "Who is my neighbour?" So Jesus told a story.
+BO (thinking): Once, someone asked Jesus, "Who is my neighbor?" So Jesus told a story.
 @pmove trav 0.45
 BO (thinking): A man was walking down a lonely road, from Jerusalem to Jericho.
 @puppet rob1 man 0.88 facing=left
 @puppet rob2 man 0.96 facing=left
 @pmove rob1 0.56 speed=run
-@pmove rob2 0.62 speed=run
+@pmove rob2 0.68 speed=run
 @sfx whoosh
 BO (worried): Suddenly, robbers jumped out! They hurt him, took his things, and ran away.
 @pexit rob1 right
@@ -288,13 +288,14 @@ BO (loving): He set the man on his own donkey...
 @pmove sam 0.66
 BO (loving): ...brought him to an inn, and took care of him.
 @pact sam give
-BO (happy): Next day, he paid the innkeeper two silver coins. "Take care of him. If it costs more, I'll repay you."
+BO (happy): Next day, he paid the innkeeper two silver coins to care for the man. He promised to pay any extra when he came back.
 @pfx hearts
-BO (thinking, look=camera): Then Jesus asked, "Which of these three was a neighbour to the hurt man?"
+BO (thinking, look=camera): Then Jesus asked which of the three was a neighbor to the hurt man.
 @pause 1.2
 NARRATOR: Which one? Say it out loud!
 @pause 1.5
-BO (loving): The answer came: "The one who showed mercy." And Jesus said, "Go and do likewise."
+BO (loving): The man answered, "He who showed mercy on him." And Jesus said, "Go and do likewise."
+NARRATOR: That means, go and do the same!
 @pfx glow sam
 BENNY (loving, whisper): Brij... you were MY good Samaritan.
 
@@ -316,7 +317,7 @@ CODY (embarrassed, look=benny): Me too, Benny. Next time, I'll be the someone.
 BENNY (happy, nod): I forgive you both.
 @emotion benny embarrassed
 BENNY (embarrassed, look=brij): And Brij, I'm sorry I teased you. You're not slow. You're careful. And careful saved me.
-BRIJ (happy, shy, look=benny): I forgive you, Benny. Measure twice... forgive once!
+BRIJ (happy, shy, look=benny): I forgive you, Benny. Measure twice... and forgive right away!
 @emote brij heart
 NARRATOR: Remember the question in your pocket? Listen...
 BO (loving, look=camera, shot=close): Real love is more than a feeling. Love chooses to help, even when it costs you something.
@@ -391,7 +392,7 @@ B: Cody, who ran on
 C: Brij, the friend Benny teased
 ANSWER: C
 WHY: Brij chose love, even for someone who teased him.
-Q: In Jesus' story, who was a neighbour to the hurt man?
+Q: In Jesus' story, who was a neighbor to the hurt man?
 A: The priest
 B: The Samaritan
 C: The temple helper

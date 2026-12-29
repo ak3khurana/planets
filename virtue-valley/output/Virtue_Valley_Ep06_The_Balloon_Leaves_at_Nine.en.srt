@@ -1,10 +1,10 @@
 1
-00:00:00,730 --> 00:00:05,205
-Bong! Nine o'clock! Once a year, the Sunrise Balloon flies
+00:00:00,730 --> 00:00:03,631
+Bong! Nine o'clock! Once a year,
 
 2
-00:00:05,205 --> 00:00:05,805
-at nine.
+00:00:03,671 --> 00:00:05,690
+the Sunrise Balloon flies at nine.
 
 3
 00:00:06,030 --> 00:00:08,696
@@ -23,7 +23,7 @@ Brij: Cody has the map. No map... no flight.
 Grandpa Bo: Hmm-hmm. And the morning wind will not wait.
 
 7
-00:00:19,854 --> 00:00:21,758
+00:00:19,854 --> 00:00:21,718
 The fastest carrot in the valley...
 
 8
@@ -31,19 +31,19 @@ The fastest carrot in the valley...
 is late. How can the FASTEST be the LATEST?
 
 9
-00:00:26,233 --> 00:00:29,511
-Cody: Hi friends! If you love Virtue Valley, ask a grown-up to
+00:00:26,233 --> 00:00:28,559
+Cody: Hi friends! If you love Virtue Valley,
 
 10
-00:00:29,511 --> 00:00:32,751
-Cody: tap LIKE... and SUBSCRIBE! Then you'll never miss a Virtue
+00:00:28,599 --> 00:00:31,345
+Cody: ask a grown-up to tap LIKE... and SUBSCRIBE!
 
 11
-00:00:32,751 --> 00:00:33,351
-Cody: Fruit!
+00:00:31,385 --> 00:00:33,195
+Cody: Then you'll never miss a Virtue Fruit!
 
 12
-00:00:33,374 --> 00:00:34,899
+00:00:33,374 --> 00:00:34,904
 Benny: Yay! Tap, tap, hooray!
 
 13
@@ -51,7 +51,7 @@ Benny: Yay! Tap, tap, hooray!
 Virtue Valley! Episode Six: The Balloon Leaves at Nine.
 
 14
-00:00:50,675 --> 00:00:53,692
+00:00:50,675 --> 00:00:53,652
 Grandpa Bo: Hmm-hmm. Welcome back, little ones!
 
 15
@@ -59,710 +59,658 @@ Grandpa Bo: Hmm-hmm. Welcome back, little ones!
 Grandpa Bo: Look up at the Great Virtue Tree.
 
 16
-00:00:56,234 --> 00:01:00,968
-Grandpa Bo: Honesty. Integrity. Compassion. Kindness.
+00:00:56,234 --> 00:00:59,804
+Grandpa Bo: Honesty. Integrity. Compassion.
 
 17
-00:01:00,968 --> 00:01:02,619
-Grandpa Bo: And Benny's Hard Work!
+00:00:59,844 --> 00:01:02,619
+Grandpa Bo: Kindness. And Benny's Hard Work!
 
 18
 00:01:03,559 --> 00:01:06,687
 Five fruits glowing! We're HALFWAY to the Golden Blossom!
 
 19
-00:01:07,027 --> 00:01:09,932
-Grandpa Bo: And Benny's sunflowers are still blooming.
+00:01:07,027 --> 00:01:09,133
+Grandpa Bo: And Benny's sunflowers are still
 
 20
-00:01:09,932 --> 00:01:11,107
-Grandpa Bo: Little by little!
+00:01:09,173 --> 00:01:11,107
+Grandpa Bo: blooming. Little by little!
 
 21
-00:01:11,327 --> 00:01:14,947
+00:01:11,327 --> 00:01:14,907
 Grandpa Bo: Today's virtue: Punctuality, being on time.
 
 22
-00:01:14,947 --> 00:01:18,595
-Grandpa Bo: Here's my question: what does being on time have to do
+00:01:14,947 --> 00:01:17,947
+Grandpa Bo: Here's my question: what does being on time
 
 23
-00:01:18,595 --> 00:01:21,305
-Grandpa Bo: with caring? Keep it in your pocket.
+00:01:17,987 --> 00:01:21,305
+Grandpa Bo: have to do with caring? Keep it in your pocket.
 
 24
-00:01:24,938 --> 00:01:28,119
-Cody: Shine, shine, little trophy! Fastest Runner in the Valley.
+00:01:24,938 --> 00:01:27,310
+Cody: Shine, shine, little trophy! Fastest Runner
 
 25
-00:01:28,119 --> 00:01:29,935
-Cody: That's ME! Root-tastic!
+00:01:27,350 --> 00:01:29,933
+Cody: in the Valley. That's ME! Root-tastic!
 
 26
-00:01:30,975 --> 00:01:34,396
-Mama Clover: Moo-velous morning, Cody! The picnic basket, with honey
+00:01:30,973 --> 00:01:33,807
+Mama Clover: Moo-velous morning, Cody! The picnic basket,
 
 27
-00:01:34,396 --> 00:01:36,588
-Mama Clover: cakes. And don't forget Bo's map!
+00:01:33,847 --> 00:01:36,587
+Mama Clover: with honey cakes. And don't forget Bo's map!
 
 28
-00:01:36,808 --> 00:01:39,351
-Mama Clover: Remember, the balloon leaves at nine sharp.
+00:01:36,807 --> 00:01:38,465
+Mama Clover: Remember, the balloon leaves at
 
 29
-00:01:39,351 --> 00:01:40,561
-Mama Clover: When will you leave?
+00:01:38,505 --> 00:01:40,560
+Mama Clover: nine sharp. When will you leave?
 
 30
-00:01:40,901 --> 00:01:43,875
-Cody: I'm the fastest! The hilltop is two minutes away.
+00:01:40,900 --> 00:01:42,885
+Cody: I'm the fastest! The hilltop is two
 
 31
-00:01:43,875 --> 00:01:45,370
-Cody: I can leave at five to nine!
+00:01:42,925 --> 00:01:45,369
+Cody: minutes away. I can leave at five to nine!
 
 32
-00:01:45,710 --> 00:01:49,545
+00:01:45,709 --> 00:01:49,544
 Mama Clover: Two minutes? Uphill? With a heavy basket?
 
 33
-00:01:49,765 --> 00:01:52,549
+00:01:49,764 --> 00:01:52,548
 Mama Clover: Things often take longer than we think, sweet root.
 
 34
-00:01:53,239 --> 00:01:55,912
-Two minutes? Hmm. Do YOU think so?
+00:01:53,238 --> 00:01:56,822
+Two minutes? Hmm. Do YOU think so? We'll find out!
 
 35
-00:01:55,912 --> 00:01:56,823
-We'll find out!
-
-36
-00:01:57,163 --> 00:01:58,987
+00:01:57,162 --> 00:01:58,986
 Cody: Plenty of time for one more polish!
 
-37
-00:01:59,587 --> 00:02:02,480
+36
+00:01:59,586 --> 00:02:02,478
 Tick... tock... quarter to nine.
 
-38
-00:02:02,820 --> 00:02:06,151
+37
+00:02:02,818 --> 00:02:06,149
 Cody: Just... one... more... shine.
 
-39
+38
 00:02:08,042 --> 00:02:11,291
 Tick, tock! What would YOU do? Say A, B, or C!
 
-40
+39
 00:02:24,320 --> 00:02:26,915
 Fun things are SO hard to stop! Let's see.
 
+40
+00:02:31,267 --> 00:02:34,217
+Cody polished till five to nine. Then a butterfly
+
 41
-00:02:31,267 --> 00:02:33,311
-Cody polished till five to nine.
+00:02:34,257 --> 00:02:36,757
+fluttered by... and Cody HAD to race it.
 
 42
-00:02:33,311 --> 00:02:35,332
-Then a butterfly fluttered by...
-
-43
-00:02:35,332 --> 00:02:36,757
-and Cody HAD to race it.
-
-44
 00:02:37,097 --> 00:02:39,261
 Cody: I beat that butterfly! Mostly.
 
-45
+43
 00:02:39,601 --> 00:02:41,265
 Gigi: Cody! It's almost nine!
 
-46
+44
 00:02:41,605 --> 00:02:44,360
 Cody: Wait, Gigi! Watch my brand-new super-sprint!
 
-47
-00:02:45,260 --> 00:02:47,925
-Gigi: Leaping lettuce, that's fast! But I'm going NOW.
+45
+00:02:45,260 --> 00:02:48,507
+Gigi: Leaping lettuce, that's fast! But I'm going NOW. Come on!
 
-48
-00:02:47,925 --> 00:02:48,525
-Gigi: Come on!
-
-49
-00:02:49,197 --> 00:02:51,749
+46
+00:02:49,197 --> 00:02:51,709
 Cody: Go ahead! I'll hop the stepping stones.
 
-50
+47
 00:02:51,749 --> 00:02:53,716
 Cody: Shortcut! I'll still beat you!
 
-51
-00:02:54,056 --> 00:02:57,061
-A shortcut? Have YOU ever tried a shortcut that turned
+48
+00:02:54,056 --> 00:02:56,062
+A shortcut? Have YOU ever tried a
 
-52
-00:02:57,061 --> 00:02:58,192
-out... long?
+49
+00:02:56,102 --> 00:02:58,192
+shortcut that turned out... long?
 
-53
+50
 00:02:59,792 --> 00:03:01,241
 Cody: Whoa! Soggy roots!
 
+51
+00:03:01,581 --> 00:03:04,187
+The basket stayed dry. But in the tall reeds,
+
+52
+00:03:04,227 --> 00:03:06,234
+Cody went round and round and round.
+
+53
+00:03:06,834 --> 00:03:09,926
+Cody: The bell?! That's not root-tastic. That's root-TRAGIC!
+
 54
-00:03:01,581 --> 00:03:04,829
-The basket stayed dry. But in the tall reeds, Cody went
+00:03:13,897 --> 00:03:16,038
+Ten past nine. The morning wind
 
 55
-00:03:04,829 --> 00:03:06,234
-round and round and round.
+00:03:16,078 --> 00:03:18,556
+blew... and blew... and stopped.
 
 56
-00:03:06,834 --> 00:03:08,909
-Cody: The bell?! That's not root-tastic.
-
-57
-00:03:08,909 --> 00:03:09,891
-Cody: That's root-TRAGIC!
-
-58
-00:03:13,855 --> 00:03:16,700
-Ten past nine. The morning wind blew...
-
-59
-00:03:16,700 --> 00:03:18,514
-and blew... and stopped.
-
-60
-00:03:18,854 --> 00:03:23,552
+00:03:18,896 --> 00:03:23,593
 Grandpa Bo: Hmm-hmm. The wind is gone. No flight today.
 
-61
-00:03:23,892 --> 00:03:25,791
-The balloon just bobbed in place.
+57
+00:03:23,933 --> 00:03:27,384
+The balloon just bobbed in place. Up... and down.
 
-62
-00:03:25,791 --> 00:03:27,343
-Up... and down.
-
-63
-00:03:27,683 --> 00:03:30,689
+58
+00:03:27,724 --> 00:03:30,730
 Benny: I set three alarms. I came ten tiny minutes early!
 
-64
-00:03:30,909 --> 00:03:33,546
+59
+00:03:30,950 --> 00:03:33,587
 Benny: I just wanted to see my sunflowers from the sky.
 
-65
-00:03:34,686 --> 00:03:36,231
+60
+00:03:34,727 --> 00:03:36,273
 Cody: I'm here! Let's fly!
 
-66
-00:03:37,451 --> 00:03:40,227
-Cody: It wasn't my fault! The shortcut was...
+61
+00:03:37,493 --> 00:03:41,084
+Cody: It wasn't my fault! The shortcut was... a long-cut.
 
-67
-00:03:40,227 --> 00:03:41,043
-Cody: a long-cut.
-
-68
-00:03:41,383 --> 00:03:43,145
+62
+00:03:41,424 --> 00:03:43,186
 Gigi: We waited and waited, Cody.
 
-69
-00:03:44,385 --> 00:03:47,706
-See the falling leaves? Each one is a minute of waiting
+63
+00:03:44,426 --> 00:03:46,540
+See the falling leaves? Each one is
 
-70
-00:03:47,706 --> 00:03:48,797
-nobody gets back.
+64
+00:03:46,580 --> 00:03:48,839
+a minute of waiting nobody gets back.
 
-71
-00:03:49,017 --> 00:03:52,165
+65
+00:03:49,059 --> 00:03:52,167
 Twenty minutes for Grandpa Bo. Twenty for Brij.
 
-72
-00:03:52,165 --> 00:03:54,615
+66
+00:03:52,207 --> 00:03:54,657
 Twenty for Gigi. Twenty for Benny.
 
-73
-00:03:54,935 --> 00:03:56,286
+67
+00:03:54,977 --> 00:03:56,548
 That's eighty minutes of waiting!
 
-74
-00:03:56,626 --> 00:04:01,013
+68
+00:03:56,667 --> 00:04:01,054
 Grandpa Bo: Hmm-hmm. Cody. Walk a mile in Benny's peel.
 
-75
-00:04:02,353 --> 00:04:05,195
-Cody: When I'm late... I spend everyone's time.
+69
+00:04:02,394 --> 00:04:06,218
+Cody: When I'm late... I spend everyone's time. Not just mine.
 
-76
-00:04:05,195 --> 00:04:06,177
-Cody: Not just mine.
-
-77
-00:04:06,397 --> 00:04:07,691
+70
+00:04:06,438 --> 00:04:07,732
 Cody: I'm a terrible carrot.
 
-78
-00:04:08,031 --> 00:04:12,713
-Grandpa Bo: Hmm-hmm. No, little root. You're a good carrot who made a
+71
+00:04:08,072 --> 00:04:11,957
+Grandpa Bo: Hmm-hmm. No, little root. You're a good carrot
 
-79
-00:04:12,713 --> 00:04:15,330
-Grandpa Bo: late choice. Choices can change.
+72
+00:04:11,997 --> 00:04:15,372
+Grandpa Bo: who made a late choice. Choices can change.
 
-80
-00:04:15,670 --> 00:04:19,267
+73
+00:04:15,712 --> 00:04:19,269
 Cody: Benny... everyone... I'm sorry I was late.
 
-81
-00:04:19,267 --> 00:04:21,963
+74
+00:04:19,309 --> 00:04:22,005
 Cody: I made you wait. Next time, I'll plan ahead.
 
-82
-00:04:22,303 --> 00:04:23,500
+75
+00:04:22,345 --> 00:04:23,542
 Benny: That really hurt, Cody.
 
-83
-00:04:24,520 --> 00:04:25,867
-Benny: But thanks for saying sorry.
+76
+00:04:24,562 --> 00:04:26,867
+Benny: But thanks for saying sorry. I forgive you.
 
-84
-00:04:26,207 --> 00:04:27,550
+77
+00:04:27,207 --> 00:04:28,550
 Cody: How can I make it up to you?
 
-85
-00:04:27,890 --> 00:04:30,445
-Benny: Bring the lanterns to the Sunset Lantern Launch.
+78
+00:04:28,890 --> 00:04:30,443
+Benny: Bring the lanterns to the Sunset
 
-86
-00:04:30,445 --> 00:04:32,174
-Benny: Six o'clock. On time!
+79
+00:04:30,483 --> 00:04:33,175
+Benny: Lantern Launch. Six o'clock. On time!
 
-87
-00:04:32,514 --> 00:04:34,084
+80
+00:04:33,515 --> 00:04:35,084
 Cody: But I always THINK I have time!
 
-88
-00:04:34,424 --> 00:04:37,198
+81
+00:04:35,424 --> 00:04:38,198
 Brij: Then you need my trick. Backwards Planning!
 
-89
-00:04:37,538 --> 00:04:39,749
-Backwards planning? What's THAT?
+82
+00:04:38,538 --> 00:04:41,697
+Backwards planning? What's THAT? Let's find out!
 
-90
-00:04:39,749 --> 00:04:40,697
-Let's find out!
-
-91
-00:04:44,233 --> 00:04:47,428
+83
+00:04:45,233 --> 00:04:48,428
 Brij: Backwards Planning! First: what time must you arrive?
 
-92
-00:04:47,768 --> 00:04:50,884
-Cody: Lanterns go up at six. I'll come early to help.
+84
+00:04:48,768 --> 00:04:50,862
+Cody: Lanterns go up at six. I'll come
 
-93
-00:04:50,884 --> 00:04:51,844
-Cody: Quarter to six!
+85
+00:04:50,902 --> 00:04:52,844
+Cody: early to help. Quarter to six!
 
-94
-00:04:52,184 --> 00:04:54,894
+86
+00:04:53,184 --> 00:04:55,894
 Brij: Now, how long is the walk uphill, with a basket?
 
-95
-00:04:55,234 --> 00:04:56,602
+87
+00:04:56,234 --> 00:04:57,602
 Cody: Two minutes! Zoom!
 
-96
-00:04:56,942 --> 00:04:59,267
+88
+00:04:57,942 --> 00:05:00,267
 Brij: I measured it. Fifteen minutes.
 
-97
-00:04:59,607 --> 00:05:01,495
+89
+00:05:00,607 --> 00:05:02,495
 Cody: FIFTEEN?! But I'm so fast!
 
+90
+00:05:03,535 --> 00:05:06,129
+Grandpa Bo: Hmm-hmm. Everyone thinks things
+
+91
+00:05:06,169 --> 00:05:08,481
+Grandpa Bo: take less time than they really do.
+
+92
+00:05:08,701 --> 00:05:11,397
+Grandpa Bo: I once planned to fix my roof in one
+
+93
+00:05:11,437 --> 00:05:14,262
+Grandpa Bo: afternoon. That was three summers ago.
+
+94
+00:05:14,602 --> 00:05:17,057
+Cody: So... quarter to six, count
+
+95
+00:05:17,097 --> 00:05:18,935
+Cody: back fifteen... half past five!
+
+96
+00:05:19,275 --> 00:05:21,768
+Brij: Now add a Cushion of Time: fifteen extra
+
+97
+00:05:21,808 --> 00:05:24,246
+Brij: minutes. A soft pillow for surprises!
+
 98
-00:05:02,535 --> 00:05:06,806
-Grandpa Bo: Hmm-hmm. Everyone thinks things take less time than they
-
-99
-00:05:06,806 --> 00:05:07,481
-Grandpa Bo: really do.
-
-100
-00:05:07,701 --> 00:05:11,321
-Grandpa Bo: I once planned to fix my roof in one afternoon.
-
-101
-00:05:11,321 --> 00:05:13,262
-Grandpa Bo: That was three summers ago.
-
-102
-00:05:13,602 --> 00:05:16,852
-Cody: So... quarter to six, count back fifteen...
-
-103
-00:05:16,852 --> 00:05:17,935
-Cody: half past five!
-
-104
-00:05:18,275 --> 00:05:21,450
-Brij: Now add a Cushion of Time: fifteen extra minutes.
-
-105
-00:05:21,450 --> 00:05:23,246
-Brij: A soft pillow for surprises!
-
-106
-00:05:23,586 --> 00:05:25,826
+00:05:24,586 --> 00:05:26,826
 Cody: Quarter past five! That's when I leave!
 
-107
-00:05:26,246 --> 00:05:29,315
-Say it with me! Arrival time. Count back.
+99
+00:05:27,246 --> 00:05:29,335
+Say it with me! Arrival time.
 
-108
-00:05:29,315 --> 00:05:30,798
-Add a cushion. GO!
+100
+00:05:29,375 --> 00:05:31,798
+Count back. Add a cushion. GO!
 
-109
-00:05:31,138 --> 00:05:35,384
-Grandpa Bo: Remember your pocket question? Being on time says, "You
+101
+00:05:32,138 --> 00:05:36,106
+Grandpa Bo: Remember your pocket question? Being on time says,
 
-110
-00:05:35,384 --> 00:05:38,354
-Grandpa Bo: matter to me. Your time matters too."
+102
+00:05:36,146 --> 00:05:39,354
+Grandpa Bo: "You matter to me. Your time matters too."
 
-111
-00:05:38,574 --> 00:05:42,393
+103
+00:05:39,574 --> 00:05:43,393
 Grandpa Bo: Plan ahead, leave early. Being on time shows I care.
 
-112
-00:05:42,733 --> 00:05:44,787
+104
+00:05:43,733 --> 00:05:45,787
 Cody: I want to be a carrot friends can count on!
 
-113
-00:05:45,887 --> 00:05:48,617
-Cody: Quarter past five! Lantern basket, check.
+105
+00:05:46,887 --> 00:05:50,071
+Cody: Quarter past five! Lantern basket, check. GO!
 
-114
-00:05:48,617 --> 00:05:49,217
-Cody: GO!
+106
+00:05:51,111 --> 00:05:54,007
+Gigi: Cody! Show me your super-sprint again! Pleeease?
 
-115
-00:05:50,111 --> 00:05:52,383
-Gigi: Cody! Show me your super-sprint again!
-
-116
-00:05:52,383 --> 00:05:52,983
-Gigi: Pleeease?
-
-117
-00:05:53,315 --> 00:05:55,251
+107
+00:05:54,347 --> 00:05:56,283
 Uh-oh. Right when it's time to go!
 
-118
-00:05:57,167 --> 00:06:00,443
+108
+00:05:58,167 --> 00:06:01,403
 Gigi wants a sprint. A butterfly flutters by.
 
-119
-00:06:00,443 --> 00:06:02,847
+109
+00:06:01,443 --> 00:06:03,847
 The checklist says GO. What will Cody do?
 
-120
-00:06:15,983 --> 00:06:17,395
+110
+00:06:16,983 --> 00:06:18,395
 Let's zoom to the hilltop!
 
-121
-00:06:21,725 --> 00:06:24,002
+111
+00:06:22,725 --> 00:06:25,002
 Cody: Lantern basket, here! Ready to help!
 
-122
-00:06:24,342 --> 00:06:29,867
+112
+00:06:25,342 --> 00:06:30,867
 Grandpa Bo: Cody? EARLY? Hmm-hmm. My spectacles must be fooling me.
 
-123
-00:06:30,207 --> 00:06:31,810
-Cody: They're on your head, Grandpa Bo.
+113
+00:06:31,207 --> 00:06:33,546
+Cody: No trick, Grandpa Bo. It's really me!
 
-124
-00:06:32,030 --> 00:06:35,591
-Cody: Gigi asked to see my sprint. I said, "I'd love to...
+114
+00:06:33,766 --> 00:06:36,510
+Cody: Gigi asked to see my sprint. I said,
 
-125
-00:06:35,591 --> 00:06:37,136
-Cody: later! I'm on my way!"
+115
+00:06:36,550 --> 00:06:38,873
+Cody: "I'd love to... later! I'm on my way!"
 
-126
-00:06:37,356 --> 00:06:40,341
-Cody: Then my basket strap snapped! But my Cushion of Time saved
+116
+00:06:39,093 --> 00:06:40,605
+Cody: Then my basket strap snapped!
 
-127
-00:06:40,341 --> 00:06:40,941
-Cody: me!
+117
+00:06:40,645 --> 00:06:42,208
+Cody: But my Cushion of Time saved me!
 
-128
-00:06:40,811 --> 00:06:43,410
+118
+00:06:42,548 --> 00:06:45,107
 Did you hear? The cushion caught the surprise!
 
-129
-00:06:43,410 --> 00:06:45,561
+119
+00:06:45,147 --> 00:06:47,297
 Then Cody calmly set out every lantern.
 
-130
-00:06:46,701 --> 00:06:48,922
+120
+00:06:48,437 --> 00:06:50,618
 Benny: Early bird Benny is here! Wait...
 
-131
-00:06:48,922 --> 00:06:50,788
+121
+00:06:50,658 --> 00:06:52,524
 Benny: Cody beat me? That's bananas!
 
-132
-00:06:52,528 --> 00:06:55,089
+122
+00:06:54,264 --> 00:06:56,826
 Gigi: He really said, "Later, Gigi!" and ZOOM!
 
-133
-00:06:55,429 --> 00:06:56,831
+123
+00:06:57,166 --> 00:06:58,568
 Brij: Backwards planning works!
 
-134
-00:06:57,171 --> 00:06:59,443
-Cody: Benny, will you send up the first lantern?
+124
+00:06:58,908 --> 00:07:00,681
+Cody: Benny, will you send up the first
 
-135
-00:06:59,443 --> 00:07:00,592
-Cody: For your sunflowers.
+125
+00:07:00,721 --> 00:07:02,328
+Cody: lantern? For your sunflowers.
 
-136
-00:07:00,932 --> 00:07:01,758
+126
+00:07:02,668 --> 00:07:03,668
 Benny: Thanks, Cody.
 
-137
-00:07:02,278 --> 00:07:05,455
+127
+00:07:04,015 --> 00:07:07,192
 Grandpa Bo: Six o'clock! Here comes the evening breeze!
 
-138
-00:07:07,475 --> 00:07:08,182
+128
+00:07:09,212 --> 00:07:10,149
 Everyone: Wooooow!
 
-139
-00:07:08,522 --> 00:07:11,595
+129
+00:07:10,189 --> 00:07:13,222
 This morning, Cody's late minutes fell like leaves.
 
-140
-00:07:11,595 --> 00:07:14,377
+130
+00:07:13,262 --> 00:07:16,043
 Tonight, his early minutes rose like lanterns.
 
-141
-00:07:14,717 --> 00:07:17,361
+131
+00:07:16,383 --> 00:07:19,027
 Benny: Look! The lanterns are lighting up my sunflowers!
 
-142
-00:07:18,001 --> 00:07:21,514
-Cody: Being fast feels good. But being on time for my friends?
+132
+00:07:19,667 --> 00:07:22,264
+Cody: Being fast feels good. But being on time for
 
-143
-00:07:21,514 --> 00:07:23,268
-Cody: That feels like sunshine inside.
+133
+00:07:22,304 --> 00:07:24,935
+Cody: my friends? That feels like sunshine inside.
 
-144
-00:07:24,967 --> 00:07:26,638
+134
+00:07:26,633 --> 00:07:28,305
 Let's chant Cody's plan together!
 
-145
-00:07:27,038 --> 00:07:27,834
+135
+00:07:28,705 --> 00:07:29,705
 Say it with me!
 
-146
-00:07:28,134 --> 00:07:31,040
+136
+00:07:29,801 --> 00:07:32,707
 Plan ahead, leave early — being on time shows I care.
 
-147
-00:07:31,440 --> 00:07:32,288
+137
+00:07:33,107 --> 00:07:34,107
 Now YOU say it!
 
-148
-00:07:36,529 --> 00:07:38,076
+138
+00:07:38,196 --> 00:07:39,743
 One more time, all together!
 
-149
-00:07:38,376 --> 00:07:41,761
+139
+00:07:40,043 --> 00:07:43,428
 Everyone: Plan ahead, leave early — being on time shows I care.
 
-150
-00:07:42,061 --> 00:07:42,708
+140
+00:07:43,728 --> 00:07:44,728
 Wonderful!
 
-151
-00:07:44,467 --> 00:07:48,576
+141
+00:07:46,133 --> 00:07:50,203
 Grandpa Bo: Hmm-hmm. This morning, Cody spent everyone's time.
 
-152
-00:07:48,576 --> 00:07:50,935
+142
+00:07:50,243 --> 00:07:52,602
 Grandpa Bo: Tonight, he gave his time as a gift.
 
-153
-00:07:51,155 --> 00:07:52,584
+143
+00:07:52,822 --> 00:07:54,251
 Grandpa Bo: Look up, everyone.
 
-154
-00:07:56,404 --> 00:07:58,286
+144
+00:07:58,071 --> 00:07:59,912
 The sixth Virtue Fruit is glowing!
 
-155
-00:07:58,286 --> 00:08:00,646
-Sky cyan, like a clear morning sky.
+145
+00:07:59,952 --> 00:08:01,714
+Sky blue, like a clear morning.
 
-156
-00:08:00,986 --> 00:08:01,738
+146
+00:08:02,054 --> 00:08:03,054
 Everyone: Wooooow!
 
-157
-00:08:02,078 --> 00:08:04,528
-Cody: Next year's balloon? Quarter to nine.
+147
+00:08:03,112 --> 00:08:06,366
+Cody: Next year's balloon? Quarter to nine. With a cushion!
 
-158
-00:08:04,528 --> 00:08:05,332
-Cody: With a cushion!
+148
+00:08:06,706 --> 00:08:11,712
+Grandpa Bo: The Fruit of Punctuality. Six fruits glow... four to go.
 
-159
-00:08:05,672 --> 00:08:10,133
-Grandpa Bo: The Fruit of Punctuality. Six fruits glow… four to go.
-
-160
-00:08:11,642 --> 00:08:13,713
+149
+00:08:13,225 --> 00:08:15,297
 Quiz time! Let's see what you remember!
 
-161
-00:08:29,436 --> 00:08:32,482
+150
+00:08:31,019 --> 00:08:34,066
 When we're late, everyone who waits for us loses time too.
 
-162
-00:08:49,133 --> 00:08:52,141
+151
+00:08:50,716 --> 00:08:53,724
 Start with the arrival time, then count back each step.
 
-163
-00:09:08,464 --> 00:09:11,850
-Extra minutes catch surprises, like Cody's snapped basket
+152
+00:09:10,048 --> 00:09:11,898
+Extra minutes catch surprises,
 
-164
-00:09:11,850 --> 00:09:12,450
-strap!
+153
+00:09:11,938 --> 00:09:13,789
+like Cody's snapped basket strap!
 
-165
-00:09:12,806 --> 00:09:15,792
+154
+00:09:14,389 --> 00:09:17,375
 Amazing remembering! You're a Virtue Valley superstar!
 
-166
-00:09:18,400 --> 00:09:21,535
-Your mission! Next time you need to be somewhere, plan
+155
+00:09:19,983 --> 00:09:22,665
+Your Punctuality Mission! Next time you need
 
-167
-00:09:21,535 --> 00:09:23,754
-backwards, add a cushion, and leave early.
+156
+00:09:22,705 --> 00:09:25,088
+to be somewhere, plan backwards, add a cushion,
 
-168
-00:09:23,754 --> 00:09:25,510
-Be a friend people can count on!
+157
+00:09:25,128 --> 00:09:27,810
+and leave early. Be a friend people can count on!
 
-169
-00:09:28,525 --> 00:09:30,364
-Welcome to the Grown-Ups' Corner.
+158
+00:09:30,817 --> 00:09:33,353
+Welcome to the Grown-Ups' Corner. Kahneman and
 
-170
-00:09:30,364 --> 00:09:33,705
-Kahneman and Tversky called it the planning fallacy: we
+159
+00:09:33,393 --> 00:09:35,986
+Tversky called it the planning fallacy: we
 
-171
-00:09:33,705 --> 00:09:36,236
+160
+00:09:36,026 --> 00:09:38,513
 picture the best case and forget surprises.
 
-172
-00:09:36,236 --> 00:09:38,426
+161
+00:09:38,553 --> 00:09:40,743
 Children's sense of time is still growing.
 
-173
-00:09:38,926 --> 00:09:41,556
-Tonight, plan tomorrow morning backwards together.
+162
+00:09:41,243 --> 00:09:44,284
+Tonight, plan tomorrow morning backwards together. Ask,
 
-174
-00:09:41,556 --> 00:09:44,804
-Ask, "How long did it really take last time?" Then add a
+163
+00:09:44,324 --> 00:09:47,596
+"How long did it really take last time?" Then add a cushion.
 
-175
-00:09:44,804 --> 00:09:45,404
-cushion.
+164
+00:09:49,958 --> 00:09:51,806
+Next time on Virtue Valley...
 
-176
-00:09:47,625 --> 00:09:50,883
-Next time on Virtue Valley... a rainy, rushing brook,
+165
+00:09:51,846 --> 00:09:53,528
+a rainy, rushing brook, and...
 
-177
-00:09:50,883 --> 00:09:51,483
-and...
+166
+00:09:54,628 --> 00:09:56,378
+The old bridge has washed away,
 
-178
-00:09:52,295 --> 00:09:55,408
-The old bridge has washed away, and festival guests cross
+167
+00:09:56,418 --> 00:09:58,205
+and festival guests cross tomorrow!
 
-179
-00:09:55,408 --> 00:09:56,008
-tomorrow!
+168
+00:09:58,545 --> 00:10:00,135
+Gigi: No problem! We'll build a new
 
-180
-00:09:56,211 --> 00:09:58,950
-Gigi: No problem! We'll build a new one by lunchtime.
+169
+00:10:00,175 --> 00:10:02,007
+Gigi: one by lunchtime. Easy-peasy!
 
-181
-00:09:58,950 --> 00:09:59,674
-Gigi: Easy-peasy!
-
-182
-00:10:00,014 --> 00:10:01,166
+170
+00:10:02,347 --> 00:10:03,500
 Brij: Not so fast...
 
-183
-00:10:01,506 --> 00:10:03,840
+171
+00:10:03,840 --> 00:10:06,134
 Can a bridge built in a hurry hold steady?
 
-184
-00:10:03,840 --> 00:10:06,172
+172
+00:10:06,174 --> 00:10:08,505
 Find out in... The Wobbly Bridge!
 
-185
-00:10:07,983 --> 00:10:11,271
-Benny: Did you love today's story? Ask a grown-up to tap LIKE...
+173
+00:10:10,317 --> 00:10:12,888
+Benny: Did you love today's story? Ask a grown-up to tap
 
-186
-00:10:11,271 --> 00:10:13,189
-Benny: and SUBSCRIBE, so we can grow together!
+174
+00:10:12,928 --> 00:10:15,522
+Benny: LIKE... and SUBSCRIBE, so we can grow together!
 
-187
-00:10:13,539 --> 00:10:14,645
+175
+00:10:15,872 --> 00:10:16,979
 Cody: See you soon, friends!
 
-188
-00:10:17,158 --> 00:10:19,284
-That's all for today in Virtue Valley.
+176
+00:10:19,492 --> 00:10:22,271
+That's all for today in Virtue Valley. Remember...
 
-189
-00:10:19,284 --> 00:10:19,938
-Remember...
-
-190
-00:10:20,238 --> 00:10:23,143
+177
+00:10:22,571 --> 00:10:25,477
 Plan ahead, leave early — being on time shows I care.
 
-191
-00:10:23,543 --> 00:10:25,012
+178
+00:10:25,877 --> 00:10:27,448
 See you next time, little hearts!
 
-192
-00:10:25,312 --> 00:10:26,146
+179
+00:10:27,646 --> 00:10:28,646
 Everyone: Bye-bye!
 

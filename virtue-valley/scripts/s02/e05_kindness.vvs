@@ -195,21 +195,21 @@ BO (loving, look=camera): Gather round, everyone. Let me tell you a story from t
 @pact david sit
 BO (thinking): Long ago, King David sat on his throne, remembering his best friend, Jonathan.
 NARRATOR: Jonathan had died. His father, King Saul, had been David's enemy.
-BO (loving): But David asked, "Is anyone left from Saul's family, so I can show them God's kindness, for Jonathan's sake?"
+BO (loving): But David asked if anyone in Saul's family was still alive. He wanted to be kind to them, because he loved Jonathan.
 @puppet ziba man 0.15 facing=right
 @pmove ziba 0.45
 @pact ziba bow
-NARRATOR: A servant named Ziba bowed. "Jonathan still has a son. He is lame in his feet."
+NARRATOR: A servant named Ziba bowed. "Jonathan still has a son, who is lame in his feet."
 BO (sad): When he was little, he had a bad fall. Ever since, his feet couldn't walk well.
 @scene village mood=sunset
 @puppet house1 house 0.22
 @puppet mephi lame 0.4 facing=right
 BO (thinking): He lived far away. His name was Mephibosheth.
-BENNY (surprised, whisper): Mephi... bosh... bo-sheth? That's bananas!
+BENNY (surprised, whisper): Meffi-bo... bo-what? That's bananas!
 BO (happy): Say it slowly with me: Meh... FIB... oh... sheth.
 @puppet guard soldier 0.92 facing=left
 @pmove guard 0.62
-NARRATOR: One day, the king's men came to bring him to the king.
+NARRATOR: One day, the king sent for him.
 @pact mephi cower
 BO (worried): Saul's grandson, called to the king? He must have been so afraid.
 @scene palace_hall mood=day
@@ -218,17 +218,17 @@ BO (worried): Saul's grandson, called to the king? He must have been so afraid.
 @puppet mephi lame 0.1 facing=right
 @pmove mephi 0.4 speed=slow
 @pact mephi bow
-BO (thinking): Mephibosheth bowed down, all the way to the floor.
+BO (thinking): Mephibosheth bowed down low.
 @pact david stand
 @pmove david 0.6
-BO (loving): But David said, "Don't be afraid. I will show you kindness, for Jonathan's sake. You will eat at my table, always."
+BO (loving): But David said, "Don't be afraid, for I will surely show you kindness for Jonathan your father's sake." He invited him to eat at the king's table, always.
 @pact mephi kneel
-NARRATOR (whisper): Mephibosheth said, "Why would a king look at someone like me?"
+NARRATOR (whisper): Mephibosheth could hardly believe it. Why would a king be so kind to him?
 @puppet table1 table 0.5
 @pact mephi sit
 @pact david sit
 @pfx hearts
-NARRATOR: So Mephibosheth ate at the king's table, like one of the king's own sons, every day.
+NARRATOR: So Mephibosheth ate at the king's table, like one of the king's sons.
 BO (loving): He couldn't pay the king back. He didn't need to. That's kindness.
 @pfx glow mephi
 BO (loving, slow): And that's how God loves us. Through Jesus, He forgives us and welcomes us to His table.
@@ -255,7 +255,7 @@ RUBY (surprised, exclaim): Shelly? You came... for me? After what I said?
 @prop honey_cakes 0.46
 GIGI (joyful, jump): Special delivery! One Harvest Feast!
 BENNY (proud, wiggle): With forty-seven napkins!
-CODY (shy, look=ruby): I carried the cake. Super carefully. Get well soon, Ruby.
+CODY (shy, look=ruby): I was cross with you. Not anymore. I carried the cake, super carefully!
 SHELLY (loving, look=ruby): You couldn't come to the table. So we brought the table to you.
 @drop basket
 @give painting shelly
@@ -273,7 +273,7 @@ SHELLY (loving, nod): I forgive you, Ruby.
 @sfx sparkle
 RUBY (joyful, look=camera): And your drawing is beautiful. That's core-rect!
 @emotion applewood happy
-APPLEWOOD (loving, slow): Kindness is love with its sleeves rolled up.
+APPLEWOOD (loving, slow): Kindness is love with its sleeves rolled up. Love that gets busy helping!
 BENNY (surprised, look=applewood): Wait. I don't HAVE sleeves!
 GIGI (joyful, look=benny): None of us do, Benny!
 @action benny wiggle

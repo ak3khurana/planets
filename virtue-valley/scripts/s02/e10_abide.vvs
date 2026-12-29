@@ -16,7 +16,7 @@ THUMB_SETTING: vine_arbor
 @cast bo 0.62 worried facing=left
 @give lantern bo
 @sfx wind
-NARRATOR (slow): The night before the big Nine-Fruit Party, the wildest storm in years roared over Virtue Valley.
+NARRATOR (slow): It was almost time for the big Nine-Fruit Party, when the wildest storm in years roared over Virtue Valley.
 @fx lightning
 @sfx thunder
 GIGI (scared, tremble, look=bo): Grandpa Bo! The wind is shaking the Spirit Vine!
@@ -59,7 +59,7 @@ BO (thinking, look=camera): So here's my biggest question of all. Can a branch g
 @enter gigi 0.38 from=left excited
 GIGI (excited, bounce): Rescue Team, assemble! We have to save this branch!
 RUBY (proud): Easy. We grew all nine Spirit Fruits. We're fruit experts now! Core-rect!
-GIGI (proud, look=clover): Grandpa Bo wanted us at Good Book time today. But we know all nine fruits now. We graduated!
+GIGI (proud, look=clover): Grandpa Bo wanted us at Good Book time today. But we know all nine fruits now. We're all done learning. We graduated!
 CLOVER (surprised): Graduated? Oh, my stars and butter. I've read the Good Book every morning for years, and I haven't graduated yet!
 GIGI (happy, wave): That's because you're a grown-up, Mama Clover!
 @emote clover dots
@@ -114,7 +114,7 @@ RUBY (thinking, look=gigi): Gigi... that wasn't very gentle.
 GIGI (guilty, sigh): I know. I'm so grumpy. I stayed up all night with the branch, and I didn't even talk to God.
 GIGI (sad): It's like my fruits are wilting too.
 NARRATOR: Hmm. A wilting branch... and a wilting goat. Do you think they're connected?
-SHELLY (thinking): I noticed something. The vine's fruits are still glowing. Only this branch is wilting... the one NOT on the vine.
+SHELLY (thinking): I noticed something on my way here. The vine's fruits are still glowing. Only this branch is wilting... the one NOT on the vine.
 GIGI (surprised, thinking): Not... on the vine?
 @pause 0.8
 
@@ -175,12 +175,12 @@ BO: And He told them something they must never, ever forget.
 BO (loving, slow): Jesus said, "I am the true vine, and my Father is the farmer."
 @puppet farmer elder 0.8 facing=left
 @pact farmer help
-NARRATOR: A good farmer loves his vine. He gently trims every branch, so it can grow even more fruit.
-SHELLY (whisper): Just like Grandpa Bo and the Spirit Vine!
+NARRATOR: A good farmer loves his vine. He gently trims the good branches, so it can grow even more fruit.
+SHELLY (whisper): Like Grandpa Bo trimming the Spirit Vine!
 @pact d1 sit
 @pact d2 sit
 BO (loving): Then Jesus said, "Remain in me, and I in you. As the branch can't bear fruit by itself unless it remains in the vine, so neither can you, unless you remain in me."
-NARRATOR: Remain means stay. Stay joined. Stay close.
+NARRATOR: Remain means stay. Stay joined. Stay close. And bearing fruit means growing fruit.
 @pact farmer stand
 BO (thinking): A branch doesn't grow grapes by squeezing, and pushing, and trying very, very hard.
 @pfx glow vine
@@ -202,7 +202,7 @@ GIGI (sad, look=bo): I was like that broken branch. I tried to grow fruit all by
 BO (loving): Hmm-hmm. But here is the best news of all. A broken branch can't climb back onto its vine.
 BO (loving, shot=close): But when we wander away from God, we can come back the very moment we pray. Jesus always welcomes us home.
 GIGI (surprised, tear): Even me? Even after I said I graduated?
-BO (loving): Especially you, little one.
+BO (loving): Yes, even you, little one.
 @action bo hug
 @fx hearts gigi
 GIGI (shy, look=shelly): Shelly, I'm sorry I snapped at you. You were right. We needed the vine.
@@ -264,9 +264,9 @@ SHELLY (loving): Kindness! A seat at the table for Ruby.
 @fx glow shelly
 BENNY (happy): Goodness! My friends left extra apples, just for me.
 @fx glow benny
-BENNY (proud): And faithfulness! I watered the seedlings, even in the rain.
+BENNY (proud): And faithfulness! I watered the daisies, even in the rain.
 CODY (loving): Gentleness! Gentle hands for a baby bird.
-RUBY (proud): Self-control! Stop, breathe, choose!
+RUBY (proud): Self-control! God helped me stop, breathe, and choose!
 BENNY (proud, wiggle): And I didn't lick the cake!
 GIGI (thinking, idea): Wait! Every fruit grew when we turned to God. Not one grew all by ourselves!
 BO (loving, shot=close): Hmm-hmm. Now you know the vine's secret. A branch can't grow fruit by itself. But joined to Jesus, it bears much fruit.
@@ -280,7 +280,7 @@ NARRATOR: Look! All nine Spirit Fruits are shining together...
 @music triumph
 NARRATOR (slow): ...and the whole Spirit Vine blazes with golden light!
 ALL (joyful, cheer): Wooooow!
-BO (loving): The vine shines because God's love flows into every branch that stays close.
+BO (loving): The vine shines because its life flows into every branch that stays joined.
 BO (happy, look=camera): And you, little one? You're a branch too. Stay close to the Vine.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE

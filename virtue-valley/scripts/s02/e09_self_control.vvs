@@ -56,7 +56,7 @@ RUBY (proud, look=camera): First prize, here I come. Core-rect!
 @enter benny 0.56 from=right happy
 CLOVER (happy, point): Benny, dear, please guard my honey cake for the party at five.
 CLOVER (loving, look=benny): Nobody touches it. Not one lick. Not even you.
-BENNY (proud, nod): A cake guard? Mama Clover, I am a banana of STEEL.
+BENNY (proud, nod): A cake guard? Mama Clover, I am the BEST cake guard ever!
 @exit clover to=right
 @face benny right
 @emote benny heart
@@ -76,7 +76,7 @@ NARRATOR: But Brij was looking back at his kite... and not at his feet.
 RUBY (surprised, exclaim, shot=close): MY PAINTING!
 @music tension
 BRIJ (scared, tremble): Oh no! Ruby, I tripped! It was an accident! I'm so sorry!
-RUBY (angry, shout, look=brij): You RUINED it! Three weeks of work, all drippy and grey!
+RUBY (angry, shout, look=brij): You RUINED it! Three weeks of work, all runny and grey!
 @emote ruby storm
 @sfx heartbeat
 NARRATOR: Uh-oh. Can you see the little storm cloud over Ruby? Anger can feel like a storm inside.
@@ -129,6 +129,7 @@ NARRATOR: Did you see? Benny looked away, kept his hands busy, and sang. Clever 
 @move ruby 0.76
 @sfx heartbeat
 RUBY (sneaky, whisper, shot=close): Splash for splash. He deserves it.
+NARRATOR: Ruby filled the pot with gooey paint.
 NARRATOR (whisper): Ruby lifted the pot, high over the Flutter-Wing kite...
 @pause 1.2
 @sfx knock
@@ -163,15 +164,15 @@ BO (whisper): Deep inside a dark cave, David and his men were hiding.
 @pmove saul 0.3 speed=slow
 NARRATOR (whisper): Then King Saul walked into that very cave. All alone.
 @pact man1 point
-BO (whisper): David's men whispered, "This is your chance! God has put your enemy into your hand!"
-CODY (excited, whisper): Go on, David! Get him back!
-BO (thinking): Hmm-hmm. Just what David's men said.
+BO (whisper): David's men whispered that God had given him his chance.
+CODY (worried, whisper): Uh-oh. Will David get him back?
+BO (thinking): Hmm-hmm. His men wanted him to.
 @pmove david 0.4 speed=slow
 @pact david kneel
 NARRATOR (slow): David crept closer... and closer... and quietly cut off a corner of Saul's robe.
 @pmove david 0.7
 @pact david bow
-BO (loving): But even that made David's heart feel sorry. He said, "The LORD forbid that I should stretch out my hand against the king!"
+BO (loving): But even that made David's heart feel sorry. He said, "The LORD forbid that I should do this thing to my lord!"
 @pact david raise
 NARRATOR: So David held his men back. Nobody hurt the king.
 @pexit saul left
@@ -181,10 +182,10 @@ NARRATOR: So David held his men back. Nobody hurt the king.
 BO: As Saul walked away, David called, "My lord the king!"
 @pface saul right
 @pact david bow
-BO: David bowed low, holding up the corner of the robe. "I could have hurt you. But I would not."
+BO: David bowed low, holding up the corner of the robe. "My hand will not be on you," David said.
 @pact david raise
 @pact saul shake
-NARRATOR: King Saul wept. "You are more righteous than I. You have done good to me, but I have done evil to you."
+NARRATOR: King Saul wept. "You are more righteous than I," he said. David was good to him, though Saul had not been good.
 BO (loving): Hmm-hmm. David was strong enough to fight. But he was even stronger. Strong enough to STOP.
 RUBY (thinking, whisper): David had his chance right in his hand... and he stopped. Mine is right here. In a pot.
 
@@ -201,7 +202,7 @@ BO (happy, point): When anger comes, try three little seeds. First: STOP. Freeze
 RUBY (determined, whisper): Freezing... like an apple popsicle.
 @pause 1
 BO (happy): Second: BREATHE. Slowly, all the way to five.
-NARRATOR (slow): Let's breathe with Ruby. In... one... two... three... four... five.
+NARRATOR (slow): Let's breathe with Ruby. In... one... two... three... four... five. Now let it out, sloooowly.
 @pause 2.5
 BO (loving, shot=close): Third: CHOOSE. Ask, "What would please God?"
 RUBY (shy, whisper): Dear God, my anger is too big for me. Please help me choose.
@@ -298,7 +299,7 @@ BO (happy): Hmm-hmm. Today a storm of anger blew through Ruby's heart. And with 
 BO (proud, point): Look up, little ones.
 @fx seed_glow
 @sfx chime
-NARRATOR: The ninth Spirit Fruit is glowing! Teal, like a calm lake after a storm.
+NARRATOR: The ninth Spirit Fruit is glowing! Blue-green, like a calm lake after a storm.
 ALL (joyful, cheer): Wooooow!
 NARRATOR: Nine out of nine! Every Spirit Fruit is shining!
 RUBY (loving, look=bo): Grandpa, I didn't feel strong. But God helped me stop.

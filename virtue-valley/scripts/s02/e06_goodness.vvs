@@ -151,24 +151,24 @@ BO: So Ruth went to a field to gather the leftover grain the workers dropped. Th
 @puppet reaper man 0.6 facing=left
 @puppet boaz elder 0.95 facing=left
 @pmove boaz 0.78
-BO (happy): The field belonged to a good man named Boaz. He called to his workers, "The LORD be with you!"
+BO (happy): The field belonged to a good man named Boaz. He called to his workers, "May the LORD be with you!"
 @pact reaper wave
-NARRATOR: And they called back, "The LORD bless you!"
+NARRATOR: And they called back, "May the LORD bless you!"
 @pact boaz point
-BO (thinking): Boaz noticed Ruth. "Who is that young woman?"
-NARRATOR: "That's Ruth," said a worker. "She's been working hard since morning."
+BO (thinking): Boaz noticed Ruth, and asked who she was.
+NARRATOR: A worker said she came with Naomi, and worked all morning.
 @pmove boaz 0.48
 @pact ruth stand
-BO (loving): Boaz said, "Stay in my field. When you're thirsty, drink from our water jars."
+BO (loving): Boaz told Ruth to stay in his field and drink his water.
 @pact ruth bow
-NARRATOR: Ruth bowed low. "Why are you so kind to me? I'm a foreigner here."
-BO (loving): Boaz said, "I've heard all the good you have done for Naomi."
+NARRATOR: Ruth bowed. Why be so kind to someone from far away?
+BO (loving): Boaz said he had heard all the good she had done for Naomi.
 @pface boaz right
 @pact boaz point
-BO (whisper): Then Boaz told his workers a secret plan. "Pull out some grain from your bundles, and leave it for her. On purpose."
+BO (whisper): Then Boaz quietly told his workers, "Pull out some for her from the bundles, and leave it." On purpose!
 GIGI (surprised, whisper): On purpose?!
 @pact reaper give
-BO (loving): "And don't make her feel ashamed."
+BO (loving): And he told them not to scold her.
 @pact ruth carry
 @sfx rustle
 NARRATOR: Ruth gathered until evening, and carried home a big, heavy load of grain!
@@ -179,12 +179,12 @@ NARRATOR: Ruth gathered until evening, and carried home a big, heavy load of gra
 @pact ruth carry
 @pmove ruth 0.46
 @pact naomi raise
-BO (happy): Naomi's eyes grew wide. "Where did you glean today? Blessed is the one who noticed you!"
+BO (happy): Naomi's eyes grew wide. "Where have you gleaned today? Blessed be he who noticed you."
 @pact ruth stand
-NARRATOR: "His name is Boaz," said Ruth.
+NARRATOR: Ruth told her, "The man's name is Boaz."
 @pact naomi pray
 @pfx hearts
-BO (loving): Naomi said, "May the LORD bless him! He has not stopped being kind."
+BO (loving): Naomi asked the LORD to bless Boaz. The LORD was still being kind!
 @sfx snore
 GIGI (idea, whisper): Boaz didn't make Ruth ask. He left extra on purpose!
 GIGI (determined, whisper): We could leave extra apples for Benny!
@@ -223,9 +223,9 @@ BENNY (loving, tear): Thanks, guys. Now I can bake an apple cake for the fair!
 APPLEWOOD (happy): The baskets are counted! The Harvest Medal goes to... Team Ruby!
 @sfx applause
 @give medal ruby
-RUBY (joyful, jump): Core-rect! But Team Gigi, you had way more apples than us!
+RUBY (joyful, jump): Core-rect! But Team Gigi, you were ahead of us!
 BRIJ (happy, look=ruby): We gave twenty to Benny. So we lost by fifteen.
-GIGI (joyful, look=camera): Best fifteen apples we ever lost!
+GIGI (joyful, look=camera): Best medal we ever lost!
 APPLEWOOD (loving, slow): In a hundred harvests, my orchard has never looked so good. Not because of the apples... because of the goodness.
 @fx sparkles
 GIGI (determined, look=benny): Benny, let's fix your garden too. Right now!
@@ -250,7 +250,7 @@ NARRATOR: Let's find out!
 @prop wagon_broken 0.84
 @prop seed_bag 0.4
 @prop watering_can 0.7
-NARRATOR: Benny's garden was a mess. Squashed beans. Flattened pumpkins. And one very broken wagon.
+NARRATOR: Benny's garden was a mess. Squashed sunflowers. Broken flowers. And one very broken wagon.
 BRIJ (determined, point): Measure twice, plant once! One seed every hand-width.
 GIGI (determined): Dig, drop, pat-pat! Dig, drop, pat-pat!
 @sfx rustle
@@ -383,7 +383,7 @@ HOST: This week, plan one quiet "extra apples" kindness as a family. And share y
 @cast clover 0.64 happy
 @prop seedling 0.5 y=shelf
 NARRATOR: Next time on Virtue Valley... Mama Clover is going away for a whole week!
-CLOVER (loving, look=benny): Benny, will you water my bakery seedlings every evening while I'm gone?
+CLOVER (loving, look=benny): Benny, will you water my three baby daisies every evening while I'm gone?
 @give watering_can benny
 BENNY (proud, nod): I promise, Mama Clover. Every single evening!
 NARRATOR: Day one? Easy-peasy. But then come the rope swings... and a storm!

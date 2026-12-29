@@ -28,7 +28,7 @@ GIGI (excited, fast): I'll pull it up a bit, just to see how long it is...
 @pause 1.2
 @emotion gigi scared
 GIGI (scared, whisper, shot=close): Uh-oh.
-NARRATOR (slow): That tiny snap might have cost Gigi the Summer Fair.
+NARRATOR (slow): Did that tiny snap just spoil the Summer Fair for Gigi?
 NARRATOR: How did one little goat dig up her own seed THREE times? And can something broken... still grow?
 @sfx whoosh
 
@@ -131,7 +131,7 @@ BENNY (excited, look=gigi): Ooh! Warm bread! First bite!
 BENNY (surprised, look=camera): Mmm... it's... bread soup!
 GIGI (embarrassed): It's all gooey in the middle!
 @enter clover 0.68 from=right surprised
-CLOVER (surprised, exclaim): Oh, my stars and butter! It needed more time.
+CLOVER (surprised, exclaim): Oh, my stars and butter! It needed more time. And ovens are for grown-ups, dear.
 GIGI (sad, sigh): Why does EVERYTHING take so long?
 CLOVER (loving, look=gigi): Some of the best things can't be hurried, dear. Bread, and seeds... and little goats.
 BENNY (happy, wiggle): I don't mind. Bread soup is still bread!
@@ -159,16 +159,16 @@ BO (loving): Let me tell you a story from the Good Book.
 @puppet ark1 ark 0.66
 BO (loving): Long ago, the world was full of wrong and fighting. But Noah loved God, and walked with Him.
 @pact noah lookup
-BO (thinking): God told Noah, "Build a huge boat, an ark. A great flood is coming."
+BO (thinking): God told Noah to build a huge boat, an ark. A great flood was coming.
 @pact noah carry
 NARRATOR: So Noah built, and built, and built. It took a long, long time!
 @puppet el1 elephant 0.98 facing=left
-@pmove el1 0.82
+@pmove el1 0.8
 @puppet gir1 giraffe 0.98 facing=left
-@pmove gir1 0.9
+@pmove gir1 0.94
 @puppet lion1 lion 0.04 facing=right
 @pmove lion1 0.45
-BO (happy): Then the animals came, two by two, into the ark.
+BO (happy): Then Noah, his family, and the animals, two by two, went into the ark.
 @scene sea mood=storm
 @puppet ark1 ark 0.5 y=water
 @pfx rain_on
@@ -178,7 +178,7 @@ BO (slow): God shut the door. And the rain fell for forty days and forty nights.
 @mood day
 NARRATOR: The rain stopped. But the water stayed. And stayed. For months, Noah waited inside the ark.
 GIGI (surprised, whisper): MONTHS? I can't even wait for toast!
-BO (loving): But God remembered Noah. He sent a wind, and slowly, slowly, the water went down.
+BO (loving): But God remembered Noah. He sent a wind, and slowly, slowly, the water went down. The ark came to rest on a mountain.
 @pfx dove
 BO (thinking): Noah sent out a dove. She found nowhere to land, so she flew back.
 NARRATOR: So Noah waited. Seven more days.
@@ -188,7 +188,7 @@ SHELLY (joyful, whisper): Something was growing again!
 @scene mountain mood=dawn
 @puppet ark1 ark 0.66
 @puppet noah elder 0.36 facing=right
-BO (loving): The ark rested on the mountains. The ground dried. But Noah still waited... until God said, "Go out."
+BO (loving): At last the ground was dry. But Noah still waited... until God said, "Go out of the ship."
 @puppet el1 elephant 0.62 facing=right
 @pmove el1 0.95
 @puppet sheep1 sheep 0.6 facing=right
@@ -197,7 +197,7 @@ BO (loving): The ark rested on the mountains. The ground dried. But Noah still w
 BO (happy): Out came Noah, his family and all the animals. And Noah thanked God.
 @pfx rainbow
 @sfx sparkle
-BO (loving, slow): Then God set His rainbow in the clouds, as a sign of His promise.
+BO (loving, slow): Then God set His rainbow in the clouds, as a sign of His promise. Never again would a flood cover the whole earth.
 GIGI (thinking, whisper): Noah waited months for God's "Go." I couldn't even wait one day.
 
 # ---------------------------------------------------------------- MENTOR: the waiting tools
@@ -299,7 +299,7 @@ BO (loving): Hmm-hmm. King David wrote a song about waiting for God. Let's learn
 STEP: left | "I can't wait!" | clock
 STEP: l1 | Dig it up to check | sweat
 STEP: l2 | The seed can't grow | tear
-STEP: l3 | Frowns all round | frown
+STEP: l3 | Frowns all around | frown
 STEP: right | Wait with God | pray
 STEP: r1 | Water, pray, help & sing | seed
 STEP: r2 | It grows, day by day | sun
@@ -383,7 +383,7 @@ HOST: Welcome to the Grown-Ups' Corner. Patience grows like Gigi's sunflower: sl
 HOST: Spot a patience moment this week? Share your child's fruit moments with other parents. They're seeds of encouragement for us all.
 
 # ---------------------------------------------------------------- OPEN LOOP → EP 5
-=== TEASER | setting=orchard | time=day | music=mystery
+=== TEASER | setting=fair | time=day | music=mystery
 @cast shelly 0.36 happy
 @cast ruby 0.64 happy
 @give painting shelly

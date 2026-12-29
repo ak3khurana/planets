@@ -116,7 +116,8 @@ Directives take effect at that point in time, in order.
 
 ## 8. Music cues & sound effects
 
-**Music:** `theme pastoral playful tension sad wonder triumph night think storm warm mystery none`
+**Music:** `theme pastoral playful tension sad wonder triumph night think storm warm mystery reverent parable none`
+(`reverent` is hushed harp + choir with no percussion, the default under VERSE and PRAYER; `parable` is a lilting harp-and-flute storytelling tune, the default under PARABLE.)
 
 **SFX:** `crash crack pop whoosh ding sparkle chime tick bell thunder splash boing knock magic drumroll applause birds wind heartbeat snore slide page gulp tada rustle`
 
@@ -195,6 +196,10 @@ Directives (PARABLE only):
 | `@pause`, `@sfx`, `@music` | As usual. |
 
 Puppet kinds — people: `man woman boy girl elder king soldier shepherd priest jesus lame` (`lame` = a man walking with a crutch; `jesus` is drawn as a robed figure with a soft glow, never with a face). Animals: `sheep lamb donkey lion dove camel elephant giraffe`. Scenery objects (also placed with `@puppet`): `boat ark house palace throne table palm olive bush rock well wheat vine campfire tent`.
+
+Camera: the theatre starts wide (title curtain, curtains opening), then pushes in so the screen fills the frame while the story is told. It pulls back to show the friends in the front row whenever one of them speaks, at every `@scene` swish, and for the closing curtain. So a friend's line inside a PARABLE doubles as a reaction shot: use one or two.
+
+Puppets in a boat: any person or animal with `y=water` rides in the nearest boat: kept inside the hull, rocking and heaving with it. A sleeping (`@pact <id> sleep`) puppet shows rising "z z z".
 
 Keep it 150–230 spoken words (1½–2 minutes), 4–8 puppets, 2–3 scene changes at most. Retell the Bible story faithfully and simply (no invented miracles, no added characters with names), then let one friend connect it to the valley story.
 

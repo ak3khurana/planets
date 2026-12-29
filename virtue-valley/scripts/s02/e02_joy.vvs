@@ -188,20 +188,19 @@ NARRATOR: A shepherd had one hundred sheep. Big ones, small ones, fluffy ones.
 @pexit lost right
 BO (worried): But one little sheep wandered away.
 @pact shep point
-BO (slow): That evening, the shepherd counted. Ninety-seven... ninety-eight... ninety-nine...
+BO (slow): The shepherd counted his sheep. Ninety-seven... ninety-eight... ninety-nine...
 @pact shep lookup
 BO (surprised): One was missing!
 CODY (thinking, whisper): He still has ninety-nine. That's loads!
-BO (thinking, look=camera): But Jesus asked, "Which of you wouldn't leave the ninety-nine, and go after the one that was lost?"
-@mood night
+BO (thinking, look=camera): But Jesus asked, "Which of you wouldn't leave the ninety-nine in the wilderness, and go after the one that was lost?"
 @pmove shep 0.9
-BO (determined): So the shepherd went out into the wild hills. He searched over the rocks, and through the dark... until he found it.
+BO (determined): So the shepherd went out into the wild hills. He searched and searched... until he found it.
 @puppet lost lamb 0.96 facing=left
 @pact shep kneel
 @sfx chime
 BO (joyful): There it was! He lifted it onto his shoulders and carried it home, full of joy.
 @pact shep carry
-@scene village mood=night
+@scene village mood=sunset
 @puppet shep shepherd 0.35 facing=right
 @pact shep carry
 @puppet lost lamb 0.42 facing=right
@@ -211,7 +210,7 @@ BO (joyful): There it was! He lifted it onto his shoulders and carried it home, 
 BO (joyful): At home, he called his friends and neighbours. "Rejoice with me, for I have found my sheep which was lost!"
 @pact n2 jump
 @pfx hearts
-BO (loving, look=camera): And Jesus said that heaven is full of joy like that, whenever one lost person comes home to God.
+BO (loving, look=camera): And Jesus said that heaven is full of joy like that, whenever one lost person turns back to God.
 @pfx glow lost
 SHELLY (loving, whisper): He never stopped looking for the little one.
 
@@ -238,7 +237,7 @@ RUBY (loving, slow): Dear God, thank you for never giving up on me. Please help 
 RUBY (determined, look=shelly): Come on, Shelly! If God never stops looking, neither do we!
 @music playful
 RUBY (determined, point): Search line! Brij, the cattails! Benny, the dock!
-BENNY (determined, nod): On it! And this time, I'll stay awake!
+BENNY (determined, nod): On it! And I promise to stay awake!
 @sfx rustle
 NARRATOR (whisper): Then... the reeds moved. Something white...
 SHELLY (surprised, whisper, shot=close): Is it... her?
