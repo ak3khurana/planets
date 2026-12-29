@@ -49,7 +49,7 @@ Volunteering and serving the community run through all five seasons: every episo
 **How we handle other religions:**
 - People of other faiths are friends, never villains or punchlines.
 - The crew listens before it speaks, asks questions, serves, eats together and helps in trouble.
-- When asked about their hope, they answer "with gentleness and respect" (1 Peter 3:15).
+- When asked about their hope, they answer "with humility and fear" (1 Peter 3:15, WEB), the same humble, respectful spirit many modern Bibles render "gentleness and respect."
 - The show is honest that Christians believe Jesus is the Way (John 14:6), and just as honest that love for the neighbour is not conditional on agreement.
 - Every land is designed with consultants from that culture. No costumes, no accents as jokes.
 
