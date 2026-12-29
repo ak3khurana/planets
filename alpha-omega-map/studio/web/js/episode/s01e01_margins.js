@@ -138,7 +138,7 @@ export async function build(S, { stage, set, chars }) {
   S.hold('bamboo', 'mei', 'R', { t: 0, off: [0, -0.04, 0.04], rot: [0, 0, 20] });
   S.move('mei', CREW.mei[0], CREW.mei[1], { t, dur: 2.0, yaw: 0 });
   S.at(t + 2.0);
-  const l102 = callout('mei', 102, 'Asia', '#1F9D55', 'Asia', { side: 10, face: 'calm', energy: 0.5, gap: 0.1 });
+  const l102 = callout('mei', 102, 'Asia', '#1F9D55', 'Asia', { side: 10, size: 'MS', height: 0.1, face: 'calm', energy: 0.5, gap: 0.1 });
   S.face('mei', 'prayer', { t: l102.t1 - 0.2, blend: 0.6 }).pose('mei', { head: [26, 0, 6], neck: [10, 0, 0] }, { t: l102.t1 - 0.2, blend: 0.8 });
   S.line(103, { energy: 0.3, look: false, gap: 0.3 });
   S.face(['grace', 'blessing'], 'happy', { t: S.cursor - 0.5 });
@@ -179,7 +179,7 @@ export async function build(S, { stage, set, chars }) {
   S.move('dusty', CREW.dusty[0], CREW.dusty[1], { t: l107.t1 + 0.1, dur: 1.4, mode: 'run', yaw: 0 });
   S.cam({ pos: [2.0, 1.2, 2.2], look: [3.6, 0.8, -0.4], fov: 46 }, { t: l107.t1 + 0.05 });
   S.at(l107.t1 + 1.6);
-  callout('dusty', 108, 'Middle East', '#8a5a2a', 'Middle East', { side: 0, face: 'calm', energy: 0.6 });
+  callout('dusty', 108, 'Middle East', '#8a5a2a', 'Middle East', { side: 0, size: 'MS', face: 'calm', energy: 0.6 });
   S.pose('grace', 'stand', { t: S.cursor - 1, blend: 0.4 });
   // ECHO: South America!
   callout('echo', 109, 'South America', '#C0161D', 'South America', { cam: { frame: 'echo', size: 'MCU', side: 6, height: 0.05 }, face: 'joy', energy: 1.6 });
