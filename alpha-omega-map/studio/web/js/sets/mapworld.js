@@ -320,6 +320,56 @@ export function buildPassage(stage) {
     s.userData = { x: r() * 50, a: r() * Math.PI * 2, rad: 1.3 + r() * 1.2, w: 1.5 + r() * 2, sz: 0.35 + r() * 0.4 };
     root.add(s); letters.push(s);
   }
+  // (Episode 2) each letter can curl into a little ink wave: a crest that rolls over into a spiral, with foam ticks
+  const waveAtlas = canvasTex(1024, 256, (g) => {
+    g.clearRect(0, 0, 1024, 256); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let k = 0; k < 4; k++) {
+      g.save(); g.translate(k * 256, 0);
+      const lean = [0, 14, -10, 6][k];
+      // body of the wave, filled in deep ink blue
+      g.beginPath(); g.moveTo(14, 214); g.bezierCurveTo(70, 205, 110, 170, 128 + lean, 96);
+      g.bezierCurveTo(140 + lean, 52, 196 + lean, 40, 214 + lean, 78); g.bezierCurveTo(226 + lean, 104, 200 + lean, 124, 180 + lean, 110);
+      g.bezierCurveTo(166 + lean, 100, 176 + lean, 84, 188 + lean, 90); g.bezierCurveTo(176 + lean, 140, 214, 196, 244, 214); g.closePath();
+      g.fillStyle = '#3a8cc0'; g.fill();
+      g.lineWidth = 9; g.strokeStyle = '#173c60'; g.stroke();
+      // inner swirl lines and the white foam claws on the lip
+      g.lineWidth = 5; g.strokeStyle = 'rgba(160,210,240,0.85)';
+      g.beginPath(); g.moveTo(40, 200); g.bezierCurveTo(90, 188, 120, 150, 138 + lean, 110); g.stroke();
+      g.strokeStyle = '#f4fbff'; g.lineWidth = 7;
+      for (let j = 0; j < 5; j++) { const a = -0.6 + j * 0.42, cx = 172 + lean, cy = 74; g.beginPath(); g.moveTo(cx + Math.cos(a) * 30, cy + Math.sin(a) * 30 - 6); g.lineTo(cx + Math.cos(a) * 46, cy + Math.sin(a) * 46 - 10); g.stroke(); }
+      g.restore();
+    }
+  });
+  const waves = [];
+  for (let i = 0; i < NL; i++) {
+    const tex = waveAtlas.clone(); tex.needsUpdate = true; tex.repeat.set(1 / 4, 1); tex.offset.set((i % 4) / 4, 0);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, color: '#ffffff', opacity: 0 }));
+    s.visible = false; root.add(s); waves.push(s);
+  }
+  // (Episode 2) an ink-print sea rolling underneath: swells with drawn crest lines and white foam
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(70, 22, 210, 66), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    uniforms: { uRun: { value: 0 }, uT: { value: 0 }, uA: { value: 0 } },
+    vertexShader: `uniform float uRun, uT; varying vec3 vP; varying float vH;
+      float H(vec2 p){ return 0.34 * sin(p.x * 0.75 + uRun * 0.5 + p.y * 0.35) + 0.12 * sin(p.x * 2.1 - p.y * 1.3 + uT * 2.0 + uRun * 0.3) + 0.06 * sin(p.y * 3.1 + uT * 1.4); }
+      void main(){ vec3 p = position; vec2 w = vec2(p.x, -p.y); float h = H(w); vH = h; vP = vec3(w.x, h, w.y);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p.x, p.y, h, 1.0); }`,
+    fragmentShader: `uniform float uRun, uT, uA; varying vec3 vP; varying float vH;
+      void main(){
+        float k = smoothstep(-0.4, 0.45, vH);
+        vec3 c = mix(vec3(0.07, 0.17, 0.32), vec3(0.2, 0.52, 0.72), k);
+        // drawn lines that follow the swell, like a woodblock print
+        float ln = abs(fract(vP.z * 1.6 + 0.45 * sin(vP.x * 0.9 + uRun * 0.5)) - 0.5);
+        c = mix(c, vec3(0.05, 0.1, 0.2), (1.0 - smoothstep(0.03, 0.07, ln)) * 0.7);
+        // foam on the crests
+        float f = smoothstep(0.3, 0.42, vH) * (0.6 + 0.4 * sin(vP.x * 9.0 + vP.z * 5.0 + uT * 3.0));
+        c = mix(c, vec3(0.95, 0.98, 1.0), clamp(f, 0.0, 1.0));
+        float edge = smoothstep(35.0, 22.0, abs(vP.x - 6.0)) * smoothstep(11.0, 6.0, abs(vP.z));
+        gl_FragColor = vec4(c, uA * edge);
+      }`,
+  }));
+  sea.rotation.x = -Math.PI / 2; sea.position.set(8, -2.1, 0); sea.renderOrder = -1; root.add(sea);
+  const bg0 = new THREE.Color('#3a2238'), bg1 = new THREE.Color('#1c3b58'), fog0 = new THREE.Color('#4a2c44'), fog1 = new THREE.Color('#2a5474');
   // the thread straight ahead through the middle, and the light at the end
   const thread = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 80, 10), new THREE.MeshStandardMaterial({ color: '#c0161d', emissive: new THREE.Color('#ff2a1a'), emissiveIntensity: 0.6 }));
   thread.rotation.z = Math.PI / 2; thread.position.set(30, -0.06, 0); root.add(thread);
@@ -338,7 +388,7 @@ export function buildPassage(stage) {
   const glowL = new THREE.PointLight('#ffcf6a', 8, 12, 1.4); glowL.position.set(2.5, 0.8, 0); root.add(glowL);
   const set = {
     root, obstacles: [], lights: { hemi, key, glowL },
-    state: { t: 0, speed: 14 },
+    state: { t: 0, speed: 14, waves: 0 },
     update(t) {
       const s = set.state; s.t = t;
       const run = t * s.speed;
@@ -350,13 +400,25 @@ export function buildPassage(stage) {
         p.position.set(x, Math.cos(a) * u.rad, Math.sin(a) * u.rad);
         p.rotation.set(a + u.flip, t * u.spin, u.flip + t * 2.0);
       }
-      for (const l of letters) {
+      const wv = s.waves;
+      letters.forEach((l, i) => {
         const u = l.userData;
         const x = wrap(u.x - run * 0.7, 50) - 10;
         const a = u.a + t * u.w;
+        // letters turn into waves one by one, not all at once
+        const k = Math.min(1, Math.max(0, wv * 1.8 - (i % 8) / 10));
         l.position.set(x, Math.cos(a) * u.rad, Math.sin(a) * u.rad);
-        l.scale.setScalar(u.sz); l.material.rotation = a;
-      }
+        l.scale.setScalar(u.sz * (1 - k)); l.material.rotation = a; l.visible = k < 0.99;
+        const w = waves[i]; w.visible = k > 0.01;
+        if (w.visible) {
+          w.position.set(x, Math.cos(a) * (u.rad + 0.9 * k), Math.sin(a) * (u.rad + 0.9 * k));
+          const g = Math.sin(k * Math.PI / 2);
+          w.scale.set(u.sz * 1.5 * g, u.sz * 0.375 * 1.5 * g, 1); w.material.opacity = g;
+          w.material.rotation = a * 0.25 + Math.sin(t * 3 + i) * 0.15;
+        }
+      });
+      sea.visible = wv > 0.001; sea.material.uniforms.uA.value = smooth(0, 0.7, wv); sea.material.uniforms.uRun.value = run; sea.material.uniforms.uT.value = t;
+      if (wv > 0) { stage.scene.background.copy(bg0).lerp(bg1, wv); stage.scene.fog.color.copy(fog0).lerp(fog1, wv); hemi.groundColor.set('#5a3a6a').lerp(bg1, wv); }
       for (const m of streaks) {
         const u = m.userData;
         const x = wrap(u.x - run * 1.6, 60) - 14;
