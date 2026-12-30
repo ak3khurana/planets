@@ -259,7 +259,10 @@ function bigText(ctx, cap, t) {
   const a = clamp((1 - u) / 0.2);
   ctx.save(); ctx.globalAlpha = a; ctx.translate(cap.pos[0] * W, cap.pos[1] * H); ctx.scale(k, k);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  outlinedText(ctx, cap.text, 0, 0, 170, cap.color || BRAND.sun, '#3a2410', 'Baloo', '800', 0.14);
+  if (cap.sub) {   // a Hindi numeral with the same number in digits beneath it
+    outlinedText(ctx, cap.text, 0, -34, 170, cap.color || BRAND.sun, '#3a2410', 'Baloo', '800', 0.14);
+    outlinedText(ctx, cap.sub, 0, 104, 84, '#FFF8E7', '#3a2410', 'Baloo', '800', 0.16);
+  } else outlinedText(ctx, cap.text, 0, 0, 170, cap.color || BRAND.sun, '#3a2410', 'Baloo', '800', 0.14);
   ctx.restore();
 }
 

@@ -9,15 +9,26 @@ const S = require('./lib/scene');
 const SW = 1080, SH = 1920, VY = 240, VH = 1440;
 const INK = '#2a1a0a';
 
-function wrap(ctx, text, maxW) {
+function greedy(ctx, para, maxW) {
   const out = [];
-  for (const para of String(text).split('\n')) {
-    let line = '';
-    for (const w of para.split(/\s+/).filter(Boolean)) {
-      const tryLine = line ? line + ' ' + w : w;
-      if (line && ctx.measureText(tryLine).width > maxW) { out.push(line); line = w; } else line = tryLine;
-    }
-    if (line) out.push(line);
+  let line = '';
+  for (const w of para.split(/[ \t]+/).filter(Boolean)) {
+    const tryLine = line ? line + ' ' + w : w;
+    if (line && ctx.measureText(tryLine).width > maxW) { out.push(line); line = w; } else line = tryLine;
+  }
+  if (line) out.push(line);
+  return out;
+}
+
+function wrap(ctx, text, maxW) {
+  // as few lines as fit in maxW, then as even as possible: no single word left alone on the last line.
+  // A dash stays with the word before it.
+  const out = [];
+  for (const para of String(text).replace(/ ([—–])/g, '\u00a0$1').split('\n')) {
+    const n = greedy(ctx, para, maxW).length;
+    let lo = maxW * 0.4, hi = maxW;
+    if (n > 1) for (let k = 0; k < 14; k++) { const mid = (lo + hi) / 2; if (greedy(ctx, para, mid).length > n) lo = mid; else hi = mid; }
+    out.push(...greedy(ctx, para, n > 1 ? hi : maxW));
   }
   return out;
 }
@@ -89,13 +100,17 @@ function verse(it) {
 }
 
 function big(it) {
+  // a count-along number: the Hindi numeral, and the same number in digits beneath it when given
   const size = it.size || 150;
   const probe = C.createCanvas(10, 10).getContext('2d');
   probe.font = `800 ${size}px Baloo`;
   const w = probe.measureText(it.text).width;
-  const cv = C.createCanvas(Math.ceil(w + size * 0.6), Math.ceil(size * 1.6)), ctx = cv.getContext('2d');
+  const hgt = it.sub ? size * 2.3 : size * 1.6;
+  const cv = C.createCanvas(Math.ceil(w + size * 0.6), Math.ceil(hgt)), ctx = cv.getContext('2d');
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  outlined(ctx, it.text, cv.width / 2, cv.height / 2, size, it.color || S.BRAND.sun, '#3a2410', 'Baloo', '800', 0.14);
+  const y = it.sub ? size * 0.75 : cv.height / 2;
+  outlined(ctx, it.text, cv.width / 2, y, size, it.color || S.BRAND.sun, '#3a2410', 'Baloo', '800', 0.14);
+  if (it.sub) outlined(ctx, it.sub, cv.width / 2, y + size * 0.82, size * 0.5, '#FFF8E7', '#3a2410', 'Baloo', '800', 0.16);
   return cv;
 }
 

@@ -124,13 +124,13 @@ All are 1080×1920 and under 60 s, with burned-in Hindi captions and a closing t
 - **Related video:** if Studio offers it, set it to the full story.
 - **Description, last line:** "पूरी कहानी: छोटा दाऊद, बड़ा परमेश्वर".
 
-| # | File | Title | Film moment |
-|---|---|---|---|
-| 1 | `1_yahova_mera_charwaha.mp4` | यहोवा मेरा चरवाहा है 🐑 भजन 23 \| छोटे दाऊद की प्रार्थना | David and his lamb, Psalm 23 |
-| 2 | `2_parmeshwar_dil_dekhta_hai.mp4` | परमेश्वर दिल देखता है ❤️ \| 1 शमूएल 16:7 | Samuel at Jesse's house |
-| 3 | `3_paanch_chikne_patthar.mp4` | गिनो मेरे साथ! पाँच चिकने पत्थर \| दाऊद और गोलियत | The brook: counting the stones, the sling explained |
-| 4 | `4_daud_aur_goliyat.mp4` | छोटे दाऊद ने गोलियत को कैसे हराया? \| बाइबल कहानी | Goliath mocks, David answers, one stone |
-| 5 | `5_jab_dar_lage.mp4` | जब डर लगे, तो क्या करें? 🙏 \| भजन संहिता 56:3 | What are you afraid of? The memory verse and the prayer |
+| # | File | Length | Title | Film moment |
+|---|---|---|---|---|
+| 1 | `1_yahova_mera_charwaha.mp4` | 52.4 s | यहोवा मेरा चरवाहा है 🐑 भजन 23 \| छोटे दाऊद की प्रार्थना | David and his lamb, Psalm 23 |
+| 2 | `2_parmeshwar_dil_dekhta_hai.mp4` | 59.6 s | परमेश्वर दिल देखता है ❤️ \| 1 शमूएल 16:7 | Samuel at Jesse's house |
+| 3 | `3_paanch_chikne_patthar.mp4` | 43.2 s | गिनो मेरे साथ! पाँच चिकने पत्थर \| दाऊद और गोलियत | The brook: counting the stones, the sling explained |
+| 4 | `4_daud_aur_goliyat.mp4` | 58.7 s | छोटे दाऊद ने गोलियत को कैसे हराया? \| बाइबल कहानी | Goliath mocks, David answers, one stone |
+| 5 | `5_jab_dar_lage.mp4` | 58.4 s | जब डर लगे, तो क्या करें? 🙏 \| भजन संहिता 56:3 | What are you afraid of? The memory verse and the prayer |
 
 **Descriptions** (one line each, then the full-story line and `#Shorts #बाइबलकहानी`):
 

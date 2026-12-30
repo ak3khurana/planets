@@ -19,7 +19,7 @@ async function main() {
       const si = TL.shots.findIndex((s) => t >= s.t0 && t < s.t1);
       const shot = TL.shots[si < 0 ? TL.shots.length - 1 : si];
       const talk = talks.find((p) => t >= p.t0 && t <= p.t1);
-      const row = { t: +t.toFixed(3), shot: si, card: !!shot.card, talk: talk ? talk.actor : null, actors: {} };
+      const row = { t: +t.toFixed(3), shot: si, card: shot.card ? shot.card.type : null, talk: talk ? talk.actor : null, actors: {} };
       const plate = R.plates[shot.set];
       if (plate && !shot.card) {
         const [cx, cy, vw] = RD.camAt(R, shot, plate, t);

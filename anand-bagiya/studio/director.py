@@ -315,8 +315,11 @@ class Film:
         z0 = self._val(a, "z", t0) if "z" in a["keys"] else a.get("z", 0.0)
         a["keys"].setdefault("z", [[0, a.get("z", 0.0)]]).extend([[t0, z0], [round(t0 + dur, 3), z, ease]])
 
-    def big(self, text, dur=1.2, dt=0.0, pos=(0.82, 0.25), color="#FFC107"):
-        self.captions.append(dict(kind="big", t0=round(self.t + dt, 3), t1=round(self.t + dt + dur, 3), text=text, pos=list(pos), color=color))
+    def big(self, text, dur=1.2, dt=0.0, pos=(0.82, 0.25), color="#FFC107", sub=None):
+        c = dict(kind="big", t0=round(self.t + dt, 3), t1=round(self.t + dt + dur, 3), text=text, pos=list(pos), color=color)
+        if sub:
+            c["sub"] = sub      # a smaller line beneath, e.g. the digits under a Hindi numeral
+        self.captions.append(c)
 
     def view(self, who, v, dt=0.0):
         a = self._actor(who)

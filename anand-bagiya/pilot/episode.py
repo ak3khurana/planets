@@ -616,7 +616,7 @@ def build(prefetch=False):
     landed = []
     for i in range(5):
         x, d = row[i]
-        F.big(f"{nums[i]}  {i + 1}", dur=1.6, pos=(0.74, 0.24))
+        F.big(nums[i], sub=str(i + 1), dur=1.6, pos=(0.74, 0.24))
         F.sfx("ding", gain=0.22)
         F.sfx("pop", dt=0.62, gain=0.25)
         F.act("david", "hop", 0.5, amp=0.6)

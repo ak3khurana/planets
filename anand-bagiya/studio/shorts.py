@@ -39,6 +39,7 @@ CAP_Y = 1290                                  # caption centre
 VERSE_Y = VY + 36
 BIG_Y = VY + 330
 HOLD = 2.4                                    # closing tag, seconds
+CARD_VIEW = (960, 450, 1040)                  # verse cards: heading, verse and reference, a little larger than in the film
 
 
 # ------------------------------------------------------------------ captions
@@ -84,6 +85,33 @@ def phone_cues(cues):
 
 
 # ------------------------------------------------------------------ framing
+def view_box(cx, cy=FH / 2, w=WW):
+    """A 4:3 window of the film (left, top, width) centred near (cx, cy), kept inside the frame."""
+    h = w * 0.75
+    return (min(max(cx - w / 2, 0), FW - w), min(max(cy - h / 2, 0), FH - h), w)
+
+
+def settle_edges(shots, segs):
+    """Each segment opens and closes on a whole shot.  A cut in the first second moves to the segment's
+    start, a dissolve under the start becomes a plain start, and a cut in the last 0.75 s moves to the end,
+    so a Short never opens in the middle of a dissolve or flashes a shot for a few frames."""
+    for f0, f1 in segs:
+        s, e = f0 / FPS, f1 / FPS
+        for i in range(1, len(shots)):
+            a, b = shots[i - 1], shots[i]
+            tr = b.get("trans") or {}
+            dur = tr.get("dur", 0) if tr.get("type") not in (None, "cut") else 0
+            if s < b["t0"] < s + 1.0 and a["t0"] < s:
+                a["t1"] = b["t0"] = s
+                b["trans"] = None
+            elif b["t0"] <= s < b["t0"] + dur:
+                b["trans"] = None
+            if e - 0.75 < b["t0"] < e and b["t1"] > e:
+                a["t1"] = b["t0"] = e
+                b["trans"] = None
+    return shots
+
+
 def focus(row):
     acts = row["actors"]
     if row["talk"] in acts:
@@ -101,7 +129,8 @@ def focus(row):
 def crop_path(rows, views=()):
     """Per frame: ('fit', None) for cards and empty landscapes, ('wide', left edge) inside a wide view, else
     ('crop', left edge of the 3:4 window).  The window jumps at cuts, eases toward a new speaker (0.3 s time
-    constant) and ignores small shifts.  views: [(t0, t1, centre_x)] film moments shown through a 4:3 window."""
+    constant) and ignores small shifts.  views: [(t0, t1, box)] film moments shown through a 4:3 window
+    (see view_box); verse cards always are, so their words are read large."""
     by_shot = {}
     for r in rows:
         by_shot.setdefault(r["shot"], []).append(r)
@@ -111,8 +140,12 @@ def crop_path(rows, views=()):
     for r in rows:
         wv = next((v for v in views if v[0] <= r["t"] < v[1]), None)
         if wv:
-            out.append(("wide", min(max(wv[2] - WW / 2, 0), FW - WW)))
+            out.append(("wide", wv[2]))
             prev = None
+            continue
+        if r["card"] == "verse":
+            out.append(("wide", view_box(*CARD_VIEW)))
+            prev = r["shot"]
             continue
         if fit[r["shot"]] or not r["actors"]:
             out.append(("fit", None))
@@ -172,9 +205,15 @@ def make_short(sh, build, spec, work, out_dir):
     for v in sh.get("views", []):
         i = find(cues, v["from"])
         j = find(cues, v.get("to", v["from"]), i)
-        views.append((cues[i]["t0"] - 0.35, cues[j]["t1"] + 0.35, v["cx"]))
+        views.append((cues[i]["t0"] - 0.35, cues[j]["t1"] + 0.35, view_box(v["cx"], v.get("cy", FH / 2), v.get("w", WW))))
     json.dump(ranges, open(os.path.join(wd, "ranges.json"), "w"))
-    subprocess.run(["node", os.path.join(COMP, "track.js"), os.path.join(build, "timeline.json"),
+
+    # a clean copy of the timeline: no burned-in captions, watermark or letterbox; whole shots at the edges
+    clean = dict(tl, captions=[], noWatermark=True, fx=[f for f in tl.get("fx", []) if f["kind"] != "letterbox"],
+                 shots=settle_edges(json.loads(json.dumps(tl["shots"])), segs))
+    clean_path = os.path.join(wd, "timeline_clean.json")
+    json.dump(clean, open(clean_path, "w"))
+    subprocess.run(["node", os.path.join(COMP, "track.js"), clean_path,
                     os.path.join(wd, "ranges.json"), os.path.join(wd, "track.json"), str(FPS)], check=True, stdout=subprocess.DEVNULL)
     rows = json.load(open(os.path.join(wd, "track.json")))
 
@@ -218,12 +257,13 @@ def make_short(sh, build, spec, work, out_dir):
     for n, g in enumerate(bigs):
         for a, b in clip(g["t0"], g["t1"]):
             p = os.path.join(wd, f"big{n}.png")
-            items.append(dict(kind="big", out=p, text=g["text"], color=g.get("color")))
+            items.append(dict(kind="big", out=p, text=g["text"], sub=g.get("sub"), color=g.get("color")))
             timed.append(("big", p, a, b, g["t0"], g["t1"]))
     verse_spans = [(v["t0"], v["t1"]) for v in verses]
+    verse_spans += [(s["t0"], s["t1"]) for s in clean["shots"] if (s.get("card") or {}).get("type") == "verse"]
     for n, c in enumerate(phone_cues(cues)):
         if any(min(c["t1"], b) - max(c["t0"], a) > 0.5 * (c["t1"] - c["t0"]) for a, b in verse_spans):
-            continue                                  # the verse panel already shows these words
+            continue                                  # a verse panel or verse card already shows these words
         for a, b in clip(c["t0"], c["t1"]):
             p = os.path.join(wd, f"cap{n}.png")
             items.append(dict(kind="cap", out=p, text=c["text"]))
@@ -233,11 +273,6 @@ def make_short(sh, build, spec, work, out_dir):
     frame_bg = Image.open(os.path.join(wd, "frame.png")).convert("RGB")
     end_img = load_rgba(os.path.join(wd, "end.png"))
     stills = {t[1]: load_rgba(t[1]) for t in timed}
-
-    # a clean copy of the timeline: no burned-in captions, watermark or letterbox
-    clean = dict(tl, captions=[], noWatermark=True, fx=[f for f in tl.get("fx", []) if f["kind"] != "letterbox"])
-    clean_path = os.path.join(wd, "timeline_clean.json")
-    json.dump(clean, open(clean_path, "w"))
 
     vid = os.path.join(wd, "video.mp4")
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SW}x{SH}",
@@ -259,14 +294,16 @@ def make_short(sh, build, spec, work, out_dir):
             if mode == "crop":
                 canvas.paste(im.resize((SW, VH), Image.BILINEAR, box=(x, 0, x + CW, FH)), (0, VY))
             else:
-                cx = (FW / 2) if mode == "fit" else x + WW / 2
-                fill = im.resize((SW // 6, VH // 6), Image.BILINEAR, box=(cx - CW / 2, 0, cx + CW / 2, FH))
+                cx = (FW / 2) if mode == "fit" else x[0] + x[2] / 2
+                fx0 = min(max(cx - CW / 2, 0), FW - CW)
+                fill = im.resize((SW // 6, VH // 6), Image.BILINEAR, box=(fx0, 0, fx0 + CW, FH))
                 fill = fill.filter(ImageFilter.GaussianBlur(4)).resize((SW, VH), Image.BILINEAR).point(lambda v: int(v * 0.5))
                 if mode == "fit":
                     fh = SW * FH // FW
                     fill.paste(im.resize((SW, fh), Image.BILINEAR), (0, (VH - fh) // 2))
                 else:
-                    fill.paste(im.resize((SW, WH), Image.BILINEAR, box=(x, 0, x + WW, FH)), (0, (VH - WH) // 2))
+                    x0, y0, w = x
+                    fill.paste(im.resize((SW, WH), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + w * 0.75)), (0, (VH - WH) // 2))
                 canvas.paste(fill, (0, VY))
             ts = o + (fr - f0) / FPS
             for t in timed:

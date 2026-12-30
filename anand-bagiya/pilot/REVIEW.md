@@ -51,11 +51,17 @@ The finished film was then checked frame by frame.
 | 60 | The channel name was typed out in several places. | One source: `pilot/brand.json` holds the channel, series, episode, next story and thumbnail. |
 | 61 | The end card kept two empty frames on the right for YouTube's end-screen elements. Videos made for kids cannot have them, so they would have stayed empty for 20 seconds. | The frames were removed and the end card centred: logo, "फिर मिलेंगे!", the next story and the channel line. |
 | 62 | The corner watermark also showed over the thumbnail title card, beside the thumbnail's own logo. | The watermark now fades out over full-frame picture cards (the title card and the end card). |
+| 63 | While David counts his stones, the numbers showed as "३  3" side by side, which looks like a typing mistake. | The Hindi numeral is shown large with the same number in digits beneath it (३ over 3), as on a counting chart. |
 
 ### New in this round
 
 - **Naming study** (`docs/NAMING.md`): eight channel names scored on six tests, series and episode options, and a recommendation.
-- **Five Shorts** (`release/shorts/`): vertical cuts re-rendered from the film. A 3:4 window follows whoever is speaking, and captions sit inside the Shorts safe area. Each ends with a closing tag that points to the full story.
+- **Five Shorts** (`release/shorts/`): vertical cuts re-rendered from the film. A 3:4 window follows whoever is speaking, and captions sit inside the Shorts safe area. Each ends with a closing tag that points to the full story. The first cut of the Shorts was checked frame by frame, and these faults were fixed before release:
+  - Short 3 opened in the middle of a dissolve, and Short 5 opened on the last frames of the verse card. A Short now always opens and closes on a whole shot.
+  - The memory verse card was shown small, letterboxed in the middle of the phone screen, with a caption repeating the same words under it. The card now fills the width of the picture, with its words larger than in the film, and the caption is left out.
+  - Caption lines left one word or a dash alone on the second line ("…बहुत प्यार / था।"). Lines are now balanced, and a dash stays with its word.
+  - When Goliath falls, the window showed his shield more than him. That moment is now shown wide, with David and Goliath both in view.
+  - The five stones are a prop the window could not see, so only one stone was in view while the children counted. The count is now shown wide.
 - **Upload kit** (`YOUTUBE.md`): channel setup, three titles, three thumbnails, the description with chapters, tags, settings, Shorts metadata, a posting plan and a checklist.
 - **Channel art** (`release/channel/`): profile picture and banner.
 
