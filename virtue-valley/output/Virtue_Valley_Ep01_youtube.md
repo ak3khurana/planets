@@ -7,7 +7,7 @@ Who Broke It? 🍯 The Cracked Honey Pot | Honesty for Kids | Virtue Valley Ep 1
 ## Description
 
 ```
-When curious Gigi the goat cracks Mama Clover's treasured honey pot and lets sleepy Benny take the blame, a heavy grey stone of guilt follows her everywhere, until she discovers the bravest words a little goat can say.
+Gigi the goat wants to prove she is big enough to help in Mama Clover's bakery, but when she cracks the treasured blue honey pot and hides it, sleepy Benny takes the blame and a heavy grey stone follows her everywhere, until she finds the bravest words a little goat can say.
 
 In this 11-minute animated story, children (and grown-ups!) learn HONESTY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
@@ -18,24 +18,24 @@ In this 11-minute animated story, children (and grown-ups!) learn HONESTY with t
 CHAPTERS
 0:00 A Big Problem!
 0:51 The Virtue Tree
-1:34 Chapter 1: Honey Cake Morning
+1:26 Chapter 1: The Crack in the Pot
 2:32 What Would You Do?
-2:57 Chapter 2: The Wind Did It?
-3:59 Chapter 3: The Heavy Stone
-4:41 Chapter 4: The Snowball on the Hill
-6:14 What Will Happen Next?
-6:34 Chapter 5: The Bravest Words
-7:48 Say It Together
-8:07 The Virtue Fruit
-8:34 Quiz Time!
-9:47 Your Mission
-9:58 Grown-Ups' Corner
-10:18 Next Time
-10:48 Goodbye!
+3:08 Chapter 2: Who Cracked the Pot?
+4:17 Chapter 3: The Heavy Stone
+5:09 Chapter 4: Grandpa Bo's Stone
+6:35 What Will Happen Next?
+6:54 Chapter 5: The Bravest Words
+8:17 Say It Together
+8:35 The Virtue Fruit
+9:10 Quiz Time!
+10:25 Your Mission
+10:36 Grown-Ups' Corner
+10:56 Next Time
+11:28 Goodbye!
 
 FOR PARENTS & TEACHERS
-• Children hide mistakes mostly out of fear. A calm first reaction makes truth safe to tell.
-• Praise the confession first: "Thank you for telling me. Now let's fix it together."
+• Children hide mistakes mostly out of fear. A calm first reaction makes the truth safe to tell.
+• Thank the confession first, then repair together: "Thank you for telling me. Now let's fix it."
 • Separate the act from the child: "You made a mistake," never "You are a liar."
 
 Collect all ten Virtue Fruits! This is episode 1 of 10. Watch in order to see the Golden Blossom bloom.

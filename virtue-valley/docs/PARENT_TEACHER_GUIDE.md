@@ -32,27 +32,27 @@
 
 ## Episode 1 · Honesty — *The Cracked Honey Pot*
 
-**Story:** When curious Gigi the goat cracks Mama Clover's treasured honey pot and lets sleepy Benny take the blame, a heavy grey stone of guilt follows her everywhere, until she discovers the bravest words a little goat can say.
+**Story:** Gigi the goat wants to prove she is big enough to help in Mama Clover's bakery, but when she cracks the treasured blue honey pot and hides it, sleepy Benny takes the blame and a heavy grey stone follows her everywhere, until she finds the bravest words a little goat can say.
 
 **Chant:** "Tell the truth, set your heart free!"
 
 **Pause-and-discuss questions (from the episode):**
 
-- What would YOU do if you were Gigi? *(Tell Mama Clover the truth / Say "the wind did it" / Hide the pot and say nothing)*
-- What will Gigi do now? *(Tell Mama Clover and Benny the truth / Keep the secret forever / Run away to the mountains)*
+- What would you do if you were Gigi? *(Run after Mama Clover and tell her / Keep the crack a secret / Say someone else did it)*
+- What will Gigi do now? *(Tell Mama Clover and Benny the truth / Keep the secret forever / Fix the pot in secret and never tell)*
 
 **Quiz answers:**
 
 1. When Gigi hid the truth, what followed her everywhere? — **B: A heavy grey stone**. Hiding the truth feels heavy, and it gets heavier the longer we carry it.
-2. Grandpa Bo said a lie is like a... — **A: Snowball rolling down a hill**. A lie starts small, then grows bigger. Stop it early!
-3. What were Gigi's bravest words? — **C: "It was me. I'm sorry. How can I help?"**. Own it, say sorry, help fix it. The bravest words of all!
+2. What happened to Benny when Gigi hid the truth? — **A: He got blamed for something he didn't do**. When we hide a mistake, someone else can get hurt. The truth makes it right.
+3. What were Gigi's bravest words? — **C: "It was me. I'm sorry. How can I help?"**. Own it, say sorry, and help fix it. Those are the bravest words of all!
 
 **Mission:** When I make a mistake, I will take a Brave Breath and say: "It was me. I'm sorry. How can I help?"
 
 **Grown-ups' notes:**
 
-- Children hide mistakes mostly out of fear. A calm first reaction makes truth safe to tell.
-- Praise the confession first: "Thank you for telling me. Now let's fix it together."
+- Children hide mistakes mostly out of fear. A calm first reaction makes the truth safe to tell.
+- Thank the confession first, then repair together: "Thank you for telling me. Now let's fix it."
 - Separate the act from the child: "You made a mistake," never "You are a liar."
 
 ## Episode 2 · Integrity — *Shiny on the Outside*

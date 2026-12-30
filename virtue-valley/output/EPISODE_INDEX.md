@@ -2,7 +2,7 @@
 
 | # | Virtue | Title | Length | Chant |
 |---|---|---|---|---|
-| 1 | Honesty | The Cracked Honey Pot | 10:24 | Tell the truth, set your heart free! |
+| 1 | Honesty | The Cracked Honey Pot | 11:41 | Tell the truth, set your heart free! |
 | 2 | Integrity | Shiny on the Outside | 10:15 | Same inside, same outside — true all the way to the core! |
 | 3 | Compassion | Benny's Brown Spots | 10:04 | I see you, I feel with you, I'm here for you. |
 | 4 | Kindness | The Secret Kindness Keeper | 10:18 | One kind deed makes ripples that travel far. |

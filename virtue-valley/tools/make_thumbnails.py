@@ -313,7 +313,7 @@ def splash(c, x, y, s):
 
 # ------------------------------------------------------------------ per-episode art direction
 EP = {
-    1: dict(scene=("bakery", "day", "clear", "whole"), text=["UH-OH!"]),
+    1: dict(scene=("bakery", "day", "clear", "whole"), text=["OH NO!"]),
     2: dict(scene=("fair", "day", "clear", "whole"), text=["NO", "PEEKING!"]),
     3: dict(scene=("river", "day", "clear", "whole"), text=["SPOTS?!"]),
     4: dict(scene=("meadow", "night", "clear", "whole"), text=["WHO", "DID THIS?"]),
