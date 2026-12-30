@@ -1,5 +1,6 @@
 """Frame renderer: stage simulation, camera, effects, overlays; pipes frames to ffmpeg."""
 import bisect
+import os
 import zlib
 import math
 import re
@@ -832,6 +833,9 @@ class Renderer:
         if le.actors[0] == "applewood":
             return "medium", ["applewood"]
         strong = m is not None and (m.emotion in STRONG or m.action is not None or m.delivery == "shout")
+        if m is not None and m.look == "camera":
+            # talking straight to the viewer: always a medium or a close-up, never lost in a wide
+            return ("close" if strong or h < 0.5 else "medium"), [le.actors[0]]
         if strong:
             return ("close" if h < 0.45 else ("medium" if h < 0.95 else "wide")), [le.actors[0]]
         return ("medium" if h < 0.62 else ("close" if h < 0.83 else "wide")), [le.actors[0]]
@@ -841,7 +845,7 @@ class Renderer:
         # measured drawn half-extent (ears, horns, raised arms), plus a little air
         return HALF_EXTENT.get(a.id, a.ch.width * 0.62 + 18) + 8
 
-    def fit_edges(self, acts, keep, cx, z):
+    def fit_edges(self, acts, keep, cx, z, widen=True):
         """No half-cut characters: everyone on screen is either whole (at most 3% clipped) or out (at most an 8% sliver).
         Keeps the actors in `keep` fully in frame; moves the camera as little as possible,
         widening the shot only when no position works."""
@@ -872,7 +876,7 @@ class Renderer:
                 good = [p for p in pts if k_lo <= p <= k_hi and all(any(a0 <= p <= b0 for a0, b0 in r) for r in rules)]
                 if good:
                     return min(good, key=lambda p: abs(p - cx)), z
-            if z <= 1.0:
+            if z <= 1.0 or not widen:
                 break
             z = max(1.0, z * 0.9)
         return cx, z
@@ -962,7 +966,8 @@ class Renderer:
                 snappy = lt < 0.35
         z2 = tz_ * push * punch
         if not moving:
-            tx_, z_fit = self.fit_edges(on, keep, tx_, min(z2, 2.0))
+            # a close-up in a tight crowd stays close (neighbours may crop at the edges: a "dirty single")
+            tx_, z_fit = self.fit_edges(on, keep, tx_, min(z2, 2.0), widen=shot != "close")
             if z_fit < z2 - 1e-6:
                 tz_ = tz_ * z_fit / z2
                 z2 = z_fit
@@ -1084,7 +1089,7 @@ class Renderer:
         if out_path and preview_times is None:
             proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
                                      "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
-                                     "-crf", "19", "-vf", "eq=saturation=1.13:contrast=1.035", "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
+                                     "-crf", os.environ.get("VV_CRF", "17"), "-vf", "eq=saturation=1.13:contrast=1.035", "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
                                      out_path], stdin=subprocess.PIPE)
         scene_types = ("COLD_OPEN", "STORY", "SEED", "TEASER")
         st = Stage(self, plan, self.ep) if plan.type in scene_types else None

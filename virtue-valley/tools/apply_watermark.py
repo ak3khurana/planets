@@ -98,7 +98,7 @@ def stamp(video, png, n, crf):
         src = ["-i", png]
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", master] + src + [
            "-filter_complex", wm + f"[0:v][w]overlay=W-w-{MARGIN_R}:{MARGIN_T}:format=auto:shortest=1,format=yuv420p[v]",
-           "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "fast", "-tune", "animation",
+           "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", os.environ.get("VV_WM_PRESET", "fast"), "-tune", "animation",
            "-crf", str(crf), "-x264-params", "keyint=48:min-keyint=24", "-c:a", "copy",
            "-map_metadata", "0", "-metadata", f"comment=vv_watermark={n}",
            "-movflags", "+faststart", tmp]
@@ -109,7 +109,7 @@ def stamp(video, png, n, crf):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--design", type=int, required=True, choices=range(1, 6))
-    ap.add_argument("--crf", type=int, default=18)
+    ap.add_argument("--crf", type=int, default=int(os.environ.get("VV_WM_CRF", "17")))
     ap.add_argument("videos", nargs="+")
     a = ap.parse_args()
     png = design_png(a.design)
