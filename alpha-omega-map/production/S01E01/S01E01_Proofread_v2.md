@@ -85,7 +85,7 @@ Added in v2:
 | A10 | 2:10, 2:17, 17:39–18:19 | Grace's light-blue shirt blows out to a white blob in candlelight. | Candle light softened near the lens, and her shirt held below clipping. |
 | A11 | 0:57, 3:19–3:32, 6:38, 17:10, 18:00 | Wide-angle lens on close-ups makes Grace's face balloon. | Close-ups use a longer lens (fov 24–28) from further back. |
 | A12 | 3:19–3:32 | Grace's face reads blank while Drakon whispers "Nobody's coming". | The "scared" face (brows up, mouth small, trembling) with a tighter lens. |
-| A13 | 7:12–7:39 | One 27-second shot. | Cut into five. |
+| A13 | 7:12–7:39 | (Withdrawn on re-check: the passage already cuts between several angles; the timing sheet showed one long camera cue.) | No change. |
 | A14 | 18:54 | The Scarlet Thread: a 34-second shot with tiny figures on a bare plain. | Closer angles on the thread, the cross and the open tomb. |
 
 ## 4. Sound

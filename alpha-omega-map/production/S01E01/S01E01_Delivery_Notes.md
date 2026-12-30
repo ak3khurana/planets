@@ -144,7 +144,7 @@ Together these bring the runtime to about 20:00. Each cut is a few lines in the 
 ## Before public release
 
 1. **Voices are placeholders.** They are neural text-to-speech voices that lock timing and performance for the animators. Replace them with the cast's recorded lines from the recording script, `S01E01_Let_There_Be_Light_Recording_Script.md`. The timing sheet gives every line's start time.
-2. **Replace or relicense eight share-alike sound effects.** These are CC BY-SA: rain_loop, thunder_crack, thunder_far, dog_bark, dog_bark2, spark_pop, whoosh and footsteps_wood. Putting a CC BY-SA sound into a video makes the video an adaptation, so either replace them with CC0 or licensed library sounds (recommended), or release the episode under CC BY-SA. Details are in `studio/audio/sfx/CREDITS.md`.
+2. **Share-alike sound effects: done.** The eight CC BY-SA sounds (rain_loop, thunder_crack, thunder_far, dog_bark, dog_bark2, spark_pop, whoosh, footsteps_wood) were replaced by sounds made in the studio (`studio/audio/sfxgen.py`, matched to the loudness of the originals), and the audio of every part of Episodes 1 and 2 was rebuilt with them. The two barks are placeholders until Truth's performer records them. See `studio/audio/sfx/CREDITS.md`.
 3. **Check the name and handle.** Clear the channel name, YouTube handle and trademark before upload (see `../series/BRAND_KIT.md`).
 
 ---
@@ -159,9 +159,6 @@ Sound effects via Wikimedia Commons:
   By Attribution 3.0
 - Wind: luc de bruijn, CC BY 3.0
 - Heartbeat: HerbertBoland, CC BY 3.0
-- Rain, thunder, dog barks, spark, whoosh, footsteps: Shirleen.Kay, Jud McCranie,
-  Amuzujoe, Amada44, Subhashish Panigrahi, Rushenb, Hippocampuz, CC BY-SA 3.0/4.0
-  (delete this line once those sounds are replaced)
 - Public-domain and CC0 sounds: PDSounds.org contributors, Knites, Darklanlan
 
 Music and stingers:
