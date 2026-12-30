@@ -798,12 +798,26 @@ def build_subtitles(plans, max_chars=58):
                     e = t0 + dur * (consumed + len(" ".join(ch))) / total
                 consumed += len(" ".join(ch))
                 widx += n
-                subs.append([s, max(e, s + 1.0), le.speaker, " ".join(ch), plan.type])
+                subs.append([s, max(e, s + 1.0), le.speaker, " ".join(ch), plan.type, id(le)])
     subs.sort(key=lambda x: x[0])
+    # a line split in two: if the second half would flash by, show it a little earlier (taking time from the
+    # first half where it has room), as broadcast captioners do
+    for i in range(1, len(subs)):
+        a, b = subs[i - 1], subs[i]
+        if a[5] != b[5]:
+            continue
+        end_b = b[1]
+        nxt = subs[i + 1][0] if i + 1 < len(subs) else end_b + 5
+        room_b = max(end_b, min(nxt - 0.04, b[0] + 8)) - b[0]
+        need_a, need_b = max(1.0, len(a[3]) / 21.0), max(1.0, len(b[3]) / 21.0)
+        if room_b < need_b and b[0] - a[0] > need_a:
+            nb = max(a[0] + need_a, b[0] - (need_b - room_b), b[0] - 0.8)
+            a[1] = nb
+            b[0] = nb
     # readability: at least ~1 s and <= ~21 chars/s where the gap allows; never overlap the next cue
     for i, sb in enumerate(subs):
         need = max(1.0, len(sb[3]) / 21.0)
         nxt = subs[i + 1][0] if i + 1 < len(subs) else sb[1] + 5
         sb[1] = max(sb[1], min(sb[0] + need, nxt - 0.04))
         sb[1] = min(sb[1], nxt - 0.04) if nxt > sb[0] + 0.3 else sb[1]
-    return [tuple(x) for x in subs]
+    return [tuple(x[:5]) for x in subs]

@@ -282,6 +282,7 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--series", type=int, default=1)
+    ap.add_argument("--only", type=int, default=None, help="regenerate just this episode's youtube.md")
     a = ap.parse_args()
     sid = a.series
     if sid == 1:
@@ -297,6 +298,8 @@ if __name__ == "__main__":
     index = [f"# Virtue Valley — Series {sid} Episode Index\n", "| # | Virtue | Title | Length | Chant |", "|---|---|---|---|---|"]
     for p in paths:
         ep, errs = parse(p)
+        if a.only is not None and int(ep.header["EPISODE"]) != a.only:
+            continue
         plan = compile_episode(ep)
         md, guide, yt_title, ch = describe(ep, plan)
         num = int(ep.header["EPISODE"])
@@ -307,6 +310,8 @@ if __name__ == "__main__":
         d = plan.duration
         index.append(f"| {num} | {ep.header['VIRTUE']} | {ep.header['TITLE']} | {int(d // 60)}:{int(d % 60):02d} | {ep.header['MANTRA']} |")
         print(num, yt_title, len(yt_title), f"{d / 60:.2f} min", flush=True)
+    if a.only is not None:
+        raise SystemExit(0)
     os.makedirs(os.path.dirname(guide_path), exist_ok=True)
     with open(guide_path, "w", encoding="utf-8") as f:
         f.write("\n".join(guide_parts))
