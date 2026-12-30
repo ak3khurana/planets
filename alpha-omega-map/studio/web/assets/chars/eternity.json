@@ -264,38 +264,6 @@
    "index": 2178436
   },
   {
-   "name": "hair",
-   "mat": {
-    "color": "#2A1B14",
-    "roughness": 0.45,
-    "sheen": 0.6,
-    "sheenColor": "#8a5a3a",
-    "pattern": "hair"
-   },
-   "count": 3502,
-   "tris": 7000,
-   "position": 2262436,
-   "normal": 2304460,
-   "skinIndex": 2346484,
-   "skinWeight": 2374500,
-   "index": 2430532
-  },
-  {
-   "name": "gear",
-   "mat": {
-    "color": "#2b2b2b",
-    "roughness": 0.35,
-    "metalness": 0.6
-   },
-   "count": 3480,
-   "tris": 6952,
-   "position": 2514532,
-   "normal": 2556292,
-   "skinIndex": 2598052,
-   "skinWeight": 2625892,
-   "index": 2681572
-  },
-  {
    "name": "watch",
    "mat": {
     "color": "#888c90",
@@ -304,11 +272,84 @@
    },
    "count": 1342,
    "tris": 2684,
-   "position": 2764996,
-   "normal": 2781100,
-   "skinIndex": 2797204,
-   "skinWeight": 2807940,
-   "index": 2829412
+   "position": 2262436,
+   "normal": 2278540,
+   "skinIndex": 2294644,
+   "skinWeight": 2305380,
+   "index": 2326852
+  },
+  {
+   "name": "hair",
+   "mat": {
+    "color": "#33201a",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.9,
+     "coily": false,
+     "fade": [
+      0.0012,
+      0.0065
+     ],
+     "fadeTo": "#9a6646"
+    }
+   },
+   "count": 13001,
+   "tris": 25998,
+   "position": 2359060,
+   "normal": 2515072,
+   "skinIndex": 2671084,
+   "skinWeight": 2775092,
+   "index": 2983108,
+   "hairT": 3295084,
+   "hairAO": 3451096
+  },
+  {
+   "name": "band",
+   "mat": {
+    "color": "#4a5233",
+    "roughness": 0.75,
+    "sheen": 0.3
+   },
+   "count": 3500,
+   "tris": 7000,
+   "position": 3555104,
+   "normal": 3597104,
+   "skinIndex": 3639104,
+   "skinWeight": 3667104,
+   "index": 3723104
+  },
+  {
+   "name": "gear",
+   "mat": {
+    "color": "#B08A3E",
+    "roughness": 0.35,
+    "metalness": 0.75
+   },
+   "count": 1712,
+   "tris": 3420,
+   "position": 3807104,
+   "normal": 3827648,
+   "skinIndex": 3848192,
+   "skinWeight": 3861888,
+   "index": 3889280
+  },
+  {
+   "name": "lens",
+   "mat": {
+    "color": "#cfeaff",
+    "roughness": 0.04,
+    "metalness": 0.1,
+    "clearcoat": 1.0
+   },
+   "count": 598,
+   "tris": 1192,
+   "position": 3930320,
+   "normal": 3937496,
+   "skinIndex": 3944672,
+   "skinWeight": 3949456,
+   "index": 3959024
   }
  ],
  "height": 1.62,

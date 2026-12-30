@@ -281,34 +281,55 @@
    "name": "hair",
    "mat": {
     "color": "#A9A6A0",
-    "roughness": 0.5,
-    "sheen": 0.5,
+    "roughness": 0.7,
+    "sheen": 0.25,
     "sheenColor": "#e8e4dc",
-    "pattern": "hair"
+    "hair": {
+     "spec": 0.7,
+     "coily": false,
+     "fade": [
+      0.0012,
+      0.0055
+     ],
+     "fadeTo": "#c99a78"
+    }
    },
-   "count": 3501,
-   "tris": 6998,
+   "count": 9002,
+   "tris": 18000,
    "position": 2310692,
-   "normal": 2352704,
-   "skinIndex": 2394716,
-   "skinWeight": 2422724,
-   "index": 2478740
+   "normal": 2418716,
+   "skinIndex": 2526740,
+   "skinWeight": 2598756,
+   "index": 2742788,
+   "hairT": 2958788,
+   "hairAO": 3066812
   },
   {
    "name": "stache",
    "mat": {
     "color": "#B5B1AA",
-    "roughness": 0.6,
-    "sheen": 0.5,
-    "pattern": "hair"
+    "roughness": 0.7,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.5,
+     "coily": false,
+     "fade": [
+      0.0,
+      0.0
+     ],
+     "fadeTo": "#8a5a3e"
+    }
    },
-   "count": 780,
-   "tris": 1556,
-   "position": 2562716,
-   "normal": 2572076,
-   "skinIndex": 2581436,
-   "skinWeight": 2587676,
-   "index": 2600156
+   "count": 1086,
+   "tris": 2168,
+   "position": 3138828,
+   "normal": 3151860,
+   "skinIndex": 3164892,
+   "skinWeight": 3173580,
+   "index": 3190956,
+   "hairT": 3216972,
+   "hairAO": 3230004
   },
   {
    "name": "cap",
@@ -319,11 +340,11 @@
    },
    "count": 3501,
    "tris": 6998,
-   "position": 2618828,
-   "normal": 2660840,
-   "skinIndex": 2702852,
-   "skinWeight": 2730860,
-   "index": 2786876
+   "position": 3238692,
+   "normal": 3280704,
+   "skinIndex": 3322716,
+   "skinWeight": 3350724,
+   "index": 3406740
   }
  ],
  "height": 1.76,

@@ -265,38 +265,58 @@
    "index": 1941636
   },
   {
-   "name": "hair",
-   "mat": {
-    "color": "#2A1B14",
-    "roughness": 0.45,
-    "sheen": 0.6,
-    "sheenColor": "#8a5a3a",
-    "pattern": "hair"
-   },
-   "count": 3502,
-   "tris": 7000,
-   "position": 2025612,
-   "normal": 2067636,
-   "skinIndex": 2109660,
-   "skinWeight": 2137676,
-   "index": 2193708
-  },
-  {
    "name": "beard",
    "mat": {
-    "color": "#2f1f17",
-    "roughness": 0.7,
-    "sheen": 0.5,
-    "sheenColor": "#6a4a3a",
-    "pattern": "hair"
+    "color": "#33201a",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.6,
+     "coily": false,
+     "fade": [
+      0.0,
+      0.0
+     ],
+     "fadeTo": "#8a5a3e"
+    }
    },
-   "count": 3502,
-   "tris": 7000,
-   "position": 2277708,
-   "normal": 2319732,
-   "skinIndex": 2361756,
-   "skinWeight": 2389772,
-   "index": 2445804
+   "count": 6001,
+   "tris": 11998,
+   "position": 2025612,
+   "normal": 2097624,
+   "skinIndex": 2169636,
+   "skinWeight": 2217644,
+   "index": 2313660,
+   "hairT": 2457636,
+   "hairAO": 2529648
+  },
+  {
+   "name": "hair",
+   "mat": {
+    "color": "#33201a",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.9,
+     "coily": false,
+     "fade": [
+      0.0012,
+      0.0065
+     ],
+     "fadeTo": "#8f5f40"
+    }
+   },
+   "count": 12002,
+   "tris": 24000,
+   "position": 2577656,
+   "normal": 2721680,
+   "skinIndex": 2865704,
+   "skinWeight": 2961720,
+   "index": 3153752,
+   "hairT": 3441752,
+   "hairAO": 3585776
   },
   {
    "name": "glasses",
@@ -305,13 +325,13 @@
     "roughness": 0.3,
     "metalness": 0.3
    },
-   "count": 2218,
-   "tris": 4440,
-   "position": 2529804,
-   "normal": 2556420,
-   "skinIndex": 2583036,
-   "skinWeight": 2600780,
-   "index": 2636268
+   "count": 3323,
+   "tris": 6654,
+   "position": 3681792,
+   "normal": 3721668,
+   "skinIndex": 3761544,
+   "skinWeight": 3788128,
+   "index": 3841296
   }
  ],
  "height": 1.82,

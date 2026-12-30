@@ -270,18 +270,28 @@
    "name": "hair",
    "mat": {
     "color": "#1E1512",
-    "roughness": 0.75,
-    "sheen": 0.6,
+    "roughness": 0.85,
+    "sheen": 0.5,
     "sheenColor": "#6a4a3a",
-    "pattern": "fur"
+    "hair": {
+     "spec": 0.25,
+     "coily": true,
+     "fade": [
+      0.0012,
+      0.006
+     ],
+     "fadeTo": "#5e3a26"
+    }
    },
-   "count": 3502,
-   "tris": 7000,
+   "count": 10002,
+   "tris": 20000,
    "position": 2299936,
-   "normal": 2341960,
-   "skinIndex": 2383984,
-   "skinWeight": 2412000,
-   "index": 2468032
+   "normal": 2419960,
+   "skinIndex": 2539984,
+   "skinWeight": 2620000,
+   "index": 2780032,
+   "hairT": 3020032,
+   "hairAO": 3140056
   },
   {
    "name": "glasses",
@@ -292,11 +302,11 @@
    },
    "count": 3502,
    "tris": 7000,
-   "position": 2552032,
-   "normal": 2594056,
-   "skinIndex": 2636080,
-   "skinWeight": 2664096,
-   "index": 2720128
+   "position": 3220072,
+   "normal": 3262096,
+   "skinIndex": 3304120,
+   "skinWeight": 3332136,
+   "index": 3388168
   }
  ],
  "height": 1.7,

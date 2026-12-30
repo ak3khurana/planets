@@ -163,6 +163,84 @@ function addTriplanar(mat, tex, scale) {
   mat.color.set('#ffffff');
 }
 
+// Hair (material flag `hair`): strands and clumps that run along the sculpted flow (per-vertex attribute hairT,
+// written by the builder), darker crevices between locks (hairAO), and a two-band highlight across the strands
+// (Kajiya-Kay: a bright narrow band shifted toward the roots and a wider tinted one toward the tips). The
+// highlight rides on every direct light, shadows included, so it sits where the key light really falls.
+function addHair(mat, opt) {
+  const U = { hairSpec: { value: opt.spec ?? 0.9 }, hairFade: { value: new THREE.Vector2(...(opt.fade || [0.0, 0.0035])) },
+    hairFadeTo: { value: new THREE.Color(opt.fadeTo || '#8a5a3e') } };
+  mat.userData.hooks = mat.userData.hooks || [];
+  mat.userData.key = (mat.userData.key || '') + '|hair' + (opt.coily ? 'c' : '');
+  mat.userData.hairU = U;
+  mat.specularIntensity = 0.2;
+  mat.userData.hooks.push((sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>
+        attribute vec3 hairT; attribute vec2 hairAO;
+        varying vec3 vHairTv; varying vec3 vHairTo; varying vec3 vHairPo; varying vec2 vHairAO;`)
+      .replace('#include <skinnormal_vertex>', `#include <skinnormal_vertex>
+        vec3 hT = hairT;
+        #ifdef USE_SKINNING
+          hT = (skinMatrix * vec4(hT, 0.0)).xyz;
+        #endif
+        vHairTv = mat3(modelViewMatrix) * hT; vHairTo = hairT; vHairPo = position; vHairAO = hairAO;`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec3 vHairTv; varying vec3 vHairTo; varying vec3 vHairPo; varying vec2 vHairAO;
+        uniform float hairSpec; uniform vec2 hairFade; uniform vec3 hairFadeTo;
+        vec3 gHT; float gHS; float gHMask;
+        float hHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+        float hNoise(vec3 x) {
+          vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(hHash(i), hHash(i + vec3(1, 0, 0)), f.x), mix(hHash(i + vec3(0, 1, 0)), hHash(i + vec3(1, 1, 0)), f.x), f.y),
+                     mix(mix(hHash(i + vec3(0, 0, 1)), hHash(i + vec3(1, 0, 1)), f.x), mix(hHash(i + vec3(0, 1, 1)), hHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+        }`)
+      .replace('#include <lights_physical_pars_fragment>', `#include <lights_physical_pars_fragment>
+        void RE_Direct_Hair(const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal,
+                            const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material,
+                            inout ReflectedLight reflectedLight) {
+          RE_Direct_Physical(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight);
+          vec3 L = directLight.direction, N = geometryNormal, H = normalize(L + geometryViewDir);
+          float ndl = saturate(dot(N, L));
+          vec3 T1 = normalize(gHT + N * (0.12 + gHS * 0.30));
+          vec3 T2 = normalize(gHT + N * (-0.10 + gHS * 0.45));
+          float c1 = dot(T1, H), c2 = dot(T2, H);
+          float s1 = pow(sqrt(max(0.0, 1.0 - c1 * c1)), 130.0);
+          float s2 = pow(sqrt(max(0.0, 1.0 - c2 * c2)), 34.0);
+          vec3 spec = vec3(1.0, 0.95, 0.88) * s1 * 0.055 + material.diffuseColor * s2 * 0.38;
+          reflectedLight.directSpecular += directLight.color * spec * smoothstep(0.0, 0.3, ndl) * gHMask * hairSpec;
+        }
+        #undef RE_Direct
+        #define RE_Direct RE_Direct_Hair`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        {
+          vec3 To = length(vHairTo) > 1e-4 ? normalize(vHairTo) : vec3(0.0, -1.0, 0.0);
+          vec3 q = vHairPo;
+          float al = dot(q, To);
+          vec3 pp = q - To * al;
+          ${opt.coily ? `
+          float fine = hNoise(q * 520.0), clump = hNoise(q * 150.0 + 3.1);
+          float fw = length(fwidth(q * 520.0));` : `
+          float fine = hNoise(pp * 430.0 + To * al * 16.0);
+          float clump = hNoise(pp * 120.0 + To * al * 4.0 + 3.1);
+          float fw = length(fwidth(pp * 430.0));`}
+          float fineAmt = 1.0 - smoothstep(0.35, 0.9, fw);
+          float st = mix(0.5, fine, fineAmt) * 0.55 + clump * 0.45;
+          diffuseColor.rgb *= mix(${opt.coily ? '0.62, 1.18' : '0.74, 1.14'}, st);
+          float ao = clamp(vHairAO.x, 0.0, 1.0);
+          diffuseColor.rgb *= mix(vec3(0.58, 0.53, 0.50), vec3(1.0), ao);
+          // edges: where the hair thins out over the skin it lets the skin through, unevenly, strand by strand
+          float fd = smoothstep(hairFade.x, hairFade.y, vHairAO.y + (fine - 0.5) * 0.0016 + (clump - 0.5) * 0.0012);
+          diffuseColor.rgb = mix(hairFadeTo * mix(0.78, 0.95, fine), diffuseColor.rgb, fd);
+          gHS = st - 0.5;
+          gHMask = (0.45 + 0.55 * clump) * ao * fd;
+          gHT = length(vHairTv) > 1e-4 ? normalize(vHairTv) : vec3(0.0, -1.0, 0.0);
+        }`);
+  });
+}
+
 // A soft rim of light (for Selah): brighter where the surface turns away from the camera.
 function addGlow(mat, color, strength) {
   mat.userData.hooks = mat.userData.hooks || [];
@@ -244,6 +322,7 @@ function makeMaterial(m) {
   if (m.skin) { mat.emissive = new THREE.Color('#5a1e10'); mat.emissiveIntensity = 0.10; }
   if (m.glow) addGlow(mat, m.glow, 1.0);
   if (m.shift) addShift(mat);
+  if (m.hair) addHair(mat, m.hair);
   finishHooks(mat);
   return mat;
 }
@@ -287,6 +366,10 @@ export class Character {
       geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(bin, g.normal, g.count * 3), 3));
       geo.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(bin, g.skinIndex, g.count * 4), 4));
       geo.setAttribute('skinWeight', new THREE.BufferAttribute(new Float32Array(bin, g.skinWeight, g.count * 4), 4));
+      if (g.hairT !== undefined) {
+        geo.setAttribute('hairT', new THREE.BufferAttribute(new Float32Array(bin, g.hairT, g.count * 3), 3));
+        geo.setAttribute('hairAO', new THREE.BufferAttribute(new Float32Array(bin, g.hairAO, g.count * 2), 2));
+      }
       if (g.uv !== undefined) geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(bin, g.uv, g.count * 2), 2));
       geo.setIndex(new THREE.BufferAttribute(new Uint32Array(bin, g.index, g.tris * 3), 1));
       let mat;
@@ -579,6 +662,7 @@ export class Character {
   // Secondary motion for creatures (only when meta.sway is set, so the family, Truth and Selah are unchanged):
   // tail1..3 and trunk1..3 sway gently on top of the pose. A pure function of t; perform() calls it after the pose.
   secondary(t) {
+    if (this.bones['pig.L']) this.pigtails(t);
     const amp = this.meta.sway;
     if (!amp) return;
     const s = this.name.length * 1.37;
@@ -589,6 +673,22 @@ export class Character {
     for (let i = 1; i <= 3; i++) {
       add('tail' + i, amp * 1.5 * Math.sin(t * 0.9 - i * 0.6 + s), amp * 4.5 * Math.sin(t * 1.25 - i * 0.7 + s));
       add('trunk' + i, amp * 3.5 * Math.sin(t * 0.8 - i * 0.55 + s), amp * 3 * Math.sin(t * 0.6 - i * 0.8 + s));
+    }
+  }
+
+  // Grace's pigtails: they keep hanging when she tilts her head (half the head's tilt is taken back out),
+  // and bounce a little with her breathing and her head's nods. A pure function of t and the current pose.
+  pigtails(t) {
+    this.root.updateMatrixWorld(true);
+    const head = this.bones.head, qh = new THREE.Quaternion(), qr = new THREE.Quaternion();
+    head.getWorldQuaternion(qh); this.root.getWorldQuaternion(qr);
+    const e = new THREE.Euler().setFromQuaternion(qr.clone().invert().multiply(qh), 'YXZ');
+    for (const [n, s] of [['pig.L', 1], ['pig.R', -1]]) {
+      const b = this.bones[n];
+      const keep = new THREE.Euler(-e.x * 0.5, 0, -e.z * 0.55, 'YXZ');       // undo half the nod and tilt
+      const sway = new THREE.Euler((2.2 * Math.sin(t * 2.1 + s) + 6 * e.x) * D2R, 0,
+                                   s * (2.6 * Math.sin(t * 1.7 + 0.8 * s) + 4 * Math.sin(e.y * 2)) * D2R, 'YXZ');
+      b.quaternion.multiply(new THREE.Quaternion().setFromEuler(keep)).multiply(new THREE.Quaternion().setFromEuler(sway));
     }
   }
 

@@ -249,37 +249,6 @@
    "index": 1963432
   },
   {
-   "name": "hair",
-   "mat": {
-    "color": "#2A1B14",
-    "roughness": 0.45,
-    "sheen": 0.6,
-    "sheenColor": "#8a5a3a",
-    "pattern": "hair"
-   },
-   "count": 3501,
-   "tris": 6998,
-   "position": 2047432,
-   "normal": 2089444,
-   "skinIndex": 2131456,
-   "skinWeight": 2159464,
-   "index": 2215480
-  },
-  {
-   "name": "pencil",
-   "mat": {
-    "color": "#F6C531",
-    "roughness": 0.5
-   },
-   "count": 928,
-   "tris": 1852,
-   "position": 2299456,
-   "normal": 2310592,
-   "skinIndex": 2321728,
-   "skinWeight": 2329152,
-   "index": 2344000
-  },
-  {
    "name": "steth",
    "mat": {
     "color": "#56606b",
@@ -288,11 +257,81 @@
    },
    "count": 3502,
    "tris": 7000,
-   "position": 2366224,
-   "normal": 2408248,
-   "skinIndex": 2450272,
-   "skinWeight": 2478288,
-   "index": 2534320
+   "position": 2047432,
+   "normal": 2089456,
+   "skinIndex": 2131480,
+   "skinWeight": 2159496,
+   "index": 2215528
+  },
+  {
+   "name": "hair",
+   "mat": {
+    "color": "#33201a",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.9,
+     "coily": false,
+     "fade": [
+      0.0005,
+      0.0045
+     ],
+     "fadeTo": "#8f5f40"
+    }
+   },
+   "count": 13002,
+   "tris": 26000,
+   "position": 2299528,
+   "normal": 2455552,
+   "skinIndex": 2611576,
+   "skinWeight": 2715592,
+   "index": 2923624,
+   "hairT": 3235624,
+   "hairAO": 3391648
+  },
+  {
+   "name": "pencil",
+   "mat": {
+    "color": "#F6C531",
+    "roughness": 0.5
+   },
+   "count": 904,
+   "tris": 1804,
+   "position": 3495664,
+   "normal": 3506512,
+   "skinIndex": 3517360,
+   "skinWeight": 3524592,
+   "index": 3539056
+  },
+  {
+   "name": "ferrule",
+   "mat": {
+    "color": "#b9b4a6",
+    "roughness": 0.3,
+    "metalness": 0.8
+   },
+   "count": 180,
+   "tris": 356,
+   "position": 3560704,
+   "normal": 3562864,
+   "skinIndex": 3565024,
+   "skinWeight": 3566464,
+   "index": 3569344
+  },
+  {
+   "name": "eraser",
+   "mat": {
+    "color": "#E58E9B",
+    "roughness": 0.8
+   },
+   "count": 170,
+   "tris": 336,
+   "position": 3573616,
+   "normal": 3575656,
+   "skinIndex": 3577696,
+   "skinWeight": 3579056,
+   "index": 3581776
   }
  ],
  "height": 1.68,

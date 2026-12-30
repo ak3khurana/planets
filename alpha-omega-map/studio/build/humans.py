@@ -5,6 +5,7 @@ clothes and hair are set in FAMILY below."""
 import numpy as np
 
 from sdf import Capsule, Character, Ellipsoid, Group, RBox, Sphere, Torus, rot
+import hairstyles as HS
 
 SKIN = "#B47B55"      # warm medium brown (creator decision; change here for every family member)
 SKIN_KID = "#BF8660"
@@ -235,28 +236,6 @@ def build_human(name, P):
 
 
 # ---------------------------------------------------------------- outfits and hair
-def hair_cap(B, P, front=0.80, side=0.42, back=0.30, puff=1.07, lift=0.0, face=1.0, k=0.03, extra=(), cuts=()):
-    """Hair as a shell over the skull. `front` is the hairline height on the forehead, `side` the height
-    the hair comes down to over the ears and `back` the nape height (fractions of head height from the chin)."""
-    hh, hw, hd = P["hh"], P["hw"], P["hd"]
-    cy = B.chin + hh * 0.55
-    cz = P.get("head_z", 0.0)
-    sh = [Ellipsoid((0, cy + hh * (0.02 + lift), cz - hd * 0.02), (hw * 0.5 * puff, hh * 0.47 * puff + hh * lift, hd * 0.5 * puff)).at("head", 0)]
-    sh += list(extra)
-    # the face: everything in front of the ears and below the hairline
-    fy = B.chin + hh * front
-    sh.append(Ellipsoid((0, fy - hh * 0.46, cz + hd * 0.47), (hw * 0.40 * face, hh * 0.50, hd * 0.30)).at(None, k, "sub"))
-    # below the hair: a plane from the side height (at the ears) sloping down to the nape
-    ys, yb = B.chin + hh * side, B.chin + hh * back
-    ang = np.degrees(np.arctan2(ys - yb, hd * 0.6))
-    sh.append(RBox((0, (ys + yb) / 2 - 0.5, cz - hd * 0.05), (1, 0.5, 1), 0.0, rot(-ang, 0, 0)).at(None, k, "sub"))
-    # keep the ears clear
-    for sx in (1, -1):
-        sh.append(Ellipsoid((sx * hw * 0.50, B.chin + hh * 0.42, cz - hd * 0.03), (hh * 0.07, hh * 0.11, hh * 0.09)).at(None, 0.02, "sub"))
-    sh += list(cuts)
-    return sh
-
-
 def waist_keep(B, y, above=True):
     """Keep only the part of a garment above (or below) height y."""
     return RBox((0, y + 1.0 if above else y - 1.0, 0), (1.5, 1.0, 1.5), 0.0).at(None, 0.01, "int")
@@ -284,35 +263,12 @@ def grace_outfit(B, P):
     for s in "LR":
         boots += B.foot(s, inf=0.012) + [B.leg(s, "shin", 0.40, 1.0, 0.013, k=0.03)]
         boots.append(Torus(lerp(B.J("shin." + s), B.J("foot." + s), 0.40), P["lr"][1] + 0.017, 0.009).at("shin." + s))
-    hair = hair_cap(B, P, front=0.70, side=0.36, back=0.30, puff=1.08, extra=[
-        # side-swept bangs
-        Ellipsoid((hw * 0.12, cy + hh * 0.20, hz + hd * 0.34), (hw * 0.34, hh * 0.11, hd * 0.14), rot(-28, 0, -14)).at("head", 0.035),
-        Ellipsoid((-hw * 0.24, cy + hh * 0.17, hz + hd * 0.30), (hw * 0.18, hh * 0.11, hd * 0.14), rot(-28, 0, 22)).at("head", 0.035),
-        # fuller sides over the temples
-        Ellipsoid((hw * 0.45, cy + hh * 0.02, hz - hd * 0.02), (hw * 0.09, hh * 0.22, hd * 0.30)).at("head", 0.04),
-        Ellipsoid((-hw * 0.45, cy + hh * 0.02, hz - hd * 0.02), (hw * 0.09, hh * 0.22, hd * 0.30)).at("head", 0.04),
-        Ellipsoid((0, cy + hh * 0.36, hz - hd * 0.05), (hw * 0.36, hh * 0.14, hd * 0.36)).at("head", 0.05),
-    ])
-    pig = []
-    for s, side in ((1, "L"), (-1, "R")):
-        root = np.array([s * hw * 0.50, cy + hh * 0.05, hz - hd * 0.10])
-        pig += [Sphere(root, hh * 0.075).at("head", 0.02),
-                Capsule(root + [s * 0.035, -0.02, -0.01], root + [s * 0.075, -0.16, -0.035], hh * 0.105, hh * 0.035).at("pig." + side, 0.03),
-                Sphere(root + [s * 0.05, -0.06, -0.02], hh * 0.10).at("pig." + side, 0.03)]
-    ribbons = []
-    for s, side in ((1, "L"), (-1, "R")):
-        c = np.array([s * hw * 0.57, cy + hh * 0.07, hz - hd * 0.10])
-        ribbons += [Ellipsoid(c + [0, 0.026, 0.004], (0.011, 0.028, 0.022), rot(0, s * 20, s * 35)).at("head", 0.004),
-                    Ellipsoid(c + [0, -0.022, 0.004], (0.011, 0.028, 0.022), rot(0, s * 20, s * -35)).at("head", 0.004),
-                    Sphere(c, 0.013).at("head", 0.004)]
     return [
         Group("dress", mat("#7EC8F2", 0.75, sheen=0.5, sheenColor="#ffffff", pattern="stars"), dress, res=0.006),
         Group("trim", mat("#F6C531", 0.6), trim, res=0.005),
         Group("leggings", mat("#3a4f86", 0.8, sheen=0.4), legs, res=0.006),
         Group("boots", mat("#F6C531", 0.25, clearcoat=0.8), boots, res=0.005),
-        Group("hair", mat(HAIR, 0.45, sheen=0.6, sheenColor="#8a5a3a", pattern="hair"), hair + pig, res=0.0045),
-        Group("ribbons", mat("#F6C531", 0.45, sheen=0.6), ribbons, res=0.0035),
-    ]
+    ] + HS.grace_hair(B, P, head_shapes(B, P)[0])
 
 
 def grace_skin_extra(B):
@@ -340,10 +296,6 @@ def blessing_outfit(B, P):
     shoes = []
     for s in "LR":
         shoes += B.foot(s, inf=0.012)
-    hair = hair_cap(B, P, front=0.72, side=0.46, back=0.28, puff=1.07, extra=[
-        Ellipsoid((hw * 0.10, cy + hh * 0.30, hd * 0.22), (hw * 0.44, hh * 0.15, hd * 0.26), rot(-24, 0, -10)).at("head", 0.04),
-        Ellipsoid((-hw * 0.20, cy + hh * 0.36, hd * 0.05), (hw * 0.30, hh * 0.13, hd * 0.30), rot(0, 0, 12)).at("head", 0.04)],
-        cuts=[Capsule((-hw * 0.22, cy + hh * 0.56, hd * 0.4), (-hw * 0.20, cy + hh * 0.50, -hd * 0.3), 0.006).at(None, 0.006, "sub")])
     glasses = []
     for s in (1, -1):
         glasses.append(Torus((s * hw * 0.19, B.chin + hh * 0.46, hd * 0.5 + 0.012), hh * 0.12, 0.0045, rot(90, 0, 0)).at("head"))
@@ -356,11 +308,10 @@ def blessing_outfit(B, P):
         Group("collar", mat("#D9A42B", 0.7, sheen=0.3), collar, res=0.0045),
         Group("pants", mat("#9b8466", 0.85, sheen=0.3), pants, res=0.006),
         Group("shoes", mat("#5a3a26", 0.4, clearcoat=0.4), shoes, res=0.005),
-        Group("hair", mat(HAIR, 0.45, sheen=0.6, sheenColor="#8a5a3a", pattern="hair"), hair, res=0.0045),
         Group("glasses", mat("#3b2a20", 0.3, metalness=0.2), glasses, res=0.0022, only_bone="head"),
         Group("satchel", mat("#8a5a2b", 0.6), satchel, res=0.005),
         Group("pencil", mat("#F6C531", 0.5), pencil, res=0.003, only_bone="head"),
-    ]
+    ] + HS.blessing_hair(B, P, head_shapes(B, P)[0])
 
 
 def eternity_outfit(B, P):
@@ -389,15 +340,6 @@ def eternity_outfit(B, P):
     for s in "LR":
         a = B.J("foot." + s)
         soles.append(RBox((a[0], 0.012, a[2] + P["foot"] * 0.25), (P["lr"][2] * 1.3, 0.012, P["foot"] * 0.62), 0.01).at("foot." + s))
-    hair = hair_cap(B, P, front=0.73, side=0.48, back=0.25, puff=1.07, lift=0.04, extra=[
-        Ellipsoid((hw * sx * 0.20, cy + hh * (0.36 + 0.04 * i), hd * (0.22 - 0.05 * i)), (hw * 0.20, hh * 0.13, hd * 0.18),
-                  rot(-40, 0, sx * 30)).at("head", 0.025) for i, sx in enumerate((1, -1, 0.2))] + [
-        Ellipsoid((hw * sx * 0.24, cy + hh * 0.48, -hd * 0.10), (hw * 0.17, hh * 0.12, hd * 0.2), rot(20, 0, sx * 40)).at("head", 0.025)
-        for sx in (1, -1)] + [Ellipsoid((0, cy + hh * 0.50, -hd * 0.25), (hw * 0.2, hh * 0.12, hd * 0.2), rot(40, 0, 0)).at("head", 0.025)])
-    # the strap shows only across the forehead and disappears into the hair at the temples
-    band = [Torus((0, cy + hh * 0.24, P.get("head_z", 0) - 0.005), hw * 0.50, 0.007, rot(14, 0, 0), ).at("head"),
-            RBox((0, cy + hh * 0.24, hd * 0.75), (hw, hh * 0.3, hd * 0.6), 0.0).at(None, 0.004, "int")]
-    loupe = [Capsule((hw * 0.20, cy + hh * 0.30, hd * 0.47), (hw * 0.20, cy + hh * 0.36, hd * 0.47 + 0.03), 0.021, 0.017).at("head")]
     watch = [Torus(lerp(B.J("forearm.L"), B.J("hand.L"), 0.82), P["ar"][2] + 0.006, 0.008, rot(0, 0, 90 - 42)).at("forearm.L"),
              RBox(lerp(B.J("forearm.L"), B.J("hand.L"), 0.82) + [0, 0, 0.026], (0.016, 0.014, 0.006), 0.004).at("forearm.L")]
     return [
@@ -406,10 +348,8 @@ def eternity_outfit(B, P):
         Group("jeans", mat("#3d4f6e", 0.85, sheen=0.3), jeans, res=0.006),
         Group("shoes", mat("#e8e2d6", 0.6), shoes, res=0.005),
         Group("soles", mat("#c0392b", 0.5), soles, res=0.005),
-        Group("hair", mat(HAIR, 0.45, sheen=0.6, sheenColor="#8a5a3a", pattern="hair"), hair, res=0.0045),
-        Group("gear", mat("#2b2b2b", 0.35, metalness=0.6), band + loupe, res=0.003, only_bone="head"),
         Group("watch", mat("#888c90", 0.3, metalness=0.8), watch, res=0.0035, only_bone="forearm.L"),
-    ]
+    ] + HS.eternity_hair(B, P, head_shapes(B, P)[0])
 
 
 def eternity_skin_extra(B):
@@ -436,8 +376,6 @@ def dad_outfit(B, P):
     shoes = []
     for s in "LR":
         shoes += B.foot(s, inf=0.014)
-    hair = hair_cap(B, P, front=0.76, side=0.50, back=0.30, puff=1.05, extra=[
-        Ellipsoid((hw * 0.05, cy + hh * 0.34, hd * 0.18), (hw * 0.44, hh * 0.15, hd * 0.28), rot(-18, 0, -6)).at("head", 0.04)])
     hs, _, _ = head_shapes(B, P)
     mouth_y = B.chin + hh * P.get("mouth_y", 0.235)
     beard = [Ellipsoid((0, B.chin + hh * 0.20, hd * 0.10), (hw * 0.43, hh * 0.26, hd * 0.42)).at("head", 0),
@@ -448,21 +386,15 @@ def dad_outfit(B, P):
              RBox((0, mouth_y + hh * 0.30, 0), (hw, hh * 0.22, hd), 0.0, rot(-14, 0, 0)).at(None, 0.03, "sub"),
              Ellipsoid((0, mouth_y - hh * 0.005, hd * 0.5), (hw * 0.15, hh * 0.035, hd * 0.2)).at(None, 0.01, "sub"),
              ]
-    glasses = []
-    gy = cy + hh * 0.36
-    for s in (1, -1):
-        glasses.append(Torus((s * hw * 0.17, gy, hd * 0.32), hh * 0.075, 0.004, rot(55, 0, 0)).at("head"))
-    glasses.append(Capsule((-hw * 0.09, gy, hd * 0.34), (hw * 0.09, gy, hd * 0.34), 0.0035).at("head"))
     return [
         Group("shirt", mat("#3E6A9E", 0.85, sheen=0.5, sheenColor="#9fc0ee", pattern="plaid"), shirt + rolls + collar, res=0.0065),
         Group("jeans", mat("#4a4038", 0.85, sheen=0.3), jeans, res=0.0065),
         Group("belt", mat("#3a2618", 0.4), belt, res=0.004),
         Group("tape", mat("#F26A1B", 0.35, clearcoat=0.6), tape, res=0.004),
         Group("shoes", mat("#4a2e1e", 0.4, clearcoat=0.3), shoes, res=0.006),
-        Group("hair", mat(HAIR, 0.45, sheen=0.6, sheenColor="#8a5a3a", pattern="hair"), hair, res=0.0045),
-        Group("beard", mat("#2f1f17", 0.7, sheen=0.5, sheenColor="#6a4a3a", pattern="hair"), beard, res=0.004),
-        Group("glasses", mat("#2b2b2b", 0.3, metalness=0.3), glasses, res=0.0022, only_bone="head"),
-    ]
+        Group("beard", HS.hair_mat(HS.BROWN, spec=0.6, fade=(0.0, 0.0)), [b.fl("vec", (0, -1, 0.35)) if b.mode == "add" else b for b in beard],
+              res=0.0032, budget=12000, hair=True),
+    ] + HS.dad_hair(B, P, hs)
 
 
 def dad_skin_extra(B):
@@ -486,11 +418,6 @@ def mom_outfit(B, P):
     shoes = []
     for s in "LR":
         shoes += B.foot(s, inf=0.010)
-    hair = hair_cap(B, P, front=0.72, side=0.38, back=0.26, puff=1.07, extra=[
-        Ellipsoid((hw * 0.14, cy + hh * 0.28, hd * 0.26), (hw * 0.42, hh * 0.15, hd * 0.22), rot(-22, 0, -16)).at("head", 0.04),
-        Ellipsoid((-hw * 0.40, cy + hh * 0.08, hd * 0.12), (hw * 0.12, hh * 0.26, hd * 0.2), rot(-10, 0, 8)).at("head", 0.04),
-        Sphere((0, cy + hh * 0.38, -hd * 0.40), hh * 0.19).at("head", 0.04)])
-    pencil = [Capsule((-0.06, cy + hh * 0.50, -hd * 0.40), (0.07, cy + hh * 0.30, -hd * 0.42), 0.006).at("head")]
     steth = [Torus((0, B.shoulder_y - 0.04, 0.02), 0.085, 0.006, rot(-70, 0, 0)).at("chest"),
              Sphere((0.05, B.shoulder_y - 0.20, P["depth"] + 0.02), 0.018).at("chest")]
     return [
@@ -498,10 +425,8 @@ def mom_outfit(B, P):
         Group("cardigan", mat("#E58E9B", 0.9, sheen=0.7, sheenColor="#ffd6dd"), cardigan, res=0.0065),
         Group("pants", mat("#34405a", 0.85, sheen=0.3), pants, res=0.0065),
         Group("shoes", mat("#e8e2d6", 0.6), shoes, res=0.006),
-        Group("hair", mat(HAIR, 0.45, sheen=0.6, sheenColor="#8a5a3a", pattern="hair"), hair, res=0.0045),
-        Group("pencil", mat("#F6C531", 0.5), pencil, res=0.003, only_bone="head"),
         Group("steth", mat("#56606b", 0.3, metalness=0.6), steth, res=0.003, only_bone="chest"),
-    ]
+    ] + HS.mom_hair(B, P, head_shapes(B, P)[0])
 
 
 # ---------------------------------------------------------------- S01E02: the science fair
@@ -532,7 +457,6 @@ def baxter_outfit(B, P):
     shoes = []
     for s in "LR":
         shoes += B.foot(s, inf=0.018)
-    hair = hair_cap(B, P, front=0.70, side=0.46, back=0.30, puff=1.03)
     mouth_y = B.chin + hh * P.get("mouth_y", 0.235)
     stache = [Capsule((-hw * 0.15, mouth_y + hh * 0.04, hd * 0.44), (hw * 0.15, mouth_y + hh * 0.04, hd * 0.44), hh * 0.034).at("head", 0.02)]
     cap = [Ellipsoid((0, cy + hh * 0.06, -hd * 0.02), (hw * 0.545, hh * 0.52, hd * 0.545)).at("head", 0),
@@ -545,8 +469,9 @@ def baxter_outfit(B, P):
         Group("belt", mat("#2a2018", 0.4), belt, res=0.004),
         Group("keys", mat("#B9B4A6", 0.3, metalness=0.8), keys, res=0.0025, only_bone="hips"),
         Group("shoes", mat("#5A3B24", 0.5, clearcoat=0.2), shoes, res=0.006),
-        Group("hair", mat("#A9A6A0", 0.5, sheen=0.5, sheenColor="#e8e4dc", pattern="hair"), hair, res=0.0045),
-        Group("stache", mat("#B5B1AA", 0.6, sheen=0.5, pattern="hair"), stache, res=0.003, only_bone="head"),
+        HS.baxter_hair(B, P, head_shapes(B, P)[0]),
+        Group("stache", HS.hair_mat("#B5B1AA", rough=0.7, spec=0.5, fade=(0.0, 0.0)), [x.fl("vec", (0, -0.6, 0.2)) for x in stache],
+              res=0.0025, only_bone="head", hair=True),
         Group("cap", mat("#22364F", 0.7, sheen=0.3), cap, res=0.0045, only_bone="head"),
     ]
 
@@ -577,8 +502,6 @@ def osei_outfit(B, P):
     shoes = []
     for s in "LR":
         shoes += B.foot(s, inf=0.010)
-    hair = hair_cap(B, P, front=0.76, side=0.46, back=0.30, puff=1.18, k=0.05, extra=[
-        Sphere((0, cy + hh * 0.26, -hd * 0.10), hh * 0.50).at("head", 0.06)])
     glasses = []
     gy = B.chin + hh * 0.46
     for s in (1, -1):
@@ -591,7 +514,7 @@ def osei_outfit(B, P):
         Group("scarf", mat("#C8327A", 0.85, sheen=0.6, sheenColor="#ff9ac8", pattern="stripes"), scarf, res=0.004, only_bone="chest"),
         Group("pants", mat("#34363c", 0.85, sheen=0.3), pants, res=0.0065),
         Group("shoes", mat("#1d1b1a", 0.35, clearcoat=0.5), shoes, res=0.006),
-        Group("hair", mat("#1E1512", 0.75, sheen=0.6, sheenColor="#6a4a3a", pattern="fur"), hair, res=0.0045),
+        HS.osei_hair(B, P, head_shapes(B, P)[0]),
         Group("glasses", mat("#C9A04A", 0.25, metalness=0.7), glasses, res=0.0022, only_bone="head"),
     ]
 
@@ -613,17 +536,11 @@ def kid_outfit(colors, hair_kind):
         shoes = []
         for s in "LR":
             shoes += B.foot(s, inf=0.014)
-        if hair_kind == "puffs":
-            hair = hair_cap(B, P, front=0.76, side=0.44, back=0.30, puff=1.08, extra=[
-                Sphere((s * hw * 0.42, cy + hh * 0.36, -hd * 0.05), hh * 0.17).at("head", 0.03) for s in (1, -1)])
-        else:
-            hair = hair_cap(B, P, front=0.72, side=0.48, back=0.32, puff=1.05)
         return [
             Group("tee", mat(colors[0], 0.85, sheen=0.4), tee, res=0.0055),
             Group("legs", mat(colors[1], 0.85, sheen=0.3), legs, res=0.0055),
             Group("shoes", mat(colors[2], 0.5, clearcoat=0.3), shoes, res=0.005),
-            Group("hair", mat(colors[3], 0.5, sheen=0.6, sheenColor="#8a5a3a", pattern="hair"), hair, res=0.004),
-        ]
+        ] + HS.kid_hair(B, P, head_shapes(B, P)[0], hair_kind, colors[3])
     return outfit
 
 
@@ -643,8 +560,7 @@ FAMILY = {
                   neck=0.03, neck_r=0.034, kid=1.0, belly=0.01, skin=SKIN_KID, eye_r=0.108, eye_y=0.45, eye_x=0.20,
                   nose=0.040, mouth_y=0.235, mouth_w=0.25, lashes=True, blush=0.55, iris="#5a3418",
                   outfit=grace_outfit, skin_extra=grace_skin_extra,
-                  extra_bones=lambda B, P: [("pig." + n, "head", (s * P["hw"] * 0.5, B.chin + P["hh"] * 0.60, -0.02))
-                                            for s, n in ((1, "L"), (-1, "R"))]),
+                  extra_bones=lambda B, P: [("pig." + n, "head", HS.grace_tie(B, P, s)) for s, n in ((1, "L"), (-1, "R"))]),
     "blessing": dict(H=1.30, hh=0.285, hw=0.27, hd=0.26, L=0.50, sw=0.14, hpw=0.125, hx=0.065, depth=0.095,
                      ua=0.20, fa=0.17, hand=0.085, ar=(0.040, 0.034, 0.029), lr=(0.058, 0.045, 0.038), foot=0.16,
                      neck=0.035, neck_r=0.040, kid=0.8, belly=0.02, skin=SKIN_KID, eye_r=0.088, eye_y=0.45,

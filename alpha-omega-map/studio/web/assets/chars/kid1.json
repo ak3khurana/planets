@@ -237,18 +237,42 @@
    "name": "hair",
    "mat": {
     "color": "#7a4626",
-    "roughness": 0.5,
-    "sheen": 0.6,
+    "roughness": 0.8,
+    "sheen": 0.45,
     "sheenColor": "#8a5a3a",
-    "pattern": "hair"
+    "hair": {
+     "spec": 0.3,
+     "coily": true,
+     "fade": [
+      0.0008,
+      0.005
+     ],
+     "fadeTo": "#c99a78"
+    }
    },
-   "count": 3502,
-   "tris": 7000,
+   "count": 11001,
+   "tris": 21998,
    "position": 1765620,
-   "normal": 1807644,
-   "skinIndex": 1849668,
-   "skinWeight": 1877684,
-   "index": 1933716
+   "normal": 1897632,
+   "skinIndex": 2029644,
+   "skinWeight": 2117652,
+   "index": 2293668,
+   "hairT": 2557644,
+   "hairAO": 2689656
+  },
+  {
+   "name": "ties",
+   "mat": {
+    "color": "#F2C230",
+    "roughness": 0.5
+   },
+   "count": 2092,
+   "tris": 4184,
+   "position": 2777664,
+   "normal": 2802768,
+   "skinIndex": 2827872,
+   "skinWeight": 2844608,
+   "index": 2878080
   }
  ],
  "height": 1.1,

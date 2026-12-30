@@ -37,14 +37,46 @@ class Shape:
     bone = None
     k = 0.0
     mode = "add"
+    flow = None     # hair: which way the strands run here (see Group.flows)
 
     def at(self, bone, k=0.0, mode="add"):
         self.bone, self.k, self.mode = bone, k, mode
         return self
 
+    def fl(self, kind, *args):
+        """Strand direction for hair shading: ("axis",) along a capsule, ("pole", P) away from a point,
+        ("swirl", c, axis) around an axis (buns), ("vec", v) one direction, ("fn", f) any function of the points."""
+        self.flow = (kind,) + args
+        return self
+
+    def flow_at(self, p):
+        kind, *a = self.flow
+        if kind == "axis":
+            return np.broadcast_to(self.b - self.a, p.shape)
+        if kind == "pole":
+            return p - _v(a[0])
+        if kind == "swirl":
+            return np.cross(_v(a[1]), p - _v(a[0]))
+        if kind == "vec":
+            return np.broadcast_to(_v(a[0]), p.shape)
+        return a[0](p)
+
     def local(self, p):
         q = p - self.c
         return q @ self.R if self.R is not None else q
+
+
+class Field(Shape):
+    """Any distance-like function of the points, inside a bounding box (hair shells, hairline cuts)."""
+
+    def __init__(self, fn, lo, hi):
+        self.fn, self.lo, self.hi, self.R = fn, _v(lo), _v(hi), None
+
+    def d(self, p):
+        return self.fn(p)
+
+    def box(self):
+        return self.lo, self.hi
 
 
 class Sphere(Shape):
@@ -150,8 +182,11 @@ def smax(a, b, k):
 class Group:
     """One material region of a character, made of shapes blended together."""
 
-    def __init__(self, name, mat, shapes, res=0.006, weights_sigma=0.025, decal=None, only_bone=None, budget=None):
+    def __init__(self, name, mat, shapes, res=0.006, weights_sigma=0.025, decal=None, only_bone=None, budget=None, hair=False,
+                 skin=None):
         self.name, self.mat, self.shapes, self.res = name, mat, shapes, res
+        self.skin = skin            # hair: the skin group, to measure how thin the hair is at its edges (fades)
+        self.hair = hair            # save strand directions and crevice shading for the hair shader
         # most triangles to keep after simplifying (the face keeps more for smooth close-ups)
         self.budget = budget or (22000 if decal else 7000)
         self.sigma = weights_sigma
@@ -226,6 +261,42 @@ class Group:
             faces = faces[:, ::-1].copy()
         return verts.astype(np.float32), nrm.astype(np.float32), faces.astype(np.uint32)
 
+    def flows(self, verts, nrm, sigma=0.006):
+        """Per-vertex strand direction (blended from the nearby shapes' flows, laid flat on the surface)
+        and crevice shading (1 in the open, toward 0 deep between locks)."""
+        p = verts.astype(np.float64)
+        n = nrm.astype(np.float64)
+        src = [s for s in self.shapes if s.mode == "add" and s.flow is not None]
+        if not src:
+            src = []
+        D = np.stack([np.abs(s.d(p)) for s in src], axis=1) if src else None
+        acc = np.zeros_like(p)
+        if src:
+            W = np.exp(-(D - D.min(axis=1, keepdims=True)) / sigma)
+            for i, s in enumerate(src):
+                f = np.array(s.flow_at(p), dtype=np.float64)
+                f = f / np.maximum(np.linalg.norm(f, axis=1, keepdims=True), 1e-9)
+                acc += f * W[:, i:i + 1]
+        # flat on the surface; where the flows cancel or run along the normal, fall back to "down"
+        acc -= n * np.einsum("ij,ij->i", acc, n)[:, None]
+        bad = np.linalg.norm(acc, axis=1) < 1e-3
+        if bad.any():
+            dn = np.array([0.0, -1.0, 0.0])
+            alt = dn - n[bad] * (n[bad] @ dn)[:, None]
+            alt[np.linalg.norm(alt, axis=1) < 1e-6] = [0, 0, 1]
+            acc[bad] = alt
+        acc /= np.maximum(np.linalg.norm(acc, axis=1, keepdims=True), 1e-9)
+        ao = np.ones(len(p))
+        for e in (0.003, 0.007, 0.012):
+            ao *= np.clip(self.sdf(p + n * e) / e, 0.0, 1.0) ** 0.5
+        # how far the hair stands off the skin, on the base shell only (locks and bangs never fade)
+        depth = np.ones(len(p))
+        if self.skin is not None and src:
+            near = np.argmin(D, axis=1)
+            shell = np.array([type(s).__name__ == "Field" for s in src])[near]
+            depth[shell] = self.skin.sdf(p[shell])
+        return acc.astype(np.float32), ao.astype(np.float32), depth.astype(np.float32)
+
     def weights(self, verts, bone_index):
         if self.only_bone:
             idx = np.zeros((len(verts), 4), np.uint16)
@@ -293,6 +364,10 @@ class Character:
             entry = {"name": g.name, "mat": g.mat, "count": int(len(v)), "tris": int(len(f)),
                      "position": put(v), "normal": put(n), "skinIndex": put(bi), "skinWeight": put(bw),
                      "index": put(f.ravel())}
+            if g.hair:
+                ht, hao, hd = g.flows(v, n)
+                entry["hairT"] = put(ht)
+                entry["hairAO"] = put(np.stack([hao, hd], axis=1).astype(np.float32))
             meta_groups.append(entry)
             if g.decal:
                 dv, dn, duv, df = _decal(v, n, f, g.decal)

@@ -250,13 +250,11 @@
    "index": 1980312
   },
   {
-   "name": "hair",
+   "name": "glasses",
    "mat": {
-    "color": "#2A1B14",
-    "roughness": 0.45,
-    "sheen": 0.6,
-    "sheenColor": "#8a5a3a",
-    "pattern": "hair"
+    "color": "#3b2a20",
+    "roughness": 0.3,
+    "metalness": 0.2
    },
    "count": 3502,
    "tris": 7000,
@@ -267,21 +265,6 @@
    "index": 2232408
   },
   {
-   "name": "glasses",
-   "mat": {
-    "color": "#3b2a20",
-    "roughness": 0.3,
-    "metalness": 0.2
-   },
-   "count": 3502,
-   "tris": 7000,
-   "position": 2316408,
-   "normal": 2358432,
-   "skinIndex": 2400456,
-   "skinWeight": 2428472,
-   "index": 2484504
-  },
-  {
    "name": "satchel",
    "mat": {
     "color": "#8a5a2b",
@@ -289,11 +272,11 @@
    },
    "count": 2044,
    "tris": 4084,
-   "position": 2568504,
-   "normal": 2593032,
-   "skinIndex": 2617560,
-   "skinWeight": 2633912,
-   "index": 2666616
+   "position": 2316408,
+   "normal": 2340936,
+   "skinIndex": 2365464,
+   "skinWeight": 2381816,
+   "index": 2414520
   },
   {
    "name": "pencil",
@@ -303,11 +286,38 @@
    },
    "count": 582,
    "tris": 1160,
-   "position": 2715624,
-   "normal": 2722608,
-   "skinIndex": 2729592,
-   "skinWeight": 2734248,
-   "index": 2743560
+   "position": 2463528,
+   "normal": 2470512,
+   "skinIndex": 2477496,
+   "skinWeight": 2482152,
+   "index": 2491464
+  },
+  {
+   "name": "hair",
+   "mat": {
+    "color": "#3a2419",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.9,
+     "coily": false,
+     "fade": [
+      0.0015,
+      0.0075
+     ],
+     "fadeTo": "#9a6646"
+    }
+   },
+   "count": 12002,
+   "tris": 24000,
+   "position": 2505384,
+   "normal": 2649408,
+   "skinIndex": 2793432,
+   "skinWeight": 2889448,
+   "index": 3081480,
+   "hairT": 3369480,
+   "hairAO": 3513504
   }
  ],
  "height": 1.3,

@@ -158,18 +158,18 @@
    "name": "pig.L",
    "parent": "head",
    "pos": [
-    0.1325,
-    0.9060000000000001,
-    -0.02
+    0.1298320990500773,
+    0.9512020469144346,
+    -0.032618077158243025
    ]
   },
   {
    "name": "pig.R",
    "parent": "head",
    "pos": [
-    -0.1325,
-    0.9060000000000001,
-    -0.02
+    -0.1298320990500773,
+    0.9512020469144346,
+    -0.032618077158243025
    ]
   }
  ],
@@ -270,19 +270,29 @@
   {
    "name": "hair",
    "mat": {
-    "color": "#2A1B14",
-    "roughness": 0.45,
-    "sheen": 0.6,
+    "color": "#3a2419",
+    "roughness": 0.66,
+    "sheen": 0.12,
     "sheenColor": "#8a5a3a",
-    "pattern": "hair"
+    "hair": {
+     "spec": 0.9,
+     "coily": false,
+     "fade": [
+      0.0005,
+      0.0045
+     ],
+     "fadeTo": "#9a6646"
+    }
    },
-   "count": 3502,
-   "tris": 7000,
+   "count": 13001,
+   "tris": 25998,
    "position": 2011160,
-   "normal": 2053184,
-   "skinIndex": 2095208,
-   "skinWeight": 2123224,
-   "index": 2179256
+   "normal": 2167172,
+   "skinIndex": 2323184,
+   "skinWeight": 2427192,
+   "index": 2635208,
+   "hairT": 2947184,
+   "hairAO": 3103196
   },
   {
    "name": "ribbons",
@@ -291,13 +301,13 @@
     "roughness": 0.45,
     "sheen": 0.6
    },
-   "count": 2556,
-   "tris": 5104,
-   "position": 2263256,
-   "normal": 2293928,
-   "skinIndex": 2324600,
-   "skinWeight": 2345048,
-   "index": 2385944
+   "count": 1816,
+   "tris": 3632,
+   "position": 3207204,
+   "normal": 3228996,
+   "skinIndex": 3250788,
+   "skinWeight": 3265316,
+   "index": 3294372
   }
  ],
  "height": 1.02,
