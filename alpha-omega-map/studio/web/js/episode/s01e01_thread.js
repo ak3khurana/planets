@@ -13,7 +13,7 @@ export const cast = ['dad', 'mom', 'eternity', 'blessing', 'grace', 'truth', 'se
 
 const D2R = Math.PI / 180;
 const W = (at, p, pole = [0.4, -1, -0.3], h = [0, -70, 0]) => ({ at, p, pole, h });
-const O = new THREE.Vector3(60, 0, 0);   // the parchment world, far outside the house
+export const O = new THREE.Vector3(60, 0, 0);   // the parchment world, far outside the house
 
 function parchment(w, h) {
   return canvasTex(2048, Math.round(2048 * h / w), (g, W, H) => {
@@ -51,7 +51,7 @@ const ICONS = [
     g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? 9 : 26; g.lineTo(Math.cos(a) * q, -52 + Math.sin(a) * q); } g.fill(); }],
 ];
 
-function buildWorld(root) {
+export function buildWorld(root) {
   const world = new THREE.Group(); world.position.copy(O); root.add(world);
   const sky = new THREE.Mesh(new THREE.SphereGeometry(34, 48, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,

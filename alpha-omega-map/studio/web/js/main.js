@@ -15,6 +15,7 @@ import { buildGym, GYM } from './sets/gym.js';
 import { buildWaters } from './sets/waters.js';
 import { buildIce } from './sets/ice.js';
 import { buildLab2 } from './sets/lab2.js';
+import { buildRoof } from './sets/roof.js';
 
 const SETS = {
   livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
@@ -31,6 +32,7 @@ const SETS = {
   garden: async (stage) => ({ set: await buildGarden(stage), bounds: null }),
   gym: async (stage) => ({ set: await buildGym(stage), bounds: GYM }),
   gymEmpty: async (stage) => ({ set: await buildGym(stage, { crowd: false }), bounds: GYM }),
+  roof: async (stage) => ({ set: await buildRoof(stage), bounds: null }),
 };
 
 const params = new URLSearchParams(location.search);

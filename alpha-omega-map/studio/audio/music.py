@@ -578,6 +578,54 @@ def memory():
                  (BRASS, 6, [(end, 3, n, 110) for n in (p("G3"), p("B3"), p("D4"), p("G4"))], {"vol": 100})], end + 4
 
 
+
+MEMORY2_MID = os.path.join(HERE, "..", "..", "production", "series", "music", "memory_verse_psalm_19_1.midi")
+
+
+def memory2():
+    # Memory Verse Song "The Heavens Declare" (Psalm 19:1), D major, 112 bpm, in the style of "In the Beginning": the
+    # lead-sheet melody sung by the kids' "ooh" choir doubled by flute, guitar strums, pizzicato bass, the stompy groove,
+    # and the actions built in: a splash for the WHOOSH, claps and glockenspiel dings on "point! point!", a glittering run
+    # up for "spread it wide", marimba raindrops for "pitter-patter", a stomp for "one!", and the cheer.
+    bpm, I = 112, MEMORY_INTRO
+    mel = [(b + I, d, n) for b, d, n in _midi_notes(MEMORY2_MID, 1)]
+    ch = [(b + I, d, n) for b, d, n in _midi_notes(MEMORY2_MID, 2)]
+    bs = [(b + I, d, n) for b, d, n in _midi_notes(MEMORY2_MID, 3)]
+    end = max(b + d for b, d, n in mel)
+    voice = [(b, d * 0.95, n + 12, 100) for b, d, n in mel]
+    flute = [(b, d * 0.9, n + 12, 78) for b, d, n in mel]
+    gl = [(b, 0.4, n + 24, 46) for b, d, n in mel if b >= I + 32]
+    gtr = []
+    for b, d, n in ch:
+        for k in range(int(max(1, round(d)))):
+            gtr.append((b + k, 0.45, n, 74)); gtr.append((b + k + 0.5, 0.3, n, 56))
+    st = [(b, d, n - 12, 60) for b, d, n in ch]
+    bass = [(b, min(d, 0.9), n, 96) for b, d, n in bs]
+    dr = []
+    for b in range(0, int(end) + 2):
+        dr.append((b, 0.2, 36, 92 if b % 2 == 0 else 0))
+        if b % 2 == 1: dr.append((b, 0.2, 54, 70))
+        dr += [(b, 0.1, 82, 46), (b + 0.5, 0.1, 82, 34)]
+    dr = [x for x in dr if x[3] > 0]
+    dr += [(I + 2.5, 1.4, 55, 84), (I + 2.5, 0.3, 36, 110)]                                    # WHOOSH
+    for c in (I + 10.5, I + 11.5):                                                              # point! point!
+        dr += [(c, 0.2, 39, 120), (c, 0.2, 39, 100)]
+    gl += [(I + 10.5, 0.6, p("A6"), 96), (I + 11.5, 0.8, p("D7"), 100)]
+    gl += [(I + 15.5 + k * 0.25, 0.3, n, 70 + k * 4) for k, n in enumerate(                     # spread it wide
+        [p(x) for x in ("D5", "E5", "F#5", "A5", "B5", "D6", "E6", "F#6")])]
+    dr += [(I + 17.5, 1.5, 49, 70)]
+    mar = [(I + 22.5 + k * 0.25, 0.2, n, 92 - k * 3) for k, n in enumerate(                     # pitter-patter
+        [p(x) for x in ("A6", "F#6", "D6", "A6", "E6", "B5", "F#6", "D6")])]
+    for c in (I + 27.5,):                                                                       # stomp!
+        dr += [(c, 0.3, 36, 127), (c, 0.3, 41, 120), (c, 0.3, 43, 110)]
+    dr += [(I + 28.5, 2, 57, 96)]                                                               # cheer
+    dr += [(end, 3, 49, 118), (end, 0.4, 36, 127)]
+    fin = [(end, 3, n, 100) for n in (p("D3"), p("A3"), p("D4"), p("F#4"), p("A4"), p("D5"))]
+    return bpm, [(53, 0, voice, {"vol": 112, "rev": 80}), (FLUTE, 1, flute, {"vol": 70, "rev": 70}), (25, 2, gtr, {"vol": 90}),
+                 (STRINGS, 3, st + fin, {"vol": 80}), (PIZZ, 4, bass, {"vol": 110}), (0, 9, dr, {"vol": 105}), (GLOCK, 5, gl, {"vol": 74, "rev": 60}),
+                 (MARIMBA, 7, mar, {"vol": 100, "rev": 40}),
+                 (BRASS, 6, [(end, 3, n, 110) for n in (p("D3"), p("F#3"), p("A3"), p("D4"))], {"vol": 100})], end + 4
+
 def trunk():
     # Eb's delighted elephant trumpet: a brassy rising blast
     bpm = 120
@@ -722,7 +770,7 @@ CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonde
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
         "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
         "lab": lab, "quiz": quiz, "think": think, "home": home, "gospel": gospel,
-        "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "trunk": trunk, "sign": sign,
+        "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "memory2": memory2, "trunk": trunk, "sign": sign,
         "slowmo": slowmo, "leak": leak, "cloud": cloud, "expanse": expanse, "evening": evening, "ice": ice}
 
 if __name__ == "__main__":
