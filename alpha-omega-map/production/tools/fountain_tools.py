@@ -31,6 +31,17 @@ GROUPS = {"ALL", "KIDS", "ALL THREE", "DAD AND MOM", "EVERYONE"}
 # ============================================================ parsing
 
 
+def ep_label(title, upper=False):
+    """'S1E2 "The Waters Above"' from the title page (Season n, Episode n and the quoted name)."""
+    import re as _re
+    lines = title.get("Title", [])
+    m = next((_re.search(r"Season (\d+), Episode (\d+)", l) for l in lines if "Episode" in l), None)
+    code = f"S{m.group(1)}E{m.group(2)}" if m else "S?E?"
+    name = next((l.strip('"“”') for l in lines if l.startswith('"')), "")
+    name = name.upper() if upper else name.title()
+    return f'{code} "{name}"'
+
+
 def parse(path):
     raw = open(path, encoding="utf-8").read().replace("\r\n", "\n")
     lines = raw.split("\n")
@@ -184,7 +195,7 @@ class Doc:
 
 def to_pdf(title, els, path):
     head = " ".join(title.get("Title", [""])) + " · " + " ".join(title.get("Title", ["", ""])[1:2])
-    d = Doc(path, "THE ALPHA & OMEGA MAP · S1E1 \"LET THERE BE LIGHT\" · " + " ".join(title.get("Draft date", [])))
+    d = Doc(path, "THE ALPHA & OMEGA MAP · " + ep_label(title, True) + " · " + " ".join(title.get("Draft date", [])))
     # ---- title page
     d.new_page(numbered=False)
     c = d.c
@@ -381,7 +392,7 @@ def write_recording(title, els, base):
         key = "GROUP" if r["who"] in GROUPS else r["who"]
         by.setdefault(key, []).append(r)
     order = sorted(by, key=lambda k: (k == "GROUP", -len(by[k])))
-    md = ["# THE ALPHA & OMEGA MAP · S1E1 \"Let There Be Light\": Recording Script", "",
+    md = ["# THE ALPHA & OMEGA MAP · " + ep_label(title) + ": Recording Script", "",
           "Every spoken line is numbered once, in story order, and listed here under its actor. Read the **cue** "
           "(the line just before) to know what you are answering. **Directions** are starting points: the director "
           "may ask for other reads. Record 3 takes of every line. At the end of each actor's session, also record "
@@ -415,7 +426,7 @@ def write_recording(title, els, base):
 
 def write_stats(title, els, rows, by, base, pages):
     total = 0.0
-    md = ["# S1E1 \"Let There Be Light\": Script Statistics", "",
+    md = ["# " + ep_label(title) + ": Script Statistics", "",
           f"Script length: **{pages} pages** (industry format).", "",
           "Running time is measured line by line in the matching `_Timing.md` file.", ""]
     md += ["", "## Lines and words per character", "", "| Character | Lines | Words |", "|---|---|---|"]
