@@ -17,7 +17,7 @@ THUMB_SETTING: fair
 @sfx snore
 NARRATOR (slow): This is Ruby. And sleepy Grandpa Bo is guarding the answers to the Great Riddle Race.
 @sfx wind
-@sfx slide
+@sfx slide quiet
 @prop scroll 0.46
 NARRATOR: Uh-oh. The wind just rolled the answer scroll... right to Ruby's feet.
 RUBY (surprised, exclaim): Whoa.
@@ -99,7 +99,7 @@ CODY (excited, bounce): Gigi! Running laps helps me think! Go, go, GO!
 @exit gigi to=right
 @sfx wind
 @unprop scroll
-@sfx slide
+@sfx slide quiet
 @prop scroll 0.44
 NARRATOR: Then the wind rolled the answer scroll... right to Ruby's feet.
 @music mystery

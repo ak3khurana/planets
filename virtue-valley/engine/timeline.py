@@ -54,6 +54,7 @@ class SegPlan:
     lines: list = field(default_factory=list)
     events: list = field(default_factory=list)     # (t, Directive or tuple)
     sfx: list = field(default_factory=list)        # (t, name)
+    ono_quiet: list = field(default_factory=list)  # times of sfx marked 'quiet' (no comic word)
     music: list = field(default_factory=list)      # (t, cue)
     chapter: tuple = None
     card: dict = field(default_factory=dict)
@@ -340,6 +341,8 @@ def compile_episode(ep, onstage_lookup=None):
                         t += float(it.args[0])
                     elif it.name == "sfx":
                         plan.sfx.append((t, it.args[0]))
+                        if "quiet" in it.args[1:]:
+                            plan.ono_quiet.append(t)
                         t += DIR_COST["sfx"]
                     elif it.name == "music":
                         plan.music.append((t, it.args[0]))
@@ -479,6 +482,8 @@ def compile_episode(ep, onstage_lookup=None):
                         t += float(it.args[0])
                     elif nm == "sfx":
                         plan.sfx.append((t, it.args[0]))
+                        if "quiet" in it.args[1:]:
+                            plan.ono_quiet.append(t)
                         t += 0.08
                     elif nm == "music":
                         plan.music.append((t, it.args[0]))
@@ -538,6 +543,8 @@ def compile_episode(ep, onstage_lookup=None):
                         t += float(it.args[0])
                     elif it.name == "sfx":
                         plan.sfx.append((t, it.args[0]))
+                        if "quiet" in it.args[1:]:
+                            plan.ono_quiet.append(t)
                 else:
                     if last_spk is not None:
                         t += GAP_CHANGE
@@ -566,6 +573,8 @@ def compile_episode(ep, onstage_lookup=None):
                         t += float(it.args[0])
                     elif it.name == "sfx":
                         plan.sfx.append((t, it.args[0]))
+                        if "quiet" in it.args[1:]:
+                            plan.ono_quiet.append(t)
                     continue
                 if last_spk is not None:
                     t += 0.5

@@ -508,6 +508,7 @@ class Renderer:
         self.header = plan.ep.header
         self.vignette = self._vignette()
         self.ono_font = font("title", 74)
+        self.ono_spots = {}
         self.card_bg_cache = {}
         # guilt-stone size carried across segments
         self.stone_start = {}
@@ -847,6 +848,34 @@ class Renderer:
             return ("close" if h < 0.45 else ("medium" if h < 0.95 else "wide")), [le.actors[0]]
         return ("medium" if h < 0.62 else ("close" if h < 0.83 else "wide")), [le.actors[0]]
 
+    def ono_spot(self, st, cam, px0, py0, counter_up):
+        """Where a comic sound word goes: close to its preferred spot, but never over a face."""
+        faces = []
+        for a in st.actors.values():
+            if not a.visible or a.id == "applewood":
+                continue
+            sx = 960 + (a.x - cam.cx) * cam.z
+            hw = self.half_w(a) * cam.z
+            top = 540 + (GROUND_Y + a.yo - a.ch.height - 10 - cam.cy) * cam.z
+            faces.append((sx - hw, sx + hw, top, top + 0.62 * a.ch.height * cam.z))
+
+        def cover(px, py):
+            x0, x1, y0, y1 = px - 160, px + 160, py - 125, py + 125
+            return sum(max(0.0, min(x1, b1) - max(x0, b0)) * max(0.0, min(y1, d1) - max(y0, d0))
+                       for b0, b1, d0, d1 in faces)
+
+        best = None
+        for px in [px0] + list(range(330, 1600, 30)):
+            if counter_up and 420 < px < 1500:
+                continue
+            for py in (py0, 215.0, 260.0):
+                if counter_up:
+                    py = max(py, 330.0)
+                score = cover(px, py) / 4000.0 + abs(px - px0) / 300.0 + abs(py - py0) / 300.0
+                if best is None or score < best[0]:
+                    best = (score, px, py)
+        return float(best[1]), float(best[2])
+
     @staticmethod
     def half_w(a):
         # measured drawn half-extent (ears, horns, raised arms), plus a little air
@@ -1113,10 +1142,16 @@ class Renderer:
                 cards.caption(c, txt, t - ct)
         counter_up = (st.seed_t is not None and t >= st.seed_t + 0.5) or (plan.params.get("recap") and plan.type == "STORY")
         seen = {}
-        for (ts, name) in sorted(plan.sfx):
+        sfx_sorted = sorted(plan.sfx)
+        quiet = getattr(plan, "ono_quiet", [])
+        for (ts, name) in sfx_sorted:
             if name in fxlib.ONO and name in seen and ts - seen[name] < 0.7:
                 continue                      # one burst for a quick double sound ("KNOCK KNOCK")
             seen[name] = ts
+            if any(abs(ts - q) < 1e-6 for q in quiet):
+                continue                      # the script asked for this sound without a word
+            if name == "slide" and any(n2 in fxlib.ONO and n2 != name and 0 < t2 - ts < 0.9 for t2, n2 in sfx_sorted):
+                continue                      # slip then crash: the crash word tells the story
             if name in fxlib.ONO and 0 <= t - ts < 1.25 and ts < plan.end - 1.2:
                 word, col = fxlib.ONO[name]
                 hx = zlib.crc32(f"{ts:.2f}{name}".encode()) / 0xFFFFFFFF
@@ -1131,6 +1166,10 @@ class Renderer:
                     if 420 < px < 1500:
                         px = 360 if px < 960 else 1560
                     py = max(py, 330)
+                key = (round(ts, 3), name)    # spot chosen once per burst, so it never jumps
+                if key not in self.ono_spots:
+                    self.ono_spots[key] = self.ono_spot(st, cam, px, py, counter_up)
+                px, py = self.ono_spots[key]
                 fxlib.ono_pop(c, word, col, px, py, t - ts, int(hx * 1e6), self.ono_font)
         if st.seed_t is not None and t >= st.seed_t + 1.0:
             cards.fruit_counter(c, series.lit_count(self.ep), t - st.seed_t - 1.0, self.header["VIRTUE"], big=True)
