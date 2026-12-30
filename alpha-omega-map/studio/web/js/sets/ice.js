@@ -11,6 +11,9 @@ import * as THREE from 'three';
 import { glowSprite, smooth, lerp } from '../kit.js';
 
 export const EDGE = -3.2;
+// Act Three's ice path: a narrow ridge of ice out over open water (top at y = 0, centred on z = ridgeZ(x)), the door home at x = DX
+export const RZ = -8.0, RW = 0.8, DX = 9.0;
+export const ridgeZ = (x) => RZ + 0.25 * Math.sin(x * 0.31 + 1.1);
 export const edgeZ = (x) => EDGE + 0.35 * Math.sin(x * 0.45 + 0.6) + 0.18 * Math.sin(x * 1.37);
 const WATER_Y = -1.3;
 
@@ -24,10 +27,10 @@ float fbm(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a
 
 const SUN_DIR = new THREE.Vector3(-0.55, 0.42, 0.72).normalize();
 
-export function buildIce(stage) {
+export function buildIce(stage, { path = false } = {}) {
   const root = new THREE.Group();
   const scene = stage.scene;
-  const HOR = new THREE.Color('#dcebf5');
+  const HOR = new THREE.Color('#dcebf5'), GLOOM_BG = new THREE.Color('#3a3e4c');
   scene.background = HOR.clone();
   scene.fog = new THREE.Fog('#d2e2f0', 30, 170);
   const r = rng(41);
@@ -35,9 +38,9 @@ export function buildIce(stage) {
   // ---------------------------------------------------------------- sky: pale polar blue, a low sun, thin high streaks
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 48, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { uSun: { value: SUN_DIR }, uT: { value: 0 } },
+    uniforms: { uSun: { value: SUN_DIR }, uT: { value: 0 }, uGloom: { value: 0 } },
     vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: NOISE + `uniform vec3 uSun; uniform float uT; varying vec3 vDir;
+    fragmentShader: NOISE + `uniform vec3 uSun; uniform float uT; uniform float uGloom; varying vec3 vDir;
       void main(){ vec3 d = normalize(vDir); float y = clamp(d.y, -0.2, 1.0);
         vec3 c = mix(vec3(0.8, 0.88, 0.95), vec3(0.27, 0.5, 0.82), smoothstep(0.0, 0.42, y));
         // thin wind-combed streaks of high cloud
@@ -45,7 +48,11 @@ export function buildIce(stage) {
         float st = fbm(vec2(q.x * 0.35 + uT * 0.004, q.y * 1.6));
         c = mix(c, vec3(0.97, 0.98, 1.0), smoothstep(0.55, 0.85, st) * smoothstep(0.04, 0.2, y) * 0.55);
         float s = max(0.0, dot(d, uSun));
-        c += vec3(1.0, 0.93, 0.8) * (pow(s, 600.0) * 3.0 + pow(s, 24.0) * 0.35 + pow(s, 4.0) * 0.08);
+        c += vec3(1.0, 0.93, 0.8) * (pow(s, 600.0) * 3.0 + pow(s, 24.0) * 0.35 + pow(s, 4.0) * 0.08) * (1.0 - uGloom);
+        // gloom: heavy, bruised storm cloud rolls over the whole sky (Drakon's lie), and clears again
+        float hv = fbm(q * 0.5 + vec2(uT * 0.03, 0.0)) * 0.7 + fbm(q * 1.3 - vec2(uT * 0.05, uT * 0.02)) * 0.4;
+        vec3 storm = mix(vec3(0.17, 0.18, 0.24), vec3(0.42, 0.43, 0.5), smoothstep(0.35, 0.8, hv));
+        c = mix(c, storm * (0.75 + 0.25 * smoothstep(-0.1, 0.3, y)), uGloom * smoothstep(-0.05, 0.12, y + 0.08));
         gl_FragColor = vec4(c, 1.0); }`,
   }));
   sky.frustumCulled = false; root.add(sky);
@@ -122,9 +129,9 @@ export function buildIce(stage) {
   // ---------------------------------------------------------------- the sea: dark, cold, lapping at the cliff foot
   const water = new THREE.Mesh(new THREE.PlaneGeometry(400, 300, 1, 1), new THREE.ShaderMaterial({
     fog: false, transparent: false,
-    uniforms: { uT: { value: 0 }, uSun: { value: SUN_DIR }, uWind: { value: 0.3 } },
+    uniforms: { uT: { value: 0 }, uSun: { value: SUN_DIR }, uWind: { value: 0.3 }, uGloom: { value: 0 } },
     vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: NOISE + `uniform float uT, uWind; uniform vec3 uSun; varying vec3 vW;
+    fragmentShader: NOISE + `uniform float uT, uWind, uGloom; uniform vec3 uSun; varying vec3 vW;
       float edgeZ(float x){ return ${EDGE.toFixed(2)} + 0.35 * sin(x * 0.45 + 0.6) + 0.18 * sin(x * 1.37); }
       void main(){
         vec2 p = vW.xz;
@@ -153,7 +160,7 @@ export function buildIce(stage) {
         // haze to the horizon
         float dist = length(vW.xz - cameraPosition.xz);
         c = mix(c, vec3(0.8, 0.88, 0.95), 1.0 - exp(-pow(dist * 0.009, 1.5)));
-        gl_FragColor = vec4(c, 1.0);
+        c = mix(c, c * vec3(0.42, 0.45, 0.52), uGloom); gl_FragColor = vec4(c, 1.0);
       }`,
   }));
   water.rotation.x = -Math.PI / 2; water.position.set(0, WATER_Y, -140); root.add(water);
@@ -167,7 +174,8 @@ export function buildIce(stage) {
     const P = g.attributes.position; for (let k = 0; k < P.count; k++) { const s = 0.75 + 0.5 * Math.abs(Math.sin(Math.atan2(P.getZ(k), P.getX(k)) * 3 + i)); P.setX(k, P.getX(k) * s); P.setZ(k, P.getZ(k) * s); }
     g.computeVertexNormals();
     const m = new THREE.Mesh(g, floeM);
-    const x = (r() - 0.5) * 34, z = EDGE - 2.2 - Math.pow(r(), 0.8) * 26;
+    const x = (r() - 0.5) * 34; let z = EDGE - 2.2 - Math.pow(r(), 0.8) * 26;
+    if (path && Math.abs(z - RZ) < 4.6) z = RZ - 4.6 - r() * 5;
     m.position.set(x, WATER_Y + 0.04, z); m.rotation.y = r() * 6; m.castShadow = true; m.receiveShadow = true;
     m.userData = { x, z, ph: r() * 6 };
     root.add(m); floes.push(m);
@@ -209,6 +217,48 @@ export function buildIce(stage) {
   shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, 0.008, 0); root.add(shadow);
   const sealGlow = glowSprite('#bfe8ff', 3, 0); sealGlow.position.set(0, 0.15, 0); root.add(sealGlow);
 
+  // ---------------------------------------------------------------- Act Three: the ice path (a ridge over open water) and the door home
+  let ridge = null, door = null, doorFillM = null, doorGlow = null, doorL = null;
+  if (path) {
+    // a swept cross-section: a flat snowy top, rounded shoulders, fluted blue walls down into the sea
+    const prof = [[-2.4, -1.75], [-1.7, -1.0], [-1.25, -0.45], [-1.0, -0.14], [-0.88, -0.04], [-RW, 0], [-0.4, 0.008], [0, 0.012], [0.4, 0.008], [RW, 0], [0.88, -0.04], [1.0, -0.14], [1.25, -0.45], [1.7, -1.0], [2.4, -1.75]];
+    const X0 = -34, X1 = DX + 4, NX = 260, NP = prof.length;
+    const pos = new Float32Array(NX * NP * 3), col = new Float32Array(NX * NP * 3), idx = [];
+    const white = new THREE.Color('#f4f8fc'), ice = new THREE.Color('#9fcbe8'), deep = new THREE.Color('#2c6d9e'), cc = new THREE.Color();
+    for (let i = 0; i < NX; i++) {
+      const x = X0 + (X1 - X0) * i / (NX - 1), zc = ridgeZ(x);
+      for (let j = 0; j < NP; j++) {
+        const [dz, y] = prof[j], wall = Math.abs(dz) > RW + 0.05;
+        const flute = wall ? 0.06 * Math.sin(x * 7.3 + j) + 0.04 * Math.sin(x * 2.1 + j * 2.3) : 0;
+        const k = (i * NP + j) * 3;
+        pos[k] = x; pos[k + 1] = y + (wall ? 0 : 0.008 * Math.sin(x * 4.1) * Math.sin(dz * 6)); pos[k + 2] = zc + dz * (1 + flute);
+        const dd = smooth(-0.02, -1.5, y);
+        cc.copy(white).lerp(ice, smooth(0.0, 0.35, dd)).lerp(deep, smooth(0.35, 1.0, dd));
+        col[k] = cc.r; col[k + 1] = cc.g; col[k + 2] = cc.b;
+      }
+    }
+    for (let i = 0; i < NX - 1; i++) for (let j = 0; j < NP - 1; j++) { const a = i * NP + j, b = a + NP; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); rg.setAttribute('color', new THREE.BufferAttribute(col, 3)); rg.setIndex(idx); rg.computeVertexNormals();
+    ridge = new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, emissive: new THREE.Color('#1c4a6e'), emissiveIntensity: 0.12, side: THREE.DoubleSide }));
+    ridge.castShadow = true; ridge.receiveShadow = true; root.add(ridge);
+    // a lip of foam where the sea slaps the ridge
+    for (const sd of [-1, 1]) {
+      const fpts = []; for (let i = 0; i <= 120; i++) { const x = X0 + (X1 - X0) * i / 120; fpts.push(new THREE.Vector3(x, 0, ridgeZ(x) + sd * 1.92)); }
+      const foam = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fpts), 240, 0.09, 5, false), new THREE.MeshBasicMaterial({ color: '#e6f4ff', transparent: true, opacity: 0.55 }));
+      foam.scale.y = 0.25; foam.position.y = WATER_Y + 0.02; root.add(foam);
+    }
+    // the door home: gold posts and an arch, filled with light
+    door = new THREE.Group(); door.position.set(DX, 0, ridgeZ(DX)); root.add(door);
+    const goldM = new THREE.MeshStandardMaterial({ color: '#e8c56a', roughness: 0.35, metalness: 0.6, emissive: new THREE.Color('#ffcf6a'), emissiveIntensity: 0.4 });
+    for (const sd of [-1, 1]) { const pl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.3, 0.22), goldM); pl.position.set(0, 1.15, sd * 0.68); pl.castShadow = true; door.add(pl); }
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.11, 12, 40, Math.PI), goldM); arch.position.y = 2.3; arch.rotation.y = Math.PI / 2; door.add(arch);
+    doorFillM = new THREE.MeshBasicMaterial({ color: '#fff4d0', transparent: true, opacity: 0.9, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+    const fs = new THREE.Shape(); fs.moveTo(-0.58, 0); fs.lineTo(0.58, 0); fs.lineTo(0.58, 2.3); fs.absarc(0, 2.3, 0.58, 0, Math.PI, false); fs.lineTo(-0.58, 0);
+    const fill = new THREE.Mesh(new THREE.ShapeGeometry(fs, 24), doorFillM); fill.rotation.y = Math.PI / 2; door.add(fill);
+    doorGlow = glowSprite('#fff0c0', 5, 0.7); doorGlow.position.set(-0.2, 1.5, 0); door.add(doorGlow);
+    doorL = new THREE.PointLight('#fff0c8', 6, 9, 1.5); doorL.position.set(-0.6, 1.4, 0); door.add(doorL);
+  }
+
   // ---------------------------------------------------------------- light: a low sun, a big blue sky fill, snow bounce
   const hemi = new THREE.HemisphereLight('#c4dcff', '#ffffff', 1.0); root.add(hemi);
   const sun = new THREE.DirectionalLight('#fff4e4', 2.5);
@@ -218,8 +268,8 @@ export function buildIce(stage) {
   const bounce = new THREE.DirectionalLight('#e8f2ff', 0.45); bounce.position.set(2, -3, 4); root.add(bounce);
 
   const set = {
-    root, obstacles: [], lights: { hemi, sun, bounce }, crack, shadow,
-    state: { t: 0, wind: 0.5, crack: 0, shadow: 0, shadowX: 0, shadowZ: 0, seal: 0, crackX: 0, crackZ: 0, crackRot: 0 },
+    root, obstacles: [], lights: { hemi, sun, bounce }, crack, shadow, ridge, door,
+    state: { t: 0, wind: 0.5, crack: 0, shadow: 0, shadowX: 0, shadowZ: 0, seal: 0, crackX: 0, crackZ: 0, crackRot: 0, gloom: 0, door: 1 },
     update(t) {
       const s = set.state; s.t = t;
       sky.material.uniforms.uT.value = t;
@@ -252,6 +302,11 @@ export function buildIce(stage) {
       }
       shadow.material.opacity = 0.55 * s.shadow; shadow.position.x = s.shadowX; shadow.position.z = s.shadowZ;
       sealGlow.position.set(s.crackX, 0.15, s.crackZ); sealGlow.material.opacity = Math.sin(Math.PI * Math.min(1, s.seal)) * 0.9;
+      // the gloom: the sky darkens, the sun goes in, the sea turns to slate
+      sky.material.uniforms.uGloom.value = s.gloom; water.material.uniforms.uGloom.value = s.gloom;
+      hemi.intensity = lerp(1.0, 0.55, s.gloom); sun.intensity = lerp(2.5, 0.5, s.gloom); bounce.intensity = lerp(0.45, 0.2, s.gloom);
+      scene.background.copy(HOR).lerp(GLOOM_BG, s.gloom); scene.fog.color.set('#d2e2f0').lerp(GLOOM_BG, s.gloom);
+      if (door) { doorFillM.opacity = 0.9 * s.door; doorL.intensity = 6 * s.door; doorGlow.material.opacity = 0.7 * s.door; }
       stage.bloom.strength = 0.18; stage.bloom.threshold = 1.0;
     },
   };

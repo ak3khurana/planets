@@ -384,6 +384,14 @@ _IR = {}
 
 
 def voice_fx(x, who, fx=None):
+    if fx == "under":
+        # rising up through the ice: the voice's own colour, muffled, in a vast cold cavern
+        x = voice_fx(x, who, None)
+        x = sosfilt(butter(2, 1900, "low", fs=SR, output="sos"), x, axis=0)
+        ir = _IR.setdefault("cavern", room_ir(3.6, 1400))
+        wet = np.stack([fftconvolve(x[:, c], ir) for c in range(2)], 1)
+        out = np.zeros((len(wet), 2)); out[:len(x)] += x * 0.85
+        return out + wet * 0.45
     if fx == "pa":
         # a school PA: thin, a touch of grit, and the gym answering back a beat later
         x = sosfilt(butter(3, [380, 3400], "band", fs=SR, output="sos"), x, axis=0)

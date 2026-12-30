@@ -21,6 +21,7 @@ const SETS = {
   deep: (stage) => ({ set: buildDeep(stage), bounds: null }),
   waters: (stage) => ({ set: buildWaters(stage), bounds: null }),
   ice: (stage) => ({ set: buildIce(stage), bounds: null }),
+  icepath: (stage) => ({ set: buildIce(stage, { path: true }), bounds: null }),
   titles: (stage) => ({ set: buildTitles(stage), bounds: null }),
   passage: (stage) => ({ set: buildPassage(stage), bounds: null }),
   margins: async (stage) => ({ set: await buildMargins(stage), bounds: null }),
