@@ -1,5 +1,6 @@
 """Full-screen cards (title, question, mantra, quiz, mission, grown-ups, outro) and HUD overlays."""
 import math
+import re
 import random
 
 import skia
@@ -854,8 +855,14 @@ def mission_card(r, c, plan, t, rel, state):
     for i in range(9):
         c.drawCircle(-600, -330 + i * 82, 14, fill("#d8d0e2"))
         c.drawPath(smooth_open([(-640, -330 + i * 82), (-600, -345 + i * 82), (-588, -330 + i * 82)]), stroke("#8a8296", 5))
-    virtue = series.name(r.ep)
-    draw_text(c, f"YOUR {virtue.upper()} MISSION" if len(virtue) <= 13 else "YOUR FRUIT MISSION", 40, -290, font("title", 70), col, "center", outline_color=shade(col, -0.55), outline_w=8)
+    # the title says what the narrator says ("Your Story Keeper Mission!"), else the virtue's name
+    said = " ".join((le.text or "") for le in getattr(plan, "lines", []))
+    m = re.search(r"\bYour ([A-Z][\w'’-]*(?: [A-Z][\w'’-]*){0,2}) Mission\b", said)
+    title = f"YOUR {(m.group(1) if m else series.name(r.ep)).upper()} MISSION"
+    size = 70
+    while size > 44 and font("title", size).measureText(title) > 1060:
+        size -= 2
+    draw_text(c, title, 40, -290, font("title", size), col, "center", outline_color=shade(col, -0.55), outline_w=8)
     text = plan.seg.fields.get("TEXT", "")
     hf = font("hand", 60)
     lines = wrap(text, hf, 980)
