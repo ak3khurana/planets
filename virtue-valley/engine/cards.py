@@ -1059,23 +1059,23 @@ def reminder_pop(c, u):
         return
     k_in = ease_out_back(clamp(u / 0.45, 0, 1))
     k_out = ease(clamp((u - (REMIND_T - 0.5)) / 0.5, 0, 1))
-    off = -620 * (1 - k_in) - 620 * k_out
+    off = -700 * (1 - k_in) - 700 * k_out
     c.save()
     c.translate(36 + off, 34)
     c.scale(0.4, 0.4)
-    panel(c, 0, 0, 1290, 178, r=89, col="#ffffff", alpha=0.9, border="#2b2233", bw=6, shadow=True)
+    panel(c, 0, 0, 1458, 178, r=89, col="#ffffff", alpha=0.9, border="#2b2233", bw=6, shadow=True)
     taps = {"like": 1.2, "sub": 2.1, "share": 3.0}
     on1 = clamp((u - taps["like"]) / 0.15, 0, 1)
     on2 = clamp((u - taps["sub"]) / 0.15, 0, 1)
     on3 = clamp((u - taps["share"]) / 0.15, 0, 1)
-    yt_button(c, 215, 89, 350, 120, "LIKED!" if on1 > 0.5 else "LIKE", ("#ffffff", "#3ea6ff", "#2b2233", "#ffffff"),
+    yt_button(c, 244, 89, 440, 120, "LIKED!" if on1 > 0.5 else "LIKE", ("#ffffff", "#3ea6ff", "#2b2233", "#ffffff"),
               on1, 1.0, icon="thumb", tapped=u - taps["like"])
-    yt_button(c, 640, 89, 440, 120, "SUBSCRIBED" if on2 > 0.5 else "SUBSCRIBE", ("#ff2a2a", "#8c8c96", "#ffffff", "#ffffff"),
+    yt_button(c, 784, 89, 600, 120, "SUBSCRIBED" if on2 > 0.5 else "SUBSCRIBE", ("#ff2a2a", "#8c8c96", "#ffffff", "#ffffff"),
               on2, 1.0, icon="play", tapped=u - taps["sub"])
-    yt_button(c, 1075, 89, 350, 120, "SHARE", ("#ffd23f", "#2fbf71", "#2b2233", "#ffffff"), on3, 1.0,
+    yt_button(c, 1269, 89, 330, 120, "SHARE", ("#ffd23f", "#2fbf71", "#2b2233", "#ffffff"), on3, 1.0,
               icon=None, tapped=u - taps["share"])
     # the tapping hand travels from button to button
-    stops = [(215, taps["like"]), (640, taps["sub"]), (1075, taps["share"])]
+    stops = [(244, taps["like"]), (784, taps["sub"]), (1269, taps["share"])]
     hx = stops[0][0]
     for (x0, t0), (x1, t1) in zip(stops, stops[1:]):
         if u >= t0:
