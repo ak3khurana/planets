@@ -20,6 +20,9 @@ from timeline import FPS, VIRTUE_COLORS
 import series
 import fxlib
 import acting
+import characters
+
+V3 = False          # set per episode by Renderer (header ENGINE >= 3)
 
 SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
 YOFF = {"ground": 0, "mid": -150, "high": -240}
@@ -370,6 +373,8 @@ class Stage:
             act = self.actors.get(a[0])
             if act:
                 act.action, act.action_t = a[1], t
+                if V3 and a[1] == "tap":       # v3: the chest knock is a beat - the camera moves in on it
+                    self.beat = (t, act.id, [(act.x, GROUND_Y + act.yo - act.ch.height * 0.5)], 2.8)
         elif n == "emote":
             act = self.actors.get(a[0])
             if act:
@@ -664,6 +669,12 @@ class Renderer:
         self.sub_starts = [s[0] for s in self.subs]
         self.color = series.color(ep_num)
         self.header = plan.ep.header
+        global V3
+        try:
+            V3 = int(str(self.header.get("ENGINE", "0")).strip() or 0) >= 3
+        except ValueError:
+            V3 = False
+        characters.FROWN_TALK = V3
         self.vignette = self._vignette()
         self.ono_font = font("title", 74)
         self.ono_spots = {}

@@ -84,6 +84,8 @@ CODY (proud, hips, look=shelly): Sorry, Shelly. Fast teams only. You're sooo slo
 @emotion shelly hurt
 @action shelly shrink
 SHELLY (hurt, whisper): Oh... bother.
+@emotion ruby worried
+@pause 0.4
 @emotion ruby thinking
 @emote ruby dots
 NARRATOR: Ruby LOVES winning. But she just made a promise. What should she do?
@@ -395,7 +397,7 @@ POINT: Integrity is being the same person in private as in public. Children grow
 POINT: Invite an identity: "You can be a promise-keeper." Preschoolers helped more when asked to be "helpers" than "to help" (Bryan, Master & Walton, 2014). After a slip, talk about the deed, not the label.
 POINT: When a child owns up, thank them first, then repair together. Ask, "How does it feel inside?" so the reward stays inside.
 HOST: Welcome to the Grown-Ups' Corner. In classic "don't peek" studies, most children peek once the grown-up leaves. That's normal.
-HOST: What matters is what comes next. Tonight, ask: what would you do if nobody was watching? Then share a time you were tempted, too.
+HOST: What matters is what comes next. Tonight, ask: what would you do if nobody was watching? Then share a time you felt tempted, and what you did.
 
 # ---------------------------------------------------------------- OPEN LOOP → EP 3
 === TEASER | setting=meadow | time=dawn | music=mystery

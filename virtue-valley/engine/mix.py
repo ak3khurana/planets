@@ -24,7 +24,9 @@ AMBIENCE = {("meadow", "day"): "birds", ("virtue_tree", "day"): "birds", ("virtu
 AMB_LEVEL = {"room": 0.011, "night": 0.012}
 
 
-SPEECH_BAND_DB = 5.0
+SPEECH_BAND_DB = 7.0
+SPEECH_AMB_DB = 5.0          # v3: ambience dip under speech (full band)
+SPEECH_FX_DB = 6.0           # v3: effects step out of the speech band under speech
 
 
 def _v3(plan):
@@ -240,6 +242,15 @@ def build_audio(plan, out_wav):
         e[:f] = np.linspace(0, 1, f)
         e[-f:] = np.linspace(1, 0, f)
         _place(amb, a * e, sp.start)
+    if _v3(plan):
+        # v3: birdsong and long effects (applause, birds, flourishes) sit right in the consonant band;
+        # while someone speaks, ambience dips SPEECH_AMB_DB overall and both step out of 1-4.5 kHz
+        from scipy.signal import butter, sosfiltfilt
+        sos = butter(2, (900.0, 4500.0), "bp", fs=SR, output="sos")
+        dk = duck.astype(np.float32)
+        amb *= 1.0 + (10 ** (-SPEECH_AMB_DB / 20) - 1.0) * dk
+        for x, db in ((amb, SPEECH_BAND_DB), (fxb, SPEECH_FX_DB)):
+            x += sosfiltfilt(sos, x).astype(np.float32) * ((10 ** (-db / 20) - 1.0) * dk)
     mono = dlg + fxb + amb
     if os.environ.get("VV_STEMS"):  # QA: dump stems for click / level analysis
         d = os.environ["VV_STEMS"]

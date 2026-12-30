@@ -13,6 +13,7 @@ from art import (blob, ellipse, fill, glow, hexc, oval_path, poly, rad, lin, sha
                  smooth_closed, smooth_open, soft_shadow, stroke, mix)
 
 INK = "#2b2233"
+FROWN_TALK = False   # v3 (set per episode by the renderer): unhappy faces talk with a downturned mouth
 
 EMO = {
     "neutral": dict(lid=0.12, brow=0, tilt=0, smile=0.35, eye=1.0, pupil=1.0, mouth="smile", blush=0.3),
@@ -191,6 +192,16 @@ def draw_mouth(c, x, y, w, pose, lip=INK, inner="#5b2333", tongue="#f07a8a"):
             mw, mh = w * 1.05, w * 0.55
         if shape == "o" and m <= 0.04:
             p = oval_path(x, y + mh * 0.2, mw / 2, mh / 2)
+        elif FROWN_TALK and m > 0.04 and sm < -0.2:
+            # v3: an unhappy face talks with a downturned mouth (arched top, corners pulled down),
+            # so a sad line never reads as a grin
+            k = min(1.0, -sm)
+            cy = y + mh * 0.62
+            p = skia.Path()
+            p.moveTo(x - mw / 2, cy)
+            p.cubicTo(x - mw * 0.42, cy - mh * 1.05, x + mw * 0.42, cy - mh * 1.05, x + mw / 2, cy)
+            p.quadTo(x, cy - mh * 0.2 * k, x - mw / 2, cy)
+            p.close()
         else:
             curve = max(-0.4, sm) * w * 0.18
             p = skia.Path()

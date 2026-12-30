@@ -141,6 +141,7 @@ def params(speaker, emotion=None, delivery=None):
         out["lang"] = v["lang"]
     if EXPRESSIVE and delivery != "whisper":
         out["mod"] = round(min(1.4, RANGE.get(emotion, RANGE[None]) * RANGE_SPEAKER.get(speaker, 1.05)), 3)
+        out["tail"] = 2                    # phrase-final hiss fade (tame_tail) version: part of the cache key
     return out
 
 
