@@ -11,6 +11,7 @@ import { buildDeep } from './sets/deep.js';
 import { buildTitles, buildPassage } from './sets/mapworld.js';
 import { buildMargins, buildLab, buildPath } from './sets/margins.js';
 import { buildGarden } from './sets/garden.js';
+import { buildGym, GYM } from './sets/gym.js';
 
 const SETS = {
   livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
@@ -21,6 +22,8 @@ const SETS = {
   lab: async (stage) => ({ set: await buildLab(stage), bounds: null }),
   path: async (stage) => ({ set: await buildPath(stage), bounds: null }),
   garden: async (stage) => ({ set: await buildGarden(stage), bounds: null }),
+  gym: async (stage) => ({ set: await buildGym(stage), bounds: GYM }),
+  gymEmpty: async (stage) => ({ set: await buildGym(stage, { crowd: false }), bounds: GYM }),
 };
 
 const params = new URLSearchParams(location.search);

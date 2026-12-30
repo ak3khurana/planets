@@ -9,6 +9,7 @@
 | `S01E01_Let_There_Be_Light_720p_review.mp4` | Review copy for phones and sharing. 720p, 3 Mb/s cap. |
 | `S01E01_Let_There_Be_Light.en.srt` | Closed captions, English (in this folder). Upload them to YouTube as **English** subtitles. |
 | `S01E01_Thumbnail_A_No_Sun.jpg` | Thumbnail, concept A from the brand kit (in this folder). |
+| `S01E01_QC_Before_After.jpg` | The ten Act Three shots and Grace's scared face, before and after the last fix pass (in this folder). |
 
 **Sound:** every part is matched to **-16 LUFS**, and the joined mix is peak-limited to **-1.9 dBFS**. This came after a check found the parts ranging from -26 LUFS (the main titles) to -14.7 LUFS, with peaks up to -0.2 dBFS. YouTube plays everything at about -14 LUFS, so the episode will sound even, with headroom to spare.
 

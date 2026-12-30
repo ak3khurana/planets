@@ -86,6 +86,22 @@ def delivery(who, direction):
     return c
 
 
+# Lines a synthesizer can't read as written: the script text, then what to say and a delivery change.
+# "Nooooooo..." comes out as a clipped "No"; spelled as a stutter at half speed it holds the vowel, and the
+# mixer's slow-motion pitch (S.line pitch) turns it into the long, low cry the cold open wants.
+SAY = {"Nooooooo...": ("No-o-o-o-o-o-o-o!", dict(rate=-54))}
+
+
+def say(line, who):
+    text, d = line["text"], delivery(who, line["dir"])
+    if text in SAY:
+        alt, change = SAY[text]
+        for k, v in change.items():
+            d[k] = d.get(k, 0) + v
+        return alt, d
+    return speakable(text), d
+
+
 def speakable(text):
     t = text.replace("LORD", "Lord").replace("—", ", ").replace("…", "...")
     t = re.sub(r"(\w)-(?=\w)", r"\1 ", t)                 # is-it-ready -> is it ready
@@ -199,7 +215,7 @@ def main(src, ep, only=None):
             continue
         voices = GROUPS.get(who, [who])
         for v in voices:
-            jobs.append((l, v, speakable(l["text"]), delivery(v, l["dir"])))
+            jobs.append((l, v, *say(l, v)))
 
     async def run():
         sem = asyncio.Semaphore(4)

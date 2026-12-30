@@ -231,6 +231,39 @@ def synth(name, dur=None):
             i = int(k * 0.18 * SR); m = int(0.12 * SR)
             x[i:i + m] += lp(noise(m), 700) * env(m, 0.01, 0.04)
         return x
+    if name in ("plink", "plink_glass", "pat_paper"):
+        # a water drop: the click of impact, then the tiny air bubble it traps ringing and rising in pitch
+        n = int(0.35 * SR); t = np.arange(n) / SR
+        f = {"plink": 1100, "plink_glass": 1500, "pat_paper": 700}[name]
+        bub = np.sin(2 * np.pi * np.cumsum(f * (1 + 1.4 * (1 - np.exp(-t / 0.018)))) / SR) * np.exp(-t / 0.035)
+        click = bp(noise(n), 2500, 9000) * env(n, 0.0002, 0.0025)
+        x = bub * (0.25 if name == "pat_paper" else 0.8) + click * 0.6
+        if name == "plink_glass":   # and the glass rings, faint and high
+            x += sum(np.sin(2 * np.pi * 3150 * r * t) / (1 + j) for j, r in enumerate((1.0, 2.32, 4.25))) * np.exp(-t / 0.09) * 0.25
+        if name == "pat_paper":     # a dull pat into wet card
+            x += lp(noise(n), 1200) * env(n, 0.0005, 0.012) * 1.2
+        return x
+    if name == "pa_chime":   # the school PA's two-tone "ding-dong", a little boxy
+        n = int(2.6 * SR); t = np.arange(n) / SR; x = np.zeros(n)
+        for k, f in enumerate((784.0, 622.3)):
+            i = int(k * 0.5 * SR); tt = t[:n - i]
+            x[i:] += sum(np.sin(2 * np.pi * f * r * tt) * a for r, a in ((1, 1), (2, 0.25), (3.01, 0.12))) * np.exp(-tt / 0.7)
+        return bp(x, 300, 4000)
+    if name == "gym_walla":   # a gym full of families: real voices turned backwards and blurred, so no word is ever heard
+        n = int((dur or 30) * SR); x = np.zeros(n)
+        files = sorted(f for f in os.listdir(VOICE) if f.endswith(".wav"))
+        if files:
+            pick = rng.choice(len(files), size=min(36, len(files)), replace=False)
+            for j, k in enumerate(pick):
+                v = load(os.path.join(VOICE, files[k]), rate=rng.uniform(0.92, 1.08)).mean(axis=1)[::-1]
+                v = lp(v, 2600)
+                pos = int(rng.uniform(-0.5, 1.0) * n) % n
+                m = min(len(v), n - pos); x[pos:pos + m] += v[:m] * rng.uniform(0.3, 0.8)
+                if m < len(v):
+                    x[:len(v) - m] += v[m:] * 0.5
+        x = x + lp(noise(n), 300) * 0.02
+        ir = room_ir(1.6, 2200)
+        return fftconvolve(x, ir)[:n] * 0.6 + x * 0.4
     n = int(0.3 * SR)
     return bp(noise(n), 300, 3000) * env(n, 0.001, 0.05)
 
@@ -292,7 +325,17 @@ def pitch(x, semis):
 _IR = {}
 
 
-def voice_fx(x, who):
+def voice_fx(x, who, fx=None):
+    if fx == "pa":
+        # a school PA: thin, a touch of grit, and the gym answering back a beat later
+        x = sosfilt(butter(3, [380, 3400], "band", fs=SR, output="sos"), x, axis=0)
+        x = np.tanh(x * 2.0) / 2.0 * 1.6
+        ir = _IR.setdefault("gym", room_ir(1.9, 2600))
+        wet = np.stack([fftconvolve(x[:, c], ir) for c in range(2)], 1)
+        out = np.zeros((len(wet) + int(0.16 * SR), 2)); out[:len(x)] += x
+        out[int(0.16 * SR):int(0.16 * SR) + len(x)] += x * 0.28   # the slap off the far wall
+        out[:len(wet)] += wet * 0.45
+        return out
     if who == "drakon":
         # big, low, close and a little gritty, in a dark hall
         x = pitch(x, -3.5)
@@ -344,8 +387,8 @@ def main(plan_path, out_path):
     music_ev = [e for e in events if e["type"] == "music"]
     for e in events:
         if e["type"] == "voice":
-            x = load(os.path.join(VOICE, e["file"] + ".wav"), tempo=e.get("rate") or 1.0)
-            x = voice_fx(x, (e.get("who") or "").lower())
+            x = load(os.path.join(VOICE, e["file"] + ".wav"), rate=e.get("pitch") or 1.0, tempo=e.get("rate") or 1.0)
+            x = voice_fx(x, (e.get("who") or "").lower(), e.get("fx"))
             put(dia, x, e["t"], e.get("gain", 1.0))
             s = int(e["t"] * SR)
             voice_env[max(0, s):min(n, s + len(x))] = 1

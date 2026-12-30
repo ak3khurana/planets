@@ -599,11 +599,51 @@ def sign():
                  (BRASS, 3, br, {"vol": 100}), (CELESTA, 4, cel, {"vol": 90, "rev": 90})], 5
 
 
+# ---------------------------------------------------------------- S01E02
+def slowmo():
+    # the drop in extreme slow motion: a low string tremolo swelling, celesta notes falling like water
+    bpm = 60
+    trem = seq("D2+A2+D3:6", vel=70)
+    cel = seq("r:.5 A6:1 r:.5 E6:1 r:.5 C6:1.5 r:1", vel=58)
+    return bpm, [(TREM, 0, trem, {"vol": 100, "cc": [(0, 11, 20), (4.5, 11, 110), (5.8, 11, 30)]}),
+                 (CELESTA, 1, cel, {"vol": 100, "rev": 110})], 6
+
+
+def leak():
+    # the leak: a sneaky D-minor pizzicato walk with marimba "plinks", a clarinet tune that keeps getting interrupted,
+    # a bassoon grumbling under it, and an unresolved A7 at the end (the drips are winning)
+    bpm = 112
+    prog = ["Dm", "Dm", "Gm", "Dm", "Bb", "A7", "Dm", "A7", "Dm", "Dm", "Gm", "Dm", "Bb", "A7", "A7", "A7"]
+    V = {"Dm": ("D2", "A2", "D4+F4+A4"), "Gm": ("G2", "D3", "D4+G4+A#4"), "Bb": ("A#1", "F2", "D4+F4+A#4"), "A7": ("A1", "E2", "C#4+E4+G4")}
+    bass, stabs, mar = [], [], []
+    for i, c in enumerate(prog):
+        r, f, ch = V[c]
+        if i < 14:
+            bass += seq(f"{r}:1 {f}:1 {r}:1 {f}:1", start=i * 4, vel=86, stacc=0.5)
+            stabs += seq(f"r:.5 {ch}:.5 r:.5 {ch}:.5 r:.5 {ch}:.5 r:.5 {ch}:.5", start=i * 4, vel=56, stacc=0.4)
+        # a two-note drip at the end of most bars: high then low, like a drop and its splash
+        if i % 2 == 0 and i < 14:
+            mar += seq("A6:.25 E6:.25", start=i * 4 + 3.5, vel=78)
+    mel = seq("D5:.5 F5:.5 A#5:1 A5:.5 G5:.5 F5:1 "
+              "E5:.5 G5:.5 C#5:1 r:2 "
+              "F5:.5 E5:.5 D5:.5 A4:.5 D5:1 r:1 "
+              "C#5:.5 E5:.5 G5:.5 A#5:.5 A5:1 r:1", start=16, vel=82, stacc=0.6)
+    mel += seq("D5:.5 F5:.5 A#5:1 A5:.5 G5:.5 F5:1 E5:.5 G5:.5 C#5:1 r:2", start=48, vel=86, stacc=0.6)
+    bsn = seq("D3:1 r:1 A2:1 r:1 D3:.5 E3:.5 F3:1 r:2", start=32, vel=84, stacc=0.7)
+    bsn += seq("G2:1 r:1 D3:1 r:1 A2:2 r:2", start=40, vel=84, stacc=0.7)
+    # the end: the band stops and the strings hang on A7, swelling, waiting for the next drip
+    trem = seq("A2+G3+C#4+E4:8", start=56, vel=80)
+    return bpm, [(PIZZ, 0, bass, {"vol": 110}), (PIZZ, 1, stabs, {"vol": 86, "pan": 80}), (MARIMBA, 2, mar, {"vol": 100, "pan": 40}),
+                 (CLAR, 3, mel, {"vol": 95, "pan": 54}), (BASSOON, 4, bsn, {"vol": 105, "pan": 70}),
+                 (TREM, 5, trem, {"vol": 95, "cc": [(56, 11, 30), (63, 11, 120)]})], 64
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
         "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
         "lab": lab, "quiz": quiz, "think": think, "home": home, "gospel": gospel,
-        "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "trunk": trunk, "sign": sign}
+        "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "trunk": trunk, "sign": sign,
+        "slowmo": slowmo, "leak": leak}
 
 if __name__ == "__main__":
     import sys

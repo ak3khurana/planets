@@ -81,10 +81,11 @@ export class Scene {
     if (!L) throw new Error('no line ' + n);
     const t0 = this.cursor + (o.lead ?? 0);
     const rate = o.rate || 1;
-    const t1 = t0 + L.dur / rate;
+    const pitch = o.pitch || 1;   // < 1: the slow-motion voice (slower and lower together, like a tape run slow)
+    const t1 = t0 + L.dur / rate / pitch;
     const speakers = o.who ? this.who(o.who) : this.who(L.who);
-    for (const s of speakers) this.tracks[s].talks.push({ t0, t1, line: L, energy: o.energy ?? 1, rate });
-    if (L.voice) this.audio.push({ type: 'voice', who: L.who, file: L.voice, t: t0, gain: o.gain ?? 1, n, rate });
+    for (const s of speakers) this.tracks[s].talks.push({ t0, t1, line: L, energy: o.energy ?? 1, rate: rate * pitch });
+    if (L.voice) this.audio.push({ type: 'voice', who: L.who, file: L.voice, t: t0, gain: o.gain ?? 1, n, rate, pitch, fx: o.fx });
     if (o.look !== false && speakers.length === 1) {
       const listeners = Object.keys(this.tracks).filter(k => !speakers.includes(k) && !(o.noLook || []).includes(k));
       for (const l of listeners) if (!this.tracks[l].quad || o.dogLook) this.look(l, speakers[0], { t: t0 + 0.1 + (l.length % 3) * 0.08 });
