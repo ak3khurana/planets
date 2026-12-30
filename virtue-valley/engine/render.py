@@ -878,10 +878,12 @@ class Renderer:
                         pts.update((a0 - 1, b0 + 1, a0 + 1, b0 - 1))
                 good = [p for p in pts if k_lo <= p <= k_hi and all(any(a0 <= p <= b0 for a0, b0 in r) for r in rules)]
                 if good:
+                    self.fit_ok = True
                     return min(good, key=lambda p: abs(p - cx)), z
             if z <= 1.0 or not widen:
                 break
             z = max(1.0, z * 0.9)
+        self.fit_ok = False
         return cx, z
 
     def fit_vertical(self, acts, keep, cx, cy, z):
@@ -940,18 +942,23 @@ class Renderer:
         zw = clamp(1920 / span, 1.0, (1.12 if opening else 1.24) if len(xs) > 1 else 1.15)   # a lone wide shows the world
         moving = any(a.move for a in acts)
         shot, focus = ("wide", []) if moving else self.shot_for(st, le)
-        # variety: the same speaker on consecutive lines alternates medium <-> close, never the same framing twice
+        # variety: the same speaker on consecutive lines alternates medium <-> close, never the same framing twice.
+        # Direct address (look=camera) takes part too; a shot the script names twice in a row is re-framed tighter.
+        variant = 0
+        m_ = le.mods if le is not None else None
+        named_shot = m_ is not None and bool(m_.shot)
         if le is not None and not moving:
             if le is not st.shot_line:
                 st.shot_line, st.shot_prev = le, st.shot_cur
-                m_ = le.mods
-                explicit = m_ is not None and (m_.shot or m_.look == "camera")
-                if (not explicit and st.shot_prev is not None and shot in ("medium", "close") and focus != ["applewood"]
-                        and st.shot_prev[0] == shot and st.shot_prev[1] == tuple(focus)):
+                same = (st.shot_prev is not None and shot in ("medium", "close") and focus != ["applewood"]
+                        and st.shot_prev[0] == shot and st.shot_prev[1] == tuple(focus))
+                if same and not named_shot:
                     shot = "close" if shot == "medium" else "medium"
-                st.shot_cur = (shot, tuple(focus))
-            else:
-                shot = st.shot_cur[0] if st.shot_cur and st.shot_cur[1] == tuple(focus) else shot
+                elif same:
+                    variant = 1 - st.shot_prev[2]
+                st.shot_cur = (shot, tuple(focus), variant)
+            elif st.shot_cur and st.shot_cur[1] == tuple(focus):
+                shot, variant = st.shot_cur[0], st.shot_cur[2]
         focus = [f for f in focus if f in st.actors and st.actors[f].visible]
         target = None
         keep = set(a.id for a in on) if shot == "wide" else set(focus)
@@ -968,11 +975,11 @@ class Renderer:
                 target = (a.x, GROUND_Y - 400, 1.22)
                 keep = set()
             elif shot == "close":
-                z = clamp(540 * 0.95 / (h * 0.78), 1.35, 1.8)
+                z = clamp(540 * 0.95 / (h * 0.78), 1.35, 1.8) * (1.14 if variant else 1.0)
                 target = (a.x + 50 * a.facing, GROUND_Y + a.yo - h * 0.56, z)
             else:
                 # medium: the character fills a good share of the frame, with look room toward the partner
-                z = clamp(0.47 * 1080 / h, 1.3, 1.55)
+                z = clamp(0.47 * 1080 / h, 1.3, 1.55) * (1.1 if variant else 1.0)
                 others = [o for o in on if o.id != a.id and o.id != "applewood"]
                 partner = None
                 if le is not None and le.actors and le.actors[0] == a.id:
@@ -1006,8 +1013,19 @@ class Renderer:
                 punch = 1 + 0.1 * clamp(lt / 0.16, 0, 1)
                 snappy = lt < 0.35
         z2 = tz_ * push * punch
+        if not moving and shot == "close" and not named_shot:
+            # a close-up that can't keep every neighbour whole-or-out (a tight line-up) becomes the group shot;
+            # direct address still lands, as the speaker looks into the lens
+            self.fit_edges(on, keep, tx_, min(z2, 2.0), widen=False)
+            if not self.fit_ok:
+                self.n_crowd_wide = getattr(self, "n_crowd_wide", 0) + 1
+                shot, keep = "wide", set(a.id for a in on)
+                tx_, ty_, tz_ = (lo + hi) / 2 + 34 * math.sin(t * 0.21), ground_cy(zw), zw + 0.015 * math.sin(t * 0.13)
+                target = (tx_, ty_, tz_)
+                z2 = tz_ * push
+                snappy = False
         if not moving:
-            # a close-up in a tight crowd stays close (neighbours may crop at the edges: a "dirty single")
+            # an asked-for close-up in a tight crowd stays close (neighbours may crop at the edges: a "dirty single")
             tx_, z_fit = self.fit_edges(on, keep, tx_, min(z2, 2.0), widen=shot != "close")
             if z_fit < z2 - 1e-6:
                 tz_ = tz_ * z_fit / z2
