@@ -166,60 +166,9 @@ Each ends on a card showing the episode thumbnail, "The Cracked Honey Pot", and 
 | S4 | `…Short_S4_try_the_brave_breath.mp4` | 0:31 | **Interactive calm-down** | Bo invites the viewer to breathe along; a growing and shrinking circle guides "BREATHE IN… BREATHE OUT…". Useful on its own for families and teachers |
 | S5 | `…Short_S5_what_would_you_do.mp4` | 0:47 | **Choice poll** | Gigi hides the crack, the grey stone appears, then a vertical A/B/C card with a countdown: "Say it out loud!" |
 
-### Titles and descriptions
+### Titles, descriptions, covers and settings
 
-Shorts are found mainly through the Shorts feed, so the title is a hook and the description is short.
-
-**S1**
-- Title: `Uh-oh, Gigi! 🍯 Will she tell the truth?`
-- Description:
-  ```
-  Gigi just cracked Mama Clover's special honey pot… and Mama Clover is coming! 😱
-  Watch the full story, "The Cracked Honey Pot", on Virtue Valley.
-  #VirtueValley #KidsStories #Honesty
-  ```
-
-**S2**
-- Title: `The Cracked Honey Pot 🍯 Official Trailer | Virtue Valley`
-- Description:
-  ```
-  One little goat. One big secret. And a stone that keeps on growing…
-  Episode 1 of Virtue Valley: animated stories that grow good hearts.
-  #VirtueValley #KidsCartoon #Honesty
-  ```
-
-**S3**
-- Title: `Grandpa Bo's Silly Secret 🐃 A squirrel with buffalo teeth?!`
-- Description:
-  ```
-  Grandpa Bo has a confession… 😂 From "The Cracked Honey Pot", Virtue Valley Episode 1.
-  #VirtueValley #KidsStories #Honesty
-  ```
-
-**S4**
-- Title: `Try the Brave Breath! 🌸 Calm down with Gigi & Grandpa Bo`
-- Description:
-  ```
-  Smell the flower… blow out the candle. A 30-second calm-down for little hearts before saying something brave.
-  From Virtue Valley Episode 1, "The Cracked Honey Pot".
-  #VirtueValley #CalmDown #KidsStories
-  ```
-
-**S5**
-- Title: `What would YOU do? 🤔 Gigi's big choice`
-- Description:
-  ```
-  Gigi cracked the pot. Should she tell? Say A, B or C out loud! 🗣️
-  See what Gigi does in "The Cracked Honey Pot" on Virtue Valley.
-  #VirtueValley #KidsStories #Honesty
-  ```
-
-### Settings for every Short
-
-- Audience: **Made for kids**; Category: Education.
-- **Related video:** link the Short to Episode 1 in desktop Studio (Content, then the Short, then Related video). Shorts made with Studio's own clip tool are not linked automatically when they are made for kids, and whether you can link one by hand on a made-for-kids Short isn't documented. If the field is missing or greyed out, the end card and the episode title in each Short do the same job.
-- Put all five in a "Virtue Valley Shorts" playlist; S4 also belongs in "For Grown-Ups".
-- Cover frame (chosen in the YouTube app when uploading): a frame with a big face and the hook title. For example, S1 at the CRASH!, S3 on Bo laughing, S5 on the A/B/C card.
+See **`Ep01_Shorts_YouTube_Kit.md`** (in this folder). It has five covers for each Short with a pick, how to upload a Shorts cover, the final titles and descriptions, the settings, and how to judge the covers. It replaces the drafts that used to be here.
 
 ---
 
