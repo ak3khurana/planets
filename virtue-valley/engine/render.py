@@ -15,7 +15,7 @@ from art import (H, W, clamp, draw_text, ease, ease_out, ease_out_back, fill, fo
                  oval_path, poly, rad, rrect_path, shade, stroke, wrap, with_alpha)
 from characters import CAST, EMO, INK, Pose, star
 from props import draw_prop, SIZE as PROP_SIZE
-from settings import GROUND_Y, PAD_X, PAD_Y, PARALLAX, build
+from settings import GROUND_Y, PAD_X, PAD_Y, PARALLAX, blit_layer, build
 from timeline import FPS, VIRTUE_COLORS
 import series
 import fxlib
@@ -701,7 +701,7 @@ class Renderer:
         c.translate(960, 540)
         c.scale(lz, lz)
         c.translate(-lcx, -lcy)
-        c.drawImage(img, -PAD_X, -PAD_Y, SAMPLING)
+        blit_layer(c, img, SAMPLING)
         c.restore()
 
     def world(self, c, cam):

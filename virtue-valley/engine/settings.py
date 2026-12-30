@@ -4,6 +4,7 @@ World space is the 1920x1080 frame at camera rest; characters stand on GROUND_Y.
 Each layer is rendered on a padded canvas (LW x LH) with world origin at (PAD_X, PAD_Y).
 """
 import math
+import os
 import random
 from dataclasses import dataclass, field
 
@@ -16,6 +17,9 @@ W, H = 1920, 1080
 PAD_X, PAD_Y = 240, 140
 LW, LH = W + 2 * PAD_X, H + 2 * PAD_Y
 GROUND_Y = 880
+# Background layers are painted at RES x the frame scale. 1 for the 16:9 episodes; the 9:16 Shorts
+# (which enlarge the frame ~1.8x) set VV_LAYER_RES=2 so the painted sets stay sharp.
+RES = float(os.environ.get("VV_LAYER_RES", "1"))
 
 PARALLAX = {"sky": 0.06, "far": 0.35, "near": 1.0, "fg": 1.18}
 
@@ -57,11 +61,30 @@ class Scene:
 
 
 def new_layer():
-    surf = skia.Surface(LW, LH)
+    surf = skia.Surface(int(LW * RES), int(LH * RES))
     c = surf.getCanvas()
     c.clear(skia.ColorTRANSPARENT)
+    c.scale(RES, RES)
     c.translate(PAD_X, PAD_Y)
     return surf, c
+
+
+def blit_layer(c, img, sampling=None):
+    """Draw a layer image so its world origin lands on the canvas origin, whatever RES it was painted at."""
+    if RES == 1:
+        if sampling is None:
+            c.drawImage(img, -PAD_X, -PAD_Y)
+        else:
+            c.drawImage(img, -PAD_X, -PAD_Y, sampling)
+        return
+    c.save()
+    c.translate(-PAD_X, -PAD_Y)
+    c.scale(1 / RES, 1 / RES)
+    if sampling is None:
+        c.drawImage(img, 0, 0)
+    else:
+        c.drawImage(img, 0, 0, sampling)
+    c.restore()
 
 
 # ------------------------------------------------------------------ elements

@@ -226,6 +226,7 @@ def build_audio(plan, out_wav):
         os.makedirs(d, exist_ok=True)
         for nm, x in (("dlg", dlg), ("fx", fxb), ("amb", amb), ("mus", mus.mean(1))):
             np.save(os.path.join(d, nm + ".npy"), x.astype(np.float32))
+        np.save(os.path.join(d, "mus2.npy"), mus.astype(np.float32))   # stereo music (Shorts re-cut it)
     mix = mus + mono[:, None]
     # gentle limiter
     pk = np.abs(mix).max()

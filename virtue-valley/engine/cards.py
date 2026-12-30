@@ -8,7 +8,7 @@ import skia
 from art import (H, W, clamp, draw_text, ease, ease_out, ease_out_back, ellipse, fill, font, glow, hexc, lin, mix, poly,
                  rad, rrect_path, shade, smooth_closed, smooth_open, soft_shadow, stroke, wrap)
 from characters import CAST, Pose
-from settings import PAD_X, PAD_Y, build
+from settings import PAD_X, PAD_Y, blit_layer, build
 from timeline import FPS, VIRTUE_COLORS, SPEAKER_LABEL
 import series
 import fxlib
@@ -31,12 +31,12 @@ def scene_still(setting, time="day", weather="clear", bridge="whole", blur=0.0, 
     s = skia.Surface(W, H)
     c = s.getCanvas()
     c.clear(skia.ColorBLACK)
-    c.drawImage(sc.layers["sky"], -PAD_X, -PAD_Y)
+    blit_layer(c, sc.layers["sky"])
     for (img, x, y, sp) in sc.clouds:
         c.drawImage(img, x, y)
-    c.drawImage(sc.layers["far"], -PAD_X, -PAD_Y)
+    blit_layer(c, sc.layers["far"])
     c.saveLayer(None, None)
-    c.drawImage(sc.layers["near"], -PAD_X, -PAD_Y)
+    blit_layer(c, sc.layers["near"])
     if sc.fruits:
         fxlib.draw_fruit_buds(c, sc, 0, None, 0)
     if tuple(sc.grade) != (1.0, 1.0, 1.0):
@@ -45,7 +45,7 @@ def scene_still(setting, time="day", weather="clear", bridge="whole", blur=0.0, 
         p.setBlendMode(skia.BlendMode.kModulate)
         c.drawPaint(p)
     c.restore()
-    c.drawImage(sc.layers["fg"], -PAD_X, -PAD_Y)
+    blit_layer(c, sc.layers["fg"])
     for (lx, ly, lr, lc, fl) in sc.lights:
         glow(c, lx, ly, lr, lc, 0.45)
     img = s.makeImageSnapshot()
