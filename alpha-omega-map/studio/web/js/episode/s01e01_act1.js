@@ -416,17 +416,18 @@ async function partC(S, c, b) {
   // "THERE'S A DRAGON IN THE WINDOW!"
   S.move('grace', 0.72, -1.2, { t: tL + 0.5, dur: 1.0, mode: 'run', yaw: [ET[0], ET[1]] });
   S.pose('grace', 'stand', { t: tL + 0.5, blend: 0.3 });
-  const l43 = S.at(tL + 0.55).line(43, { cam: { pos: [2.1, 1.1, 0.4], look: [0.6, 1.0, -1.3], fov: 40 }, face: 'fear', look: false, energy: 1.2 });
+  // over Eternity's shoulder: she runs into her close-up, face to the lens
+  const l43 = S.at(tL + 0.55).line(43, { cam: { pos: [1.7, 1.15, -0.72], look: [0.7, 0.98, -1.3], fov: 40, to: { pos: [1.62, 1.12, -0.76] } }, face: 'fear', look: false, energy: 1.2 });
   S.gest('grace', 'hop', { t: l43.t1 - 0.4, dur: 0.4 });
   S.look('grace', 'eternity', { t: l43.t0 + 0.6 });
-  const l44 = S.line(44, { cam: { ...LAMPCAM }, face: 'focused', look: false });
+  const l44 = S.line(44, { cam: { pos: [ET[0] + 0.12, 1.12, ET[1] - 0.62], look: [ET[0] - 0.06, 1.36, ET[1]], fov: 42 }, face: 'focused', look: false });
   // Blessing goes to the window. Rain. Just rain. But Truth is still growling at the glass.
   const BW = [-0.62, -2.12];
   S.pose('blessing', 'stand', { t: l43.t0, blend: 0.5 });
   S.move('blessing', BW[0], BW[1], { t: l43.t0 + 0.3, dur: 2.6, yaw: 185 });
   S.look('blessing', [-1.0, 1.5, -3.2], { t: l43.t0 + 2.8 });
   S.move('truth', -0.25, -2.05, { t: l43.t0, dur: 0.8, yaw: 185 });
-  const l45 = S.at(l44.t1 + 0.9).line(45, { cam: { pos: [0.08, 0.95, -2.42], look: [-0.7, 1.0, -2.0], fov: 40 }, face: 'worried', look: false });
+  const l45 = S.at(l44.t1 + 0.9).line(45, { cam: { pos: [-0.05, 1.02, -2.78], look: [-0.5, 1.02, -2.1], fov: 50 }, face: 'worried', look: false });
   S.look('blessing', 'truth', { t: l45.t0 + 0.6 });
   S.sfx('dog_growl', { t: l45.t0 + 0.3, gain: 0.45 });
   S.at(l45.t1 + 0.4);

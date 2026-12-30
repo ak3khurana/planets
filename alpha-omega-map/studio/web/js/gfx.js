@@ -493,6 +493,18 @@ const DRAW = {
     if (a > 0) {
       g.globalAlpha = a;
       const v = u - T1;
+      if (it.window) {
+        // a window onto next week's footage: the hole is cut out of this layer and the clips play underneath
+        const wx = W / 2 - 480, wy = 268, ww = 960, wh = 540;
+        g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = `rgba(0,0,0,${a})`; rrect(g, wx, wy, ww, wh, 26); g.fill(); g.restore();
+        g.strokeStyle = C.gold; g.lineWidth = 8; rrect(g, wx - 4, wy - 4, ww + 8, wh + 8, 30); g.stroke();
+        const pop = 1 + 0.08 * Math.max(0, 1 - v / 0.35);
+        g.save(); g.translate(W / 2, 150); g.scale(pop, pop);
+        g.font = '92px Luckiest'; g.lineWidth = 16; g.strokeStyle = C.night; g.strokeText(it.head || 'NEXT TIME ON THE MAP', 0, 0);
+        g.fillStyle = C.lgold; g.fillText(it.head || 'NEXT TIME ON THE MAP', 0, 0); g.restore();
+        g.font = '600 56px Fredoka'; g.lineWidth = 10; g.strokeStyle = C.night; g.strokeText(it.next, W / 2, 878); g.fillStyle = C.parch; g.fillText(it.next, W / 2, 878);
+        g.font = '500 36px Fredoka'; g.fillStyle = 'rgba(243,227,189,0.85)'; g.fillText(it.read || '', W / 2, 938);
+      } else {
       g.font = '84px Luckiest'; g.lineWidth = 16; g.strokeStyle = C.night; g.strokeText(it.head || 'NEXT TIME ON THE MAP', W / 2, 190);
       g.fillStyle = C.lgold; g.fillText(it.head || 'NEXT TIME ON THE MAP', W / 2, 190);
       // a little picture: sky above, the firmament, the waters below
@@ -514,6 +526,7 @@ const DRAW = {
       g.strokeStyle = C.gold; g.lineWidth = 6; rrect(g, px - pw / 2, py - ph / 2, pw, ph, 28); g.stroke();
       g.font = '600 58px Fredoka'; g.fillStyle = C.parch; g.fillText(it.next || 'Day Two: the waters above and the waters below!', W / 2, 805);
       g.font = '500 38px Fredoka'; g.fillStyle = 'rgba(243,227,189,0.8)'; g.fillText(it.read || 'Read ahead: Genesis 1:6-8', W / 2, 885);
+      }
     }
     // 3. the logo
     if (u > T2 - 0.2) { g.globalAlpha = 1; DRAW.logo(g, u - T2 + 0.2, { dur: (it.dur ?? 20) - T2 + 0.2, y: 0.42 }); }
