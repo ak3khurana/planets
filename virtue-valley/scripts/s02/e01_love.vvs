@@ -42,7 +42,7 @@ NARRATOR: Who will stop for Benny? And what does a muddy banana have to do with 
 === STORY | setting=vine_arbor | time=dawn | music=wonder
 @cast bo 0.55 happy
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome to the top of the valley.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome to the top of the valley.
 BO (joyful, point): Last night the Golden Blossom bloomed. This morning, I planted a grapevine!
 @give bible bo
 BO (thinking): Let me read from my Good Book... if I can find my spectacles.
@@ -216,7 +216,7 @@ RUBY (neutral, look=camera): First place. Core-rect... I guess.
 @emote ruby dots
 CODY (tired, sweat): Second... place... root... tastic.
 @sfx boing
-BO (happy, look=ruby): Hmm-hmm. Well run, Ruby! But where are Benny and Brij?
+BO (happy, look=ruby): Well run, Ruby! But where are Benny and Brij?
 @emotion ruby guilty
 @emotion cody guilty
 @music tension
@@ -311,7 +311,7 @@ BENNY (loving, whisper): Brij... you were MY good Samaritan.
 @give lantern ruby
 RUBY (guilty, look=camera, shot=close): I was like the priest. I saw Benny hurt and walked right past.
 CODY (guilty, sigh): And I was the temple helper. I looked... and I left.
-BO (loving, look=ruby): Hmm-hmm. A wrong turn is something you DID, not who you ARE. Love can turn around.
+BO (loving, look=ruby): A wrong turn is something you DID, not who you ARE. Love can turn around.
 RUBY (sad, look=benny): Benny, I'm sorry I ran past you. Winning wasn't worth it.
 CODY (embarrassed, look=benny): Me too, Benny. Next time, I'll be the someone.
 BENNY (happy, nod): I forgive you both.
@@ -327,7 +327,7 @@ RUBY (determined, look=brij): Brij, the first lantern should be hung by the one 
 @move ruby 0.56
 @give lantern brij
 BRIJ (surprised, look=ruby): Me? But I came last!
-BO (happy, look=camera): Hmm-hmm. In God's eyes, the last can be first.
+BO (happy, look=camera): In God's eyes, the last can be first.
 BRIJ (joyful, look=benny): Let's hang it together, Benny!
 @unprop lantern
 @prop lantern 0.58 y=high
@@ -350,7 +350,7 @@ STEP: is2 | Sharing what I have | gift
 STEP: not2 | Winning at any cost | storm
 STEP: is3 | Kind to someone who wasn't kind | heart
 STEP: not3 | Only loving those who love me | dots
-BO (happy): Hmm-hmm. Let's draw what love is, and what it isn't.
+BO (happy): Let's draw what love is, and what it isn't.
 @reveal is1
 BRIJ (happy): Love is stopping to help, even in a hurry.
 @reveal not1
@@ -374,7 +374,7 @@ BO (loving): And love isn't only for people who love us back. Jesus loved us fir
 @cast benny 0.77 happy
 @cast shelly 0.89 happy
 @prop lantern 0.58 y=high
-BO (happy): Hmm-hmm. Today, a careful brinjal stopped for a muddy banana.
+BO (happy): Today, a careful brinjal stopped for a muddy banana.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

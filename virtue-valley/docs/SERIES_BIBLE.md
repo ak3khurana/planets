@@ -34,8 +34,8 @@ All characters are warm, loved and forgivable. Mistakes are **never** punished w
 
 ### Grandpa Bo — Water Buffalo (elder, mentor) · speaker `BO`
 - Oldest in the valley, keeper of the Virtue Tree. Slate-brown, huge curved horns, bushy white brows and beard tuft, round spectacles (often lost — they're on his head), walking stick, green shawl.
-- Speaks slowly, warmly, with gentle humour. Starts wisdom with **"Hmm-hmm."** Loves parables and a smooth **Story Stone** he hands to whoever is about to tell the truth or a story.
-- Catchphrase: *"Hmm-hmm. Roots first, then fruits."*
+- Speaks slowly, warmly and plainly, with gentle humour, like a loving grandfather. He never hums or says "Hmm-hmm" (client direction). Loves parables and a smooth **Story Stone** he hands to whoever is about to tell the truth or a story.
+- Catchphrase: *"Roots first, then fruits."*
 - Adult layer: dry wit, proverbs that land for grown-ups too.
 
 ### Mama Clover — Cow (community mother) · `CLOVER`

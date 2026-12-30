@@ -35,7 +35,7 @@ NARRATOR: How did one tiny knot make one giant SPLASH? And can our friends fix t
 === STORY | setting=virtue_tree | time=dawn | music=wonder
 @cast bo 0.5 happy
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Virtue Tree.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome back to the Virtue Tree.
 @fx sparkles
 @sfx chime
 BO (proud, point): Look! The newest fruit, sky blue, lit up when Cody came early for the Sunset Lanterns.
@@ -136,15 +136,15 @@ BRIJ (determined): Let us ask Grandpa Bo. I'll show you my notebook's secret.
 @enter brij 0.32 from=left thinking
 @enter benny 0.22 from=left tired
 @give notebook brij
-BO (thinking): Hmm-hmm. Come in! Now, where are my spectacles?
+BO (thinking): Come in! Now, where are my spectacles?
 RUBY (happy, point): On your nose, Grandpa Bo!
 BO (happy): So they are. Little details! Gigi, why so soggy?
 GIGI (sad, sigh): Our bridge wobbled. All because of one little knot!
-BO (thinking, nod): Hmm-hmm. Long ago, a horseshoe lost one tiny nail.
+BO (thinking, nod): Long ago, a horseshoe lost one tiny nail.
 @sfx whoosh
 BO (slow): No nail? The shoe fell off. No shoe? The horse couldn't run. No horse? The message never came.
 BO (surprised): All for want of a nail!
-BO (loving, look=camera, shot=close): Hmm-hmm. Small things are not small when big things stand on them.
+BO (loving, look=camera, shot=close): Small things are not small when big things stand on them.
 @pause 1
 BRIJ (happy, idea): That is why I keep my secret!
 @give checklist brij
@@ -152,7 +152,7 @@ BRIJ (happy, idea): That is why I keep my secret!
 BENNY (surprised): Your big secret is a LIST?
 BRIJ (proud, point): A tiny list for a big memory. Measure twice. Tug every knot three times. And when you finish, say...
 BRIJ (happy, look=camera): "Let me check it one more time."
-BO (happy): Hmm-hmm. There's a word for that. Meticulous.
+BO (happy): There's a word for that. Meticulous.
 GIGI (thinking, question): Meti... what-a-lous?
 BENNY (excited, spin): Meti-COOL-ous!
 BO (happy, nod): Me-tic-u-lous. It means careful with every little detail.
@@ -227,7 +227,7 @@ NARRATOR: They fitted a new plank. And Gigi felt a warm glow inside: the proud f
 @move brij 0.44
 @caption Harvest Festival morning...
 @enter bo 0.84 from=right happy
-BO (happy): Hmm-hmm. Before the guests cross, someone must test it. Me.
+BO (happy): Before the guests cross, someone must test it. Me.
 @music tension
 @sfx heartbeat
 NARRATOR (whisper): The biggest test of all. Hold your breath with me...
@@ -238,7 +238,7 @@ NARRATOR (whisper): The biggest test of all. Hold your breath with me...
 @music triumph
 @sfx applause
 @fx confetti
-BO (joyful, shout): Hmm-hmm! Steady as a mountain!
+BO (joyful, shout): Steady as a mountain!
 ALL (joyful, cheer): Hooray!
 NARRATOR: The question in your pocket? Here's your answer!
 BO (proud, look=camera): Small things are not small when big things stand on them. And today, a VERY big thing stood on them!
@@ -257,7 +257,7 @@ NARRATOR: Brij's careful secret is so good, let's chant it together!
 @cast bo 0.5 happy
 @cast brij 0.62 happy
 @cast ruby 0.76 happy
-BO (happy): Hmm-hmm. Quick feet and careful eyes... what a team.
+BO (happy): Quick feet and careful eyes... what a team.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

@@ -41,7 +41,7 @@ NARRATOR: Who is this secret helper? And why stay a secret? Keep your eyes open,
 # ---------------------------------------------------------------- RECAP / BIG QUESTION (open loop 2)
 === STORY | setting=virtue_tree | time=dawn | music=wonder
 @cast bo 0.5 happy
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Great Virtue Tree.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome back to the Great Virtue Tree.
 BO (thinking): Let me count the glowing fruits... seven? Oh, these smudgy spectacles!
 @fx sparkles
 @sfx chime
@@ -98,12 +98,12 @@ SHELLY (worried, whisper, look=cody): I noticed something. Cody's leaves were dr
 @enter bo 0.5 from=left joyful
 @give spectacles bo
 @fx sparkles bo
-BO (joyful): Hmm-hmm! Clover! Someone cleaned my smudgy spectacles in the night!
+BO (joyful): Clover! Someone cleaned my smudgy spectacles in the night!
 CLOVER (surprised, exclaim): Oh, my stars and butter! And someone watered my window flowers!
 @enter gigi 0.3 from=left excited
 @emote gigi exclaim
 GIGI (surprised, point): Look, on the watering can! A tiny white thread, just like on Benny's wagon!
-BO (thinking, nod): Hmm-hmm. There was one on my spectacles, too.
+BO (thinking, nod): There was one on my spectacles, too.
 @enter cody 0.86 from=right shy
 @give flower cody
 CODY (shy): Um... somebody left this flower by my door. Tied with a white thread.
@@ -117,7 +117,7 @@ GIGI (determined, look=camera): Three kindnesses. Three white threads. One Secre
 CODY (excited, idea): Ooh! I bet the Keeper wins a shiny Kindness Badge! I want one!
 @exit cody to=right
 @sfx whoosh
-BO (thinking, look=camera): Hmm-hmm. A Kindness Badge? Oh, dear.
+BO (thinking, look=camera): A Kindness Badge? Oh, dear.
 
 # ---------------------------------------------------------------- SPOT QUESTION (prediction / attention)
 === QUESTION | kind=spot | seconds=6
@@ -145,12 +145,12 @@ CODY (excited, shout): Everyone, LOOK! Cody the Carrot is being KIND! Is anybody
 BENNY (surprised, shake, exclaim): Hey! I'm a banana, not a bean sprout!
 NARRATOR: Hmm. Is Cody being kind to HELP... or to be SEEN?
 @enter bo 0.86 from=right happy
-BO (thinking): Hmm-hmm. Cody, why so loud?
+BO (thinking): Cody, why so loud?
 CODY (proud): So everyone sees me earn my Kindness Badge!
 BO (loving): Cody... there is no Kindness Badge.
 @sfx slide quiet
 CODY (surprised, exclaim, shot=close): No BADGE?! Then why would the Keeper do it? What do they GET?
-BO (happy, look=camera): Hmm-hmm. Kindness is its own sunshine. The Keeper already has the reward. Watch, and you'll see.
+BO (happy, look=camera): Kindness is its own sunshine. The Keeper already has the reward. Watch, and you'll see.
 @enter gigi 0.68 from=right sneaky
 GIGI (sneaky, point, look=brij): AHA! Brij! That wagon was fixed PERFECTLY. And who's the neatest fixer around?
 BRIJ (surprised, exclaim): Me? Measure twice, cut once! But last night I was measuring the moon. Twice.
@@ -237,14 +237,14 @@ CODY (joyful, look=camera): I feel it! Sunshine inside! Better than any badge!
 @enter bo 0.84 from=right happy
 @enter shelly 0.14 from=left happy
 @give pebble bo
-BO (happy): Hmm-hmm. Watch this pebble, little ones.
+BO (happy): Watch this pebble, little ones.
 @unprop pebble
 @sfx splash
 @fx ripple
 BO (loving, point): One small pebble. Look how far the ripples travel!
 BO (sneaky, look=camera): Shelly's kindness reached Cody. A secret kindness reached Gigi. And Gigi's sorry reached Cody. Ripple, ripple, ripple!
 BO (happy, look=camera): See it, feel it, help it. Compassion is what your heart FEELS. Kindness is what your hands DO.
-BO (loving, look=camera): And my puzzle? Does a secret kindness still count? Hmm-hmm. Yes! The pond never asks who threw the pebble.
+BO (loving, look=camera): And my puzzle? Does a secret kindness still count? Yes! The pond never asks who threw the pebble.
 BO (loving, shot=close): One kind deed makes ripples that travel far.
 GIGI (determined, cheer): Then I'll be a Kindness Keeper too!
 @emote shelly heart
@@ -262,7 +262,7 @@ NARRATOR: Ready to make ripples with your voice? Let's chant!
 @cast cody 0.62 happy
 @cast brij 0.75 happy
 @cast benny 0.88 happy
-BO (happy): Hmm-hmm. Shelly helped in secret. Cody was kind, even when it was hard.
+BO (happy): Shelly helped in secret. Cody was kind, even when it was hard.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

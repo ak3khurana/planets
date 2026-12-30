@@ -23,7 +23,7 @@ BENNY (excited, bounce): Up, up and away! Wait... where is Cody?!
 GIGI (surprised, exclaim): He's not here?! He said he'd beat me!
 BRIJ (worried, look=bo): Cody has the map. No map... no flight.
 @sfx wind
-BO (worried, look=camera, shot=close): Hmm-hmm. And the morning wind will not wait.
+BO (worried, look=camera, shot=close): And the morning wind will not wait.
 NARRATOR: The fastest carrot in the valley... is late. How can the FASTEST be the LATEST?
 @sfx whoosh
 
@@ -32,7 +32,7 @@ NARRATOR: The fastest carrot in the valley... is late. How can the FASTEST be th
 # ---------------------------------------------------------------- RECAP / BIG QUESTION
 === STORY | setting=virtue_tree | time=day | music=wonder
 @cast bo 0.5 happy
-BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones! Look up at the Great Virtue Tree.
+BO (happy, wave, look=camera): Welcome back, little ones! Look up at the Great Virtue Tree.
 BO (proud, point): Honesty. Integrity. Compassion. Kindness. And Benny's Hard Work!
 @fx sparkles
 NARRATOR: Five fruits glowing! We're HALFWAY to the Golden Blossom!
@@ -116,7 +116,7 @@ CODY (scared, exclaim, shot=close): The bell?! That's not root-tastic. That's ro
 @caption 9:10
 @sfx wind
 NARRATOR: Ten past nine. The morning wind blew... and blew... and stopped.
-BO (sad, sigh): Hmm-hmm. The wind is gone. No flight today.
+BO (sad, sigh): The wind is gone. No flight today.
 NARRATOR: The balloon just bobbed in place. Up... and down.
 BENNY (sad, look=bo): I set three alarms. I came ten tiny minutes early!
 BENNY (sad, tear, shot=close): I just wanted to see my sunflowers from the sky.
@@ -132,12 +132,12 @@ NARRATOR (slow): See the falling leaves? Each one is a minute of waiting nobody 
 NARRATOR: Twenty minutes for Grandpa Bo. Twenty for Brij. Twenty for Gigi. Twenty for Benny.
 @caption 20 minutes x 4 friends = 80 minutes
 NARRATOR: That's eighty minutes of waiting!
-BO (loving, look=cody): Hmm-hmm. Cody. Walk a mile in Benny's peel.
+BO (loving, look=cody): Cody. Walk a mile in Benny's peel.
 @emotion cody guilty
 @pause 1
 CODY (guilty, shot=close): When I'm late... I spend everyone's time. Not just mine.
 CODY (sad, shrink): I'm a terrible carrot.
-BO (loving): Hmm-hmm. No, little root. You're a good carrot who made a late choice. Choices can change.
+BO (loving): No, little root. You're a good carrot who made a late choice. Choices can change.
 CODY (guilty, look=benny): Benny... everyone... I'm sorry I was late. I made you wait. Next time, I'll plan ahead.
 BENNY (sad): That really hurt, Cody.
 @pause 0.8
@@ -162,7 +162,7 @@ CODY (proud): Two minutes! Zoom!
 BRIJ (thinking): I measured it. Fifteen minutes.
 CODY (surprised, exclaim): FIFTEEN?! But I'm so fast!
 @enter bo 0.74 from=right happy
-BO (happy, nod): Hmm-hmm. Everyone thinks things take less time than they really do.
+BO (happy, nod): Everyone thinks things take less time than they really do.
 BO (thinking): I once planned to fix my roof in one afternoon. That was three summers ago.
 @action cody wiggle
 CODY (thinking): So... quarter to six, count back fifteen... half past five!
@@ -205,7 +205,7 @@ NARRATOR: Let's zoom to the hilltop!
 @enter cody 0.32 from=left proud
 @prop basket 0.4
 CODY (proud, cheer): Lantern basket, here! Ready to help!
-BO (surprised, exclaim): Cody? EARLY? Hmm-hmm. My spectacles must be fooling me.
+BO (surprised, exclaim): Cody? Early? My spectacles must be fooling me.
 CODY (happy, point): No trick, Grandpa Bo. It's really me!
 CODY (happy, look=camera): Gigi asked to see my sprint. I said, "I'd love to... later! I'm on my way!"
 CODY (excited): Then my basket strap snapped! But my Cushion of Time saved me!
@@ -246,7 +246,7 @@ NARRATOR: Let's chant Cody's plan together!
 @cast bo 0.56 happy
 @cast gigi 0.7 happy
 @cast brij 0.84 happy
-BO (happy): Hmm-hmm. This morning, Cody spent everyone's time. Tonight, he gave his time as a gift.
+BO (happy): This morning, Cody spent everyone's time. Tonight, he gave his time as a gift.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

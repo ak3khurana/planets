@@ -37,9 +37,9 @@ NARRATOR: This is Ruby. And that old tree... is her mother. Can fallen leaves ev
 @cast shelly 0.36 happy
 @prop lantern 0.36
 @give lantern shelly
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Eight Virtue Fruits are glowing!
+BO (happy, wave, look=camera): Good morning, little ones! Eight Virtue Fruits are glowing!
 SHELLY (proud, point): The newest is crimson, like a brave heart, from the night we found you in the mud!
-BO (happy, nod): Hmm-hmm. I'm still washing it off my hooves.
+BO (happy, nod): I'm still washing it off my hooves.
 NARRATOR: Honesty, integrity, compassion, kindness, hard work, punctuality, careful work, and courage. Only two to go!
 BO (thinking, look=camera): Today's virtue is Honoring Parents. Is it just doing what they say? Or something deeper... as deep as roots?
 BO (happy): Keep that question in your pocket.
@@ -240,7 +240,7 @@ NARRATOR: Let's say Ruby's chant together, nice and strong!
 @cast bo 0.55 happy
 @cast clover 0.72 happy
 @cast cody 0.86 happy
-BO (happy): Hmm-hmm. The deepest love is often the kind you never see... like roots.
+BO (happy): The deepest love is often the kind you never see... like roots.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime
@@ -289,7 +289,7 @@ NARRATOR: Next time on Virtue Valley... the series finale! Nine fruits glow, but
 @sfx bell
 NARRATOR: Harvest Night is three days away. So why is Grandpa Bo sitting all alone?
 @action bo sigh
-BO (sad, slow, shot=close): Hmm-hmm. Maybe old Bo is just... too slow for this valley now.
+BO (sad, slow, shot=close): Maybe old Bo is just... too slow for this valley now.
 NARRATOR: Find out in... The Golden Blossom!
 
 === OUTRO

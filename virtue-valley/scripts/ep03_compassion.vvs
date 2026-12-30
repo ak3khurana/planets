@@ -26,7 +26,7 @@ NARRATOR: Just two little words sent him here. Who said them? And can anyone bri
 # ---------------------------------------------------------------- RECAP / BIG QUESTION
 === STORY | setting=virtue_tree | time=dawn | music=wonder
 @cast bo 0.5 happy
-BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones! Look at our Virtue Tree.
+BO (happy, wave, look=camera): Welcome back, little ones! Look at our Virtue Tree.
 @fx sparkles
 @sfx chime
 BO (proud, point): Two fruits glow now! Gold for Honesty, when Gigi told the truth.
@@ -121,14 +121,14 @@ NARRATOR: Benny was still sad... but not alone. What Shelly did has a special na
 @prop basket 0.52
 @sfx birds
 @enter bo 0.2 from=left thinking
-BO (thinking): Hmm-hmm. I see an empty spot at our picnic.
+BO (thinking): I see an empty spot at our picnic.
 GIGI (guilty, look=bo): Cody called Benny "Spotty Benny." And I giggled.
 @emotion cody embarrassed
 BO (loving): Gigi, please fetch Mama Clover. She knows a secret about spots.
 @exit gigi to=right
 BO (happy, look=cody): Cody, walk a mile in his peel.
 CODY (surprised, question): But bananas don't lend out their peels!
-BO (happy): Hmm-hmm. Imagine you ARE Benny. Close your eyes. Remember last summer?
+BO (happy): Imagine you ARE Benny. Close your eyes. Remember last summer?
 @memory on
 @music sad
 NARRATOR: On the hottest day of summer, Cody's leafy top wilted. Floop! Everyone laughed. "Floppy-Top!"
@@ -138,7 +138,7 @@ CODY (hurt, shot=close): I laughed too, so nobody would see me cry. Inside, I fe
 @memory off
 @sfx heartbeat quiet
 CODY (sad, look=bo): Grandpa Bo... that's how Benny feels right now.
-BO (loving, nod): Hmm-hmm. Now you're walking in his peel.
+BO (loving, nod): Now you're walking in his peel.
 NARRATOR: Remember the question in your pocket? Listen...
 @music warm
 BO (loving, look=camera, shot=close): Compassion isn't just feeling sorry FOR someone. That's pity. Pity stays far away and says, "Poor you."
@@ -149,7 +149,7 @@ CODY (guilty): But I hurt him. Am I a bad carrot?
 BO (loving): That was something you DID. It's not who you ARE.
 BO (happy, look=camera): When someone hurts, say: I see you, I feel with you, I'm here for you.
 CODY (determined, nod): I want to be a noticer, like Shelly!
-BO (proud): Hmm-hmm. Go, little noticer.
+BO (proud): Go, little noticer.
 @sfx whoosh
 @exit cody to=right
 
@@ -246,7 +246,7 @@ NARRATOR: Hand on your heart! Let's say Grandpa Bo's words together!
 @fx spots shelly
 @fx spots benny
 @fx fireflies_on
-BO (happy): Hmm-hmm. See it, feel it, help it. Shelly did all three. And today, so did Cody.
+BO (happy): See it, feel it, help it. Shelly did all three. And today, so did Cody.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

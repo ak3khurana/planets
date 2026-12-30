@@ -36,7 +36,7 @@ NARRATOR: Someone hurt Shelly's heart. Now that someone is hurting too. What wil
 @cast bo 0.62 happy
 @give bible bo
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome back to the Spirit Vine.
 BO (loving): The Good Book says, "The fruit of the Spirit is love, joy, peace, patience, kindness..."
 @fx sparkles
 @sfx chime
@@ -45,7 +45,7 @@ NARRATOR: Four Spirit Fruits... five to go!
 @enter shelly 0.3 from=left happy
 @give painting shelly
 SHELLY (happy, look=bo): Grandpa Bo! I'm painting the picture for the Harvest Feast banner. And it has a secret in it!
-BO (happy, nod, look=camera): Hmm-hmm. A secret? Let's keep our eyes on that picture!
+BO (happy, nod, look=camera): A secret? Let's keep our eyes on that picture!
 BO (thinking, look=camera): Today's fruit is Kindness. Here's my question: is kindness only for people who are kind to us? Keep that question in your pocket.
 
 # ---------------------------------------------------------------- ACT 1 — the unkind remark
@@ -178,7 +178,7 @@ NARRATOR: Being kind to someone who wasn't kind to you? That's hard! Shelly need
 @cast bo 0.62 happy
 SHELLY (sad, look=bo): Grandpa Bo... is kindness only for people who are kind to us? Ruby wasn't kind to me.
 NARRATOR: Did you hear that? It's the question in our pocket!
-BO (loving, nod): Hmm-hmm. That's a big question for a small sheep.
+BO (loving, nod): That's a big question for a small sheep.
 @enter benny 0.84 from=right excited
 BENNY (excited, bounce): Is it supper time yet?
 BO (happy): Story first, Benny. Then supper.
@@ -285,7 +285,7 @@ ALL (joyful, cheer): Be kind, tender heart!
 # ---------------------------------------------------------------- MEMORY VERSE
 === VERSE | ref="Ephesians 4:32"
 TEXT: And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.
-BO (loving): Hmm-hmm. Shelly was kind, tender hearted and forgiving, just like God's Word says. Let's learn it together!
+BO (loving): Shelly was kind, tender hearted and forgiving, just like God's Word says. Let's learn it together!
 
 # ---------------------------------------------------------------- DIAGRAM (is / is not)
 === DIAGRAM | kind=chart | title="What Is Kindness?" | yes="Kindness is…" | no="Kindness is not…"
@@ -304,7 +304,7 @@ SHELLY (happy): Kindness saves a seat for someone sitting alone. It never leaves
 RUBY (guilty): Kindness uses words that build up. Not a "joke" that hurts. If they're not laughing, it's not a joke!
 @reveal is3
 @reveal not3
-BO (loving): Hmm-hmm. And kindness isn't only for kind people. Be kind first, even to the unkind, like King David.
+BO (loving): And kindness isn't only for kind people. Be kind first, even to the unkind, like King David.
 
 # ---------------------------------------------------------------- REWARD (Spirit Fruits 5/9)
 === SEED | time=dawn | music=wonder
@@ -317,7 +317,7 @@ BO (loving): Hmm-hmm. And kindness isn't only for kind people. Be kind first, ev
 @cast gigi 0.76 happy
 @cast brij 0.88 happy
 RUBY (happy, look=camera): My bruise is getting better. And so is my heart.
-BO (happy): Hmm-hmm. Last night, a little sheep was kind to someone who wasn't kind to her.
+BO (happy): Last night, a little sheep was kind to someone who wasn't kind to her.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

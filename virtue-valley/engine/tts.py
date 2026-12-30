@@ -19,7 +19,24 @@ KSR = 24000
 VERSION = "k3"
 
 # voice blend, speed, pitch (semitones, formants move with it), presence boost dB
+# v2 cast (client feedback: the cartoon pitch-shift sounded weird). Natural voices first:
+# no tape-style formant shift beyond +1 semitone, pitch lift at most ~2.5 semitones with formants
+# preserved, so the children sound young and bright but still like real voices.
 VOICES = {
+    "NARRATOR": dict(voice="af_heart", speed=1.02, semis=0.0, formant=0.0, air=1.5),
+    "HOST": dict(voice="af_heart:0.55,bf_emma:0.45", speed=1.0, semis=-0.5, formant=-0.5, air=1.0),
+    "bo": dict(voice="bm_george:0.8,bm_fable:0.2", speed=0.92, semis=-1.0, formant=-0.5, air=0.8),
+    "clover": dict(voice="bf_emma", speed=1.0, semis=0.5, formant=0.3, air=1.5),
+    "applewood": dict(voice="af_kore:0.6,bf_isabella:0.4", speed=0.92, semis=-1.0, formant=-0.5, air=1.0),
+    "gigi": dict(voice="af_bella:0.6,af_sky:0.4", speed=1.03, semis=2.0, formant=0.6, air=1.8),
+    "shelly": dict(voice="af_nicole:0.55,af_sky:0.45", speed=0.98, semis=2.2, formant=0.8, air=1.8),
+    "ruby": dict(voice="af_aoede:0.7,af_kore:0.3", speed=1.03, semis=1.6, formant=0.5, air=1.8),
+    "benny": dict(voice="am_puck:0.55,af_sky:0.45", speed=1.0, semis=2.2, formant=0.8, air=1.5),
+    "cody": dict(voice="am_liam:0.5,af_sky:0.5", speed=1.08, semis=2.5, formant=1.0, air=1.5),
+    "brij": dict(voice="hm_psi:0.45,am_michael:0.2,af_sky:0.35", speed=1.0, semis=2.2, formant=0.8, air=1.5),
+}
+
+VOICES_V1 = {
     "NARRATOR": dict(voice="af_heart", speed=1.02, semis=0.0, formant=0.0, air=1.5),
     "HOST": dict(voice="af_heart:0.55,bf_emma:0.45", speed=1.0, semis=-0.5, formant=-0.5, air=1.0),
     "bo": dict(voice="bm_george:0.75,am_fenrir:0.25", speed=0.9, semis=-2.0, formant=-2.0, air=0.5),
@@ -269,8 +286,8 @@ def _chain(p):
     fx.append(pb.PeakFilter(cutoff_frequency_hz=3200, gain_db=2.0, q=0.9))       # presence
     fx.append(pb.HighShelfFilter(cutoff_frequency_hz=8000, gain_db=p["air"], q=0.7))
     fx.append(pb.Compressor(threshold_db=-20, ratio=2.6, attack_ms=6, release_ms=90))
-    if p["shout"]:
-        fx.append(pb.Distortion(drive_db=3))
+    if p["shout"]:                      # v2: no distortion; a little more presence instead
+        fx.append(pb.PeakFilter(cutoff_frequency_hz=2500, gain_db=1.5, q=0.8))
     fx.append(pb.Gain(gain_db=p["gain"]))
     return pb.Pedalboard(fx)
 

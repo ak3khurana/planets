@@ -39,13 +39,13 @@ NARRATOR: How did one little goat dig up her own seed THREE times? And can somet
 @cast cody 0.36 excited
 @cast bo 0.62 happy
 @give bible bo
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome back to the Spirit Vine.
 CODY (excited, point): Look! Love, Joy... and sky blue for Peace!
 CODY (joyful, look=camera): Gigi and I built ONE tree-house! Peace inside, peace beside!
 NARRATOR: Three Spirit Fruits glow. Six to go!
 BO (thinking): The Good Book says, "The fruit of the Spirit is love, joy, peace, patience..."
 CODY (tired, sigh): Patience? The waiting one? Carrots are NOT good at waiting.
-BO (thinking, look=camera): Hmm-hmm. Here's my question. If God can do anything, why do good things take so long? Keep it in your pocket.
+BO (thinking, look=camera): Here's my question. If God can do anything, why do good things take so long? Keep it in your pocket.
 
 # ---------------------------------------------------------------- ACT 1 — the seed
 === STORY | setting=garden | time=day | music=playful | chapter="Three Weeks Is Forever"
@@ -143,9 +143,9 @@ BENNY (happy, wiggle): I don't mind. Bread soup is still bread!
 NARRATOR: And that brings us back to the snap.
 GIGI (sad, tear, shot=close): I broke it. The root snapped right off. Now it will never grow!
 @enter bo 0.68 from=right happy
-BO (happy): Hmm-hmm. Little Gigi, up before the sun?
+BO (happy): Little Gigi, up before the sun?
 GIGI (sad, look=bo): I dug up my seed three times, Grandpa Bo. Now it's broken.
-BO (thinking, nod): Hmm-hmm. I know a story about a very long wait. Now... where are my spectacles?
+BO (thinking, nod): I know a story about a very long wait. Now... where are my spectacles?
 GIGI (surprised, point): On your head, Grandpa Bo!
 BO (happy, look=camera): So they are! Waiting patiently for me all along.
 @give bible bo
@@ -207,7 +207,7 @@ GIGI (thinking, whisper): Noah waited months for God's "Go." I couldn't even wai
 @cast bo 0.6 loving
 @cast benny 0.84 happy
 @give bible bo
-BO (loving, look=gigi): Hmm-hmm. Remember the question in your pocket? Why do good things take so long?
+BO (loving, look=gigi): Remember the question in your pocket? Why do good things take so long?
 BO (loving, look=camera, shot=close): Waiting doesn't mean nothing is happening. While Noah waited, God was working. Like roots, growing where we can't see.
 BO (happy, look=gigi): And while we wait, God grows something in US, too. Patience!
 GIGI (thinking, wiggle): But HOW? Waiting is so... wiggly!
@@ -224,7 +224,7 @@ GIGI (embarrassed, look=benny): Sorry, Shelly. And sorry, Benny, for pushing in.
 BENNY (happy, wiggle): I'll make you a waiting chart! A sun for every happy waiting day.
 @sfx rustle
 GIGI (determined, look=camera): This time, I'll wait. With a happy heart!
-BO (proud): Hmm-hmm. Roots first, then fruits.
+BO (proud): Roots first, then fruits.
 
 # ---------------------------------------------------------------- PREDICT QUESTION
 === QUESTION | kind=predict | seconds=6
@@ -292,7 +292,7 @@ GIGI (joyful, look=camera): Thank you, God! Wait with a happy heart!
 # ---------------------------------------------------------------- MEMORY VERSE
 === VERSE | ref="Psalm 27:14"
 TEXT: Wait for the LORD. Be strong, and let your heart take courage. Yes, wait for the LORD.
-BO (loving): Hmm-hmm. King David wrote a song about waiting for God. Let's learn it together!
+BO (loving): King David wrote a song about waiting for God. Let's learn it together!
 
 # ---------------------------------------------------------------- DIAGRAM (two ways to wait)
 === DIAGRAM | kind=path | title="Two Ways to Wait"
@@ -330,7 +330,7 @@ NARRATOR: Which path will YOU choose?
 @cast gigi 0.44 happy
 @cast bo 0.6 happy
 @cast cody 0.76 happy
-BO (happy): Hmm-hmm. Waiting with God is never wasted.
+BO (happy): Waiting with God is never wasted.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

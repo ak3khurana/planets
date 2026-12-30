@@ -32,14 +32,14 @@ NARRATOR: Shelly is scared of the dark, of thunder, and of speaking up. What hap
 === STORY | setting=virtue_tree | time=day | weather=cloudy | music=wonder
 @cast bo 0.62 happy
 @cast brij 0.36 happy
-BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones, to the Great Virtue Tree!
+BO (happy, wave, look=camera): Welcome back, little ones, to the Great Virtue Tree!
 BO (proud, point): Look up! Honesty, integrity, compassion, kindness, hard work, punctuality...
 BRIJ (proud, nod): And violet, for meticulousness! Our new bridge is rock-solid. Measure twice, cut once!
 NARRATOR: Seven fruits glow. Just three to go!
 @sfx thunder
 @emote brij exclaim
 BRIJ (worried, look=bo): Oh dear. My notebook says a storm is coming by sundown.
-BO (thinking, look=camera): Hmm-hmm. Then today's virtue is Courage. Here's my question: is being brave the same as never feeling scared? Keep that question in your pocket.
+BO (thinking, look=camera): Then today's virtue is Courage. Here's my question: is being brave the same as never feeling scared? Keep that question in your pocket.
 
 # ---------------------------------------------------------------- ACT 1 — the small everyday fear
 === STORY | setting=meadow | time=sunset | weather=cloudy | music=playful | chapter="The Noticing Game"
@@ -50,9 +50,9 @@ BO (thinking, look=camera): Hmm-hmm. Then today's virtue is Courage. Here's my q
 @give paintbrush shelly
 @give lantern bo
 @sfx birds
-BO (happy): Hmm-hmm. Noticing Game! What did you notice in the woods today?
+BO (happy): Noticing Game! What did you notice in the woods today?
 CODY (excited, bounce): I noticed I'm the FASTEST carrot in the valley! Root-tastic!
-BO (thinking, nod): Hmm-hmm. You noticed... yourself.
+BO (thinking, nod): You noticed... yourself.
 BENNY (excited, wiggle): I noticed a banana-shaped cloud!
 @emotion shelly thinking
 @emote shelly idea
@@ -80,7 +80,7 @@ BO (loving, look=shelly): Shelly, I'll check the river gate. Please hang my lant
 @give lantern shelly
 @sfx gulp
 SHELLY (worried, nod): Y-yes, Grandpa Bo.
-BO (happy, whisper): Hmm-hmm. This old lantern has a secret. It shines brightest for a brave heart.
+BO (happy, whisper): This old lantern has a secret. It shines brightest for a brave heart.
 @exit bo to=right
 
 # ---------------------------------------------------------------- ACT 2 — Bo stuck (safe, calm)
@@ -89,7 +89,7 @@ BO (happy, whisper): Hmm-hmm. This old lantern has a secret. It shines brightest
 @cast bo 0.6 happy
 @prop mud 0.6
 @fx rain_on
-BO (happy, nod): Hmm-hmm. River gate shut. And our new bridge stands firm!
+BO (happy, nod): River gate shut. And our new bridge stands firm!
 @sfx splash
 @emote bo exclaim
 BO (surprised): Oh! My hooves are stuck in the mud!
@@ -215,7 +215,7 @@ ALL (determined, shout): All together! One, two, three... PULL!
 @move bo 0.72
 @music triumph
 @fx glow shelly
-BO (joyful): Hmm-hmm! Free as a buffalo in springtime!
+BO (joyful): Free as a buffalo in springtime!
 @fx rain_off
 @fx fireflies_on
 NARRATOR: The storm rolled away, and out came the fireflies.
@@ -223,12 +223,12 @@ NARRATOR: The storm rolled away, and out came the fireflies.
 BO (loving, look=shelly, shot=wide): Shelly, you heard me when nobody else could. Were you scared?
 SHELLY (shy, nod): So scared! My knees knocked like a woodpecker.
 NARRATOR: Remember the question in your pocket? Listen...
-BO (loving, look=camera, shot=close): Hmm-hmm. Courage isn't having no fear. Courage is fear holding hands with love.
+BO (loving, look=camera, shot=close): Courage isn't having no fear. Courage is fear holding hands with love.
 BO (loving, look=shelly, shot=wide): That's the lantern's secret, too. It shone brighter because your brave heart did.
 SHELLY (proud, look=camera): I'm a brave sheep. A scared-AND-brave sheep!
 CODY (embarrassed, look=shelly, shot=wide): Shelly, sorry I talked over you today. Your idea saved the night!
 @emote shelly heart
-BO (happy, look=camera): Hmm-hmm. Small brave things count too. Raising your hand. Trying something new. Saying sorry.
+BO (happy, look=camera): Small brave things count too. Raising your hand. Trying something new. Saying sorry.
 GIGI (happy, nod): Like saying sorry about the honey pot! My bravest thing ever.
 BO (loving, look=camera): Remember: brave isn't fearless — brave is doing right, even when I'm scared.
 
@@ -247,7 +247,7 @@ NARRATOR: Shelly found her courage. Let's chant it together, loud and brave!
 @cast cody 0.86 happy
 @give lantern shelly
 @fx fireflies_on
-BO (happy): Hmm-hmm. Tonight, one little sheep showed us... SHEAR courage.
+BO (happy): Tonight, one little sheep showed us... SHEAR courage.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

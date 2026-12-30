@@ -42,7 +42,7 @@ NARRATOR: Benny needs help. But he's too embarrassed to ask. Will anyone notice?
 @cast bo 0.62 happy
 @give bible bo
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Welcome back to the Spirit Vine, little ones!
+BO (happy, wave, look=camera): Welcome back to the Spirit Vine, little ones!
 BO (loving): The Good Book says, "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness..."
 @fx sparkles
 @sfx chime
@@ -50,7 +50,7 @@ BO (proud, point): Five fruits glow! Love, joy, peace, patience... and green for
 NARRATOR: Five Spirit Fruits... four to go!
 @enter gigi 0.28 from=left excited
 GIGI (excited, bounce): Grandpa Bo! It's the Great Apple Harvest! My team is going to win the Harvest Medal!
-BO (happy, nod): Hmm-hmm. Medals shine. But some things shine even longer.
+BO (happy, nod): Medals shine. But some things shine even longer.
 BO (thinking, look=camera): Today's fruit is Goodness. Here's my question: is goodness just NOT doing bad things? Or is it something more? Keep that question in your pocket.
 
 # ---------------------------------------------------------------- ACT 1 — the race for the medal
@@ -130,10 +130,10 @@ CODY (tired, whisper): But we worked SO hard, Gigi!
 BRIJ (thinking, whisper): And Benny has nothing for the fair. He won't even ask.
 @sfx snore
 @enter bo 0.4 from=left happy
-BO (happy, whisper): Hmm-hmm. Why is everyone whispering?
+BO (happy, whisper): Why is everyone whispering?
 GIGI (worried, whisper, look=bo): Grandpa Bo, we haven't done anything bad. Isn't that... good enough?
 NARRATOR: Did you hear that? It's the question in our pocket!
-BO (thinking, nod): Hmm-hmm. Let me tell you a story from the Good Book. About a hungry young woman... and a farmer who left extra on purpose.
+BO (thinking, nod): Let me tell you a story from the Good Book. About a hungry young woman... and a farmer who left extra on purpose.
 @give bible bo
 @music parable
 
@@ -199,7 +199,7 @@ GIGI (determined, whisper): We could leave extra apples for Benny!
 @cast applewood 0.86 happy
 @prop basket 0.6
 @emote benny zzz
-BO (loving, look=gigi): Hmm-hmm. And remember, the Good Book says, "Let's not be weary in doing good, for we will reap in due season, if we don't give up."
+BO (loving, look=gigi): And remember, the Good Book says, "Let's not be weary in doing good, for we will reap in due season, if we don't give up."
 @exit bo to=left
 NARRATOR: So Team Gigi tiptoed over... and did good, on purpose.
 @sfx pop
@@ -300,7 +300,7 @@ GIGI (loving, look=camera): Do good, don't give up!
 # ---------------------------------------------------------------- MEMORY VERSE
 === VERSE | ref="Galatians 6:9"
 TEXT: Let’s not be weary in doing good, for we will reap in due season, if we don’t give up.
-BO (loving): Hmm-hmm. Team Gigi got tired, but they didn't give up. Here's God's Word for every tired helper!
+BO (loving): Team Gigi got tired, but they didn't give up. Here's God's Word for every tired helper!
 
 # ---------------------------------------------------------------- DIAGRAM (three goodness seeds)
 === DIAGRAM | kind=seeds | title="Goodness Seeds"
@@ -314,7 +314,7 @@ BRIJ (happy): Seed one: see the need. Like noticing Benny picking up the squishy
 GIGI (happy): Seed two: do good on purpose. Like leaving extra apples, so Benny didn't have to ask.
 @reveal s3
 CODY (proud): Seed three: don't give up! Even when your leaves are wilting.
-BO (loving): Hmm-hmm. See it. Do it. Keep doing it. That's goodness.
+BO (loving): See it. Do it. Keep doing it. That's goodness.
 
 # ---------------------------------------------------------------- REWARD (Spirit Fruits 6/9)
 === SEED | time=sunset | music=wonder
@@ -326,14 +326,14 @@ BO (loving): Hmm-hmm. See it. Do it. Keep doing it. That's goodness.
 @cast gigi 0.64 happy
 @cast benny 0.76 happy
 @cast brij 0.88 happy
-BO (happy): Hmm-hmm. Today a team saw a need, did good on purpose, and didn't give up, even when they were tired.
+BO (happy): Today a team saw a need, did good on purpose, and didn't give up, even when they were tired.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime
 NARRATOR: The sixth Spirit Fruit is glowing! Orange, like a harvest sunset.
 ALL (joyful, cheer): Wooooow!
 GIGI (thinking, look=bo): Grandpa Bo... did WE make it glow?
-BO (loving, look=gigi): Hmm-hmm. God is good to us every day. His Spirit grew this goodness in you. You just kept saying yes.
+BO (loving, look=gigi): God is good to us every day. His Spirit grew this goodness in you. You just kept saying yes.
 BO (happy, look=camera): The Fruit of Goodness. Six fruits glow... three to go!
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE

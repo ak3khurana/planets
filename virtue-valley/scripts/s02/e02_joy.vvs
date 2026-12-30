@@ -37,7 +37,7 @@ NARRATOR: What's hiding in the reeds? And why is the grumpiest apple in the vall
 @prop lantern 0.58 y=high
 @give bible bo
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome back to the Spirit Vine.
 BO (proud, point): Look! One Spirit Fruit glows. Rose red, for Love!
 BENNY (joyful, look=camera): Love stops to help! Brij stopped for me in Muddy Hollow. And my ankle's all better. Watch!
 @action benny hop
@@ -158,12 +158,12 @@ SHELLY (sad, tear): What if she's lost forever?
 RUBY (angry, sigh): See? Worst. Day. EVER. A broken kite, a lost lamb, and muddy feet.
 @enter bo 0.8 from=right loving
 @give bible bo
-BO (loving): Hmm-hmm. A broken kite AND a lost lamb. That's a heavy day for two small hearts.
+BO (loving): A broken kite AND a lost lamb. That's a heavy day for two small hearts.
 RUBY (sad, look=bo): Grandpa Bo, how can anyone be happy on a day like this?
 BO (loving, nod): You can't always feel happy, Ruby. It's all right to be sad. Even Jesus cried when His friends were sad.
 BO (thinking): But happy and joy are not the same thing.
 RUBY (surprised): They're not?
-BO (happy): Hmm-hmm. Let me tell you a story from the Good Book. About a shepherd... and one lost sheep.
+BO (happy): Let me tell you a story from the Good Book. About a shepherd... and one lost sheep.
 SHELLY (surprised, look=bo): A lost SHEEP? Like me?
 BO (loving, look=shelly): Just like you.
 @sfx page
@@ -222,7 +222,7 @@ SHELLY (loving, whisper): He never stopped looking for the little one.
 @cast brij 0.66 worried
 @give kite_broken ruby
 @give bible bo
-BO (loving, look=shelly): Hmm-hmm. God is like that shepherd. He never stops loving you, or looking for you. On good days, and on worst days.
+BO (loving, look=shelly): God is like that shepherd. He never stops loving you, or looking for you. On good days, and on worst days.
 RUBY (thinking, look=bo): Even on grumpy days? Even... grumpy me?
 BO (loving, look=ruby): Especially grumpy you.
 @emote ruby heart
@@ -262,7 +262,7 @@ SHELLY (joyful, shout, shot=close): Woolly! Rejoice with me! I have found my lam
 ALL (joyful, cheer): Hooray!
 RUBY (joyful, jump): Ha-ha-ha! Wait... I'm LAUGHING! I haven't laughed all day!
 NARRATOR: Did you hear that? Ruby's joy came back while she was helping a friend and thanking God.
-BO (happy, look=camera): Hmm-hmm. Joy grows when we look up to God, and reach out to others.
+BO (happy, look=camera): Joy grows when we look up to God, and reach out to others.
 
 # ---------------------------------------------------------------- RESOLUTION 2 — the crooked kite flies
 === STORY | setting=meadow | time=sunset | music=warm | chapter="Sky Wobbler"
@@ -302,7 +302,7 @@ BO (joyful): But Paul had a joy deeper than happy. Listen.
 STEP: s1 | Thank God: count 3 gifts | gift
 STEP: s2 | Look up: God is with me | sun
 STEP: s3 | Share it: help someone smile | smile
-BO (happy): Hmm-hmm. Let's cut open the Fruit of Joy. Inside are three little seeds.
+BO (happy): Let's cut open the Fruit of Joy. Inside are three little seeds.
 @reveal s1
 RUBY (joyful): Seed one: Thank God! Count three gifts. Like Woolly, my friends, and Sky Wobbler.
 NARRATOR: Try it! Hold up a finger for each gift YOU can thank God for today. One... two... three!
@@ -324,7 +324,7 @@ BO (loving): Thank, look up, share. Three little seeds... one big joy.
 @cast brij 0.89 happy
 @give toy_lamb shelly
 @prop lantern 0.58 y=high
-BO (happy): Hmm-hmm. A broken kite and a lost lamb... and still, joy found its way home.
+BO (happy): A broken kite and a lost lamb... and still, joy found its way home.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

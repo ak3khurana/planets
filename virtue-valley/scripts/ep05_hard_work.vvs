@@ -29,7 +29,7 @@ NARRATOR: How does a banana flood his own garden? And could he ever grow somethi
 # ---------------------------------------------------------------- RECAP / BIG QUESTION (open loop 2)
 === STORY | setting=virtue_tree | time=dawn | music=wonder
 @cast bo 0.5 happy
-BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones!
+BO (happy, wave, look=camera): Welcome back, little ones!
 @fx sparkles
 @sfx chime
 BO (proud, point): Look! Four fruits glow. Gold for honesty. Blue for integrity. Pink for compassion. Green for kindness.
@@ -39,7 +39,7 @@ BO (thinking, look=camera): Today's virtue is Hard Work. Is it about being the b
 @sfx snore
 @enter benny 0.78 from=right sleepy
 BENNY (sleepy, zzz): Did somebody say... hard work? I'll pass.
-BO (happy, nod): Hmm-hmm. We'll see, Benny. We'll see.
+BO (happy, nod): We'll see, Benny. We'll see.
 
 # ---------------------------------------------------------------- ACT 1 — SETUP & SHORTCUT ONE (open loop 3: who wins?)
 === STORY | setting=garden | time=day | music=playful | chapter="Thirty Days to Grow"
@@ -52,7 +52,7 @@ BO (happy, nod): Hmm-hmm. We'll see, Benny. We'll see.
 @prop checklist 0.3
 @sfx birds
 @caption Day 1 of 30
-BO (happy, point): Hmm-hmm. Welcome to the Harvest Garden Contest! Every friend gets a plot, seeds, and thirty days to grow.
+BO (happy, point): Welcome to the Harvest Garden Contest! Every friend gets a plot, seeds, and thirty days to grow.
 CODY (excited, jump): Thirty days? I'll grow the fastest garden ever! Root-tastic!
 RUBY (determined): And mine will be the best. Core-rect!
 @give checklist brij
@@ -130,7 +130,7 @@ NARRATOR: A story about water? After THIS? Have YOU ever wanted to quit after a 
 @cast bo 0.64 happy
 @enter benny 0.4 from=left sad
 @sfx birds
-BO (happy): Hmm-hmm. Benny! You look like you wrestled a puddle... and the puddle won.
+BO (happy): Benny! You look like you wrestled a puddle... and the puddle won.
 BENNY (sad): I wanted my garden to grow fast.
 @fx ripple
 BO (thinking, point): See this little brook? Long ago, a mountain of hard rock stood in its way.
@@ -219,7 +219,7 @@ NARRATOR: Did you hear the special words? "You kept going even when it was hard!
 @unprop chart
 @prop sunflowers 0.14 scale=0.8
 @enter bo 0.86 from=right happy
-BO (happy, point): Hmm-hmm. Harvest Day! The prize goes to... Brij's perfect rows!
+BO (happy, point): Harvest Day! The prize goes to... Brij's perfect rows!
 @sfx applause
 @prop trophy 0.78
 @give trophy brij
@@ -230,7 +230,7 @@ BENNY (proud, shot=close): From mud soup... to sunflowers. They're small. But th
 @fx glow benny
 @sfx sparkle
 NARRATOR: See that glow? That's the joy of a job well done. Nobody can give it to you. You grow it.
-BO (proud): Hmm-hmm. A trophy stays on a shelf. That joy goes everywhere with you.
+BO (proud): A trophy stays on a shelf. That joy goes everywhere with you.
 BENNY (joyful, wiggle, look=camera): Sweetest feeling ever. And I'm a banana. I KNOW sweet!
 
 # ---------------------------------------------------------------- CHANT
@@ -245,7 +245,7 @@ NARRATOR: Big things grow from little steps. Let's chant it together!
 @cast bo 0.56 happy
 @cast ruby 0.72 happy
 @cast cody 0.86 happy
-BO (happy): Hmm-hmm. Benny took the steady road. A true hard worker!
+BO (happy): Benny took the steady road. A true hard worker!
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

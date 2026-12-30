@@ -38,7 +38,7 @@ NARRATOR: Will Benny keep his promise? Or turn back for home? And why does one l
 @cast bo 0.55 happy
 @give bible bo
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome back to the Spirit Vine.
 @fx sparkles
 @sfx chime
 BO (proud, point): Look! Six Spirit Fruits glow. Love. Joy. Peace. Patience. Kindness. And goodness, from all those extra apples!
@@ -155,14 +155,14 @@ BENNY (guilty, look=camera): I promised "no matter what." Then I said "just once
 @sfx knock
 @enter bo 0.8 from=right happy
 @give bible bo
-BO (happy): Hmm-hmm. I saw a light in the window. And a very droopy, very wet banana.
+BO (happy): I saw a light in the window. And a very droopy, very wet banana.
 BENNY (embarrassed): I fell in the pond. Twice.
 BENNY (sad): Grandpa Bo, I broke my promise. I went swinging, and now Sir Sproutsalot is all bent.
 BO (loving, nod): Thank you for telling me the truth. That took courage.
 BENNY (sad, sigh): Maybe I'm just not a promise-keeping banana.
 @fx undim
 @music warm
-BO (loving, look=benny): Hmm-hmm. A slip is something you DID, Benny. It's not who you ARE. And God gives us brand-new mornings.
+BO (loving, look=benny): A slip is something you DID, Benny. It's not who you ARE. And God gives us brand-new mornings.
 BO (happy, point): Let me tell you a story from the Good Book. About a man who kept one little habit, every single day.
 
 # ---------------------------------------------------------------- BIBLE STORY (Daniel 6)
@@ -221,7 +221,7 @@ BO (joyful): Daniel called back, "My God has sent his angel, and has shut the li
 @pmove daniel 0.32
 BO (happy): Not a scratch was on him, because he had trusted in his God.
 BENNY (thinking, whisper): Daniel never skipped, even with lions. I skipped for a rope swing.
-BO (loving): Hmm-hmm. Daniel was faithful because God was faithful to him. And God is faithful to you too.
+BO (loving): Daniel was faithful because God was faithful to him. And God is faithful to you too.
 
 # ---------------------------------------------------------------- RESOLUTION 1 — the cold open, paid off
 === STORY | setting=meadow | time=sunset | weather=rain | music=storm | chapter="The Soggy Promise"
@@ -249,7 +249,7 @@ BENNY (determined, shout): Hold on, Sprout! Hold on, Sprouty! Sir Sproutsalot, I
 @fx splash
 @enter bo 0.86 from=right happy
 @give lantern bo
-BO (happy, shot=wide): Hmm-hmm! I thought a faithful banana might be out tonight. May I walk with you?
+BO (happy, shot=wide): I thought a faithful banana might be out tonight. May I walk with you?
 BENNY (joyful, nod): Yes, please! Faithful friends stick together!
 NARRATOR: And that evening, three thirsty daisies got their drink. Right on time.
 
@@ -318,7 +318,7 @@ NARRATOR: The daisies get their drink, and they bloom.
 @reveal r2
 BENNY (proud): And people know they can count on me.
 @reveal r3
-BO (happy): Hmm-hmm. Every kept promise makes trust stronger. Faithful in little, faithful in much!
+BO (happy): Every kept promise makes trust stronger. Faithful in little, faithful in much!
 
 # ---------------------------------------------------------------- REWARD
 === SEED | time=sunset | music=wonder
@@ -331,7 +331,7 @@ BO (happy): Hmm-hmm. Every kept promise makes trust stronger. Faithful in little
 CODY (embarrassed, look=benny): Benny, sorry we said "just skip once." Next time, we'll help you keep your promise.
 RUBY (happy, nod): Core-rect! Promise-keepers stick together.
 NARRATOR: Remember the question in your pocket? Is a little promise a little thing?
-BO (loving, look=camera, shot=close): Hmm-hmm. Never. Little promises are where big trust grows. Faithful in little, faithful in much.
+BO (loving, look=camera, shot=close): Never. Little promises are where big trust grows. Faithful in little, faithful in much.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

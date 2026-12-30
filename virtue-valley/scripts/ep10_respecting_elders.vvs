@@ -15,7 +15,7 @@ THUMB_SETTING: virtue_tree
 @fx leaves_fall
 @sfx wind
 NARRATOR (slow): Three nights before Harvest Night, the keeper of the Virtue Tree sat all alone.
-BO (sad, sigh, shot=close): Hmm-hmm. Maybe old Bo is just... too slow for this valley now.
+BO (sad, sigh, shot=close): Maybe old Bo is just... too slow for this valley now.
 @fx dim
 @sfx heartbeat quiet
 NARRATOR (whisper): Look up. The nine fruits are growing dim.
@@ -29,7 +29,7 @@ NARRATOR: Who made Grandpa Bo feel so small? And without him... can the Golden B
 @cast bo 0.5 happy
 @caption Harvest Night: 3 days away
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Virtue Tree.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome back to the Virtue Tree.
 NARRATOR: Nine fruits glow now!
 BO (thinking, question): I'd count them again... if I could find my spectacles!
 NARRATOR (whisper): Psst! Can YOU see his spectacles? Shh... it's our secret!
@@ -47,12 +47,12 @@ BO (thinking, look=camera): Today's virtue is Respecting Elders. My question: wh
 @sfx birds
 @enter bo 0.47 from=left happy
 NARRATOR (slow): And here comes Grandpa Bo. Slowly... very... slowly.
-BO (happy, wave): Hmm-hmm. Good morning! Did I ever tell you about the giant turnip?
+BO (happy, wave): Good morning! Did I ever tell you about the giant turnip?
 ALL (tired): Yes, Grandpa. Three times!
 BO (thinking, question): Hmm. Now, where are my spectacles?
 @move gigi 0.34
-GIGI (happy, slow): Hmm-hmm... where... are... my... spec-ta-cles?
-BENNY (joyful, wiggle): Hmm-hmm! I'm sooo... slowww!
+GIGI (happy, slow): Oh dear... where... are... my... spec-ta-cles?
+BENNY (joyful, wiggle): Look at me! I'm so... very... slow!
 @sfx boing
 BO (happy, slow): Well... the lantern path starts at the old red barn, then...
 RUBY (proud, fast, point): Core-rect, we KNOW, Grandpa! Anyway, about MY lantern...
@@ -63,7 +63,7 @@ CODY (excited, shout): Come ON, Grandpa, you're too slow!
 @emotion bo hurt
 @fx dim
 @pause 1
-BO (hurt, slow, shot=close): Hmm-hmm. You young ones go on. Old Bo will just... sit a while.
+BO (hurt, slow, shot=close): You young ones go on. Old Bo will just... sit a while.
 @exit bo to=left
 NARRATOR: Did you see Grandpa Bo's face? The friends didn't notice. But I think YOU did.
 
@@ -133,7 +133,7 @@ NARRATOR: Listen closely. Are their words like yours?
 @enter cody 0.4 from=left guilty
 @enter ruby 0.53 from=left guilty
 @give lantern gigi
-BO (sad, sigh): Hmm-hmm. Maybe old Bo is just... too slow for this valley now.
+BO (sad, sigh): Maybe old Bo is just... too slow for this valley now.
 NARRATOR (whisper): The friends heard every word.
 @face bo left
 GIGI (guilty, slow, look=bo): Grandpa Bo? I copied your walk to be funny. It wasn't funny for you. I'm sorry.
@@ -144,7 +144,7 @@ ALL (shy): Will you forgive us?
 @pause 1.2
 @music warm
 @emotion bo loving
-BO (loving, slow): Hmm-hmm. Do you know why these old legs walk so slowly?
+BO (loving, slow): Do you know why these old legs walk so slowly?
 BO (loving, shot=close): Because they've walked a very long way... carrying this whole valley. Carrying all of you.
 @pause 0.8
 BO (loving, nod): I forgive you, little ones.
@@ -156,7 +156,7 @@ NARRATOR: Look! When hearts mend, the Virtue Tree glows again!
 BO (happy, thinking): Now, if only I could find my spectacles...
 RUBY (happy, point): May I help, Grandpa? They're on your nose!
 @sfx pop
-BO (joyful): Hmm-hmm-ha! So they are! Sometimes what we search for was with us all along.
+BO (joyful): Ha-ha! So they are! Sometimes what we search for was with us all along.
 
 # ---------------------------------------------------------------- ACT 4 — SHOW RESPECT, THEN NAME IT; THE OLD SONG
 === STORY | setting=cottage | time=day | music=playful | chapter="The Book of Grandpa Bo"
@@ -176,7 +176,7 @@ BENNY (proud, bow): I came early, with honey cakes!
 SHELLY (shy): Grandpa, will you tell us your stories, please? For The Book of Grandpa Bo.
 @give book shelly
 @give story_stone bo
-BO (happy, thinking): Hmm-hmm. Did I ever tell you about the giant turnip?
+BO (happy, thinking): Did I ever tell you about the giant turnip?
 @pause 0.5
 GIGI (excited, bounce): Yes! Tell it AGAIN, please!
 @sfx page
@@ -184,7 +184,7 @@ NARRATOR: Look! Eyes looking. Ears listening. Mouths quiet. Hearts open. Can YOU
 NARRATOR: Patient help. The best seat. Kind words. Asking for stories. That's respecting elders!
 @give notebook brij
 BRIJ (happy): Grandpa, may I please write down the lantern path?
-BO (happy, nod): Hmm-hmm. Red barn, bell tower, then follow the fireflies.
+BO (happy, nod): Red barn, bell tower, then follow the fireflies.
 BO (loving): Now, the Old Song. Say it after me: Roots go deep, and branches high.
 ALL (happy): Roots go deep, and branches high!
 BO (loving): Young and old, beneath one sky.
@@ -207,7 +207,7 @@ SHELLY (shy, loving): Grandpa Bo, this is for you.
 @drop book
 @give book bo
 @sfx page
-BO (loving, tear, shot=close): Hmm-hmm... a library, with my name on it. You are Story Keepers now.
+BO (loving, tear, shot=close): Oh, my... a library, with my name on it. You are Story Keepers now.
 @fx hearts bo
 CLOVER (loving): Listen to elders with love — their wisdom lights the way. Lead on, Grandpa!
 @exit bo to=right
@@ -231,7 +231,7 @@ NARRATOR: Up the lantern path... let's chant together!
 @cast brij 0.92 happy
 @fx lanterns
 @fx fireflies_on
-BO (happy, slow): Hmm-hmm. Ten virtues, truly lived. Now... sing with me.
+BO (happy, slow): Ten virtues, truly lived. Now... sing with me.
 ALL (joyful): Roots go deep, and branches high! Young and old, beneath one sky!
 @fx seed_glow
 @sfx chime
@@ -300,6 +300,6 @@ NARRATOR: This story is ending... but new Virtue Valley adventures are already g
 @give chart brij
 BRIJ (happy, point): I drew my own Virtue Tree! Each time I live a virtue, I add one fruit.
 NARRATOR: You can grow one at home, too!
-BO (loving, wave, look=camera): Hmm-hmm. Roots first, then fruits, little one. Goodnight.
+BO (loving, wave, look=camera): Roots first, then fruits, little one. Goodnight.
 
 === OUTRO

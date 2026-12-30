@@ -42,13 +42,13 @@ NARRATOR: What was Cody about to say? And how did two best friends stop speaking
 @cast bo 0.62 happy
 @give toy_lamb shelly
 @give bible bo
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones! Welcome back to the Spirit Vine.
+BO (happy, wave, look=camera): Good morning, little ones! Welcome back to the Spirit Vine.
 SHELLY (joyful, point): Look! Rose red, for Love. Love stops to help!
 SHELLY (loving): And sunshine gold, for Joy. Joy is deeper than happy!
 NARRATOR: Two Spirit Fruits glow. Seven to go!
 BO (thinking): The Good Book says, "The fruit of the Spirit is love, joy, peace..." Today: Peace.
 @sfx wind
-BO (thinking, look=camera): Hmm-hmm. Here's my question. When the thunder booms, and friends are fighting... can a heart still be full of peace? Keep that question in your pocket.
+BO (thinking, look=camera): Here's my question. When the thunder booms, and friends are fighting... can a heart still be full of peace? Keep that question in your pocket.
 
 # ---------------------------------------------------------------- ACT 1 — the quarrel
 === STORY | setting=forest | time=day | music=playful | chapter="Two Plans, One Tree"
@@ -151,12 +151,12 @@ CODY (scared, shout, look=gigi, shot=close): GIGI! I... I...!
 @enter bo 0.88 from=right happy
 @fx undim
 @music warm
-BO (happy, shot=wide): Hmm-hmm! Good evening! Let's get that lantern glowing. I've come for the bedtime story.
+BO (happy, shot=wide): Good evening! Let's get that lantern glowing. I've come for the bedtime story.
 CODY (embarrassed, look=bo): I... um... nothing. Never mind.
 NARRATOR: Hmm. What was Cody going to say?
 GIGI (angry, look=bo): Grandpa Bo, Cody and I are not speaking. Forever.
 CODY (angry, look=bo): Tell her I said... forever and a DAY.
-BO (thinking, nod): Hmm-hmm. Then let me tell you a story from the Good Book... about a storm.
+BO (thinking, nod): Then let me tell you a story from the Good Book... about a storm.
 @give bible bo
 @music parable
 
@@ -199,7 +199,7 @@ BO (loving): Jesus asked them, "Why are you so afraid? How is it that you have n
 @pact f1 lookup
 @pact f2 lookup
 NARRATOR: His friends said to one another, "Who then is this, that even the wind and the sea obey Him?"
-BO (loving): Hmm-hmm. The storm was big. But the One in the boat was bigger. And He was with them the whole time.
+BO (loving): The storm was big. But the One in the boat was bigger. And He was with them the whole time.
 BRIJ (thinking, whisper): If Jesus can calm a storm... can He help calm a quarrel?
 
 # ---------------------------------------------------------------- MENTOR: the peacemaker
@@ -213,7 +213,7 @@ BRIJ (thinking, whisper): If Jesus can calm a storm... can He help calm a quarre
 @cast bo 0.88 loving
 @give bible bo
 @give lantern brij
-BO (loving, look=brij): Hmm-hmm. I think He would love to, Brij. And often, He uses a peacemaker.
+BO (loving, look=brij): I think He would love to, Brij. And often, He uses a peacemaker.
 BO (loving, look=camera, shot=close): Jesus said, "Blessed are the peacemakers, for they shall be called children of God."
 BRIJ (thinking, idea): A peacemaker. Like a bridge-builder... but for hearts?
 BO (happy, nod): Exactly. Peace inside: trusting God is with you. Then peace beside: helping others make up.
@@ -267,7 +267,7 @@ NARRATOR: THAT's what Cody was trying to say! Did you guess it?
 @move gigi 0.43
 GIGI (loving, look=cody): Me too, a little. Here, Cody. Hold my hoof.
 @emote cody heart
-BO (loving, look=cody): Hmm-hmm. Remember the boat? The storm is loud. But God is right here, and He's bigger than any storm.
+BO (loving, look=cody): Remember the boat? The storm is loud. But God is right here, and He's bigger than any storm.
 CODY (loving, whisper): Dear God, please help me feel your peace.
 @pause 1
 NARRATOR: The thunder still rumbled. But inside Cody, something grew quiet and calm.
@@ -317,7 +317,7 @@ BRIJ (proud, look=camera): Measure twice, cut once... and make peace first!
 # ---------------------------------------------------------------- MEMORY VERSE
 === VERSE | ref="Matthew 5:9"
 TEXT: Blessed are the peacemakers, for they shall be called children of God.
-BO (loving): Hmm-hmm. Jesus said these words Himself. A treasure for every peacemaker. Let's learn it together!
+BO (loving): Jesus said these words Himself. A treasure for every peacemaker. Let's learn it together!
 
 # ---------------------------------------------------------------- DIAGRAM (three peacemaker seeds)
 === DIAGRAM | kind=seeds | title="Peacemaker Seeds"
@@ -342,7 +342,7 @@ NARRATOR: Plant these three seeds, and watch peace grow!
 @cast gigi 0.62 happy
 @cast brij 0.75 happy
 @cast shelly 0.88 happy
-BO (happy): Hmm-hmm. A storm outside, a storm inside. And God brought peace to both.
+BO (happy): A storm outside, a storm inside. And God brought peace to both.
 BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime

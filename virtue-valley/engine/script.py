@@ -9,6 +9,9 @@ KIDS = ["gigi", "shelly", "ruby", "benny", "cody", "brij"]
 EMOTIONS = ("neutral happy joyful excited sad hurt worried scared angry surprised guilty proud "
             "thinking sleepy determined embarrassed loving shy sneaky tired").split()
 ACTIONS = "jump hop bounce shake tremble nod headshake shrink spin wiggle lean wave cheer point sigh bow hug".split()
+# v2 acting poses (elbows): reach up/forward, hands to cheeks, crouch + cover eyes, lean + peek,
+# hand on chin, hands on hips, hands over mouth, shoulders up
+ACTIONS += "reach gasp hide peek think hips cover shrug".split()
 EMOTES = "exclaim question heart sparkle sweat zzz music idea storm tear anger dots star".split()
 SETTINGS = "meadow virtue_tree bakery garden river fair forest orchard cottage pond hilltop vine_arbor".split()
 TIMES = "dawn day sunset night".split()
@@ -20,7 +23,9 @@ PROPS = ("honeypot honeypot_cracked honeypot_golden honey_cakes basket lantern s
          "paintbrush paint_pot bell wool_thread sign balloon mud checklist book water_jug banana_peel "
          # added for Series 2
          "kite kite_broken nest seedling painting painting_ruined toy_lamb bread_loaf flowerpot umbrella "
-         "picnic_blanket sandcastle sandcastle_broken medal bible").split()
+         "picnic_blanket sandcastle sandcastle_broken medal bible "
+         # v2
+         "stool").split()
 MUSIC = "theme pastoral playful tension sad wonder triumph night think storm warm mystery reverent parable none".split()
 SFX = ("crash crack pop whoosh ding sparkle chime tick bell thunder splash boing knock magic "
        "drumroll applause birds wind heartbeat snore slide page gulp tada rustle clap").split()

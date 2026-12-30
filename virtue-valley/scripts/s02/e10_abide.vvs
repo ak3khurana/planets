@@ -39,7 +39,7 @@ NARRATOR: Can Gigi save it? Can a broken branch grow fruit... all by itself?
 @cast bo 0.5 happy
 @give bible bo
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Good morning, little ones. The storm is over. And look!
+BO (happy, wave, look=camera): Good morning, little ones. The storm is over. And look!
 NARRATOR: All nine Spirit Fruits are still glowing!
 BO (loving, point): Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control. Nine fruits, grown by God's Spirit.
 BO (thinking): But the storm broke a branch. And Gigi ran off to save it before I could tell her the vine's secret.
@@ -142,13 +142,13 @@ NARRATOR: Trying hard is good. But can a branch grow fruit just by trying hard? 
 GIGI (sad, look=bo): Grandpa Bo, we took SUCH good care of the branch. Water, a scarf, a song...
 BENNY (sad, nod): And a snack.
 GIGI (sad, tear): But it's wilting. Why?
-BO (loving, point): Hmm-hmm. Come and look, right where the branch broke off.
+BO (loving, point): Come and look, right where the branch broke off.
 @fx sparkles
 @sfx chime
 GIGI (surprised, exclaim): A tiny new green shoot! The vine is growing again!
 BO (loving): Life rises from the roots, through the vine, into every branch that stays joined. Your branch didn't need more care, little one. It needed the vine.
 GIGI (guilty, shy): And I said we graduated from Good Book time.
-BO (happy, slow, shot=close): Hmm-hmm. Little one... a branch never graduates from its vine.
+BO (happy, slow, shot=close): Little one... a branch never graduates from its vine.
 CODY (surprised): Never? Not even when it's REALLY good at growing fruit?
 BO (joyful): Especially then!
 BO (loving): Sit close, everyone. Let me tell you a story from the Good Book. Jesus Himself told it.
@@ -199,7 +199,7 @@ GIGI (thinking, whisper): That's why our branch wilted. And that's why I got so 
 @cast ruby 0.78 happy
 @cast brij 0.86 happy
 GIGI (sad, look=bo): I was like that broken branch. I tried to grow fruit all by myself.
-BO (loving): Hmm-hmm. But here is the best news of all. A broken branch can't climb back onto its vine.
+BO (loving): But here is the best news of all. A broken branch can't climb back onto its vine.
 BO (loving, shot=close): But when we wander away from God, we can come back the very moment we pray. Jesus always welcomes us home.
 GIGI (surprised, tear): Even me? Even after I said I graduated?
 BO (loving): Yes, even you, little one.
@@ -208,7 +208,7 @@ BO (loving): Yes, even you, little one.
 GIGI (shy, look=shelly): Shelly, I'm sorry I snapped at you. You were right. We needed the vine.
 SHELLY (loving, hug): I forgive you, Gigi.
 GIGI (determined, look=bo): Grandpa Bo, how do we stay joined to Jesus?
-BO (happy): Hmm-hmm. We pray. We listen to God's Word. We love and obey. Every single day.
+BO (happy): We pray. We listen to God's Word. We love and obey. Every single day.
 GIGI (excited, idea): Then the Rescue Team has a brand-new job!
 @give scarf gigi
 @move gigi 0.62 y=high
@@ -217,7 +217,7 @@ BRIJ (happy, nod): Not to save a broken branch...
 GIGI (joyful): ...but to help a joined one grow!
 @move gigi 0.44 y=ground
 BENNY (excited, look=bo): Grandpa Bo, can we have Good Book time now? Even before snack time?
-BO (joyful): Hmm-hmm-ha! Benny asking for the Good Book before a snack? Now THAT is fruit!
+BO (joyful): Ha-ha! Benny asking for the Good Book before a snack? Now THAT is fruit!
 BO (loving, look=camera): Stay close to the Vine, little ones.
 ALL (joyful): Stay close to the Vine!
 
@@ -238,7 +238,7 @@ GIGI (happy): Seed one: PRAY! Talk with God every day. Morning, night, and in be
 SHELLY (loving): Seed two: READ God's Word! That's how we listen to Him.
 @reveal s3
 BRIJ (happy): Seed three: LOVE and OBEY! Do what Jesus says, and love each other.
-BO (loving): Hmm-hmm. Pray. Read. Love and obey. That's how a branch stays close to the Vine.
+BO (loving): Pray. Read. Love and obey. That's how a branch stays close to the Vine.
 
 # ---------------------------------------------------------------- FINALE REWARD — the Fruit Parade (Galatians 5:22-23 recap)
 === SEED | time=night | music=wonder
@@ -251,7 +251,7 @@ BO (loving): Hmm-hmm. Pray. Read. Love and obey. That's how a branch stays close
 @cast brij 0.88 happy
 @fx fireflies_on
 @fx lanterns
-BO (happy): Hmm-hmm. The Nine-Fruit Party at last! Fruit Parade time: how did each fruit grow?
+BO (happy): The Nine-Fruit Party at last! Fruit Parade time: how did each fruit grow?
 BRIJ (loving): Love! I stopped to help Benny in Muddy Hollow.
 @fx glow brij
 RUBY (joyful): Joy! Deeper than happy, even with a broken kite.
@@ -269,7 +269,7 @@ CODY (loving): Gentleness! Gentle hands for a baby bird.
 RUBY (proud): Self-control! God helped me stop, breathe, and choose!
 BENNY (proud, wiggle): And I didn't lick the cake!
 GIGI (thinking, idea): Wait! Every fruit grew when we turned to God. Not one grew all by ourselves!
-BO (loving, shot=close): Hmm-hmm. Now you know the vine's secret. A branch can't grow fruit by itself. But joined to Jesus, it bears much fruit.
+BO (loving, shot=close): Now you know the vine's secret. A branch can't grow fruit by itself. But joined to Jesus, it bears much fruit.
 BO (loving): Say it with me. The fruit of the Spirit is...
 ALL (joyful): Love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control!
 @fx seed_glow
@@ -333,7 +333,7 @@ HOST: Share your child's "fruit moments" with other parents in the comments. You
 @sfx birds
 NARRATOR: Our story is ending... but look closely at the vine.
 GIGI (surprised, exclaim): Grandpa Bo! The new shoot has a brand-new bud!
-BO (happy, nod): Hmm-hmm. New adventures are growing, little one.
+BO (happy, nod): New adventures are growing, little one.
 BO (loving): In that same talk by the vine, Jesus said, "Love one another, even as I have loved you."
 NARRATOR: Coming soon to Virtue Valley... a brand-new series: Love One Another!
 GIGI (excited, bounce): Leaping lettuce! When? Tomorrow? Today? Right NOW?

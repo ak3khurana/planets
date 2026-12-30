@@ -36,7 +36,7 @@ NARRATOR: How did a baby bird end up down here? And will Cody's hands help it...
 @cast bo 0.55 happy
 @give bible bo
 @sfx birds
-BO (happy, wave, look=camera): Hmm-hmm. Welcome back, little ones, to the Spirit Vine!
+BO (happy, wave, look=camera): Welcome back, little ones, to the Spirit Vine!
 @fx sparkles
 @sfx chime
 BO (proud, point): Seven Spirit Fruits glow! Love, joy, peace, patience, kindness, goodness... and royal blue, for faithfulness.
@@ -48,7 +48,7 @@ CODY (excited, shout): Morning! Super-strong high five, Grandpa Bo!
 @action cody jump
 @sfx boing
 @fx screen_shake
-BO (surprised, spin): Oof! Hmm-hmm... now where did my spectacles go?
+BO (surprised, spin): Oof! Now, where did my spectacles go?
 BENNY (happy, point): On your head, Grandpa Bo. Again!
 BO (thinking, look=camera): Today's fruit is Gentleness. Here's my question: is gentle the same as weak? Keep that question in your pocket.
 
@@ -156,7 +156,7 @@ NARRATOR: Keep your answer ready. Here comes Grandpa Bo!
 @enter bo 0.78 from=right happy
 @enter benny 0.92 from=right tired
 BENNY (tired, sweat): I ran... so fast... my peel is sweating!
-BO (happy, slow): Hmm-hmm. Thank you, Benny. Now, everyone, still and quiet. A little bird needs big gentleness.
+BO (happy, slow): Thank you, Benny. Now, everyone, still and quiet. A little bird needs big gentleness.
 BO (thinking, point): See? Its mama is watching from that branch. Once it's back in its nest, she'll take care of it.
 CODY (guilty, shot=close): Grandpa Bo, it's my fault. I shoved the tree. And I'm too rough to help.
 BO (loving, look=cody): You did a rough thing, Cody. That's not who you are. Your strength is a gift from God. It just needs to learn gentle.
@@ -181,7 +181,7 @@ NARRATOR: Grandpa Bo lifted the nest back onto its branch with his big, strong h
 ALL (joyful, whisper): Yaaay!
 @emotion cody sad
 CODY (sad, look=benny): The bird is okay. But Benny's still mad. And Shelly's castle is squashed.
-BO (loving, look=cody): Hmm-hmm. Gentle hands are only half of it. Come and sit, all of you.
+BO (loving, look=cody): Gentle hands are only half of it. Come and sit, all of you.
 BO (happy): Let me tell you a story from the Good Book. About the strongest One of all... and some very little children.
 
 # ---------------------------------------------------------------- BIBLE STORY (Mark 10:13-16)
@@ -224,7 +224,7 @@ BO (loving, slow): Then He took the children in His arms, laid His hands on them
 @pmove mom 0.28
 NARRATOR: No child was too little, or too wiggly, for Jesus. The strongest One of all, who calmed a storm with a word, was gentle with little children.
 CODY (thinking, whisper): Jesus was strong AND gentle. His helpers used shooing words. Jesus used welcoming words.
-BO (loving): Hmm-hmm. That's gentleness, Cody. Not weak. Strength, held gently, for someone smaller.
+BO (loving): That's gentleness, Cody. Not weak. Strength, held gently, for someone smaller.
 CODY (determined, whisper): Then I want gentle hands. And gentle words too.
 
 # ---------------------------------------------------------------- RESOLUTION — a gentle answer (peak)
@@ -291,7 +291,7 @@ NARRATOR: But down THIS path... a gentle answer. "I'm sorry. I was too rough."
 CODY (happy): And Benny's anger melted, like butter in the sun!
 @reveal r2
 ALL (joyful): Friends again!
-BO (loving): Hmm-hmm. A harsh word stirs up anger. A gentle answer turns it away.
+BO (loving): A harsh word stirs up anger. A gentle answer turns it away.
 
 # ---------------------------------------------------------------- REWARD
 === SEED | time=sunset | music=wonder
@@ -302,9 +302,9 @@ BO (loving): Hmm-hmm. A harsh word stirs up anger. A gentle answer turns it away
 @cast gigi 0.84 happy
 @give bible bo
 NARRATOR: Remember the question in your pocket? Is gentle the same as weak?
-BO (loving, look=camera, shot=close): Hmm-hmm. Never! A big, strong horse can learn to walk slow and soft. It is still strong! Gentleness is strength under control.
+BO (loving, look=camera, shot=close): Never! A big, strong horse can learn to walk slow and soft. It is still strong! Gentleness is strength under control.
 GIGI (surprised, exclaim): Leaping lettuce! So being gentle is actually STRONG!
-BO (proud, point): Hmm-hmm. Look up, everyone.
+BO (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime
 NARRATOR: The eighth Spirit Fruit is glowing! Soft pink, like a baby bird's fluffy feathers.
