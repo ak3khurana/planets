@@ -17,7 +17,7 @@ THUMB_SETTING: virtue_tree
 NARRATOR (slow): Three nights before Harvest Night, the keeper of the Virtue Tree sat all alone.
 BO (sad, sigh, shot=close): Hmm-hmm. Maybe old Bo is just... too slow for this valley now.
 @fx dim
-@sfx heartbeat
+@sfx heartbeat quiet
 NARRATOR (whisper): Look up. The nine fruits are growing dim.
 NARRATOR: Who made Grandpa Bo feel so small? And without him... can the Golden Blossom ever bloom?
 @sfx whoosh

@@ -136,7 +136,7 @@ NARRATOR: On the hottest day of summer, Cody's leafy top wilted. Floop! Everyone
 CODY (hurt, shot=close): I laughed too, so nobody would see me cry. Inside, I felt so small.
 @emote cody tear
 @memory off
-@sfx heartbeat
+@sfx heartbeat quiet
 CODY (sad, look=bo): Grandpa Bo... that's how Benny feels right now.
 BO (loving, nod): Hmm-hmm. Now you're walking in his peel.
 NARRATOR: Remember the question in your pocket? Listen...
