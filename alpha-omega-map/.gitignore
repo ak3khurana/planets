@@ -1,6 +1,6 @@
 tools/.cache/
 output/
-build/
+/build/
 __pycache__/
 
 # Downloaded third-party media: kept out of git until each file's licence is reviewed
