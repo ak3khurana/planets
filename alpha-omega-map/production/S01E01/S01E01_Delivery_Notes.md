@@ -11,7 +11,7 @@
 | `S01E01_Thumbnail_A_No_Sun.jpg` | Thumbnail, concept A from the brand kit (in this folder). |
 | `S01E01_QC_Before_After.jpg` | The ten Act Three shots and Grace's scared face, before and after the last fix pass (in this folder). |
 
-**Sound:** every part is matched to **-16 LUFS**, and the joined mix is peak-limited to **-1.9 dBFS**. This came after a check found the parts ranging from -26 LUFS (the main titles) to -14.7 LUFS, with peaks up to -0.2 dBFS. YouTube plays everything at about -14 LUFS, so the episode will sound even, with headroom to spare.
+**Sound:** every part is matched to **-16 LUFS**, and the joined mix is peak-limited to **-1.9 dBFS**. Measured on the finished 1080p master (21:55): **-16.1 LUFS integrated, true peak -2.0 dBTP, loudness range 7.5 LU** (the master's audio got one extra oversampled limiter pass, because AAC encoding had pushed the true peak to -0.4 dBTP). This came after a check found the parts ranging from -26 LUFS (the main titles) to -14.7 LUFS, with peaks up to -0.2 dBFS. YouTube plays everything at about -14 LUFS, so the episode will sound even, with headroom to spare.
 
 **Runtime:** 21:54. This is about two minutes over the 15–20 minute target. See "Trimming to 20:00" below.
 
