@@ -12,6 +12,7 @@ ACTIONS = "jump hop bounce shake tremble nod headshake shrink spin wiggle lean w
 # v2 acting poses (elbows): reach up/forward, hands to cheeks, crouch + cover eyes, lean + peek,
 # hand on chin, hands on hips, hands over mouth, shoulders up
 ACTIONS += "reach gasp hide peek think hips cover shrug breathe".split()
+ACTIONS += ["tap"]                        # v3: knock twice on the chest ("I feel hollow")
 EMOTES = "exclaim question heart sparkle sweat zzz music idea storm tear anger dots star".split()
 SETTINGS = "meadow virtue_tree bakery garden river fair forest orchard cottage pond hilltop vine_arbor".split()
 TIMES = "dawn day sunset night".split()
@@ -52,7 +53,7 @@ DELIVERY = "whisper shout slow fast".split()
 SHOTS = "close medium wide".split()
 HEADER_KEYS = ["EPISODE", "VIRTUE", "TITLE", "MANTRA", "LOGLINE", "THUMB_TEXT", "THUMB_CHAR",
                "THUMB_EMOTION", "THUMB_PROP", "THUMB_SETTING"]
-OPTIONAL_HEADER = ["SERIES"]
+OPTIONAL_HEADER = ["SERIES", "ENGINE"]   # ENGINE: 3 = expressive voices, silent like/subscribe
 
 SPEAKER_TO_ID = {s: s.lower() for s in SPEAKERS}
 
@@ -236,9 +237,16 @@ def parse_directive(raw, lineno, errors):
             chk_x(args[1])
         if kw.get("y", "ground") not in ("ground", "table", "shelf", "high"):
             errors.append(f"{lineno}: prop y must be ground/table/shelf/high")
+    elif name == "roll":                       # v3: a prop tumbles off its table and rolls to x
+        if need(2):
+            if args[0] not in PROPS:
+                errors.append(f"{lineno}: unknown prop '{args[0]}'")
+            chk_x(args[1])
     elif name in ("unprop", "drop"):
         if need(1) and args[0] not in PROPS:
             errors.append(f"{lineno}: unknown prop '{args[0]}'")
+        if name == "drop" and "x" in kw:
+            chk_x(kw["x"])
     elif name == "swap":
         if need(2):
             for a in args[:2]:

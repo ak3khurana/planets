@@ -27,7 +27,7 @@ ACTION_DUR = {"jump": 0.9, "hop": 0.55, "bounce": 1.4, "shake": 0.7, "tremble": 
               "shrink": 1.6, "spin": 0.6, "wiggle": 1.0, "lean": 1.3, "wave": 1.5, "cheer": 1.3, "point": 1.6,
               "sigh": 1.5, "bow": 1.4, "hug": 2.0, "breathe": 2.6,
               "reach": 1.8, "pickup": 0.7, "gasp": 1.5, "hide": 2.4, "peek": 2.0, "think": 2.6, "hips": 2.2,
-              "cover": 1.8, "shrug": 1.3}
+              "cover": 1.8, "shrug": 1.3, "tap": 1.7}
 NAME_RX = {cid: re.compile(rx) for cid, rx in {
     "gigi": r"\bGigi\b", "shelly": r"\bShelly\b", "ruby": r"\bRuby\b", "benny": r"\bBenny\b",
     "cody": r"\bCody\b", "brij": r"\bBrij\b", "clover": r"\b(?:Mama )?Clover\b",
@@ -47,6 +47,9 @@ def get_scene(setting, time, weather, bridge="whole"):
             _scene_cache.pop(next(iter(_scene_cache)))
         _scene_cache[key] = build(setting, time, weather, bridge)
     return _scene_cache[key]
+
+
+ROLL_DUR = 1.5
 
 
 def wx(x):
@@ -375,6 +378,19 @@ class Stage:
             self.add_prop(a[0], a[1], kw.get("y", "ground"), kw.get("scale", 1.0), t)
             if t > self.plan.start + 0.3 and not kw.get("quiet"):
                 self.particles.puff(wx(a[1]), self.prop_y(kw.get("y", "ground"), wx(a[1])) - 30, t)
+        elif n == "roll":
+            # v3: the prop tips off its table (if it is on one), lands and rolls along the ground,
+            # slowing down, to its new spot
+            pr = self.find_prop(a[0])
+            if pr:
+                if pr.get("holder") and self.actors.get(pr["holder"]):
+                    self.actors[pr["holder"]].holding = None
+                pr["holder"] = None
+                x1 = wx(float(a[1]))
+                y1 = self.prop_y(kw.get("y", "ground"), x1)
+                pr.pop("fall", None); pr.pop("setdown", None)
+                pr["roll"] = (t, pr["x"], pr["y"], x1, y1)
+                pr["x"], pr["y"] = x1, y1
         elif n == "unprop":
             pr = self.find_prop(a[0])
             if pr:
@@ -453,6 +469,9 @@ class Stage:
                     big = PROP_SIZE.get(pr["id"], 80) >= 120
                     pr["x"] = act.x + (95 if big else 70) * act.facing
                     pr["y"] = GROUND_Y + 6
+                    if kw.get("x"):                # v3: set it down at a given spot (e.g. back on the table)
+                        pr["x"] = wx(float(kw["x"]))
+                        pr["y"] = self.prop_y(kw.get("y", "ground"), pr["x"])
                     # does it break? (a crash sound or a swap to its broken self follows) - otherwise it is set down
                     breaks = any(0 <= e[0] - t < 1.3 and ((e[1].name == "sfx" and e[1].args and e[1].args[0] in
                                  ("crash", "smash", "shatter", "thud", "splat", "clatter", "break"))
@@ -465,7 +484,8 @@ class Stage:
                         if big:
                             y0 += 0.62 * PROP_SIZE.get(pr["id"], 80) * 0.5
                         pr["setdown"] = (t, x0, y0, pr["x"], pr["y"])
-                        act.action, act.action_t = "pickup", t
+                        high = pr["y"] < GROUND_Y + act.yo - 200
+                        act.action, act.action_t = ("reach" if high else "pickup"), t
                     self.beat = (t, act.id, [(x0, y0), (pr["x"], pr["y"])], 2.0)
                     pr["t"] = -9
                 pr["holder"] = None
@@ -765,6 +785,37 @@ class Renderer:
                     draw_prop(c, pr["id"], t)
                     c.restore()
                     continue
+                rl = pr.get("roll")
+                if rl is not None and 0 <= t - rl[0] < ROLL_DUR + 0.5:
+                    t0, x0, y0, x1, y1 = rl
+                    u = (t - t0) / ROLL_DUR
+                    if u < 1:
+                        drop = y1 - y0
+                        uf = 0.26 if drop > 20 else 0.0
+                        lead = 0.1 if uf else 0.0
+                        if u < uf:                       # tips off the table edge
+                            v = u / uf
+                            x = x0 + (x1 - x0) * lead * v
+                            y = y0 + drop * v * v
+                        else:                            # lands, bounces once, rolls and slows down
+                            v = (u - uf) / (1 - uf)
+                            e = 1 - (1 - v) ** 2.4
+                            x = x0 + (x1 - x0) * (lead + (1 - lead) * e)
+                            y = y1 - (abs(math.sin(math.pi * min(1.0, v * 2.2))) * 34 * (1 - v) if uf else 0.0)
+                        r = 17 * pr["scale"]
+                        c.save()
+                        c.translate(x, y - r)
+                        c.rotate(math.degrees((x - x0) / r) * (1 if x1 >= x0 else -1))
+                        fxlib.rolled_scroll(c, r)
+                        c.restore()
+                        continue
+                    if 1 <= u and t - t0 < ROLL_DUR + 0.5:  # settles: it unrolls with a little squash
+                        v = (t - t0 - ROLL_DUR) / 0.5
+                        sq = math.sin(math.pi * v) * (1 - v)
+                        c.save(); c.translate(pr["x"], pr["y"])
+                        c.scale(pr["scale"] * (0.55 + 0.45 * min(1.0, v * 2.5)) * (1 + 0.1 * sq), pr["scale"] * (1 - 0.1 * sq))
+                        fxlib.prop_shadow(c, pr["id"]); draw_prop(c, pr["id"], t); c.restore()
+                        continue
                 fall = pr.get("fall")
                 if fall is not None:
                     t0, x0, y0, x1, y1, fdir = fall

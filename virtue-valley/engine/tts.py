@@ -63,6 +63,19 @@ EMO = {
 }
 DELIVERY = {"whisper": (0.95, 0.0, -5.0), "shout": (1.05, 1.2, 3.0), "slow": (0.86, 0.0, 0.0),
             "fast": (1.14, 0.3, 0.0)}
+# ENGINE 3 (from Episode 2): expressive delivery. The pitch melody of each sentence is widened
+# around its own median (lively lines) or kept steady (sad, tired, guilty lines); words written
+# in CAPITALS get a gentle pitch-and-loudness lift; yes/no questions end on a clear rise.
+# Done with Praat's PSOLA resynthesis, so the timing (and every word timestamp) is unchanged.
+EXPRESSIVE = False
+RANGE = {"excited": 1.35, "joyful": 1.35, "surprised": 1.35, "happy": 1.25, "scared": 1.2, "proud": 1.2,
+         "determined": 1.15, "worried": 1.12, "thinking": 1.15, "loving": 1.12, "angry": 1.15,
+         "embarrassed": 1.1, "shy": 1.08, "sneaky": 1.1, "sad": 1.0, "hurt": 1.0, "guilty": 1.0,
+         "tired": 0.95, "sleepy": 0.92, "neutral": 1.15, None: 1.15}
+RANGE_SPEAKER = {"NARRATOR": 1.05, "HOST": 0.92, "bo": 0.95, "clover": 1.0, "applewood": 0.95}
+LIVELY = {"excited", "joyful", "surprised", "scared"}
+WH_WORDS = {"what", "why", "who", "whom", "where", "when", "how", "which", "whose"}
+
 # kid-friendly pace: every voice a touch slower (never faster than before), no line faster than
 # PACE_HI, and a little more air after each sentence so young listeners can keep up
 PACE, PACE_LO, PACE_HI, PAUSE_ADD = 0.94, 0.8, 1.02, 0.06
@@ -116,8 +129,9 @@ def params(speaker, emotion=None, delivery=None):
         voice = voice + ",af_nicole:" + ("0.8" if speaker not in ("bo", "benny", "cody", "brij") else "0.35")
     speed = v["speed"] * sp
     paced = speed * PACE
-    if paced > PACE_HI:
-        paced = PACE_HI
+    hi = 1.05 if (EXPRESSIVE and emotion in LIVELY) else PACE_HI   # v3: a little more lift when excited
+    if paced > hi:
+        paced = hi
     elif paced < PACE_LO:
         paced = min(speed, PACE_LO)
     out = dict(voice=voice, speed=round(paced, 3), semis=round(v["semis"] + se, 2),
@@ -125,6 +139,8 @@ def params(speaker, emotion=None, delivery=None):
                shout=delivery == "shout", pause=PAUSE_ADD)
     if v.get("lang"):
         out["lang"] = v["lang"]
+    if EXPRESSIVE and delivery != "whisper":
+        out["mod"] = round(min(1.4, RANGE.get(emotion, RANGE[None]) * RANGE_SPEAKER.get(speaker, 1.05)), 3)
     return out
 
 
@@ -146,7 +162,7 @@ def speakable(text, rules=None):
     t = re.sub(r"\b([A-Z][A-Z'\-]+)\b", lambda m: m.group(1) if m.group(1) in SMALL_CAPS else m.group(1).lower(), t)
     if rules is None:
         import series
-        rules = PRONOUNCE + (PRONOUNCE_S2 if series.ACTIVE > 1 else [])
+        rules = PRONOUNCE + (PRONOUNCE_S2 if series.ACTIVE > 1 or EXPRESSIVE else [])
     for a, b in rules:
         t = re.sub(a, b, t)
     return t
@@ -339,6 +355,9 @@ def render_line(text, p):
         a, sr = k.create(say, voice=st, speed=min(2.0, max(0.5, p["speed"])), lang=p.get("lang", "en-us"))
         a = _trim(np.asarray(a, dtype=np.float32), sr)
         ws = align(piece.split(), a, sr)
+        if p.get("mod"):
+            a = tame_tail(a, sr, piece.split()[-1] if piece.split() else "")
+            a = modulate(a, sr, p["mod"], ws, piece)
         words_all += [[t + a0, t + b0, w] for a0, b0, w in ws]
         audio_parts.append(a)
         t += len(a) / sr
@@ -349,6 +368,98 @@ def render_line(text, p):
     a = np.concatenate(audio_parts) if audio_parts else np.zeros(int(0.3 * KSR), np.float32)
     a = shape(a, p)
     return a, words_all
+
+
+FRIC_END = re.compile(r"(s|x|z|ce|se|sh|ch|ge|f|ff|fe|th|the|ph|gh)$")
+STOP_END = re.compile(r"(t|k|p|ck|te|ke|pe|d|de|b|be|g|ed)$")
+
+
+def tame_tail(a, sr, last_word):
+    """Remove the breathy hiss some voices (Bo's especially) leave as a phrase-final vowel dies away,
+    which listeners hear as an extra "s" ("Ruby" -> "Rubies", "bell" -> "bells"). Only the band above
+    3 kHz is faded, from just before the voice stops, so the vowel's own decay is untouched. Words that
+    really end in a fricative are left alone; a final stop keeps 60 ms for its burst."""
+    try:
+        import parselmouth
+        from scipy.signal import butter, sosfiltfilt
+    except ImportError:
+        return a
+    w = re.sub(r"[^a-z]", "", last_word.lower())
+    if FRIC_END.search(w):
+        return a
+    snd = parselmouth.Sound(a.astype(np.float64), sampling_frequency=sr)
+    pit = snd.to_pitch(0.01, 75, 600)
+    f0 = pit.selected_array["frequency"]
+    v = np.nonzero(f0)[0]
+    if not len(v):
+        return a
+    t0 = pit.xs()[v[-1]] + (0.06 if STOP_END.search(w) else -0.035)
+    i0 = max(0, int(t0 * sr))
+    if i0 >= len(a):
+        return a
+    hp = sosfiltfilt(butter(4, 3000, "hp", fs=sr, output="sos"), a.astype(np.float64)).astype(np.float32)
+    g = np.zeros(len(a), np.float32)
+    m = min(int(0.025 * sr), len(a) - i0)
+    g[i0:i0 + m] = np.linspace(0, 1, m)
+    g[i0 + m:] = 1
+    return a - hp * g
+
+
+def _caps(word):
+    w = re.sub(r"[^A-Za-z]", "", word)
+    return len(w) > 1 and w.isupper() and w not in SMALL_CAPS
+
+
+def modulate(a, sr, k, words, piece, emph_st=2.2, emph_db=2.0, rise_st=2.5):
+    """Expressive delivery for one synthesized sentence (see EXPRESSIVE). Duration is unchanged."""
+    try:
+        import parselmouth
+        from parselmouth.praat import call
+    except ImportError:
+        return a
+    snd = parselmouth.Sound(a.astype(np.float64), sampling_frequency=sr)
+    manip = call(snd, "To Manipulation", 0.01, 75, 600)
+    pt = call(manip, "Extract pitch tier")
+    n = int(call(pt, "Get number of points"))
+    if n < 4:
+        return a
+    ts = np.array([call(pt, "Get time from index", i) for i in range(1, n + 1)])
+    st = 12 * np.log2(np.array([call(pt, "Get value at index", i) for i in range(1, n + 1)]))
+    ref = np.median(st)
+    dev = st - ref
+    new = np.where(np.abs(dev) < 9, ref + k * dev, st)        # leave pitch-tracker octave slips alone
+    emph = [(w0, w1) for w0, w1, w in words if _caps(w)]
+    for t0, t1 in emph:
+        a0, b0 = t0 - 0.03, t1 + 0.03
+        m = (ts >= a0) & (ts <= b0)
+        new[m] += emph_st * np.sin(np.pi * (ts[m] - a0) / (b0 - a0))
+    toks = piece.split()
+    if piece.rstrip('"\')]').endswith("?") and toks and words and \
+            re.sub(r"[^a-z]", "", toks[0].lower()) not in WH_WORDS:
+        t0, t1 = words[-1][0], words[-1][1]
+        m = (ts >= t0) & (ts <= t1 + 0.05)
+        if m.sum() >= 4:
+            seg = new[m]
+            third = max(1, len(seg) // 3)
+            if seg[-third:].mean() - seg[:third].mean() < 1.5:    # Kokoro sometimes falls; make it ask
+                new[m] += rise_st * np.clip((ts[m] - t0) / max(1e-3, t1 - t0), 0, 1)
+    new = np.clip(new, st - 5, st + 5)
+    pt2 = call("Create PitchTier", "p", snd.xmin, snd.xmax)
+    for t, v in zip(ts, new):
+        call(pt2, "Add point", float(t), float(2 ** (v / 12)))
+    call([manip, pt2], "Replace pitch tier")
+    out = call(manip, "Get resynthesis (overlap-add)").values[0].astype(np.float32)
+    if len(out) != len(a):
+        out = np.pad(out, (0, max(0, len(a) - len(out))))[:len(a)]
+    if emph:
+        g = np.ones(len(out), np.float32)
+        tt = np.arange(len(out)) / sr
+        for t0, t1 in emph:
+            a0, b0 = t0 - 0.03, t1 + 0.03
+            m = (tt >= a0) & (tt <= b0)
+            g[m] *= 10 ** (emph_db * np.sin(np.pi * (tt[m] - a0) / (b0 - a0)) / 20)
+        out = out * g
+    return out
 
 
 # ------------------------------------------------------------------ public API

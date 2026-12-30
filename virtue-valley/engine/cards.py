@@ -1065,6 +1065,16 @@ def reminder_pop(c, u):
     c.translate(36 + off, 34)
     c.scale(0.4, 0.4)
     panel(c, 0, 0, 1458, 178, r=89, col="#ffffff", alpha=0.9, border="#2b2233", bw=6, shadow=True)
+    # a quick glint sweeps across the panel as it lands, so it reads as a little flash
+    g = clamp((u - 0.4) / 0.55, 0, 1)
+    if 0 < g < 1:
+        c.save()
+        clip = skia.Path(); clip.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(0, 0, 1458, 178), 89, 89))
+        c.clipPath(clip, skia.ClipOp.kIntersect, True)
+        gx = -300 + 2100 * ease(g)
+        c.drawPath(poly([(gx, -10), (gx + 140, -10), (gx + 40, 190), (gx - 100, 190)]),
+                   fill("#ffffff", alpha=0.75 * math.sin(math.pi * g)))
+        c.restore()
     taps = {"like": 1.2, "sub": 2.1, "share": 3.0}
     on1 = clamp((u - taps["like"]) / 0.15, 0, 1)
     on2 = clamp((u - taps["sub"]) / 0.15, 0, 1)

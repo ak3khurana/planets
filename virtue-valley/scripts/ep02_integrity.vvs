@@ -1,297 +1,401 @@
 EPISODE: 2
+ENGINE: 3
 VIRTUE: Integrity
 TITLE: Shiny on the Outside
 MANTRA: Same inside, same outside — true all the way to the core!
-LOGLINE: Ruby the apple keeps her promise to slow, careful Shelly, but when Grandpa Bo dozes off and the answer scroll rolls to her feet, one secret peek wins the Riddle Race and leaves her shiny on the outside and hollow on the inside.
+LOGLINE: Ruby the apple keeps her promise to slow, careful Shelly, but when Grandpa Bo dozes off and the answer scroll rolls to her feet, one secret peek wins the Riddle Race and leaves her shiny on the outside and hollow on the inside, until she finds the courage to own up, even though nobody saw.
 THUMB_TEXT: WOULD YOU PEEK?
 THUMB_CHAR: ruby
 THUMB_EMOTION: sneaky
 THUMB_PROP: scroll
 THUMB_SETTING: fair
 
-# ---------------------------------------------------------------- HOOK (open loop #1: will she peek?)
-=== COLD_OPEN | setting=fair | time=day | music=tension
-@cast ruby 0.36 worried facing=right
-@cast bo 0.8 sleepy
+# Open loops: (1) will Ruby peek when nobody is watching? (cold open -> Act 3 / Act 5)
+#             (2) Grandpa Bo's riddle: what can you break without touching it? (recap -> Act 3 -> SEED)
+#             (3) who rings the Big Bell? (Act 1 -> Act 3 -> Act 5)
+# Visible feeling: the answer scroll Ruby keeps holding; a hollow "knock, knock" on her chest that
+# becomes a clear chime once she has made it right; the shiny-but-hollow wax apple.
+# Fair stage: big table x 0.40-0.61 (bell 0.45, scroll 0.56 on it), stage far right.
+
+# ---------------------------------------------------------------- HOOK: the scroll rolls to her feet
+=== COLD_OPEN | setting=fair | time=day | music=mystery
+@cast ruby 0.26 thinking facing=right
+@cast bo 0.68 sleepy facing=left
+@prop bell 0.45 y=table
+@prop scroll 0.56 y=table
 @emote bo zzz
 @sfx snore
-NARRATOR (slow): This is Ruby. And sleepy Grandpa Bo is guarding the answers to the Great Riddle Race.
+RUBY (thinking, think): What can you break... without ever touching it? Think, Ruby, think!
 @sfx wind
+@roll scroll 0.36
 @sfx slide quiet
-@prop scroll 0.46
-NARRATOR: Uh-oh. The wind just rolled the answer scroll... right to Ruby's feet.
-RUBY (surprised, exclaim): Whoa.
+@pause 0.5
+@emotion ruby surprised
+@emote ruby exclaim
+RUBY (surprised, gasp, whisper): The answer scroll! It rolled right to my feet.
+@emote bo zzz
+@sfx snore
+@action ruby peek
+@pause 0.8
 @emotion ruby sneaky
-RUBY (sneaky, whisper, look=camera, shot=close): Grandpa Bo is asleep. Nobody's watching. Nobody would ever know...
+RUBY (sneaky, whisper, look=camera, shot=close): Nobody's watching. Nobody would ever know...
 @sfx heartbeat
-NARRATOR: This morning, Ruby promised to play fair. Will she keep that promise now? Would YOU peek?
+NARRATOR (slow): Ruby promised to play fair. Will she keep her promise... when nobody is watching?
 @sfx whoosh
 
 === TITLE
 
-# ---------------------------------------------------------------- RECAP / BIG QUESTION (open loop #2)
+# ---------------------------------------------------------------- THE VIRTUE TREE: retrieval + the Big Question (a riddle)
 === STORY | setting=virtue_tree | time=dawn | music=wonder
-@cast bo 0.5 happy
-BO (happy, wave, look=camera): Welcome back to the Great Virtue Tree, little ones!
-@fx sparkles
-@sfx chime
-BO (proud, point): Look! The first Virtue Fruit is glowing. Golden, like Gigi's honey pot, mended with the truth.
-NARRATOR: One fruit glows. Nine to go, until the Golden Blossom blooms!
-BO (thinking, look=camera): Today's virtue is a big word. Say it with me: Integrity!
-@pause 1
-BO (thinking): Here's my question. Is integrity just honesty with a fancy name? Or is it something deeper? Keep that question in your pocket.
-
-# ---------------------------------------------------------------- ACT 1 — TEST ONE: KEEPING YOUR WORD (passes)
-=== STORY | setting=meadow | time=day | music=playful | chapter="A Promise Is a Promise"
-@cast shelly 0.3 shy
-@cast ruby 0.46 happy
+@cast bo 0.6 happy
 @sfx birds
-SHELLY (shy): Ruby? Are we still Riddle Race partners? I'm a bit slow.
-RUBY (happy, nod): Slow and careful is good! I promised. We're partners.
+BO (happy, wave, look=camera): Welcome back to the Great Virtue Tree, little ones!
+@move bo 0.5
+BO (proud, point): Look! The first Virtue Fruit is glowing, golden like Gigi's mended honey pot.
+@fx sparkles
+NARRATOR: Do you remember Gigi's bravest words? Say them out loud!
+@pause 2
+NARRATOR: It was me. I'm sorry. How can I help?
+@pause 0.6
+BO (happy, nod, look=camera): Wonderful! Today's virtue is a big word: integrity.
+BO (thinking, think, look=camera): And I have a riddle for you. What can you break... without ever touching it?
+BO (happy, look=camera): Keep my riddle in your pocket. You'll find the answer today.
+
+# ---------------------------------------------------------------- ACT 1: the promise (test one: passed)
+=== STORY | setting=meadow | time=day | music=playful | chapter="Cross My Core"
+@caption That morning...
+@cast shelly 0.3 shy facing=right
+@cast ruby 0.46 excited facing=left
+@sfx birds
+RUBY (excited, hips): It's Riddle Race day! And I ALWAYS know the answer. Core-rect!
+SHELLY (shy, look=ruby): Ruby? Are we still partners? I'm a bit slow.
+RUBY (happy, nod): Slow and careful is good! We're partners. I promise.
+SHELLY (shy, look=ruby): A real promise?
+RUBY (joyful, look=shelly): An apple promise. Cross my core!
+@emotion shelly joyful
 @sfx whoosh
-@enter cody 0.72 from=right excited
-CODY (excited, bounce): Ruby! I'm making a FAST team. You plus me equals first place! Root-tastic!
-RUBY (excited, sparkle): First place?
-CODY (point, look=shelly): Sorry, Shelly. Fast teams only. You're sooo slow.
+@enter cody 0.78 from=right excited
+CODY (excited, bounce, look=ruby): Ruby! Join my FAST team! You plus me equals first place. Root-tastic!
+CODY (excited, point): And the winners ring the Big Bell!
+@emotion ruby excited
+@emote ruby sparkle
+RUBY (excited, look=camera): Ring the Big Bell? Ooh!
+CODY (proud, hips, look=shelly): Sorry, Shelly. Fast teams only. You're sooo slow.
 @emotion shelly hurt
 @action shelly shrink
-SHELLY (hurt, whisper): Oh. B-a-a-ah-bother.
-NARRATOR: Uh-oh. Ruby LOVES winning.
+SHELLY (hurt, whisper): Oh... bother.
 @emotion ruby thinking
 @emote ruby dots
-NARRATOR: What would YOU do? Keep your promise... or chase first place?
-@pause 1
-RUBY (determined, headshake): Thanks, Cody. But I promised Shelly. A promise is a promise, and Shelly's a great partner!
-CODY (surprised): Slow over FAST? Okay...
-@exit cody to=right
-@emotion shelly joyful
-SHELLY (joyful, look=ruby): You kept your promise!
-NARRATOR: Did you notice? Ruby kept her word, even when it cost her something. That's a clue to Grandpa Bo's question!
-
-# ---------------------------------------------------------------- ACT 2 — THE RIDDLE RACE (open loop #3: riddle three)
-=== STORY | setting=fair | time=day | music=playful | chapter="Nobody Is Watching"
-@cast shelly 0.2 happy
-@cast ruby 0.34 excited
-@cast gigi 0.5 excited
-@cast cody 0.62 excited
-@cast bo 0.8 happy
-@prop scroll 0.7 y=table
-@sfx bell
-BO (happy, wave): Welcome to the Great Riddle Race! Teams, do you promise to play fair?
-ALL (excited, cheer): We promise!
-BO (happy, point): Good! Every answer is on this scroll. I'll guard it... with my eyes... wide... open...
-@emotion bo sleepy
-@sfx snore
-@emote bo zzz
-NARRATOR: Round one! Riddle one: What has hands... but can't clap? Can YOU guess?
+NARRATOR: Ruby LOVES winning. But she just made a promise. What should she do?
 @pause 1.5
-SHELLY (thinking, idea): A clock!
-NARRATOR: Riddle two: What gets wetter... the more it dries?
-@pause 1
+@emotion ruby determined
+RUBY (determined, headshake, look=cody): Thanks, Cody. But I promised Shelly. A promise is a promise.
+CODY (surprised, shrug): Slow over FAST? Okay... but that bell is MINE!
+@exit cody to=right
+@pause 0.4
+SHELLY (joyful, hop, look=ruby): You kept your promise!
+RUBY (happy, look=shelly): Of course. Cross my core!
+
+# ---------------------------------------------------------------- ACT 2: the race, the riddle, the wind
+=== STORY | setting=fair | time=day | music=playful | chapter="The Riddle Race"
+@cast shelly 0.16 happy facing=right
+@cast ruby 0.27 excited facing=right
+@cast benny 0.37 happy facing=right
+@cast bo 0.66 happy facing=left
+@cast cody 0.75 excited facing=left
+@cast gigi 0.84 excited facing=left
+@prop bell 0.45 y=table
+@prop scroll 0.56 y=table
+@sfx ding
+BO (happy, wave): Welcome to the Great Riddle Race! First team with all three answers rings the Big Bell.
+BO (happy, point): Every answer is on this scroll. Do you all promise to play fair?
+ALL (excited, cheer): We promise!
+BO (happy, look=camera): Riddle one! What has hands... but can't clap?
+NARRATOR: Can YOU guess?
+@pause 1.5
+BENNY (excited, jump): Ooh! Bananas! A bunch of bananas is called a hand!
+@emotion shelly thinking
+SHELLY (thinking, think, look=benny): That's true! But I think the answer is... a clock!
+@emote shelly idea
+RUBY (joyful, hop, look=shelly): Shelly, you got it!
+BO (happy, look=camera): Riddle two! What gets wetter... the more it dries?
+@pause 1.2
+@emote ruby idea
 RUBY (excited, jump): A towel! Core-rect!
-NARRATOR: Riddle three: What can you break... without ever touching it? Keep thinking!
-@emote ruby question
-@emote shelly question
-SHELLY (thinking): Ooh, tricky. I think better when I walk.
+BO (thinking, think, look=camera): And riddle three, the trickiest. What can you break... without ever touching it?
+NARRATOR: Hey! That's Grandpa Bo's riddle. Do YOU know it yet?
+@pause 1.5
+BO (happy): Bring me all three answers when you're ready. I'll guard the scroll... with my eyes... wide... open...
+@emotion bo sleepy
+@emote bo zzz
+@sfx snore
+@pause 0.6
+SHELLY (thinking, look=ruby): I think better when I walk. Slowly. Very slowly.
 @exit shelly to=left
-CODY (excited, bounce): Gigi! Running laps helps me think! Go, go, GO!
+CODY (excited, bounce, look=gigi): Running helps ME think! Come on, Gigi!
 @exit cody to=right
 @exit gigi to=right
-@sfx wind
-@unprop scroll
-@sfx slide quiet
-@prop scroll 0.44
-NARRATOR: Then the wind rolled the answer scroll... right to Ruby's feet.
+BENNY (happy, shrug, look=camera): And snacks help me think!
+@exit benny to=left
 @music mystery
+@emotion ruby worried
+RUBY (worried, hips, look=camera): I always know the answer! Why can't I think of this one?
+@sfx wind
+@roll scroll 0.36
+@sfx slide quiet
+@pause 0.5
 @emotion ruby surprised
 @emote ruby exclaim
-RUBY (surprised, whisper, look=camera, shot=close): Nobody's... watching.
-@pause 0.5
+RUBY (surprised, whisper, look=camera, shot=close): The answer scroll... right at my feet.
 
 # ---------------------------------------------------------------- CHOICE QUESTION
-=== QUESTION | kind=choice | seconds=5
+=== QUESTION | kind=choice | seconds=6
 Q: What would YOU do if you were Ruby?
 A: Peek, just a tiny bit
 B: Roll it back without looking
 C: Wake Grandpa Bo and give it back
 NARRATOR: Nobody would ever know. What would YOU do? Say A, B, or C out loud!
 @countdown
-NARRATOR: Hmm. Tricky! Let's see what Ruby does.
+NARRATOR: Hard, isn't it? Let's see what Ruby does.
 
-# ---------------------------------------------------------------- ACT 3 — THE PEEK (fails) & THE HOLLOW WIN
+# ---------------------------------------------------------------- ACT 3: the peek and the hollow win
 === STORY | setting=fair | time=day | music=tension | chapter="Shiny on the Outside"
-@cast ruby 0.34 sneaky
-@cast bo 0.8 sleepy
-@prop scroll 0.44
+@cast ruby 0.26 sneaky facing=right
+@cast bo 0.66 sleepy facing=left
+@prop bell 0.45 y=table
+@prop scroll 0.36
 @emote bo zzz
 @sfx snore
 NARRATOR (whisper): Ruby looked left. Ruby looked right.
 @face ruby left
-@pause 0.6
+@pause 0.7
 @face ruby right
-@pause 0.6
+@pause 0.7
 RUBY (sneaky, whisper): Just one teeny peek. Only riddle three.
 @give scroll ruby
 @sfx page
-RUBY (surprised, whisper): Answer three... a promise.
+@pause 0.6
+RUBY (surprised, whisper, shot=close): Answer three... a promise.
 @emotion ruby guilty
 @sfx gulp
-NARRATOR: A promise! You can break one without touching it. And Ruby just broke hers.
-@sfx snore
-@emotion ruby scared
+NARRATOR (slow): A promise. You can break one without ever touching it. And Ruby just broke her promise to play fair.
+@move ruby 0.5
+@drop scroll x=0.56 y=table
+@pause 0.5
+@move ruby 0.27
+RUBY (sneaky, whisper, look=camera): There. Back where it was. Nobody will ever know.
 @sfx whoosh
-NARRATOR: Ruby hid the scroll behind her back.
-@enter shelly 0.2 from=left thinking
-SHELLY (thinking): I walked and walked. Still no answer!
-RUBY (guilty, look=shelly): Um... it's a promise!
-@enter cody 0.56 from=right tired
-@enter gigi 0.68 from=right tired
-@emotion bo happy
-BO (happy, point): Answers, please... Ruby and Shelly: three out of three! Round one is yours!
+@enter shelly 0.17 from=left thinking
+SHELLY (thinking, look=ruby): Twice around the pond, and still no answer!
+RUBY (guilty, shrug, look=shelly): Um... I think it's... a promise?
+@emotion shelly joyful
+SHELLY (joyful, hop): A promise! Ruby, you're so clever!
+@enter cody 0.75 from=right tired
+@enter gigi 0.84 from=right tired
+@emotion bo surprised
+@action bo shake
+BO (embarrassed, look=gigi): Oh dear! Did I nod off? Silly old Bo!
+BO (happy, point, look=shelly): Now, answers, please!
+SHELLY (joyful, look=bo): A clock, a towel, and a promise!
+BO (happy, nod): Three out of three! Ruby and Shelly win the Riddle Race!
 @sfx applause
 @fx confetti
-CODY (tired, sweat): Forty laps... and we only solved ONE riddle.
+CODY (tired, sweat, look=gigi): Forty laps... and we STILL couldn't solve riddle three!
+GIGI (tired, sigh): Leaping lettuce. My legs are noodles.
+BO (happy, point, look=ruby): Go on, Ruby. Ring the Big Bell!
+@pause 0.4
+RUBY (guilty, look=shelly): You ring it, Shelly.
+@move shelly 0.42
+@give bell shelly
+@sfx bell
 @action gigi cheer
-SHELLY (loving, look=ruby): My partner is the cleverest, most honest apple in the whole valley.
+SHELLY (loving, look=ruby): My partner is the cleverest, most honest apple in the whole valley!
 @music sad
 @emotion ruby guilty
-@pause 0.5
-NARRATOR: Everyone cheered. But listen...
+@pause 0.8
+NARRATOR (whisper): Everyone cheered. But listen...
+@action ruby tap
+@pause 0.45
 @sfx knock
-RUBY (sad, look=camera, shot=close): Tap, tap. I won... but I feel hollow. Like there's nothing inside.
-NARRATOR: Shiny on the outside... empty on the inside.
+@pause 1.1
+RUBY (sad, look=camera, shot=close): We came first... but I feel hollow. Like there's nothing inside.
+NARRATOR (slow): Shiny on the outside... empty on the inside.
 
-# ---------------------------------------------------------------- THINK QUESTION
+# ---------------------------------------------------------------- THINK QUESTION (name the inside feeling)
 === QUESTION | kind=think | seconds=5
 Q: Ruby won! So why does she feel hollow inside?
 A: She's hungry for lunch
 B: She knows she peeked
 C: She doesn't like confetti
-NARRATOR: Ruby won. So why does she feel so empty? Think...
+NARRATOR: So why does Ruby feel so empty? Think...
 @countdown
-NARRATOR: Her outside says winner. Her inside knows she peeked.
+NARRATOR: On the outside, she's a winner. But her inside knows she peeked.
 
-# ---------------------------------------------------------------- ACT 4 — MENTOR: THE TWO APPLES (pays off loop #2)
+# ---------------------------------------------------------------- ACT 4: the mentor and the two apples
 === STORY | setting=orchard | time=day | music=warm | chapter="Two Apples"
-@caption Lunch break, in the orchard...
-@cast bo 0.64 happy
+@caption At lunchtime, in the orchard...
+@cast bo 0.64 happy facing=left
 @prop wax_apple 0.52 scale=1.3
 @prop sweet_apple 0.78 scale=1.3
 @enter ruby 0.3 from=left sad
-@give scroll ruby
-BO (happy): Why the long stem, little apple?
-RUBY (sad): Grandpa Bo... I won, but I feel hollow. Is something wrong with me?
-BO (thinking): Look. Two apples. Which would you choose?
+BO (happy, look=ruby): Why the long stem, little apple?
+RUBY (sad, look=bo): Grandpa Bo, we came first. So why do I feel so hollow?
+BO (thinking, point): Look. Two apples. Which one would you choose?
 @sfx sparkle
 RUBY (excited, point): The shiny one! It sparkles!
-BO (happy, nod): One is polished with wax. One grew slowly in the sun.
-NARRATOR: Which is better on the inside? Point to it!
+BO (happy, nod): That one was polished with wax, just to LOOK good. This one grew slowly, in the sun.
+NARRATOR: Which one is better on the inside? Point to it!
 @pause 1.5
+@move bo 0.58
 @action bo lean
 @sfx knock
-@sfx crack
+@pause 0.5
 @swap wax_apple wax_apple_split
-NARRATOR: Crack! Grandpa Bo split the shiny apple. Mushy, mealy... and hollow in the middle.
+NARRATOR: Listen... hollow! The shiny apple is mushy and empty in the middle.
+@move bo 0.7
+@action bo lean
 @sfx crack
 @swap sweet_apple sweet_apple_split
-NARRATOR: The plain one? Crisp and sweet, all the way to the core.
+NARRATOR: And the plain one? Crisp and sweet, all the way to the core.
 @emotion ruby guilty
-RUBY (guilty, tear, shot=close): I'm the shiny apple. I peeked at your scroll.
-BO (loving): Thank you for telling me. Peeking is something you DID, not who you ARE. You can choose again.
-NARRATOR: Remember the question in your pocket? Listen...
-BO (happy, look=camera, shot=close): Honesty is telling the truth with your words. Integrity is living it with your whole self: the same inside and out, when everyone's watching, and when no one is.
-RUBY (surprised, idea): Like keeping my promise to Shelly?
-BO (proud, nod): Exactly! Anyone can polish an outside. Only you can grow an inside. Same inside, same outside... true all the way to the core!
-RUBY (determined, nod): I want to be an apple of integrity!
-BO (happy): Then go, little one. Roots first, then fruits.
+@pause 0.6
+RUBY (guilty, tear, shot=close): I'm the shiny apple. The scroll rolled to me... and I peeked.
+@pause 0.6
+BO (loving, look=ruby): Thank you for telling me. You're not a wax apple, Ruby. Peeking is something you DID. It's not who you ARE.
+BO (loving, nod): You can choose again.
+BO (happy, look=camera, shot=close): Integrity means being the same inside and outside.
+BO (happy, look=camera): When everyone is watching... and when no one is.
+BO (proud, nod): Anyone can polish an outside. Only you can grow an inside.
+@emotion ruby worried
+RUBY (worried, look=bo): But if I tell everyone, we'll lose. And Shelly will be so sad.
+BO (loving, look=ruby): Maybe. But you'll feel whole again, all filled up inside.
+@emotion ruby determined
+RUBY (determined, nod): Then I'll make it right.
+BO (proud, look=ruby): Then go, little apple. Roots first, then fruits.
+@exit ruby to=left
 
-# ---------------------------------------------------------------- CLIMAX / REPAIR (peak)
-=== STORY | setting=fair | time=sunset | music=tension | chapter="I Saw Me"
-@cast shelly 0.24 happy
-@cast cody 0.56 happy
-@cast gigi 0.68 happy
-@cast bo 0.82 happy
-@enter ruby 0.38 from=left guilty
-@give scroll ruby
-NARRATOR: Ruby took a Brave Breath, just like Gigi. In... and out.
-@pause 1.5
-RUBY (guilty, slow): Everyone... I need to tell you something.
-RUBY (guilty, look=shelly, shot=close): I didn't solve riddle three. The scroll rolled to me... and I peeked. I'm sorry, Shelly.
-@give scroll bo
-NARRATOR (whisper): What do you think Shelly will say?
-@pause 1
-SHELLY (hurt): You peeked? Oh... b-a-a-ah-bother. That hurts a little.
-@music warm
-SHELLY (loving): But I noticed something. You kept your promise to me this morning... and you came back to make this right. Still partners?
-RUBY (joyful, hug): Still partners!
-CODY (surprised, look=ruby): You gave back a WIN? Nobody even saw you!
-RUBY (determined, look=cody, shot=close): I saw me.
+# ---------------------------------------------------------------- ACT 5: the confession, the repair, "I saw me" (peak)
+=== STORY | setting=fair | time=day | music=tension | chapter="I Saw Me"
+@cast shelly 0.18 happy facing=right
+@cast bo 0.66 happy facing=left
+@cast cody 0.75 happy facing=left
+@cast gigi 0.84 happy facing=left
+@prop bell 0.45 y=table
+@prop scroll 0.56 y=table
+@enter ruby 0.33 from=left guilty
+NARRATOR: Ruby took a Brave Breath, just like Gigi did. Breathe in with her...
+@action ruby breathe
+@pause 2
+NARRATOR: ...and out.
+@action ruby sigh
 @pause 0.8
-BO (proud): Round one goes to nobody. Round two begins now!
-@sfx bell
+RUBY (guilty, look=shelly): Everyone? I need to tell you something.
+RUBY (guilty, shot=close): I didn't solve riddle three. The scroll rolled to my feet... and I peeked.
+RUBY (guilty, tear, look=shelly): I'm sorry, Shelly. I'm sorry, everyone. I broke my promise to play fair.
+@move ruby 0.55
+@give scroll ruby
+@pause 0.5
+@give scroll bo
+@pause 0.4
+RUBY (determined, look=bo): Our win doesn't count. Can we race again, fair and square?
+@move ruby 0.3
+NARRATOR (whisper): What do you think Shelly will say?
+@pause 1.5
+SHELLY (hurt, look=ruby): You peeked? Oh... That hurts a little.
+@pause 0.8
+@music warm
+@emotion shelly loving
+SHELLY (loving, look=ruby): But I noticed something. You kept your promise to me. And you came back to tell the truth.
+SHELLY (loving, look=ruby): Still partners?
+@move ruby 0.26
+@action ruby hug
+RUBY (joyful, look=shelly): Still partners. Cross my core!
+CODY (surprised, look=ruby): You gave back a WIN? But nobody even saw you!
+@pause 0.4
+RUBY (determined, look=cody, shot=close): I saw me.
+@pause 1.2
+BO (proud, nod): That, my friends, is integrity. Let's race again, with three NEW riddles!
+@sfx ding
 @music playful
-@caption One honest round later...
-NARRATOR: Ruby and Shelly finished slowly, carefully, and honestly.
+@caption One honest race later...
+NARRATOR: This time, Ruby waited for Shelly. Slow, careful... and honest.
 BO (happy, point): And the winners are... Cody and Gigi!
 @sfx applause
 CODY (excited, jump): Root-tastic!
+@move cody 0.5
+@give bell cody
+@sfx bell
 @action gigi cheer
-RUBY (joyful, look=camera): We didn't win. But I feel crisp... and whole. Sweet all the way to the core!
+RUBY (joyful, cheer, look=cody): Hooray for Cody and Gigi!
+@emotion ruby happy
+@action ruby tap
+@pause 0.45
+@sfx chime
+@pause 0.8
+RUBY (joyful, look=camera): We didn't win. But I don't feel hollow anymore. I feel crisp... and whole, all filled up!
 @fx glow ruby
 @sfx sparkle
+@enter benny 0.37 from=left excited
+BENNY (excited, look=bo): Did I miss it? Is the next round a snack round?
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
-NARRATOR: Let's chant it together!
+NARRATOR: Ruby is crisp and true again. Let's chant it together!
 
-# ---------------------------------------------------------------- REWARD
+# ---------------------------------------------------------------- REWARD: the riddle pays off, the fruit glows
 === SEED | time=sunset | music=wonder
-@cast shelly 0.22 happy
-@cast ruby 0.36 joyful
-@cast bo 0.5 happy
-@cast gigi 0.64 happy
-@cast cody 0.78 happy
-BO (happy): Ruby kept her word. And when she slipped, she made it right.
-BO (proud, point): Look up, everyone.
+@cast shelly 0.17 happy
+@cast ruby 0.3 joyful
+@cast bo 0.44 happy
+@cast benny 0.58 happy
+@cast gigi 0.71 happy
+@cast cody 0.83 happy
+BO (happy, look=camera): Remember my riddle? What can you break... without ever touching it?
+@pause 1.2
+ALL (excited, cheer): A promise!
+BO (proud, nod): Yes! Core-rect! Ruby kept her promise to Shelly. And when she broke one, she made it right.
+BO (proud, point): Now, everyone, look up!
 @fx seed_glow
 @sfx chime
-NARRATOR: The second Virtue Fruit is glowing! Sapphire blue, deep and clear, like a promise kept.
-ALL (joyful, cheer): Wooooow!
+NARRATOR: The second Virtue Fruit is glowing! Sapphire blue, like a promise kept.
+@action ruby cheer
+@action shelly hop
+@pause 0.6
 RUBY (loving, look=camera): Same inside, same outside... true all the way to the core!
-BO (happy, look=camera): The Fruit of Integrity. Two fruits glow... eight to go. Which virtue will light up next?
+BO (happy, look=camera): Two fruits glow. Eight to go!
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: Cody asked Ruby to join his fast team. What did Ruby do?
-A: Joined the fast team
-B: Kept her promise to Shelly
-C: Ran forty laps
-ANSWER: B
-WHY: Integrity means keeping your word, even when something shinier comes along.
+Q: What did Ruby promise Shelly in the morning?
+A: To be her Riddle Race partner
+B: To ring the Big Bell for her
+C: To run forty laps
+ANSWER: A
+WHY: Ruby kept her word, even when Cody's fast team looked shinier. That's integrity.
 Q: What was inside the shiny wax apple?
 A: Sweet, crisp apple
 B: A gold coin
 C: Mushy and hollow
 ANSWER: C
-WHY: Shiny outsides can fool us. What's inside matters most.
-Q: What is integrity?
-A: Doing right, even when nobody's watching
-B: Being good only when someone is looking
-C: Always winning first place
+WHY: A shiny outside can fool us. What's inside matters most.
+Q: Cody said, "Nobody even saw you!" What did Ruby say?
+A: "I saw me."
+B: "I won!"
+C: "Nobody will ever know."
 ANSWER: A
-WHY: A person of integrity is the same inside and out. "I saw me!"
+WHY: Integrity means doing right when nobody's watching, because you are always watching you.
 
 === MISSION
-TEXT: When nobody is watching, I will do the right thing anyway, and keep my promises.
-NARRATOR: Your Integrity Mission! When nobody is watching, do the right thing anyway, and keep your promises.
-NARRATOR: Whisper, "I saw me," and feel crisp and whole. Be a person of integrity!
+TEXT: When I want to peek and nobody is watching, I will do the right thing and whisper: "I saw me!"
+NARRATOR: Here's your Integrity Mission! This week, when you want to peek or sneak and nobody is watching, do the right thing anyway.
+NARRATOR: Then knock on your chest, like Ruby, and whisper, "I saw me." Feel how crisp and full you are!
 
 === GROWNUPS
-POINT: Integrity is consistency: the same values in public and in private, practised until they become habits.
-POINT: Before a choice, identity language helps: "Don't be a cheater" beats "Don't cheat" (Bryan, Adams & Monin, 2013).
-POINT: Ask "How did it feel inside?" so the reward stays internal, not a prize.
-HOST: Welcome to the Grown-Ups' Corner. A classic study by Hartshorne and May found children's honesty shifted from situation to situation. Integrity grows through practice and our example.
-HOST: Tonight, ask: what would you do if nobody was watching? Then share a time you chose right when no one would know.
+POINT: Integrity is being the same person in private as in public. Children grow it by practicing, and by watching us.
+POINT: Invite an identity: "You can be a promise-keeper." Preschoolers helped more when asked to be "helpers" than "to help" (Bryan, Master & Walton, 2014). After a slip, talk about the deed, not the label.
+POINT: When a child owns up, thank them first, then repair together. Ask, "How does it feel inside?" so the reward stays inside.
+HOST: Welcome to the Grown-Ups' Corner. In classic "don't peek" studies, most children peek once the grown-up leaves. That's normal.
+HOST: What matters is what comes next. Tonight, ask: what would you do if nobody was watching? Then share a time you were tempted, too.
 
 # ---------------------------------------------------------------- OPEN LOOP → EP 3
 === TEASER | setting=meadow | time=dawn | music=mystery
@@ -300,10 +404,10 @@ HOST: Tonight, ask: what would you do if nobody was watching? Then share a time 
 NARRATOR: Next time on Virtue Valley... Benny wakes up feeling a little... different.
 @fx spots benny
 @sfx boing
-BENNY (surprised, exclaim, shot=close): Wait. Brown SPOTS? All over me?!
+BENNY (surprised, exclaim, shot=close): What?! Brown spots? All over me?!
 BENNY (scared, tremble, look=camera): Am I... going bad? That's bananas!
 @enter cody 0.72 from=right happy
-CODY (point): Ha! Spotty Benny!
+CODY (excited, point, look=benny): Look at Benny! He's got SPOTS!
 NARRATOR: Will Benny's friends laugh... or help? Find out in... Benny's Brown Spots!
 
 === OUTRO

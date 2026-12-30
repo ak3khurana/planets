@@ -20,7 +20,7 @@ NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "
 VIRTUE_COLORS = ["#ffc83d", "#3d8bff", "#ff6fa8", "#4cd07d", "#ff8a2b", "#3ed6e0", "#9b6bff", "#ff4d4d", "#9be04a", "#dde8ff"]
 
 DIR_COST = {"enter": 0.7, "exit": 0.35, "move": 0.3, "run": 0.2, "sfx": 0.08, "caption": 0.1,
-            "give": 0.4, "drop": 0.5}       # v2: pick-up reach and a visible fall
+            "give": 0.4, "drop": 0.5, "roll": 1.3}       # v2: pick-up reach and a visible fall
 FX_COST = {"seed_glow": 3.4, "stone": 0.6, "stone_grow": 0.8, "stone_crumble": 1.8, "golden_blossom": 6.5,
            "timelapse": 3.0, "lightning": 0.45, "splash": 0.8, "sparkles": 0.6, "hearts": 0.6, "confetti": 0.9,
            "bloom": 1.3, "lanterns": 1.6, "ripple": 1.3, "leaves_fall": 0.9, "flash": 0.3, "screen_shake": 0.4,
@@ -108,13 +108,23 @@ def chorus_speakers(onstage):
     return kids
 
 
-def mix_chorus(clips):
+CHORUS_LEAD = None     # v3: the episode's focus character leads the chorus, a little louder
+
+
+def mix_chorus(clips, lead=None):
     n = max(len(c.audio) for c in clips) + int(0.08 * tts.SR)
     out = np.zeros(n, dtype=np.float32)
     rng = np.random.default_rng(1)
     for i, c in enumerate(clips):
-        off = int(rng.uniform(0, 0.06) * tts.SR)
-        out[off:off + len(c.audio)] += c.audio * (0.9 / math.sqrt(len(clips)) * 1.4)
+        if lead is None:
+            off = int(rng.uniform(0, 0.06) * tts.SR)
+            out[off:off + len(c.audio)] += c.audio * (0.9 / math.sqrt(len(clips)) * 1.4)
+            continue
+        # v3: a tight chorus (0-25 ms apart) around one clear lead voice, so the words stay crisp
+        off = 0 if i == lead else int(rng.uniform(0.008, 0.025) * tts.SR)
+        rms = np.sqrt(np.mean(c.audio ** 2)) + 1e-9
+        g = (1.0 if i == lead else 0.5) * 0.1 / rms
+        out[off:off + len(c.audio)] += c.audio * g
     words = clips[0].words
     peak = np.abs(out).max() or 1
     out = out / peak * 0.9
@@ -192,8 +202,21 @@ def _word_time(clip, word):
     return None
 
 
+def engine_v3(ep):
+    """ENGINE: 3 in the script header (Episode 2 on): expressive voices, a speech-band duck in the
+    music, and like/subscribe shown only as silent flashes (nobody says it)."""
+    try:
+        return int(str(ep.header.get("ENGINE", "0")).strip() or 0) >= 3
+    except ValueError:
+        return False
+
+
 def compile_episode(ep, onstage_lookup=None):
     series.set_active(ep.header.get("SERIES", 1))
+    V3 = engine_v3(ep)
+    tts.EXPRESSIVE = V3
+    global CHORUS_LEAD
+    CHORUS_LEAD = ep.header.get("THUMB_CHAR", "").strip() or None
     SID = series.ACTIVE
     num = int(ep.header["EPISODE"])
     finale = series.finale(num)
@@ -235,11 +258,12 @@ def compile_episode(ep, onstage_lookup=None):
         auto["p_title"] = synth.add("Story time! A story from the Bible.", "NARRATOR", "happy")
     cta_a, cta_b = CTA_CAST.get(num, ("gigi", "benny"))
     cta_start = series.cfg()["cta_start"]
-    auto["cta1"] = synth.add(cta_start, cta_a, "excited")
-    auto["cta1b"] = synth.add(CTA_START_B, cta_b, "joyful")
     cta_end_text = CTA_END_10 if finale else CTA_END
-    auto["cta2"] = synth.add(cta_end_text, cta_b, "joyful")
-    auto["cta2b"] = synth.add(CTA_END_B, cta_a, "joyful")
+    if not V3:
+        auto["cta1"] = synth.add(cta_start, cta_a, "excited")
+        auto["cta1b"] = synth.add(CTA_START_B, cta_b, "joyful")
+        auto["cta2"] = synth.add(cta_end_text, cta_b, "joyful")
+        auto["cta2b"] = synth.add(CTA_END_B, cta_a, "joyful")
 
     onstage_by_seg = []
     for seg in ep.segments:
@@ -273,7 +297,11 @@ def compile_episode(ep, onstage_lookup=None):
 
     def clip_of(key):
         if isinstance(key, list):
-            return mix_chorus([synth.get(k) for k in key])
+            lead = None
+            if V3:
+                spk = [k[1] for k in key]
+                lead = spk.index(CHORUS_LEAD) if CHORUS_LEAD in spk else 0
+            return mix_chorus([synth.get(k) for k in key], lead)
         return synth.get(key)
 
     # ------------------------------------------------ pass 2: lay out time
@@ -296,7 +324,7 @@ def compile_episode(ep, onstage_lookup=None):
         if seg.type == "OUTRO":
             segs.append(AutoSeg("CTA", {"pos": "end"}))
         segs.append(seg)
-        if not cta_done and (seg.type == "QUESTION" or (i >= 4 and seg.type == "STORY"
+        if not V3 and not cta_done and (seg.type == "QUESTION" or (i >= 4 and seg.type == "STORY"
                                                          and not any(s2.type == "QUESTION" for s2 in ep.segments))):
             segs.append(AutoSeg("CTA", {"pos": "start"}))
             cta_done = True
@@ -376,6 +404,17 @@ def compile_episode(ep, onstage_lookup=None):
                     last_spk = it.speaker
             t += TAIL
             prev_scene = plan
+        elif seg.type == "CTA" and V3:
+            # silent like & subscribe near the end: the friends wave, the hand taps LIKE then
+            # SUBSCRIBE (pop, ding, sparkle), nobody speaks
+            plan.music.append((t, "playful"))
+            plan.sfx.append((t + 0.05, "whoosh"))
+            plan.card["speaker"], plan.card["buddy"] = cta_b, cta_a
+            plan.card["silent"] = True
+            tl, ts = t + 1.5, t + 2.6
+            plan.card["taps"] = {"like": tl, "sub": ts}
+            plan.sfx += [(tl, "pop"), (ts, "ding"), (ts + 0.25, "sparkle")]
+            t += 5.0
         elif seg.type == "CTA":
             end = p.get("pos") == "end"
             plan.music.append((t, "playful"))
@@ -675,7 +714,7 @@ def compile_episode(ep, onstage_lookup=None):
         T = plan.end
         plans.append(plan)
 
-    place_reminders(plans)
+    place_reminders(plans, V3)
     subs = build_subtitles(plans)
     return Plan(ep=ep, number=num, segments=plans, duration=T, chapters=chapters, subtitles=subs,
                 virtue_color=series.color(num))
@@ -684,7 +723,10 @@ def compile_episode(ep, onstage_lookup=None):
 REMIND_FIRST, REMIND_EVERY = 200.0, 200.0
 
 
-def place_reminders(plans):
+REMIND_FIRST_V3, REMIND_EVERY_V3 = 165.0, 180.0     # v3: about every three minutes, from ~2:45
+
+
+def place_reminders(plans, v3=False):
     """Small Like/Subscribe/Share pops roughly every 3.5 minutes after the first full call to action,
     on a calm line inside a story scene: never in the climax scene, never on a tense or whispered line,
     never during the Virtue Fruit glow, clear of chapter cards and the closing call to action."""
@@ -693,6 +735,10 @@ def place_reminders(plans):
         return
     t_from = ctas[0].end + REMIND_FIRST
     t_until = ctas[-1].start - 75.0
+    every, win, gap = REMIND_EVERY, 80.0, 120.0
+    if v3:                                     # no opening call to action: count from the start
+        t_from, every, win, gap = REMIND_FIRST_V3, REMIND_EVERY_V3, 55.0, 140.0
+        t_until = ctas[-1].start - 60.0
     tense_emo = {"scared", "guilty", "sad", "worried", "hurt", "angry", "embarrassed", "tired"}
     end_i = next((k for k, p in enumerate(plans) if p.type in ("MANTRA", "SEED")), len(plans))
     climax = next((p for p in reversed(plans[:end_i]) if p.type == "STORY"), None)
@@ -714,9 +760,9 @@ def place_reminders(plans):
     target, last = t_from, -1e9
     for _ in range(40):
         opts = [(abs(tc - target) + (45.0 if tense else 0.0), tc, p) for tc, p, tense in cands
-                if target - 80.0 <= tc <= target + 80.0 and tc <= t_until and tc - last >= 120.0]
+                if target - win <= tc <= target + win and tc <= t_until and tc - last >= gap]
         if not opts:
-            later = [tc for tc, _, _ in cands if tc > target + 80.0 and tc <= t_until]
+            later = [tc for tc, _, _ in cands if tc > target + win and tc <= t_until]
             if not later:
                 break
             target = later[0]
@@ -724,7 +770,7 @@ def place_reminders(plans):
         _, tc, p = min(opts, key=lambda o: o[0])
         p.reminders.append(tc)
         p.sfx.append((tc + 0.05, "sparkle"))
-        last, target = tc, tc + REMIND_EVERY
+        last, target = tc, tc + every
 
 
 SPEAKER_LABEL = {"NARRATOR": None, "HOST": None, "ALL": "Everyone", "bo": "Grandpa Bo", "clover": "Mama Clover",

@@ -426,6 +426,19 @@ def action_motion(action, u, tau, t, p, facing):
         wsy *= 1 - 0.04 * k
         p.head_dy += 5 * k
         p.look = (0.6 * facing, 0.2)
+    elif action == "tap":
+        # v3: knocks twice on the chest (pair with @pause 0.45 + @sfx knock), looking down at it
+        set_arms(p, "chest", k)
+        for tk in (0.45, 0.9):
+            d = tau - tk
+            if 0 <= d < 0.2:
+                hit = math.sin(math.pi * d / 0.2) * k
+                p.bend_r -= 26 * hit
+                dx -= 1.8 * hit * facing
+                wsy *= 1 - 0.015 * hit
+        p.head_dy += 6 * k
+        p.head_rot += 4 * k
+        p.look = (0.15 * facing, 0.75)
     elif action == "shrug":
         set_arms(p, "shrug", k)
         p.head_dy += 7 * k

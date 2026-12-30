@@ -706,3 +706,21 @@ def ono_pop(c, word, col, x, y, u, seed, fnt):
         star_ = star_path(math.cos(ang) * rr, math.sin(ang) * rr * 0.6, 14, 6, 4)
         c.drawPath(star_, fill(col, alpha=a))
     c.restore()
+
+
+def rolled_scroll(c, r):
+    """A rolled-up paper scroll seen end-on (it rolls toward or away from the camera's side view)."""
+    c.drawCircle(0, 0, r, fill("#f6e7c1"))
+    path = skia.Path()
+    n = 26
+    for i in range(n + 1):
+        a = i / n * 2.6 * math.pi
+        rr = r * (0.18 + 0.72 * i / n)
+        x, y = math.cos(a) * rr, math.sin(a) * rr
+        if i == 0:
+            path.moveTo(x, y)
+        else:
+            path.lineTo(x, y)
+    c.drawPath(path, stroke("#a8743a", max(1.6, r * 0.1), 0.9))
+    c.drawCircle(0, 0, r, stroke("#7a5a3a", max(2.0, r * 0.13), 1.0))
+    c.drawLine(-r * 0.95, -r * 0.3, r * 0.95, -r * 0.3, stroke("#d33f3f", max(2.0, r * 0.16), 0.9))

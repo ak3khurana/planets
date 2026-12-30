@@ -24,6 +24,16 @@ AMBIENCE = {("meadow", "day"): "birds", ("virtue_tree", "day"): "birds", ("virtu
 AMB_LEVEL = {"room": 0.011, "night": 0.012}
 
 
+SPEECH_BAND_DB = 5.0
+
+
+def _v3(plan):
+    try:
+        return int(str(plan.ep.header.get("ENGINE", "0")).strip() or 0) >= 3
+    except (AttributeError, ValueError):
+        return False
+
+
 def _place(buf, x, t, gain=1.0):
     i = int(round(t * SR))
     if i >= len(buf) or i + len(x) <= 0:
@@ -163,6 +173,16 @@ def build_audio(plan, out_wav):
     duck = _smooth(speech, 0.06, 0.45)
     mg = bed - (bed - MUSIC_DUCK) * duck
     mus *= mg[:, None]
+    if _v3(plan):
+        # v3: while someone speaks, the music also steps out of the consonant band (about 1-4.5 kHz)
+        # by a further SPEECH_BAND_DB, so every "s", "t" and "k" stays clear; bass and sparkle stay
+        from scipy.signal import butter, sosfiltfilt
+        sos = butter(2, (900.0, 4500.0), "bp", fs=SR, output="sos")
+        gb = (10 ** (-SPEECH_BAND_DB / 20) - 1.0) * duck.astype(np.float32)
+        for ch in range(mus.shape[1]):
+            band = sosfiltfilt(sos, mus[:, ch]).astype(np.float32)
+            mus[:, ch] += band * gb
+            del band
     # soft knee on music peaks (jingle hits) so the global limiter never pulls the dialogue down
     k = 0.7
     ab = np.abs(mus)
