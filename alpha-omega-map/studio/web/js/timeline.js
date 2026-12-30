@@ -1,6 +1,10 @@
 // Timeline: a scene is authored with a cursor (S.line, S.wait, S.cam ...) and then evaluated as a pure function of time.
 import * as THREE from 'three';
-import { Track, perform, ease, noise } from './acting.js';
+import { Track, perform, ease, noise, POSES, QPOSES, EXPR, GESTURES } from './acting.js';
+
+// A misspelled or missing name used to fall back silently (Episode 1 asked for a 'scared' face that didn't exist,
+// and Grace smiled through Act Three). Now a name the rig doesn't have stops the build.
+function known(kind, table, name) { if (typeof name === 'string' && !(name in table) && !(kind === 'pose' && name in QPOSES)) throw new Error(`unknown ${kind} '${name}'`); return name; }
 
 const { clamp, lerp } = THREE.MathUtils;
 const D2R = Math.PI / 180;
@@ -59,9 +63,9 @@ export class Scene {
     tr.places.sort((a, b) => a.t - b.t);
     return this;
   }
-  pose(who, name, o = {}) { for (const w of this.who(who)) this.tracks[w].poses.push({ t: this.T(o), name, blend: o.blend ?? 0.45 }); this._sort(who, 'poses'); return this; }
-  face(who, name, o = {}) { for (const w of this.who(who)) this.tracks[w].faces.push({ t: this.T(o), name, blend: o.blend ?? 0.25 }); this._sort(who, 'faces'); return this; }
-  gest(who, name, o = {}) { for (const w of this.who(who)) this.tracks[w].gestures.push({ t: this.T(o), dur: o.dur ?? 0.8, name, amt: o.amt ?? 1 }); return this; }
+  pose(who, name, o = {}) { known('pose', POSES, name); for (const w of this.who(who)) this.tracks[w].poses.push({ t: this.T(o), name, blend: o.blend ?? 0.45 }); this._sort(who, 'poses'); return this; }
+  face(who, name, o = {}) { known('face', EXPR, name); for (const w of this.who(who)) this.tracks[w].faces.push({ t: this.T(o), name, blend: o.blend ?? 0.25 }); this._sort(who, 'faces'); return this; }
+  gest(who, name, o = {}) { known('gesture', GESTURES, name); for (const w of this.who(who)) this.tracks[w].gestures.push({ t: this.T(o), dur: o.dur ?? 0.8, name, amt: o.amt ?? 1 }); return this; }
   look(who, target, o = {}) { for (const w of this.who(who)) if (w !== target) { this.tracks[w].looks.push({ t: this.T(o), target }); this._sort(w, 'looks'); } return this; }
   _sort(who, k) { for (const w of this.who(who)) this.tracks[w][k].sort((a, b) => a.t - b.t); }
   who(w) {
