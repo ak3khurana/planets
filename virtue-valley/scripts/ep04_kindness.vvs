@@ -92,7 +92,7 @@ SHELLY (worried, whisper, look=cody): I noticed something. Cody's leaves were dr
 === STORY | setting=bakery | time=day | music=playful | chapter="Three White Threads"
 @caption The next morning...
 @cast clover 0.7 surprised
-@prop honeypot_golden 0.36 y=shelf
+@prop honeypot_golden 0.33 y=shelf
 @prop watering_can 0.4
 @prop wool_thread 0.45
 @enter bo 0.5 from=left joyful
