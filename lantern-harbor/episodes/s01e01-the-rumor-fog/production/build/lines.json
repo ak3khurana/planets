@@ -1,0 +1,2375 @@
+[
+ {
+  "id": "L001",
+  "src": 28,
+  "scene": "SC01",
+  "speaker": "PINCH",
+  "tags": [
+   "quiet",
+   "to camera"
+  ],
+  "text": "Have you ever said something... {0.5} and then wished you could catch it, and stuff it right back in?",
+  "caption": "Have you ever said something... and then wished you could catch it, and stuff it right back in?",
+  "wav": "build/voice/5e20a63508b4c679.wav",
+  "dur": 4.195375
+ },
+ {
+  "id": "L002",
+  "src": 32,
+  "scene": "SC01",
+  "speaker": "PINCH",
+  "tags": [
+   "quiet",
+   "rueful"
+  ],
+  "text": "Yeah. {0.3} Me too.",
+  "caption": "Yeah. Me too.",
+  "wav": "build/voice/1457e104ab2b2b1d.wav",
+  "dur": 0.759625
+ },
+ {
+  "id": "L003",
+  "src": 34,
+  "scene": "SC01",
+  "speaker": "PINCH",
+  "tags": [
+   "quiet"
+  ],
+  "text": "About... {0.6} all of this.",
+  "caption": "About... all of this.",
+  "wav": "build/voice/b5f448d9d00be53f.wav",
+  "dur": 1.6338333333333332
+ },
+ {
+  "id": "L004",
+  "src": 38,
+  "scene": "SC01",
+  "speaker": "PINCH",
+  "tags": [
+   "brightening"
+  ],
+  "text": "Let me back up.",
+  "caption": "Let me back up.",
+  "wav": "build/voice/d82f06e9b74d9c2d.wav",
+  "dur": 0.827
+ },
+ {
+  "id": "L005",
+  "src": 55,
+  "scene": "SC03",
+  "speaker": "NARRATOR",
+  "tags": [
+   "warm",
+   "storybook"
+  ],
+  "text": "This is Lantern Harbor, where every light has a face, and every face has a story.",
+  "caption": "This is Lantern Harbor, where every light has a face, and every face has a story.",
+  "wav": "build/voice/b4b93e73ccd821cd.wav",
+  "dur": 4.896916666666667
+ },
+ {
+  "id": "L006",
+  "src": 57,
+  "scene": "SC03",
+  "speaker": "NARRATOR",
+  "tags": [
+   "warm"
+  ],
+  "text": "Up on the hill stands Captain Beacon, the oldest light in town.",
+  "caption": "Up on the hill stands Captain Beacon, the oldest light in town.",
+  "wav": "build/voice/4a6eeed12625b956.wav",
+  "dur": 3.6120833333333335
+ },
+ {
+  "id": "L007",
+  "src": 61,
+  "scene": "SC03",
+  "speaker": "BEACON",
+  "tags": [
+   "warm",
+   "big",
+   "waking"
+  ],
+  "text": "Good morning, harbor!",
+  "caption": "Good morning, harbor!",
+  "wav": "build/voice/3ad145986ceded1b.wav",
+  "dur": 1.2118333333333333
+ },
+ {
+  "id": "L008",
+  "src": 63,
+  "scene": "SC03",
+  "speaker": "NARRATOR",
+  "tags": [
+   "warm",
+   "playful"
+  ],
+  "text": "And down on the dock, moving at exactly one speed, which is full speed... {0.4} is Pinch.",
+  "caption": "And down on the dock, moving at exactly one speed, which is full speed... is Pinch.",
+  "wav": "build/voice/e7ff7d5745da9615.wav",
+  "dur": 5.393458333333333
+ },
+ {
+  "id": "L009",
+  "src": 65,
+  "scene": "SC03",
+  "speaker": "PINCH",
+  "tags": [
+   "fast",
+   "bright"
+  ],
+  "text": "Morning, Captain! {0.2} Morning, boats! {0.2} Morning, crab!",
+  "caption": "Morning, Captain! Morning, boats! Morning, crab!",
+  "wav": "build/voice/f31f28f0d84579ce.wav",
+  "dur": 2.146
+ },
+ {
+  "id": "L010",
+  "src": 70,
+  "scene": "SC03",
+  "speaker": "PINCH",
+  "tags": [
+   "fast",
+   "bright",
+   "cheeky"
+  ],
+  "text": "Morning, *grumpy* crab!",
+  "caption": "Morning, grumpy crab!",
+  "wav": "build/voice/86968761a6f3d3a8.wav",
+  "dur": 1.0162083333333334
+ },
+ {
+  "id": "L011",
+  "src": 72,
+  "scene": "SC03",
+  "speaker": "NARRATOR",
+  "tags": [
+   "warm"
+  ],
+  "text": "When Pinch gets excited, salt puffs out of his cap like steam from a kettle. {0.3} Pinch gets excited a lot.",
+  "caption": "When Pinch gets excited, salt puffs out of his cap like steam from a kettle. Pinch gets excited a lot.",
+  "wav": "build/voice/e21882df6f2b9ec0.wav",
+  "dur": 6.199125
+ },
+ {
+  "id": "L012",
+  "src": 76,
+  "scene": "SC03",
+  "speaker": "NARRATOR",
+  "tags": [
+   "gentle"
+  ],
+  "text": "And under the dock lives someone much quieter. {0.3} Lumi is a little clay lamp who washed up on this shore when she was very small.",
+  "caption": "And under the dock lives someone much quieter. Lumi is a little clay lamp who washed up on this shore when she was very small.",
+  "wav": "build/voice/80fda56eac69beee.wav",
+  "dur": 7.262416666666667
+ },
+ {
+  "id": "L013",
+  "src": 77,
+  "scene": "SC03",
+  "speaker": "NARRATOR",
+  "tags": [
+   "gentle"
+  ],
+  "text": "When she's nervous, her flame flickers. {0.3} When she's happy, it rises and turns gold.",
+  "caption": "When she's nervous, her flame flickers. When she's happy, it rises and turns gold.",
+  "wav": "build/voice/3c78921f35adbff3.wav",
+  "dur": 4.857583333333333
+ },
+ {
+  "id": "L014",
+  "src": 79,
+  "scene": "SC03",
+  "speaker": "LUMI",
+  "tags": [
+   "soft",
+   "warm"
+  ],
+  "text": "Morning, Pinch.",
+  "caption": "Morning, Pinch.",
+  "wav": "build/voice/16f8671ddc02e815.wav",
+  "dur": 1.028
+ },
+ {
+  "id": "L015",
+  "src": 80,
+  "scene": "SC03",
+  "speaker": "PINCH",
+  "tags": [
+   "fast",
+   "excited"
+  ],
+  "text": "Lumi! Guess what! Guess what! Guess what I know!",
+  "caption": "Lumi! Guess what! Guess what! Guess what I know!",
+  "wav": "build/voice/582465991dc8e70c.wav",
+  "dur": 2.002375
+ },
+ {
+  "id": "L016",
+  "src": 81,
+  "scene": "SC03",
+  "speaker": "LUMI",
+  "tags": [
+   "soft",
+   "curious"
+  ],
+  "text": "What do you know?",
+  "caption": "What do you know?",
+  "wav": "build/voice/5bb7f878d1a1cec2.wav",
+  "dur": 0.8825
+ },
+ {
+  "id": "L017",
+  "src": 82,
+  "scene": "SC03",
+  "speaker": "PINCH",
+  "tags": [
+   "beat",
+   "then proud"
+  ],
+  "text": "Nothing yet. {0.3} But it's early!",
+  "caption": "Nothing yet. But it's early!",
+  "wav": "build/voice/99c64ad43b4b0a91.wav",
+  "dur": 1.2672083333333333
+ },
+ {
+  "id": "L018",
+  "src": 88,
+  "scene": "SC03",
+  "speaker": "NARRATOR",
+  "tags": [
+   "warm",
+   "a secret for the viewer"
+  ],
+  "text": "High above, Old Brass the fixer was peering at Captain Beacon's great glass lens. {0.4} And there, thin as a hair, was a crack.",
+  "caption": "High above, Old Brass the fixer was peering at Captain Beacon's great glass lens. And there, thin as a hair, was a crack.",
+  "wav": "build/voice/ef8288109591aac3.wav",
+  "dur": 7.046541666666666
+ },
+ {
+  "id": "L019",
+  "src": 91,
+  "scene": "SC03",
+  "speaker": "ZIP",
+  "tags": [
+   "fast",
+   "squeaky",
+   "delighted"
+  ],
+  "text": "Hey! Has anybody noticed the beam's got a wobble?",
+  "caption": "Hey! Has anybody noticed the beam's got a wobble?",
+  "wav": "build/voice/1752b41d6c9a87cb.wav",
+  "dur": 2.402791666666667
+ },
+ {
+  "id": "L020",
+  "src": 92,
+  "scene": "SC03",
+  "speaker": "NARRATOR",
+  "tags": [
+   "playful"
+  ],
+  "text": "That's Zip. {0.3} Zip notices everything.",
+  "caption": "That's Zip. Zip notices everything.",
+  "wav": "build/voice/021880c20aa01bcc.wav",
+  "dur": 2.097166666666667
+ },
+ {
+  "id": "L021",
+  "src": 103,
+  "scene": "SC04",
+  "speaker": "LUMI",
+  "tags": [
+   "soft",
+   "nervous"
+  ],
+  "text": "Pinch, {0.3} can I tell you something? {0.3} Something just for you?",
+  "caption": "Pinch, can I tell you something? Something just for you?",
+  "wav": "build/voice/b52f9a407c5472e7.wav",
+  "dur": 3.358
+ },
+ {
+  "id": "L022",
+  "src": 105,
+  "scene": "SC04",
+  "speaker": "PINCH",
+  "tags": [
+   "instant",
+   "eager"
+  ],
+  "text": "Yes! Absolutely! Salt's honor!",
+  "caption": "Yes! Absolutely! Salt's honor!",
+  "wav": "build/voice/ddaa61bfdc663020.wav",
+  "dur": 1.367875
+ },
+ {
+  "id": "L023",
+  "src": 109,
+  "scene": "SC04",
+  "speaker": "NARRATOR",
+  "tags": [
+   "gentle"
+  ],
+  "text": "That's Pinch's promise. {0.2} A twist of the cap. {0.2} Click. {0.2} Like locking a jar.",
+  "caption": "That's Pinch's promise. A twist of the cap. Click. Like locking a jar.",
+  "wav": "build/voice/dc6cebe3424cec21.wav",
+  "dur": 4.359166666666667
+ },
+ {
+  "id": "L024",
+  "src": 111,
+  "scene": "SC04",
+  "speaker": "LUMI",
+  "tags": [
+   "very small"
+  ],
+  "text": "I'm scared of the dark.",
+  "caption": "I'm scared of the dark.",
+  "wav": "build/voice/534599156b3199e0.wav",
+  "dur": 1.391
+ },
+ {
+  "id": "L025",
+  "src": 118,
+  "scene": "SC04",
+  "speaker": "PINCH",
+  "tags": [
+   "puzzled"
+  ],
+  "text": "But you're a *lamp.*",
+  "caption": "But you're a lamp.",
+  "wav": "build/voice/731aa156af2a6b54.wav",
+  "dur": 0.714375
+ },
+ {
+  "id": "L026",
+  "src": 120,
+  "scene": "SC04",
+  "speaker": "LUMI",
+  "tags": [
+   "soft"
+  ],
+  "text": "I know. {0.6} I don't remember where I came from. {0.4} Just... dark. {0.4} And waves. {0.4} And being very small.",
+  "caption": "I know. I don't remember where I came from. Just... dark. And waves. And being very small.",
+  "wav": "build/voice/ffaf7eda772f4e80.wav",
+  "dur": 7.055875
+ },
+ {
+  "id": "L027",
+  "src": 123,
+  "scene": "SC04",
+  "speaker": "NARRATOR",
+  "tags": [
+   "gentle",
+   "slow"
+  ],
+  "text": "For once in his life, Pinch didn't say anything at all. {0.4} He just leaned his glass shoulder against her clay one.",
+  "caption": "For once in his life, Pinch didn't say anything at all. He just leaned his glass shoulder against her clay one.",
+  "wav": "build/voice/6c7279f5641af9d7.wav",
+  "dur": 6.177666666666667
+ },
+ {
+  "id": "L028",
+  "src": 126,
+  "scene": "SC04",
+  "speaker": "PINCH",
+  "tags": [
+   "gentle",
+   "slow"
+  ],
+  "text": "Your secret's safe with me. {0.4} Lid on the jar.",
+  "caption": "Your secret's safe with me. Lid on the jar.",
+  "wav": "build/voice/7d7e792de551243c.wav",
+  "dur": 2.584041666666667
+ },
+ {
+  "id": "L029",
+  "src": 137,
+  "scene": "SC05",
+  "speaker": "NARRATOR",
+  "tags": [
+   "brisk"
+  ],
+  "text": "That evening, Pinch raced up the hundred and twenty steps to the lighthouse, three at a time, to say good night to the Captain.",
+  "caption": "That evening, Pinch raced up the hundred and twenty steps to the lighthouse, three at a time, to say good night to the Captain.",
+  "wav": "build/voice/f8f8756992a85098.wav",
+  "dur": 6.791791666666667
+ },
+ {
+  "id": "L030",
+  "src": 139,
+  "scene": "SC05",
+  "speaker": "NARRATOR",
+  "tags": [
+   "hushed"
+  ],
+  "text": "But near the top, he heard voices.",
+  "caption": "But near the top, he heard voices.",
+  "wav": "build/voice/241c68641e3bd80b.wav",
+  "dur": 1.8950833333333332
+ },
+ {
+  "id": "L031",
+  "src": 143,
+  "scene": "SC05",
+  "speaker": "BRASS",
+  "tags": [
+   "off",
+   "kind",
+   "creaky"
+  ],
+  "text": "So that's it, then.",
+  "caption": "So that's it, then.",
+  "wav": "build/voice/1bccc8ce4f7e4e6f.wav",
+  "dur": 1.646
+ },
+ {
+  "id": "L032",
+  "src": 144,
+  "scene": "SC05",
+  "speaker": "BEACON",
+  "tags": [
+   "off",
+   "warm"
+  ],
+  "text": "That's it, old friend. {0.3} This is my last night...",
+  "caption": "That's it, old friend. This is my last night...",
+  "wav": "build/voice/c657d20a62753b7b.wav",
+  "dur": 2.953625
+ },
+ {
+  "id": "L033",
+  "src": 151,
+  "scene": "SC05",
+  "speaker": "BEACON",
+  "tags": [
+   "off",
+   "fading",
+   "happy"
+  ],
+  "text": "...with this cracked old lens! {0.2} Tomorrow you fit the new one, and oh, I'll shine like a sunrise!",
+  "caption": "...with this cracked old lens! Tomorrow you fit the new one, and oh, I'll shine like a sunrise!",
+  "wav": "build/voice/bc356d62d644ce7c.wav",
+  "dur": 6.024208333333333
+ },
+ {
+  "id": "L034",
+  "src": 153,
+  "scene": "SC05",
+  "speaker": "NARRATOR",
+  "tags": [
+   "knowing"
+  ],
+  "text": "But Pinch was already gone. {0.4} He'd heard half a sentence. {0.5} And half a sentence is a dangerous thing to carry.",
+  "caption": "But Pinch was already gone. He'd heard half a sentence. And half a sentence is a dangerous thing to carry.",
+  "wav": "build/voice/103dc1c78302d3ab.wav",
+  "dur": 6.446416666666667
+ },
+ {
+  "id": "L035",
+  "src": 161,
+  "scene": "SC06",
+  "speaker": "NARRATOR",
+  "tags": [
+   "playful"
+  ],
+  "text": "Pinch's news rattled around inside him like beans in a maraca.",
+  "caption": "Pinch's news rattled around inside him like beans in a maraca.",
+  "wav": "build/voice/9017b9d9f2c58e28.wav",
+  "dur": 4.21025
+ },
+ {
+  "id": "L036",
+  "src": 164,
+  "scene": "SC06",
+  "speaker": "NARRATOR",
+  "tags": [
+   "playful",
+   "conspiratorial"
+  ],
+  "text": "And then, as if they could smell it... {0.3} up popped the Gossip Gulls.",
+  "caption": "And then, as if they could smell it... up popped the Gossip Gulls.",
+  "wav": "build/voice/9c81bc89e441146a.wav",
+  "dur": 3.478666666666667
+ },
+ {
+  "id": "L037",
+  "src": 166,
+  "scene": "SC06",
+  "speaker": "GILLY",
+  "tags": [
+   "high",
+   "quick"
+  ],
+  "text": "Ooooh. {0.2} What's *that* face?",
+  "caption": "Ooooh. What's that face?",
+  "wav": "build/voice/2b235359f6fd8177.wav",
+  "dur": 1.0902916666666667
+ },
+ {
+  "id": "L038",
+  "src": 167,
+  "scene": "SC06",
+  "speaker": "GULLY",
+  "tags": [
+   "smooth"
+  ],
+  "text": "That's a somebody-knows-something face.",
+  "caption": "That's a somebody-knows-something face.",
+  "wav": "build/voice/aa676c21c257b476.wav",
+  "dur": 2.10525
+ },
+ {
+  "id": "L039",
+  "src": 168,
+  "scene": "SC06",
+  "speaker": "GUS",
+  "tags": [
+   "deep",
+   "slow",
+   "late"
+  ],
+  "text": "...Funny face.",
+  "caption": "...Funny face.",
+  "wav": "build/voice/2b23123ceea62e79.wav",
+  "dur": 1.2349166666666667
+ },
+ {
+  "id": "L040",
+  "src": 170,
+  "scene": "SC06",
+  "speaker": "PINCH",
+  "tags": [
+   "through clenched lid"
+  ],
+  "text": "Nnnnothing. {0.2} I know nothing. {0.3} I am a jar of nothing.",
+  "caption": "Nnnnothing. I know nothing. I am a jar of nothing.",
+  "wav": "build/voice/32d9db3f509690eb.wav",
+  "dur": 2.460541666666667
+ },
+ {
+  "id": "L041",
+  "src": 175,
+  "scene": "SC06",
+  "speaker": "GILLY",
+  "tags": [
+   "sweet",
+   "coaxing"
+  ],
+  "text": "Pinchy... {0.3} you can tell *us.*",
+  "caption": "Pinchy... you can tell us.",
+  "wav": "build/voice/0bfef3d856f98499.wav",
+  "dur": 1.3450833333333334
+ },
+ {
+  "id": "L042",
+  "src": 178,
+  "scene": "SC06",
+  "speaker": "PINCH",
+  "tags": [
+   "blurting",
+   "fast"
+  ],
+  "text": "Captain Beacon said tonight's his last night!",
+  "caption": "Captain Beacon said tonight's his last night!",
+  "wav": "build/voice/2440deddb8967aa9.wav",
+  "dur": 1.947
+ },
+ {
+  "id": "L043",
+  "src": 183,
+  "scene": "SC06",
+  "speaker": "NARRATOR",
+  "tags": [
+   "hushed",
+   "to the viewer"
+  ],
+  "text": "Did you see that? {0.3} A little gray puff of fog. {0.3} Nobody noticed it. {0.4} Nobody but you.",
+  "caption": "Did you see that? A little gray puff of fog. Nobody noticed it. Nobody but you.",
+  "wav": "build/voice/5eb3f58d74d29f22.wav",
+  "dur": 5.252583333333333
+ },
+ {
+  "id": "L044",
+  "src": 187,
+  "scene": "SC06",
+  "speaker": "GILLY",
+  "tags": [
+   "singsong",
+   "quick"
+  ],
+  "text": "Did you hear? Did you hear?",
+  "caption": "Did you hear? Did you hear?",
+  "wav": "build/voice/060dba12b64b6ce9.wav",
+  "dur": 1.23375
+ },
+ {
+  "id": "L045",
+  "src": 188,
+  "scene": "SC06",
+  "speaker": "GULLY",
+  "tags": [
+   "singsong"
+  ],
+  "text": "Gather round and lend an ear!",
+  "caption": "Gather round and lend an ear!",
+  "wav": "build/voice/8a707aaa29d76493.wav",
+  "dur": 1.6913333333333334
+ },
+ {
+  "id": "L046",
+  "src": 190,
+  "scene": "SC06",
+  "speaker": "GILLY",
+  "tags": [
+   "breathless",
+   "dramatic"
+  ],
+  "text": "Captain Beacon says tonight's his *final* night!",
+  "caption": "Captain Beacon says tonight's his final night!",
+  "wav": "build/voice/2644cdc6b4503801.wav",
+  "dur": 2.1998333333333333
+ },
+ {
+  "id": "L047",
+  "src": 194,
+  "scene": "SC06",
+  "speaker": "NARRATOR",
+  "tags": [
+   "quick",
+   "pointed"
+  ],
+  "text": "Did you catch that? {0.2} \"Last night\" just turned into \"final night.\"",
+  "caption": "Did you catch that? \"Last night\" just turned into \"final night.\"",
+  "wav": "build/voice/293e2a7829d2b1a6.wav",
+  "dur": 3.461333333333333
+ },
+ {
+  "id": "L048",
+  "src": 196,
+  "scene": "SC06",
+  "speaker": "GULLY",
+  "tags": [
+   "dramatic"
+  ],
+  "text": "Beacon's going out! {0.2} He's going to lose his light!",
+  "caption": "Beacon's going out! He's going to lose his light!",
+  "wav": "build/voice/5c0db52131806df0.wav",
+  "dur": 2.8097916666666665
+ },
+ {
+  "id": "L049",
+  "src": 199,
+  "scene": "SC06",
+  "speaker": "GUS",
+  "tags": [
+   "slow",
+   "dramatic",
+   "deep"
+  ],
+  "text": "Beacon's... {0.3} falling down... {0.3} into the sea!",
+  "caption": "Beacon's... falling down... into the sea!",
+  "wav": "build/voice/45491a79d8cd22f1.wav",
+  "dur": 2.736125
+ },
+ {
+  "id": "L050",
+  "src": 203,
+  "scene": "SC06",
+  "speaker": "GILLY",
+  "tags": [
+   "frantic"
+  ],
+  "text": "A monster ate the lighthouse!",
+  "caption": "A monster ate the lighthouse!",
+  "wav": "build/voice/594ce9016c95cb70.wav",
+  "dur": 1.4569166666666666
+ },
+ {
+  "id": "L051",
+  "src": 204,
+  "scene": "SC06",
+  "speaker": "GULLY",
+  "tags": [
+   "frantic"
+  ],
+  "text": "And it's coming after *me!*",
+  "caption": "And it's coming after me!",
+  "wav": "build/voice/9fcbe4cefc53453b.wav",
+  "dur": 1.3684583333333333
+ },
+ {
+  "id": "L052",
+  "src": 207,
+  "scene": "SC06",
+  "speaker": "NARRATOR",
+  "tags": [
+   "brisk"
+  ],
+  "text": "Every time the story was told, it grew. {0.3} And every time it grew, so did the fog.",
+  "caption": "Every time the story was told, it grew. And every time it grew, so did the fog.",
+  "wav": "build/voice/a0565200d90a82d6.wav",
+  "dur": 4.501541666666666
+ },
+ {
+  "id": "L053",
+  "src": 209,
+  "scene": "SC06",
+  "speaker": "PINCH",
+  "tags": [
+   "alarmed"
+  ],
+  "text": "Wait! {0.2} That's not what I said!",
+  "caption": "Wait! That's not what I said!",
+  "wav": "build/voice/e0b3b5ac56ef50b5.wav",
+  "dur": 1.1788333333333334
+ },
+ {
+  "id": "L054",
+  "src": 211,
+  "scene": "SC06",
+  "speaker": "CROWD",
+  "tags": [
+   "excited"
+  ],
+  "text": "It's Pinch! {0.1} Pinch was the first to know!",
+  "caption": "It's Pinch! Pinch was the first to know!",
+  "wav": "build/voice/b0a08754ae355b18.wav",
+  "dur": 1.9739791666666666
+ },
+ {
+  "id": "L055",
+  "src": 215,
+  "scene": "SC06",
+  "speaker": "NARRATOR",
+  "tags": [
+   "slower",
+   "wistful"
+  ],
+  "text": "And for a little salt shaker who had always been the smallest thing on the shelf... {0.4} having everyone look at him felt... {0.4} amazing.",
+  "caption": "And for a little salt shaker who had always been the smallest thing on the shelf... having everyone look at him felt... amazing.",
+  "wav": "build/voice/a2c4a7e5f5cfd842.wav",
+  "dur": 7.753
+ },
+ {
+  "id": "L056",
+  "src": 218,
+  "scene": "SC06",
+  "speaker": "PINCH",
+  "tags": [
+   "showman"
+  ],
+  "text": "Did you hear? {0.2} Did you hear?",
+  "caption": "Did you hear? Did you hear?",
+  "wav": "build/voice/b64695367dc46489.wav",
+  "dur": 1.06325
+ },
+ {
+  "id": "L057",
+  "src": 219,
+  "scene": "SC06",
+  "speaker": "CROWD",
+  "tags": [
+   "cheering"
+  ],
+  "text": "Did you hear?!",
+  "caption": "Did you hear?!",
+  "wav": "build/voice/bb884f8bb52044b1.wav",
+  "dur": 0.8761458333333333
+ },
+ {
+  "id": "L058",
+  "src": 225,
+  "scene": "SC07",
+  "speaker": "GILLY",
+  "tags": [
+   "bored",
+   "drifting off"
+  ],
+  "text": "Did you hear the tide's coming in early?",
+  "caption": "Did you hear the tide's coming in early?",
+  "wav": "build/voice/88cf0d97380b8db4.wav",
+  "dur": 1.7919166666666666
+ },
+ {
+  "id": "L059",
+  "src": 226,
+  "scene": "SC07",
+  "speaker": "GULLY",
+  "tags": [
+   "delighted"
+  ],
+  "text": "Ooh!",
+  "caption": "Ooh!",
+  "wav": "build/voice/476ffcef0e34eca1.wav",
+  "dur": 0.530875
+ },
+ {
+  "id": "L060",
+  "src": 229,
+  "scene": "SC07",
+  "speaker": "PINCH",
+  "tags": [
+   "panicking",
+   "loud"
+  ],
+  "text": "Wait, wait, wait! {0.2} I know something even *bigger!*",
+  "caption": "Wait, wait, wait! I know something even bigger!",
+  "wav": "build/voice/a3c12e8a81485fa5.wav",
+  "dur": 2.0513333333333335
+ },
+ {
+  "id": "L061",
+  "src": 235,
+  "scene": "SC07",
+  "speaker": "PINCH",
+  "tags": [
+   "drawing it out"
+  ],
+  "text": "Lumi... {0.6} is... {0.4} scared... {0.9}",
+  "caption": "Lumi... is... scared...",
+  "wav": "build/voice/88d8f7688fb445a1.wav",
+  "dur": 3.0237083333333334
+ },
+ {
+  "id": "L062",
+  "src": 239,
+  "scene": "SC07",
+  "speaker": "PINCH",
+  "tags": [
+   "loud",
+   "showing off"
+  ],
+  "text": "of the *dark!*",
+  "caption": "of the dark!",
+  "wav": "build/voice/b62e47016f045ed3.wav",
+  "dur": 0.6661666666666667
+ },
+ {
+  "id": "L063",
+  "src": 242,
+  "scene": "SC07",
+  "speaker": "GILLY",
+  "tags": [
+   "mocking"
+  ],
+  "text": "A lamp? {0.2} Scared of the dark?",
+  "caption": "A lamp? Scared of the dark?",
+  "wav": "build/voice/ecb51ea053beb620.wav",
+  "dur": 1.4890416666666666
+ },
+ {
+  "id": "L064",
+  "src": 247,
+  "scene": "SC07",
+  "speaker": "NARRATOR",
+  "tags": [
+   "quiet",
+   "slow"
+  ],
+  "text": "Lumi didn't cry. {0.5} She just backed away... {0.4} rolled down the dock... {0.4} and hid under an old fishing basket.",
+  "caption": "Lumi didn't cry. She just backed away... rolled down the dock... and hid under an old fishing basket.",
+  "wav": "build/voice/f8518b887b65ead3.wav",
+  "dur": 7.26125
+ },
+ {
+  "id": "L065",
+  "src": 256,
+  "scene": "SC07",
+  "speaker": "NARRATOR",
+  "tags": [
+   "low",
+   "ominous"
+  ],
+  "text": "And the fog rolled over the whole harbor, like a tide.",
+  "caption": "And the fog rolled over the whole harbor, like a tide.",
+  "wav": "build/voice/7290ca5e26bc2a3d.wav",
+  "dur": 2.970458333333333
+ },
+ {
+  "id": "L066",
+  "src": 260,
+  "scene": "SC07",
+  "speaker": "NARRATOR",
+  "tags": [
+   "low"
+  ],
+  "text": "Far out at sea, the fishing boats were still trying to get home.",
+  "caption": "Far out at sea, the fishing boats were still trying to get home.",
+  "wav": "build/voice/2da035bd63ec7ac6.wav",
+  "dur": 3.323166666666667
+ },
+ {
+  "id": "L067",
+  "src": 271,
+  "scene": "SC08",
+  "speaker": "PINCH",
+  "tags": [
+   "small",
+   "flat"
+  ],
+  "text": "It's just fog. {0.4} Fog happens. {0.4} It's not *my* fog.",
+  "caption": "It's just fog. Fog happens. It's not my fog.",
+  "wav": "build/voice/6ef77172fa2ec0e0.wav",
+  "dur": 3.1647916666666664
+ },
+ {
+  "id": "L068",
+  "src": 277,
+  "scene": "SC08",
+  "speaker": "PINCH",
+  "tags": [
+   "very small"
+  ],
+  "text": "...It's my fog.",
+  "caption": "...It's my fog.",
+  "wav": "build/voice/37d8690c69a7cbfb.wav",
+  "dur": 0.84725
+ },
+ {
+  "id": "L069",
+  "src": 281,
+  "scene": "SC08",
+  "speaker": "NARRATOR",
+  "tags": [
+   "gentle"
+  ],
+  "text": "When salt gets damp, it clumps. {0.3} Pinch tried to shake himself, and nothing came out. {0.5} That's what guilt can feel like. {0.3} Stuck.",
+  "caption": "When salt gets damp, it clumps. Pinch tried to shake himself, and nothing came out. That's what guilt can feel like. Stuck.",
+  "wav": "build/voice/32f7c35592e3ff3a.wav",
+  "dur": 7.525666666666667
+ },
+ {
+  "id": "L070",
+  "src": 286,
+  "scene": "SC08",
+  "speaker": "BEACON",
+  "tags": [
+   "close",
+   "gentle",
+   "grandfatherly"
+  ],
+  "text": "Couldn't sleep either, little shaker?",
+  "caption": "Couldn't sleep either, little shaker?",
+  "wav": "build/voice/15164fe6dfb736de.wav",
+  "dur": 1.8265
+ },
+ {
+  "id": "L071",
+  "src": 295,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "twinkling"
+  ],
+  "text": "Fog is good for one thing, you know.",
+  "caption": "Fog is good for one thing, you know.",
+  "wav": "build/voice/944dbe5148893402.wav",
+  "dur": 1.9476666666666667
+ },
+ {
+  "id": "L072",
+  "src": 296,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "sniffly"
+  ],
+  "text": "What?",
+  "caption": "What?",
+  "wav": "build/voice/8c8255806e6342de.wav",
+  "dur": 0.42791666666666667
+ },
+ {
+  "id": "L073",
+  "src": 298,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "warm",
+   "a showman's hush"
+  ],
+  "text": "Pictures.",
+  "caption": "Pictures.",
+  "wav": "build/voice/9f5eb04e01efacf0.wav",
+  "dur": 0.7969583333333333
+ },
+ {
+  "id": "L074",
+  "src": 304,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller",
+   "unhurried"
+  ],
+  "text": "Long ago, on the Sea of Galilee, seven tired fishermen fished all night... {0.4} and caught nothing.",
+  "caption": "Long ago, on the Sea of Galilee, seven tired fishermen fished all night... and caught nothing.",
+  "wav": "build/voice/f07e2c392cdad95a.wav",
+  "dur": 6.190875
+ },
+ {
+  "id": "L075",
+  "src": 306,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller"
+  ],
+  "text": "When morning came, a man stood on the beach, and called across the water: {0.3} \"Cast the net on the right side of the boat, and you will find some.\"",
+  "caption": "When morning came, a man stood on the beach, and called across the water: \"Cast the net on the right side of the boat, and you will find some.\"",
+  "wav": "build/voice/365aa383648a6ae6.wav",
+  "dur": 8.198708333333334
+ },
+ {
+  "id": "L076",
+  "src": 308,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller",
+   "delighted"
+  ],
+  "text": "They did. {0.3} And the net was so full of fish, they couldn't pull it in!",
+  "caption": "They did. And the net was so full of fish, they couldn't pull it in!",
+  "wav": "build/voice/30ab99e25e0a9742.wav",
+  "dur": 3.7044166666666665
+ },
+ {
+  "id": "L077",
+  "src": 310,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller",
+   "rising"
+  ],
+  "text": "Then the disciple Jesus loved, the one we know as John, cried out, {0.2} \"It's the Lord!\" {0.4} And Peter... {0.3} Peter didn't wait for the boat. {0.2} He threw himself into the sea, and swam for the shore.",
+  "caption": "Then the disciple Jesus loved, the one we know as John, cried out, \"It's the Lord!\" And Peter... Peter didn't wait for the boat. He threw himself into the sea, and swam for the shore.",
+  "wav": "build/voice/4b726cd29657b265.wav",
+  "dur": 11.229041666666667
+ },
+ {
+  "id": "L078",
+  "src": 312,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller",
+   "tender"
+  ],
+  "text": "On the beach was a fire of coals, with fish and bread laid on it. {0.4} And Jesus said, {0.2} \"Come and eat breakfast!\"",
+  "caption": "On the beach was a fire of coals, with fish and bread laid on it. And Jesus said, \"Come and eat breakfast!\"",
+  "wav": "build/voice/66cf3a121c276aed.wav",
+  "dur": 6.582958333333333
+ },
+ {
+  "id": "L079",
+  "src": 315,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "low",
+   "grave"
+  ],
+  "text": "Now, not long before, on the worst night of his life, Peter had stood by another fire of coals. {0.5} Three times, someone asked him if he was with Jesus. {0.4} And three times, Peter said no.",
+  "caption": "Now, not long before, on the worst night of his life, Peter had stood by another fire of coals. Three times, someone asked him if he was with Jesus. And three times, Peter said no.",
+  "wav": "build/voice/db32ad8c271d1c1f.wav",
+  "dur": 13.000791666666666
+ },
+ {
+  "id": "L080",
+  "src": 317,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "barely audible"
+  ],
+  "text": "Three times...",
+  "caption": "Three times...",
+  "wav": "build/voice/6d70dca2171a99fc.wav",
+  "dur": 0.7800833333333334
+ },
+ {
+  "id": "L081",
+  "src": 319,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "gentle"
+  ],
+  "text": "So after breakfast, Jesus asked Peter, {0.3} \"Simon, son of Jonah, do you love me more than these?\" {0.4} And Peter said, {0.2} \"Yes, Lord; you know that I have affection for you.\" {0.4} Jesus said, {0.2} \"Feed my lambs.\"",
+  "caption": "So after breakfast, Jesus asked Peter, \"Simon, son of Jonah, do you love me more than these?\" And Peter said, \"Yes, Lord; you know that I have affection for you.\" Jesus said, \"Feed my lambs.\"",
+  "wav": "build/voice/5eb0ffbb6ffe1f1d.wav",
+  "dur": 12.468708333333334
+ },
+ {
+  "id": "L082",
+  "src": 321,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "gentle",
+   "slower"
+  ],
+  "text": "Then Jesus asked again. {0.4} And then a third time. {0.4} And that third time, it hurt. {0.4} \"Lord, you know everything,\" Peter said. {0.2} \"You know that I have affection for you.\"",
+  "caption": "Then Jesus asked again. And then a third time. And that third time, it hurt. \"Lord, you know everything,\" Peter said. \"You know that I have affection for you.\"",
+  "wav": "build/voice/1d96a252a1ce18ad.wav",
+  "dur": 11.074666666666667
+ },
+ {
+  "id": "L083",
+  "src": 323,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "tender",
+   "sure"
+  ],
+  "text": "And Jesus said to him, {0.3} \"Feed my sheep.\"",
+  "caption": "And Jesus said to him, \"Feed my sheep.\"",
+  "wav": "build/voice/8f612eedd46e07b9.wav",
+  "dur": 2.4815416666666668
+ },
+ {
+  "id": "L084",
+  "src": 326,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "quietly",
+   "amazed"
+  ],
+  "text": "He gave him a job. {0.4} After all that.",
+  "caption": "He gave him a job. After all that.",
+  "wav": "build/voice/ffe5671595738b41.wav",
+  "dur": 2.0168333333333335
+ },
+ {
+  "id": "L085",
+  "src": 327,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "warm"
+  ],
+  "text": "After all that.",
+  "caption": "After all that.",
+  "wav": "build/voice/fc2938255d895a68.wav",
+  "dur": 1.0818333333333334
+ },
+ {
+  "id": "L086",
+  "src": 330,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "twinkling"
+  ],
+  "text": "But here's the bit most folks skip. {0.3} Right at the very end.",
+  "caption": "But here's the bit most folks skip. Right at the very end.",
+  "wav": "build/voice/7ff7ae62a638a827.wav",
+  "dur": 3.5035
+ },
+ {
+  "id": "L087",
+  "src": 332,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller"
+  ],
+  "text": "Jesus told Peter, {0.2} \"Follow me.\" {0.3} Peter looked at John and said, {0.2} \"Lord, what about this man?\"",
+  "caption": "Jesus told Peter, \"Follow me.\" Peter looked at John and said, \"Lord, what about this man?\"",
+  "wav": "build/voice/a983a24e69dc193b.wav",
+  "dur": 5.908666666666667
+ },
+ {
+  "id": "L088",
+  "src": 333,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller"
+  ],
+  "text": "And Jesus answered, {0.2} \"If I desire that he stay until I come, what is that to you? {0.2} You follow me.\"",
+  "caption": "And Jesus answered, \"If I desire that he stay until I come, what is that to you? You follow me.\"",
+  "wav": "build/voice/9d2ae3e29c8cddf1.wav",
+  "dur": 6.351916666666667
+ },
+ {
+  "id": "L089",
+  "src": 335,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller",
+   "wry"
+  ],
+  "text": "But some of the friends missed one little word: {0.3} *if.* {0.5} And a saying went round and round, {0.3} that John was never going to die!",
+  "caption": "But some of the friends missed one little word: if. And a saying went round and round, that John was never going to die!",
+  "wav": "build/voice/defb87b3fa5fe023.wav",
+  "dur": 7.497083333333333
+ },
+ {
+  "id": "L090",
+  "src": 338,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "storyteller"
+  ],
+  "text": "So years later, John wrote it all down, and he set the record straight.",
+  "caption": "So years later, John wrote it all down, and he set the record straight.",
+  "wav": "build/voice/cb3579307f176dc6.wav",
+  "dur": 4.370708333333333
+ },
+ {
+  "id": "L091",
+  "src": 341,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "reading",
+   "slow",
+   "clear"
+  ],
+  "text": "\"This saying therefore went out among the brothers, that this disciple wouldn't die. {0.3} Yet Jesus didn't say to him that he wouldn't die, {0.2} but, {0.2} 'If I desire that he stay until I come, what is that to you?'\"",
+  "caption": "\"This saying therefore went out among the brothers, that this disciple wouldn't die. Yet Jesus didn't say to him that he wouldn't die, but, 'If I desire that he stay until I come, what is that to you?'\"",
+  "wav": "build/voice/22b0145a3a25d451.wav",
+  "dur": 14.074791666666666
+ },
+ {
+  "id": "L092",
+  "src": 345,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "warm"
+  ],
+  "text": "Go back to what was really said. {0.3} That's how you clear a fog.",
+  "caption": "Go back to what was really said. That's how you clear a fog.",
+  "wav": "build/voice/30ec17e04129adad.wav",
+  "dur": 3.765625
+ },
+ {
+  "id": "L093",
+  "src": 348,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "slowly"
+  ],
+  "text": "Go back to what was really said... {0.6} Captain? {0.3} What did *you* really say? {0.3} Is tonight your last night?",
+  "caption": "Go back to what was really said... Captain? What did you really say? Is tonight your last night?",
+  "wav": "build/voice/c461d55a1dd8adbb.wav",
+  "dur": 4.778833333333333
+ },
+ {
+  "id": "L094",
+  "src": 351,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "huge laugh"
+  ],
+  "text": "Ha! {0.1} Ha, ha, ha! {0.3} My last night... {0.2} with this cracked old lens! {0.3} Tomorrow, Old Brass fits a new one. {0.2} I'll shine twice as far!",
+  "caption": "Ha! Ha, ha, ha! My last night... with this cracked old lens! Tomorrow, Old Brass fits a new one. I'll shine twice as far!",
+  "wav": "build/voice/a27752345054a544.wav",
+  "dur": 8.356541666666667
+ },
+ {
+  "id": "L095",
+  "src": 353,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "flat"
+  ],
+  "text": "Oh no. {0.5}",
+  "caption": "Oh no.",
+  "wav": "build/voice/0ded0549e78e34f5.wav",
+  "dur": 0.9475416666666666
+ },
+ {
+  "id": "L096",
+  "src": 354,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "rising panic"
+  ],
+  "text": "Oh no, no, no, no, no.",
+  "caption": "Oh no, no, no, no, no.",
+  "wav": "build/voice/22e495e8a51ca256.wav",
+  "dur": 1.0788333333333333
+ },
+ {
+  "id": "L097",
+  "src": 356,
+  "scene": "SC09",
+  "speaker": "NARRATOR",
+  "tags": [
+   "brisk",
+   "tumbling"
+  ],
+  "text": "And it all came tumbling out: {0.2} the doorway, the half-heard sentence, the Gulls, the barrel, the spotlight... {0.5} and Lumi.",
+  "caption": "And it all came tumbling out: the doorway, the half-heard sentence, the Gulls, the barrel, the spotlight... and Lumi.",
+  "wav": "build/voice/4fd7640e0f67089b.wav",
+  "dur": 6.576041666666667
+ },
+ {
+  "id": "L098",
+  "src": 358,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "small",
+   "ashamed"
+  ],
+  "text": "And I didn't ask. {0.3} I didn't check. {0.4} I *started* it.",
+  "caption": "And I didn't ask. I didn't check. I started it.",
+  "wav": "build/voice/50171ab141d747c1.wav",
+  "dur": 2.4560833333333334
+ },
+ {
+  "id": "L099",
+  "src": 359,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "very small"
+  ],
+  "text": "Proverbs says, {0.2} \"He who answers before he hears, that is folly and shame to him.\" {0.5} That's me. {0.3} I answered before I heard.",
+  "caption": "Proverbs says, \"He who answers before he hears, that is folly and shame to him.\" That's me. I answered before I heard.",
+  "wav": "build/voice/dcf3d831b4479be9.wav",
+  "dur": 6.609333333333334
+ },
+ {
+  "id": "L100",
+  "src": 361,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "gentle",
+   "steady"
+  ],
+  "text": "Well, now. {0.3} And what does a fellow do when he's started a fire he shouldn't have?",
+  "caption": "Well, now. And what does a fellow do when he's started a fire he shouldn't have?",
+  "wav": "build/voice/b70d4e3e430edd52.wav",
+  "dur": 4.410833333333334
+ },
+ {
+  "id": "L101",
+  "src": 364,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "thinking"
+  ],
+  "text": "...Stop feeding it?",
+  "caption": "...Stop feeding it?",
+  "wav": "build/voice/40205a32d2883eaa.wav",
+  "dur": 0.8788333333333334
+ },
+ {
+  "id": "L102",
+  "src": 366,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "warm",
+   "wise"
+  ],
+  "text": "\"For lack of wood a fire goes out. {0.2} Without gossip, a quarrel dies down.\" {0.4} Proverbs twenty-six, twenty. {0.3} Same goes for fog.",
+  "caption": "\"For lack of wood a fire goes out. Without gossip, a quarrel dies down.\" Proverbs twenty-six, twenty. Same goes for fog.",
+  "wav": "build/voice/2d1ce5c4aa0c16a3.wav",
+  "dur": 8.595375
+ },
+ {
+  "id": "L103",
+  "src": 368,
+  "scene": "SC09",
+  "speaker": "PINCH",
+  "tags": [
+   "worried"
+  ],
+  "text": "But if I tell everyone, they'll all know it was me.",
+  "caption": "But if I tell everyone, they'll all know it was me.",
+  "wav": "build/voice/02eb9286531cc757.wav",
+  "dur": 2.3665
+ },
+ {
+  "id": "L104",
+  "src": 371,
+  "scene": "SC09",
+  "speaker": "BEACON",
+  "tags": [
+   "gentle",
+   "certain"
+  ],
+  "text": "Yes. {0.4} And when they hear it from you, they'll know it's true.",
+  "caption": "Yes. And when they hear it from you, they'll know it's true.",
+  "wav": "build/voice/6f2b80cb8d696be5.wav",
+  "dur": 3.314791666666667
+ },
+ {
+  "id": "L105",
+  "src": 378,
+  "scene": "SC10",
+  "speaker": "ZIP",
+  "tags": [
+   "fast",
+   "delighted"
+  ],
+  "text": "Zip's Spark! {0.2} Two super-quick facts, and then I'll get out of your story!",
+  "caption": "Zip's Spark! Two super-quick facts, and then I'll get out of your story!",
+  "wav": "build/voice/36aca79d7573214f.wav",
+  "dur": 3.114375
+ },
+ {
+  "id": "L106",
+  "src": 381,
+  "scene": "SC10",
+  "speaker": "ZIP",
+  "tags": [
+   "fast",
+   "clear"
+  ],
+  "text": "Fact one! {0.2} Why can't the Captain's beam get through? {0.3} Fog is a cloud sitting on the ground: {0.2} billions of tiny water drops, each one much smaller than a grain of sand.",
+  "caption": "Fact one! Why can't the Captain's beam get through? Fog is a cloud sitting on the ground: billions of tiny water drops, each one much smaller than a grain of sand.",
+  "wav": "build/voice/5b0cd15404919035.wav",
+  "dur": 8.168583333333334
+ },
+ {
+  "id": "L107",
+  "src": 384,
+  "scene": "SC10",
+  "speaker": "ZIP",
+  "tags": [
+   "fast",
+   "clear"
+  ],
+  "text": "Light hits a drop and bounces off in a new direction, and again, and again, until the beam just spreads into a glow. {0.3} That's why lighthouses have foghorns, too. {0.2} Sound can travel through fog where light gets lost!",
+  "caption": "Light hits a drop and bounces off in a new direction, and again, and again, until the beam just spreads into a glow. That's why lighthouses have foghorns, too. Sound can travel through fog where light gets lost!",
+  "wav": "build/voice/12a7e0825b1b232d.wav",
+  "dur": 10.723666666666666
+ },
+ {
+  "id": "L108",
+  "src": 388,
+  "scene": "SC10",
+  "speaker": "ZIP",
+  "tags": [
+   "fast",
+   "clear"
+  ],
+  "text": "Fact two! {0.2} On a freezing night, those tiny fog drops can freeze the moment they touch something. {0.2} That's called rime: {0.2} spiky, slippery ice. {0.2} On ropes. {0.2} On rails. {0.3} On *jetties.*",
+  "caption": "Fact two! On a freezing night, those tiny fog drops can freeze the moment they touch something. That's called rime: spiky, slippery ice. On ropes. On rails. On jetties.",
+  "wav": "build/voice/5abb37f1c9097f78.wav",
+  "dur": 9.129083333333334
+ },
+ {
+  "id": "L109",
+  "src": 391,
+  "scene": "SC10",
+  "speaker": "ZIP",
+  "tags": [
+   "fast",
+   "clear"
+  ],
+  "text": "But salt melts ice! {0.2} Salt makes it much harder for water to stay frozen. {0.2} That's why people sprinkle salt on icy roads. {0.4} Okay, bye!",
+  "caption": "But salt melts ice! Salt makes it much harder for water to stay frozen. That's why people sprinkle salt on icy roads. Okay, bye!",
+  "wav": "build/voice/d959990078617a0d.wav",
+  "dur": 7.651041666666667
+ },
+ {
+  "id": "L110",
+  "src": 403,
+  "scene": "SC11",
+  "speaker": "BEACON",
+  "tags": [
+   "serious",
+   "worried"
+  ],
+  "text": "They can't see my beam through this fog, little one. {0.3} My foghorn tells them they're close, but not where the channel is.",
+  "caption": "They can't see my beam through this fog, little one. My foghorn tells them they're close, but not where the channel is.",
+  "wav": "build/voice/5067915a27d95522.wav",
+  "dur": 7.212125
+ },
+ {
+  "id": "L111",
+  "src": 404,
+  "scene": "SC11",
+  "speaker": "BEACON",
+  "tags": [
+   "serious",
+   "worried"
+  ],
+  "text": "They need a light down low, at the end of that jetty. {0.4} And no one can get out there on that ice.",
+  "caption": "They need a light down low, at the end of that jetty. And no one can get out there on that ice.",
+  "wav": "build/voice/534b9a2a21f99b51.wav",
+  "dur": 5.494375
+ },
+ {
+  "id": "L112",
+  "src": 406,
+  "scene": "SC11",
+  "speaker": "NARRATOR",
+  "tags": [
+   "slow"
+  ],
+  "text": "Pinch looked at the icy jetty. {0.5} Then he looked at himself. {0.4} A glass jar... {0.3} full of salt.",
+  "caption": "Pinch looked at the icy jetty. Then he looked at himself. A glass jar... full of salt.",
+  "wav": "build/voice/5a2168881e1425e0.wav",
+  "dur": 5.629125
+ },
+ {
+  "id": "L113",
+  "src": 411,
+  "scene": "SC11",
+  "speaker": "PINCH",
+  "tags": [
+   "steady",
+   "aimed"
+  ],
+  "text": "Captain. {0.3} First, I've got to stop a fog.",
+  "caption": "Captain. First, I've got to stop a fog.",
+  "wav": "build/voice/2636c98c456a9412.wav",
+  "dur": 1.9371666666666667
+ },
+ {
+  "id": "L114",
+  "src": 420,
+  "scene": "SC12",
+  "speaker": "GILLY",
+  "tags": [
+   "gleeful"
+  ],
+  "text": "Did you hear the monster has *tentacles?*",
+  "caption": "Did you hear the monster has tentacles?",
+  "wav": "build/voice/e1d7835a0e57dbde.wav",
+  "dur": 1.8778333333333332
+ },
+ {
+  "id": "L115",
+  "src": 429,
+  "scene": "SC12",
+  "speaker": "PINCH",
+  "tags": [
+   "shaky",
+   "slow",
+   "half-sung"
+  ],
+  "text": "Did you hear? {0.3} Did you hear? {0.4} Gather round, and lend an ear. {0.6} I heard half a sentence... {0.4} and I ran and told the rest.",
+  "caption": "Did you hear? Did you hear? Gather round, and lend an ear. I heard half a sentence... and I ran and told the rest.",
+  "wav": "build/voice/95e8fe8aa555a03b.wav",
+  "dur": 6.336083333333334
+ },
+ {
+  "id": "L116",
+  "src": 432,
+  "scene": "SC12",
+  "speaker": "PINCH",
+  "tags": [
+   "clear",
+   "to everyone"
+  ],
+  "text": "Captain Beacon isn't going out. {0.3} Tonight is his last night with his old *cracked lens.* {0.3} That's all. {0.3} Tomorrow he gets a new one.",
+  "caption": "Captain Beacon isn't going out. Tonight is his last night with his old cracked lens. That's all. Tomorrow he gets a new one.",
+  "wav": "build/voice/f0e3e2e8dbf744c4.wav",
+  "dur": 6.8890416666666665
+ },
+ {
+  "id": "L117",
+  "src": 434,
+  "scene": "SC12",
+  "speaker": "PINCH",
+  "tags": [
+   "owning it"
+  ],
+  "text": "I heard half of what he said, and I didn't ask him. {0.3} I didn't check. {0.4} I started it.",
+  "caption": "I heard half of what he said, and I didn't ask him. I didn't check. I started it.",
+  "wav": "build/voice/5064320ea22e5a98.wav",
+  "dur": 4.041666666666667
+ },
+ {
+  "id": "L118",
+  "src": 438,
+  "scene": "SC12",
+  "speaker": "NARRATOR",
+  "tags": [
+   "quiet"
+  ],
+  "text": "Owning it cost Pinch something. {0.3} It usually does.",
+  "caption": "Owning it cost Pinch something. It usually does.",
+  "wav": "build/voice/e353d05f387451aa.wav",
+  "dur": 2.70925
+ },
+ {
+  "id": "L119",
+  "src": 440,
+  "scene": "SC12",
+  "speaker": "PINCH",
+  "tags": [
+   "pleading",
+   "sincere"
+  ],
+  "text": "And I'm stopping it. {0.4} Please... {0.3} don't pass it on.",
+  "caption": "And I'm stopping it. Please... don't pass it on.",
+  "wav": "build/voice/2a2f9bda7c2aaad2.wav",
+  "dur": 2.3197916666666667
+ },
+ {
+  "id": "L120",
+  "src": 443,
+  "scene": "SC12",
+  "speaker": "GUS",
+  "tags": [
+   "slow",
+   "deep"
+  ],
+  "text": "So... {0.3} the monster...",
+  "caption": "So... the monster...",
+  "wav": "build/voice/52cc358b8c22c0a8.wav",
+  "dur": 1.4281666666666666
+ },
+ {
+  "id": "L121",
+  "src": 444,
+  "scene": "SC12",
+  "speaker": "GILLY",
+  "tags": [
+   "patient"
+  ],
+  "text": "There's no monster, Gus.",
+  "caption": "There's no monster, Gus.",
+  "wav": "build/voice/345d1e4896d32e52.wav",
+  "dur": 1.2913333333333334
+ },
+ {
+  "id": "L122",
+  "src": 445,
+  "scene": "SC12",
+  "speaker": "GUS",
+  "tags": [
+   "disappointed"
+  ],
+  "text": "...Oh. {0.3} Okay.",
+  "caption": "...Oh. Okay.",
+  "wav": "build/voice/22a9df5bb9b708c6.wav",
+  "dur": 1.178625
+ },
+ {
+  "id": "L123",
+  "src": 448,
+  "scene": "SC12",
+  "speaker": "NARRATOR",
+  "tags": [
+   "hushed"
+  ],
+  "text": "And for the first time all night, nobody whispered. {0.3} No new puffs. {0.3} The fog stopped growing. {0.5} But it didn't go away.",
+  "caption": "And for the first time all night, nobody whispered. No new puffs. The fog stopped growing. But it didn't go away.",
+  "wav": "build/voice/897d059c5c7d032b.wav",
+  "dur": 6.7015
+ },
+ {
+  "id": "L124",
+  "src": 450,
+  "scene": "SC12",
+  "speaker": "PINCH",
+  "tags": [
+   "looking up"
+  ],
+  "text": "Why isn't it *going?*",
+  "caption": "Why isn't it going?",
+  "wav": "build/voice/97703bb79663995b.wav",
+  "dur": 0.9135416666666667
+ },
+ {
+  "id": "L125",
+  "src": 452,
+  "scene": "SC12",
+  "speaker": "BEACON",
+  "tags": [
+   "carrying",
+   "kind"
+  ],
+  "text": "Words don't disappear the moment we stop, little one. {0.3} Fog takes time to lift. {0.4} But you've taken away its wood.",
+  "caption": "Words don't disappear the moment we stop, little one. Fog takes time to lift. But you've taken away its wood.",
+  "wav": "build/voice/67c45376b9f92468.wav",
+  "dur": 7.046958333333333
+ },
+ {
+  "id": "L126",
+  "src": 456,
+  "scene": "SC12",
+  "speaker": "BEACON",
+  "tags": [
+   "booming call"
+  ],
+  "text": "Every little light! {0.3} To the cliff path!",
+  "caption": "Every little light! To the cliff path!",
+  "wav": "build/voice/d800be623a8e2f00.wav",
+  "dur": 1.9964166666666667
+ },
+ {
+  "id": "L127",
+  "src": 463,
+  "scene": "SC13",
+  "speaker": "NARRATOR",
+  "tags": [
+   "rising",
+   "stirring"
+  ],
+  "text": "Paper lanterns and tin lanterns, the whole Diya family, and Old Brass clanking at the front... {0.3} every little light in Lantern Harbor lined the cliff path, to show the boats the way in.",
+  "caption": "Paper lanterns and tin lanterns, the whole Diya family, and Old Brass clanking at the front... every little light in Lantern Harbor lined the cliff path, to show the boats the way in.",
+  "wav": "build/voice/6ea8702eca998801.wav",
+  "dur": 10.943458333333334
+ },
+ {
+  "id": "L128",
+  "src": 471,
+  "scene": "SC13",
+  "speaker": "BRASS",
+  "tags": [
+   "alarmed",
+   "spinning"
+  ],
+  "text": "Whoa, whoa, whoa! {0.3} Nobody's getting out there on that!",
+  "caption": "Whoa, whoa, whoa! Nobody's getting out there on that!",
+  "wav": "build/voice/2a798ac6be9ab933.wav",
+  "dur": 3.4139166666666667
+ },
+ {
+  "id": "L129",
+  "src": 480,
+  "scene": "SC14",
+  "speaker": "PINCH",
+  "tags": [
+   "quiet",
+   "to the basket"
+  ],
+  "text": "Lumi. {0.3} You don't have to come out. {0.3} I'm not here to ask you for anything.",
+  "caption": "Lumi. You don't have to come out. I'm not here to ask you for anything.",
+  "wav": "build/voice/393be096eae8596f.wav",
+  "dur": 3.418375
+ },
+ {
+  "id": "L130",
+  "src": 482,
+  "scene": "SC14",
+  "speaker": "PINCH",
+  "tags": [
+   "quiet",
+   "honest"
+  ],
+  "text": "I told your secret because I wanted everyone to look at me. {0.3} That was wrong. {0.4} I'm going to say sorry properly, when I can do it right. {0.3} Not in a hurry.",
+  "caption": "I told your secret because I wanted everyone to look at me. That was wrong. I'm going to say sorry properly, when I can do it right. Not in a hurry.",
+  "wav": "build/voice/fdb46cb44a00f369.wav",
+  "dur": 7.850958333333334
+ },
+ {
+  "id": "L131",
+  "src": 484,
+  "scene": "SC14",
+  "speaker": "PINCH",
+  "tags": [
+   "quiet"
+  ],
+  "text": "I'm going out on the ice, to the end of the jetty. {0.3} I just didn't want you to hear it from anyone else.",
+  "caption": "I'm going out on the ice, to the end of the jetty. I just didn't want you to hear it from anyone else.",
+  "wav": "build/voice/e37ccbce5cb1ff6a.wav",
+  "dur": 4.655458333333334
+ },
+ {
+  "id": "L132",
+  "src": 491,
+  "scene": "SC14",
+  "speaker": "BEACON",
+  "tags": [
+   "carrying",
+   "kind"
+  ],
+  "text": "Slow and steady, little one. {0.3} Stay on the salt.",
+  "caption": "Slow and steady, little one. Stay on the salt.",
+  "wav": "build/voice/4052c4139a6e353c.wav",
+  "dur": 2.786958333333333
+ },
+ {
+  "id": "L133",
+  "src": 494,
+  "scene": "SC14",
+  "speaker": "NARRATOR",
+  "tags": [
+   "warm",
+   "steady"
+  ],
+  "text": "Jesus said, {0.2} \"You are the salt of the earth.\" {0.4} Salt that stays in the shaker doesn't melt anything. {0.3} But salt poured out... {0.3} does.",
+  "caption": "Jesus said, \"You are the salt of the earth.\" Salt that stays in the shaker doesn't melt anything. But salt poured out... does.",
+  "wav": "build/voice/4c7a3296d7972dde.wav",
+  "dur": 7.076
+ },
+ {
+  "id": "L134",
+  "src": 514,
+  "scene": "SC15",
+  "speaker": "LUMI",
+  "tags": [
+   "whisper",
+   "trembling"
+  ],
+  "text": "\"When I am afraid, {0.3} I will put my trust in you.\"",
+  "caption": "\"When I am afraid, I will put my trust in you.\"",
+  "wav": "build/voice/adecd136525ae6f7.wav",
+  "dur": 2.912625
+ },
+ {
+  "id": "L135",
+  "src": 521,
+  "scene": "SC15",
+  "speaker": "LUMI",
+  "tags": [
+   "soft",
+   "steadying",
+   "like a poem"
+  ],
+  "text": "When the night comes down, {0.3} and the cold winds blow... {0.5}",
+  "caption": "When the night comes down, and the cold winds blow...",
+  "wav": "build/voice/73cd46aa261c542b.wav",
+  "dur": 3.632791666666667
+ },
+ {
+  "id": "L136",
+  "src": 523,
+  "scene": "SC15",
+  "speaker": "LUMI",
+  "tags": [
+   "soft",
+   "stronger"
+  ],
+  "text": "every little light {0.3} has a place to glow.",
+  "caption": "every little light has a place to glow.",
+  "wav": "build/voice/3338b9c0ad45d119.wav",
+  "dur": 2.340375
+ },
+ {
+  "id": "L137",
+  "src": 525,
+  "scene": "SC15",
+  "speaker": "NARRATOR",
+  "tags": [
+   "gentle"
+  ],
+  "text": "She was still afraid. {0.3} You could see her shaking. {0.4} But she trusted God with her fear... {0.3} and she went anyway.",
+  "caption": "She was still afraid. You could see her shaking. But she trusted God with her fear... and she went anyway.",
+  "wav": "build/voice/ba80712078ccf873.wav",
+  "dur": 5.805916666666667
+ },
+ {
+  "id": "L138",
+  "src": 529,
+  "scene": "SC15",
+  "speaker": "PINCH",
+  "tags": [
+   "astonished",
+   "small"
+  ],
+  "text": "Lumi...",
+  "caption": "Lumi...",
+  "wav": "build/voice/7558b69b904f0b03.wav",
+  "dur": 0.490625
+ },
+ {
+  "id": "L139",
+  "src": 531,
+  "scene": "SC15",
+  "speaker": "LUMI",
+  "tags": [
+   "eyes on the sea"
+  ],
+  "text": "Later.",
+  "caption": "Later.",
+  "wav": "build/voice/33435be7f8e7b0fc.wav",
+  "dur": 0.6125833333333334
+ },
+ {
+  "id": "L140",
+  "src": 537,
+  "scene": "SC15",
+  "speaker": "NARRATOR",
+  "tags": [
+   "quiet wonder"
+  ],
+  "text": "Nobody lights a lamp to hide it under a basket. {0.3} You put it up high... {0.3} so it shines for everyone.",
+  "caption": "Nobody lights a lamp to hide it under a basket. You put it up high... so it shines for everyone.",
+  "wav": "build/voice/e7ae18346fab60ad.wav",
+  "dur": 5.657666666666667
+ },
+ {
+  "id": "L141",
+  "src": 546,
+  "scene": "SC16",
+  "speaker": "NARRATOR",
+  "tags": [
+   "rising"
+  ],
+  "text": "Out in the fog, three little boat lights stopped... {0.3} turned... {0.3} and followed Lumi's light home.",
+  "caption": "Out in the fog, three little boat lights stopped... turned... and followed Lumi's light home.",
+  "wav": "build/voice/856942379b9b956f.wav",
+  "dur": 4.8177916666666665
+ },
+ {
+  "id": "L142",
+  "src": 555,
+  "scene": "SC16",
+  "speaker": "NARRATOR",
+  "tags": [
+   "warm",
+   "wonder"
+  ],
+  "text": "And now that nobody was whispering, the fog began to thin. {0.4} \"For lack of wood a fire goes out.\"",
+  "caption": "And now that nobody was whispering, the fog began to thin. \"For lack of wood a fire goes out.\"",
+  "wav": "build/voice/01c50165eb918d39.wav",
+  "dur": 5.771916666666667
+ },
+ {
+  "id": "L143",
+  "src": 568,
+  "scene": "SC17",
+  "speaker": "PINCH",
+  "tags": [
+   "slow",
+   "every word costs him"
+  ],
+  "text": "Lumi. {0.4} I told your secret. {0.3} I promised I wouldn't, and I did it anyway, because I wanted everyone to look at me. {0.4} It made you feel small in front of the whole town. {0.4} That was wrong. {0.5} I'm sorry.",
+  "caption": "Lumi. I told your secret. I promised I wouldn't, and I did it anyway, because I wanted everyone to look at me. It made you feel small in front of the whole town. That was wrong. I'm sorry.",
+  "wav": "build/voice/42bba3178e68af29.wav",
+  "dur": 11.365458333333333
+ },
+ {
+  "id": "L144",
+  "src": 571,
+  "scene": "SC17",
+  "speaker": "PINCH",
+  "tags": [
+   "slow",
+   "gentle"
+  ],
+  "text": "Next time you tell me something, I'll keep it. {0.3} Lid on the jar. {0.4} And you don't have to tell me anything until you're ready.",
+  "caption": "Next time you tell me something, I'll keep it. Lid on the jar. And you don't have to tell me anything until you're ready.",
+  "wav": "build/voice/8b85a3174e45a8c1.wav",
+  "dur": 6.251875
+ },
+ {
+  "id": "L145",
+  "src": 576,
+  "scene": "SC17",
+  "speaker": "LUMI",
+  "tags": [
+   "gentle",
+   "honest"
+  ],
+  "text": "I forgive you, Pinch. {0.7} Forgiving is now. {0.4} Trusting you again... {0.4} that might take some time.",
+  "caption": "I forgive you, Pinch. Forgiving is now. Trusting you again... that might take some time.",
+  "wav": "build/voice/98207acf28ef0daf.wav",
+  "dur": 6.212458333333333
+ },
+ {
+  "id": "L146",
+  "src": 578,
+  "scene": "SC17",
+  "speaker": "PINCH",
+  "tags": [
+   "nodding",
+   "fair"
+  ],
+  "text": "Then I'll take the time.",
+  "caption": "Then I'll take the time.",
+  "wav": "build/voice/2d058098fb03642f.wav",
+  "dur": 0.9312916666666666
+ },
+ {
+  "id": "L147",
+  "src": 584,
+  "scene": "SC17",
+  "speaker": "BRASS",
+  "tags": [
+   "kind",
+   "wry"
+  ],
+  "text": "Can't have the salt of the earth runnin' on empty.",
+  "caption": "Can't have the salt of the earth runnin' on empty.",
+  "wav": "build/voice/512a96edf973f215.wav",
+  "dur": 3.541125
+ },
+ {
+  "id": "L148",
+  "src": 595,
+  "scene": "SC18",
+  "speaker": "PINCH",
+  "tags": [
+   "bright",
+   "to camera"
+  ],
+  "text": "Okay, everybody! {0.2} You say it with us! {0.2} And do the moves!",
+  "caption": "Okay, everybody! You say it with us! And do the moves!",
+  "wav": "build/voice/3d762ceade25f7a8.wav",
+  "dur": 2.66425
+ },
+ {
+  "id": "L149",
+  "src": 598,
+  "scene": "SC18",
+  "speaker": "PINCH",
+  "tags": [
+   "call",
+   "rhythmic"
+  ],
+  "text": "Before you believe it?",
+  "caption": "Before you believe it?",
+  "wav": "build/voice/28091008408ff254.wav",
+  "dur": 1.019125
+ },
+ {
+  "id": "L150",
+  "src": 599,
+  "scene": "SC18",
+  "speaker": "ALL",
+  "tags": [
+   "shout"
+  ],
+  "text": "Ask it!",
+  "caption": "Ask it!",
+  "wav": "build/voice/454fffa52f96b4f6.wav",
+  "dur": 0.6423125
+ },
+ {
+  "id": "L151",
+  "src": 602,
+  "scene": "SC18",
+  "speaker": "PINCH",
+  "tags": [
+   "call",
+   "rhythmic"
+  ],
+  "text": "Before you share it?",
+  "caption": "Before you share it?",
+  "wav": "build/voice/57cb7c2772039506.wav",
+  "dur": 0.8335416666666666
+ },
+ {
+  "id": "L152",
+  "src": 603,
+  "scene": "SC18",
+  "speaker": "ALL",
+  "tags": [
+   "shout"
+  ],
+  "text": "Check it!",
+  "caption": "Check it!",
+  "wav": "build/voice/eb54d6580438ad53.wav",
+  "dur": 0.6319791666666666
+ },
+ {
+  "id": "L153",
+  "src": 606,
+  "scene": "SC18",
+  "speaker": "PINCH",
+  "tags": [
+   "call",
+   "rhythmic"
+  ],
+  "text": "If you started it?",
+  "caption": "If you started it?",
+  "wav": "build/voice/28fe3a1092fbc901.wav",
+  "dur": 0.85875
+ },
+ {
+  "id": "L154",
+  "src": 607,
+  "scene": "SC18",
+  "speaker": "ALL",
+  "tags": [
+   "shout"
+  ],
+  "text": "Stop it!",
+  "caption": "Stop it!",
+  "wav": "build/voice/b4301358c7a04ca2.wav",
+  "dur": 0.7153541666666666
+ },
+ {
+  "id": "L155",
+  "src": 610,
+  "scene": "SC18",
+  "speaker": "PINCH",
+  "tags": [
+   "call",
+   "rhythmic"
+  ],
+  "text": "If you hurt someone?",
+  "caption": "If you hurt someone?",
+  "wav": "build/voice/2ac21808e89a6410.wav",
+  "dur": 0.8700833333333333
+ },
+ {
+  "id": "L156",
+  "src": 611,
+  "scene": "SC18",
+  "speaker": "ALL",
+  "tags": [
+   "shout"
+  ],
+  "text": "Own it!",
+  "caption": "Own it!",
+  "wav": "build/voice/390d1249d027c950.wav",
+  "dur": 0.6173541666666666
+ },
+ {
+  "id": "L157",
+  "src": 614,
+  "scene": "SC18",
+  "speaker": "LUMI",
+  "tags": [
+   "bright",
+   "rhythmic"
+  ],
+  "text": "Words can sink a ship, {0.1} or words can bring it home.",
+  "caption": "Words can sink a ship, or words can bring it home.",
+  "wav": "build/voice/b272deb0e37573fa.wav",
+  "dur": 3.351541666666667
+ },
+ {
+  "id": "L158",
+  "src": 615,
+  "scene": "SC18",
+  "speaker": "PINCH",
+  "tags": [
+   "bright",
+   "rhythmic"
+  ],
+  "text": "Words can build a bridge, {0.1} or leave a friend all alone.",
+  "caption": "Words can build a bridge, or leave a friend all alone.",
+  "wav": "build/voice/0ed89326cbc0c368.wav",
+  "dur": 2.542666666666667
+ },
+ {
+  "id": "L159",
+  "src": 617,
+  "scene": "SC18",
+  "speaker": "LUMI",
+  "tags": [
+   "bright",
+   "rhythmic"
+  ],
+  "text": "Season every word with grace; {0.1} a pinch of salt will do!",
+  "caption": "Season every word with grace; a pinch of salt will do!",
+  "wav": "build/voice/af2677794c934c67.wav",
+  "dur": 3.9365
+ },
+ {
+  "id": "L160",
+  "src": 619,
+  "scene": "SC18",
+  "speaker": "ALL",
+  "tags": [
+   "shout",
+   "rhythmic"
+  ],
+  "text": "Ask it! {0.1} Check it! {0.1} Stop it! {0.1} Own it!",
+  "caption": "Ask it! Check it! Stop it! Own it!",
+  "wav": "build/voice/c7295a067a4c4179.wav",
+  "dur": 1.6960625
+ },
+ {
+  "id": "L161",
+  "src": 621,
+  "scene": "SC18",
+  "speaker": "PINCH",
+  "tags": [
+   "bright",
+   "big"
+  ],
+  "text": "Let your words be true!",
+  "caption": "Let your words be true!",
+  "wav": "build/voice/2de89ba9f2bb0b56.wav",
+  "dur": 0.9467083333333334
+ },
+ {
+  "id": "L162",
+  "src": 629,
+  "scene": "SC19",
+  "speaker": "LUMI",
+  "tags": [
+   "warm",
+   "to camera"
+  ],
+  "text": "Here's your mission this week.",
+  "caption": "Here's your mission this week.",
+  "wav": "build/voice/e8513a954a5a9aab.wav",
+  "dur": 1.5001666666666666
+ },
+ {
+  "id": "L163",
+  "src": 630,
+  "scene": "SC19",
+  "speaker": "PINCH",
+  "tags": [
+   "warm",
+   "to camera"
+  ],
+  "text": "If you hear something about somebody, don't pass it on. {0.3} Go and ask *them.*",
+  "caption": "If you hear something about somebody, don't pass it on. Go and ask them.",
+  "wav": "build/voice/549afcbe99a8e8f3.wav",
+  "dur": 3.3362083333333334
+ },
+ {
+  "id": "L164",
+  "src": 631,
+  "scene": "SC19",
+  "speaker": "LUMI",
+  "tags": [
+   "warm"
+  ],
+  "text": "And if you started a rumor, you can be the one who stops it.",
+  "caption": "And if you started a rumor, you can be the one who stops it.",
+  "wav": "build/voice/54a6815604eb6e7c.wav",
+  "dur": 3.535791666666667
+ },
+ {
+  "id": "L165",
+  "src": 633,
+  "scene": "SC19",
+  "speaker": "PINCH",
+  "tags": [
+   "warm"
+  ],
+  "text": "And if a friend tells you a secret, keep it. {0.2} Lid on the jar!",
+  "caption": "And if a friend tells you a secret, keep it. Lid on the jar!",
+  "wav": "build/voice/822cbaab3ab721cc.wav",
+  "dur": 3.1464583333333334
+ },
+ {
+  "id": "L166",
+  "src": 635,
+  "scene": "SC19",
+  "speaker": "LUMI",
+  "tags": [
+   "warm",
+   "clear",
+   "serious"
+  ],
+  "text": "Unless it's a secret about someone being hurt, or in danger. {0.3} Then tell a grown-up you trust, right away.",
+  "caption": "Unless it's a secret about someone being hurt, or in danger. Then tell a grown-up you trust, right away.",
+  "wav": "build/voice/975ec98cb14601f8.wav",
+  "dur": 7.705541666666667
+ },
+ {
+  "id": "L167",
+  "src": 637,
+  "scene": "SC19",
+  "speaker": "PINCH",
+  "tags": [
+   "warm"
+  ],
+  "text": "Now say our verse with us.",
+  "caption": "Now say our verse with us.",
+  "wav": "build/voice/25af912d35c07181.wav",
+  "dur": 1.220625
+ },
+ {
+  "id": "L168",
+  "src": 639,
+  "scene": "SC19",
+  "speaker": "PINCH",
+  "tags": [
+   "clear",
+   "rhythmic"
+  ],
+  "text": "\"Let your speech always be with grace, {0.2} seasoned with salt,",
+  "caption": "\"Let your speech always be with grace, seasoned with salt,",
+  "wav": "build/voice/d7faa329516a4e7a.wav",
+  "dur": 2.8594583333333334
+ },
+ {
+  "id": "L169",
+  "src": 640,
+  "scene": "SC19",
+  "speaker": "LUMI",
+  "tags": [
+   "clear",
+   "rhythmic"
+  ],
+  "text": "that you may know how you ought to answer each one.\"",
+  "caption": "that you may know how you ought to answer each one.\"",
+  "wav": "build/voice/d5970c4ef74fec42.wav",
+  "dur": 2.8884583333333333
+ },
+ {
+  "id": "L170",
+  "src": 641,
+  "scene": "SC19",
+  "speaker": "PINCH",
+  "tags": [
+   "bright"
+  ],
+  "text": "Colossians four, six!",
+  "caption": "Colossians four, six!",
+  "wav": "build/voice/def370f08cadac91.wav",
+  "dur": 1.1818333333333333
+ },
+ {
+  "id": "L171",
+  "src": 643,
+  "scene": "SC19",
+  "speaker": "LUMI",
+  "tags": [
+   "bright"
+  ],
+  "text": "Your turn!",
+  "caption": "Your turn!",
+  "wav": "build/voice/d3795c43224f881f.wav",
+  "dur": 0.78675
+ },
+ {
+  "id": "L172",
+  "src": 648,
+  "scene": "SC19",
+  "speaker": "PINCH",
+  "tags": [
+   "delighted"
+  ],
+  "text": "Salt-tastic!",
+  "caption": "Salt-tastic!",
+  "wav": "build/voice/b36eaff3948f67b3.wav",
+  "dur": 0.7922083333333333
+ },
+ {
+  "id": "L173",
+  "src": 667,
+  "scene": "SC20",
+  "speaker": "PINCH",
+  "tags": [
+   "hushed"
+  ],
+  "text": "Lumi... {0.4} who sent it?",
+  "caption": "Lumi... who sent it?",
+  "wav": "build/voice/2fb786321dc09169.wav",
+  "dur": 1.488375
+ },
+ {
+  "id": "L174",
+  "src": 675,
+  "scene": "SC20",
+  "speaker": "NARRATOR",
+  "tags": [
+   "warm",
+   "inviting"
+  ],
+  "text": "Next time, on Pinch and Lumi: {0.3} \"The Message in the Bottle.\"",
+  "caption": "Next time, on Pinch and Lumi: \"The Message in the Bottle.\"",
+  "wav": "build/voice/9cf957b0fba07b2a.wav",
+  "dur": 3.3017083333333335
+ }
+]

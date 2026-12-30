@@ -1,0 +1,8 @@
+# Rendered media is rebuilt from the code and script here (voices.py, score.py, sfx.py, render_all.py, comp.py).
+build/voice/
+build/music/
+build/sfx/
+build/shots/
+build/comp/
+build/out/
+build/title/

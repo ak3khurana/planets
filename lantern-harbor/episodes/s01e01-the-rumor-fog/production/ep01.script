@@ -1,0 +1,686 @@
+; PINCH & LUMI · Season 1, Episode 1 · "The Rumor Fog"
+; Narrated shooting script: the single source for voices, captions and timing.
+;
+; Format
+;   # SCxx Title            scene
+;   @shot name              a cut; the shot is defined in shots.py
+;   @pause seconds          silence (time moves on)
+;   @sfx name [gain]        a sound effect at this moment (time does not move)
+;   @music cue [gain]       start a music cue here; "@music stop 2" fades out over 2 s
+;   @card name              an on-screen graphic, defined in comp.py
+;   SPEAKER (delivery): text      one spoken line; time moves on by its length
+;   {0.6} inside a line      a pause of 0.6 s inside the line
+;   > text                   direction for the reader; ignored by the machine
+;
+; Scripture spoken or shown on screen is the World English Bible (public domain),
+; word for word, wherever it appears inside quotation marks.
+
+# SC01 Cold open
+@music cold_open
+@shot c01_fog_letters
+> Black. A foghorn far out at sea. Grey fog fills the frame; faint words drift inside it and dissolve: "last night", "going out", "a MONSTER".
+@sfx foghorn_far 0.8
+@pause 4.2
+@shot c01_jetty_wide
+> The camera drifts down through the fog to the end of the dock. PINCH, a small glass salt shaker, sits alone. His salt is grey and clumped. Far out, three tiny boat lanterns bob toward a black line of rocks.
+@pause 2.6
+@shot c01_pinch_close
+PINCH (quiet, to camera): Have you ever said something... {0.5} and then wished you could catch it, and stuff it right back in?
+> He opens his cap a crack. One glowing grain of salt floats out. He lunges to catch it and misses.
+@sfx tink 0.5
+@pause 1.2
+PINCH (quiet, rueful): Yeah. {0.3} Me too.
+@shot c01_pinch_fog
+PINCH (quiet): About... {0.6} all of this.
+@sfx foghorn_near 0.9
+@pause 1.6
+@shot c01_pinch_shake
+PINCH (brightening): Let me back up.
+> He shakes himself hard. SALT SWIRL: a glittering spiral of salt pulls the whole night into one bright point.
+@sfx swirl 1.0
+@pause 1.4
+@music stop 0.5
+
+# SC02 Main title
+@shot title
+@pause 31.0
+
+# SC03 Morning at the dock
+@music dock_morning
+@shot d01_harbor_wide
+> Morning gold over Lantern Harbor. Gulls wheel. Fishing boats with lanterns on their masts sail out of the harbor mouth.
+@sfx gulls 0.5
+@sfx waves 0.6
+@pause 1.0
+NARRATOR (warm, storybook): This is Lantern Harbor, where every light has a face, and every face has a story.
+@shot d02_beacon_yawn
+NARRATOR (warm): Up on the hill stands Captain Beacon, the oldest light in town.
+@sfx yawn_horn 0.9
+> Beacon yawns: a deep rumbling foghorn yawn that rattles every window in town.
+@pause 2.6
+BEACON (warm, big, waking): Good morning, harbor!
+@shot d03_dock_pinch_enters
+NARRATOR (warm, playful): And down on the dock, moving at exactly one speed, which is full speed... {0.4} is Pinch.
+@sfx skid 0.7
+PINCH (fast, bright): Morning, Captain! {0.2} Morning, boats! {0.2} Morning, crab!
+@shot d04_crab
+> The Grumpy Crab glares.
+@pause 0.9
+@shot d05_pinch_grin
+PINCH (fast, bright, cheeky): Morning, *grumpy* crab!
+@sfx puff 0.6
+NARRATOR (warm): When Pinch gets excited, salt puffs out of his cap like steam from a kettle. {0.3} Pinch gets excited a lot.
+@sfx puff 0.6
+@shot d06_lumi_emerges
+> Under the edge of the dock, a soft glow. LUMI rolls out slowly, like someone stepping onto a stage she isn't sure she's allowed on.
+NARRATOR (gentle): And under the dock lives someone much quieter. {0.3} Lumi is a little clay lamp who washed up on this shore when she was very small.
+NARRATOR (gentle): When she's nervous, her flame flickers. {0.3} When she's happy, it rises and turns gold.
+@shot d07_two_shot
+LUMI (soft, warm): Morning, Pinch.
+PINCH (fast, excited): Lumi! Guess what! Guess what! Guess what I know!
+LUMI (soft, curious): What do you know?
+PINCH (beat, then proud): Nothing yet. {0.3} But it's early!
+@sfx chime_giggle 0.6
+> Lumi laughs. Her flame hops.
+@pause 0.8
+@shot d08_lens_crack
+> High on the hill, inside the lantern room, OLD BRASS, a dented brass ship's lantern in spectacles, squints at Beacon's great glass lens. A thin dark crack runs through it.
+NARRATOR (warm, a secret for the viewer): High above, Old Brass the fixer was peering at Captain Beacon's great glass lens. {0.4} And there, thin as a hair, was a crack.
+@shot d09_zip_flyby
+@sfx zip_by 0.8
+ZIP (fast, squeaky, delighted): Hey! Has anybody noticed the beam's got a wobble?
+NARRATOR (playful): That's Zip. {0.3} Zip notices everything.
+@pause 0.4
+@music stop 1.5
+
+# SC04 Lumi's secret
+@music under_dock
+@shot s01_under_dock_wide
+> Under the dock: a small private space. Stripes of sunlight fall through the gaps in the planks. Water laps.
+@sfx water_lap 0.5
+@pause 1.4
+@shot s02_lumi_asks
+LUMI (soft, nervous): Pinch, {0.3} can I tell you something? {0.3} Something just for you?
+@shot s03_pinch_oath
+PINCH (instant, eager): Yes! Absolutely! Salt's honor!
+@sfx cap_click 0.9
+> His promise sign: he twists his cap a full turn. Click. Like locking a jar.
+@pause 0.5
+NARRATOR (gentle): That's Pinch's promise. {0.2} A twist of the cap. {0.2} Click. {0.2} Like locking a jar.
+@shot s04_lumi_secret
+LUMI (very small): I'm scared of the dark.
+@pause 1.0
+@shot s05_pinch_blinks
+@sfx tink 0.4
+@pause 0.5
+@sfx tink 0.4
+@pause 0.4
+PINCH (puzzled): But you're a *lamp.*
+@shot s06_lumi_flame_low
+LUMI (soft): I know. {0.6} I don't remember where I came from. {0.4} Just... dark. {0.4} And waves. {0.4} And being very small.
+@pause 0.8
+@shot s07_lean
+NARRATOR (gentle, slow): For once in his life, Pinch didn't say anything at all. {0.4} He just leaned his glass shoulder against her clay one.
+@pause 0.6
+@shot s08_pinch_promise
+PINCH (gentle, slow): Your secret's safe with me. {0.4} Lid on the jar.
+@sfx cap_click 0.9
+@music lantern_box
+> Click. His cap locks. Lumi's flame comes back to gold. The Lantern motif plays once, on a music box.
+@pause 4.0
+@music stop 1.0
+
+# SC05 Half a sentence
+@music steps_dusk
+@shot h01_steps_climb
+> Sunset. Pinch races up the stone steps to the lighthouse, three at a time.
+NARRATOR (brisk): That evening, Pinch raced up the hundred and twenty steps to the lighthouse, three at a time, to say good night to the Captain.
+@shot h02_steps_slow
+NARRATOR (hushed): But near the top, he heard voices.
+@music stop 0.4
+@pause 0.6
+@shot h03_doorway
+BRASS (off, kind, creaky): So that's it, then.
+BEACON (off, warm): That's it, old friend. {0.3} This is my last night...
+@sfx gasp_puff 1.0
+@shot h04_pinch_gasp
+> Pinch gasps. A big puff of salt. He spins and bolts back down the steps.
+@pause 0.7
+@shot h05_pinch_runs
+@sfx scurry 0.8
+BEACON (off, fading, happy): ...with this cracked old lens! {0.2} Tomorrow you fit the new one, and oh, I'll shine like a sunrise!
+@shot h06_steps_empty
+NARRATOR (knowing): But Pinch was already gone. {0.4} He'd heard half a sentence. {0.5} And half a sentence is a dangerous thing to carry.
+@pause 0.8
+
+# SC06 Did you hear?
+@music wall_tension
+@shot g01_wall_pinch
+> The harbor wall at dusk. Pinch clenches his whole body shut. Salt rattles inside him like a maraca.
+@sfx maraca 0.6
+NARRATOR (playful): Pinch's news rattled around inside him like beans in a maraca.
+@shot g02_gulls_pop
+@sfx pop3 0.9
+NARRATOR (playful, conspiratorial): And then, as if they could smell it... {0.3} up popped the Gossip Gulls.
+@shot g03_gulls_trio
+GILLY (high, quick): Ooooh. {0.2} What's *that* face?
+GULLY (smooth): That's a somebody-knows-something face.
+GUS (deep, slow, late): ...Funny face.
+@shot g04_pinch_jar
+PINCH (through clenched lid): Nnnnothing. {0.2} I know nothing. {0.3} I am a jar of nothing.
+@sfx tink 0.5
+> A single grain of salt escapes. Three gull heads follow it like a dropped coin.
+@pause 0.6
+@shot g05_gilly_close
+GILLY (sweet, coaxing): Pinchy... {0.3} you can tell *us.*
+@shot g06_poof
+@sfx pop_big 1.0
+PINCH (blurting, fast): Captain Beacon said tonight's his last night!
+@shot g07_first_puff
+> The words leave his mouth as a small grey puff of fog with two faint words inside it: last night.
+@sfx puff_fog 0.8
+@pause 0.6
+NARRATOR (hushed, to the viewer): Did you see that? {0.3} A little gray puff of fog. {0.3} Nobody noticed it. {0.4} Nobody but you.
+@music stop 0.3
+@music did_you_hear
+@shot g08_gulls_hook
+GILLY (singsong, quick): Did you hear? Did you hear?
+GULLY (singsong): Gather round and lend an ear!
+@shot g09_lanterns
+GILLY (breathless, dramatic): Captain Beacon says tonight's his *final* night!
+@sfx gasp_duo 0.8
+@sfx puff_fog 0.7
+@shot g10_narrator_note
+NARRATOR (quick, pointed): Did you catch that? {0.2} "Last night" just turned into "final night."
+@shot g11_diyas
+GULLY (dramatic): Beacon's going out! {0.2} He's going to lose his light!
+@sfx puff_fog 0.7
+@shot g12_fishers
+GUS (slow, dramatic, deep): Beacon's... {0.3} falling down... {0.3} into the sea!
+@sfx faint_thud 0.8
+@sfx puff_fog 0.8
+@shot g13_chaos
+GILLY (frantic): A monster ate the lighthouse!
+GULLY (frantic): And it's coming after *me!*
+@sfx shutters 0.8
+@sfx puff_fog 0.9
+NARRATOR (brisk): Every time the story was told, it grew. {0.3} And every time it grew, so did the fog.
+@shot g14_pinch_protest
+PINCH (alarmed): Wait! {0.2} That's not what I said!
+@pause 0.4
+CROWD (excited): It's Pinch! {0.1} Pinch was the first to know!
+@sfx spotlight_on 0.9
+@shot g15_spotlight
+> A lamp's beam swings onto Pinch like a spotlight. Every face turns to him.
+NARRATOR (slower, wistful): And for a little salt shaker who had always been the smallest thing on the shelf... {0.4} having everyone look at him felt... {0.4} amazing.
+@shot g16_barrel
+> By the end he's on top of a barrel, conducting the whole harbor.
+PINCH (showman): Did you hear? {0.2} Did you hear?
+CROWD (cheering): Did you hear?!
+@music stop 0.2
+@pause 0.6
+
+# SC07 The second betrayal
+@shot b01_gulls_drift
+GILLY (bored, drifting off): Did you hear the tide's coming in early?
+GULLY (delighted): Ooh!
+@sfx spotlight_swing 0.6
+@shot b02_pinch_panic
+PINCH (panicking, loud): Wait, wait, wait! {0.2} I know something even *bigger!*
+@sfx whoosh_turn 0.7
+@shot b03_lumi_back
+> At the back of the crowd: Lumi. Her flame freezes. She shakes her head, tiny, at Pinch: don't.
+@pause 1.6
+@shot b04_pinch_tells
+PINCH (drawing it out): Lumi... {0.6} is... {0.4} scared... {0.9}
+@shot b05_lumi_face
+@pause 1.0
+@shot b06_pinch_dark
+PINCH (loud, showing off): of the *dark!*
+@sfx puff_fog 1.0
+@shot b07_gulls_laugh
+GILLY (mocking): A lamp? {0.2} Scared of the dark?
+@sfx laugh_gulls 0.9
+@pause 1.2
+@music basket
+@shot b08_lumi_backs
+NARRATOR (quiet, slow): Lumi didn't cry. {0.5} She just backed away... {0.4} rolled down the dock... {0.4} and hid under an old fishing basket.
+@shot b09_basket_hold
+> Hold on the basket. A tiny glow between the wicker strands. Then it shrinks to almost nothing. Two full seconds of silence.
+@pause 3.2
+@shot b10_spot_off
+@sfx spotlight_off 0.9
+> Pinch, on his barrel, in his spotlight, realizes what he has done. The spotlight clicks off.
+@pause 1.6
+@shot b11_fog_tide
+NARRATOR (low, ominous): And the fog rolled over the whole harbor, like a tide.
+> On the hill, Beacon's beam swings round, and the fog swallows it after a few feet.
+@pause 0.8
+@sfx foghorn_far 0.9
+NARRATOR (low): Far out at sea, the fishing boats were still trying to get home.
+@pause 1.4
+@music stop 1.2
+@pause 0.8
+
+# SC08 Clumped
+@music clumped
+@shot k01_pinch_alone
+> Night. Pinch sits alone on the dock in the fog. His salt has gone grey and lumpy.
+@sfx water_lap 0.4
+@pause 1.0
+PINCH (small, flat): It's just fog. {0.4} Fog happens. {0.4} It's not *my* fog.
+@shot k02_wisp
+> A wisp drifts past his face. Inside it, in letters: "...is scared... of the DARK!" He swats it. It splits into three smaller wisps, each one saying it again.
+@sfx whisper_fog 0.8
+@pause 2.2
+@shot k03_pinch_admits
+PINCH (very small): ...It's my fog.
+@pause 0.6
+@shot k04_pinch_shake
+@sfx clump_shake 0.8
+NARRATOR (gentle): When salt gets damp, it clumps. {0.3} Pinch tried to shake himself, and nothing came out. {0.5} That's what guilt can feel like. {0.3} Stuck.
+@shot k05_beam_down
+@sfx light_thunk 0.8
+> A warm column of light comes down through the fog and becomes a soft gold circle around him: Beacon's lamp, aimed straight down.
+@pause 1.2
+BEACON (close, gentle, grandfatherly): Couldn't sleep either, little shaker?
+@pause 0.6
+@music stop 1.0
+
+# SC09 The Story Light
+@music above_fog
+@shot l01_gallery
+> The lighthouse gallery, above the fog. The stars are out. Below, the fog is a flat white sea. Pinch has climbed up and is still puffing.
+@pause 1.4
+BEACON (twinkling): Fog is good for one thing, you know.
+PINCH (sniffly): What?
+@shot l02_beacon_beam_down
+BEACON (warm, a showman's hush): Pictures.
+@sfx story_light_on 0.9
+@music stop 0.5
+@music breakfast_shore
+@shot l03_sl_boat_night
+> STORY LIGHT. Beacon's beam paints onto the fog like a lantern slide. The style changes completely: painted light, human and reverent.
+BEACON (storyteller, unhurried): Long ago, on the Sea of Galilee, seven tired fishermen fished all night... {0.4} and caught nothing.
+@shot l04_sl_shore
+BEACON (storyteller): When morning came, a man stood on the beach, and called across the water: {0.3} "Cast the net on the right side of the boat, and you will find some."
+@shot l05_sl_net
+BEACON (storyteller, delighted): They did. {0.3} And the net was so full of fish, they couldn't pull it in!
+@shot l06_sl_peter_jumps
+BEACON (storyteller, rising): Then the disciple Jesus loved, the one we know as John, cried out, {0.2} "It's the Lord!" {0.4} And Peter... {0.3} Peter didn't wait for the boat. {0.2} He threw himself into the sea, and swam for the shore.
+@shot l07_sl_breakfast
+BEACON (storyteller, tender): On the beach was a fire of coals, with fish and bread laid on it. {0.4} And Jesus said, {0.2} "Come and eat breakfast!"
+@pause 0.6
+@shot l08_sl_denial
+BEACON (low, grave): Now, not long before, on the worst night of his life, Peter had stood by another fire of coals. {0.5} Three times, someone asked him if he was with Jesus. {0.4} And three times, Peter said no.
+@shot l09_pinch_listens
+PINCH (barely audible): Three times...
+@shot l10_sl_walk
+BEACON (gentle): So after breakfast, Jesus asked Peter, {0.3} "Simon, son of Jonah, do you love me more than these?" {0.4} And Peter said, {0.2} "Yes, Lord; you know that I have affection for you." {0.4} Jesus said, {0.2} "Feed my lambs."
+@shot l11_sl_bowed
+BEACON (gentle, slower): Then Jesus asked again. {0.4} And then a third time. {0.4} And that third time, it hurt. {0.4} "Lord, you know everything," Peter said. {0.2} "You know that I have affection for you."
+@shot l12_sl_sunrise
+BEACON (tender, sure): And Jesus said to him, {0.3} "Feed my sheep."
+@pause 0.6
+@shot l13_pinch_beacon
+PINCH (quietly, amazed): He gave him a job. {0.4} After all that.
+BEACON (warm): After all that.
+@pause 0.5
+@shot l14_beacon_twinkle
+BEACON (twinkling): But here's the bit most folks skip. {0.3} Right at the very end.
+@shot l15_sl_follow
+BEACON (storyteller): Jesus told Peter, {0.2} "Follow me." {0.3} Peter looked at John and said, {0.2} "Lord, what about this man?"
+BEACON (storyteller): And Jesus answered, {0.2} "If I desire that he stay until I come, what is that to you? {0.2} You follow me."
+@shot l16_sl_whispers
+BEACON (storyteller, wry): But some of the friends missed one little word: {0.3} *if.* {0.5} And a saying went round and round, {0.3} that John was never going to die!
+@sfx whisper_chain 0.7
+@shot l17_sl_scroll
+BEACON (storyteller): So years later, John wrote it all down, and he set the record straight.
+@card verse_john_21_23
+@shot l18_scroll_verse
+BEACON (reading, slow, clear): "This saying therefore went out among the brothers, that this disciple wouldn't die. {0.3} Yet Jesus didn't say to him that he wouldn't die, {0.2} but, {0.2} 'If I desire that he stay until I come, what is that to you?'"
+@pause 1.0
+@music stop 2.0
+@shot l19_fog_plain
+BEACON (warm): Go back to what was really said. {0.3} That's how you clear a fog.
+@pause 0.4
+@shot l20_pinch_turns
+PINCH (slowly): Go back to what was really said... {0.6} Captain? {0.3} What did *you* really say? {0.3} Is tonight your last night?
+@shot l21_beacon_laughs
+@sfx tower_laugh 1.0
+BEACON (huge laugh): Ha! {0.1} Ha, ha, ha! {0.3} My last night... {0.2} with this cracked old lens! {0.3} Tomorrow, Old Brass fits a new one. {0.2} I'll shine twice as far!
+@shot l22_pinch_oh_no
+PINCH (flat): Oh no. {0.5}
+PINCH (rising panic): Oh no, no, no, no, no.
+@shot l23_tumble
+NARRATOR (brisk, tumbling): And it all came tumbling out: {0.2} the doorway, the half-heard sentence, the Gulls, the barrel, the spotlight... {0.5} and Lumi.
+@shot l24_pinch_small
+PINCH (small, ashamed): And I didn't ask. {0.3} I didn't check. {0.4} I *started* it.
+PINCH (very small): Proverbs says, {0.2} "He who answers before he hears, that is folly and shame to him." {0.5} That's me. {0.3} I answered before I heard.
+@shot l25_beacon_gentle
+BEACON (gentle, steady): Well, now. {0.3} And what does a fellow do when he's started a fire he shouldn't have?
+@shot l26_pinch_thinks
+@pause 0.8
+PINCH (thinking): ...Stop feeding it?
+@shot l27_beacon_proverb
+BEACON (warm, wise): "For lack of wood a fire goes out. {0.2} Without gossip, a quarrel dies down." {0.4} Proverbs twenty-six, twenty. {0.3} Same goes for fog.
+@shot l28_pinch_fear
+PINCH (worried): But if I tell everyone, they'll all know it was me.
+@pause 0.5
+@shot l29_beacon_truth
+BEACON (gentle, certain): Yes. {0.4} And when they hear it from you, they'll know it's true.
+@pause 0.8
+
+# SC10 Zip's Spark
+@music zips_spark
+@shot z01_zip_arrives
+@sfx zip_by 0.8
+ZIP (fast, delighted): Zip's Spark! {0.2} Two super-quick facts, and then I'll get out of your story!
+@card spark_title
+@shot z02_fog_drops
+ZIP (fast, clear): Fact one! {0.2} Why can't the Captain's beam get through? {0.3} Fog is a cloud sitting on the ground: {0.2} billions of tiny water drops, each one much smaller than a grain of sand.
+@card spark_scatter
+@shot z03_scatter
+ZIP (fast, clear): Light hits a drop and bounces off in a new direction, and again, and again, until the beam just spreads into a glow. {0.3} That's why lighthouses have foghorns, too. {0.2} Sound can travel through fog where light gets lost!
+@sfx foghorn_far 0.5
+@card spark_rime
+@shot z04_rime
+ZIP (fast, clear): Fact two! {0.2} On a freezing night, those tiny fog drops can freeze the moment they touch something. {0.2} That's called rime: {0.2} spiky, slippery ice. {0.2} On ropes. {0.2} On rails. {0.3} On *jetties.*
+@card spark_salt
+@shot z05_salt
+ZIP (fast, clear): But salt melts ice! {0.2} Salt makes it much harder for water to stay frozen. {0.2} That's why people sprinkle salt on icy roads. {0.4} Okay, bye!
+@sfx zip_by 0.8
+@pause 0.8
+@music stop 0.6
+
+# SC11 The turn
+@music the_turn
+@shot t01_rime_jetty
+> Below the fog, rime spreads along the jetty stones like white fur. Out past the jetty's end, the boats' foghorn sounds closer, and wrong: the fleet is drifting toward the rocks at the harbor mouth.
+@sfx foghorn_near 0.8
+@pause 2.2
+@shot t02_beacon_worried
+BEACON (serious, worried): They can't see my beam through this fog, little one. {0.3} My foghorn tells them they're close, but not where the channel is.
+BEACON (serious, worried): They need a light down low, at the end of that jetty. {0.4} And no one can get out there on that ice.
+@shot t03_pinch_looks
+NARRATOR (slow): Pinch looked at the icy jetty. {0.5} Then he looked at himself. {0.4} A glass jar... {0.3} full of salt.
+@shot t04_pinch_cracks
+@sfx clump_crack 1.0
+> One hard shake. The clumped salt cracks loose, white and bright.
+@pause 1.2
+PINCH (steady, aimed): Captain. {0.3} First, I've got to stop a fog.
+@pause 0.6
+@music stop 1.0
+
+# SC12 Pinch owns it
+@music square_fog
+@shot q01_square
+> The town square in the fog. Townsfolk huddle and whisper; every whisper adds a puff. The Gulls are still at it on the fountain.
+@sfx whispers_crowd 0.6
+GILLY (gleeful): Did you hear the monster has *tentacles?*
+@sfx puff_fog 0.7
+@shot q02_bell
+> Pinch climbs the fountain and rings the harbor bell. Everyone turns.
+@sfx bell 1.0
+@pause 1.6
+@music stop 0.5
+@music reprise_cello
+@shot q03_pinch_sings
+PINCH (shaky, slow, half-sung): Did you hear? {0.3} Did you hear? {0.4} Gather round, and lend an ear. {0.6} I heard half a sentence... {0.4} and I ran and told the rest.
+@pause 0.8
+@shot q04_pinch_truth
+PINCH (clear, to everyone): Captain Beacon isn't going out. {0.3} Tonight is his last night with his old *cracked lens.* {0.3} That's all. {0.3} Tomorrow he gets a new one.
+@shot q05_pinch_owns
+PINCH (owning it): I heard half of what he said, and I didn't ask him. {0.3} I didn't check. {0.4} I started it.
+@shot q06_crowd_cost
+@sfx murmur 0.7
+> Murmurs. Some townsfolk glare. A paper lantern turns away.
+NARRATOR (quiet): Owning it cost Pinch something. {0.3} It usually does.
+@shot q07_pinch_stop
+PINCH (pleading, sincere): And I'm stopping it. {0.4} Please... {0.3} don't pass it on.
+@pause 1.2
+@shot q08_gus
+GUS (slow, deep): So... {0.3} the monster...
+GILLY (patient): There's no monster, Gus.
+GUS (disappointed): ...Oh. {0.3} Okay.
+@music stop 1.5
+@shot q09_fog_still
+NARRATOR (hushed): And for the first time all night, nobody whispered. {0.3} No new puffs. {0.3} The fog stopped growing. {0.5} But it didn't go away.
+@shot q10_pinch_up
+PINCH (looking up): Why isn't it *going?*
+@shot q11_beacon_far
+BEACON (carrying, kind): Words don't disappear the moment we stop, little one. {0.3} Fog takes time to lift. {0.4} But you've taken away its wood.
+@sfx foghorn_near 1.0
+@shot q12_heads_turn
+@pause 1.0
+BEACON (booming call): Every little light! {0.3} To the cliff path!
+@pause 0.4
+
+# SC13 Every little light
+@music every_light
+@shot e01_lights_pour
+> A rush of movement: every lamp in town pours out of doors and windows.
+NARRATOR (rising, stirring): Paper lanterns and tin lanterns, the whole Diya family, and Old Brass clanking at the front... {0.3} every little light in Lantern Harbor lined the cliff path, to show the boats the way in.
+@shot e02_cliff_row
+@pause 1.6
+@shot e03_row_stops
+@pause 2.0
+> But the row stops at the jetty. The last stretch, out to the very end beside the rocks, is pitch black and white with rime.
+@sfx ice_slide 0.9
+@shot e04_brass_slides
+BRASS (alarmed, spinning): Whoa, whoa, whoa! {0.3} Nobody's getting out there on that!
+@shot e05_pinch_basket
+> Pinch looks down the dark, icy jetty. Then at the old fishing basket near its start. A faint glow, almost nothing, between the wicker.
+@pause 1.8
+@music stop 1.0
+
+# SC14 The basket
+@music basket_soft
+@shot p01_pinch_basket
+PINCH (quiet, to the basket): Lumi. {0.3} You don't have to come out. {0.3} I'm not here to ask you for anything.
+@pause 0.6
+PINCH (quiet, honest): I told your secret because I wanted everyone to look at me. {0.3} That was wrong. {0.4} I'm going to say sorry properly, when I can do it right. {0.3} Not in a hurry.
+@pause 0.6
+PINCH (quiet): I'm going out on the ice, to the end of the jetty. {0.3} I just didn't want you to hear it from anyone else.
+@pause 0.6
+@shot p02_pour_start
+@sfx salt_pour 0.9
+@sfx ice_hiss 0.8
+> He tips forward and lets his salt pour onto the rime: a real pour, not a pinch. Where it lands, the ice hisses and melts into a dark, wet stripe he can walk on.
+@pause 1.2
+BEACON (carrying, kind): Slow and steady, little one. {0.3} Stay on the salt.
+@pause 0.6
+@shot p03_pour_low
+NARRATOR (warm, steady): Jesus said, {0.2} "You are the salt of the earth." {0.4} Salt that stays in the shaker doesn't melt anything. {0.3} But salt poured out... {0.3} does.
+@shot p04_pour_far
+> The further he goes, the lighter he gets: three-quarters full, half, a quarter.
+@sfx salt_pour 0.7
+@pause 2.4
+@music stop 1.0
+
+# SC15 Lumi's light
+@music lumi_verse
+@shot u01_inside_basket
+> Inside the basket: darkness striped by wicker. Lumi's flame is a pinprick. Through the gaps she watches Pinch's tiny shape move into the black.
+@pause 2.0
+@card theme_hum
+@shot u02_hill_hum
+> Very softly, from the hill, Beacon hums the theme. A line of it floats over the harbor: "Don't you hide it in a basket, no..."
+@sfx beacon_hum 0.8
+@pause 3.6
+@shot u03_lumi_looks_up
+> Lumi looks up at the wicker above her. She understands.
+@pause 1.2
+LUMI (whisper, trembling): "When I am afraid, {0.3} I will put my trust in you."
+@pause 0.6
+@shot u04_basket_tips
+@sfx basket_roll 0.9
+> She pushes. The basket tips and rolls away.
+@pause 1.4
+@shot u05_lumi_rolls
+LUMI (soft, steadying, like a poem): When the night comes down, {0.3} and the cold winds blow... {0.5}
+@shot u06_flame_grows
+LUMI (soft, stronger): every little light {0.3} has a place to glow.
+@shot u07_lumi_jetty
+NARRATOR (gentle): She was still afraid. {0.3} You could see her shaking. {0.4} But she trusted God with her fear... {0.3} and she went anyway.
+@shot u08_reaches_end
+> She reaches the end of the jetty. Pinch is there, nearly empty, a few grains rattling in the bottom of his glass. He looks up at her, astonished.
+@pause 0.8
+PINCH (astonished, small): Lumi...
+@shot u09_lumi_later
+LUMI (eyes on the sea): Later.
+@pause 0.6
+@shot u10_blaze
+@sfx flame_whoosh 1.0
+> She turns to the sea and blazes: the brightest little light in the harbor. Now the row of lights runs all the way to the harbor mouth.
+@pause 1.0
+NARRATOR (quiet wonder): Nobody lights a lamp to hide it under a basket. {0.3} You put it up high... {0.3} so it shines for everyone.
+@pause 0.6
+@music stop 0.8
+
+# SC16 Home
+@music homecoming
+@shot o01_boats_turn
+> Out in the fog, three boat lanterns stop, swing round, and turn toward Lumi's light.
+@sfx toot_toot 0.9
+NARRATOR (rising): Out in the fog, three little boat lights stopped... {0.3} turned... {0.3} and followed Lumi's light home.
+@shot o02_boats_channel
+@sfx waves 0.6
+@pause 2.4
+@shot o03_dock_cheer
+@sfx cheer 0.8
+> The boats glide in past the rocks and the jetty. Lanterns cheer on the dock; one fisherman lifts his little lantern-kid high.
+@pause 2.2
+@shot o04_fog_lifts
+NARRATOR (warm, wonder): And now that nobody was whispering, the fog began to thin. {0.4} "For lack of wood a fire goes out."
+@shot o05_beam_stars
+> The fog frays and lifts. Beacon's beam cuts across the whole sky, crack and all, and the stars come out over Lantern Harbor.
+@pause 5.0
+@music stop 2.0
+
+# SC17 Dawn
+@music dawn_cello
+@shot w01_dawn_wide
+> Pink sky. The rime is gone. Pinch and Lumi still sit at the end of the jetty. Pinch has taken his cap off; it rests in front of him, like a hat held in someone's hands.
+@sfx waves_soft 0.5
+@pause 2.2
+@shot w02_pinch_apology
+PINCH (slow, every word costs him): Lumi. {0.4} I told your secret. {0.3} I promised I wouldn't, and I did it anyway, because I wanted everyone to look at me. {0.4} It made you feel small in front of the whole town. {0.4} That was wrong. {0.5} I'm sorry.
+@pause 0.6
+@shot w03_pinch_promise
+PINCH (slow, gentle): Next time you tell me something, I'll keep it. {0.3} Lid on the jar. {0.4} And you don't have to tell me anything until you're ready.
+@pause 0.8
+@shot w04_lumi_sunrise
+> Lumi watches the sun come up for a long moment.
+@pause 1.6
+LUMI (gentle, honest): I forgive you, Pinch. {0.7} Forgiving is now. {0.4} Trusting you again... {0.4} that might take some time.
+@shot w05_pinch_nods
+PINCH (nodding, fair): Then I'll take the time.
+@pause 0.8
+@shot w06_brass_refill
+@sfx salt_refill 0.9
+> A creak behind them. Old Brass tips a big salt barrel, and a stream of clean white salt fills Pinch to the brim. He sparkles.
+@pause 1.6
+BRASS (kind, wry): Can't have the salt of the earth runnin' on empty.
+@shot w07_new_beam
+@sfx shimmer 0.8
+> On the hill, Beacon's brand-new lens catches the first sun and throws a perfect beam across the bay. Beacon grins under his mustache.
+@pause 3.0
+@music stop 1.0
+
+# SC18 Finale
+@music finale_beat
+@shot f01_dock_sunrise
+@pause 1.2
+PINCH (bright, to camera): Okay, everybody! {0.2} You say it with us! {0.2} And do the moves!
+@card move_ask
+@shot f02_ask
+PINCH (call, rhythmic): Before you believe it?
+ALL (shout): Ask it!
+@card move_check
+@shot f03_check
+PINCH (call, rhythmic): Before you share it?
+ALL (shout): Check it!
+@card move_stop
+@shot f04_stop
+PINCH (call, rhythmic): If you started it?
+ALL (shout): Stop it!
+@card move_own
+@shot f05_own
+PINCH (call, rhythmic): If you hurt someone?
+ALL (shout): Own it!
+@card finale_words
+@shot f06_chorus_a
+LUMI (bright, rhythmic): Words can sink a ship, {0.1} or words can bring it home.
+PINCH (bright, rhythmic): Words can build a bridge, {0.1} or leave a friend all alone.
+@shot f07_chorus_b
+LUMI (bright, rhythmic): Season every word with grace; {0.1} a pinch of salt will do!
+@shot f08_chorus_c
+ALL (shout, rhythmic): Ask it! {0.1} Check it! {0.1} Stop it! {0.1} Own it!
+@shot f09_pose
+PINCH (bright, big): Let your words be true!
+@sfx firework 0.9
+@pause 1.4
+@music stop 1.0
+
+# SC19 Mission and memory verse
+@music mission
+@shot m01_two_shot
+LUMI (warm, to camera): Here's your mission this week.
+PINCH (warm, to camera): If you hear something about somebody, don't pass it on. {0.3} Go and ask *them.*
+LUMI (warm): And if you started a rumor, you can be the one who stops it.
+@shot m02_pinch_secret
+PINCH (warm): And if a friend tells you a secret, keep it. {0.2} Lid on the jar!
+@shot m03_lumi_safe
+LUMI (warm, clear, serious): Unless it's a secret about someone being hurt, or in danger. {0.3} Then tell a grown-up you trust, right away.
+@shot m04_verse
+PINCH (warm): Now say our verse with us.
+@card verse_col_4_6
+PINCH (clear, rhythmic): "Let your speech always be with grace, {0.2} seasoned with salt,
+LUMI (clear, rhythmic): that you may know how you ought to answer each one."
+PINCH (bright): Colossians four, six!
+@shot m05_your_turn
+LUMI (bright): Your turn!
+@card verse_your_turn
+@sfx clap_beat 0.8
+@pause 9.5
+@shot m06_well_done
+PINCH (delighted): Salt-tastic!
+@pause 0.8
+@music stop 1.0
+
+# SC20 Next time
+@music next_time
+@shot n01_bottle
+> Waves lap the posts. A green glass bottle bumps against the dock: tonk, tonk.
+@sfx bottle_tonk 0.9
+@pause 1.0
+@sfx bottle_tonk 0.8
+@pause 1.2
+@shot n02_note
+> Lumi rolls over. Inside the bottle is a curled note. She tips it out. Pinch reads over her shoulder. In old brown ink: "I know where Lumi really came from."
+@card bottle_note
+@pause 4.0
+@shot n03_lumi_flicker
+@sfx flicker 0.6
+@pause 0.8
+PINCH (hushed): Lumi... {0.4} who sent it?
+@shot n04_horizon_blinks
+@sfx low_note 0.9
+> Far out on the horizon, where nothing should be, a single tiny light blinks three times. Then it is gone.
+@pause 3.6
+@music stop 0.5
+@shot n05_next_card
+@card next_title
+NARRATOR (warm, inviting): Next time, on Pinch and Lumi: {0.3} "The Message in the Bottle."
+@pause 1.6
+
+# SC21 Credits and end card
+@music credits
+@shot x01_credits
+@card credits
+@pause 12.0
+@shot x02_end_card
+@card end_card
+@pause 6.0
+@music stop 2.0

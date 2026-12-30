@@ -1,0 +1,522 @@
+1.00 L172 PINCH
+  REF Salt-tastic!
+  HYP Saltastic.
+0.25 L089 BEACON
+  REF But some of the friends missed one little word: if. And a saying went round and round, that John was never going to die!
+  HYP But some of the friends missed one little word, if, and a saying went round and round that
+0.25 L086 BEACON
+  REF But here's the bit most folks skip. Right at the very end.
+  HYP But here's the bitmost folk skip, right at the very end.
+0.25 L037 GILLY
+  REF Ooooh. What's that face?
+  HYP Ooh, what's that face?
+0.22 L019 ZIP
+  REF Hey! Has anybody noticed the beam's got a wobble?
+  HYP Hey, has anybody noticed the beam's gotta wobble?
+0.21 L029 NARRATOR
+  REF That evening, Pinch raced up the hundred and twenty steps to the lighthouse, three at a time, to say good night to the Captain.
+  HYP That evening, Pinch raced up the 120 steps to the lighthouse, three at a time, to say goodnight to the captain.
+0.20 L040 PINCH
+  REF Nnnnothing. I know nothing. I am a jar of nothing.
+  HYP Not nothing, I know nothing. I am a jar of nothing.
+0.17 L056 PINCH
+  REF Did you hear? Did you hear?
+  HYP Did you hear or did you hear?
+0.17 L049 GUS
+  REF Beacon's... falling down... into the sea!
+  HYP Beacons falling down into the sea.
+0.12 L118 NARRATOR
+  REF Owning it cost Pinch something. It usually does.
+  HYP Owning at cost Pinch something, it usually does.
+0.12 L058 GILLY
+  REF Did you hear the tide's coming in early?
+  HYP Did you hear the tides coming in early?
+0.10 L147 BRASS
+  REF Can't have the salt of the earth runnin' on empty.
+  HYP Can't have the salt of the earth running on empty.
+0.09 L174 NARRATOR
+  REF Next time, on Pinch and Lumi: "The Message in the Bottle."
+  HYP Next time on Pinch & Lumi, the message in the bottle.
+0.09 L110 BEACON
+  REF They can't see my beam through this fog, little one. My foghorn tells them they're close, but not where the channel is.
+  HYP They can't see my beam through this fog, little one. My fog horn tells them they're close, but not where the channel is.
+0.09 L102 BEACON
+  REF "For lack of wood a fire goes out. Without gossip, a quarrel dies down." Proverbs twenty-six, twenty. Same goes for fog.
+  HYP For lack of wood, a fire goes out. Without gossip, a quarrel dies down. Proverbs 26, 20, same goes for fog.
+0.07 L105 ZIP
+  REF Zip's Spark! Two super-quick facts, and then I'll get out of your story!
+  HYP Zip Spark, two super quick facts, and then I'll get out of your story.
+0.07 L108 ZIP
+  REF Fact two! On a freezing night, those tiny fog drops can freeze the moment they touch something. That's called rime: spiky, slippery ice. On ropes. On rails. On jetties.
+  HYP Fact two, on a freezing night, those tiny fog drops can freeze the moment they touch something. That's called rhyme, spiky, slippery ice on ropes, on rails, on jettas.
+0.06 L100 BEACON
+  REF Well, now. And what does a fellow do when he's started a fire he shouldn't have?
+  HYP Well now, and what does a fellow do when he started a fire he shouldn't have?
+0.05 L107 ZIP
+  REF Light hits a drop and bounces off in a new direction, and again, and again, until the beam just spreads into a glow. That's why lighthouses have foghorns, too. Sound can travel through fog where light gets lost!
+  HYP Light hits a drop and bounces off in a new direction, and again, and again, until the beam just spreads into a glow. That's why lighthouses have fog horns, too. Sound can travel through fog where light gets lost.
+0.05 L091 BEACON
+  REF "This saying therefore went out among the brothers, that this disciple wouldn't die. Yet Jesus didn't say to him that he wouldn't die, but, 'If I desire that he stay until I come, what is that to you?'"
+  HYP This saying therefore went out among the brothers that this disciple wouldn't die. Yet Jesus didn't say to him that he wouldn't die, but if I desire that he stay until I come, what is that to you?
+0.05 L099 PINCH
+  REF Proverbs says, "He who answers before he hears, that is folly and shame to him." That's me. I answered before I heard.
+  HYP Proverb says, he who answers before he hears, that is folly and shame to him. That's me, I answered before I heard.
+0.04 L109 ZIP
+  REF But salt melts ice! Salt makes it much harder for water to stay frozen. That's why people sprinkle salt on icy roads. Okay, bye!
+  HYP If salt melts ice, salt makes it much harder for water to stay frozen. That's why people sprinkle salt on icy roads. Okay, bye.
+0.04 L094 BEACON
+  REF Ha! Ha, ha, ha! My last night... with this cracked old lens! Tomorrow, Old Brass fits a new one. I'll shine twice as far!
+  HYP Ha-ha-ha-ha on my last night with this cracked old lens. Tomorrow Old Brass fits a new one. I'll shine twice as far.
+0.04 L012 NARRATOR
+  REF And under the dock lives someone much quieter. Lumi is a little clay lamp who washed up on this shore when she was very small.
+  HYP And under the dock lives someone much quieter. Lumi is a little clay lamp who washed up on the shore when she was very small.
+0.03 L106 ZIP
+  REF Fact one! Why can't the Captain's beam get through? Fog is a cloud sitting on the ground: billions of tiny water drops, each one much smaller than a grain of sand.
+  HYP Fact 1, why can't the Captain's Beam get through? Fog is a cloud sitting on the ground. Billions of tiny water drops, each one much smaller than a grain of sand.
+0.03 L127 NARRATOR
+  REF Paper lanterns and tin lanterns, the whole Diya family, and Old Brass clanking at the front... every little light in Lantern Harbor lined the cliff path, to show the boats the way in.
+  HYP Paper lanterns and tin lanterns, the whole Dia family, and Old Brass clanking at the front, every little light in Lantern Harbor lined the cliff path to show the boats the way in.
+0.00 L173 PINCH
+  REF Lumi... who sent it?
+  HYP Lumi, who sent it?
+0.00 L171 LUMI
+  REF Your turn!
+  HYP Your turn.
+0.00 L170 PINCH
+  REF Colossians four, six!
+  HYP Colossians 4-6.
+0.00 L169 LUMI
+  REF that you may know how you ought to answer each one."
+  HYP That you may know how you ought to answer each one.
+0.00 L168 PINCH
+  REF "Let your speech always be with grace, seasoned with salt,
+  HYP Let your speech always be with grace, seasoned with salt.
+0.00 L167 PINCH
+  REF Now say our verse with us.
+  HYP Now say our verse with us.
+0.00 L166 LUMI
+  REF Unless it's a secret about someone being hurt, or in danger. Then tell a grown-up you trust, right away.
+  HYP Unless it's a secret about someone being hurt or in danger, then tell a grown-up you trust right away.
+0.00 L165 PINCH
+  REF And if a friend tells you a secret, keep it. Lid on the jar!
+  HYP And if a friend tells you a secret, keep it. Lid on the jar.
+0.00 L164 LUMI
+  REF And if you started a rumor, you can be the one who stops it.
+  HYP And if you started a rumor, you can be the one who stops it.
+0.00 L163 PINCH
+  REF If you hear something about somebody, don't pass it on. Go and ask them.
+  HYP If you hear something about somebody, don't pass it on. Go and ask them.
+0.00 L162 LUMI
+  REF Here's your mission this week.
+  HYP Here's your mission this week.
+0.00 L161 PINCH
+  REF Let your words be true!
+  HYP Let your words be true.
+0.00 L160 ALL
+  REF Ask it! Check it! Stop it! Own it!
+  HYP Ask it, check it, stop it, own it.
+0.00 L159 LUMI
+  REF Season every word with grace; a pinch of salt will do!
+  HYP Season every word with grace, a pinch of salt will do.
+0.00 L158 PINCH
+  REF Words can build a bridge, or leave a friend all alone.
+  HYP Words can build a bridge or leave a friend all alone.
+0.00 L157 LUMI
+  REF Words can sink a ship, or words can bring it home.
+  HYP Words can sink a ship, or words can bring it home.
+0.00 L156 ALL
+  REF Own it!
+  HYP Own it.
+0.00 L155 PINCH
+  REF If you hurt someone?
+  HYP If you hurt someone.
+0.00 L154 ALL
+  REF Stop it!
+  HYP Stop it.
+0.00 L153 PINCH
+  REF If you started it?
+  HYP If you started it.
+0.00 L152 ALL
+  REF Check it!
+  HYP Check it!
+0.00 L151 PINCH
+  REF Before you share it?
+  HYP Before you share it.
+0.00 L150 ALL
+  REF Ask it!
+  HYP Ask it.
+0.00 L149 PINCH
+  REF Before you believe it?
+  HYP Before you believe it.
+0.00 L148 PINCH
+  REF Okay, everybody! You say it with us! And do the moves!
+  HYP Okay, everybody, you say it with us and do the moves.
+0.00 L146 PINCH
+  REF Then I'll take the time.
+  HYP Then I'll take the time.
+0.00 L145 LUMI
+  REF I forgive you, Pinch. Forgiving is now. Trusting you again... that might take some time.
+  HYP I forgive you, Pinch. Forgiving is now. Trusting you again. That might take some time.
+0.00 L144 PINCH
+  REF Next time you tell me something, I'll keep it. Lid on the jar. And you don't have to tell me anything until you're ready.
+  HYP Next time you tell me something, I'll keep it. Lid on the jar. And you don't have to tell me anything until you're ready.
+0.00 L143 PINCH
+  REF Lumi. I told your secret. I promised I wouldn't, and I did it anyway, because I wanted everyone to look at me. It made you feel small in front of the whole town. That was wrong. I'm sorry.
+  HYP Lumi, I told your secret. I promised I wouldn't, and I did it anyway because I wanted everyone to look at me. It made you feel small in front of the whole town. That was wrong. I'm sorry.
+0.00 L142 NARRATOR
+  REF And now that nobody was whispering, the fog began to thin. "For lack of wood a fire goes out."
+  HYP And now that nobody was whispering, the fog began to thin. For lack of wood, a fire goes out.
+0.00 L141 NARRATOR
+  REF Out in the fog, three little boat lights stopped... turned... and followed Lumi's light home.
+  HYP Out in the fog, three little boat lights stopped, turned, and followed Lumi's light home.
+0.00 L140 NARRATOR
+  REF Nobody lights a lamp to hide it under a basket. You put it up high... so it shines for everyone.
+  HYP Nobody lights a lamp to hide it under a basket. You put it up high, so it shines for everyone.
+0.00 L139 LUMI
+  REF Later.
+  HYP Later.
+0.00 L138 PINCH
+  REF Lumi...
+  HYP Lumi.
+0.00 L137 NARRATOR
+  REF She was still afraid. You could see her shaking. But she trusted God with her fear... and she went anyway.
+  HYP She was still afraid, you could see her shaking, but she trusted God with her fear, and she went anyway.
+0.00 L136 LUMI
+  REF every little light has a place to glow.
+  HYP Every little light has a place to glow.
+0.00 L135 LUMI
+  REF When the night comes down, and the cold winds blow...
+  HYP When the night comes down and the cold winds blow.
+0.00 L134 LUMI
+  REF "When I am afraid, I will put my trust in you."
+  HYP When I am afraid, I will put my trust in you.
+0.00 L133 NARRATOR
+  REF Jesus said, "You are the salt of the earth." Salt that stays in the shaker doesn't melt anything. But salt poured out... does.
+  HYP Jesus said, you are the salt of the earth. Salt that stays in the shaker doesn't melt anything, but salt poured out does.
+0.00 L132 BEACON
+  REF Slow and steady, little one. Stay on the salt.
+  HYP Slow and steady, little one. Stay on the salt.
+0.00 L131 PINCH
+  REF I'm going out on the ice, to the end of the jetty. I just didn't want you to hear it from anyone else.
+  HYP I'm going out on the ice to the end of the jetty. I just didn't want you to hear it from anyone else.
+0.00 L130 PINCH
+  REF I told your secret because I wanted everyone to look at me. That was wrong. I'm going to say sorry properly, when I can do it right. Not in a hurry.
+  HYP I told your secret because I wanted everyone to look at me. That was wrong. I'm going to say sorry properly when I can do it right, not in a hurry.
+0.00 L129 PINCH
+  REF Lumi. You don't have to come out. I'm not here to ask you for anything.
+  HYP Lumi, you don't have to come out. I'm not here to ask you for anything.
+0.00 L128 BRASS
+  REF Whoa, whoa, whoa! Nobody's getting out there on that!
+  HYP Whoa, whoa, whoa. Nobody's getting out there on that.
+0.00 L126 BEACON
+  REF Every little light! To the cliff path!
+  HYP Every little light to the cliff path.
+0.00 L125 BEACON
+  REF Words don't disappear the moment we stop, little one. Fog takes time to lift. But you've taken away its wood.
+  HYP Words don't disappear the moment we stop, little one. Fog takes time to lift. But you've taken away its wood.
+0.00 L124 PINCH
+  REF Why isn't it going?
+  HYP Why isn't it going?
+0.00 L123 NARRATOR
+  REF And for the first time all night, nobody whispered. No new puffs. The fog stopped growing. But it didn't go away.
+  HYP And for the first time all night, nobody whispered, no new puffs. The fog stopped growing, but it didn't go away.
+0.00 L122 GUS
+  REF ...Oh. Okay.
+  HYP Oh, okay.
+0.00 L121 GILLY
+  REF There's no monster, Gus.
+  HYP There's no monster, Gus.
+0.00 L120 GUS
+  REF So... the monster...
+  HYP So the monster.
+0.00 L119 PINCH
+  REF And I'm stopping it. Please... don't pass it on.
+  HYP And I'm stopping it. Please don't pass it on.
+0.00 L117 PINCH
+  REF I heard half of what he said, and I didn't ask him. I didn't check. I started it.
+  HYP I heard half of what he said and I didn't ask him. I didn't check. I started it.
+0.00 L116 PINCH
+  REF Captain Beacon isn't going out. Tonight is his last night with his old cracked lens. That's all. Tomorrow he gets a new one.
+  HYP Captain Beacon isn't going out. Tonight is his last night with his old cracked lens. That's all. Tomorrow he gets a new one.
+0.00 L115 PINCH
+  REF Did you hear? Did you hear? Gather round, and lend an ear. I heard half a sentence... and I ran and told the rest.
+  HYP Did you hear, did you hear? Gather round and lend an ear. I heard half a sentence and I ran and told the rest.
+0.00 L114 GILLY
+  REF Did you hear the monster has tentacles?
+  HYP Did you hear the monster has tentacles?
+0.00 L113 PINCH
+  REF Captain. First, I've got to stop a fog.
+  HYP Captain, first I've got to stop a fog.
+0.00 L112 NARRATOR
+  REF Pinch looked at the icy jetty. Then he looked at himself. A glass jar... full of salt.
+  HYP Pinch looked at the icy jetty, then he looked at himself, a glass jar full of salt.
+0.00 L111 BEACON
+  REF They need a light down low, at the end of that jetty. And no one can get out there on that ice.
+  HYP They need a light down low at the end of that jetty, and no one can get out there on that ice.
+0.00 L104 BEACON
+  REF Yes. And when they hear it from you, they'll know it's true.
+  HYP Yes, and when they hear it from you, they'll know it's true.
+0.00 L103 PINCH
+  REF But if I tell everyone, they'll all know it was me.
+  HYP But if I tell everyone, they'll all know it was me.
+0.00 L101 PINCH
+  REF ...Stop feeding it?
+  HYP Stop feeding it.
+0.00 L098 PINCH
+  REF And I didn't ask. I didn't check. I started it.
+  HYP And I didn't ask, I didn't check. I started it.
+0.00 L097 NARRATOR
+  REF And it all came tumbling out: the doorway, the half-heard sentence, the Gulls, the barrel, the spotlight... and Lumi.
+  HYP And it all came tumbling out. The doorway, the half-heard sentence, the gulls, the barrel, the spotlight. And Lumi.
+0.00 L096 PINCH
+  REF Oh no, no, no, no, no.
+  HYP Oh no, no, no, no, no.
+0.00 L095 PINCH
+  REF Oh no.
+  HYP Oh no.
+0.00 L093 PINCH
+  REF Go back to what was really said... Captain? What did you really say? Is tonight your last night?
+  HYP Go back to what was really said. Captain, what did you really say? Is tonight your last night?
+0.00 L092 BEACON
+  REF Go back to what was really said. That's how you clear a fog.
+  HYP Go back to what was really said. That's how you clear a fog.
+0.00 L090 BEACON
+  REF So years later, John wrote it all down, and he set the record straight.
+  HYP So years later, John wrote it all down, and he set the record straight.
+0.00 L088 BEACON
+  REF And Jesus answered, "If I desire that he stay until I come, what is that to you? You follow me."
+  HYP And Jesus answered, if I desire that he stay until I come, what is that to you? You follow me.
+0.00 L087 BEACON
+  REF Jesus told Peter, "Follow me." Peter looked at John and said, "Lord, what about this man?"
+  HYP Jesus told Peter, follow me. Peter looked at John and said, Lord, what about this man?
+0.00 L085 BEACON
+  REF After all that.
+  HYP After all that...
+0.00 L084 PINCH
+  REF He gave him a job. After all that.
+  HYP He gave him a job, after all that.
+0.00 L083 BEACON
+  REF And Jesus said to him, "Feed my sheep."
+  HYP And Jesus said to him, feed my sheep.
+0.00 L082 BEACON
+  REF Then Jesus asked again. And then a third time. And that third time, it hurt. "Lord, you know everything," Peter said. "You know that I have affection for you."
+  HYP Then Jesus asked again, and then a third time, and that third time it hurt. Lord, you know everything, Peter said, you know that I have affection for you.
+0.00 L081 BEACON
+  REF So after breakfast, Jesus asked Peter, "Simon, son of Jonah, do you love me more than these?" And Peter said, "Yes, Lord; you know that I have affection for you." Jesus said, "Feed my lambs."
+  HYP So after breakfast, Jesus asked Peter, Simon, son of Jonah, do you love me more than these? And Peter said, yes, Lord, you know that I have affection for you. Jesus said, feed my lambs.
+0.00 L080 PINCH
+  REF Three times...
+  HYP Three times.
+0.00 L079 BEACON
+  REF Now, not long before, on the worst night of his life, Peter had stood by another fire of coals. Three times, someone asked him if he was with Jesus. And three times, Peter said no.
+  HYP Now not long before, on the worst night of his life, Peter had stood by another fire of coals. Three times someone asked him if he was with Jesus, and three times Peter said no.
+0.00 L078 BEACON
+  REF On the beach was a fire of coals, with fish and bread laid on it. And Jesus said, "Come and eat breakfast!"
+  HYP On the beach was a fire of coals, with fish and bread laid on it. And Jesus said, Come and eat breakfast.
+0.00 L077 BEACON
+  REF Then the disciple Jesus loved, the one we know as John, cried out, "It's the Lord!" And Peter... Peter didn't wait for the boat. He threw himself into the sea, and swam for the shore.
+  HYP Then the disciple Jesus loved, the one we know as John, cried out, It's the Lord. And Peter, Peter didn't wait for the boat. He threw himself into the sea and swam for the shore.
+0.00 L076 BEACON
+  REF They did. And the net was so full of fish, they couldn't pull it in!
+  HYP They did, and the net was so full of fish, they couldn't pull it in.
+0.00 L075 BEACON
+  REF When morning came, a man stood on the beach, and called across the water: "Cast the net on the right side of the boat, and you will find some."
+  HYP When morning came, a man stood on the beach and called across the water. Cast the net on the right side of the boat and you will find some.
+0.00 L074 BEACON
+  REF Long ago, on the Sea of Galilee, seven tired fishermen fished all night... and caught nothing.
+  HYP Long ago on the Sea of Galilee, seven tired fishermen fished all night and caught nothing.
+0.00 L073 BEACON
+  REF Pictures.
+  HYP Pictures!
+0.00 L072 PINCH
+  REF What?
+  HYP What?
+0.00 L071 BEACON
+  REF Fog is good for one thing, you know.
+  HYP Fog is good for one thing, you know.
+0.00 L070 BEACON
+  REF Couldn't sleep either, little shaker?
+  HYP Couldn't sleep either, little shaker.
+0.00 L069 NARRATOR
+  REF When salt gets damp, it clumps. Pinch tried to shake himself, and nothing came out. That's what guilt can feel like. Stuck.
+  HYP When salt gets damp, it clumps. Pinch tried to shake himself, and nothing came out. That's what guilt can feel like, stuck.
+0.00 L068 PINCH
+  REF ...It's my fog.
+  HYP It's my fog.
+0.00 L067 PINCH
+  REF It's just fog. Fog happens. It's not my fog.
+  HYP It's just fog. Fog happens. It's not my fog.
+0.00 L066 NARRATOR
+  REF Far out at sea, the fishing boats were still trying to get home.
+  HYP Far out at sea, the fishing boats were still trying to get home.
+0.00 L065 NARRATOR
+  REF And the fog rolled over the whole harbor, like a tide.
+  HYP And the fog rolled over the whole harbor like a tide.
+0.00 L064 NARRATOR
+  REF Lumi didn't cry. She just backed away... rolled down the dock... and hid under an old fishing basket.
+  HYP Lumi didn't cry. She just backed away, rolled down the dock, and hid under an old fishing basket.
+0.00 L063 GILLY
+  REF A lamp? Scared of the dark?
+  HYP A lamp, scared of the dark.
+0.00 L062 PINCH
+  REF of the dark!
+  HYP of the Dark.
+0.00 L061 PINCH
+  REF Lumi... is... scared...
+  HYP Lumi is scared.
+0.00 L060 PINCH
+  REF Wait, wait, wait! I know something even bigger!
+  HYP Wait, wait, wait, I know something even bigger.
+0.00 L059 GULLY
+  REF Ooh!
+  HYP Ooh.
+0.00 L057 CROWD
+  REF Did you hear?!
+  HYP Did you hear?
+0.00 L055 NARRATOR
+  REF And for a little salt shaker who had always been the smallest thing on the shelf... having everyone look at him felt... amazing.
+  HYP And for a little salt shaker, who had always been the smallest thing on the shelf, having everyone look at him felt amazing.
+0.00 L054 CROWD
+  REF It's Pinch! Pinch was the first to know!
+  HYP It's Pinch, Pinch was the first to know.
+0.00 L053 PINCH
+  REF Wait! That's not what I said!
+  HYP Wait, that's not what I said.
+0.00 L052 NARRATOR
+  REF Every time the story was told, it grew. And every time it grew, so did the fog.
+  HYP Every time the story was told, it grew, and every time it grew, so did the fog.
+0.00 L051 GULLY
+  REF And it's coming after me!
+  HYP And it's coming after me.
+0.00 L050 GILLY
+  REF A monster ate the lighthouse!
+  HYP A monster ate the lighthouse.
+0.00 L048 GULLY
+  REF Beacon's going out! He's going to lose his light!
+  HYP Beacon's going out, he's going to lose his light.
+0.00 L047 NARRATOR
+  REF Did you catch that? "Last night" just turned into "final night."
+  HYP Did you catch that? Last night just turned into final night.
+0.00 L046 GILLY
+  REF Captain Beacon says tonight's his final night!
+  HYP Captain Beacon says tonight's his final night.
+0.00 L045 GULLY
+  REF Gather round and lend an ear!
+  HYP Gather round and lend an ear.
+0.00 L044 GILLY
+  REF Did you hear? Did you hear?
+  HYP Did you hear? Did you hear?
+0.00 L043 NARRATOR
+  REF Did you see that? A little gray puff of fog. Nobody noticed it. Nobody but you.
+  HYP Did you see that? A little gray puff of fog. Nobody noticed it. Nobody but you.
+0.00 L042 PINCH
+  REF Captain Beacon said tonight's his last night!
+  HYP Captain Beacon said tonight's his last night.
+0.00 L041 GILLY
+  REF Pinchy... you can tell us.
+  HYP Pinchy, you can tell us.
+0.00 L039 GUS
+  REF ...Funny face.
+  HYP funny face
+0.00 L038 GULLY
+  REF That's a somebody-knows-something face.
+  HYP That's a somebody knows something face.
+0.00 L036 NARRATOR
+  REF And then, as if they could smell it... up popped the Gossip Gulls.
+  HYP And then, as if they could smell it, up popped the gossip gulls.
+0.00 L035 NARRATOR
+  REF Pinch's news rattled around inside him like beans in a maraca.
+  HYP Pinch's news rattled around inside him like beans in a maraca.
+0.00 L034 NARRATOR
+  REF But Pinch was already gone. He'd heard half a sentence. And half a sentence is a dangerous thing to carry.
+  HYP But Pinch was already gone. He'd heard half a sentence, and half a sentence is a dangerous thing to carry.
+0.00 L033 BEACON
+  REF ...with this cracked old lens! Tomorrow you fit the new one, and oh, I'll shine like a sunrise!
+  HYP With this cracked old lens, tomorrow you fit the new one and oh, I'll shine like a sunrise.
+0.00 L032 BEACON
+  REF That's it, old friend. This is my last night...
+  HYP That's it, old friend. This is my last night.
+0.00 L031 BRASS
+  REF So that's it, then.
+  HYP So that's it then.
+0.00 L030 NARRATOR
+  REF But near the top, he heard voices.
+  HYP But near the top, he heard voices.
+0.00 L028 PINCH
+  REF Your secret's safe with me. Lid on the jar.
+  HYP Your secret's safe with me, lid on the jar.
+0.00 L027 NARRATOR
+  REF For once in his life, Pinch didn't say anything at all. He just leaned his glass shoulder against her clay one.
+  HYP For once in his life, Pinch didn't say anything at all. He just leaned his glass shoulder against her clay one.
+0.00 L026 LUMI
+  REF I know. I don't remember where I came from. Just... dark. And waves. And being very small.
+  HYP I know, I don't remember where I came from, just dark, and waves, and being very small.
+0.00 L025 PINCH
+  REF But you're a lamp.
+  HYP But you're a lamp.
+0.00 L024 LUMI
+  REF I'm scared of the dark.
+  HYP I'm scared of the dark.
+0.00 L023 NARRATOR
+  REF That's Pinch's promise. A twist of the cap. Click. Like locking a jar.
+  HYP That's Pinch's promise, a twist of the cap, click like locking a jar.
+0.00 L022 PINCH
+  REF Yes! Absolutely! Salt's honor!
+  HYP Yes, absolutely. Salt's honor.
+0.00 L021 LUMI
+  REF Pinch, can I tell you something? Something just for you?
+  HYP Pinch, can I tell you something? Something just for you.
+0.00 L020 NARRATOR
+  REF That's Zip. Zip notices everything.
+  HYP That's Zip. Zip notices everything.
+0.00 L018 NARRATOR
+  REF High above, Old Brass the fixer was peering at Captain Beacon's great glass lens. And there, thin as a hair, was a crack.
+  HYP High above, Old Brass the Fixer was peering at Captain Beacon's great glass lens. And there, thin as a hair, was a crack.
+0.00 L017 PINCH
+  REF Nothing yet. But it's early!
+  HYP Nothing yet, but it's early.
+0.00 L016 LUMI
+  REF What do you know?
+  HYP What do you know?
+0.00 L015 PINCH
+  REF Lumi! Guess what! Guess what! Guess what I know!
+  HYP Lumi, guess what, guess what, guess what I know.
+0.00 L014 LUMI
+  REF Morning, Pinch.
+  HYP Morning Pinch.
+0.00 L013 NARRATOR
+  REF When she's nervous, her flame flickers. When she's happy, it rises and turns gold.
+  HYP When she's nervous, her flame flickers. When she's happy, it rises and turns gold.
+0.00 L011 NARRATOR
+  REF When Pinch gets excited, salt puffs out of his cap like steam from a kettle. Pinch gets excited a lot.
+  HYP When Pinch gets excited, salt puffs out of his cap like steam from a kettle. Pinch gets excited a lot.
+0.00 L010 PINCH
+  REF Morning, grumpy crab!
+  HYP Morning Grumpy Crab.
+0.00 L009 PINCH
+  REF Morning, Captain! Morning, boats! Morning, crab!
+  HYP Morning Captain, Morning Boats, Morning Crab.
+0.00 L008 NARRATOR
+  REF And down on the dock, moving at exactly one speed, which is full speed... is Pinch.
+  HYP And down on the dock, moving at exactly one speed, which is full speed, is Pinch.
+0.00 L007 BEACON
+  REF Good morning, harbor!
+  HYP Good morning, Harbor.
+0.00 L006 NARRATOR
+  REF Up on the hill stands Captain Beacon, the oldest light in town.
+  HYP Up on the hill stands Captain Beacon, the oldest light in town.
+0.00 L005 NARRATOR
+  REF This is Lantern Harbor, where every light has a face, and every face has a story.
+  HYP This is Lantern Harbor, where every light has a face, and every face has a story.
+0.00 L004 PINCH
+  REF Let me back up.
+  HYP Let me back up.
+0.00 L003 PINCH
+  REF About... all of this.
+  HYP About. All of this.
+0.00 L002 PINCH
+  REF Yeah. Me too.
+  HYP Yeah, me too.
+0.00 L001 PINCH
+  REF Have you ever said something... and then wished you could catch it, and stuff it right back in?
+  HYP Have you ever said something and then wished you could catch it and stuff it right back in?
