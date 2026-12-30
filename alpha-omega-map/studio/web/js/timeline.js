@@ -23,7 +23,7 @@ export class Scene {
     this.bounds = bounds || null;
     this.tracks = {};
     for (const [n, c] of Object.entries(chars)) this.tracks[n] = new Track(n, { quad: !!c.meta.quad, kid: c.meta.height < 1.4 });
-    this.cams = []; this.audio = []; this.chan = {}; this.props = {}; this.hooks = []; this.post = []; this.gfxItems = [];
+    this.cams = []; this.vcams = []; this.audio = []; this.chan = {}; this.props = {}; this.hooks = []; this.post = []; this.gfxItems = [];
     this.cursor = 0; this.dur = 0; this.lastCut = -9;
   }
 
@@ -126,6 +126,9 @@ export class Scene {
     c.sort((a, b) => a.t - b.t);
     return this;
   }
+  // a portrait-only shot for the Shorts: from o.t until o.until it replaces the 16:9 camera when the frame is taller
+  // than wide (same spec as cam; its fov is used as given)
+  vcam(spec, o = {}) { this.vcams.push({ t: this.T(o), until: o.until, ...spec }); return this; }
   sfx(name, o = {}) { this.audio.push({ type: 'sfx', name, t: this.T(o), gain: o.gain ?? 1, dur: o.dur, rate: o.rate }); return this; }
   music(file, o = {}) { this.audio.push({ type: 'music', file, t: this.T(o), gain: o.gain ?? 0.5, fadeIn: o.fadeIn ?? 1, fadeOut: o.fadeOut ?? 1.5, dur: o.dur, offset: o.offset ?? 0, loop: !!o.loop }); return this; }
   // props: hold in a hand, or put somewhere (world pos + Euler degrees)

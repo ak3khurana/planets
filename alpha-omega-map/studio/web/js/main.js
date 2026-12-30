@@ -17,6 +17,59 @@ import { buildIce } from './sets/ice.js';
 import { buildLab2 } from './sets/lab2.js';
 import { buildRoof } from './sets/roof.js';
 
+// Portrait (Shorts) reframing. Every shot was composed for 16:9; a 9:16 frame keeps a narrow column of it. The column
+// pans (camera yaw, never past the edges of the 16:9 frame) to the character speaking in that shot, and the vertical
+// field of view opens (1.45x, up to 2.3x for close-ups, so a head stays under ~34% of the frame height). Within a shot the
+// column eases from one speaker to the next over half a second; a speaker who is off the 16:9 frame (a voice from
+// another room) pulls nothing, smoothly, so the shot keeps its own centre.
+const lerpN = (a, b, u) => a + (b - a) * u;
+const sstep = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+function talkList(S) {
+  if (S._talks) return S._talks;
+  const all = [];
+  for (const [n, tr] of Object.entries(S.tracks)) for (const tk of tr.talks) all.push({ t0: tk.t0, t1: tk.t1, n });
+  // a line spoken by several characters at once (KIDS, ALL) has no single subject
+  for (const a of all) a.group = all.some(b => b !== a && Math.abs(b.t0 - a.t0) < 0.01 && Math.abs(b.t1 - a.t1) < 0.01);
+  return (S._talks = all.filter(a => !a.group).sort((a, b) => a.t0 - b.t0));
+}
+function portraitFrame(t, cam) {
+  const S = window.S, vk0 = +(params.get('vk') || 1.45), VKMAX = 2.3;
+  const vc = S.vcams.find(c => c.t <= t && t < c.until);
+  if (vc) { const keep = S.cams; S.cams = [vc, { ...vc, t: vc.until }]; S.camera(t); S.cams = keep; return; }
+  const tanL = Math.tan(cam.fov * Math.PI / 360), halfW = tanL * 16 / 9;
+  let c0 = 0, c1 = S.dur;
+  for (const c of S.cams) { if (c.t <= t + 1e-6) c0 = c.t; else { c1 = c.t; break; } }
+  const segs = talkList(S).filter(s => s.t1 > c0 && s.t0 < c1);
+  cam.updateMatrixWorld();
+  const inv = cam.matrixWorldInverse.clone();
+  // what one speaker asks of the frame: pan (in 16:9 NDC), field of view, and how much it counts (0 when off-frame)
+  const want = (s) => {
+    const c = s && S.chars[s.n];
+    if (!c || !c.root.visible) return { p: 0, vk: vk0, w: 0 };
+    const v = c.headPoint().applyMatrix4(inv);
+    if (v.z > -0.05) return { p: 0, vk: vk0, w: 0 };
+    const d = -v.z, xl = v.x / d / halfW, yl = v.y / d / tanL;
+    const w = (1 - sstep(0.95, 1.25, Math.abs(xl))) * (1 - sstep(1.0, 1.4, Math.abs(yl)));
+    const hh = (c.meta.headTop - c.meta.chin) || 0.27;
+    return { p: xl, vk: Math.min(VKMAX, Math.max(vk0, hh / (0.68 * d * tanL))), w, wc: w * (1 - sstep(0.5, 0.85, Math.abs(xl))) };
+  };
+  // the field of view opens for the nearest head on screen, speaking or not (a max of smooth terms, so no jumps)
+  let p = 0, vk = vk0;
+  for (const n of Object.keys(S.chars)) { const x = want({ n }); if (x.w) vk = Math.max(vk, lerpN(vk0, x.vk, x.wc)); }
+  if (segs.length) {
+    let k = 0;
+    for (let i = 0; i < segs.length; i++) if (segs[i].t0 - 0.2 <= t) k = i;
+    const cur = want(segs[k]), prev = k > 0 ? want(segs[k - 1]) : cur;
+    const b = k > 0 ? sstep(0, 1, (t - (segs[k].t0 - 0.2)) / 0.5) : 1;
+    const pmax = Math.max(0, (halfW - tanL * vk * 9 / 16) / halfW);
+    const pan = (x) => Math.max(-pmax, Math.min(pmax, x.p)) * x.w;
+    p = lerpN(pan(prev), pan(cur), b);
+  }
+  cam.fov = 2 * Math.atan(tanL * vk) * 180 / Math.PI;
+  cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), -Math.atan(p * halfW));
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+}
+
 const SETS = {
   livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
   deep: (stage) => ({ set: buildDeep(stage), bounds: null }),
@@ -119,7 +172,11 @@ window.api = {
   },
   frame(t, q = 0.92) {
     window.S.evaluate(t);
+    // portrait (Shorts): reframe the 16:9 shot for 9:16 (see portraitFrame), then put the camera back as it was
+    const cam = window.stage.camera, fov0 = cam.fov, q0 = cam.quaternion.clone(), p0 = cam.position.clone(), portrait = cam.aspect < 1;
+    if (portrait) portraitFrame(t, cam);
     window.stage.render();
+    if (portrait) { cam.fov = fov0; cam.quaternion.copy(q0); cam.position.copy(p0); cam.updateProjectionMatrix(); }
     return window.stage.capture(q);
   },
   setState(st) { Object.assign(window.set.state, st); },

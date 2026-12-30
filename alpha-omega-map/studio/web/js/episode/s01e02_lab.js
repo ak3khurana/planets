@@ -300,6 +300,8 @@ export async function build(S, { stage, set, chars }) {
     S.pose('eb', i === 2 ? { head: [14, -8, 0], trunk1: [18, 0, 0], trunk2: [12, 0, 0] } : { head: [4, 10, 0], trunk1: [-25, 0, 0], trunk2: [-40, 0, 0], trunk3: [-30, 0, 0] }, { t: t5 + 0.4, blend: 0.4 });
     S.gest('truth', 'headTilt', { t: t5 + 1.2, dur: 1.4 }).gest('selah', 'nod', { t: t5 + 2.5, dur: 0.8 });
     S.cam({ ...QCAM, to: { pos: [-0.85, 1.55, 2.3] } }, { t: t5 });
+    // Shorts (9:16): the question-three line-up from low and close, faces in the band between the question and the answers
+    if (i === 2) S.vcam({ pos: [-0.85, 2.05, 1.95], look: [-0.72, 0.7, -1.5], fov: 62, to: { pos: [-0.83, 2.0, 1.7] } }, { t: q0 + 0.05, until: tR + 0.6 });
     // reveal
     S.gfx('confetti', { t: tR, dur: 3.2 });
     S.sfx('ding_correct', { t: tR, gain: 0.6 }).sfx('crowd_cheer_small', { t: tR + 0.05, gain: 0.45 }).sfx('cymbal_swell_reveal', { t: tR - 0.6, gain: 0.25 });
