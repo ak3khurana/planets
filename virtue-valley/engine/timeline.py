@@ -681,33 +681,50 @@ def compile_episode(ep, onstage_lookup=None):
                 virtue_color=series.color(num))
 
 
-REMIND_FIRST, REMIND_EVERY = 200.0, 210.0
+REMIND_FIRST, REMIND_EVERY = 200.0, 200.0
 
 
 def place_reminders(plans):
     """Small Like/Subscribe/Share pops roughly every 3.5 minutes after the first full call to action,
-    on a line start inside a story scene, clear of chapter cards and the closing call to action."""
+    on a calm line inside a story scene: never in the climax scene, never on a tense or whispered line,
+    never during the Virtue Fruit glow, clear of chapter cards and the closing call to action."""
     ctas = [p for p in plans if p.type == "CTA"]
     if not ctas:
         return
     t_from = ctas[0].end + REMIND_FIRST
     t_until = ctas[-1].start - 75.0
+    tense_emo = {"scared", "guilty", "sad", "worried", "hurt", "angry", "embarrassed", "tired"}
+    end_i = next((k for k, p in enumerate(plans) if p.type in ("MANTRA", "SEED")), len(plans))
+    climax = next((p for p in reversed(plans[:end_i]) if p.type == "STORY"), None)
     cands = []
     for p in plans:
-        if p.type != "STORY":
+        if p.type == "QUIZ":                       # the bright quiz intro is a calm spot too
+            cands.append((p.start + 3.0, p, False))
             continue
+        if p.type not in ("STORY", "SEED") or p is climax:
+            continue
+        glow = min([te for te, it in p.events if getattr(it, "name", "") == "fx" and it.args and it.args[0] == "seed_glow"],
+                   default=p.end)
         for le in p.lines:
-            if le.start > p.start + 6.0 and le.start < p.end - 8.0:
-                cands.append((le.start, p))
+            if p.start + 6.0 < le.start < min(p.end - 8.0, glow - 6.0):
+                m = le.mods
+                tense = m is not None and (m.emotion in tense_emo or m.delivery == "whisper")
+                cands.append((le.start, p, tense))
     cands.sort(key=lambda x: x[0])
-    target = t_from
-    for tc, p in cands:
-        if tc > t_until:
-            break
-        if tc >= target:
-            p.reminders.append(tc)
-            p.sfx.append((tc + 0.05, "sparkle"))
-            target = tc + REMIND_EVERY
+    target, last = t_from, -1e9
+    for _ in range(40):
+        opts = [(abs(tc - target) + (45.0 if tense else 0.0), tc, p) for tc, p, tense in cands
+                if target - 80.0 <= tc <= target + 80.0 and tc <= t_until and tc - last >= 120.0]
+        if not opts:
+            later = [tc for tc, _, _ in cands if tc > target + 80.0 and tc <= t_until]
+            if not later:
+                break
+            target = later[0]
+            continue
+        _, tc, p = min(opts, key=lambda o: o[0])
+        p.reminders.append(tc)
+        p.sfx.append((tc + 0.05, "sparkle"))
+        last, target = tc, tc + REMIND_EVERY
 
 
 SPEAKER_LABEL = {"NARRATOR": None, "HOST": None, "ALL": "Everyone", "bo": "Grandpa Bo", "clover": "Mama Clover",

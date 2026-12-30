@@ -1422,6 +1422,9 @@ class Renderer:
                 self.render_scene_frame(st, cam, t, dt, plan, prev_t is None)
             else:
                 cards.render_card(self, plan, t, dt, state)
+                for rt in plan.reminders:          # a quiz may carry a reminder pop too
+                    if 0 <= t - rt <= cards.REMIND_T:
+                        cards.reminder_pop(self.surf.getCanvas(), t - rt)
             prev_t = t
             if fi in targets:
                 if proc:
