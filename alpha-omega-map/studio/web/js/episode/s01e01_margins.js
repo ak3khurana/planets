@@ -48,9 +48,9 @@ export async function build(S, { stage, set, chars }) {
   S.look('grace', [-6, 2.5, -4], { t: 2.0 }).look('eternity', [6, 3.5, -6], { t: 2.3 }).look('blessing', [-8, 3, -8], { t: 2.5 });
   S.gest('truth', 'wag', { t: 1.0, dur: 3 });
   // wide: hand-painted golden hills, giant letters like ancient ruins, the globe
-  S.cam({ pos: [-2.0, 3.1, 7.6], look: [0.6, 1.2, -4], fov: 50, to: { pos: [-1.4, 2.8, 6.6] } }, { t: 3.4 });
+  S.cam({ pos: [-2.0, 3.1, 7.6], look: [0.6, 1.2, -4], fov: 50, to: { pos: [-1.4, 2.8, 6.6] } }, { t: 2.7 });
   // SCREEEECH! Echo dive-bombs out of the sky and lands on Eternity's head
-  const tE = 5.4, tLand = tE + 1.6;
+  const tE = 4.5, tLand = tE + 1.6;
   S.sfx('screech', { t: tE - 0.2, gain: 0.55 }).sfx('whoosh', { t: tE + 0.7, gain: 0.6, rate: 1.3 });
   S.move('echo', 3.2, -2, { t: tE, dur: 0.8, y: 4.2 });
   S.move('echo', K.eternity[0], K.eternity[1], { t: tE + 0.8, dur: 0.8, y: 2.2 });
@@ -122,13 +122,13 @@ export async function build(S, { stage, set, chars }) {
   S.at(t + 1.4);
   const l99 = callout('olive', 99, 'Europe', '#1F9D55', 'Europe', { side: 6, size: 'MCU', gap: 0.1 });
   S.pose('olive', { neck: [0, 60, 0], head: [0, 100, 0] }, { t: l99.t0 + 0.1, blend: 0.35 }).pose('olive', 'stand', { t: l99.t0 + 0.75, blend: 0.35 });
-  S.at(S.cursor);
   S.look('olive', 'echo', { t: S.cursor });
-  S.line(100, { face: 'thinking', energy: 1.0, look: false, gap: 0.3 });
   // ZEKE trots in
   t = S.cursor + 0.1;
   S.cam(LINEUP, { t: t - 0.1 });
+  S.key('vis.zeke', 0, { t: 0 }).key('vis.zeke', 1, { t: t - 0.2 });
   S.move('zeke', CREW.zeke[0], CREW.zeke[1], { t, dur: 1.6, mode: 'run', yaw: 0 });
+  S.cam({ frame: 'blessing', size: 'MCU', side: -10, height: 0.02 }, { t: t + 0.8 }).face('blessing', 'awe', { t: t + 0.7 }).look('blessing', 'zeke', { t: t + 0.6 });
   S.at(t + 1.7);
   const l101 = callout('zeke', 101, 'Africa', '#1d1b3a', 'Africa', { side: 18, size: 'MS', face: 'proud' });
   S.gest('zeke', 'shake', { t: l101.t0 + word(101, 7), dur: 0.8 });
@@ -136,8 +136,10 @@ export async function build(S, { stage, set, chars }) {
   t = S.cursor + 0.1;
   S.cam(LINEUP, { t: t - 0.1 });
   S.hold('bamboo', 'mei', 'R', { t: 0, off: [0, -0.04, 0.04], rot: [0, 0, 20] });
-  S.move('mei', CREW.mei[0], CREW.mei[1], { t, dur: 2.0, yaw: 0 });
-  S.at(t + 2.0);
+  S.key('vis.mei', 0, { t: 0 }).key('vis.mei', 1, { t: t - 0.2 });
+  S.move('mei', CREW.mei[0], CREW.mei[1], { t, dur: 1.7, yaw: 0 });
+  S.cam({ frame: 'grace', size: 'MCU', side: 10, height: 0.02 }, { t: t + 0.9 }).face('grace', 'joy', { t: t + 0.9 }).look('grace', 'mei', { t: t + 0.7 });
+  S.at(t + 1.7);
   const l102 = callout('mei', 102, 'Asia', '#1F9D55', 'Asia', { side: 10, size: 'MS', height: 0.1, face: 'calm', energy: 0.5, gap: 0.1 });
   S.face('mei', 'prayer', { t: l102.t1 - 0.2, blend: 0.6 }).pose('mei', { head: [26, 0, 6], neck: [10, 0, 0] }, { t: l102.t1 - 0.2, blend: 0.8 });
   S.line(103, { energy: 0.3, look: false, gap: 0.3 });
@@ -146,11 +148,11 @@ export async function build(S, { stage, set, chars }) {
   t = S.cursor + 0.1;
   S.cam(LINEUP, { t: t - 0.1 });
   const hop = (x0, x1, t0, n) => { for (let k = 0; k < n; k++) { S.gest('joey', 'hop', { t: t0 + k * 0.42, dur: 0.42, amt: 1.4 }); S.sfx('boing', { t: t0 + k * 0.42, gain: 0.35, rate: 1 + (k % 2) * 0.1 }); } S.move('joey', x1, CREW.joey[1], { t: t0, dur: n * 0.42, yaw: x1 > x0 ? 90 : -90 }); return t0 + n * 0.42; };
-  let tj = hop(-8, 9, t, 6);
+  let tj = hop(-8, 9, t, 5);
   S.cam(REACT, { t: tj + 0.2 }).face(['grace', 'blessing', 'eternity'], 'happy', { t: tj });
   S.look(['grace', 'blessing', 'eternity'], [6, 1, 0], { t: tj }).look(['grace', 'blessing', 'eternity'], [2, 1, -1], { t: tj + 0.9 });
   S.cam(LINEUP, { t: tj + 1.0 });
-  tj = hop(9, CREW.joey[0], tj + 0.5, 3);
+  tj = hop(9, CREW.joey[0], tj + 0.4, 3);
   S.turn('joey', 0, { t: tj, dur: 0.3 });
   S.at(tj + 0.2);
   callout('joey', 104, 'Australia', '#E8343B', 'Australia', { side: -8 });
@@ -163,22 +165,22 @@ export async function build(S, { stage, set, chars }) {
   S.sfx('whoosh', { t: t + 0.6, gain: 0.5 }).sfx('bonk', { t: t + 1.6, gain: 0.8 });
   S.move('soar', 4.1, -3.6, { t: t + 1.6, dur: 0.5, y: 0 });
   S.pose('soar', 'stand', { t: t + 1.65, blend: 0.2 }).face('soar', 'surprised', { t: t + 1.6 });
-  S.move('soar', CREW.soar[0], CREW.soar[1], { t: t + 2.3, dur: 1.2, yaw: -10 });
+  S.move('soar', CREW.soar[0], CREW.soar[1], { t: t + 2.0, dur: 1.0, yaw: -10 });
   S.face(['grace', 'blessing', 'eternity'], 'surprised', { t: t + 1.6 });
   S.cam(REACT, { t: t + 1.85 }).gest(['grace', 'blessing'], 'flinch', { t: t + 1.6, dur: 0.5 });
-  S.at(t + 3.4);
+  S.at(t + 2.9);
   const l105 = callout('soar', 105, 'North America', '#1d1b3a', 'North America', { side: 10, face: 'sheepish', energy: 0.7 });
   S.gest('soar', 'tilt', { t: l105.t0 + 0.3, dur: 1.2 });
   S.face(['grace', 'blessing', 'eternity'], 'happy', { t: l105.t0 });
   // DUSTY stands at the edge and will not move
   S.cam({ pos: [1.6, 1.3, 1.9], look: [5.2, 0.9, 0.0], fov: 44 }, { t: S.cursor - 0.1 });
-  const l106 = S.line(106, { face: 'frustrated', energy: 1.4, look: false, gap: 0.6 });
+  const l106 = S.line(106, { face: 'frustrated', energy: 1.4, look: false, gap: 0.35 });
   S.look(['grace', 'eternity', 'blessing', 'selah', 'truth'], 'dusty', { t: l106.t0 });
   S.pose('grace', 'pray', { t: l106.t1, blend: 0.4 }).face('grace', 'happy', { t: l106.t1 });
   const l107 = S.line(107, { cam: { frame: 'grace', size: 'MCU', side: -30, height: -0.04 }, energy: 0.6, gap: 0.2 });
   S.move('dusty', CREW.dusty[0], CREW.dusty[1], { t: l107.t1 + 0.1, dur: 1.4, mode: 'run', yaw: 0 });
   S.cam({ pos: [2.0, 1.2, 2.2], look: [3.6, 0.8, -0.4], fov: 46 }, { t: l107.t1 + 0.05 });
-  S.at(l107.t1 + 1.6);
+  S.at(l107.t1 + 1.25);
   callout('dusty', 108, 'Middle East', '#8a5a2a', 'Middle East', { side: 0, size: 'MS', face: 'calm', energy: 0.6 });
   S.pose('grace', 'stand', { t: S.cursor - 1, blend: 0.4 });
   // ECHO: South America!
