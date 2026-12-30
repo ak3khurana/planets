@@ -19,7 +19,8 @@ NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "
 
 VIRTUE_COLORS = ["#ffc83d", "#3d8bff", "#ff6fa8", "#4cd07d", "#ff8a2b", "#3ed6e0", "#9b6bff", "#ff4d4d", "#9be04a", "#dde8ff"]
 
-DIR_COST = {"enter": 0.7, "exit": 0.35, "move": 0.3, "run": 0.2, "sfx": 0.08, "caption": 0.1}
+DIR_COST = {"enter": 0.7, "exit": 0.35, "move": 0.3, "run": 0.2, "sfx": 0.08, "caption": 0.1,
+            "give": 0.4, "drop": 0.5}       # v2: pick-up reach and a visible fall
 FX_COST = {"seed_glow": 3.4, "stone": 0.6, "stone_grow": 0.8, "stone_crumble": 1.8, "golden_blossom": 6.5,
            "timelapse": 3.0, "lightning": 0.45, "splash": 0.8, "sparkles": 0.6, "hearts": 0.6, "confetti": 0.9,
            "bloom": 1.3, "lanterns": 1.6, "ripple": 1.3, "leaves_fall": 0.9, "flash": 0.3, "screen_shake": 0.4,
@@ -59,6 +60,7 @@ class SegPlan:
     chapter: tuple = None
     card: dict = field(default_factory=dict)
     index: int = 0
+    reminders: list = field(default_factory=list)  # v2: small Like/Subscribe/Share pops (times)
 
 
 @dataclass
@@ -164,8 +166,9 @@ def hide_sets(text):
 CTA_CAST = {1: ("gigi", "benny"), 2: ("ruby", "shelly"), 3: ("benny", "shelly"), 4: ("cody", "gigi"),
             5: ("benny", "brij"), 6: ("cody", "benny"), 7: ("brij", "gigi"), 8: ("shelly", "ruby"),
             9: ("ruby", "cody"), 10: ("gigi", "benny")}
-CTA_START = "Hi friends! If you love Virtue Valley, ask a grown-up to tap LIKE... and SUBSCRIBE! Then you'll never miss a Virtue Fruit!"
-CTA_START_B = "Yay! Tap, tap, hooray!"
+# v2: the first call to action comes after the first question, once viewers are into the story
+CTA_START = "Are you enjoying the story? Ask a grown-up to tap LIKE... and SUBSCRIBE, so you never miss a Virtue Fruit!"
+CTA_START_B = "Thank you, friends! Now, let's find out what happens!"
 CTA_END = "Did you love today's story? Ask a grown-up to tap LIKE... and SUBSCRIBE, so we can grow together!"
 CTA_END_10 = "Thank you for growing with us! Ask a grown-up to tap LIKE... and SUBSCRIBE, and share Virtue Valley with a friend!"
 CTA_END_B = "See you soon, friends!"
@@ -288,12 +291,15 @@ def compile_episode(ep, onstage_lookup=None):
         return le.end
 
     segs = []
-    for seg in ep.segments:
+    cta_done = False
+    for i, seg in enumerate(ep.segments):
         if seg.type == "OUTRO":
             segs.append(AutoSeg("CTA", {"pos": "end"}))
         segs.append(seg)
-        if seg.type == "COLD_OPEN":
+        if not cta_done and (seg.type == "QUESTION" or (i >= 4 and seg.type == "STORY"
+                                                         and not any(s2.type == "QUESTION" for s2 in ep.segments))):
             segs.append(AutoSeg("CTA", {"pos": "start"}))
+            cta_done = True
     seen_title = False
     recap_done = False
     for si, seg in enumerate(segs):
@@ -669,9 +675,39 @@ def compile_episode(ep, onstage_lookup=None):
         T = plan.end
         plans.append(plan)
 
+    place_reminders(plans)
     subs = build_subtitles(plans)
     return Plan(ep=ep, number=num, segments=plans, duration=T, chapters=chapters, subtitles=subs,
                 virtue_color=series.color(num))
+
+
+REMIND_FIRST, REMIND_EVERY = 200.0, 210.0
+
+
+def place_reminders(plans):
+    """Small Like/Subscribe/Share pops roughly every 3.5 minutes after the first full call to action,
+    on a line start inside a story scene, clear of chapter cards and the closing call to action."""
+    ctas = [p for p in plans if p.type == "CTA"]
+    if not ctas:
+        return
+    t_from = ctas[0].end + REMIND_FIRST
+    t_until = ctas[-1].start - 75.0
+    cands = []
+    for p in plans:
+        if p.type != "STORY":
+            continue
+        for le in p.lines:
+            if le.start > p.start + 6.0 and le.start < p.end - 8.0:
+                cands.append((le.start, p))
+    cands.sort(key=lambda x: x[0])
+    target = t_from
+    for tc, p in cands:
+        if tc > t_until:
+            break
+        if tc >= target:
+            p.reminders.append(tc)
+            p.sfx.append((tc + 0.05, "sparkle"))
+            target = tc + REMIND_EVERY
 
 
 SPEAKER_LABEL = {"NARRATOR": None, "HOST": None, "ALL": "Everyone", "bo": "Grandpa Bo", "clover": "Mama Clover",

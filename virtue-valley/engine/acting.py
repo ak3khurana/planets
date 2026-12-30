@@ -13,8 +13,8 @@ import re
 import zlib
 
 # how much bounce an emotion puts in a character's idle (0..1)
-ENERGY = {"excited": 1.0, "joyful": 0.85, "happy": 0.4, "proud": 0.3, "loving": 0.25, "surprised": 0.15,
-          "determined": 0.2}
+ENERGY = {"excited": 0.8, "joyful": 0.6, "happy": 0.12, "proud": 0.0, "loving": 0.0, "surprised": 0.0,
+          "determined": 0.0}
 DROOP = {"sad": 1.0, "tired": 0.9, "guilty": 0.8, "hurt": 0.8, "sleepy": 0.9, "embarrassed": 0.4, "shy": 0.35}
 POP_UP = {"happy", "joyful", "excited", "surprised", "proud", "loving", "determined"}
 POP_DOWN = {"sad", "scared", "guilty", "hurt", "worried", "tired", "embarrassed", "shy", "angry"}
@@ -49,6 +49,55 @@ def bump(u, a=0.18, r=0.3):
     return 1.0
 
 
+# ------------------------------------------------------------------ arm poses (v2: elbows)
+# (arm_l, bend_l, stretch_l, arm_r, bend_r, stretch_r); l = back arm, r = front arm.
+# arm = outward raise of the upper arm (0 hangs down, 180 straight up, >180 crosses in front);
+# bend = extra rotation of the forearm (+ lifts further, - folds back in); stretch = hose reach.
+ARM_POSES = {
+    "rest":   (14, -10, 1.0, 14, -10, 1.0),
+    "gasp":   (150, 60, 1.25, 150, 60, 1.25),
+    "cover":  (165, 75, 1.3, 165, 75, 1.3),
+    "hide":   (175, 60, 1.45, 175, 60, 1.45),
+    "think":  (-25, 95, 1.0, 150, 85, 1.35),
+    "hips":   (55, -100, 1.0, 55, -100, 1.0),
+    "reach":  (120, 10, 1.1, 175, 0, 1.55),
+    "shrug":  (60, 75, 1.0, 60, 75, 1.0),
+    "wave":   (14, -10, 1.0, 95, 70, 1.05),
+    "open":   (60, 30, 1.05, 60, 30, 1.05),
+    "point":  (14, -10, 1.0, 88, -5, 1.15),
+    "chest":  (14, -10, 1.0, -30, 110, 1.0),
+    "both_up": (140, 15, 1.1, 140, 15, 1.1),
+    "fist":   (14, -10, 1.0, 150, -40, 1.0),
+    "hug":    (75, 55, 1.15, 75, 55, 1.15),
+    "peek":   (14, -10, 1.0, 170, 100, 1.45),
+    "shy":    (-18, 45, 1.0, -18, 45, 1.0),
+    "fear":   (115, 70, 1.05, 115, 70, 1.05),
+    "carry":  (14, -10, 1.0, 58, 40, 1.05),
+    "pickup": (30, 0, 1.0, 40, 10, 1.4),
+}
+
+# resting arm pose per emotion (preset, strength)
+EMO_ARMS = {"scared": ("fear", 0.85), "worried": ("shy", 0.7), "thinking": ("think", 0.9), "proud": ("hips", 0.9),
+            "angry": ("hips", 0.75), "shy": ("shy", 0.9), "guilty": ("shy", 0.8), "embarrassed": ("shy", 0.7),
+            "excited": ("open", 0.55), "joyful": ("open", 0.45), "surprised": ("gasp", 0.45),
+            "determined": ("hips", 0.5), "loving": ("open", 0.3)}
+
+# gesture kind -> (preset, side)
+GESTURE_ARMS = {"both_up": ("both_up", "both"), "hands_up": ("gasp", "both"), "fist": ("fist", "r"),
+                "shrug": ("shrug", "both"), "open": ("open", "both"), "point": ("point", "r"),
+                "chest": ("chest", "r"), "small": ("shy", "both"), "chin": ("think", "both"),
+                "beat_l": ("open", "l"), "beat_r": ("open", "r")}
+
+
+def set_arms(p, name, k=1.0, side="both"):
+    """Blend the pose's arms toward a preset by k (0..1)."""
+    al, bl, sl, ar, br, sr = ARM_POSES[name]
+    if side in ("both", "l"):
+        p.arm_l += (al - p.arm_l) * k; p.bend_l += (bl - p.bend_l) * k; p.stretch_l += (sl - p.stretch_l) * k
+    if side in ("both", "r"):
+        p.arm_r += (ar - p.arm_r) * k; p.bend_r += (br - p.bend_r) * k; p.stretch_r += (sr - p.stretch_r) * k
+
+
 # ------------------------------------------------------------------ gestures
 _gcache = {}
 
@@ -65,9 +114,8 @@ def gesture_plan(le):
     n = 0
     for i, (s, e, w) in enumerate(words):
         clean = re.sub(r"[^\w']", "", w)
-        stressed = (i == 0 and len(words) > 3) or w.endswith(("!", "?")) or (clean.isupper() and len(clean) > 1) \
-            or len(clean) >= 7 or hsh(le.start, i) < 0.12
-        if not stressed or s < last_end + 0.35:
+        stressed = (i == 0 and len(words) > 4) or w.endswith(("!", "?")) or (clean.isupper() and len(clean) > 1)
+        if not stressed or s < last_end + 0.9:
             continue
         if w.endswith("?"):
             kind = "shrug"
@@ -80,7 +128,7 @@ def gesture_plan(le):
             kind = "chin"
         else:
             kind = ("beat_r", "open", "point", "beat_r", "open", "beat_l")[int(hsh(le.start, i, 7) * 6)]
-        dur = clamp(e - s + 0.55, 0.55, 1.1)
+        dur = clamp(e - s + 1.0, 1.0, 1.7)
         plan.append((max(0.0, s - 0.12), s - 0.12 + dur, kind))
         last_end = s - 0.12 + dur
         n += 1
@@ -152,11 +200,15 @@ class Acting:
 
         # breathing + weight shift
         br = math.sin(2 * math.pi * t / 2.6 + ph)
-        p.sy *= 1 + 0.022 * br
-        p.sx *= 1 - 0.012 * br
-        rot += 2.3 * math.sin(2 * math.pi * t / 3.9 + ph * 1.7)
-        dx += 4.5 * math.sin(2 * math.pi * t / 5.3 + ph)
-        p.head_rot += 2.2 * math.sin(2 * math.pi * t / 3.1 + ph * 2.3)
+        p.sy *= 1 + 0.013 * br
+        p.sx *= 1 - 0.007 * br
+        rot += 0.8 * math.sin(2 * math.pi * t / 4.7 + ph * 1.7)
+        dx += 1.6 * math.sin(2 * math.pi * t / 6.1 + ph)
+        p.head_rot += 1.1 * math.sin(2 * math.pi * t / 3.7 + ph * 2.3)
+        # resting arm pose for the emotion
+        ea = EMO_ARMS.get(emo)
+        if ea and not a.move:
+            set_arms(p, ea[0], ea[1])
 
         # emotion energy: happy bounces, sad droops
         en = ENERGY.get(emo, 0.0)
@@ -164,7 +216,7 @@ class Acting:
             gate = 1.0 if en >= 0.8 else smooth((math.sin(2 * math.pi * t / 4.3 + ph * 3) - 0.2) / 0.5)
             v = (t * 1.9 + ph) % 1.0
             hop = 4 * v * (1 - v)
-            dy -= en * gate * 15 * hop
+            dy -= en * gate * 9 * hop
             contact = max(0.0, 1 - hop * 4)
             wsy *= 1 - 0.045 * en * gate * contact
             wsx *= 1 + 0.035 * en * gate * contact
@@ -178,11 +230,14 @@ class Acting:
             p.head_rot += 4 * dr
             rot += 1.5 * dr * math.sin(t * 0.9 + ph)
         if emo == "scared":
-            dx += 2.2 * math.sin(t * 46 + ph)
-            wsy *= 0.97
+            wsy *= 0.965
+            p.head_dy += 4
+            v = (t + ph) % 2.3
+            if v < 0.35:
+                dx += 2.0 * math.sin(v * 2 * math.pi * 18) * math.sin(math.pi * v / 0.35)
         if emo == "angry":
             wsx *= 1.03
-            dx += 1.6 * math.sin(t * 31) * (0.5 + 0.5 * math.sin(t * 2.3))
+            dx += 0.8 * math.sin(t * 2.3)
 
         # emotion change: squash/stretch "take"
         u = (t - self.emo_t) / 0.42
@@ -219,14 +274,16 @@ class Acting:
             if skip:
                 dy -= s * 30
             else:
-                dy -= s * (24 if run else 13)
+                dy -= s * (20 if run else 9)
             contact = max(0.0, 1 - s * 3.5)
             wsy *= 1 - (0.07 if (run or skip) else 0.045) * contact + 0.03 * s
             wsx *= 1 + (0.05 if (run or skip) else 0.03) * contact
             p.leg_l = (34 if run else 26) * math.sin(phw)
             p.leg_r = -(34 if run else 26) * math.sin(phw)
-            p.arm_l = 30 + (34 if run else 26) * math.sin(phw)
-            p.arm_r = 30 - (34 if run else 26) * math.sin(phw)
+            p.arm_l = 26 + (30 if run else 16) * math.sin(phw)
+            p.arm_r = 26 - (30 if run else 16) * math.sin(phw)
+            p.bend_l = p.bend_r = 45 if run else 22
+            p.stretch_l = p.stretch_r = 1.0
             rot += (10 if run else 4) * a.facing
             p.head_dy += 3 * s
 
@@ -235,34 +292,30 @@ class Acting:
         if ctx.get("speaking") and le is not None:
             m = ctx.get("mouth", 0.0)
             lt = t - le.start
-            dy -= 8.5 * m
-            p.head_dy -= 6.5 * m
-            p.head_rot += 7.5 * m * math.sin(lt * 7.3 + ph)
-            wsy *= 1 + 0.042 * m
-            wsx *= 1 - 0.026 * m
-            rot += 2.4 * a.facing * smooth(lt / 0.4)
-            al, ar = p.arm_l, p.arm_r
+            dy -= 1.8 * m
+            p.head_dy -= 2.6 * m
+            p.head_rot += 2.6 * m * math.sin(lt * 5.1 + ph)
+            wsy *= 1 + 0.01 * m
+            wsx *= 1 - 0.006 * m
+            rot += 1.6 * a.facing * smooth(lt / 0.5)
             for (g0, g1, kind) in gesture_plan(le):
                 if g0 <= lt < g1:
-                    k = bump((lt - g0) / (g1 - g0))
-                    gl, gr, hr, lean = gesture_pose(kind, k, t)
-                    if gl is not None:
-                        al = al + (gl - al) * k
-                    if gr is not None:
-                        ar = ar + (gr - ar) * k
+                    u = (lt - g0) / (g1 - g0)
+                    k = bump(u, 0.2, 0.32)
+                    preset, side = GESTURE_ARMS.get(kind, ("open", "r"))
+                    set_arms(p, preset, k, side)
+                    _, _, hr, lean = gesture_pose(kind, k, t)
                     p.head_rot += hr * k
-                    rot += lean * k * a.facing
-                    if kind in ("both_up", "fist"):
-                        dy -= 10 * k * abs(math.sin(lt * 6))
+                    rot += 0.6 * lean * k * a.facing
+                    p.head_dy += 5 * math.sin(math.pi * clamp(u / 0.25, 0, 1))      # accent nod
                     break
-            p.arm_l, p.arm_r = al, ar
             if le.text.rstrip().endswith("?"):
                 p.head_rot += 7 * smooth((lt - (le.end - le.start) + 0.8) / 0.4)
         elif ctx.get("listening") and not a.move:
             # listener: attentive tilt, nods, little takes on big lines
             sle = ctx.get("le")
             lt = t - sle.start if sle is not None else 0
-            p.head_rot += 3.5 * math.sin(self.seed * 6.28)
+            p.head_rot += 2.5 * math.sin(self.seed * 6.28)
             period = 2.6 + self.seed * 1.8
             v = ((t + self.seed * 7) % period) / period
             if v < 0.22:
@@ -300,18 +353,73 @@ def action_motion(action, u, tau, t, p, facing):
         k = math.sin(math.pi * v)
         wsy *= 1 - 0.17 * k; wsx *= 1 + 0.13 * k
 
-    if action == "jump":
+    # ease in, hold, ease out: for poses that should read clearly
+    k = smooth(u / 0.2) if u < 0.2 else (1.0 if u < 0.78 else smooth((1 - u) / 0.22))
+
+    if action == "reach":
+        set_arms(p, "reach", k)
+        wsy *= 1 + 0.07 * k; wsx *= 1 - 0.035 * k
+        dy -= 10 * k
+        p.head_rot -= 7 * k
+        p.look = (0.35 * facing, -0.8)
+    elif action == "pickup":
+        set_arms(p, "pickup", k)
+        rot += 12 * k * facing
+        dy += 8 * k
+        wsy *= 1 - 0.05 * k
+    elif action == "gasp":
+        set_arms(p, "gasp", k)
+        take = math.sin(math.pi * clamp(u / 0.3, 0, 1))
+        wsy *= 1 + 0.08 * take; wsx *= 1 - 0.05 * take
+        dy -= 10 * take
+        rot -= 4 * k * facing
+    elif action == "hide":
+        set_arms(p, "hide", k)
+        wsy *= 1 - 0.13 * k; wsx *= 1 + 0.05 * k
+        p.head_dy += 10 * k
+        v = (tau % 0.9)
+        if v < 0.25:
+            dx += 1.6 * math.sin(v * 2 * math.pi * 16) * k
+    elif action == "peek":
+        set_arms(p, "peek", k)
+        rot += 13 * k * facing
+        dx += 22 * k * facing
+        p.head_rot += 6 * k
+        p.look = (0.9 * facing, -0.1)
+    elif action == "think":
+        set_arms(p, "think", k)
+        p.head_rot += 7 * k
+        p.look = (0.4 * facing, -0.7)
+        rot += 2 * k * math.sin(tau * 1.5)
+    elif action == "hips":
+        set_arms(p, "hips", k)
+        wsx *= 1 + 0.03 * k
+        rot -= 3 * k * facing
+        p.head_rot -= 4 * k
+    elif action == "cover":
+        set_arms(p, "cover", k)
+        wsy *= 1 - 0.04 * k
+        p.head_dy += 5 * k
+        p.look = (0.6 * facing, 0.2)
+    elif action == "shrug":
+        set_arms(p, "shrug", k)
+        p.head_dy += 7 * k
+        p.head_rot += 9 * k
+        wsy *= 1 - 0.03 * k
+    elif action == "jump":
         leap(u, 150)
         if 0.16 < u < 0.86:
-            p.arm_l = p.arm_r = 145 + 10 * math.sin(t * 18)
+            set_arms(p, "both_up", 1.0)
+            p.bend_l += 10 * math.sin(t * 18); p.bend_r -= 10 * math.sin(t * 18)
             p.leg_l, p.leg_r = -18, 18
     elif action == "hop":
         leap(u, 70, 0.18, 0.18)
         p.arm_l = p.arm_r = 60 + 50 * math.sin(math.pi * u)
     elif action == "cheer":
         leap(min(u * 1.6, 1.0), 80, 0.15, 0.2)
-        p.arm_l = p.arm_r = 150 + 14 * math.sin(t * 16)
-        p.head_rot += 6 * math.sin(t * 10)
+        set_arms(p, "both_up", k)
+        p.bend_l += 12 * math.sin(t * 16); p.bend_r -= 12 * math.sin(t * 16)
+        p.head_rot += 4 * math.sin(t * 10)
     elif action == "bounce":
         v = (u * 3) % 1
         leap(v, 46, 0.18, 0.18)
@@ -320,9 +428,9 @@ def action_motion(action, u, tau, t, p, facing):
         dx += 13 * math.sin(2 * math.pi * 11 * tau) * (1 - u)
         rot += 4 * math.sin(2 * math.pi * 11 * tau) * (1 - u)
     elif action == "tremble":
-        dx += 4 * math.sin(2 * math.pi * 19 * tau)
-        wsy *= 0.96
-        p.arm_l = p.arm_r = 70
+        dx += 2.2 * math.sin(2 * math.pi * 17 * tau) * k
+        wsy *= 1 - 0.04 * k
+        set_arms(p, "fear", k)
     elif action == "nod":
         p.head_dy += 13 * math.sin(math.pi * 2 * u) ** 2
         rot += 3 * math.sin(math.pi * 2 * u) ** 2 * facing
@@ -331,34 +439,34 @@ def action_motion(action, u, tau, t, p, facing):
     elif action == "shrink":
         k = math.sin(math.pi * u)
         wsy *= 1 - 0.14 * k; wsx *= 1 + 0.06 * k; p.head_dy += 8 * k
-        p.arm_l = p.arm_r = 10
+        set_arms(p, "shy", k)
     elif action == "spin":
         leap(u, 50, 0.1, 0.15)
         wsx *= math.cos(2 * math.pi * smooth(u))
     elif action == "wiggle":
         rot += 10 * math.sin(2 * math.pi * 3 * u) * (1 - u)
         wsy *= 1 + 0.05 * math.sin(2 * math.pi * 6 * u)
-        p.arm_l = p.arm_r = 70 + 30 * math.sin(2 * math.pi * 3 * u)
+        set_arms(p, "open", k)
+        p.bend_l += 25 * math.sin(2 * math.pi * 3 * u); p.bend_r -= 25 * math.sin(2 * math.pi * 3 * u)
     elif action == "lean":
         rot += 12 * math.sin(math.pi * u) * facing
     elif action == "wave":
-        p.arm_r = 150 + 26 * math.sin(2 * math.pi * 3 * u)
-        rot += 3 * math.sin(2 * math.pi * 1.5 * u) * facing
-        dy -= 6 * abs(math.sin(2 * math.pi * 1.5 * u))
+        set_arms(p, "wave", k)
+        p.bend_r += 28 * math.sin(2 * math.pi * 2.5 * u) * k
+        rot += 2 * k * facing
     elif action == "point":
         k = out_back(min(1, u * 5)) if u < 0.85 else 1 - smooth((u - 0.85) / 0.15)
-        p.arm_r = 92 * k
-        rot += 5 * k * facing
-        dx += 8 * k * facing
+        set_arms(p, "point", clamp(k, 0, 1.1), "r")
+        rot += 4 * k * facing
+        dx += 6 * k * facing
     elif action == "sigh":
         k = math.sin(math.pi * u)
         wsy *= 1 - 0.08 * k; p.head_dy += 11 * k
-        p.arm_l = p.arm_r = 8
+        p.arm_l = p.arm_r = 8; p.bend_l = p.bend_r = 0
     elif action == "bow":
         rot += 20 * math.sin(math.pi * u) * facing
     elif action == "hug":
-        k = math.sin(math.pi * u)
-        p.arm_l = p.arm_r = 30 + 75 * k
-        rot += 8 * k * facing
+        set_arms(p, "hug", k)
+        rot += 6 * k * facing
         wsy *= 1 - 0.04 * k; wsx *= 1 + 0.04 * k
     return dx, dy, rot, wsx, wsy

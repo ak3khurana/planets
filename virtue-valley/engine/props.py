@@ -10,7 +10,7 @@ from art import (blob, ellipse, fill, glow, lin, oval_path, poly, rad, rrect_pat
 INK = "#2b2233"
 SIZE = {  # approx height, used for hand-holding scale and placement
     "balloon": 620, "sign": 170, "chart": 200, "wagon": 120, "wagon_broken": 110, "sunflowers": 190,
-    "sack": 110, "basket": 80, "honeypot": 90, "honeypot_cracked": 90, "honeypot_golden": 90,
+    "sack": 110, "basket": 80, "stool": 156, "honeypot": 90, "honeypot_cracked": 90, "honeypot_golden": 90,
 }
 
 
@@ -37,7 +37,24 @@ def _pot(c, body_col, rim_col, crack=False, gold=False, t=0.0):
             c.drawPath(poly([(-12, 0), (12, 0), (4, -16)]), stroke(INK, 2.4, 0.85)); c.restore()
 
 
+def _stool(c):
+    """Wooden step stool, 150 tall: a character at y=mid stands on its seat."""
+    wood, wood_d = "#b97a45", "#8a5530"
+    for x0, x1 in ((-48, -36), (48, 36)):                       # splayed legs
+        leg = poly([(x0 - 9, 0), (x0 + 9, 0), (x1 + 8, -140), (x1 - 8, -140)])
+        c.drawPath(leg, fill(wood_d)); c.drawPath(leg, stroke(INK, 2.4, 0.85))
+    c.drawPath(rrect_path(-44, -78, 88, 12, 5), fill(wood_d))   # rung
+    c.drawPath(rrect_path(-44, -78, 88, 12, 5), stroke(INK, 2.2, 0.8))
+    seat = rrect_path(-62, -156, 124, 20, 8)
+    c.drawPath(seat, fill(shader=lin(0, -156, 0, -136, [wood, wood_d])))
+    c.drawPath(seat, stroke(INK, 2.6, 0.85))
+    c.drawPath(smooth_open([(-50, -149), (-10, -146), (30, -150), (52, -147)]), stroke("#d69a62", 2.4, 0.8))
+
+
 def draw_prop(c, pid, t=0.0, state=None):
+    if pid == "stool":
+        _stool(c)
+        return
     if pid == "honeypot":
         _pot(c, "#3f7fd8", "#2f5fae")
     elif pid == "honeypot_cracked":

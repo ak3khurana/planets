@@ -50,6 +50,10 @@ class Pose:
     look: tuple = (0.25, 0.0)   # pupil direction (-1..1)
     arm_l: float = 12.0         # outward raise angles (deg)
     arm_r: float = 12.0
+    bend_l: float = 0.0         # elbow bend (deg): + lifts the forearm further, - folds it back in
+    bend_r: float = 0.0
+    stretch_l: float = 1.0      # rubber-hose reach (1 = rest length)
+    stretch_r: float = 1.0
     leg_l: float = 0.0
     leg_r: float = 0.0
     head_rot: float = 0.0
@@ -231,31 +235,53 @@ def draw_cheeks(c, x, y, dx, r, pose, color="#ff8fa3"):
         c.drawCircle(x + s * dx, y, r, p)
 
 
-def limb(c, x, y, length, angle, width, color, line=INK, hand=None, hand_r=None, outward=1, end_color=None):
-    """Capsule limb from (x,y) hanging down, raised outward by angle degrees."""
-    c.save()
-    c.translate(x, y)
-    c.rotate(angle * outward)
+def arm_geom(x, y, length, angle, outward=1, bend=0.0, stretch=1.0):
+    """Shoulder (x,y) -> elbow -> hand for a two-part rubber-hose arm.
+    angle: outward raise of the upper arm (0 = hanging down); bend: extra rotation of the forearm."""
+    half = length * stretch * 0.5
+    sx = -outward                      # device x direction of "outward"
+
+    def d(deg):
+        r = math.radians(deg)
+        return sx * math.sin(r), math.cos(r)
+    ux, uy = d(angle)
+    fx, fy = d(angle + bend)
+    ex, ey = x + half * ux, y + half * uy
+    return (ex, ey), (ex + half * fx, ey + half * fy), (ux, uy), (fx, fy), half
+
+
+def limb(c, x, y, length, angle, width, color, line=INK, hand=None, hand_r=None, outward=1, end_color=None,
+         bend=0.0, stretch=1.0):
+    """Rubber-hose limb from the shoulder (x,y): a smooth curve through a soft elbow.
+    With bend=0 and stretch=1 it is the old straight capsule."""
+    (ex, ey), (hx, hy), (ux, uy), (fx, fy), half = arm_geom(x, y, length, angle, outward, bend, stretch)
     p = skia.Path()
-    p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-width / 2, -width / 2, width / 2, length), width / 2, width / 2))
-    c.drawPath(p, fill(color))
-    c.drawPath(p, stroke(line, 2.6, 0.85))
+    p.moveTo(x, y)
+    if abs(bend) < 0.5:
+        p.lineTo(hx, hy)
+    else:
+        k = 0.62 * half
+        p.cubicTo(x + k * ux, y + k * uy, hx - k * fx, hy - k * fy, hx, hy)
+    outline = stroke(line, width + 5.2, 0.85)
+    body = stroke(color, width)
+    c.drawPath(p, outline)
+    c.drawPath(p, body)
     if hand:
         hr = hand_r or width * 0.75
-        c.drawCircle(0, length, hr, fill(hand))
-        c.drawCircle(0, length, hr, stroke(line, 2.6, 0.85))
+        c.drawCircle(hx, hy, hr, fill(hand))
+        c.drawCircle(hx, hy, hr, stroke(line, 2.6, 0.85))
     elif end_color:
         tip = skia.Path()
-        tip.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-width / 2, length - width * 0.6, width / 2, length + width / 2), width / 2, width / 2))
-        c.drawPath(tip, fill(end_color))
-    c.restore()
-    a = math.radians(angle * outward)
-    return x + math.sin(-a) * -length if False else x + length * math.sin(a), y + length * math.cos(a)
+        tip.moveTo(hx - fx * width * 0.55, hy - fy * width * 0.55)
+        tip.lineTo(hx, hy)
+        tp = stroke(end_color, width)
+        c.drawPath(tip, tp)
+    return hx, hy
 
 
-def hand_pos(x, y, length, angle, outward=1):
-    a = math.radians(angle) * outward
-    return x + length * math.sin(a), y + length * math.cos(a)
+def hand_pos(x, y, length, angle, outward=-1, bend=0.0, stretch=1.0):
+    """Where the hand is (front arm by default, which is drawn with outward=-1)."""
+    return arm_geom(x, y, length, angle, outward, bend, stretch)[1]
 
 
 def shoe(c, x, y, w, h, color, sole="#ffffff"):
@@ -307,7 +333,7 @@ class Gigi(Character):
     lashes = True
 
     def hand(self, pose):
-        return hand_pos(44, -122, 46, pose.arm_r)
+        return hand_pos(44, -122, 46, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
 
     def draw(self, c, pose):
         fur, fur_d, patch = "#f8f1e4", "#e3d5bf", "#d9b88a"
@@ -330,7 +356,7 @@ class Gigi(Character):
             spots_on(c, body, 0, -98, 50, 54, 11)
         c.drawPath(body, stroke(INK, 3.2, 0.85))
         # back arm
-        limb(c, -42, -128, 44, pose.arm_l, 18, fur, end_color="#6d5a4f", outward=1)
+        limb(c, -42, -128, 44, pose.arm_l, 18, fur, end_color="#6d5a4f", outward=1, bend=pose.bend_l, stretch=pose.stretch_l)
         c.restore()
         # head group
         c.save(); c.translate(0, -150 + pose.head_dy); c.rotate(pose.head_rot); c.translate(0, 150)
@@ -373,7 +399,7 @@ class Gigi(Character):
         draw_mouth(c, 10, -170, 22, pose)
         c.restore()
         # front arm
-        limb(c, 42, -126, 44, pose.arm_r, 18, fur, end_color="#6d5a4f", outward=-1)
+        limb(c, 42, -126, 44, pose.arm_r, 18, fur, end_color="#6d5a4f", outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 
 # ------------------------------------------------------------------ SHELLY the sheep
@@ -383,7 +409,7 @@ class Shelly(Character):
     lashes = True
 
     def hand(self, pose):
-        return hand_pos(46, -118, 42, pose.arm_r)
+        return hand_pos(46, -118, 42, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
 
     def wool(self, c, cx, cy, rx, ry, n, r, seed=0, phase=0.0):
         pts = []
@@ -413,7 +439,7 @@ class Shelly(Character):
         if pose.spots:
             spots_on(c, body, 0, -100, 52, 50, 21)
         c.drawPath(body, stroke("#8c86a3", 3, 0.9))
-        limb(c, -44, -122, 40, pose.arm_l, 15, face, end_color=face_d, outward=1)
+        limb(c, -44, -122, 40, pose.arm_l, 15, face, end_color=face_d, outward=1, bend=pose.bend_l, stretch=pose.stretch_l)
         c.restore()
         c.save(); c.translate(0, -150 + pose.head_dy); c.rotate(pose.head_rot); c.translate(0, 150)
         for s in (-1, 1):
@@ -441,7 +467,7 @@ class Shelly(Character):
             draw_brow(c, ex, -229, 15, pose, s, color="#d9d4e6", width=4.5)
         draw_mouth(c, 9, -163, 20, pose, lip="#2a2430")
         c.restore()
-        limb(c, 44, -122, 40, pose.arm_r, 15, face, end_color=face_d, outward=-1)
+        limb(c, 44, -122, 40, pose.arm_r, 15, face, end_color=face_d, outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 
 # ------------------------------------------------------------------ RUBY the apple
@@ -451,7 +477,7 @@ class Ruby(Character):
     lashes = True
 
     def hand(self, pose):
-        return hand_pos(70, -132, 50, pose.arm_r)
+        return hand_pos(70, -132, 50, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
 
     def draw(self, c, pose):
         limbc = "#6b2a2a"
@@ -460,7 +486,7 @@ class Ruby(Character):
             c.drawLine(0, 0, 0, 52, stroke(limbc, 8))
             shoe(c, 4, 64, 34, 18, "#e53935")
             c.restore()
-        limb(c, -70, -134, 50, pose.arm_l, 8, limbc, hand="#fff3f0", hand_r=10, outward=1)
+        limb(c, -70, -134, 50, pose.arm_l, 8, limbc, hand="#fff3f0", hand_r=10, outward=1, bend=pose.bend_l, stretch=pose.stretch_l)
         c.save(); c.translate(0, -66); c.scale(pose.sx, pose.sy); c.translate(0, 66)
         c.save(); c.translate(0, -150 + pose.head_dy * 0.5); c.rotate(pose.head_rot * 0.6); c.translate(0, 150)
         body = skia.Path()
@@ -496,7 +522,7 @@ class Ruby(Character):
         draw_mouth(c, 10, -128, 26, pose, lip="#4a0a14")
         c.restore()
         c.restore()
-        limb(c, 70, -134, 50, pose.arm_r, 8, limbc, hand="#fff3f0", hand_r=10, outward=-1)
+        limb(c, 70, -134, 50, pose.arm_r, 8, limbc, hand="#fff3f0", hand_r=10, outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 
 # ------------------------------------------------------------------ BENNY the banana
@@ -505,7 +531,7 @@ class Benny(Character):
     skin = "#ffe066"
 
     def hand(self, pose):
-        return hand_pos(52, -150, 52, pose.arm_r)
+        return hand_pos(52, -150, 52, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
 
     def draw(self, c, pose):
         limbc = "#6b4f2a"
@@ -514,7 +540,7 @@ class Benny(Character):
             c.drawLine(0, 0, 0, 48, stroke(limbc, 8))
             shoe(c, 4, 60, 34, 18, "#3b7dd8")
             c.restore()
-        limb(c, -46, -152, 52, pose.arm_l, 8, limbc, hand="#fff6dd", hand_r=10, outward=1)
+        limb(c, -46, -152, 52, pose.arm_l, 8, limbc, hand="#fff6dd", hand_r=10, outward=1, bend=pose.bend_l, stretch=pose.stretch_l)
         c.save(); c.translate(0, -62); c.scale(pose.sx, pose.sy); c.translate(0, 62)
         c.save(); c.translate(0, -170 + pose.head_dy * 0.5); c.rotate(pose.head_rot * 0.5); c.translate(0, 170)
         body = skia.Path()
@@ -551,7 +577,7 @@ class Benny(Character):
         draw_mouth(c, 10, -184, 26, pose, lip="#5a3d0c")
         c.restore()
         c.restore()
-        limb(c, 50, -150, 52, pose.arm_r, 8, limbc, hand="#fff6dd", hand_r=10, outward=-1)
+        limb(c, 50, -150, 52, pose.arm_r, 8, limbc, hand="#fff6dd", hand_r=10, outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 
 # ------------------------------------------------------------------ CODY the carrot
@@ -560,7 +586,7 @@ class Cody(Character):
     skin = "#ff9a2e"
 
     def hand(self, pose):
-        return hand_pos(58, -176, 50, pose.arm_r)
+        return hand_pos(58, -176, 50, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
 
     def draw(self, c, pose):
         limbc = "#8a4a12"
@@ -569,7 +595,7 @@ class Cody(Character):
             c.drawLine(0, 0, 0, 56, stroke(limbc, 8))
             shoe(c, 4, 68, 34, 18, "#43a047")
             c.restore()
-        limb(c, -54, -178, 50, pose.arm_l, 8, limbc, hand="#fff3e6", hand_r=10, outward=1)
+        limb(c, -54, -178, 50, pose.arm_l, 8, limbc, hand="#fff3e6", hand_r=10, outward=1, bend=pose.bend_l, stretch=pose.stretch_l)
         c.save(); c.translate(0, -70); c.scale(pose.sx, pose.sy); c.translate(0, 70)
         c.save(); c.translate(0, -180 + pose.head_dy * 0.5); c.rotate(pose.head_rot * 0.5); c.translate(0, 180)
         # leaves
@@ -608,7 +634,7 @@ class Cody(Character):
         draw_mouth(c, 10, -184, 26, pose, lip="#5a2a06")
         c.restore()
         c.restore()
-        limb(c, 54, -178, 50, pose.arm_r, 8, limbc, hand="#fff3e6", hand_r=10, outward=-1)
+        limb(c, 54, -178, 50, pose.arm_r, 8, limbc, hand="#fff3e6", hand_r=10, outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 
 # ------------------------------------------------------------------ BRIJ the brinjal
@@ -617,7 +643,7 @@ class Brij(Character):
     skin = "#5b2a80"
 
     def hand(self, pose):
-        return hand_pos(66, -140, 46, pose.arm_r)
+        return hand_pos(66, -140, 46, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
 
     def draw(self, c, pose):
         limbc = "#3d5a2a"
@@ -626,7 +652,7 @@ class Brij(Character):
             c.drawLine(0, 0, 0, 46, stroke(limbc, 8))
             shoe(c, 4, 58, 34, 18, "#7b4a2a")
             c.restore()
-        limb(c, -66, -142, 46, pose.arm_l, 8, limbc, hand="#f3ffe8", hand_r=10, outward=1)
+        limb(c, -66, -142, 46, pose.arm_l, 8, limbc, hand="#f3ffe8", hand_r=10, outward=1, bend=pose.bend_l, stretch=pose.stretch_l)
         c.save(); c.translate(0, -60); c.scale(pose.sx, pose.sy); c.translate(0, 60)
         c.save(); c.translate(0, -160 + pose.head_dy * 0.5); c.rotate(pose.head_rot * 0.5); c.translate(0, 160)
         body = skia.Path()
@@ -667,7 +693,7 @@ class Brij(Character):
         draw_mouth(c, 10, -156, 24, pose, lip="#1e0a2e")
         c.restore()
         c.restore()
-        limb(c, 66, -142, 46, pose.arm_r, 8, limbc, hand="#f3ffe8", hand_r=10, outward=-1)
+        limb(c, 66, -142, 46, pose.arm_r, 8, limbc, hand="#f3ffe8", hand_r=10, outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 
 # ------------------------------------------------------------------ MAMA CLOVER the cow
@@ -677,7 +703,7 @@ class Clover(Character):
     lashes = True
 
     def hand(self, pose):
-        return hand_pos(66, -186, 64, pose.arm_r)
+        return hand_pos(66, -186, 64, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
 
     def draw(self, c, pose):
         white, wd, patch = "#fbf8f4", "#e6dfd6", "#8b5e3c"
@@ -709,7 +735,7 @@ class Clover(Character):
         if pose.spots:
             spots_on(c, body, 0, -140, 70, 76, 71)
         c.drawPath(body, stroke(INK, 3.2, 0.85))
-        limb(c, -62, -186, 62, pose.arm_l, 24, white, end_color="#5d4a40", outward=1)
+        limb(c, -62, -186, 62, pose.arm_l, 24, white, end_color="#5d4a40", outward=1, bend=pose.bend_l, stretch=pose.stretch_l)
         c.restore()
         c.save(); c.translate(0, -215 + pose.head_dy); c.rotate(pose.head_rot); c.translate(0, 215)
         # collar + bell
@@ -742,7 +768,7 @@ class Clover(Character):
             draw_brow(c, ex, -318, 18, pose, s, color="#7a5034", width=5)
         draw_mouth(c, 8, -238, 26, pose, lip="#7a3f3a")
         c.restore()
-        limb(c, 62, -186, 62, pose.arm_r, 24, white, end_color="#5d4a40", outward=-1)
+        limb(c, 62, -186, 62, pose.arm_r, 24, white, end_color="#5d4a40", outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 
 # ------------------------------------------------------------------ GRANDPA BO the water buffalo
@@ -751,7 +777,7 @@ class Bo(Character):
     skin = "#6e6370"
 
     def hand(self, pose):
-        return hand_pos(78, -206, 66, pose.arm_r)
+        return hand_pos(78, -206, 66, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
 
     def draw(self, c, pose):
         hide, hd, light = "#6e6370", "#4f4652", "#8d8290"
@@ -777,7 +803,7 @@ class Bo(Character):
         if pose.spots:
             spots_on(c, body, 0, -150, 88, 88, 81)
         c.drawPath(body, stroke(INK, 3.4, 0.85))
-        limb(c, -78, -204, 64, pose.arm_l, 28, hide, end_color="#3a3238", outward=1)
+        limb(c, -78, -204, 64, pose.arm_l, 28, hide, end_color="#3a3238", outward=1, bend=pose.bend_l, stretch=pose.stretch_l)
         c.restore()
         c.save(); c.translate(0, -240 + pose.head_dy); c.rotate(pose.head_rot); c.translate(0, 240)
         # horns
@@ -821,7 +847,7 @@ class Bo(Character):
         # stick in front hand
         c.drawLine(hx + 4, hy - 30, hx + 14, 0, stroke("#7a5230", 9))
         c.drawPath(smooth_open([(hx + 4, hy - 30), (hx - 6, hy - 48), (hx - 22, hy - 44)]), stroke("#7a5230", 9))
-        limb(c, 78, -206, 66, pose.arm_r, 28, hide, end_color="#3a3238", outward=-1)
+        limb(c, 78, -206, 66, pose.arm_r, 28, hide, end_color="#3a3238", outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 
 # ------------------------------------------------------------------ MOTHER APPLEWOOD (tree)

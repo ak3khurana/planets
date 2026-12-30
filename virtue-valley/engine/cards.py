@@ -1050,6 +1050,42 @@ def yt_button(c, cx, cy, w, h, label, base, on, k, icon=None, tapped=0.0):
     c.restore()
 
 
+REMIND_T = 5.4
+
+
+def reminder_pop(c, u):
+    """Small top-left Like / Subscribe / Share reminder (v2). u = seconds since it started."""
+    if u < 0 or u > REMIND_T:
+        return
+    k_in = ease_out_back(clamp(u / 0.45, 0, 1))
+    k_out = ease(clamp((u - (REMIND_T - 0.5)) / 0.5, 0, 1))
+    off = -620 * (1 - k_in) - 620 * k_out
+    c.save()
+    c.translate(36 + off, 34)
+    c.scale(0.4, 0.4)
+    panel(c, 0, 0, 1290, 178, r=89, col="#ffffff", alpha=0.9, border="#2b2233", bw=6, shadow=True)
+    taps = {"like": 1.2, "sub": 2.1, "share": 3.0}
+    on1 = clamp((u - taps["like"]) / 0.15, 0, 1)
+    on2 = clamp((u - taps["sub"]) / 0.15, 0, 1)
+    on3 = clamp((u - taps["share"]) / 0.15, 0, 1)
+    yt_button(c, 215, 89, 350, 120, "LIKED!" if on1 > 0.5 else "LIKE", ("#ffffff", "#3ea6ff", "#2b2233", "#ffffff"),
+              on1, 1.0, icon="thumb", tapped=u - taps["like"])
+    yt_button(c, 640, 89, 440, 120, "SUBSCRIBED" if on2 > 0.5 else "SUBSCRIBE", ("#ff2a2a", "#8c8c96", "#ffffff", "#ffffff"),
+              on2, 1.0, icon="play", tapped=u - taps["sub"])
+    yt_button(c, 1075, 89, 350, 120, "SHARE", ("#ffd23f", "#2fbf71", "#2b2233", "#ffffff"), on3, 1.0,
+              icon=None, tapped=u - taps["share"])
+    # the tapping hand travels from button to button
+    stops = [(215, taps["like"]), (640, taps["sub"]), (1075, taps["share"])]
+    hx = stops[0][0]
+    for (x0, t0), (x1, t1) in zip(stops, stops[1:]):
+        if u >= t0:
+            hx = x0 + (x1 - x0) * ease(clamp((u - t0 - 0.25) / (t1 - t0 - 0.35), 0, 1))
+    press = max((math.sin(math.pi * clamp((u - tt + 0.12) / 0.3, 0, 1)) for _, tt in stops), default=0.0)
+    if 0.5 < u < REMIND_T - 0.4:
+        glove(c, hx + 40, 120 - 18 * press, 0.8, press)
+    c.restore()
+
+
 def _rr_path(x, y, w, h, r):
     p = skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), r, r))
     return p

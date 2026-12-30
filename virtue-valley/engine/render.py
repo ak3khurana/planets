@@ -25,7 +25,9 @@ SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
 YOFF = {"ground": 0, "mid": -150, "high": -240}
 ACTION_DUR = {"jump": 0.9, "hop": 0.55, "bounce": 1.4, "shake": 0.7, "tremble": 1.6, "nod": 0.8, "headshake": 0.9,
               "shrink": 1.6, "spin": 0.6, "wiggle": 1.0, "lean": 1.3, "wave": 1.5, "cheer": 1.3, "point": 1.6,
-              "sigh": 1.5, "bow": 1.4, "hug": 2.0}
+              "sigh": 1.5, "bow": 1.4, "hug": 2.0,
+              "reach": 1.8, "pickup": 0.7, "gasp": 1.5, "hide": 2.4, "peek": 2.0, "think": 2.6, "hips": 2.2,
+              "cover": 1.8, "shrug": 1.3}
 NAME_RX = {cid: re.compile(rx) for cid, rx in {
     "gigi": r"\bGigi\b", "shelly": r"\bShelly\b", "ruby": r"\bRuby\b", "benny": r"\bBenny\b",
     "cody": r"\bCody\b", "brij": r"\bBrij\b", "clover": r"\b(?:Mama )?Clover\b",
@@ -80,6 +82,8 @@ class Actor:
         self.bloom = 0.0
         self.bloom_t = None
         self.acting = acting.Acting(self)
+        self.hold_t = -9.0
+        self.carry_from = None
 
     def start_move(self, t, x, y=None, run=False, exit_dir=None):
         x0, y0 = self.x, self.yo
@@ -125,7 +129,8 @@ class Actor:
         p.look = look
         base_arm = {"happy": 18, "joyful": 34, "excited": 40, "sad": 6, "scared": 40, "proud": 28, "sleepy": 6,
                     "worried": 22, "surprised": 46, "angry": 24, "tired": 4, "guilty": 8, "loving": 26}.get(self.emotion, 14)
-        p.arm_l = p.arm_r = base_arm + 6 * math.sin(t * 1.3 + self.phase)
+        p.arm_l = p.arm_r = base_arm + 2 * math.sin(t * 1.1 + self.phase)
+        p.bend_l = p.bend_r = -10
         if EMO.get(self.emotion, {}).get("chin"):
             p.head_rot -= 4
         # blink (double-blink now and then)
@@ -151,8 +156,15 @@ class Actor:
                 self.action = None
         if self.emote == "tear" and t - self.emote_t < 6.0:
             p.tears = ((t - self.emote_t) % 1.4) / 1.4
-        if self.holding:
-            p.arm_r = max(p.arm_r, 55)
+        if self.holding and t >= self.hold_t:
+            if self.action:
+                self.carry_from = None
+            else:
+                if self.carry_from is None:
+                    self.carry_from = t
+                acting.set_arms(p, "carry", acting.smooth((t - self.carry_from) / 0.3), "r")
+        elif not self.holding:
+            self.carry_from = None
         p.bloom = self.bloom
         return p, dx, dy, rot, wsx, wsy
 
@@ -205,6 +217,8 @@ class Stage:
         self.shot_prev = None
         self.shot_cur = None
         self.last_cut = -9
+        self.beat = None              # an action beat the camera must show whole: (t0, actor, [world x, y...], dur)
+        self.beat_seen = None
         self.last_speaker = None
         self.music = None
         start_clock = {"dawn": 6 * 60, "day": 8 * 60 + 30, "sunset": 6 * 60, "night": 9 * 60}.get(self.time, 9 * 60)
@@ -324,18 +338,31 @@ class Stage:
                     g = self.actors["gigi"]
                     self.particles.sparkle(g.x, GROUND_Y - 260, t, "#ff6b5e", 16)
                 return
+            was_free = pr["holder"] is None
             pr["holder"] = a[1]
             act = self.actors.get(a[1])
             if act:
                 act.holding = a[0]
+                if was_free and not kw.get("instant"):
+                    high = pr["y"] < GROUND_Y + act.yo - 200
+                    act.action, act.action_t = ("reach" if high else "pickup"), t
+                    act.hold_t = t + 0.32
+                    pr["held_from"] = act.hold_t
+                    self.beat = (t, act.id, [(pr["x"], pr["y"] - 90 * pr["scale"])], 1.5)
+                else:
+                    act.hold_t = t
         elif n == "drop":
             pr = self.find_prop(a[0])
             if pr and pr["holder"]:
                 act = self.actors.get(pr["holder"])
                 if act:
                     act.holding = None
+                    x0, y0 = getattr(act, "hand_world", (act.x + 60 * act.facing, GROUND_Y + act.yo - act.ch.height * 0.45))
                     pr["x"] = act.x + 70 * act.facing
                     pr["y"] = GROUND_Y + 6
+                    pr["fall"] = (t, x0, y0, pr["x"], pr["y"], act.facing)
+                    self.beat = (t, act.id, [(x0, y0), (pr["x"], pr["y"])], 2.0)
+                    pr["t"] = -9
                 pr["holder"] = None
         elif n == "caption":
             self.captions.append((t, a[0]))
@@ -601,7 +628,27 @@ class Renderer:
             fxlib.draw_fruit_buds(c, sc, st.fruits_lit, st.seed_t, t)
         # props (not held)
         for pr in st.props:
-            if pr["holder"] is None:
+            if pr["holder"] is None or t < pr.get("held_from", -9):
+                fall = pr.get("fall")
+                if fall is not None:
+                    t0, x0, y0, x1, y1, fdir = fall
+                    dur = max(0.22, math.sqrt(max(0.0, 2 * (y1 - y0) / 2600.0)))
+                    u = (t - t0) / dur
+                    if 0 <= u < 1:
+                        c.save()
+                        c.translate(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u * u)
+                        c.rotate(fdir * 80 * u)
+                        sk = pr["scale"] * (0.62 + 0.38 * u)
+                        c.scale(sk, sk)
+                        draw_prop(c, pr["id"], t)
+                        c.restore()
+                        continue
+                    if 1 <= u < 1.6:                 # little squash on landing
+                        v = (u - 1) / 0.6
+                        land = math.sin(math.pi * v) * (1 - v)
+                        c.save(); c.translate(pr["x"], pr["y"]); c.scale(pr["scale"] * (1 + 0.12 * land), pr["scale"] * (1 - 0.12 * land))
+                        fxlib.prop_shadow(c, pr["id"]); draw_prop(c, pr["id"], t); c.restore()
+                        continue
                 if sc.beam_y is not None and pr["y"] < GROUND_Y - 100:      # hangs from the arbor beam
                     c.drawLine(pr["x"], sc.beam_y + 14, pr["x"], pr["y"] - 70 * pr["scale"], stroke("#5a3c22", 3))
                 c.save()
@@ -788,11 +835,13 @@ class Renderer:
         if a.facing < 0:
             c.scale(-1, 1)
         ch.draw(c, pose)
-        if a.holding:
-            hx, hy = ch.hand(pose)
+        hx, hy = ch.hand(pose)
+        a.hand_world = (x + (hx if a.facing > 0 else -hx) * wsx, y + (hy + 34) * wsy)
+        if a.holding and t >= a.hold_t:
+            pop = acting.out_back(min(1.0, (t - a.hold_t) / 0.28), 2.2)
             c.save()
             c.translate(hx, hy + 34)
-            c.scale(0.62, 0.62)
+            c.scale(0.62 * (0.55 + 0.45 * pop), 0.62 * (0.55 + 0.45 * pop))
             if a.facing < 0:
                 c.scale(-1, 1)
             draw_prop(c, a.holding, t)
@@ -959,6 +1008,24 @@ class Renderer:
             bx, by = st.scene.blossom
             cam.set(bx, by + 300, 1.25)
             return 0.9, False
+        if st.beat is not None and 0 <= t - st.beat[0] < st.beat[3] and st.beat[1] in st.actors \
+                and st.actors[st.beat[1]].visible:
+            # an action beat (pick-up, drop): frame the actor whole together with where the prop is or lands
+            b0, aid, pts, _ = st.beat
+            a = st.actors[aid]
+            top = min([GROUND_Y + a.yo - a.ch.height - 50] + [py - 80 for _, py in pts])
+            bot = max([GROUND_Y + 70] + [py + 60 for _, py in pts])
+            l_ = min([a.x - self.half_w(a)] + [px for px, _ in pts]) - 170
+            h_ = max([a.x + self.half_w(a)] + [px for px, _ in pts]) + 170
+            z = clamp(min(1920 / (h_ - l_), 1080 * 0.9 / (bot - top)), 1.0, 1.32)
+            tx, ty = (l_ + h_) / 2, (top + bot) / 2
+            cam.set(tx, ty, z)
+            if st.beat_seen != b0:
+                st.beat_seen = b0
+                if abs(cam.tz - cam.z) > 0.28 or abs(cam.tx - cam.cx) > 320 or abs(cam.ty - cam.cy) * cam.z > 260:
+                    st.last_cut = t
+                    return 0.3, True
+            return 0.3, False
         on = [a for a in acts if -60 < a.x < 1980]
         xs = [a.x for a in on]
         if not xs:
@@ -1140,6 +1207,9 @@ class Renderer:
         for (ct, txt) in st.captions:
             if 0 <= t - ct < 3.2:
                 cards.caption(c, txt, t - ct)
+        for rt in plan.reminders:
+            if 0 <= t - rt < cards.REMIND_T:
+                cards.reminder_pop(c, t - rt)
         counter_up = (st.seed_t is not None and t >= st.seed_t + 0.5) or (plan.params.get("recap") and plan.type == "STORY")
         seen = {}
         sfx_sorted = sorted(plan.sfx)
@@ -1162,6 +1232,11 @@ class Renderer:
                     px, py = clamp(sx_ + ox, 330, 1590), 250 + 90 * hx
                 else:
                     px, py = 520 + 880 * hx, 230 + 80 * hx
+                fell = [pr["fall"] for pr in st.props if pr.get("fall") and abs(pr["fall"][0] - ts) < 0.7]
+                if fell:                      # a crash belongs where the thing landed, not up in the sky
+                    _, _, _, lx, ly, fdir = fell[-1]
+                    px = clamp(960 + (lx - cam.cx) * cam.z + 230 * fdir, 330, 1590)
+                    py = clamp(540 + (ly - cam.cy) * cam.z - 210, 230, 760)
                 if counter_up:                # keep clear of the fruit counter at the top centre
                     if 420 < px < 1500:
                         px = 360 if px < 960 else 1560
