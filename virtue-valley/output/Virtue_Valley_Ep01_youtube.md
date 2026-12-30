@@ -18,20 +18,20 @@ In this 11-minute animated story, children (and grown-ups!) learn HONESTY with t
 CHAPTERS
 0:00 A Big Problem!
 0:51 The Virtue Tree
-1:26 Chapter 1: The Crack in the Pot
+1:27 Chapter 1: The Crack in the Pot
 2:32 What Would You Do?
 3:08 Chapter 2: Who Cracked the Pot?
-4:17 Chapter 3: The Heavy Stone
-5:09 Chapter 4: Grandpa Bo's Stone
-6:35 What Will Happen Next?
-6:54 Chapter 5: The Bravest Words
-8:17 Say It Together
-8:35 The Virtue Fruit
-9:10 Quiz Time!
-10:25 Your Mission
-10:36 Grown-Ups' Corner
-10:56 Next Time
-11:28 Goodbye!
+4:19 Chapter 3: The Heavy Stone
+5:11 Chapter 4: Grandpa Bo's Stone
+6:36 What Will Happen Next?
+6:55 Chapter 5: The Bravest Words
+8:18 Say It Together
+8:36 The Virtue Fruit
+9:13 Quiz Time!
+10:29 Your Mission
+10:40 Grown-Ups' Corner
+11:00 Next Time
+11:32 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Children hide mistakes mostly out of fear. A calm first reaction makes the truth safe to tell.

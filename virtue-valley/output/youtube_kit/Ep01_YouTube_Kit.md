@@ -23,7 +23,7 @@ Everything needed to publish Episode 1 and its five Shorts. Paths are relative t
 | English subtitles | `output/Virtue_Valley_Ep01_The_Cracked_Honey_Pot.en.srt` | Taken from the script, so the wording is exact. Same timing as the subtitles burned into the picture |
 | Thumbnail options A–E | `output/thumbnail_options/ep01/Ep01_thumb_*.jpg` | 1280×720 JPG, about 200 KB each (YouTube allows up to 2 MB). Lossless `.png` copies sit next to them |
 | Thumbnail comparison sheet | `output/thumbnail_options/ep01/Ep01_thumbnail_options_compare.jpg` | All five at desktop, phone-feed and "up next" sizes, on light and dark themes |
-| Shorts 1–5 | `output/shorts/Virtue_Valley_Ep01_Short_S*.mp4` | 1080×1920 (9:16), 24 fps, −14 LUFS, 31–62 s each |
+| Shorts 1–5 | `output/shorts/Virtue_Valley_Ep01_Short_S*.mp4` | 1080×1920 (9:16), 24 fps, H.264/AAC, −14 LUFS with a −1.5 dBTP ceiling, 31–61 s each |
 | Metadata source | `output/Virtue_Valley_Ep01_youtube.md` | Generated from the script; this kit builds on it |
 
 ---
@@ -161,8 +161,8 @@ Each ends on a card showing the episode thumbnail, "The Cracked Honey Pot", and 
 | # | File | Length | Angle | What happens |
 |---|---|---|---|---|
 | S1 | `…Short_S1_uh_oh_gigi.mp4` | 0:42 | **Hook / cliffhanger** | The whole cold open: Gigi sneaks in, climbs, *CRASH!*, "Mama Clover is coming!". Then "Will Gigi tell the truth? Or will she hide it?" and the end card "WILL SHE TELL?" |
-| S2 | `…Short_S2_official_trailer.mp4` | 1:02 | **Official trailer** | Trailer rhythm: narrator cards ("In Virtue Valley…", "One crack. One secret.", "And a stone that grows…") between the best moments. Ends on "I need to tell you something" without giving away the ending |
-| S3 | `…Short_S3_grandpa_bos_silly_secret.mp4` | 0:45 | **Comedy and heart** | Bo's spectacles gag, then his "squirrel with buffalo teeth" confession and how his own stone disappeared |
+| S2 | `…Short_S2_official_trailer.mp4` | 1:01 | **Official trailer** | Trailer rhythm: narrator cards ("In Virtue Valley…", "One crack. One secret.", "And a stone that grows…") between the best moments. Ends on "I need to tell you something" without giving away the ending |
+| S3 | `…Short_S3_grandpa_bos_silly_secret.mp4` | 0:44 | **Comedy and heart** | Bo's spectacles gag, then his "squirrel with buffalo teeth" confession and how his own stone disappeared |
 | S4 | `…Short_S4_try_the_brave_breath.mp4` | 0:31 | **Interactive calm-down** | Bo invites the viewer to breathe along; a growing and shrinking circle guides "BREATHE IN… BREATHE OUT…". Useful on its own for families and teachers |
 | S5 | `…Short_S5_what_would_you_do.mp4` | 0:47 | **Choice poll** | Gigi hides the crack, the grey stone appears, then a vertical A/B/C card with a countdown: "Say it out loud!" |
 
