@@ -293,7 +293,7 @@ Take names for the engineer: `S01E01_<CHARACTER>_<line number>_take<k>.wav` (48 
 > No time passes at home while you're on the Map. But this can't wait.
 <sub>Scene 3. INT. UNDER THE BLEACHERS - CONTINUOUS · cue: ETERNITY: Selah, we've got ten minutes. Can it wait?</sub>
 
-**29.**  _(she looks up, as if through the ceiling, the roof and the rain)_  
+**29.**  _(looking up, as if through the ceiling, the roof and the rain)_  
 > You're worried about the water above. Come and see who put it there.
 <sub>Scene 3. INT. UNDER THE BLEACHERS - CONTINUOUS · cue: SELAH: No time passes at home while you're on the Map. But this can't wait.</sub>
 

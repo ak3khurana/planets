@@ -27,7 +27,7 @@ line,take_name,character,direction,line_text,scene,cue_line
 26,S01E01_GRACE_0026,GRACE,(whisper),The Map!,2. INT. SCHOOL GYM - CONTINUOUS,ETERNITY: It took me three weeks...
 27,S01E01_ETERNITY_0027,ETERNITY,,"Selah, we've got ten minutes. Can it wait?",3. INT. UNDER THE BLEACHERS - CONTINUOUS,GRACE: The Map!
 28,S01E01_SELAH_0028,SELAH,,No time passes at home while you're on the Map. But this can't wait.,3. INT. UNDER THE BLEACHERS - CONTINUOUS,"ETERNITY: Selah, we've got ten minutes. Can it wait?"
-29,S01E01_SELAH_0029,SELAH,"(she looks up, as if through the ceiling, the roof and the rain)",You're worried about the water above. Come and see who put it there.,3. INT. UNDER THE BLEACHERS - CONTINUOUS,SELAH: No time passes at home while you're on the Map. But this can't wait.
+29,S01E01_SELAH_0029,SELAH,"(looking up, as if through the ceiling, the roof and the rain)",You're worried about the water above. Come and see who put it there.,3. INT. UNDER THE BLEACHERS - CONTINUOUS,SELAH: No time passes at home while you're on the Map. But this can't wait.
 30,S01E01_GRACE_0030,GRACE,(reaching up; her hand vanishes into the mist),It's like being inside a cloud.,5. EXT. THE WATERS - THE SECOND DAY,SELAH: You're worried about the water above. Come and see who put it there.
 31,S01E01_BLESSING_0031,BLESSING,(whisper),It's Day Two.,5. EXT. THE WATERS - THE SECOND DAY,GRACE: It's like being inside a cloud.
 32,S01E01_NARRATOR_0032,NARRATOR,"(reverent, unhurried)","And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters.",5. EXT. THE WATERS - THE SECOND DAY,BLESSING: It's Day Two.
