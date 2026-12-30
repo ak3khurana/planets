@@ -25,7 +25,7 @@ async function loadFontsInline() {
 async function rasterize(name) {
   const d = PLATE_DEFS[name], b = d.box, k = d.k;
   _uid = 0;
-  const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(b.w * k)}" height="${Math.round(b.h * k)}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}"><style>${FONTCSS} *{stroke-linejoin:round;stroke-linecap:round}</style><defs>${CH.defs()}${FX.defs()}</defs>${d.draw()}</svg>`;
+  const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(b.w * k)}" height="${Math.round(b.h * k)}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}"><style>${FONTCSS} *{stroke-linejoin:round;stroke-linecap:round}</style><defs>${CH.defs()}${CH.defs2 ? CH.defs2() : ""}${FX.defs()}${typeof PROP !== "undefined" ? PROP.defs() : ""}</defs>${d.draw()}</svg>`;
   const url = URL.createObjectURL(new Blob([doc], { type: 'image/svg+xml' }));
   const img = new Image(); img.src = url; await img.decode();
   const c = document.createElement('canvas'); c.width = Math.round(b.w * k); c.height = Math.round(b.h * k);
@@ -48,7 +48,7 @@ async function boot(tlUrl, only) {
   await preloadFonts();
   await loadFontsInline();
   if (tlUrl) TL = await (await fetch(tlUrl)).json();
-  document.getElementById('defs').innerHTML = CH.defs() + FX.defs();
+  document.getElementById('defs').innerHTML = CH.defs() + (CH.defs2 ? CH.defs2() : "") + FX.defs() + (typeof PROP !== "undefined" ? PROP.defs() : "");
   const names = only ? only.filter(n => PLATE_DEFS[n]) : Object.keys(PLATE_DEFS);
   for (const n of names) await rasterize(n);
   // warm the compositor with every plate once so first use doesn't hitch

@@ -27,7 +27,22 @@ def load_beats(ep):
     return m
 
 
+def episode_module(ep, name):
+    """An episode's optional module <ep>/<name>.py (score.py, songdefs.py), or None."""
+    path = os.path.join(ROOT, ep, name + ".py")
+    if not os.path.exists(path):
+        return None
+    spec = importlib.util.spec_from_file_location(f"{ep}_{name}", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 BEAT_RE = re.compile(r"\{beat(?::([\d.]+))?\}")
+# In-line voice changes: {r:+12 p:-6 v:-4} shifts rate (%), pitch (Hz) and level (dB) for the text that
+# follows, relative to the line's own settings; {=} goes back. Each change starts a new synthesis chunk,
+# so put them at phrase boundaries (after a comma, a dash or a {beat}).
+TOKEN_RE = re.compile(r"\{beat(?::([\d.]+))?\}|\{((?:[rpv]:[+-]?[\d.]+\s*)+)\}|\{=\}")
 
 
 def clean(seg):
@@ -43,17 +58,27 @@ def clean(seg):
 
 
 def segments(text):
-    """Split 'a {beat:0.4} b' into [('say','a'),('sil',0.4),('say','b')]."""
-    out, pos = [], 0
-    for m in BEAT_RE.finditer(text):
-        chunk = text[pos:m.start()].strip()
+    """Split 'a {beat:0.4} b {p:+8} c' into [('say','a',0,0,0),('sil',0.4),('say','b',0,0,0),('say','c',0,8,0)]."""
+    out, pos, cur = [], 0, (0, 0, 0)
+
+    def say(chunk):
+        chunk = chunk.strip()
         if chunk:
-            out.append(("say", clean(chunk)))
-        out.append(("sil", float(m.group(1) or 0.6)))
+            out.append(("say", clean(chunk)) + cur)
+
+    for m in TOKEN_RE.finditer(text):
+        say(text[pos:m.start()])
+        if m.group(0).startswith("{beat"):
+            out.append(("sil", float(m.group(1) or 0.6)))
+        elif m.group(2):
+            d = dict(r=0, p=0, v=0)
+            for k, val in re.findall(r"([rpv]):([+-]?[\d.]+)", m.group(2)):
+                d[k] = int(val) if k != "v" else float(val)  # rate/pitch are whole numbers (they key the cache)
+            cur = (d["r"], d["p"], d["v"])
+        else:
+            cur = (0, 0, 0)
         pos = m.end()
-    chunk = text[pos:].strip()
-    if chunk:
-        out.append(("say", clean(chunk)))
+    say(text[pos:])
     return out
 
 
@@ -118,11 +143,13 @@ async def render_line(beat, who, cast, cache_dir, sem):
     rate = br + beat.get("r", 0)
     pitch = bp + beat.get("p", 0)
     parts = []
-    for kind, val in segments(beat.get("say", beat["text"])):
-        if kind == "say":
-            parts.append(await synth(val, voice, rate, pitch, cache_dir, sem))
+    for seg in segments(beat.get("say", beat["text"])):
+        if seg[0] == "say":
+            _, val, dr, dp, dv = seg
+            x = await synth(val, voice, rate + dr, pitch + dp, cache_dir, sem)
+            parts.append(x * np.float32(10 ** (dv / 20)) if dv else x)
         else:
-            parts.append(np.zeros(int(val * SR), dtype=np.float32))
+            parts.append(np.zeros(int(seg[1] * SR), dtype=np.float32))
     return np.concatenate(parts) if parts else np.zeros(1, dtype=np.float32)
 
 

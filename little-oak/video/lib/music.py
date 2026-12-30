@@ -646,7 +646,10 @@ def main():
     out = os.path.join(root, 'music'); os.makedirs(out, exist_ok=True)
     only = set(sys.argv[2:])
     cues = []
-    for name, fn, a, b, g, fi, fo, duck in plan(tl):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from tts import episode_module
+    score = episode_module(ep, 'score')            # EP002 on: the episode's own cues and placement
+    for name, fn, a, b, g, fi, fo, duck in (score.plan(tl) if score else plan(tl)):
         wav = os.path.join(out, name + '.wav')
         if not only or name in only:
             render(fn(b - a), os.path.join(out, name + '.mid'), wav)

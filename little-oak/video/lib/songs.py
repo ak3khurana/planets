@@ -1,4 +1,5 @@
-"""Sung parts for EP001: the title chant, the memory-verse song and Sammy's few notes.
+"""Sung parts of an episode: for EP001 the title chant, the memory-verse song and Sammy's few notes;
+an episode with its own <ep>/songdefs.py (EP002 on) lists its pieces there (PIECES, plus SYL_CONT/SYLS/SAY).
 
 A small speech-to-singing synthesizer. Each sung line is spoken in one go by the character's own neural
 TTS voice (edge-tts, with word timings); the syllables of longer words are given to it as words of their
@@ -21,7 +22,7 @@ the ones that make a speaking voice sound sung
                                   build/ep001/lyrics.json (captions), build/ep001/sung.json (mouth envelopes),
                                   build/ep001/sungwords.json (when each sung word starts, for the karaoke line)
 """
-import asyncio, hashlib, io, json, os, re, sys
+import asyncio, hashlib, importlib.util, io, json, os, re, sys
 import numpy as np
 import pyworld as pw
 import soundfile as sf
@@ -45,6 +46,7 @@ PAN = {'SAMMY': 0.0, 'HAZEL': -.35, 'BENNY': .35, 'GRANDPA': -.12}
 LAG = {'SAMMY': 0.0, 'HAZEL': .006, 'BENNY': -.004, 'GRANDPA': .008}   # a tight ensemble keeps the words crisp
 GROUPS = {'ALL': ['SAMMY', 'HAZEL', 'BENNY', 'GRANDPA'], 'KIDS': ['SAMMY', 'HAZEL', 'BENNY'], 'SAMMY': ['SAMMY']}
 MALE = {'BENNY', 'GRANDPA'}
+DOUBLE = {}   # piece -> double-track every line (episodes with their own songdefs.py say so per piece)
 
 
 # ───────── words and syllables ─────────
@@ -206,13 +208,19 @@ def split_syllables(f0, sp, n):
     return out
 
 
-def steady(cep):
-    """The steadiest stretch of a vowel (least spectral change): (start, end) frames within it."""
+# Syllables whose vowel runs into a liquid ("sil-", "-tle"): the l is as steady as a vowel, so the hold is looked
+# for in the front part only (else "silver" is held on its l and turns into "so-far"). Episodes opt in via songdefs.
+FRONT = set()
+
+
+def steady(cep, front=1.0):
+    """The steadiest stretch of a vowel (least spectral change): (start, end) frames within it.
+    front < 1 looks for it only in that leading fraction of the vowel."""
     L = len(cep)
     if L < 8: return 0, L
     flux = np.r_[0, np.linalg.norm(np.diff(cep, axis=0), axis=1)]
-    W = max(4, int(L * .35)); c = np.convolve(flux, np.ones(W), 'valid')
-    lo = int(L * .15); hi = max(lo + 1, min(len(c), L - W - int(L * .1) + 1))
+    W = max(4, int(L * .35 * front)); c = np.convolve(flux, np.ones(W), 'valid')
+    lo = int(L * .15); hi = max(lo + 1, min(len(c), L - W - int(L * .1) + 1, int(L * front) - W + 1))
     s0 = lo + int(np.argmin(c[lo:hi])) if hi > lo else int(np.argmin(c))
     return s0, s0 + W
 
@@ -325,7 +333,7 @@ def perform(src, bounds, notes, bpm, shift, take):
         if Lo <= Ls:
             m = np.linspace(a, b - 1, Lo)
         else:                                                  # hold the steadiest part of the vowel, the glides into
-            w0, w1 = steady(lsp_c[a:b])                        # and out of it (l-, -r, -y) keep their natural speed
+            w0, w1 = steady(lsp_c[a:b], .55 if norm(notes[i][2]) in FRONT else 1.0)   # and out of it (l-, -r, -y) keep their natural speed
             hold = Lo - (Ls - (w1 - w0))
             m = np.concatenate([a + np.arange(w0), np.linspace(a + w0, a + w1 - 1, hold), a + np.arange(w1, Ls)])
         src_idx[vow:vow + Lo] = m[:max(0, min(Lo, F - vow))]; kind[vow:vow + Lo] = 2
@@ -416,7 +424,9 @@ def build_piece(name, lines, bpm, sources, length):
             mel = notes if not (harm and who == 'HAZEL') else [(h, d, s) for h, (_, d, s) in zip(harm, notes)]
             src = sources[(who, tts_text(notes))]
             y, env = render_voice(who, mel, bpm, shift[who], src, 0)
-            if role != 'SAMMY' or name != 'pipsong':          # double-track: a second, slightly different take
+            dbl = DOUBLE.get(name, role != 'SAMMY' or name != 'pipsong')
+            if dbl == 'group': dbl = role != 'SAMMY'                   # a solo line stays a single voice
+            if dbl:                                                    # double-track: a second, slightly different take
                 y2, _ = render_voice(who, mel, bpm, shift[who] + .06, src, 1)
                 d = int(.014 * SR); y2 = np.pad(y2, (d, 0))[:len(y)]; y2 = np.pad(y2, (0, len(y) - len(y2)))
             else:
@@ -441,12 +451,27 @@ def build_piece(name, lines, bpm, sources, length):
     return out, mouths
 
 
+def episode_songdefs(ep):
+    p = os.path.join(tts.ROOT, ep, 'songdefs.py')
+    if not os.path.exists(p): return None
+    spec = importlib.util.spec_from_file_location(f'{ep}_songdefs', p)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
 async def main(ep):
     m = tts.load_beats(ep)
     tts.CAST_ROWS = m.CAST
     tts.CACHE = os.path.join(tts.ROOT, 'build', 'tts_cache'); os.makedirs(tts.CACHE, exist_ok=True)
     sem = asyncio.Semaphore(int(os.environ.get('TTS_CONC', '2')))
     pieces = [('title', 't00', TITLE, TITLE_BPM, 11.0), ('song', 'm00', SONG, SONG_BPM, 27.0), ('pipsong', 'b29', PIPSONG, PIP_BPM, 6.4)]
+    sd = episode_songdefs(ep)          # an episode with its own <ep>/songdefs.py lists its pieces there
+    if sd:
+        SYL_CONT.update(getattr(sd, 'SYL_CONT', set())); SYLS.update(getattr(sd, 'SYLS', {})); SAY.update(getattr(sd, 'SAY', {}))
+        FRONT.update(getattr(sd, 'FRONT', set()))
+        pieces = []
+        for name, beat, lines, bpm, length, parts, dbl in sd.PIECES:
+            pieces.append((name, beat, lines, bpm, length)); PARTS[name] = parts; DOUBLE[name] = dbl
     only = set(a for a in sys.argv[2:] if not a.startswith('--'))
     jobs = {}
     for name, _, lines, _, _ in pieces:

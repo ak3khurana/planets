@@ -60,7 +60,8 @@ def build(ep, extra_caps=None):
                                   end=round(start + off + v["dur"], 3), env=v["env"], fx=b.get("fx"), v=b.get("v", 0)))
             beats[b["id"]] = dict(kind="line", who=b["who"], text=caption_text(b["text"]), start=round(start, 3), end=round(end, 3))
             # captions
-            label = {"GLITZ+GLAM": "GLITZ & GLAM", "OWL": "PROFESSOR HOOT", "TURNIP": "MRS. TURNIP", "GRANDPA": "GRANDPA MOSS"}.get(b["who"], b["who"])
+            label = {"GLITZ+GLAM": "GLITZ & GLAM", "OWL": "PROFESSOR HOOT", "TURNIP": "MRS. TURNIP", "GRANDPA": "GRANDPA MOSS",
+                     **getattr(m, "LABELS", {})}.get(b["who"], b["who"])
             parts = chunks(caption_text(b["text"]))
             total_chars = sum(len(p) for p in parts)
             ct = start

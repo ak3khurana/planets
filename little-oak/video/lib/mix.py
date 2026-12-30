@@ -2,7 +2,7 @@
 
 Buses
   dialogue  every spoken clip, loudness-matched per line, with its fx (distant, whisper, thought,
-            offscreen, phone_bright) and a touch of shared room reverb
+            offscreen, muffled, phone_bright) and a touch of shared room reverb
   songs     the three sung pieces (title chant, memory-verse song, Sammy's reprise) on a plate reverb
   sfx       the synthesized effects at per-effect levels
   music     the score cues, loudness-matched per cue, faded, and ducked under the dialogue
@@ -111,6 +111,9 @@ def voice_fx(x, fx):
         return wet(y, HALL, .42), -1
     if fx == 'offscreen':
         return wet(filt(x, 'low', 6000), ROOM, .18), -3
+    if fx == 'muffled':          # talking face-down into a sack of flour
+        y = filt(filt(x, 'low', 1100, 4), 'high', 140)
+        return wet(y, ROOM, .05), 1.5
     if fx == 'phone_bright':
         y = filt(filt(x, 'high', 420, 4), 'low', 5200, 4)
         y = np.tanh(y * 2.2) / 2.2 * 1.25 + filt(y, 'band', [2500, 4200]) * .5
@@ -137,6 +140,14 @@ SONG_WET = dict(title=.16, song=.22, pipsong=.20)        # the verse song gets a
 
 
 def main(ep):
+    global SONG_AT, SONG_WET, SONG_LUFS
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from tts import episode_module
+    score = episode_module(ep, 'score')            # EP002 on: per-episode cue levels and sung pieces
+    if score:
+        CUE_LUFS.update(getattr(score, 'CUE_LUFS', {})); SFX_DB.update(getattr(score, 'SFX_DB', {}))
+        SONG_AT = getattr(score, 'SONG_AT', SONG_AT); SONG_WET = getattr(score, 'SONG_WET', SONG_WET)
+        SONG_LUFS = getattr(score, 'SONG_LUFS', SONG_LUFS)
     bd = os.path.join(ROOT, 'build', ep)
     tl = json.load(open(os.path.join(bd, 'timeline.json')))
     cues = json.load(open(os.path.join(bd, 'cues.json')))

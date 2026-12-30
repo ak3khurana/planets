@@ -9,7 +9,7 @@ ep = sys.argv[1] if len(sys.argv) > 1 else "ep001"
 m = load_beats(ep)
 idx = json.load(open(os.path.join(ROOT, "build", ep, "vo", "index.json")))
 model = WhisperModel("base.en", device="cpu", compute_type="int8")
-norm = lambda s: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\{beat[^}]*\}", " ", s.lower()).replace("-", " ")).split()
+norm = lambda s: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\{[^}]*\}", " ", s.lower()).replace("-", " ")).split()
 rows = []
 words = {}
 for b in m.BEATS:

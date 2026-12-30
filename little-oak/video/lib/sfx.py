@@ -179,6 +179,63 @@ S['clack'] = lambda: M(wood(750, .1), click(.01, 2000) * .4)
 S['scratch'] = lambda: (lambda d: bp(noise(d), 600, 4000) * np.abs(np.sin(2 * np.pi * np.cumsum(4 + 22 * np.sin(2 * np.pi * 3.5 * T(d))) / SR)) * dec(d, 2.5))(.5)
 
 
+# ───────── Episode 2 ─────────
+S['bonk'] = lambda: M(thump(240, .25, 1.2), bell(880, .5, 9, ((1, 1), (2.7, .4))) * .5, chirp(1200, 500, .2) * dec(.2, 12) * .2)
+S['door_bang'] = lambda: (lambda b: place(place(place(b, thump(70, .5, 1.0), 0), wood(320, .25) * .8, 0), M(wood(900, .08), click(.015, 3000)) * .5, .05))(buf(.8))
+S['zip'] = lambda: whoosh(.28, 700, 5200, .35) + chirp(800, 2600, .28) * dec(.28, 6) * .2
+def gnaw_fx():
+    d = 1.6; b = buf(d)
+    for i in range(18):
+        place(b, M(bp(noise(.06), 1800, 5500) * dec(.06, 50), wood(rng.uniform(500, 700), .05) * .5), i * .085 + rng.uniform(0, .012), rng.uniform(.5, .9))
+    return b
+S['gnaw'] = gnaw_fx
+S['march'] = lambda: (lambda b: [place(b, M(wood(rng.uniform(1700, 2300), .03) * .5, click(.01, 3500) * .4), i * .16 + rng.uniform(0, .01), .4 + .3 * (i % 2)) for i in range(14)] and b)(buf(2.4))
+S['whistle'] = lambda: (lambda d: np.sin(2 * np.pi * np.cumsum(2600 + 120 * np.sin(2 * np.pi * 30 * T(d))) / SR) * np.minimum(1, T(d) * 40) * np.minimum(1, (d - T(d)) * 20) * .5 + bp(noise(d), 2000, 4000) * .06)(.45)
+S['stagger'] = lambda: (lambda b: [place(b, thump(rng.uniform(80, 110), .18, .6) * .8, a) for a in (0, .42, .7, 1.2)] and place(b, S['sigh'](), .3, .5))(buf(1.6))
+S['flour_poof'] = lambda: M(lp(noise(.7), 2200) * dec(.7, 5) * np.minimum(1, T(.7) * 60), thump(90, .3, .6) * .7, hp(noise(.7), 4000) * dec(.7, 7) * .2)
+S['stopwatch'] = lambda: (lambda b: [place(b, M(click(.008, 3800), wood(2600, .03) * .4), a, .8) for a in (0, .09)] and b)(buf(.3))
+S['basket_drop'] = lambda: (lambda b: place(place(b, M(wood(260, .2), thump(130, .25, .6) * .5), 0), sum(place(buf(.9), wood(rng.uniform(1500, 3200), .04), rng.uniform(.05, .7), rng.uniform(.2, .6)) for _ in range(16)), .05))(buf(1.0))
+S['deflate'] = lambda: (lambda d: (signal.sawtooth(2 * np.pi * np.cumsum(420 * np.exp(-T(d) * 1.1) * (1 + .04 * np.sin(2 * np.pi * 23 * T(d)))) / SR) * .35 + bp(noise(d), 900, 3000) * .25) * np.minimum(1, T(d) * 30) * np.minimum(1, (d - T(d)) * 3))(1.9)
+S['clink'] = lambda: coin_clink()
+S['squish'] = lambda: M(lp(noise(.3), 900) * dec(.3, 12), chirp(500, 160, .25) * dec(.25, 10) * .4, bp(noise(.3), 1500, 3000) * dec(.3, 20) * .3)
+S['strain'] = lambda: (lambda d: lp(signal.sawtooth(2 * np.pi * np.cumsum(140 + 30 * T(d) + 8 * np.sin(2 * np.pi * 9 * T(d))) / SR), 900) * np.minimum(1, T(d) * 4) * np.minimum(1, (d - T(d)) * 6) * .5)(1.1)
+S['wind'] = lambda: (lambda d: bp(noise(d), 300, 1600) * (0.5 + .5 * np.sin(2 * np.pi * .35 * T(d)) ** 2) * np.minimum(1, T(d) / .8) * np.minimum(1, (d - T(d)) / .8))(3.2)
+S['grain_pour'] = lambda: (lambda d: (bp(noise(d), 2500, 8000) * .5 + bp(noise(d), 600, 1800) * .3) * (0.7 + .3 * np.abs(np.sin(2 * np.pi * 11 * T(d)))) * np.minimum(1, T(d) / .3) * np.minimum(1, (d - T(d)) / .6))(2.6)
+S['hammer'] = lambda: M(bell(1660, .8, 6, ((1, 1), (2.43, .6), (3.95, .35), (5.7, .2))), thump(160, .15, .4) * .6, click(.01, 4000) * .6)
+def press_fx():
+    b = buf(2.1)
+    for a in (0, .5, 1.0, 1.5):
+        place(b, M(wood(300, .12), thump(95, .2, .5) * .6, click(.02, 1800) * .5), a, .8)   # ka-
+        place(b, M(wood(1400, .05), click(.01, 3000)) * .4, a + .22)                         # -chunk
+    return b
+S['press'] = press_fx
+S['rattle'] = lambda: (lambda b: [place(b, M(wood(rng.uniform(250, 600), .05), click(.01, rng.uniform(1500, 3500)) * .5), i * .045 + rng.uniform(0, .01), rng.uniform(.4, 1)) for i in range(26)] and b)(buf(1.4))
+S['clank'] = lambda: M(bell(420, .9, 5, ((1, 1), (2.31, .7), (3.73, .5), (5.2, .3))), thump(80, .3, .6) * .7, hp(noise(.2), 2000) * dec(.2, 25) * .4)
+S['burst'] = lambda: (lambda b: place(place(place(b, M(thump(60, .6, 1.2), lp(noise(.6), 2500) * dec(.6, 6)), 0), S['boing']() * .6, .05), whoosh(1.2, 300, 4000, .6) * .7, .1))(buf(1.6))
+S['paper_storm'] = lambda: (lambda b: [place(b, M(whoosh(.18, 1200, 4500, .3) * .6, bp(noise(.08), 3000, 7000) * dec(.08, 40) * .5), rng.uniform(0, 2.4), rng.uniform(.2, .7)) for _ in range(34)] and b)(buf(2.8))
+def honk_fx():
+    d = .55; t = T(d)
+    f = 440 * (1 + .25 * np.sin(np.pi * np.minimum(1, t / .18)) ) * (1 - .18 * (t > .22))
+    x = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR)
+    x = bp(x, 500, 2600, 2) + .6 * bp(x, 1100, 1500, 2)
+    e = np.minimum(1, t * 60) * np.minimum(1, (d - t) * 18) * (1 - .35 * ((t > .2) & (t < .25)))
+    return np.tanh(x * e * 2.2)
+S['honk'] = honk_fx
+S['buzz'] = lambda: (lambda d: lp(signal.sawtooth(2 * np.pi * np.cumsum(210 + 25 * np.sin(2 * np.pi * 3 * T(d))) / SR), 1500) * (0.6 + .4 * np.sin(2 * np.pi * 37 * T(d))) * np.minimum(1, T(d) * 5) * np.minimum(1, (d - T(d)) * 4) * .5)(1.6)
+S['plop'] = lambda: M(lp(noise(.2), 600) * dec(.2, 18), thump(150, .15, .5) * .6)
+S['stamp'] = lambda: M(thump(110, .3, 1.0), wood(380, .18) * .8, lp(noise(.12), 1500) * dec(.12, 30) * .5)
+def crickets_fx():
+    d = 6.0; b = buf(d)
+    for k in range(2):
+        f = 4300 + k * 450; per = .9 + k * .23
+        a = .1 + k * .37
+        while a < d - .4:
+            for j in range(3): place(b, np.sin(2 * np.pi * f * T(.04)) * np.sin(np.pi * T(.04) / .04), a + j * .055, .35 - k * .1)
+            a += per + rng.uniform(-.05, .05)
+    return b + bp(noise(d), 200, 800) * .02
+S['crickets'] = crickets_fx
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     names = sys.argv[1:] or list(S)

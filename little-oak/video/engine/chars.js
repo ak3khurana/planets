@@ -129,6 +129,8 @@ CH.sammy = function (o) {
   const breathe = Math.sin(t * 2.6) * 1.5;
   let s = '';
   if (pose === 'ball') return place(o, pipBall(o));
+  if (pose === 'deflate') return place(o, pipDeflate(o));
+  const sing = pose === 'sing', present = pose === 'present';
   const wind = o.wind !== undefined ? o.wind : (fly ? .85 : .08);
   const bob = fly ? Math.sin(t * 9) * 4 : breathe;
   // tail
@@ -136,10 +138,10 @@ CH.sammy = function (o) {
   s += `<g transform="translate(-40 ${f1(-50 + bob * .5)}) rotate(${f2(tailA)})">` +
     [-26, -10, 6].map(a => `<path transform="rotate(${a})" d="M0 -6 L-48 -12 Q-56 -4 -48 4 L0 6Z" fill="#6c4224" stroke="${OUT}" stroke-width="3"/>`).join('') + `</g>`;
   // legs
-  if (!fly) {
+  if (!fly) { if (!o._noLegs) {
     s += `<path d="M-10 -16 L-12 0 M10 -16 L12 0" stroke="#c7823a" stroke-width="4.5"/>`;
     s += `<path d="M-22 1 L-12 0 L-4 2 M-12 0 L-14 4 M2 1 L12 0 L22 2 M12 0 L12 4" stroke="#c7823a" stroke-width="3.5" fill="none"/>`;
-  } else {
+  } } else {
     if (o.coin) s += coin(4, -4, 15, { glow: o.coinGlow || .6 });
     s += `<path d="M-6 -16 Q-14 -10 -20 -12 M8 -16 Q2 -8 -6 -10" stroke="#c7823a" stroke-width="4" fill="none"/>`;
     if (o.coin) s += `<path d="M-10 -10 q6 6 14 2 M2 -10 q6 6 14 0" stroke="#c7823a" stroke-width="4" fill="none"/>`;
@@ -147,13 +149,15 @@ CH.sammy = function (o) {
   // far wing
   const flap = fly ? Math.sin(t * (o.flapRate || 22)) : 0;
   const farA = fly ? -35 + flap * 45 : -8;
-  s += `<g transform="translate(8 ${f1(-74 + bob)}) rotate(${f2(farA + 180)}) scale(1 -1)">${pipWing(o, false)}</g>`;
+  const lift = present ? clamp(o.lift === undefined ? .3 : o.lift) : 0, item = present ? [80, -58 - lift * 34] : null;
+  if (present) { const k = Math.hypot(item[0] - 14 - 8, item[1] + 4 + 74) / 64; s += `<g transform="translate(8 ${f1(-74 + bob)}) rotate(${f2(Math.atan2(item[1] + 4 - (-74), item[0] - 14 - 8) * 180 / Math.PI + 163)}) scale(${f2(k)} ${f2(-k)})">${pipWing(o, false)}</g>`; }
+  else s += `<g transform="translate(8 ${f1(-74 + bob)}) rotate(${f2(farA + 180)}) scale(1 -1)">${pipWing(o, false)}</g>`;
   // scarf tails (behind body)
-  s += scarfTail(-14, -76 + bob, o.scarfLen || 46, 15, t * (fly ? 14 : 3), wind, Math.PI * .62);
+  s += o.scarfAskew ? scarfTail(-10, -84 + bob, (o.scarfLen || 46) * .8, 14, t * 3, wind, Math.PI * .4) : scarfTail(-14, -76 + bob, o.scarfLen || 46, 15, t * (fly ? 14 : 3), wind, Math.PI * .62);
   // body
   s += `<g transform="translate(0 ${f1(bob)})">`;
-  s += `<ellipse cx="0" cy="-58" rx="50" ry="46" fill="url(#gPip)" stroke="${OUT}" stroke-width="3.5"/>`;
-  s += `<ellipse cx="12" cy="-46" rx="31" ry="28" fill="#f3e2c2"/>`;
+  s += `<ellipse cx="0" cy="-58" rx="${present ? 54 : 50}" ry="${present ? 48 : 46}" fill="url(#gPip)" stroke="${OUT}" stroke-width="3.5"/>`;
+  s += `<ellipse cx="${present ? 16 : 12}" cy="-46" rx="${present ? 35 : 31}" ry="${present ? 31 : 28}" fill="#f3e2c2"/>`;
   s += `<path d="M-30 -40 q4 4 8 0 M-36 -56 q4 4 8 0 M-24 -70 q4 4 8 0" stroke="#7d4c2a" stroke-width="2.5" fill="none" opacity=".7"/>`;
   const heldWing = (th, dist) => {
     let w = `<g transform="translate(-2 -68) rotate(${f2(th - 170)}) scale(${f2(dist / 62)})">${pipWing(o, true)}</g>`;
@@ -166,7 +170,7 @@ CH.sammy = function (o) {
   };
   if (pose === 'raise') s += heldWing(lerp(150, -62, o.lift === undefined ? 1 : o.lift), 92);
   // head
-  const hx = 14, hy = -102 + (o.headDy || 0), tilt = o.tilt || 0;
+  const hx = 14, hy = -102 + (o.headDy || 0) + (sing ? -5 : 0), tilt = (o.tilt || 0) + (sing ? -12 : present ? -5 : 0);
   s += `<g transform="rotate(${f2(tilt)} 10 -80)">`;
   s += `<circle cx="${hx}" cy="${hy}" r="35" fill="url(#gPipHead)" stroke="${OUT}" stroke-width="3.5"/>`;
   s += `<ellipse cx="${hx + 14}" cy="${hy + 10}" rx="20" ry="15" fill="#f3e2c2"/>`;
@@ -174,33 +178,43 @@ CH.sammy = function (o) {
   s += `<path d="M${hx - 8} ${hy - 30} Q${hx + 6} ${hy - 33} ${hx + 18} ${hy - 26}" stroke="#9a948a" stroke-width="5" fill="none" opacity=".8"/>`;
   // eyes
   const look = o.look || [0, 0], blink = o.blink || 0;
-  const eo = { look, blink, skin: '#a87048', sparkle: o.sparkle, lid: o.lid || 0, glyph: o.glyph };
+  const eo = { look, blink, skin: '#a87048', sparkle: o.sparkle, lid: o.lid || (mood === 'sleepy' ? .55 : 0), glyph: o.glyph };
   if (mood === 'sleep' || mood === 'pray') { eo.closed = true; }
   if (mood === 'joy') eo.closed = 'happy';
+  if (sing && !o.eyesOpen) eo.closed = 'happy';
   const wide = (mood === 'excited' || mood === 'wonder') ? 1.15 : 1;
   s += eye(hx - 6, hy - 3, 8.5 * wide, 11 * wide, { ...eo, pr: 5.5 * wide });
   s += eye(hx + 16, hy - 2, 10 * wide, 12.5 * wide, { ...eo, pr: 6.5 * wide });
   // brows
-  const bA = { happy: [0, 0], excited: [-8, -6], worried: [18, -16], determined: [-18, 16], sad: [20, -18], wonder: [-6, -8], sleep: [0, 0], pray: [8, -6], joy: [-4, -4], think: [10, -2] }[mood] || [0, 0];
+  const bA = { happy: [0, 0], excited: [-8, -6], worried: [18, -16], determined: [-18, 16], sad: [20, -18], wonder: [-6, -8], sleep: [0, 0], pray: [8, -6], joy: [-4, -4], think: [10, -2], sleepy: [-6, 6] }[mood] || [0, 0];
   const bl = mood === 'excited' || mood === 'wonder' ? -4 : 0;
   s += brow(hx - 6, hy - 19 + bl, 13, bA[0], 3.5) + brow(hx + 17, hy - 20 + bl, 15, -bA[1] * -1, 3.5);
   // blush
   s += `<ellipse cx="${hx + 25}" cy="${hy + 12}" rx="7" ry="4" fill="#f07c7c" opacity="${f2(.45 + (o.blush || 0) * .5)}"/>`;
   // beak
+  if (sing) s += pipSingBeak(hx, hy, clamp(talk), t, o.notes);
+  else {
   const open = clamp(talk) * 24 + (o.gasp ? 18 : 0);
   s += `<g transform="translate(${hx + 30} ${hy + 5})">`;
   s += `<path d="M-2 1 L18 2 L-2 8Z" fill="#8a2f22"/>`;
   s += `<g transform="rotate(${f2(open)} -2 2)"><path d="M-3 2 Q10 2 18 3 Q10 9 -3 9 Z" fill="#e48b25" stroke="${OUT}" stroke-width="2.5"/></g>`;
   s += `<path d="M-4 -8 Q12 -6 22 1 Q10 4 -4 3 Z" fill="#f2a83a" stroke="${OUT}" stroke-width="2.5"/>`;
   s += `</g>`;
+  }
   if (mood === 'sleep') s += `<path d="M${hx + 30} ${hy + 4} q3 -2 6 0" stroke="${OUT}" stroke-width="2" fill="none"/>`;
   s += `</g>`; // head tilt
   // scarf band
+  if (o.scarfAskew) s += `<g transform="rotate(-15 14 -76) translate(-3 -2)">`;
   s += `<path d="M-18 -82 Q12 -70 44 -82 L46 -68 Q12 -56 -18 -68 Z" fill="url(#gScarf)" stroke="${OUT}" stroke-width="3"/>`;
   s += [-8, 2, 12, 22, 32].map(x => `<path d="M${x} ${-76 + Math.abs(x - 12) * .1} v9" stroke="#a5281f" stroke-width="2.5"/>`).join('');
+  if (o.scarfAskew) s += `<path d="M40 -76 q10 -2 14 6 q-8 4 -14 -2Z" fill="url(#gScarf)" stroke="${OUT}" stroke-width="2.5"/></g>`;
   // near wing
-  let nearA = fly ? -35 + flap * 50 : (o.wingA !== undefined ? o.wingA : Math.sin(t * 2.2) * 2);
+  let nearA = fly ? -35 + flap * 50 : (o.wingA !== undefined ? o.wingA : sing ? -24 + Math.sin(t * 2.4) * 5 : Math.sin(t * 2.2) * 2);
   if (pose === 'raise') {
+  } else if (present) {
+    const dx = item[0] - 6 - (-2), dy = item[1] + 14 - (-68), k = Math.hypot(dx, dy) / 64;
+    s += `<g transform="translate(-2 -68) rotate(${f2(Math.atan2(dy, dx) * 180 / Math.PI + 163)}) scale(${f2(k)} ${f2(-k)})">${pipWing(o, true)}</g>`;
+    if (o.item) s += `<g transform="translate(${f1(item[0])} ${f1(item[1])})">${o.item}</g>`;
   } else if (pose === 'hold' || pose === 'offer') {
     const lift = o.lift === undefined ? 1 : o.lift;
     s += heldWing(pose === 'offer' ? 4 : lerp(150, 8, lift), 74);
@@ -217,6 +231,32 @@ CH.sammy = function (o) {
   }
   return place(o, s);
 };
+// Ep2: Sammy slowly slumps flat like a sad balloon (o.deflate 0..1)
+function pipDeflate(o) {
+  const t = o.t || 0, d = clamp(o.deflate === undefined ? 1 : o.deflate), e = Ease.io(d);
+  const wob = Math.sin(t * 9) * d * (1 - d) * .16;
+  const sx = lerp(1, 1.34, e) - wob, sy = lerp(1, .44, e) + wob;
+  const inner = CH.sammy({ ...o, x: 0, y: 0, s: 1, f: 1, rot: 0, sx: 1, sy: 1, pose: 'stand', mood: o.mood || (d > .12 ? 'sad' : 'happy'),
+    lid: o.lid !== undefined ? o.lid : .5 * e, wingA: 26 * e, tilt: (o.tilt || 0) + 10 * e, headDy: (o.headDy || 0) + 10 * e, scarfLen: lerp(46, 34, e), wind: .02, _noLegs: e > .55 });
+  let s = `<g transform="translate(0 ${f2(e > .55 ? 7 * e : 0)}) scale(${f2(sx)} ${f2(sy)})">${inner}</g>`;
+  if (e > .55) s = `<path d="M-14 ${f1(-2 + 7 * e)} q-6 6 -14 6 M14 ${f1(-2 + 7 * e)} q6 6 14 6" stroke="#c7823a" stroke-width="3.5" fill="none"/>` + s;
+  if (d > .05 && d < .9) { const k = (t * 1.6) % 1; s += `<path d="M${f1(-60 - k * 30)} ${f1(-60 * sy - k * 6)} q-10 -6 -16 2 q8 4 14 -2" stroke="#fff" stroke-width="3" fill="none" opacity="${f2((1 - k) * .8)}"/>`; }
+  return s;
+}
+// Ep2: an open round "O" beak for singing (still opens wider with talk) + optional floating notes
+function pipSingBeak(hx, hy, talk, t, notes) {
+  const op = .55 + talk * .45;
+  let s = `<g transform="translate(${hx + 30} ${hy + 5})">`;
+  s += `<ellipse cx="6" cy="${f1(2 + op * 2)}" rx="${f1(6 + op * 3)}" ry="${f1(5 + op * 6)}" fill="#8a2f22" stroke="${OUT}" stroke-width="2.2"/><ellipse cx="6" cy="${f1(5 + op * 5)}" rx="${f1(3.5 + op * 1.5)}" ry="${f1(2 + op * 1.6)}" fill="#e46a6a"/>`;
+  s += `<g transform="rotate(${f2(12 + op * 20)} -2 3)"><path d="M-3 2 Q10 2 18 3 Q10 9 -3 9 Z" fill="#e48b25" stroke="${OUT}" stroke-width="2.5"/></g>`;
+  s += `<g transform="rotate(${f2(-8 - op * 10)} -3 0)"><path d="M-4 -8 Q12 -6 22 1 Q10 4 -4 3 Z" fill="#f2a83a" stroke="${OUT}" stroke-width="2.5"/></g>`;
+  s += `</g>`;
+  if (notes) for (let i = 0; i < 3; i++) {
+    const k = (t * .5 + i / 3) % 1, x = hx + 60 + k * 70 + Math.sin(k * 7 + i) * 10, y = hy - 10 - k * 80;
+    s += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(Math.sin(t * 3 + i) * 12)})" opacity="${f2(Math.sin(k * Math.PI) * clamp(notes === true ? 1 : notes))}"><ellipse cx="0" cy="0" rx="6" ry="4.5" transform="rotate(-20)" fill="#3b2719"/><path d="M5 -1 V-24 Q12 -20 14 -12" stroke="#3b2719" stroke-width="3" fill="none"/></g>`;
+  }
+  return s;
+}
 function pipBall(o) {
   const t = o.t || 0, p = o.puff === undefined ? 1 : o.puff;
   const r = lerp(52, 66, p);
@@ -398,8 +438,11 @@ CH.hazel = function (o) {
     s += `<g transform="translate(26 -82) rotate(-12)"><rect x="-26" y="-34" width="52" height="66" rx="4" fill="#a8743f" stroke="${OUT}" stroke-width="3"/><rect x="-21" y="-24" width="42" height="52" fill="#fffaf0"/>`;
     s += [-12, -4, 4, 12, 20].map((y, i) => `<path d="M-16 ${y} h${i === 2 ? 22 : 30}" stroke="${i === 0 ? '#2a86b8' : '#9a8f80'}" stroke-width="2.5"/>`).join('');
     s += `<rect x="-10" y="-38" width="20" height="10" rx="3" fill="#c9ccd1" stroke="${OUT}" stroke-width="2.5"/></g>`;
+    if (o.stopwatch) s += arm(-22, -104, 2, -64) + arm(30, -104, 58, -112) + hazelStopwatch(60, -128 - tap, t, o.watchA) + `<circle cx="58" cy="-112" r="7" fill="#c2581f" stroke="${OUT}" stroke-width="2.5"/>`;
+    else {
     s += arm(-22, -104, 2, -64) + arm(30, -104, 48, -96);
     s += `<path d="M48 ${-96 - tap} l18 -30" stroke="#f2c23a" stroke-width="6"/><path d="M66 ${-126 - tap} l3 -6" stroke="#f3a6a6" stroke-width="6"/>`;
+    }
   } else if (pose === 'book') {
     s += `<g transform="translate(22 -78) rotate(-6)"><rect x="-30" y="-36" width="60" height="70" rx="5" fill="#2f6b8f" stroke="${OUT}" stroke-width="3"/><rect x="-24" y="-30" width="48" height="58" fill="none" stroke="#e8c56a" stroke-width="2"/><circle cx="0" cy="-6" r="11" fill="#c8622e" stroke="${OUT}" stroke-width="2"/><path d="M-8 -16 l8 -10 l8 10" fill="#c9ccd1" stroke="${OUT}" stroke-width="2"/><path d="M-16 16 h32 M-12 22 h24" stroke="#e8c56a" stroke-width="2.5"/></g>`;
     s += arm(-22, -104, -6, -76) + arm(30, -104, 46, -76);
@@ -421,24 +464,44 @@ CH.hazel = function (o) {
   } else {
     s += arm(-22, -104, -24, -64) + arm(30, -104, 40, -64);
   }
+  if (o.stopwatch && pose !== 'clip' && pose !== 'tap') {
+    const nh = { book: [46, -76], hug: [4, -100], coins: [22, -94], stickers: [82, -128], gasp: [44, -146], pray: [22, -98], point: [76, -126] }[pose] || [40, -64];
+    s += hazelStopwatch(nh[0] + 2, nh[1] - 16, t, o.watchA) + `<circle cx="${nh[0]}" cy="${nh[1]}" r="7" fill="#c2581f" stroke="${OUT}" stroke-width="2.5"/>`;
+  }
   s += `</g>`;
   return place(o, s);
 };
+// Hazel's stopwatch (centre x,y; sweep hand runs with t unless a = angle in degrees)
+function hazelStopwatch(x, y, t, a) {
+  const ang = a ?? (t * 360) % 360, r = ang * Math.PI / 180;
+  let s = `<g transform="translate(${f1(x)} ${f1(y)})"><path d="M-3 -17 h6 v-5 h-6Z" fill="#c9ccd1" stroke="${OUT}" stroke-width="2"/><rect x="-6" y="-26" width="12" height="5" rx="2" fill="#e0574a" stroke="${OUT}" stroke-width="2"/><path d="M10 -12 l5 -5" stroke="${OUT}" stroke-width="5"/><path d="M10 -12 l5 -5" stroke="#c9ccd1" stroke-width="2.5"/>`;
+  s += `<circle r="15" fill="#d6dade" stroke="${OUT}" stroke-width="3"/><circle r="11" fill="#fffdf6" stroke="#9aa1aa" stroke-width="1.5"/>`;
+  for (let i = 0; i < 12; i++) { const q = i / 12 * Math.PI * 2; s += `<path d="M${f1(Math.sin(q) * 8.5)} ${f1(-Math.cos(q) * 8.5)} L${f1(Math.sin(q) * 10.5)} ${f1(-Math.cos(q) * 10.5)}" stroke="#5a5f66" stroke-width="${i % 3 ? 1 : 2}"/>`; }
+  s += `<path d="M0 0 L${f1(Math.sin(r) * 9)} ${f1(-Math.cos(r) * 9)}" stroke="#d23a2a" stroke-width="2"/><circle r="2" fill="#d23a2a"/><path d="M-9 -7 Q-6 -11 -1 -12" stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"/></g>`;
+  return s;
+}
 
 // ───────── BENNY BEAN (runner bean) ─────────
 CH.benny = function (o) {
   const t = o.t || 0, pose = o.pose || 'idle', mood = o.mood || 'happy', talk = o.talk || 0;
+  if (pose === 'flop') return place(o, bennyFlop(o));
   const breathe = Math.sin(t * 2.2) * 2;
   const bounce = pose === 'excited' ? Math.abs(Math.sin(t * 8)) * 8 : 0;
-  let s = shadow(0, 2, 56, 9, .5);
+  const sit = pose === 'count', armful = o.carry === 'scratchers';
+  let s = o._noShadow ? '' : shadow(0, 2, 56, 9, .5);
   // legs + sneakers
+  if (sit) s += bennySitLegs();
+  else if (pose !== '_flop') {
   s += `<path d="M-12 -50 Q-14 -28 -18 -10 M14 -50 Q16 -28 20 -10" stroke="#3f7a2a" stroke-width="7" fill="none"/>`;
   s += `<path d="M-38 -2 Q-36 -16 -18 -14 Q-6 -12 -6 -2Z" fill="#f6f6f2" stroke="${OUT}" stroke-width="3"/><path d="M-34 -7 h22" stroke="#2f6db5" stroke-width="3"/>`;
   s += `<path d="M8 -2 Q8 -14 22 -14 Q38 -16 40 -2Z" fill="#f6f6f2" stroke="${OUT}" stroke-width="3"/><path d="M12 -7 h24" stroke="#2f6db5" stroke-width="3"/>`;
-  s += `<g transform="translate(0 ${f2(-bounce + breathe * .5)})">`;
+  }
+  const bodyDy = -bounce + breathe * .5 + (sit ? 34 : 0);
+  s += `<g transform="translate(0 ${f2(bodyDy)})">`;
   // arms behind? (far arm)
   const shoulderY = -138;
-  const handPos = {
+  const handPos = armful && (pose === 'idle' || pose === 'walk') ? [[-10, -92], [44, -116]] : {
+    trophy: [[-46, -306], [58, -308]], count: [[38, -132], [58 + Math.cos(t * 9) * 5, -150 + Math.sin(t * 9) * 5]], _flop: [[-30, -150], [44, -150]],
     idle: [[-54, -78], [56, -80]], point: [[-50, -80], [92, -170]], shrug: [[-74, -150], [78, -152]],
     excited: [[-70, -210], [72, -214]], whistle: [[-50, -80], [64, -150]], drum: [[-50, -80], [58, -100 + Math.abs(Math.sin(t * 14)) * 6]],
     goalie: [[-80, -190], [84, -192]], pray: [[4, -118], [12, -118]], hold: [[-50, -80], [70, -120]], cap: [[-50, -80], [30, -250]], think: [[-50, -80], [36, -150]],
@@ -456,8 +519,10 @@ CH.benny = function (o) {
   const eo = { look: o.look || [0, 0], blink: o.blink || 0, skin: '#78b84a' };
   if (mood === 'pray') eo.closed = true;
   if (mood === 'joy') eo.closed = 'happy';
+  if (mood === 'flop') eo.closed = true;
+  if (sit) { eo.sparkle = true; eo.lid = .18; if (!o.look) eo.look = [.6, .55]; }
   s += eye(-6, -198, 10, 13, { ...eo, pr: 6.5 }) + eye(20, -196, 12, 14, { ...eo, pr: 7.5 });
-  const bA = { happy: [0, 0], cocky: [-6, 12], worried: [16, 16], surprised: [-10, -10], determined: [-14, -14], pray: [6, 6], joy: [0, 0], skeptic: [0, 14] }[mood] || [0, 0];
+  const bA = { happy: [0, 0], cocky: [-6, 12], worried: [16, 16], surprised: [-10, -10], determined: [-14, -14], pray: [6, 6], joy: [0, 0], skeptic: [0, 14], flop: [16, 16] }[mood] || [0, 0];
   s += brow(-6, -220, 14, bA[0], 4.5) + brow(21, -220, 16, -bA[1], 4.5);
   const mo = clamp(talk);
   if (mo > .08 || mood === 'joy') {
@@ -466,7 +531,7 @@ CH.benny = function (o) {
     s += `<path d="M-4 -167 Q12 -164 30 -170 L28 -165 Q12 -160 -2 -163Z" fill="#fff"/>`;
     if (m > .4) s += `<ellipse cx="12" cy="${f1(-158 + m * 14)}" rx="9" ry="4" fill="#e0606a"/>`;
   } else {
-    s += `<path d="M-8 -170 Q12 ${mood === 'worried' ? -170 : -158} 34 -172" stroke="${OUT}" stroke-width="3.5" fill="none"/><path d="M30 -174 q5 2 6 6" stroke="${OUT}" stroke-width="2.5" fill="none"/>`;
+    s += `<path d="M-8 -170 Q12 ${mood === 'worried' || mood === 'flop' ? -170 : -158} 34 -172" stroke="${OUT}" stroke-width="3.5" fill="none"/><path d="M30 -174 q5 2 6 6" stroke="${OUT}" stroke-width="2.5" fill="none"/>`;
   }
   // backward cap + goggles
   s += `<path d="M-40 -232 Q-38 -282 2 -284 Q40 -282 42 -234 Q2 -244 -40 -232Z" fill="#2f6db5" stroke="${OUT}" stroke-width="3.5"/>`;
@@ -475,29 +540,129 @@ CH.benny = function (o) {
   s += `<path d="M-42 -238 Q2 -250 44 -236" stroke="#5a4a3a" stroke-width="6" fill="none"/>`;
   s += `<circle cx="6" cy="-246" r="12" fill="#a8dcef" stroke="#b8862c" stroke-width="5"/><circle cx="32" cy="-242" r="12" fill="#a8dcef" stroke="#b8862c" stroke-width="5"/><path d="M1 -251 l6 -3 M27 -247 l6 -3" stroke="#fff" stroke-width="3"/>`;
   s += `<circle cx="6" cy="-246" r="17" fill="none" stroke="${OUT}" stroke-width="2"/><circle cx="32" cy="-242" r="17" fill="none" stroke="${OUT}" stroke-width="2"/>`;
+  if (o.bowtie === 'maple') s += mapleBowtie(8, -147);
+  if (pose === 'trophy' && o.holding) s += `<g transform="translate(6 -322)">${o.holding}</g><circle cx="-46" cy="-306" r="9" fill="#9ed36b" stroke="${OUT}" stroke-width="3"/>`;
+  if (sit) s += coin(38, -150, 15, { glow: .7 }) + `<circle cx="38" cy="-132" r="9" fill="#9ed36b" stroke="${OUT}" stroke-width="3"/>` + `<path transform="translate(28 -160) scale(${f2(.5 + .5 * Math.abs(Math.sin(t * 3)))})" d="M0 -12 L2 -2 L12 0 L2 2 L0 12 L-2 2 L-12 0 L-2 -2Z" fill="#fff8c0"/>`;
+  if (armful) s += bennyScratchers();
   // near arm
   s += armP(30, shoulderY, handPos[1], 10);
+  if (sit) { const [cx, cy] = handPos[1]; s += `<path d="M${f1(cx - 8)} ${f1(cy - 6)} Q${f1(cx + 6)} ${f1(cy - 12)} ${f1(cx + 12)} ${f1(cy)} Q${f1(cx + 16)} ${f1(cy + 16)} ${f1(cx + 8)} ${f1(cy + 26)} Q${f1(cx)} ${f1(cy + 18)} ${f1(cx - 4)} ${f1(cy + 22)} Q${f1(cx - 10)} ${f1(cy + 8)} ${f1(cx - 8)} ${f1(cy - 6)}Z" fill="#e9f4ff" stroke="${OUT}" stroke-width="2.6"/><path d="M${f1(cx + 2)} ${f1(cy + 6)} q6 6 4 16" stroke="#a9c8e8" stroke-width="2" fill="none"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="9" fill="#9ed36b" stroke="${OUT}" stroke-width="3"/>`; }
+  if (armful) s += `<circle cx="${f1(handPos[1][0])}" cy="${f1(handPos[1][1])}" r="9" fill="#9ed36b" stroke="${OUT}" stroke-width="3"/>`;
   if (pose === 'whistle' && o.prop !== false) s += `<g transform="translate(${handPos[1][0]} ${handPos[1][1]}) rotate(-30)"><rect x="-6" y="-26" width="12" height="40" rx="5" fill="#c8955a" stroke="${OUT}" stroke-width="3"/><circle cx="0" cy="-12" r="2.5" fill="${OUT}"/><circle cx="0" cy="-2" r="2.5" fill="${OUT}"/></g>`;
   if (o.bulbs) {
     for (let i = 0; i < 5; i++) { const a = -2.6 + i * .55, k = clamp((o.bulbs - i * .18) * 3); if (k <= 0) continue; const bx = 4 + Math.cos(a) * 120, by = -200 + Math.sin(a) * 110; s += `<g transform="translate(${f1(bx)} ${f1(by)}) scale(${f2(Ease.back(k) * .9)})"><circle r="30" fill="url(#gGlow)"/><path d="M-10 6 C-22 -4 -16 -24 0 -24 C16 -24 22 -4 10 6 L8 14 H-8Z" fill="#fff6b0" stroke="${OUT}" stroke-width="3"/><rect x="-8" y="14" width="16" height="8" rx="2" fill="#b0b4ba" stroke="${OUT}" stroke-width="2.5"/></g>`; }
   }
   s += `</g>`;
+  if (sit) s += bennySitLegsFront();
+  if (sit && o.row) for (let i = 0; i < o.row; i++) s += coin(118 + i * 24, -10, 9, { glow: .25 });
+  if (o.flour) s = bennyFlour(s, o, bodyDy, shadow(0, 2, 56, 9, .5));
   return place(o, s);
 };
+// ───────── Benny Ep2 extras (all opt-in) ─────────
+function bennySitLegs() {
+  let s = `<path d="M0 -16 Q40 -22 74 -18" stroke="#2f6420" stroke-width="7" fill="none"/>`;
+  s += `<g transform="translate(78 -30) rotate(-84)"><path d="M-16 0 Q-14 -13 2 -13 Q18 -14 20 0Z" fill="#e6e6e0" stroke="${OUT}" stroke-width="3"/><path d="M-12 -5 h26" stroke="#2f6db5" stroke-width="3"/></g>`;
+  return s;
+}
+function bennySitLegsFront() {
+  let s = `<path d="M10 -8 Q46 -10 86 -8" stroke="${OUT}" stroke-width="10" fill="none"/><path d="M10 -8 Q46 -10 86 -8" stroke="#3f7a2a" stroke-width="5" fill="none"/>`;
+  s += `<g transform="translate(92 -18) rotate(-86)"><path d="M-16 0 Q-14 -13 2 -13 Q18 -14 20 0Z" fill="#f6f6f2" stroke="${OUT}" stroke-width="3"/><path d="M-12 -5 h26" stroke="#2f6db5" stroke-width="3"/><path d="M-18 1 H22" stroke="${OUT}" stroke-width="4"/></g>`;
+  return s;
+}
+function mapleLeaf(x, y, rot, sc, col) {
+  return `<path transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(rot)}) scale(${f2(sc)})" d="M0 0 L-1 -6 L-9 -4 L-7 -8 L-13 -13 L-9 -14 L-11 -20 L-5 -17 L-4 -21 L0 -27 L4 -21 L5 -17 L11 -20 L9 -14 L13 -13 L7 -8 L9 -4 L1 -6 Z" fill="${col}" stroke="${OUT}" stroke-width="2.2"/>`;
+}
+function mapleBowtie(x, y) {
+  let s = mapleLeaf(x - 2, y, -96, 1.05, '#e8582a') + mapleLeaf(x + 2, y, 96, 1.05, '#e8582a');
+  s += `<path d="M${x - 24} ${y} H${x - 6} M${x + 6} ${y} H${x + 24}" stroke="#a8381a" stroke-width="1.6"/>`;
+  s += `<ellipse cx="${x}" cy="${y}" rx="5.5" ry="6.5" fill="#c8441f" stroke="${OUT}" stroke-width="2.2"/><path d="M${x - 2} ${y - 3} q2 -2 4 0" stroke="#ffb08a" stroke-width="1.6" fill="none"/>`;
+  return s;
+}
+function bennyScratchers() {
+  let s = '';
+  if (typeof backScratcher !== 'function') return s; // prop lives in chars2.js
+  [[-22, -78, 62], [-16, -86, 70], [-24, -94, 76], [-12, -72, 56], [-18, -100, 82], [-8, -90, 66]].forEach(([x, y, a]) => { s += backScratcher(x, y, .86, a); });
+  s += `<circle cx="-10" cy="-92" r="9" fill="#9ed36b" stroke="${OUT}" stroke-width="3"/>`;
+  return s;
+}
+function bennyFlourSack(x, y) {
+  let s = `<g transform="translate(${f1(x)} ${f1(y)})"><path d="M-48 0 Q-56 -30 -44 -52 Q-30 -64 0 -62 Q30 -64 44 -52 Q56 -30 48 0 Q0 6 -48 0Z" fill="#efe3c8" stroke="${OUT}" stroke-width="3"/>`;
+  s += `<path d="M-30 -60 Q-38 -72 -24 -76 Q-18 -66 -12 -62" fill="#e6d6b4" stroke="${OUT}" stroke-width="2.4"/><path d="M-40 -20 l8 2 M30 -30 l8 -2 M-10 -8 l6 3" stroke="#c9b48a" stroke-width="1.6"/>`;
+  s += `<text x="0" y="-20" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="13" fill="#8a6a3a">ACORN</text><text x="0" y="-7" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="11" fill="#8a6a3a">FLOUR</text></g>`;
+  return s;
+}
+function bennyFlourPuff(x, y, k, t) {
+  if (k <= 0) return '';
+  let s = `<g opacity="${f2(k)}">`;
+  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2 + t * .4, r = 16 + hash(i * 3.3) * 14; s += `<circle cx="${f1(x + Math.cos(a) * r * 1.5)}" cy="${f1(y + Math.sin(a) * r * .7)}" r="${f1(12 + hash(i * 1.7) * 10)}" fill="#fffaf0" opacity=".75"/>`; }
+  s += `</g>`;
+  return s;
+}
+// flour dusting: speckles at low amounts, a ghost-white Benny at 1 (outlines stay readable), and falling flour
+function bennyFlour(s, o, dy, sh) {
+  const t = o.t || 0, k = clamp(o.flour === true ? 1 : o.flour);
+  const pre = s.startsWith(sh) ? sh : '', inner = s.slice(pre.length);
+  const g = clamp((k - .3) / .7);
+  let out = pre;
+  if (g > 0) {
+    const id = uid('flr');
+    out += `<filter id="${id}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .55 .15 0 0 .3 .55 .15 0 0 .3 .55 .15 0 0 0 0 0 1 0" result="l"/><feComponentTransfer in="l" result="w"><feFuncR type="table" tableValues=".34 .7 .94 .99 1"/><feFuncG type="table" tableValues=".32 .68 .93 .985 1"/><feFuncB type="table" tableValues=".3 .64 .89 .96 .98"/></feComponentTransfer><feComposite in="w" in2="SourceGraphic" operator="arithmetic" k1="0" k2="${f2(g)}" k3="${f2(1 - g)}" k4="0"/></filter>`;
+    out += `<g filter="url(#${id})">${inner}</g>`;
+  } else out += inner;
+  // dusty patches
+  const pa = clamp(k * 2.4) * (1 - g * .5);
+  if (pa > .01 && o.pose !== '_flop') {
+    out += `<g transform="translate(0 ${f2(dy)})" opacity="${f2(pa)}">`;
+    out += `<path d="M-34 -268 Q-20 -290 4 -288 Q30 -286 38 -266 Q20 -276 4 -272 Q-14 -276 -34 -268Z" fill="#fffaf2" opacity=".9"/>`;
+    [[-20, -232, 14, -10], [26, -220, 10, 20], [-28, -150, 13, -30], [30, -132, 11, 15], [-6, -104, 15, 5], [20, -74, 12, -20], [-24, -62, 10, 30]].forEach(([x, y, r, a], j) => {
+      out += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f1(r * .55)}" transform="rotate(${a} ${x} ${y})" fill="#fffaf2" opacity=".55"/>`;
+      for (let i = 0; i < 6; i++) out += `<circle cx="${f1(x + (hash(j * 9 + i) - .5) * r * 2.4)}" cy="${f1(y + (hash(j * 7 + i * 3) - .5) * r * 1.4)}" r="${f1(1.2 + hash(j + i * 5) * 2.2)}" fill="#fffaf2" opacity=".9"/>`;
+    });
+    out += `</g>`;
+  }
+  // flour sifting down + a little puff at his feet
+  if (!o._noFall) {
+    for (let i = 0; i < 12; i++) { const ph = (t * .55 + hash(i * 2.7)) % 1, x = -34 + hash(i * 1.3) * 76 + Math.sin(t * 2 + i) * 4, y = lerp(-240, -4, ph); out += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.4 + hash(i * 4.1) * 1.8)}" fill="#fffaf0" opacity="${f2(k * (1 - ph) * .9)}"/>`; }
+    out += bennyFlourPuff(4, -6, k * .55, t);
+  }
+  return out;
+}
+// face-first flop onto the floor (o.sack: an acorn-flour sack under his head; o.puff 0..1: flour cloud)
+function bennyFlop(o) {
+  const t = o.t || 0;
+  let s = shadow(0, 2, 150, 11, .5);
+  const raise = o.sack ? 1 : 0;
+  // legs straight back, soles up
+  s += `<path d="M-80 -34 Q-110 -32 -140 -26 M-82 -16 Q-112 -14 -146 -10" stroke="#3f7a2a" stroke-width="7" fill="none"/>`;
+  s += `<g transform="translate(-142 -28) rotate(-100)"><path d="M-16 0 Q-14 -13 2 -13 Q18 -14 20 0Z" fill="#f6f6f2" stroke="${OUT}" stroke-width="3"/><path d="M-12 -5 h26" stroke="#2f6db5" stroke-width="3"/></g>`;
+  s += `<g transform="translate(-150 -12) rotate(-96)"><path d="M-16 0 Q-14 -13 2 -13 Q18 -14 20 0Z" fill="#f6f6f2" stroke="${OUT}" stroke-width="3"/><path d="M-12 -5 h26" stroke="#2f6db5" stroke-width="3"/></g>`;
+  const inner = CH.benny({ ...o, x: 0, y: 0, s: 1, f: 1, rot: 0, sx: 1, sy: 1, pose: '_flop', mood: o.mood || 'flop', look: [0, 0], flour: 0, _noShadow: true, talk: (o.talk || 0) * .5 });
+  s += `<g transform="translate(-112 ${raise ? -48 : -42}) rotate(${raise ? 80 : 92})">${inner}</g>`;
+  if (o.flour) s = bennyFlour(s, { ...o, pose: '_flop', _noFall: true }, 0, shadow(0, 2, 150, 11, .5));
+  if (o.sack) s = s.replace(shadow(0, 2, 150, 11, .5), shadow(0, 2, 150, 11, .5) + bennyFlourSack(150, 0));
+  s += bennyFlourPuff(raise ? 96 : 150, raise ? -70 : -20, clamp(o.puff || 0), t);
+  return s;
+}
 
 // ───────── FELIX FOX (fox) ─────────
 CH.felix = function (o) {
   const t = o.t || 0, pose = o.pose || 'idle', mood = o.mood || 'sly', talk = o.talk || 0;
-  const breathe = Math.sin(t * 2.6) * 2;
+  const chase = pose === 'chase', crank = pose === 'crank', ph = t * 13;
+  const breathe = chase ? -Math.abs(Math.sin(ph)) * 7 : Math.sin(t * 2.6) * 2;
   let s = shadow(0, 2, 64, 10, .5);
+  if (chase) s += `<g transform="rotate(14 0 -8)">`;
   // tail
-  const tw = Math.sin(t * 2.1) * 8;
+  const tw = chase ? -46 + Math.sin(ph) * 7 : Math.sin(t * 2.1) * 8;
   s += `<g transform="translate(-22 -92) rotate(${f2(tw)})"><path d="M6 0 C-36 0 -74 -26 -82 -74 C-88 -112 -70 -146 -46 -160 C-56 -128 -50 -98 -32 -76 C-20 -60 -4 -44 10 -24Z" fill="url(#gFox)" stroke="${OUT}" stroke-width="3.5"/><path d="M-46 -160 C-62 -150 -74 -132 -78 -114 C-66 -120 -56 -128 -50 -136 C-50 -146 -48 -154 -46 -160Z" fill="#fbf3e6" stroke="${OUT}" stroke-width="3"/></g>`;
   // legs
+  if (chase) s += felixRunLegs(ph);
+  else {
   s += `<path d="M-14 -92 Q-16 -50 -18 -10 M16 -92 Q18 -50 20 -10" stroke="#4e3020" stroke-width="13" fill="none"/>`;
   s += `<ellipse cx="-22" cy="-6" rx="18" ry="8" fill="#2a1a12"/><ellipse cx="26" cy="-6" rx="18" ry="8" fill="#2a1a12"/>`;
+  }
   s += `<g transform="translate(0 ${f2(breathe)})">`;
-  const hands = {
+  const ca = o.crankA ?? t * 5, ccx = 88, ccy = -128 - breathe;
+  const hands = crank ? [[-44, -110], [ccx + Math.cos(ca) * 22, ccy + Math.sin(ca) * 22]] : chase ? [[92 + Math.cos(ph) * 10, -176 + Math.sin(ph) * 8], [112 - Math.cos(ph) * 10, -146 - Math.sin(ph) * 8]] : {
     idle: [[-40, -110], [42, -110]], present: [[-44, -110], [104, -170]], paw: [[-44, -110], [92, -126]], lean: [[-44, -116], [70, -140]],
     spin: [[-44, -110], [96, -150 + Math.sin(t * 12) * 10]], flip: [[-44, -110], [80, -200]], shrug: [[-80, -168], [84, -170]], point: [[-44, -110], [104, -190]],
     rub: [[8 + Math.sin(t * 10) * 5, -128], [24 - Math.sin(t * 10) * 5, -130]],
@@ -538,11 +703,29 @@ CH.felix = function (o) {
   // boater
   s += `<g transform="translate(6 ${hy - 32}) rotate(${f2(-8 + (o.hatTip || 0))})"><ellipse cx="0" cy="0" rx="56" ry="10" fill="#e6c068" stroke="${OUT}" stroke-width="3"/><path d="M-32 -2 L-30 -30 L32 -30 L34 -2 Z" fill="#edc970" stroke="${OUT}" stroke-width="3"/><rect x="-32" y="-14" width="66" height="10" fill="#2d3560"/><rect x="-32" y="-11" width="66" height="3" fill="#c43b3b"/><ellipse cx="1" cy="-30" rx="31" ry="5" fill="#f3d488" stroke="${OUT}" stroke-width="2.5"/><path d="M-26 -22 h10 M-6 -24 h12 M14 -22 h12" stroke="#c9a04a" stroke-width="2"/></g>`;
   s += `</g>`;
+  if (crank && o.crankArm !== false) s += `<circle cx="${ccx}" cy="${f1(ccy)}" r="11" fill="#9aa1aa" stroke="${OUT}" stroke-width="3"/><path d="M${ccx} ${f1(ccy)} L${f1(hands[1][0])} ${f1(hands[1][1])}" stroke="${OUT}" stroke-width="10"/><path d="M${ccx} ${f1(ccy)} L${f1(hands[1][0])} ${f1(hands[1][1])}" stroke="#c9ccd1" stroke-width="5"/><circle cx="${ccx}" cy="${f1(ccy)}" r="4" fill="#5a5f66"/><circle cx="${f1(hands[1][0])}" cy="${f1(hands[1][1])}" r="7" fill="#c43b3b" stroke="${OUT}" stroke-width="2.5"/>`;
   s += arm(28, -158, hands[1]);
+  if (chase) s += felixGrab(hands[1], -30) + felixGrab(hands[0], -60);
   if (o.holdSign) s += o.holdSign;
   s += `</g>`;
+  if (chase) s += `</g>`;
   return place(o, s);
 };
+function felixRunLegs(ph) {
+  let s = '';
+  [[-14, ph + Math.PI, '#3e2618'], [16, ph, '#4e3020']].forEach(([hx, p, col]) => {
+    const sw = Math.sin(p), lift = Math.max(0, Math.cos(p));
+    const fx = hx + sw * 40, fy = -10 - lift * 30, kx = hx + sw * 18 + 16 * lift + 6, ky = -54 - lift * 16;
+    s += `<path d="M${hx} -92 Q${f1(kx)} ${f1(ky)} ${f1(fx)} ${f1(fy)}" stroke="${col}" stroke-width="13" fill="none"/>`;
+    s += `<ellipse cx="${f1(fx + 4)}" cy="${f1(fy + 4)}" rx="18" ry="8" fill="#2a1a12" transform="rotate(${f2(-sw * 18 - lift * 14)} ${f1(fx + 4)} ${f1(fy + 4)})"/>`;
+  });
+  return s;
+}
+function felixGrab([x, y], a) {
+  let s = '';
+  for (let i = -1; i <= 1; i++) { const r = (a + i * 32) * Math.PI / 180; s += `<path d="M${f1(x + Math.cos(r) * 8)} ${f1(y + Math.sin(r) * 8)} l${f1(Math.cos(r) * 8)} ${f1(Math.sin(r) * 8)}" stroke="${OUT}" stroke-width="7"/><path d="M${f1(x + Math.cos(r) * 8)} ${f1(y + Math.sin(r) * 8)} l${f1(Math.cos(r) * 7)} ${f1(Math.sin(r) * 7)}" stroke="#3a2418" stroke-width="3.5"/>`; }
+  return s;
+}
 
 // ───────── MAGPIE (Glitz & Glam) ─────────
 CH.magpie = function (o) {
@@ -641,14 +824,30 @@ CH.turnip = function (o) {
   s += `</g><path d="M-42 -96 L42 -96 L50 -36 Q0 -22 -50 -36Z" fill="none" stroke="${OUT}" stroke-width="3"/><rect x="-18" y="-80" width="36" height="20" rx="4" fill="none" stroke="#c9a03a" stroke-width="2.5"/>`;
   // face
   const eo = { look: o.look || [0, 0], blink: o.blink || 0, skin: '#a75ca8' };
+  const dab = o.pose === 'dab';
+  if (dab) eo.closed = 'happy';
   s += eye(-20, -126, 10, 11, { ...eo, pr: 6.5 }) + eye(18, -126, 10, 11, { ...eo, pr: 6.5 });
   s += `<circle cx="-20" cy="-126" r="16" fill="#fff" fill-opacity=".15" stroke="#7a5a3a" stroke-width="3"/><circle cx="18" cy="-126" r="16" fill="#fff" fill-opacity=".15" stroke="#7a5a3a" stroke-width="3"/><path d="M-4 -128 Q0 -132 4 -128" stroke="#7a5a3a" stroke-width="3" fill="none"/>`;
-  s += brow(-20, -148, 14, 8, 3.5) + brow(18, -148, 14, -8, 3.5);
+  if (dab) s += brow(-20, -150, 14, -12, 3.5) + brow(18, -150, 14, 12, 3.5);
+  else s += brow(-20, -148, 14, 8, 3.5) + brow(18, -148, 14, -8, 3.5);
   s += `<ellipse cx="-36" cy="-108" rx="8" ry="5" fill="#f07c9c" opacity=".6"/><ellipse cx="34" cy="-108" rx="8" ry="5" fill="#f07c9c" opacity=".6"/>`;
+  if (dab) { const ph = (t * .9) % 1; s += `<path transform="translate(-33 ${f1(-118 + ph * 22)}) scale(${f2(1 - ph * .3)})" d="M0 -7 C3 -2 5 1 5 3 A5 5 0 0 1 -5 3 C-5 1 -3 -2 0 -7Z" fill="#bfe6ff" stroke="#5a8fc0" stroke-width="1.6" opacity="${f2(1 - ph * .6)}"/><path d="M-32 -116 q-2 4 0 7" stroke="#bfe6ff" stroke-width="2.5" fill="none"/>`; }
   const mo = clamp(talk);
-  if (mo > .08) s += `<path d="M-12 -106 Q0 -104 12 -106 Q8 ${f1(-100 + mo * 12)} 0 ${f1(-98 + mo * 12)} Q-8 ${f1(-100 + mo * 12)} -12 -106Z" fill="#6b2a3a" stroke="${OUT}" stroke-width="2.5"/>`;
+  if (dab && mo <= .08) s += `<path d="M-12 -106 Q-6 -99 0 -102 Q6 -99 12 -106" stroke="${OUT}" stroke-width="3" fill="none"/>`;
+  else if (mo > .08) s += `<path d="M-12 -106 Q0 -104 12 -106 Q8 ${f1(-100 + mo * 12)} 0 ${f1(-98 + mo * 12)} Q-8 ${f1(-100 + mo * 12)} -12 -106Z" fill="#6b2a3a" stroke="${OUT}" stroke-width="2.5"/>`;
   else s += `<path d="M-12 -106 Q0 -96 12 -106" stroke="${OUT}" stroke-width="3" fill="none"/>`;
   // arms
+  if (dab) {
+    const b = Math.sin(t * 7) * 2.5, hx = 22 + b * .6, hy = -112 + b;
+    s += `<path d="M-60 -84 Q-80 -64 -66 -46" stroke="#e6d7c0" stroke-width="10" fill="none"/><circle cx="-66" cy="-46" r="8" fill="#efe3cf" stroke="${OUT}" stroke-width="2.5"/>`;
+    // apron corner lifted up to the eye
+    const cid = uid('apc');
+    s += `<clipPath id="${cid}"><path d="M50 -38 Q60 -74 ${f1(hx + 4)} ${f1(hy - 4)} L${f1(hx - 12)} ${f1(hy + 8)} Q36 -76 36 -40Z"/></clipPath><g clip-path="url(#${cid})"><rect x="0" y="-140" width="80" height="110" fill="#fff6dc"/>`;
+    for (let x = 0; x < 80; x += 12) s += `<rect x="${x}" y="-140" width="6" height="110" fill="#f2c94c" opacity=".55"/>`;
+    for (let y = -140; y < -30; y += 12) s += `<rect x="0" y="${y}" width="80" height="6" fill="#f2c94c" opacity=".55"/>`;
+    s += `</g><path d="M50 -38 Q60 -74 ${f1(hx + 4)} ${f1(hy - 4)} L${f1(hx - 12)} ${f1(hy + 8)} Q36 -76 36 -40Z" fill="none" stroke="${OUT}" stroke-width="3"/>`;
+    s += `<path d="M60 -84 Q${f1(hx + 44)} ${f1(hy + 10)} ${f1(hx + 6)} ${f1(hy)}" stroke="#e6d7c0" stroke-width="10" fill="none"/><circle cx="${f1(hx + 4)}" cy="${f1(hy)}" r="8" fill="#efe3cf" stroke="${OUT}" stroke-width="2.5"/>`;
+  } else
   s += `<path d="M-60 -84 Q-80 -64 -66 -46 M60 -84 Q80 -64 66 -46" stroke="#e6d7c0" stroke-width="10" fill="none"/><circle cx="-66" cy="-46" r="8" fill="#efe3cf" stroke="${OUT}" stroke-width="2.5"/><circle cx="66" cy="-46" r="8" fill="#efe3cf" stroke="${OUT}" stroke-width="2.5"/>`;
   s += `</g>`;
   return place(o, s);
