@@ -89,7 +89,7 @@ export function buildWorld(root) {
   const mouth = new THREE.Mesh(new THREE.CircleGeometry(0.6, 32), new THREE.MeshBasicMaterial({ color: '#ffe7a8' }));
   mouth.position.set(TOMB.x - 1.86, 0.55, TOMB.z); mouth.rotation.y = -Math.PI / 2; world.add(mouth);
   const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.26, 32), std('#8f8068', 0.9));
-  stone.rotation.x = Math.PI / 2; stone.rotation.z = 0.3; stone.position.set(TOMB.x - 1.65, 0.72, TOMB.z + 1.55); world.add(stone);
+  stone.rotation.x = Math.PI / 2; stone.rotation.z = -0.3; stone.position.set(TOMB.x - 1.6, 0.72, TOMB.z - 1.6); world.add(stone);
   const tombGlow = glowSprite('#fff0c0', 2.6, 0); tombGlow.position.set(TOMB.x - 2.0, 0.6, TOMB.z); world.add(tombGlow);
   const tombLight = new THREE.PointLight('#ffd98a', 0, 0, 2); tombLight.position.set(TOMB.x - 2.3, 0.7, TOMB.z); world.add(tombLight);
   const sun = glowSprite('#ffe2a0', 6, 0); world.add(sun);
@@ -206,9 +206,9 @@ export async function build(S, { stage, set, chars }) {
   S.sfx('rain_loop', { t: 0, gain: 0.16, dur: 70 });
   S.music('cue:thread', { t: 0.3, gain: 0.3, fadeIn: 1.5, fadeOut: 4 });
   S.cam({ pos: [-0.55, 1.35, 1.25], look: [-2.6, 0.85, 0.1], fov: 42, to: { pos: [-0.8, 1.25, 1.0] } }, { t: 0 });
-  S.cam({ pos: [GL[0] + 0.7, 1.1, GL[1] + 0.55], look: [GL[0], 0.98, GL[1]], fov: 36, to: { pos: [GL[0] + 0.62, 1.08, GL[1] + 0.48] } }, { t: 3.2 });
+  S.cam({ pos: [GL[0] + 0.95, 1.1, GL[1] + 0.75], look: [GL[0], 0.86, GL[1]], fov: 40, to: { pos: [GL[0] + 0.85, 1.08, GL[1] + 0.66] } }, { t: 2.8 });
   // the chest opens by itself
-  const tO = 6.2;
+  const tO = 5.5;
   S.cam({ pos: [CH.x + 0.9, 0.95, CH.z + 1.7], look: [CH.x, 0.45, CH.z], fov: 40, to: { pos: [CH.x + 0.75, 0.9, CH.z + 1.45] } }, { t: tO - 0.6 });
   S.key('chestGlow', 0.9, { t: tO - 0.6, dur: 0.8 }).key('lidOpen', 1, { t: tO, dur: 1.6, ease: 'inOut' });
   S.sfx('creak', { t: tO, gain: 0.35 }).sfx('magic_shimmer', { t: tO + 0.4, gain: 0.3 });
@@ -239,36 +239,66 @@ export async function build(S, { stage, set, chars }) {
   const l218 = S.at(tS + 2.4).line(218, { cam: { ...SCAM, to: { pos: [SP[0] + 0.56, 0.6, SP[1] + 0.85] } }, face: 'happy', energy: 0.5, look: false });
 
   // ---------------------------------------------------------------- the thread through the whole story
-  const tB = l218.t1 + 0.5;
+  // Selah steps into the Map's world as a guide: the whole road from above, then Bethlehem, the cross under a dark sky,
+  // and the empty tomb at sunrise, each with Selah in the shot.
+  const w = (x, y, z) => [O.x + x, y, O.z + z];
+  const wp = (u, dx = 0, dz = 0) => { const p = W0.curve.getPointAt(u); return [O.x + p.x + dx, O.z + p.z + dz]; };
+  const SB = wp(W0.wps[5].u, 0.85, 1.05), BD = wp(W0.wps[5].u, 0, -1.35);
+  const SC = w(3.9, 0, 0.9), ST0 = w(10.55, 0, 1.6), ST = w(10.8, 0, 0.8), MOUTH = w(12.5, 0.6, 0.4);
+  const tB = l218.t1 + 0.4;
   S.gfx('wash', { t: tB - 0.7, dur: 1.4, in: 0.7, out: 0.7, color: '#fff1c8' });
   S.key('dio', 0, { t: 0 }).key('dio', 1, { t: tB });
   S.sfx('whoosh', { t: tB - 0.6, gain: 0.3, rate: 0.8 });
-  const l219 = S.at(tB + 0.5).line(219, { face: 'happy', energy: 0.5, look: false, beats: false });
-  const tSon = at(l219, 219, /Son/i);
-  S.key('trace', 0, { t: 0 }).key('trace', 0.035, { t: tB, dur: 0.1 }).key('trace', W0.wps[5].u + 0.02, { t: tB + 0.2, dur: tSon - tB + 0.4, ease: 'inOut' });
+  S.key('selahScale', 1.8, { t: tB });
+  S.place('selah', SB[0], SB[1], [SB[0] - 2.2, SB[1] + 3.6], { t: tB }); S.look('selah', null, { t: tB - 0.05 });
+  // the whole road from above: the first light at one end, the hill and the tomb at the other
+  S.cam({ free: true, pos: w(-4, 9.5, 14.5), look: w(-1.5, 0, -1), fov: 54, to: { pos: w(-6, 7.5, 12), look: w(-4.5, 0, -0.6) } }, { t: tB - 0.05 });
+  const l219 = S.at(tB + 0.45).line(219, { face: 'happy', energy: 0.55, look: false });
+  const tJes = at(l219, 219, /Jesus/), tSon = at(l219, 219, /Son/i);
+  S.key('dioFollow', 0, { t: 0 }).key('dioFollow', 1, { t: tJes + 0.55 }).key('dioFollow', 0, { t: tSon - 0.25 });
+  S.key('trace', 0, { t: 0 }).key('trace', 0.035, { t: tB, dur: 0.1 }).key('trace', W0.wps[5].u + 0.02, { t: tB + 0.3, dur: tSon - tB + 0.2, ease: 'inOut' });
   S.key('trace', W0.wps[5].u + 0.07, { t: tSon + 0.6, dur: l219.t1 - tSon + 0.3, ease: 'linear' });
+  // Bethlehem: Selah beside the road as the thread reaches the star
+  const CB = w(SB[0] - O.x - 2.3, 1.15, SB[1] - O.z + 3.3);
+  S.cam({ free: true, pos: CB, look: [(SB[0] + BD[0]) / 2, 0.55, (SB[1] + BD[1]) / 2 - 0.2], fov: 33, to: { pos: [CB[0] + 0.35, 1.05, CB[2] - 0.45] } }, { t: tSon - 0.25 });
+  S.look('selah', CB, { t: tSon - 0.3 });
+  S.sfx('magic_shimmer', { t: tSon, gain: 0.2 });
   S.key('dawn', 0.05, { t: 0 });
-  const l220 = S.at(l219.t1 + 0.6).line(220, { face: 'calm', energy: 0.5, look: false, beats: false });
-  const tDark = at(l220, 220, /dark/i), tDied = at(l220, 220, /died/i), tRose = at(l220, 220, /rose/i), tFor = at(l220, 220, /forgiven/i);
-  S.key('dark', 0, { t: 0 }).key('dark', 0.6, { t: tDark - 0.6, dur: 0.9 }).key('dark', 0, { t: tDied - 0.2, dur: 1.0 });
+  // the cross, under a dark sky
+  const l220 = S.at(l219.t1 + 0.4).line(220, { face: 'calm', energy: 0.5, look: false });
+  const tDark = at(l220, 220, /dark/i), tDied = at(l220, 220, /died/i), tRose = at(l220, 220, /rose/i), tWho = at(l220, 220, /whoever/i), tFor = at(l220, 220, /forgiven/i);
+  S.place('selah', SC[0], SC[1], [O.x + 8, O.z - 1.5], { t: l220.t0 - 0.3 }); S.look('selah', w(8, 3.0, -1.5), { t: l220.t0 - 0.35 });
+  S.cam({ free: true, pos: w(1.5, 1.05, 2.7), look: w(7.4, 2.5, -1.3), fov: 44, to: { pos: w(1.9, 1.0, 2.4) } }, { t: l220.t0 - 0.3 });
+  S.key('dark', 0, { t: 0 }).key('dark', 0.75, { t: tDark - 0.7, dur: 1.2 }).key('dark', 0, { t: tRose - 0.35, dur: 1.1 });
   S.key('trace', W0.crossU, { t: l220.t0 - 0.1, dur: tDied - l220.t0 + 0.2, ease: 'inOut' });
-  S.key('trace', 1, { t: tDied + 0.6, dur: tRose - tDied - 0.3, ease: 'inOut' });
+  S.cam({ free: true, pos: w(5.0, 0.95, 1.6), look: w(8.0, 2.95, -1.5), fov: 42, to: { pos: w(5.35, 0.9, 1.25) } }, { t: tDied - 0.45 });
+  S.sfx('timpani_roll_hit', { t: tDied - 0.9, gain: 0.12 });
+  // the empty tomb at sunrise
+  S.place('selah', ST0[0], ST0[1], [MOUTH[0], MOUTH[2]], { t: tDied - 0.45 }); S.look('selah', MOUTH, { t: tDied - 0.5 });
+  S.key('trace', 1, { t: tDied + 0.5, dur: tRose - tDied - 0.4, ease: 'inOut' });
+  S.cam({ free: true, pos: w(9.75, 1.0, 3.9), look: w(12.0, 0.72, 0.5), fov: 42, to: { pos: w(9.95, 0.98, 3.6) } }, { t: tRose - 0.4 });
+  S.move('selah', ST[0], ST[1], { t: tRose - 0.1, dur: 0.9, yaw: [MOUTH[0], MOUTH[2]] });
   S.key('dawn', 1, { t: tRose - 0.2, dur: 3.2, ease: 'out' });
-  S.sfx('heavenly_choir_chord', { t: tRose, gain: 0.16 });
-  // cameras for the parchment world are set per frame below (dioCam 0 follow, 1 the cross, 2 the tomb)
-  S.key('dioCam', 0, { t: 0 }).key('dioCam', 1, { t: tDied - 1.1, dur: 1.0 }).key('dioCam', 2, { t: tRose - 0.6, dur: 1.6 });
-  const tBack = l220.t1 + 1.2;
+  S.sfx('heavenly_choir_chord', { t: tRose, gain: 0.18 }).sfx('cymbal_swell_reveal', { t: tRose - 1.0, gain: 0.12 });
+  // "whoever trusts Him": Selah turns from the tomb to us
+  const CG = w(ST[0] - O.x - 1.55, 1.0, ST[1] - O.z + 0.4);
+  S.cam({ free: true, pos: CG, look: [ST[0] + 0.05, 0.82, ST[1]], fov: 34, to: { pos: [CG[0] + 0.15, 0.98, CG[2] - 0.04] } }, { t: tWho - 0.2 });
+  S.turn('selah', [CG[0], CG[2]], { t: tWho - 0.1, dur: 0.5 }); S.look('selah', CG, { t: tWho });
+  S.face('selah', 'happy', { t: tFor - 0.4 });
+  const tBack = l220.t1 + 0.9;
   S.gfx('wash', { t: tBack - 0.7, dur: 1.4, in: 0.7, out: 0.7, color: '#fff1c8' });
   S.key('dio', 0, { t: tBack });
+  S.key('selahScale', 1, { t: tBack });
+  S.place('selah', SP[0], SP[1], [SCAM.pos[0], SCAM.pos[2]], { t: tBack }); S.look('selah', SCAM.pos, { t: tBack });
 
   // ---------------------------------------------------------------- back in the room: the invitation
   S.key('lift', 0.0, { t: tBack });
   S.cam({ ...SCAM, pos: [SP[0] + 0.5, 0.6, SP[1] + 0.82], to: { pos: [SP[0] + 0.45, 0.59, SP[1] + 0.74] } }, { t: tBack - 0.05 });
-  const l221 = S.at(tBack + 0.8).line(221, { face: 'calm', energy: 0.45, look: false });
+  const l221 = S.at(tBack + 0.6).line(221, { face: 'calm', energy: 0.45, look: false });
   const a = wi(221, /For/), b = wi(221, /saved/i, a) + 1;
   S.gfx('verse', { t: l221.t0 + word(221, a) - 0.3, dur: word(221, b - 1) - word(221, a) + 2.0, text: 'For whosoever shall call upon the name of the Lord shall be saved.', ref: 'Romans 10:13', words: vw(221, a, b, 0.3) });
   S.cam({ ...SCAM, pos: [SP[0] + 0.85, 0.72, SP[1] + 1.3] }, { t: at(l221, 221, /For/) - 0.3 });
-  const l222 = S.at(l221.t1 + 0.8).line(222, { cam: { ...SCAM, pos: [SP[0] + 0.58, 0.6, SP[1] + 0.9] }, face: 'happy', energy: 0.5, look: false });
+  const l222 = S.at(l221.t1 + 0.6).line(222, { cam: { ...SCAM, pos: [SP[0] + 0.58, 0.6, SP[1] + 0.9] }, face: 'happy', energy: 0.5, look: false });
   S.gest('selah', 'nod', { t: l222.t1 - 0.3, dur: 0.6 });
   // Selah smiles and steps back into the Map's light
   const tE = l222.t1 + 0.9;
@@ -280,9 +310,9 @@ export async function build(S, { stage, set, chars }) {
   S.sfx('harp_gliss_down', { t: tE + 1.0, gain: 0.25 });
   S.key('mapU', 0, { t: tE + 2.2, dur: 1.4, ease: 'inOut' });
   // the lamp keeps glowing in Grace's arms
-  S.cam({ pos: [GL[0] + 0.75, 1.15, GL[1] + 0.65], look: [GL[0], 0.95, GL[1]], fov: 38, to: { pos: [GL[0] + 0.95, 1.25, GL[1] + 0.85] } }, { t: tE + 3.4 });
-  S.gfx('wash', { t: tE + 6.0, dur: 2.2, in: 1.6, out: 0.01, color: '#140e10', amt: 1 });
-  S.at(tE + 7.6);
+  S.cam({ pos: [GL[0] + 0.85, 1.12, GL[1] + 0.72], look: [GL[0], 0.86, GL[1]], fov: 42, to: { pos: [GL[0] + 1.05, 1.22, GL[1] + 0.92] } }, { t: tE + 3.4 });
+  S.gfx('wash', { t: tE + 5.2, dur: 2.0, in: 1.4, out: 0.01, color: '#140e10', amt: 1 });
+  S.at(tE + 6.6);
   S.end();
 
   // ---------------------------------------------------------------- per frame
@@ -291,6 +321,8 @@ export async function build(S, { stage, set, chars }) {
     const st = set.state; st.power = 0; st.blackoutT = 99; st.flash = 0;
     candA.userData.update(t, 1); candC.userData.update(t + 3, 1);
     set.lamp.userData.set({ glow: Sc.val('glow', t, 0.85), rainbow: 0, sweep: 0, spark: -1, smoke: -1, flicker: 0, t });
+    // the lamp sits in Grace's lap: a softer, shorter-reaching light keeps her dress from blowing out
+    { const Ll = set.lamp.userData.light; Ll.decay = 1.0; Ll.intensity *= 0.55; set.lamp.userData.glassM.emissiveIntensity *= 0.5; }
     const cg = Sc.val('chestGlow', t, 0), op = Sc.val('lidOpen', t, 0);
     chest.userData.seam.material.opacity = cg * (1 - op);
     keyGlow.material.opacity = cg * 0.8 * (1 - op);
@@ -324,17 +356,10 @@ export async function build(S, { stage, set, chars }) {
     Lt.hemi.color.set('#ffe6c4'); Lt.hemi.groundColor.set('#7a5a34'); Lt.hemi.intensity = (0.7 + 0.4 * dawn) * (1 - 0.5 * dark);
     Lt.rim.intensity = 0; Lt.windowLight.intensity = 0; fill.intensity = 0;
     W0.sunL.intensity = (0.5 + 1.4 * dawn) * (1 - 0.5 * dark);
+    if (Sc.val('dioFollow', t, 0) < 0.5) return;
     const cam = Sc.stage.camera;
-    const tr = Sc.val('trace', t, 0), mode = Sc.val('dioCam', t, 0);
-    const p = W0.curve.getPointAt(clamp(tr, 0.001, 1)).clone().add(O);
-    const follow = { pos: p.clone().add(new THREE.Vector3(-2.6, 1.25, 1.7)), look: p.clone().add(new THREE.Vector3(1.6, 0.1, -0.4)) };
-    const C = W0.cross.position.clone().add(O);
-    const crossV = { pos: C.clone().add(new THREE.Vector3(-4.2, 0.2, 2.6)), look: C.clone().add(new THREE.Vector3(0, 1.0, 0)) };
-    const T = W0.TOMB.clone().add(O);
-    const tombV = { pos: T.clone().add(new THREE.Vector3(-6.2, 1.6 + 0.8 * dawn, 2.4)), look: T.clone().add(new THREE.Vector3(1.5, 0.9 + 0.6 * dawn, -0.6)) };
-    const k1 = clamp(mode, 0, 1), k2 = clamp(mode - 1, 0, 1);
-    const pos = follow.pos.clone().lerp(crossV.pos, k1).lerp(tombV.pos, k2);
-    const look = follow.look.clone().lerp(crossV.look, k1).lerp(tombV.look, k2);
-    cam.position.copy(pos); cam.lookAt(look); cam.fov = 48; cam.updateProjectionMatrix();
+    const p = W0.curve.getPointAt(clamp(Sc.val('trace', t, 0), 0.001, 1)).clone().add(O);
+    const pos = p.clone().add(new THREE.Vector3(-2.1, 1.0, 1.65)), look = p.clone().add(new THREE.Vector3(2.2, 0.05, -0.35));
+    cam.position.copy(pos); cam.lookAt(look); cam.fov = 50; cam.updateProjectionMatrix();
   });
 }
