@@ -314,7 +314,7 @@ def splash(c, x, y, s):
 # ------------------------------------------------------------------ per-episode art direction
 EP = {
     1: dict(scene=("bakery", "day", "clear", "whole"), text=["OH NO!"]),
-    2: dict(scene=("fair", "day", "clear", "whole"), text=["NO", "PEEKING!"]),
+    2: dict(scene=("fair", "day", "clear", "whole"), text=["WOULD", "YOU PEEK?"]),
     3: dict(scene=("river", "day", "clear", "whole"), text=["SPOTS?!"]),
     4: dict(scene=("meadow", "night", "clear", "whole"), text=["WHO", "DID THIS?"]),
     5: dict(scene=("garden", "day", "clear", "whole"), text=["OOPS!", "FLOOD!"]),
@@ -432,7 +432,7 @@ def hero_and_props(c, num, accent):
         emote(c, "exclaim", 830, 250)
         return 600, 420
     if num == 2:
-        sticker(c, lambda k: (glow(k, 1430, 840, 260, "#fff1a6", 0.8), prop(k, "trophy", 1430, 1010, 3.3)), outer=12, inner=7)
+        sticker(c, lambda k: (glow(k, 1430, 840, 260, "#fff1a6", 0.8), prop(k, "bell", 1430, 1010, 3.4)), outer=12, inner=7)
         sparkles(c, [(1290, 660, 30), (1600, 720, 34), (1520, 600, 20)])
         sticker(c, lambda k: char(k, "ruby", 600, 1150, 3.5, "sneaky", arms=(18, 64), head_rot=6, look=(0.95, 0.05),
                                   holding="scroll", hold_s=1.0))
