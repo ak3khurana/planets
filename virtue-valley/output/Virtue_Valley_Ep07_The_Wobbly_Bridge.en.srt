@@ -1,668 +1,747 @@
 1
-00:00:01,910 --> 00:00:04,002
+00:00:01,910 --> 00:00:04,159
 Gigi: Leaping lettuce! I'm a soggy goat!
 
 2
-00:00:04,342 --> 00:00:07,068
+00:00:04,549 --> 00:00:07,553
 This is Gigi. She's soaking wet.
 
 3
-00:00:07,108 --> 00:00:09,988
-And those potatoes? They're going for a swim.
+00:00:07,593 --> 00:00:10,666
+And those potatoes?
+They're going for a swim.
 
 4
-00:00:11,628 --> 00:00:14,050
+00:00:12,356 --> 00:00:14,944
 Gigi: Okay... maybe details DO matter.
 
 5
-00:00:14,390 --> 00:00:16,299
+00:00:15,334 --> 00:00:17,307
 Brij: The Harvest Festival guests must
 
 6
-00:00:16,339 --> 00:00:18,396
+00:00:17,347 --> 00:00:19,553
 Brij: cross this bridge... tomorrow!
 
 7
-00:00:18,736 --> 00:00:21,482
-How did one tiny knot make one giant SPLASH?
+00:00:19,943 --> 00:00:22,828
+How did one tiny knot
+make one giant SPLASH?
 
 8
-00:00:21,522 --> 00:00:23,617
-And can our friends fix this bridge in time?
+00:00:22,868 --> 00:00:24,971
+And can our friends fix
+this bridge in time?
 
 9
-00:00:25,442 --> 00:00:28,086
-Brij: Hi friends! If you love Virtue Valley,
+00:00:26,858 --> 00:00:29,673
+Brij: Hi friends!
+If you love Virtue Valley,
 
 10
-00:00:28,126 --> 00:00:31,165
-Brij: ask a grown-up to tap LIKE... and SUBSCRIBE!
+00:00:29,713 --> 00:00:32,984
+Brij: ask a grown-up to
+tap LIKE... and SUBSCRIBE!
 
 11
-00:00:31,205 --> 00:00:33,298
-Brij: Then you'll never miss a Virtue Fruit!
+00:00:33,024 --> 00:00:35,230
+Brij: Then you'll never
+miss a Virtue Fruit!
 
 12
-00:00:33,648 --> 00:00:35,255
+00:00:35,580 --> 00:00:37,399
 Gigi: Yay! Tap, tap, hooray!
 
 13
-00:00:42,742 --> 00:00:45,822
-Virtue Valley! Episode Seven: The Wobbly Bridge.
+00:00:44,908 --> 00:00:48,126
+Virtue Valley! Episode
+Seven: The Wobbly Bridge.
 
 14
-00:00:51,088 --> 00:00:54,009
-Grandpa Bo: Hmm-hmm. Good morning, little ones!
+00:00:53,255 --> 00:00:56,479
+Grandpa Bo: Hmm-hmm.
+Good morning, little ones!
 
 15
-00:00:54,049 --> 00:00:56,317
-Grandpa Bo: Welcome back to the Virtue Tree.
+00:00:56,519 --> 00:00:58,881
+Grandpa Bo: Welcome
+back to the Virtue Tree.
 
 16
-00:00:57,217 --> 00:01:00,629
-Grandpa Bo: Look! The newest fruit, sky blue, lit up
+00:00:59,831 --> 00:01:03,504
+Grandpa Bo: Look! The newest
+fruit, sky blue, lit up
 
 17
-00:01:00,669 --> 00:01:03,540
-Grandpa Bo: when Cody came early for the Sunset Lanterns.
+00:01:03,544 --> 00:01:06,596
+Grandpa Bo: when Cody came
+early for the Sunset Lanterns.
 
 18
-00:01:03,880 --> 00:01:07,008
-Six fruits glow, four to go! Can you name all six?
+00:01:06,986 --> 00:01:10,253
+Six fruits glow, four to go!
+Can you name all six?
 
 19
-00:01:08,728 --> 00:01:10,848
+00:01:12,023 --> 00:01:14,303
 Honesty, integrity, compassion,
 
 20
-00:01:10,888 --> 00:01:12,982
+00:01:14,343 --> 00:01:16,546
 kindness, hard work and punctuality!
 
 21
-00:01:13,322 --> 00:01:16,583
-Grandpa Bo: But last night, a big storm roared through our valley.
+00:01:16,936 --> 00:01:20,401
+Grandpa Bo: But last night, a big
+storm roared through our valley.
 
 22
-00:01:16,803 --> 00:01:19,265
-Grandpa Bo: Here's today's question: do little
+00:01:20,671 --> 00:01:23,468
+Grandpa Bo: Here's today's
+question: do little
 
 23
-00:01:19,305 --> 00:01:22,869
-Grandpa Bo: details really matter? Or are they just...
+00:01:23,508 --> 00:01:27,445
+Grandpa Bo: details really
+matter? Or are they just...
 
 24
-00:01:22,909 --> 00:01:26,488
-Grandpa Bo: little? Keep that question in your pocket.
+00:01:27,485 --> 00:01:31,367
+Grandpa Bo: little? Keep
+that question in your pocket.
 
 25
-00:01:31,405 --> 00:01:34,067
-Gigi: Leaping lettuce! The storm washed the bridge away!
+00:01:36,280 --> 00:01:39,115
+Gigi: Leaping lettuce!
+The storm washed the bridge away!
 
 26
-00:01:34,407 --> 00:01:35,638
+00:01:39,505 --> 00:01:40,767
 Benny: The festival is TOMORROW!
 
 27
-00:01:35,978 --> 00:01:38,598
+00:01:41,157 --> 00:01:44,062
 Brij: Do not worry. We build this half.
 
 28
-00:01:38,638 --> 00:01:41,349
-Brij: You build that half. We meet in the middle!
+00:01:44,102 --> 00:01:46,980
+Brij: You build that half.
+We meet in the middle!
 
 29
-00:01:41,689 --> 00:01:43,805
-Gigi: Easy-peasy! Goats are GREAT builders!
+00:01:47,370 --> 00:01:49,784
+Gigi: Easy-peasy!
+Goats are GREAT builders!
 
 30
-00:01:44,145 --> 00:01:46,306
+00:01:50,174 --> 00:01:52,404
 Brij: Remember: measure twice, cut once!
 
 31
-00:01:46,646 --> 00:01:48,643
+00:01:52,794 --> 00:01:55,021
 Gigi: Twice? Who has time for twice?
 
 32
-00:01:49,143 --> 00:01:52,222
+00:01:55,571 --> 00:01:58,889
 Bang! Bang! Gigi and Benny worked FAST.
 
 33
-00:01:52,562 --> 00:01:53,896
+00:01:59,279 --> 00:02:00,631
 Benny: I measured with my eyeballs!
 
 34
-00:01:54,202 --> 00:01:56,450
+00:02:01,021 --> 00:02:03,415
 Brij measured... and measured again.
 
 35
-00:01:56,790 --> 00:01:58,833
-Ruby: They're halfway already! We're losing!
+00:02:03,805 --> 00:02:05,999
+Ruby: They're halfway
+already! We're losing!
 
 36
-00:01:59,173 --> 00:02:02,031
-Brij: It is not a race, Ruby. It is a bridge.
+00:02:06,389 --> 00:02:09,395
+Brij: It is not a race,
+Ruby. It is a bridge.
 
 37
-00:02:02,371 --> 00:02:05,032
+00:02:09,785 --> 00:02:12,759
 Gigi: One loop... done! Knots are boring!
 
 38
-00:02:05,372 --> 00:02:07,899
+00:02:13,149 --> 00:02:15,842
 Did you see? Just ONE quick loop.
 
 39
-00:02:07,939 --> 00:02:09,526
+00:02:15,882 --> 00:02:17,534
 Keep an eye on that knot...
 
 40
-00:02:09,866 --> 00:02:12,930
-Brij: Gigi! Tug-test every knot three times!
+00:02:17,924 --> 00:02:21,194
+Brij: Gigi! Tug-test
+every knot three times!
 
 41
-00:02:13,270 --> 00:02:14,967
+00:02:21,584 --> 00:02:23,403
 Gigi: No need! It looks fine!
 
 42
-00:02:17,667 --> 00:02:19,768
+00:02:26,083 --> 00:02:28,287
 Is "looks fine" the same as "IS fine"?
 
 43
-00:02:19,808 --> 00:02:22,059
+00:02:28,327 --> 00:02:30,746
 What would YOU do? Say A, B or C!
 
 44
-00:02:35,968 --> 00:02:39,796
-Checking takes seconds. Skipping can take... much longer!
+00:02:44,987 --> 00:02:49,028
+Checking takes seconds.
+Skipping can take... much longer!
 
 45
-00:02:43,442 --> 00:02:44,956
+00:02:52,692 --> 00:02:54,342
 Gigi: Ta-da! Done first!
 
 46
-00:02:45,376 --> 00:02:49,525
-Brij: Wonderful! Now we test it with something heavy. Potatoes!
+00:02:54,812 --> 00:02:59,218
+Brij: Wonderful! Now we test it
+with something heavy. Potatoes!
 
 47
-00:02:49,865 --> 00:02:52,065
+00:02:59,608 --> 00:03:01,931
 Gigi pulled the rope. The sack slid
 
 48
-00:02:52,105 --> 00:02:55,034
+00:03:01,971 --> 00:03:05,133
 across Brij's half. Steady... steady...
 
 49
-00:02:55,334 --> 00:02:58,754
-Now, Gigi's half. Remember that one quick knot?
+00:03:05,483 --> 00:03:09,109
+Now, Gigi's half.
+Remember that one quick knot?
 
 50
-00:03:02,354 --> 00:03:04,402
+00:03:12,759 --> 00:03:14,952
 Gigi: Bleh! Soaked from horns to hooves!
 
 51
-00:03:05,422 --> 00:03:07,845
+00:03:16,022 --> 00:03:18,610
 Gigi: Okay... maybe details DO matter.
 
 52
-00:03:08,065 --> 00:03:10,755
-Gigi: My fault. I'm just a silly, rushy goat.
+00:03:18,880 --> 00:03:21,828
+Gigi: My fault. I'm just
+a silly, rushy goat.
 
 53
-00:03:11,095 --> 00:03:13,685
+00:03:22,218 --> 00:03:25,036
 Brij: You are not silly, Gigi. You skipped
 
 54
-00:03:13,725 --> 00:03:15,905
+00:03:25,076 --> 00:03:27,464
 Brij: some steps. Steps can be learned.
 
 55
-00:03:16,125 --> 00:03:19,037
-Brij: That's why we test with potatoes, not with friends.
+00:03:27,734 --> 00:03:30,704
+Brij: That's why we test with
+potatoes, not with friends.
 
 56
-00:03:19,377 --> 00:03:21,852
+00:03:31,094 --> 00:03:33,722
 Benny: Me too. My eyeballs are bad rulers.
 
 57
-00:03:22,192 --> 00:03:24,565
-Have YOU ever rushed, then had to start all over?
+00:03:34,112 --> 00:03:36,551
+Have YOU ever rushed,
+then had to start all over?
 
 58
-00:03:25,905 --> 00:03:27,525
+00:03:37,941 --> 00:03:39,593
 Gigi: But how can we fix it by tomorrow?
 
 59
-00:03:27,854 --> 00:03:31,617
-Brij: Let us ask Grandpa Bo. I'll show you my notebook's secret.
+00:03:39,983 --> 00:03:43,953
+Brij: Let us ask Grandpa Bo.
+I'll show you my notebook's secret.
 
 60
-00:03:37,230 --> 00:03:41,415
-Grandpa Bo: Hmm-hmm. Come in! Now, where are my spectacles?
+00:03:49,563 --> 00:03:54,262
+Grandpa Bo: Hmm-hmm. Come in!
+Now, where are my spectacles?
 
 61
-00:03:41,755 --> 00:03:43,137
+00:03:54,652 --> 00:03:56,129
 Ruby: On your nose, Grandpa Bo!
 
 62
-00:03:43,477 --> 00:03:48,061
-Grandpa Bo: So they are. Little details! Gigi, why so soggy?
+00:03:56,519 --> 00:04:01,586
+Grandpa Bo: So they are.
+Little details! Gigi, why so soggy?
 
 63
-00:03:48,401 --> 00:03:51,349
-Gigi: Our bridge wobbled. All because of one little knot!
+00:04:01,976 --> 00:04:05,078
+Gigi: Our bridge wobbled.
+All because of one little knot!
 
 64
-00:03:51,689 --> 00:03:56,009
-Grandpa Bo: Hmm-hmm. Long ago, a horseshoe lost one tiny nail.
+00:04:05,468 --> 00:04:10,323
+Grandpa Bo: Hmm-hmm. Long ago,
+a horseshoe lost one tiny nail.
 
 65
-00:03:56,309 --> 00:04:01,629
-Grandpa Bo: No nail? The shoe fell off. No shoe? The horse
+00:04:10,673 --> 00:04:16,173
+Grandpa Bo: No nail? The shoe
+fell off. No shoe? The horse
 
 66
-00:04:01,669 --> 00:04:06,839
-Grandpa Bo: couldn't run. No horse? The message never came.
+00:04:16,213 --> 00:04:21,503
+Grandpa Bo: couldn't run.
+No horse? The message never came.
 
 67
-00:04:07,059 --> 00:04:08,728
+00:04:21,773 --> 00:04:23,592
 Grandpa Bo: All for want of a nail!
 
 68
-00:04:08,948 --> 00:04:11,951
-Grandpa Bo: Hmm-hmm. Small things are not small
+00:04:23,862 --> 00:04:27,240
+Grandpa Bo: Hmm-hmm.
+Small things are not small
 
 69
-00:04:11,991 --> 00:04:14,197
+00:04:27,280 --> 00:04:29,733
 Grandpa Bo: when big things stand on them.
 
 70
-00:04:15,537 --> 00:04:17,350
+00:04:31,123 --> 00:04:33,056
 Brij: That is why I keep my secret!
 
 71
-00:04:17,770 --> 00:04:19,051
+00:04:33,526 --> 00:04:34,837
 Benny: Your big secret is a LIST?
 
 72
-00:04:19,391 --> 00:04:22,712
-Brij: A tiny list for a big memory. Measure twice.
+00:04:35,227 --> 00:04:38,768
+Brij: A tiny list for a
+big memory. Measure twice.
 
 73
-00:04:22,752 --> 00:04:26,211
-Brij: Tug every knot three times. And when you finish, say...
+00:04:38,808 --> 00:04:42,441
+Brij: Tug every knot three times.
+And when you finish, say...
 
 74
-00:04:26,431 --> 00:04:28,206
+00:04:42,711 --> 00:04:44,523
 Brij: "Let me check it one more time."
 
 75
-00:04:28,546 --> 00:04:32,353
-Grandpa Bo: Hmm-hmm. There's a word for that. Meticulous.
+00:04:44,913 --> 00:04:49,115
+Grandpa Bo: Hmm-hmm. There's
+a word for that. Meticulous.
 
 76
-00:04:32,693 --> 00:04:34,543
+00:04:49,505 --> 00:04:51,522
 Gigi: Meti... what-a-lous?
 
 77
-00:04:34,883 --> 00:04:35,883
+00:04:51,912 --> 00:04:52,912
 Benny: Meti-COOL-ous!
 
 78
-00:04:36,009 --> 00:04:40,233
-Grandpa Bo: Me-tic-u-lous. It means careful with every little detail.
+00:04:53,129 --> 00:04:57,693
+Grandpa Bo: Me-tic-u-lous. It means
+careful with every little detail.
 
 79
-00:04:40,573 --> 00:04:42,558
+00:04:58,083 --> 00:05:00,234
 Can you say it? Me-tic-u-lous!
 
 80
-00:04:44,398 --> 00:04:47,499
-Grandpa Bo: And careful isn't slow. The fastest
+00:05:02,124 --> 00:05:05,565
+Grandpa Bo: And careful
+isn't slow. The fastest
 
 81
-00:04:47,539 --> 00:04:50,377
-Grandpa Bo: bridge is the one you only build once.
+00:05:05,605 --> 00:05:08,702
+Grandpa Bo: bridge is the
+one you only build once.
 
 82
-00:04:50,717 --> 00:04:52,273
+00:05:09,092 --> 00:05:10,779
 Gigi: "Let me check it one more time."
 
 83
-00:04:52,313 --> 00:04:53,884
+00:05:10,819 --> 00:05:12,450
 Gigi: I'll be a quick AND careful goat!
 
 84
-00:04:57,400 --> 00:04:59,784
-Plank by plank, knot by knot, they rebuilt.
+00:05:15,983 --> 00:05:18,442
+Plank by plank, knot
+by knot, they rebuilt.
 
 85
-00:05:00,124 --> 00:05:03,997
-Gigi: Measure once... measure TWICE! The same! NOW we cut!
+00:05:18,832 --> 00:05:23,020
+Gigi: Measure once... measure
+TWICE! The same! NOW we cut!
 
 86
-00:05:04,337 --> 00:05:05,747
+00:05:23,410 --> 00:05:24,907
 Brij: Very good, Gigi!
 
 87
-00:05:06,087 --> 00:05:09,713
-Benny: Count my tugs with me! One... two... THREE!
+00:05:25,297 --> 00:05:29,261
+Benny: Count my tugs with
+me! One... two... THREE!
 
 88
-00:05:10,293 --> 00:05:14,099
-Ruby: Measured twice? Check! Knots tugged three times? Check!
+00:05:29,891 --> 00:05:33,971
+Ruby: Measured twice? Check!
+Knots tugged three times? Check!
 
 89
-00:05:14,439 --> 00:05:16,201
+00:05:34,361 --> 00:05:36,217
 Gigi: This is slower than easy-peasy.
 
 90
-00:05:16,541 --> 00:05:18,584
+00:05:36,607 --> 00:05:38,746
 Ruby: Yes. But it's not wobbly-peasy!
 
 91
-00:05:21,924 --> 00:05:24,875
-Brij: One plank left. We fit it at sunrise,
+00:05:42,136 --> 00:05:45,312
+Brij: One plank left.
+We fit it at sunrise,
 
 92
-00:05:24,915 --> 00:05:26,563
+00:05:45,352 --> 00:05:47,006
 Brij: when we can see every detail.
 
 93
-00:05:26,903 --> 00:05:29,324
+00:05:47,396 --> 00:05:49,954
 Tomorrow, one tiny, hidden detail
 
 94
-00:05:29,364 --> 00:05:31,497
+00:05:49,994 --> 00:05:52,301
 will surprise everyone. Even Brij!
 
 95
-00:05:33,417 --> 00:05:37,038
-Brij says it's perfect. Is it? What will Gigi find?
+00:05:54,208 --> 00:05:58,090
+Brij says it's perfect.
+Is it? What will Gigi find?
 
 96
-00:05:47,581 --> 00:05:48,948
+00:06:09,021 --> 00:06:10,432
 Let's look very closely...
 
 97
-00:05:52,668 --> 00:05:56,173
-Brij: The last plank. I checked it twice. Perfect.
+00:06:14,127 --> 00:06:17,912
+Brij: The last plank.
+I checked it twice. Perfect.
 
 98
-00:05:56,513 --> 00:05:57,942
+00:06:18,302 --> 00:06:19,794
 Gigi: Let me check it one more time.
 
 99
-00:05:59,217 --> 00:06:02,405
-Gigi: Look! Underneath! A hidden crack, thin as a whisker!
+00:06:21,144 --> 00:06:24,600
+Gigi: Look! Underneath!
+A hidden crack, thin as a whisker!
 
 100
-00:06:02,745 --> 00:06:06,231
-Brij: Oh dear. I checked twice... and I missed it!
+00:06:24,990 --> 00:06:28,733
+Brij: Oh dear. I checked
+twice... and I missed it!
 
 101
-00:06:06,451 --> 00:06:09,633
-Brij: Your quick eyes found what my careful eyes did not.
+00:06:29,003 --> 00:06:32,223
+Brij: Your quick eyes found
+what my careful eyes did not.
 
 102
-00:06:09,973 --> 00:06:11,615
+00:06:32,613 --> 00:06:34,416
 Gigi: Me? The rushy goat?
 
 103
-00:06:11,955 --> 00:06:13,887
+00:06:34,806 --> 00:06:36,837
 Brij: No. The careful goat.
 
 104
-00:06:14,767 --> 00:06:17,727
-They fitted a new plank. And Gigi felt a warm glow
+00:06:37,767 --> 00:06:40,948
+They fitted a new plank.
+And Gigi felt a warm glow
 
 105
-00:06:17,767 --> 00:06:20,549
-inside: the proud feeling of a job done right.
+00:06:40,988 --> 00:06:43,829
+inside: the proud feeling
+of a job done right.
 
 106
-00:06:22,489 --> 00:06:25,050
-Grandpa Bo: Hmm-hmm. Before the guests cross,
+00:06:45,819 --> 00:06:48,602
+Grandpa Bo: Hmm-hmm.
+Before the guests cross,
 
 107
-00:06:25,090 --> 00:06:27,219
+00:06:48,642 --> 00:06:51,000
 Grandpa Bo: someone must test it. Me.
 
 108
-00:06:27,639 --> 00:06:30,655
-The biggest test of all. Hold your breath with me...
+00:06:51,470 --> 00:06:54,697
+The biggest test of all.
+Hold your breath with me...
 
 109
-00:06:34,475 --> 00:06:36,977
+00:06:58,567 --> 00:07:01,332
 Grandpa Bo: Hmm-hmm! Steady as a mountain!
 
 110
-00:06:37,317 --> 00:06:38,317
+00:07:01,722 --> 00:07:02,722
 Everyone: Hooray!
 
 111
-00:06:38,398 --> 00:06:40,938
-The question in your pocket? Here's your answer!
+00:07:02,866 --> 00:07:05,593
+The question in your pocket?
+Here's your answer!
 
 112
-00:06:41,278 --> 00:06:45,291
-Grandpa Bo: Small things are not small when big things stand on them.
+00:07:05,983 --> 00:07:10,335
+Grandpa Bo: Small things are not
+small when big things stand on them.
 
 113
-00:06:45,331 --> 00:06:48,168
-Grandpa Bo: And today, a VERY big thing stood on them!
+00:07:10,375 --> 00:07:13,311
+Grandpa Bo: And today,
+a VERY big thing stood on them!
 
 114
-00:06:48,508 --> 00:06:50,694
+00:07:13,701 --> 00:07:15,932
 Brij: Measure twice, cut once — small
 
 115
-00:06:50,734 --> 00:06:52,377
+00:07:15,972 --> 00:07:17,645
 Brij: details make a big difference!
 
 116
-00:06:52,717 --> 00:06:54,955
-Gigi: Details DO matter. No maybe about it!
+00:07:18,035 --> 00:07:20,438
+Gigi: Details DO matter.
+No maybe about it!
 
 117
-00:06:56,675 --> 00:06:59,869
-Brij's careful secret is so good, let's chant it together!
+00:07:22,133 --> 00:07:25,458
+Brij's careful secret is so good,
+let's chant it together!
 
 118
-00:07:00,269 --> 00:07:01,269
+00:07:25,858 --> 00:07:26,858
 Say it with me!
 
 119
-00:07:01,365 --> 00:07:03,409
+00:07:26,968 --> 00:07:29,109
 Measure twice, cut once — small
 
 120
-00:07:03,449 --> 00:07:04,964
+00:07:29,149 --> 00:07:30,707
 details make a big difference.
 
 121
-00:07:05,364 --> 00:07:06,364
+00:07:31,107 --> 00:07:32,107
 Now YOU say it!
 
 122
-00:07:11,250 --> 00:07:12,797
+00:07:37,204 --> 00:07:38,785
 One more time, all together!
 
 123
-00:07:13,097 --> 00:07:15,076
+00:07:39,085 --> 00:07:41,153
 Everyone: Measure twice, cut once — small
 
 124
-00:07:15,116 --> 00:07:17,586
+00:07:41,193 --> 00:07:43,693
 Everyone: details make a big difference.
 
 125
-00:07:17,886 --> 00:07:18,886
+00:07:43,993 --> 00:07:44,993
 Wonderful!
 
 126
-00:07:20,300 --> 00:07:24,841
-Grandpa Bo: Hmm-hmm. Quick feet and careful eyes... what a team.
+00:07:46,467 --> 00:07:51,346
+Grandpa Bo: Hmm-hmm. Quick feet
+and careful eyes... what a team.
 
 127
-00:07:25,061 --> 00:07:26,490
+00:07:51,616 --> 00:07:53,141
 Grandpa Bo: Look up, everyone.
 
 128
-00:07:30,310 --> 00:07:32,271
+00:07:57,011 --> 00:07:59,068
 The seventh Virtue Fruit is glowing!
 
 129
-00:07:32,311 --> 00:07:33,787
+00:07:59,108 --> 00:08:00,615
 Violet, just like Brij.
 
 130
-00:07:34,127 --> 00:07:35,127
+00:08:01,005 --> 00:08:02,005
 Everyone: Wooooow!
 
 131
-00:07:35,185 --> 00:07:36,709
+00:08:02,155 --> 00:08:03,696
 Gigi: Let me check it one more time...
 
 132
-00:07:36,831 --> 00:07:38,227
+00:08:03,966 --> 00:08:05,542
 Gigi: Yep! Still glowing!
 
 133
-00:07:38,567 --> 00:07:40,204
+00:08:05,932 --> 00:08:07,609
 Brij: Measure twice, cut once!
 
 134
-00:07:40,544 --> 00:07:42,813
-Everyone: Small details make a big difference!
+00:08:07,999 --> 00:08:10,357
+Everyone: Small details
+make a big difference!
 
 135
-00:07:43,153 --> 00:07:47,259
-Grandpa Bo: The Fruit of Meticulousness. Seven fruits glow...
+00:08:10,747 --> 00:08:15,162
+Grandpa Bo: The Fruit of
+Meticulousness. Seven fruits glow...
 
 136
-00:07:47,299 --> 00:07:50,581
-Grandpa Bo: three to go. Which virtue will light up next?
+00:08:15,202 --> 00:08:18,672
+Grandpa Bo: three to go.
+Which virtue will light up next?
 
 137
-00:07:52,100 --> 00:07:54,172
+00:08:20,183 --> 00:08:22,364
 Quiz time! Let's see what you remember!
 
 138
-00:08:12,083 --> 00:08:14,956
-Gigi rushed and skipped measuring and knot-testing.
+00:08:40,993 --> 00:08:43,963
+Gigi rushed and skipped
+measuring and knot-testing.
 
 139
-00:08:14,996 --> 00:08:16,858
+00:08:44,003 --> 00:08:45,919
 Small details hold big things up!
 
 140
-00:08:32,859 --> 00:08:34,660
+00:09:02,523 --> 00:09:04,398
 Meticulous means careful with every
 
 141
-00:08:34,700 --> 00:08:36,806
+00:09:04,438 --> 00:09:06,581
 detail, so the job is done right.
 
 142
-00:08:53,900 --> 00:08:55,549
+00:09:24,373 --> 00:09:26,059
 Checking one more time catches
 
 143
-00:08:55,589 --> 00:08:57,739
+00:09:26,099 --> 00:09:28,296
 tiny mistakes before they grow big.
 
 144
-00:08:58,339 --> 00:09:01,325
-Amazing remembering! You're a Virtue Valley superstar!
+00:09:28,896 --> 00:09:32,054
+Amazing remembering! You're
+a Virtue Valley superstar!
 
 145
-00:09:03,942 --> 00:09:05,955
+00:09:34,650 --> 00:09:36,849
 Your Meticulous Mission! When you finish
 
 146
-00:09:05,995 --> 00:09:08,276
+00:09:36,889 --> 00:09:39,245
 a job, like packing your bag, say: "Let
 
 147
-00:09:08,316 --> 00:09:10,452
+00:09:39,285 --> 00:09:41,575
 me check it one more time." Then check it!
 
 148
-00:09:13,442 --> 00:09:16,224
-Welcome to the Grown-Ups' Corner. Carefulness is a
+00:09:44,567 --> 00:09:47,520
+Welcome to the Grown-Ups'
+Corner. Carefulness is a
 
 149
-00:09:16,264 --> 00:09:19,681
-teachable skill. Surgeon Atul Gawande showed that simple
+00:09:47,560 --> 00:09:51,138
+teachable skill. Surgeon Atul
+Gawande showed that simple
 
 150
-00:09:19,721 --> 00:09:23,122
-checklists help even experts catch costly mistakes.
+00:09:51,178 --> 00:09:54,695
+checklists help even experts
+catch costly mistakes.
 
 151
-00:09:23,622 --> 00:09:26,645
-Tonight, make a three-step checklist together, maybe for
+00:09:55,195 --> 00:09:58,309
+Tonight, make a three-step
+checklist together, maybe for
 
 152
-00:09:26,685 --> 00:09:29,790
-packing a school bag. Praise the checking, not perfection.
+00:09:58,349 --> 00:10:01,633
+packing a school bag. Praise
+the checking, not perfection.
 
 153
-00:09:31,925 --> 00:09:34,859
-Next time on Virtue Valley... a storm is coming.
+00:10:03,800 --> 00:10:06,884
+Next time on Virtue Valley...
+a storm is coming.
 
 154
-00:09:35,929 --> 00:09:38,866
-Shelly: Oh, b-a-a-ah-bother. I'm SO scared of thunder.
+00:10:08,004 --> 00:10:11,101
+Shelly: Oh, b-a-a-ah-bother.
+I'm SO scared of thunder.
 
 155
-00:09:39,206 --> 00:09:41,274
+00:10:11,491 --> 00:10:13,772
 Somewhere in the dark, someone needs help.
 
 156
-00:09:41,314 --> 00:09:42,671
+00:10:13,812 --> 00:10:15,208
 Only Shelly hears the call.
 
 157
-00:09:43,011 --> 00:09:46,145
-Shelly: Me? But I'm the most scared sheep in the valley...
+00:10:15,598 --> 00:10:18,959
+Shelly: Me? But I'm the most
+scared sheep in the valley...
 
 158
-00:09:46,485 --> 00:09:48,154
+00:10:19,349 --> 00:10:21,122
 Will Shelly find her courage?
 
 159
-00:09:48,194 --> 00:09:51,016
-Find out in... Shelly and the Storm Lantern!
+00:10:21,162 --> 00:10:24,180
+Find out in... Shelly
+and the Storm Lantern!
 
 160
-00:09:52,817 --> 00:09:55,475
-Gigi: Did you love today's story? Ask a grown-up to tap
+00:10:25,983 --> 00:10:28,799
+Gigi: Did you love today's
+story? Ask a grown-up to tap
 
 161
-00:09:55,515 --> 00:09:58,301
-Gigi: LIKE... and SUBSCRIBE, so we can grow together!
+00:10:28,839 --> 00:10:31,797
+Gigi: LIKE... and SUBSCRIBE,
+so we can grow together!
 
 162
-00:09:58,651 --> 00:09:59,905
+00:10:32,147 --> 00:10:33,509
 Brij: See you soon, friends!
 
 163
-00:10:02,408 --> 00:10:05,188
-That's all for today in Virtue Valley. Remember...
+00:10:35,992 --> 00:10:38,901
+That's all for today in
+Virtue Valley. Remember...
 
 164
-00:10:05,488 --> 00:10:07,531
+00:10:39,201 --> 00:10:41,342
 Measure twice, cut once — small
 
 165
-00:10:07,571 --> 00:10:09,086
+00:10:41,382 --> 00:10:42,940
 details make a big difference.
 
 166
-00:10:09,486 --> 00:10:11,058
+00:10:43,340 --> 00:10:44,911
 See you next time, little hearts!
 
 167
-00:10:11,255 --> 00:10:12,255
+00:10:45,160 --> 00:10:46,160
 Everyone: Bye-bye!
 
