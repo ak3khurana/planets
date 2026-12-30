@@ -28,6 +28,8 @@ from the episode scripts in `content/`.
 | 19 | भुट्टा | Corn | भुट्टा भुना, मज़ा दुगुना! | 5:29 |
 | 20 | शकरकंद | Sweet Potato | मीठा शकरकंद, सबको पसंद! | 5:43 |
 
+**Bonus (not rendered yet):** `engine/jukebox.py` builds **सारे गाने** (`videos/00_saare_gaane.mp4`), all 20 songs back to back with lyrics, from the rendered episodes. Its thumbnail is `thumbnails/00_saare_gaane.png`. Compilations like this are usually a channel's most-watched videos.
+
 ## What is where
 
 | folder | contents |
@@ -71,6 +73,8 @@ node render/main.js ../build/01_tamatar --out ../videos/01_tamatar.mp4
 node render/main.js ../build/01_tamatar --preview 12,40,95   # just a few PNG frames
 node render/thumb.js ../content/01_tamatar.json ../thumbnails/01_tamatar.png
 python3 metadata.py                      # youtube/*.txt
+python3 jukebox.py                       # bonus all-songs compilation (after rendering)
+node render/thumb_jukebox.js ../thumbnails/00_saare_gaane.png
 ./render_all.sh                          # render every built episode, 4 at a time
 ```
 
@@ -82,6 +86,13 @@ How the engine works:
 - `engine/synth.py`: all music and sound effects are synthesised from scratch with numpy: dholak bols (dha/ge/ta), ukulele, marimba, glockenspiel, bass, bansuri, claps, whooshes, pops and so on. Each section gets its own groove, and the key shifts per episode.
 - `engine/build.py`: lays out the whole episode on a timeline, time-stretches song lines onto the beat, mixes voice, music and effects with ducking, and derives a lip-sync curve for each character from the voice.
 - `engine/render/`: the characters (`chars.js`), backgrounds (`bg.js`) and scenes (`scenes.js`) are drawn with vector shapes on a Skia canvas, and raw frames are piped into ffmpeg.
+
+## Publishing plan
+
+1. Create a playlist **सब्ज़ी सितारे – सब्ज़ियों के गाने** and upload the episodes in order. Each outro teases the next vegetable, so the order matters.
+2. Use `youtube/NN_key.txt` for the title, description and tags, and `thumbnails/NN_key.png` as the custom thumbnail.
+3. Add an end screen over the final 5 seconds (the end-card parade) linking to the next episode and the playlist.
+4. Release 2–3 episodes a week, and publish the jukebox after the last episode.
 
 ## Notes before publishing
 
