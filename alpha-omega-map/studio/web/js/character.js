@@ -549,12 +549,16 @@ export class Character {
         for (const [p, s] of [[L, -1], [R, 1]]) { g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0] + s * mw * 0.06, p[1] - mw * 0.05); g.stroke(); }
       }
     } else {
+      // a frown (fear, anger, sadness) arches the upper lip and flattens the lower one, so an open mouth reads as
+      // scared or upset instead of the laughing "D" a smile makes
+      const frown = Math.max(0, -f.smile);
+      const upC = upperY - frown * open * 0.95, loC = lowerY + open * 0.25 - frown * open * 0.55;
       const path = () => {
         g.beginPath();
         g.moveTo(...L);
         const ux = f.round * mw * 0.1;
-        g.bezierCurveTo(L[0] + mw * 0.2 - ux, upperY, R[0] - mw * 0.2 + ux, upperY, ...R);
-        g.bezierCurveTo(R[0] - mw * 0.05 + ux, lowerY + open * 0.25, L[0] + mw * 0.05 - ux, lowerY + open * 0.25, ...L);
+        g.bezierCurveTo(L[0] + mw * 0.2 - ux, upC, R[0] - mw * 0.2 + ux, upC, ...R);
+        g.bezierCurveTo(R[0] - mw * 0.05 + ux, loC, L[0] + mw * 0.05 - ux, loC, ...L);
         g.closePath();
       };
       path(); g.fillStyle = '#5c1d1d'; g.fill();

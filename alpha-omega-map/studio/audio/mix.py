@@ -473,7 +473,14 @@ def main(plan_path, out_path):
             # a cue written to loop cleanly: repeat it until the next cue (or its duration)
             need = int(((nxt["t"] - e["t"] + 1.0) if nxt else e["dur"]) * SR)
             if need > len(x):
-                x = np.tile(x, (need // len(x) + 1, 1))[:need]
+                # overlap each repeat onto the 2 s reverb tail of the one before, so the seam is seamless
+                body = max(len(x) - int(2.0 * SR), SR)
+                y = np.zeros((need + len(x), x.shape[1]))
+                pos = 0
+                while pos < need:
+                    y[pos:pos + len(x)] += x
+                    pos += body
+                x = y[:need]
         end = len(x)
         if e.get("dur"):
             end = min(end, int(e["dur"] * SR))

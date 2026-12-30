@@ -766,12 +766,117 @@ def ice():
                  (GLOCK, 3, gl, {"vol": 70, "rev": 70}), (0, 9, wb, {"vol": 80})], bars * 4
 
 
+def menace():
+    # the raptors circle: a driving D-minor ostinato in the cellos, tremolo strings leaning on the flat second, a soft
+    # timpani heartbeat with a roll every fourth bar, a low choir and a high cluster. 96 bpm, 16 bars, loops cleanly.
+    bpm, bars = 96, 16
+    osti, timp, trem = [], [], []
+    cells = ["D2 D2 F2 D2 Eb2 D2 C2 D2", "D2 D2 F2 D2 Eb2 D2 A1 Bb1"]
+    for b in range(bars):
+        b0 = b * 4
+        for k, n in enumerate(cells[b % 2].split()):
+            osti.append((b0 + k * 0.5, 0.32, p(n), 86 if k % 4 == 0 else 66))
+        timp += [(b0, 0.5, p("D2"), 62), (b0 + 2, 0.5, p("D2"), 48)]
+        if b % 4 == 3:
+            timp += [(b0 + 3 + k * 0.125, 0.1, p("A1"), 46 + k * 6) for k in range(8)]
+    chords = ["D3+A3", "Eb3+Bb3", "D3+A3", "C3+G3"]
+    for b in range(0, bars, 2):
+        trem += seq(f"{chords[(b // 2) % 4]}:8", start=b * 4, vel=54)
+    choir = seq("r:16 D3+F3+A3:16 Eb3+G3+Bb3:16 D3+F3+A3:16", vel=44)
+    hi = seq("r:32 A4+Bb4:16 A4+Bb4:16", vel=32)
+    sw = sorted([(b * 8, 11, 60) for b in range(bars // 2)] + [(b * 8 + 6, 11, 112) for b in range(bars // 2)])
+    return bpm, [(CELLO, 0, osti, {"vol": 120}), (TREM, 1, trem, {"vol": 92, "cc": sw}), (TIMP, 2, timp, {"vol": 100}),
+                 (CHOIR, 3, choir, {"vol": 72, "rev": 100}), (TREM, 4, hi, {"vol": 60, "pan": 90})], bars * 4
+
+
+def brave():
+    # "It is written!": a timpani roll into a bold horn call on rising fifths over bright D-major strings (~10 s).
+    # The downbeat lands 0.9 s in.
+    bpm = 100
+    timp = [(k * 0.125, 0.1, p("A1"), 48 + k * 5) for k in range(12)] + [(1.5, 0.5, p("D2"), 118)]
+    horn = seq("r:1.5 D4:1 A4:1 D5:2.5 C#5:.5 D5:.5 E5:.5 F#5:4", vel=110)
+    st = seq("r:1.5 D3+A3+D4+F#4:6.5 G3+B3+D4+G4:4 D3+A3+D4+F#4:4", vel=80)
+    brass = seq("r:1.5 D3+A3+D4:2 r:6.5 D3+A3+D4+F#4:6", vel=96)
+    perc = [(1.5, 3, 49, 100)]
+    return bpm, [(HORN, 0, horn, {"vol": 118}), (STRINGS, 1, st, {"vol": 100, "cc": [(1.5, 11, 120), (8, 11, 90), (16, 11, 70)]}),
+                 (TIMP, 2, timp, {"vol": 110}), (BRASS, 3, brass, {"vol": 105}), (0, 9, perc, {"vol": 90})], 16
+
+
+def hope():
+    # Grace prays in the dark: a lone celesta ("I will trust in thee") over the softest strings and harp. D major, ~15 s.
+    bpm = 64
+    cel = seq("A4:1 D5:1 E5:1 F#5:2 E5:1 D5:2 r:1 B4:1 D5:1 E5:1 A4:4", vel=56)
+    st = seq("D3+A3+F#4:4 B2+F#3+D4:4 G2+D3+B3:4 A2+E3+C#4:4", vel=40)
+    hp = [(i * 1.0, 2, p(n), 44) for i, n in enumerate("D3 A3 F#4 A3 B2 F#3 D4 F#3 G2 D3 B3 D3 A2 E3 C#4 E3".split())]
+    return bpm, [(CELESTA, 0, cel, {"vol": 100, "rev": 100}), (STRINGS, 1, st, {"vol": 85, "cc": [(0, 11, 30), (4, 11, 70), (15, 11, 60)]}),
+                 (HARP, 2, hp, {"vol": 80})], 16
+
+
+RISE_SEC = 15.0
+
+
+def rise():
+    # Grace stands up to the dragon: a 15-second build (i - VI - VII - V) in pulsing strings, tremolo, choir and a
+    # timpani and snare crescendo. It ends on the dominant exactly at 15.0 s; the triumph cue lands the hit.
+    bpm = 96
+    plan = [("D3 A3", "D4+F4+A4", "D2", 8), ("Bb2 F3", "D4+F4+Bb4", "Bb1", 8), ("C3 G3", "E4+G4+C5", "C2", 4), ("A2 E3", "E4+A4+C#5", "A1", 4)]
+    st, choir, trem, bass, timp, dr = [], [], [], [], [], []
+    b0 = 0
+    for osti, ch, root, n in plan:
+        a, b = osti.split()
+        for k in range(n * 2):
+            v = int(52 + 48 * (b0 + k * 0.5) / 24)
+            st.append((b0 + k * 0.5, 0.3, p(a if k % 2 == 0 else b), v))
+        choir += seq(f"{ch}:{n}", start=b0, vel=int(50 + 40 * b0 / 24))
+        trem += seq(f"{ch.replace('4', '3').replace('5', '4')}:{n}", start=b0, vel=56)
+        for k in range(n):
+            bass.append((b0 + k, 0.5, p(root), 80))
+            if b0 + k < 20:
+                timp.append((b0 + k, 0.4, p("D2"), int(44 + 50 * (b0 + k) / 20)))
+        b0 += n
+    timp += [(20 + k * 0.125, 0.1, p("A1"), min(127, 60 + k * 2)) for k in range(32)]
+    dr += [(22 + k * 0.125, 0.1, 38, min(127, 50 + k * 4)) for k in range(16)]
+    ramp = [(0, 11, 50), (8, 11, 75), (16, 11, 100), (22, 11, 127)]
+    return bpm, [(STRINGS, 0, st, {"vol": 110, "cc": ramp}), (CHOIR, 1, choir, {"vol": 95, "rev": 100, "cc": ramp}),
+                 (TREM, 2, trem, {"vol": 85, "cc": ramp}), (ACBASS, 3, bass, {"vol": 100}), (TIMP, 4, timp, {"vol": 110}),
+                 (0, 9, dr, {"vol": 100})], 24
+
+
+def triumph():
+    # "He NAMED it!": the hit lands at 0.0 s (full orchestra, choir, cymbal), then a bold march on the light theme:
+    # horns and trumpet over pulsing strings, a light snare, D - D - G - A - D - G - A - D, and a final hit (~24 s).
+    bpm = 100
+    big = "D3+A3+D4+F#4+A4"
+    perc = [(0, 4, 49, 127), (0, 0.3, 36, 127), (36, 4, 49, 120), (36, 0.3, 36, 120)]
+    timp = [(0, 0.6, p("D2"), 127), (36, 1, p("D2"), 120)] + [(35 + k * 0.125, 0.1, p("A1"), 60 + k * 7) for k in range(8)]
+    brass = seq(f"{big}:3.5", vel=124) + seq(f"{big}:4", start=36, vel=120)
+    choir = seq("D4+F#4+A4+D5:4", vel=112) + seq("D4+F#4+A4+D5:4", start=36, vel=110)
+    chordn = {"D": "D3+A3+F#4", "G": "D3+G3+B3", "A": "C#3+E3+A3"}
+    roots = {"D": "D2", "G": "G2", "A": "A2"}
+    prog = ["D", "D", "G", "A", "D", "G", "A", "D"]
+    st, bass, sn = [], [], []
+    for i, c in enumerate(prog):
+        b0 = 4 + i * 4
+        for k in range(8):
+            st += [(b0 + k * 0.5, 0.32, n, 72 if k % 2 == 0 else 58) for n in (p(x) for x in chordn[c].split("+"))]
+        bass += [(b0 + k, 0.6, p(roots[c]), 92) for k in range(4)]
+        sn += [(b0 + 1, 0.1, 38, 62), (b0 + 3, 0.1, 38, 66), (b0 + 3.5, 0.1, 38, 48), (b0 + 3.75, 0.1, 38, 54), (b0, 0.2, 36, 80), (b0 + 2, 0.2, 36, 70)]
+    st += seq(f"{big}:4", start=36, vel=110)
+    tune = seq("r:4 D4:1.5 A3:.5 B3:1 D4:1 A3:2 r:2 B3:1 D4:1 C#4:1 B3:1 A3:4 "
+               "F#4:1.5 E4:.5 D4:1 B3:1 A3:2 r:2 B3:1 C#4:1 D4:4", vel=104)
+    tpt = [(b, d, n + 12, 82) for b, d, n, v in tune]
+    return bpm, [(BRASS, 0, brass, {"vol": 120}), (CHOIR, 1, choir, {"vol": 105, "rev": 110}), (TIMP, 2, timp, {"vol": 118}),
+                 (0, 9, perc + sn, {"vol": 105}), (STRINGS, 3, st, {"vol": 100}), (ACBASS, 4, bass, {"vol": 95}),
+                 (HORN, 5, tune, {"vol": 118}), (TRUMPET, 6, tpt, {"vol": 88})], 40
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
         "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
         "lab": lab, "quiz": quiz, "think": think, "home": home, "gospel": gospel,
         "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "memory2": memory2, "trunk": trunk, "sign": sign,
-        "slowmo": slowmo, "leak": leak, "cloud": cloud, "expanse": expanse, "evening": evening, "ice": ice}
+        "slowmo": slowmo, "leak": leak, "cloud": cloud, "expanse": expanse, "evening": evening, "ice": ice,
+        "menace": menace, "brave": brave, "hope": hope, "rise": rise, "triumph": triumph}
 
 if __name__ == "__main__":
     import sys

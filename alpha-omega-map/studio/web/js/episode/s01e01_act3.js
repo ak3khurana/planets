@@ -64,7 +64,7 @@ export async function build(S, { stage, set, chars }) {
   S.key('turn', 0.32, { t: tT + 0.2, dur: 3.5 });
   S.sfx('page_flip', { t: tT + 0.2, gain: 0.5, rate: 0.6 }).sfx('creak', { t: tT + 0.6, gain: 0.25 });
   S.look(KIDS, [3, 1.0, -4], { t: tT + 0.4 }).face(['grace', 'blessing'], 'worried', { t: tT + 1.0 });
-  S.at(tT + 2.4);
+  S.at(tT + 1.7);
   const l145 = S.line(145, { cam: { frame: 'selah', size: 'MS', side: -24, height: 0.1 }, face: 'focused', energy: 1.0 });
   S.look('selah', 'grace', { t: l145.t0 }).look('selah', DOOR, { t: at(l145, 145, /door/i) });
   S.cam({ pos: [-4.0, 1.3, 0.7], look: DOOR, fov: 26 }, { t: at(l145, 145, /door/i) - 0.2 });
@@ -78,7 +78,7 @@ export async function build(S, { stage, set, chars }) {
   S.face(KIDS, 'focused', { t });
   S.cam({ pos: [-4.2, 1.0, 4.4], look: [-4.0, 0.8, 0], fov: 44, to: { pos: [-0.8, 1.0, 4.6], look: [-0.4, 0.9, 0] } }, { t });
   S.sfx('whoosh', { t: t + 0.2, gain: 0.3 });
-  const tInk = t + 2.0;
+  const tInk = t + 1.6;
   S.key('ink', 1, { t: tInk, dur: 1.3, ease: 'out' }).sfx('drakon_breath', { t: tInk, gain: 0.55 });
   S.music('cue:drakon', { t: tInk, gain: 0.34, fadeIn: 0.5, fadeOut: 3 });
   S.face(KIDS, 'scared', { t: tInk + 0.5 }).look(KIDS, [2.9, 0.1, 0], { t: tInk + 0.3 });
@@ -93,7 +93,7 @@ export async function build(S, { stage, set, chars }) {
   S.cam({ pos: [-1.4, 0.45, 1.6], look: [2.9, 3.3, 0.0], fov: 54, to: { pos: [-1.6, 0.4, 1.75], look: [2.9, 3.6, 0.0] } }, { t: tRise + 0.9 });
   S.sfx('timpani_roll_hit', { t: tRise + 2.6, gain: 0.45 });
   S.look(KIDS, 'drakon', { t: tRise + 1.2 });
-  S.at(tRise + 3.0);
+  S.at(tRise + 2.6);
   const l146 = S.line(146, { cam: { frame: 'drakon', size: 'CU', side: 18, height: -0.15 }, face: 'mischief', energy: 0.8, look: false });
   // the raptors slink out of the shadows
   t = l146.t1 + 0.2;
@@ -106,7 +106,7 @@ export async function build(S, { stage, set, chars }) {
   S.look('doubt', 'blessing', { t: t + 1.5 }).look('fear', 'grace', { t: t + 1.5 });
   S.face(['doubt', 'fear', 'pride'], 'mischief', { t });
   S.cam({ pos: [-0.3, 2.1, 3.4], look: [2.2, 1.2, 0.2], fov: 56 }, { t: t - 0.05 });
-  S.at(t + 2.3);
+  S.at(t + 1.9);
   const l147 = S.line(147, { cam: { frame: 'grace', size: 'MCU', side: 20, height: -0.02 }, face: 'scared', energy: 0.5, to: 'drakon' });
   S.pose('grace', 'scared', { t: l147.t0, blend: 0.4 });
   // Eternity steps in front: all bravado
@@ -127,6 +127,7 @@ export async function build(S, { stage, set, chars }) {
   const l151 = S.line(151, { cam: { frame: 'eternity', size: 'MCU', side: 30 }, face: 'sad', energy: 0.5, to: 'grace' });
   // the great engineer
   S.key('eve', 0.6, { t: l151.t1, dur: 8 });
+  S.music('cue:menace', { t: S.cursor - 0.2, gain: 0.2, fadeIn: 1.2, loop: true });
   const l152 = S.line(152, { cam: { frame: 'drakon', size: 'MS', side: 28, height: -0.6 }, face: 'mischief', energy: 0.8, look: false });
   S.cam({ frame: 'drakon', size: 'CU', side: 20, height: -0.1 }, { t: at(l152, 152, /No/) - 0.3 });
   S.pose('drakon', { neck: [14, 0, 0], head: [8, 0, 0] }, { t: l152.t0, blend: 0.8 });
@@ -149,9 +150,9 @@ export async function build(S, { stage, set, chars }) {
   const l154 = S.line(154, { cam: { pos: [-2.2, 1.25, 3.2], look: [-2.55, 1.0, 0.3], fov: 44 }, face: 'mischief', energy: 1.0, look: false });
   S.look('doubt', 'blessing', { t: l154.t0 }).look('blessing', 'doubt', { t: l154.t0 + 0.3 });
   S.face('blessing', 'worried', { t: l154.t0 + 2.0 });
-  S.cam({ frame: 'blessing', size: 'MCU', side: 18 }, { t: at(l154, 154, /Maybe/i) - 0.3 });
+  S.cam({ frame: 'blessing', size: 'MCU', side: -34 }, { t: at(l154, 154, /Maybe/i) - 0.3 });
   S.cam({ frame: 'doubt', size: 'MCU', side: -14 }, { t: at(l154, 154, /happened/i) - 0.5 });
-  S.cam({ frame: 'blessing', size: 'MCU', side: 18 }, { t: l154.t1 - 0.8 });
+  S.cam({ frame: 'blessing', size: 'MCU', side: -34 }, { t: l154.t1 - 0.8 });
   S.face('blessing', 'sad', { t: l154.t1 - 0.6 });
   // LIE DETECTED
   t = l154.t1 + 0.1;
@@ -163,9 +164,11 @@ export async function build(S, { stage, set, chars }) {
   S.sfx('magic_shimmer', { t: t + 1.5, gain: 0.35 });
   S.cam({ pos: [BL[0] + 0.55, 1.25, BL[1] + 0.35], look: [BL[0] + 0.15, 0.95, BL[1]], fov: 40 }, { t: t + 1.3 });
   S.at(t + 2.8);
+  S.music('stop', { t: S.cursor - 0.3, fadeOut: 0.8 });
   const l155 = S.line(155, { cam: { frame: 'blessing', size: 'MCU', side: 14, height: 0.02 }, face: 'calm', energy: 0.5, gap: 0.5, look: false });
   S.look('blessing', 'doubt', { t: l155.t1 + 0.2 }).face('blessing', 'brave', { t: l155.t1 + 0.2 });
   const l156 = S.line(156, { cam: { frame: 'blessing', size: 'MS', side: 24 }, face: 'brave', energy: 1.7, look: false, to: 'doubt' });
+  S.music('cue:brave', { t: at(l156, 156, /written/i) - 0.9, gain: 0.26, fadeIn: 0.05 });
   verse(l156, 156, /And/, /light/, 'And God said, Let there be light: and there was light.', 'Genesis 1:3', 0.8, 2);
   S.pose('blessing', { armR: W('chest', [-0.35, 0.65, 0.5], [0, -1, 0], [0, -90, 0]) }, { t: at(l156, 156, /SAID/) - 0.3, blend: 0.25 });
   S.cam({ frame: 'blessing', size: 'MCU', side: 18, height: 0.02 }, { t: at(l156, 156, /didn't/i) - 0.3 });
@@ -191,9 +194,10 @@ export async function build(S, { stage, set, chars }) {
   S.pose('pride', 'stand', { t: t - 0.6, blend: 0.5 });
   S.move('pride', 0.25, 0.65, { t: t - 0.6, dur: 2.0, yaw: [-0.8, -0.05] });
   S.look('pride', 'eternity', { t: t + 0.2 });
+  S.music('cue:menace', { t: S.cursor - 0.6, offset: 10, gain: 0.18, fadeIn: 0.8, loop: true });
   const l157 = S.line(157, { cam: { frame: 'pride', size: 'MCU', side: -24 }, face: 'proud', energy: 0.9, look: false });
-  S.look('eternity', 'pride', { t: l157.t0 + 0.3 });
-  S.cam({ frame: 'eternity', size: 'MCU', side: 30 }, { t: at(l157, 157, /fast/i) - 0.2 });
+  S.look('eternity', 'pride', { t: l157.t0 + 0.3 }).face('eternity', 'thinking', { t: l157.t0 + 0.4 }).face('eternity', 'focused', { t: at(l157, 157, /alone/i) });
+  S.cam({ frame: 'eternity', size: 'MCU', side: 42, fov: 32 }, { t: at(l157, 157, /fast/i) - 0.2 });
   S.cam({ frame: 'pride', size: 'MCU', side: -24 }, { t: at(l157, 157, /alone/i) - 0.5 });
   S.cam({ frame: 'eternity', size: 'CU', side: 26 }, { t: at(l157, 157, /needed/i) - 0.3 });
   t = l157.t1 + 0.1;
@@ -241,7 +245,7 @@ export async function build(S, { stage, set, chars }) {
   S.face('pride', 'angry', { t }).gest('pride', 'flinch', { t, dur: 0.5 });
   S.move('pride', 7.5, 7.0, { t: t + 0.6, dur: 1.6, mode: 'run' });
   S.key('crack', 0, { t: 0 }).key('crack', 1, { t: t + 0.1, dur: 0.2 });
-  S.cam({ frame: 'pride', size: 'MS', side: -10 }, { t: t - 0.1 });
+  S.cam({ frame: 'pride', size: 'MWS', side: -70 }, { t: t - 0.1 });
   S.cam({ pos: [-3.6, 1.5, 2.8], look: [-1.0, 1.0, 0.0], fov: 50 }, { t: t + 1.2 });
   S.gfx('busted', { t: t + 1.2, dur: 2.0, sub: 'LIE #3: "Real geniuses work alone."' });
   S.gfx('score', { t: t + 1.6, dur: 3.6, n: 3, tick: 0.7 });
@@ -261,7 +265,7 @@ export async function build(S, { stage, set, chars }) {
   S.look('drakon', 'grace', { t });
   S.key('boot', 0, { t: 0 }).key('boot', 1, { t: t + 0.4, dur: 2.0 });
   S.sfx('drakon_breath', { t: t + 0.3, gain: 0.5 });
-  S.cam({ pos: [GR[0] - 1.6, 0.35, GR[1] + 1.3], look: [GR[0], 0.25, GR[1]], fov: 40, to: { pos: [GR[0] - 1.3, 0.4, GR[1] + 1.1] } }, { t: t + 0.1 });
+  S.cam({ pos: [GR[0] - 0.95, 0.42, GR[1] + 0.8], look: [GR[0], 0.22, GR[1]], fov: 42, to: { pos: [GR[0] - 0.8, 0.45, GR[1] + 0.68] } }, { t: t + 0.1 });
   S.cam({ pos: [-0.3, 1.35, 4.4], look: [-0.1, 1.55, 0.4], fov: 50 }, { t: t + 1.6 });
   S.look('grace', 'drakon', { t: t + 0.5 }).face('grace', 'scared', { t: t + 0.6 });
   S.at(t + 2.6);
@@ -277,6 +281,7 @@ export async function build(S, { stage, set, chars }) {
   S.key('shake', 0, { t: 0 }).key('shake', 1, { t: t + 0.6, dur: 0.4 }).key('shake', 0.3, { t: t + 4.0, dur: 1.0 });
   S.face('grace', 'prayer', { t: t + 1.9, blend: 0.5 });
   S.at(t + 2.5);
+  S.music('cue:hope', { t: S.cursor - 0.6, gain: 0.13, fadeIn: 1.2 });
   const l165 = S.line(165, { face: 'prayer', energy: 0.35, look: false });
   verse(l165, 165, /What/i, /thee/i, 'What time I am afraid, I will trust in thee.', 'Psalm 56:3', 1.4);
   S.key('shake', 0, { t: l165.t1, dur: 1.0 });
@@ -295,8 +300,11 @@ export async function build(S, { stage, set, chars }) {
   S.gest('drakon', 'flinch', { t: t + 0.15, dur: 0.6 });
   S.at(t + 1.1);
   const l168 = S.line(168, { cam: { pos: [GR[0] + 1.1, 1.0, GR[1] + 1.4], look: [GR[0], 0.85, GR[1]], fov: 44 }, face: 'brave', energy: 1.2, look: false });
-  const l169 = S.line(169, { cam: { pos: [GR[0] + 0.6, 1.2, GR[1] + 2.4], look: [GR[0] - 0.3, 0.7, GR[1] - 2.2], fov: 52 }, face: 'brave', energy: 1.5, look: false });
+  const l169 = S.line(169, { cam: { pos: [GR[0] - 1.0, 0.5, GR[1] - 1.7], look: [GR[0] + 0.4, 1.1, GR[1]], fov: 50, to: { pos: [GR[0] - 0.9, 0.48, GR[1] - 1.55] } }, face: 'brave', energy: 1.5, look: false });
   S.pose('grace', 'point', { t: l169.t0 - 0.1, blend: 0.3 }).turn('grace', [-1.5, -3.6], { t: l169.t0 - 0.2, dur: 0.4 }).look('grace', [-1.5, 0.2, -3.6], { t: l169.t0 - 0.1 });
+  const tNamed = at(l169, 169, /^named/i), RISE = 15.0, tRiseM = Math.max(l166.t0 - 0.3, tNamed - RISE);
+  S.music('cue:rise', { t: tRiseM, offset: tRiseM - (tNamed - RISE), gain: 0.28, fadeIn: 0.6 });
+  S.music('cue:triumph', { t: tNamed, gain: 0.3, fadeIn: 0.01 });
   verse(l169, 169, /The/, /Night/i, 'And the darkness he called Night.', 'Genesis 1:5', 1.0);
   S.look('grace', 'drakon', { t: at(l169, 169, /His/) - 0.2 }).turn('grace', 90, { t: at(l169, 169, /His/) - 0.2, dur: 0.4 }).pose('grace', 'handsOnHips', { t: at(l169, 169, /His/), blend: 0.3 });
   S.cam({ frame: 'grace', size: 'MCU', side: 28 }, { t: at(l169, 169, /His/) - 0.3 });
