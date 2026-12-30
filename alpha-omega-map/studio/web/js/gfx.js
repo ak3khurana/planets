@@ -224,6 +224,61 @@ const DRAW = {
     g.strokeStyle = C.night; g.lineWidth = 8; rrect(g, -330, -70, 660, 140, 70); g.stroke();
     g.fillStyle = C.night; g.font = '72px Luckiest'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TRY IT AT HOME!', 0, 8);
     if (it.sub) { g.font = '600 38px Fredoka'; const sw = g.measureText(it.sub).width + 60; g.fillStyle = C.night; rrect(g, -sw / 2, 92, sw, 64, 32); g.fill(); g.fillStyle = '#fff'; g.fillText(it.sub, 0, 126); }
+    if (it.lines) {   // a few steps, one under another
+      g.font = '600 36px Fredoka'; const lw = Math.max(...it.lines.map(l => g.measureText(l).width)) + 70;
+      g.fillStyle = 'rgba(13,12,32,0.88)'; rrect(g, -lw / 2, 92, lw, it.lines.length * 52 + 34, 30); g.fill();
+      it.lines.forEach((l, i) => { const k = clamp((u - 0.5 - i * 0.35) / 0.3, 0, 1); g.globalAlpha = a * k; g.fillStyle = '#fff'; g.fillText(l, 0, 134 + i * 52); });
+      g.globalAlpha = a;
+    }
+    g.restore();
+  },
+  // the water cycle: a bouncy four-step circle; each step pops in, then a bright dot runs round and round
+  cycle(g, u, it) {
+    const dur = it.dur ?? 5, a = env(u, dur, 0.3, 0.35);
+    if (a <= 0) return;
+    const cx = W * (it.x ?? 0.5), cy = H * (it.y ?? 0.45), R = 215, IR = 70;
+    g.save(); g.globalAlpha = a;
+    g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 24;
+    g.fillStyle = 'rgba(13,12,32,0.8)'; rrect(g, cx - R - 400, cy - R - 150, 2 * (R + 400), 2 * (R + 150), R + 150); g.fill(); g.shadowColor = 'transparent';
+    // classic layout, clockwise: sea warms and rises on the left, cloud on top, rain on the right, the sea collects below
+    const ang = [Math.PI, Math.PI * 1.5, Math.PI * 2, Math.PI * 2.5];
+    const run = clamp((u - 0.2) / 1.2, 0, 1);
+    g.strokeStyle = C.sky; g.lineWidth = 14; g.lineCap = 'round';
+    g.beginPath(); g.arc(cx, cy, R, Math.PI, Math.PI + run * Math.PI * 2); g.stroke();
+    // arrowheads between the steps
+    g.fillStyle = C.sky;
+    for (let i = 0; i < 4; i++) {
+      const m = Math.PI * (1.25 + i * 0.5);
+      if (run < (i + 0.5) / 4) continue;
+      g.save(); g.translate(cx + Math.cos(m) * R, cy + Math.sin(m) * R); g.rotate(m + Math.PI / 2);
+      g.beginPath(); g.moveTo(22, 0); g.lineTo(-14, -20); g.lineTo(-14, 20); g.closePath(); g.fill(); g.restore();
+    }
+    const steps = [['EVAPORATE', '#ff9a40', 'up'], ['CONDENSE', '#ffffff', 'cloud'], ['PRECIPITATE', '#7EC8F2', 'rain'], ['COLLECT', '#2a7fc0', 'sea']];
+    steps.forEach(([label, col, icon], i) => {
+      const k = outBack((u - 0.35 - i * 0.3) / 0.35);
+      if (k <= 0) return;
+      const x = cx + Math.cos(ang[i]) * R, y = cy + Math.sin(ang[i]) * R;
+      g.save(); g.translate(x, y); g.scale(k, k);
+      g.fillStyle = col; g.beginPath(); g.arc(0, 0, IR, 0, 7); g.fill();
+      g.strokeStyle = C.night; g.lineWidth = 6; g.stroke();
+      g.strokeStyle = C.night; g.fillStyle = C.night; g.lineWidth = 9; g.lineCap = 'round';
+      if (icon === 'up') { for (const dx of [-22, 0, 22]) { g.beginPath(); g.moveTo(dx, 32); g.bezierCurveTo(dx - 14, 10, dx + 14, -6, dx, -28); g.stroke(); } }
+      if (icon === 'cloud') { g.fillStyle = '#9fb0c8'; g.beginPath(); g.arc(-24, 8, 22, 0, 7); g.arc(4, -10, 28, 0, 7); g.arc(28, 8, 20, 0, 7); g.fill(); g.fillRect(-24, 8, 52, 22); }
+      if (icon === 'rain') { for (const [dx, dy] of [[-22, -20], [6, -4], [26, -26], [-6, 22], [22, 18]]) { g.beginPath(); g.moveTo(dx, dy); g.lineTo(dx - 6, dy + 18); g.stroke(); } }
+      if (icon === 'sea') { g.strokeStyle = '#fff'; for (const dy of [-12, 14]) { g.beginPath(); for (let x = -40; x <= 40; x += 4) g.lineTo(x, dy + Math.sin(x * 0.15) * 8); g.stroke(); } }
+      g.restore();
+      // labels sit outside the ring: left of the left step, right of the right one, above the top, below the bottom
+      g.font = '46px Luckiest'; g.textBaseline = 'middle';
+      const side = [[-IR - 22, 4, 'right'], [0, -IR - 36, 'center'], [IR + 22, 4, 'left'], [0, IR + 36, 'center']][i];
+      g.textAlign = side[2];
+      g.globalAlpha = a * clamp(k, 0, 1); g.lineWidth = 8; g.strokeStyle = C.night; g.fillStyle = col === '#2a7fc0' ? '#5aaee8' : col;
+      g.strokeText(label, x + side[0], y + side[1]); g.fillText(label, x + side[0], y + side[1]); g.globalAlpha = a;
+    });
+    // a bright drop running round and round
+    if (u > 1.6) { const p = Math.PI + (u - 1.6) * 2.2; g.fillStyle = C.lgold; g.shadowColor = C.lgold; g.shadowBlur = 30; g.beginPath(); g.arc(cx + Math.cos(p) * R, cy + Math.sin(p) * R, 17, 0, 7); g.fill(); g.shadowColor = 'transparent'; }
+    g.fillStyle = C.lgold; g.font = '50px Luckiest'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const tl = (it.title || 'ROUND AND|ROUND!').split('|');
+    tl.forEach((s, j) => g.fillText(s, cx, cy + (j - (tl.length - 1) / 2) * 56 + 4));
     g.restore();
   },
   // quiz panel: q, options [a, b, c], answer index, ring = seconds counted down from `ringAt`, reveal at `reveal`

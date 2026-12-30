@@ -314,6 +314,7 @@ def synth(name, dur=None):
             for j, k in enumerate(pick):
                 v = load(os.path.join(VOICE, files[k]), rate=rng.uniform(0.92, 1.08)).mean(axis=1)[::-1]
                 v = lp(v, 2600)
+                v = v[:n]
                 pos = int(rng.uniform(-0.5, 1.0) * n) % n
                 m = min(len(v), n - pos); x[pos:pos + m] += v[:m] * rng.uniform(0.3, 0.8)
                 if m < len(v):

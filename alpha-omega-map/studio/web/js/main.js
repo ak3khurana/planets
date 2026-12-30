@@ -14,6 +14,7 @@ import { buildGarden } from './sets/garden.js';
 import { buildGym, GYM } from './sets/gym.js';
 import { buildWaters } from './sets/waters.js';
 import { buildIce } from './sets/ice.js';
+import { buildLab2 } from './sets/lab2.js';
 
 const SETS = {
   livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
@@ -24,6 +25,7 @@ const SETS = {
   passage: (stage) => ({ set: buildPassage(stage), bounds: null }),
   margins: async (stage) => ({ set: await buildMargins(stage), bounds: null }),
   lab: async (stage) => ({ set: await buildLab(stage), bounds: null }),
+  lab2: async (stage) => ({ set: await buildLab2(stage), bounds: null }),
   path: async (stage) => ({ set: await buildPath(stage), bounds: null }),
   garden: async (stage) => ({ set: await buildGarden(stage), bounds: null }),
   gym: async (stage) => ({ set: await buildGym(stage), bounds: GYM }),

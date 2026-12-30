@@ -315,7 +315,9 @@ export async function buildLab(stage) {
   const rim = new THREE.DirectionalLight('#9fd0ff', 1.0); rim.position.set(-4, 4, -6); root.add(rim);
   const show = new THREE.PointLight('#ff4ab0', 0, 12, 1.5); show.position.set(0, 4, 0); root.add(show);
   const set = {
-    root, globe: gb, prism, bulb, lever, box, fan, beam, benches: [B1, B2, B3], screens,
+    root, globe: gb, prism, bulb, lever, box, fan, beam, benches: [B1, B2, B3], screens, canvasTex,
+    // the props only Episode 1's Light Lab uses, so a re-dress can put them away
+    ep1: [prism, beam, fan, bulb, swBox, lever, label, box, boxGlow, flame, candleM, core, candleL, trail, runner],
     obstacles: [], lights: { hemi, key, rim, show },
     // state: lever 0..1 (up/down), candle 0..1, beamRun 0..1 (around the globe), fan 0..1, white 0..1 (beam in),
     // show 0..1 (game-show lights), lit / litAmt (globe)
