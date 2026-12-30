@@ -469,6 +469,11 @@ def main(plan_path, out_path):
         path = os.path.join(MUSIC, name[4:] + ".wav") if name.startswith("cue:") else os.path.join(STUDIO, name)
         x = load(path)[int(e.get("offset", 0) * SR):]
         nxt = music_ev[i + 1] if i + 1 < len(music_ev) else None
+        if e.get("loop") and (nxt or e.get("dur")):
+            # a cue written to loop cleanly: repeat it until the next cue (or its duration)
+            need = int(((nxt["t"] - e["t"] + 1.0) if nxt else e["dur"]) * SR)
+            if need > len(x):
+                x = np.tile(x, (need // len(x) + 1, 1))[:need]
         end = len(x)
         if e.get("dur"):
             end = min(end, int(e["dur"] * SR))

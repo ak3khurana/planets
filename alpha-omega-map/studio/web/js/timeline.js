@@ -127,7 +127,7 @@ export class Scene {
     return this;
   }
   sfx(name, o = {}) { this.audio.push({ type: 'sfx', name, t: this.T(o), gain: o.gain ?? 1, dur: o.dur, rate: o.rate }); return this; }
-  music(file, o = {}) { this.audio.push({ type: 'music', file, t: this.T(o), gain: o.gain ?? 0.5, fadeIn: o.fadeIn ?? 1, fadeOut: o.fadeOut ?? 1.5, dur: o.dur, offset: o.offset ?? 0 }); return this; }
+  music(file, o = {}) { this.audio.push({ type: 'music', file, t: this.T(o), gain: o.gain ?? 0.5, fadeIn: o.fadeIn ?? 1, fadeOut: o.fadeOut ?? 1.5, dur: o.dur, offset: o.offset ?? 0, loop: !!o.loop }); return this; }
   // props: hold in a hand, or put somewhere (world pos + Euler degrees)
   prop(name, obj) { this.props[name] = { obj, keys: [] }; return this; }
   hold(name, who, side = 'R', o = {}) {

@@ -55,12 +55,21 @@ export async function build(S, { stage, set, chars }) {
   S.pose('eternity', 'gameShow', { t: l115.t0 + 0.9, blend: 0.3 }).pose('eternity', 'stand', { t: l115.t1 + 0.3, blend: 0.4 });
   const l116 = S.line(116, { cam: { frame: 'grace', size: 'MCU', side: -10 }, face: 'worried', energy: 0.8, gap: 0.5 });
   S.pose('grace', 'holdBook', { t: l116.t0, blend: 0.4 }).pose('grace', 'stand', { t: l116.t1 + 0.6, blend: 0.4 });
+  // WHAT DO YOU THINK? Selah turns to the viewer; a ticking beat to answer out loud
+  const tY = l116.t1 + 0.35, SY = P.selah, CY = [SY[0] + 0.5, SY[1] + 0.78];
+  S.turn('selah', CY, { t: tY - 0.4, dur: 0.5 });
+  S.cam({ pos: [CY[0], 0.5, CY[1]], look: [SY[0], 0.46, SY[1]], fov: 28, to: { pos: [CY[0] - 0.07, 0.49, CY[1] - 0.1] } }, { t: tY });
+  S.look('selah', [CY[0], 0.52, CY[1]], { t: tY - 0.1 }).face('selah', 'happy', { t: tY });
+  S.gest('selah', 'headTilt', { t: tY + 0.9, dur: 1.0 });
+  S.gfx('tryit', { t: tY + 0.15, dur: 2.9, head: 'WHAT DO YOU THINK?', sub: 'Is the dark bigger than the light? Say it out loud!', x: 0.5, y: 0.17 });
+  S.sfx('plink', { t: tY + 0.2, gain: 0.35 }).sfx('drumroll', { t: tY + 1.5, gain: 0.22, dur: 1.6 });
 
   // ---------------------------------------------------------------- the DARK switch
   const LEVER = [-1.0, 1.3, -2.12];
-  t = l116.t1 + 0.3;
+  t = tY + 3.1;
+  S.turn('selah', [-1.0, -1.35], { t: t - 0.3, dur: 0.5 });
   S.move('eternity', -0.95, -1.62, { t, dur: 0.5, yaw: 180 });
-  S.music('cue:lab', { t, gain: 0.16, fadeIn: 1.5, fadeOut: 2 });
+  S.music('cue:lab', { t, gain: 0.16, fadeIn: 1.5, fadeOut: 2, loop: true });
   S.cam({ pos: [-0.05, 1.45, -1.85], look: [-1.3, 1.22, -2.2], fov: 42 }, { t: t + 0.2 });
   S.look('eternity', [-1.0, 1.35, -2.2], { t }).look(['grace', 'blessing', 'selah'], [-1.9, 1.1, -2.2], { t: t + 0.2 });
   const flips = [t + 0.9, t + 1.8, t + 2.35, t + 2.75, t + 3.1];
@@ -90,7 +99,7 @@ export async function build(S, { stage, set, chars }) {
   S.look('eternity', BOX, { t: t + 0.3 }).look(['grace', 'blessing', 'selah'], BOX, { t: t + 0.6 });
   S.move('grace', -0.4, -0.75, { t: t + 0.3, dur: 1.0 }); S.move('blessing', -2.95, -0.45, { t: t + 0.3, dur: 0.8 }); S.move('selah', -1.2, -0.45, { t: t + 0.2, dur: 1.4 });
   S.at(t + 1.2);
-  const l118 = S.line(118, { cam: { pos: [-2.2, 1.55, -0.05], look: [-2.45, 1.2, -1.9], fov: 42 }, face: 'focused', energy: 1.0, look: false });
+  const l118 = S.line(118, { cam: { frame: 'eternity', size: 'MS', side: -60, fov: 40 }, face: 'focused', energy: 1.0, look: false });
   const tCandle = at(l118, 118, /tiny/i) + 0.1;
   S.key('roomDim', 0.75, { t: l118.t0 + 0.4, dur: 1.2 });
   S.pose('eternity', { armR: W('world', [BOX[0] + 0.05, BOX[1] + 0.32, BOX[2] + 0.12], [0.3, -1, 0.4], [0, -60, -20]) }, { t: tCandle - 0.9, blend: 0.4 }).pose('eternity', 'stand', { t: tCandle + 0.15, blend: 0.4 });
@@ -123,7 +132,7 @@ export async function build(S, { stage, set, chars }) {
   t = S.cursor;
   S.move('eternity', -2.25, 0.35, { t: t - 1.6, dur: 1.3, yaw: [GL[0], GL[2]] });
   S.move('grace', -1.3, 0.95, { t: t - 1.4, dur: 1.2, yaw: [GL[0], GL[2]] }); S.move('blessing', -2.6, -0.55, { t: t - 1.5, dur: 0.6, yaw: [GL[0], GL[2]] }); S.move('selah', -1.5, 0.1, { t: t - 1.4, dur: 1.0, yaw: [GL[0], GL[2]] }); S.move('truth', -1.1, 0.4, { t: t - 1.3, dur: 1.2, yaw: [GL[0], GL[2]] });
-  const l120 = S.line(120, { cam: { frame: 'eternity', size: 'MS', side: -20 }, face: 'mischief', energy: 1.3, gap: 0.15 });
+  const l120 = S.line(120, { cam: { frame: 'eternity', size: 'MCU', side: -40, fov: 34 }, face: 'mischief', energy: 1.3, gap: 0.15 });
   const tSnap = at(l120, 120, /FAST/i);
   S.pose('eternity', { armR: W('chest', [-0.55, 0.55, 0.5], [0, -1, 0], [0, -90, 0]) }, { t: tSnap - 0.35, blend: 0.2 }).gest('eternity', 'whip', { t: tSnap - 0.1, dur: 0.4 });
   S.sfx('spark_pop', { t: tSnap, gain: 0.6 }).sfx('whoosh', { t: tSnap + 0.05, gain: 0.55, rate: 1.4 });
@@ -145,14 +154,6 @@ export async function build(S, { stage, set, chars }) {
   S.pose('grace', { armR: W('chest', [-0.35, 0.4, 0.45], [0, -1, 0], [0, -90, 0]) }, { t: l122.t0 - 0.3, blend: 0.25 });
   S.gest('grace', 'beat', { t: l122.t0 + 0.2, dur: 0.4 }).gest('grace', 'beat', { t: l122.t0 + 0.8, dur: 0.4 });
   S.pose('grace', 'stand', { t: l122.t1 + 0.1, blend: 0.4 }).face('grace', 'sheepish', { t: l122.t1 });
-  // 123 the sun, 8 minutes 20 seconds
-  const l123 = S.line(123, { cam: { frame: 'eternity', size: 'MS', side: 30 }, face: 'focused', energy: 1.0 });
-  S.gfx('fact', { t: at(l123, 123, /eight/i) - 0.3, dur: 4.6, title: 'SUNLIGHT TO EARTH', value: 500, count: 1.4, fmt: (v) => `${Math.floor(v / 60)} min ${String(Math.round(v % 60)).padStart(2, '0')} s`, sub: 'about 150 million km' });
-  // 124 the internet rides on light
-  const l124 = S.line(124, { cam: { frame: 'eternity', size: 'MCU', side: -10 }, face: 'happy', energy: 1.1 });
-  S.cam({ pos: [-0.2, 2.7, 0.9], look: [-0.4, 3.0, -3.6], fov: 40 }, { t: at(l124, 124, /flashes/i) - 0.2 });
-  S.cam({ frame: 'grace', size: 'MCU', side: 6 }, { t: at(l124, 124, /Grandma/i) - 0.2 });
-  S.face('grace', 'joy', { t: at(l124, 124, /face/i) }).gest('grace', 'bounce', { t: at(l124, 124, /riding/i), dur: 0.6 });
 
   // ---------------------------------------------------------------- the prism and the rainbow
   const PR = [2.0, 1.55, -2.0];
@@ -187,7 +188,7 @@ export async function build(S, { stage, set, chars }) {
   tint.push([at(l127, 127, /closer/i), 0.8, '#2f7fe0']);
   tint.push([at(l127, 127, /different/i), 0.8, '#3fbf5a']);
   S.sfx('magic_shimmer', { t: at(l127, 127, /crystals/i), gain: 0.25 }).sfx('magic_shimmer', { t: at(l127, 127, /closer/i), gain: 0.25 });
-  S.cam({ group: ['grace', 'eternity'], size: 'MS', side: -20 }, { t: at(l127, 127, /closer/i) + 0.6 });
+  S.cam({ pos: [2.3, 1.95, -1.35], look: [0.8, 1.1, -0.5], fov: 42, to: { pos: [2.22, 1.92, -1.3] } }, { t: at(l127, 127, /closer/i) + 0.6 });
   S.cam({ pos: [1.55, 2.32, -1.25], look: [KAMI[0], KAMI[1] + 0.1, KAMI[2]], fov: 30 }, { t: at(l127, 127, /different/i) - 0.3 });
   const l128 = S.line(128, { cam: { frame: 'grace', size: 'MCU', side: 22 }, face: 'awe', energy: 1.0, to: 'kami' });
   S.face('grace', 'joy', { t: at(l128, 128, /bending/i) });
@@ -273,13 +274,20 @@ export async function build(S, { stage, set, chars }) {
     S.pose('grace', 'thinkChin', { t: t5 + 0.3, blend: 0.4 }).pose('blessing', 'thinkChin', { t: t5 + 0.6, blend: 0.4 }).pose('eternity', 'armsCrossed', { t: t5 + 0.5, blend: 0.4 });
     S.gest('truth', 'headTilt', { t: t5 + 1.2, dur: 1.4 }).gest('selah', 'nod', { t: t5 + 2.5, dur: 0.8 });
     S.cam({ ...QCAM, to: { pos: [0.0, 1.68, 3.15] } }, { t: t5 });
+    // reaction intercuts while YOU think: a thinker, a funny face, then back to the line-up for the reveal
+    const thinker = ['grace', 'blessing', 'eternity'][i], funny = ['truth', 'selah', 'echo'][i];
+    S.cam({ frame: thinker, size: 'MCU', side: i === 1 ? 12 : -12, height: 0.02, fov: 30 }, { t: t5 + 1.6 });
+    S.cam({ frame: funny, size: funny === 'echo' ? 'MCU' : 'CU', side: 8, height: funny === 'echo' ? 0.04 : 0.0, fov: 30 }, { t: t5 + 2.9 });
+    if (funny === 'echo') S.gest('echo', 'headTilt', { t: t5 + 3.0, dur: 0.9 });
+    if (funny === 'selah') S.gest('selah', 'headTilt', { t: t5 + 3.0, dur: 0.9 });
+    S.cam({ ...QCAM, fov: 44, to: { pos: [0.0, 1.72, 3.4] } }, { t: t5 + 4.0 });
     // reveal
     S.gfx('confetti', { t: tR, dur: 3.2 });
     S.sfx('ding_correct', { t: tR, gain: 0.6 }).sfx('crowd_cheer_small', { t: tR + 0.05, gain: 0.45 }).sfx('cymbal_swell_reveal', { t: tR - 0.6, gain: 0.25 });
     S.face([...KIDS, 'echo'], 'joy', { t: tR });
     S.pose(['grace', 'eternity', 'blessing', 'echo'], 'cheer', { t: tR + 0.05, blend: 0.2 }).pose(['grace', 'eternity', 'blessing', 'echo'], 'stand', { t: tR + 1.2, blend: 0.5 });
     S.gest('truth', 'spinHop', { t: tR + 0.1, dur: 0.9 }).gest('selah', 'hop', { t: tR + 0.1, dur: 0.5 });
-    S.cam(QCAM, { t: tR + 1.4 });
+    S.cam({ group: ['grace', 'truth', 'selah'], size: 'MS', side: 0, height: 0.0, fov: 34 }, { t: tR + 0.9 });
     S.at(tR + 0.6);
     const la = S.line(qq.a, { face: 'joy', energy: 1.5, look: false, gap: 0.6 });
     S.look('echo', EYE, { t: la.t0 });
