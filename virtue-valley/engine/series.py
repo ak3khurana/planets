@@ -11,7 +11,7 @@ SERIES = {
         colors=["#ffc83d", "#3d8bff", "#ff6fa8", "#4cd07d", "#ff8a2b", "#3ed6e0", "#9b6bff", "#ff4d4d",
                 "#9be04a", "#dde8ff"],
         counter="VIRTUE FRUITS", counter_n=10, hub="virtue_tree",
-        cta_start="Hi friends! If you love Virtue Valley, ask a grown-up to tap LIKE... and SUBSCRIBE! Then you'll never miss a Virtue Fruit!",
+        cta_start="Are you enjoying the story? Ask a grown-up to tap LIKE... and SUBSCRIBE, so you never miss a Virtue Fruit!",
     ),
     2: dict(
         title="The Fruit of the Spirit",
@@ -22,7 +22,7 @@ SERIES = {
         colors=["#ff4d6d", "#ffc83d", "#5cc8ff", "#9b6bff", "#4cd07d", "#ff8a2b", "#3d6bff", "#ff8fc8",
                 "#2fc4a8", "#ffd86b"],
         counter="SPIRIT FRUITS", counter_n=9, hub="vine_arbor",
-        cta_start="Hi friends! If you love Virtue Valley, ask a grown-up to tap LIKE... and SUBSCRIBE! Then you'll never miss a Spirit Fruit!",
+        cta_start="Are you enjoying the story? Ask a grown-up to tap LIKE... and SUBSCRIBE, so you never miss a Spirit Fruit!",
     ),
 }
 
