@@ -306,6 +306,80 @@ export function roastingPan() {
   return shadowAll(g);
 }
 
+// Ms. Osei's clipboard: hardboard, a scoring sheet, a steel clip. Faces +z, held upright.
+export function clipboard() {
+  const g = new THREE.Group();
+  const board = rbox(0.23, 0.31, 0.008, 0.012, std('#9a6a3a', 0.7)); g.add(board);
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.205, 0.26), new THREE.MeshStandardMaterial({ roughness: 0.9,
+    map: canvasTex(205, 260, (c, w, h) => {
+      c.fillStyle = '#fbfaf5'; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#2a3a6a'; c.font = 'bold 15px sans-serif'; c.fillText('JUDGING - SECTION C', 12, 34);
+      c.strokeStyle = '#b8c4d8'; c.lineWidth = 1.2;
+      for (let y = 56; y < h - 10; y += 22) { c.beginPath(); c.moveTo(12, y); c.lineTo(w - 12, y); c.stroke(); }
+      c.strokeStyle = '#3a4a7a'; c.lineWidth = 2; c.beginPath(); c.moveTo(16, 74); c.bezierCurveTo(40, 60, 70, 84, 110, 70); c.stroke();
+      c.beginPath(); c.moveTo(16, 118); c.bezierCurveTo(60, 104, 80, 126, 140, 112); c.stroke();
+    }) }));
+  sheet.position.set(0, -0.015, 0.0055); g.add(sheet);
+  const clip = rbox(0.09, 0.035, 0.014, 0.006, std('#c8ccd2', 0.25, { metalness: 0.9 })); clip.position.set(0, 0.145, 0.008); g.add(clip);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+
+// A ribbon rosette: a pleated ring, a printed centre and two notched tails. Faces +z; r is the centre's radius.
+export function rosette({ r = 0.045, color = '#2E6FD8', rim = '#f3d27a', text = ['HONORABLE', 'MENTION'], ink = '#1b2c5a', tails = 2.4 } = {}) {
+  const g = new THREE.Group();
+  const R = r * 1.65;
+  const ring = new THREE.CircleGeometry(R, 120);
+  const pos = ring.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), d = Math.hypot(x, y) / R, a = Math.atan2(y, x);
+    pos.setZ(i, r * 0.12 * Math.sin(a * 30) * d - r * 0.1 * d);
+    const k = 1 + 0.06 * Math.sin(a * 30) * d; pos.setX(i, x * k); pos.setY(i, y * k);
+  }
+  ring.computeVertexNormals();
+  g.add(new THREE.Mesh(ring, std(color, 0.55, { side: THREE.DoubleSide })));
+  const tex = canvasTex(256, 256, (c, w, h) => {
+    const gr = c.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#f1ead8');
+    c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const n = text.length;
+    text.forEach((t, i) => { c.font = `bold ${Math.min(52, Math.floor(300 / Math.max(5, t.length)))}px sans-serif`; c.fillText(t, w / 2, h / 2 + (i - (n - 1) / 2) * 50); });
+  });
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 }));
+  disc.position.z = r * 0.06; g.add(disc);
+  const rimM = std(rim, 0.3, { metalness: 0.6 });
+  const rimT = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.07, 8, 64), rimM); rimT.position.z = r * 0.06; g.add(rimT);
+  const L = r * tails, w = r * 0.8;
+  const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, -L); sh.lineTo(0, -L + w * 0.45); sh.lineTo(-w / 2, -L); sh.lineTo(-w / 2, 0);
+  for (const sx of [-1, 1]) {
+    const t = new THREE.Mesh(new THREE.ShapeGeometry(sh), std(color, 0.5, { side: THREE.DoubleSide }));
+    t.position.set(sx * r * 0.42, -r * 0.55, -r * 0.08); t.rotation.z = sx * 0.22; g.add(t);
+  }
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+
+// Mr. Baxter's work cap (to take off and put back on) and his canvas tool bag.
+export function workCap(color = '#2f4a6a') {
+  const g = new THREE.Group();
+  const m = std(color, 0.75, { side: THREE.DoubleSide });
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), m); crown.scale.set(1, 0.72, 1.08); g.add(crown);
+  const brim = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24, -Math.PI * 0.2, Math.PI * 1.4), m);
+  brim.rotation.x = -Math.PI / 2 + 0.12; brim.position.set(0, 0.005, 0.06); brim.scale.set(1, 0.85, 1); g.add(brim);
+  const button = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 6), m); button.position.y = 0.072; g.add(button);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+export function toolBag() {
+  const g = new THREE.Group();
+  const body = rbox(0.4, 0.2, 0.18, 0.04, std('#8a6a3a', 0.85)); body.position.y = 0.1; g.add(body);
+  const trim = rbox(0.41, 0.04, 0.185, 0.01, std('#4a3a2a', 0.7)); trim.position.y = 0.19; g.add(trim);
+  for (const [x, c] of [[-0.12, '#c33'], [-0.02, '#d8a822'], [0.09, '#6a6f78']]) { const h = rbox(0.025, 0.12, 0.025, 0.008, std(c, 0.5)); h.position.set(x, 0.24, 0); h.rotation.z = x * 2; g.add(h); }
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.012, 6, 24, Math.PI), std('#4a3a2a', 0.7)); strap.position.y = 0.2; g.add(strap);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  return g;
+}
+
 // The yellow A-frame CAUTION: WET FLOOR sign.
 export function wetFloorSign() {
   const g = new THREE.Group();
@@ -828,8 +902,8 @@ export async function buildGym(stage, { crowd = true } = {}) {
     clear(cl, t) {
       clearSky.material.opacity = cl; clearTop.material.opacity = cl; clearSky.material.map.offset.x = t * 0.003;
       rainOut.material.opacity = 0.22 * (1 - cl); glass.material.opacity = 0.6 * (1 - 0.7 * cl);
-      windowLight.intensity += 0.9 * cl; windowLight.color.set('#c7d3e4').lerp(new THREE.Color('#fff0d6'), cl);
-      key.intensity += 0.3 * cl;
+      const u = set.state.under || 0; windowLight.intensity = lerp(0.8, 0.15, u) + 0.9 * cl; windowLight.color.set('#c7d3e4').lerp(new THREE.Color('#fff0d6'), cl);
+      key.intensity = lerp(2.1, 0.35, u) + 0.3 * cl;
     },
     // Under the bleachers (0..1): the room's light falls away, and only the slats (and the Map) light the dust.
     // Call it from the scene's after() so it applies to the frame being rendered.
