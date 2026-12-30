@@ -130,6 +130,20 @@ Voices are still the placeholder text-to-speech voices. They lock timing for ani
 | Act Three | −6 s |
 | Next-time trailer | +2 s |
 
+**As built: 20:58**, or 20:42 before the 16-second end slate. The trims landed, but the new teaser, the fuller Light
+Lab demonstrations and the end slate's next-episode footage added time back. That is 58 seconds over the 20-minute
+target. The cheapest further cut would be about a minute out of Act One and Act Four. Each part would then need a
+re-render (about 1.5 hours of machine time).
+
 ## v2 status
 
-The fixes above are being built into the studio scenes and re-rendered part by part. The finished cut and the checks run on it are recorded in `S01E01_Delivery_Notes.md`.
+All the fixes above are built into the studio scenes. The whole episode is being rendered again with the new natural
+hair (December 2026). The finished cut and the checks run on it are recorded in `S01E01_Delivery_Notes.md`, and the
+upload settings are in `S01E01_YouTube_Upload.md`.
+
+Checks run on the new parts:
+- An automatic scan for single broken frames (`studio/out/render/qc_glitch.py`). It confirmed the cold open's two
+  known glitches at frames 639 and 1016. Those are replaced by their neighbours in the final join. Its other hits were
+  the lamp's intended flickers.
+- Captions are rebuilt for the new cut (`audio/captions.py`). They now include the sound captions ([Truth growls],
+  [thunder crashes] and others) that the old version silently dropped.
