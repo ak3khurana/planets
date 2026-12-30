@@ -340,7 +340,8 @@ function angLerp(a, b, t) {
 export function perform(ch, perf, t) {
   const { pose, face, blink, gaze, root } = perf;
   ch.root.position.set(root.x, root.y || 0, root.z);
-  ch.root.rotation.y = root.yaw + (pose.rootYaw || 0) * Math.PI / 180;
+  // the whole rotation is set every frame, so a tilt a scene adds afterwards (a fall, a lie-down) never accumulates
+  ch.root.rotation.set(0, root.yaw + (pose.rootYaw || 0) * Math.PI / 180, 0);
   const base = ch.restPose || {};
   const merged = {};
   for (const [k, v] of Object.entries(pose)) if (k !== 'rootYaw') merged[k] = v;

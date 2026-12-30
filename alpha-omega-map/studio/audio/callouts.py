@@ -21,6 +21,8 @@ CALLOUTS = {
     "sign_lab": ("KIDS", "(excited, shouting)", "The Light Lab!"),
     "sign_meadow": ("KIDS", "(excited, shouting)", "Memory Meadow!"),
     "sign_title2": ("NARRATOR", "(warm, a storyteller)", "Episode two... The waters above!"),
+    "sign_ice": ("KIDS", "(excited, shouting)", "Pemba's Ice Shelf!"),
+    "sign_lab2": ("KIDS", "(excited, shouting)", "The Lab! Weather day!"),
 }
 
 

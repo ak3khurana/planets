@@ -222,6 +222,29 @@ def synth(name, dur=None):
             c = sum(np.sin(2 * np.pi * f * r * tt) / (1 + j) for j, r in enumerate((1.0, 2.76, 5.4, 8.93)))
             x[i:i + m] += (c * np.exp(-tt / 0.04) + bp(noise(m), 3000, 9000) * np.exp(-tt / 0.006) * 0.6) * np.exp(-k * 0.12) * rng.uniform(0.5, 1)
         return x
+    if name == "pins":   # a bowling strike: one deep thud, then a clatter of wooden pins
+        n = int(1.3 * SR); t = np.arange(n) / SR; x = np.zeros(n)
+        x += (np.sin(2 * np.pi * 70 * t) * np.exp(-t / 0.09) + lp(noise(n), 400) * np.exp(-t / 0.05)) * 0.9
+        for _ in range(26):
+            i = int(rng.uniform(0.04, 0.9) ** 1.6 * SR); m = int(0.09 * SR); tt = np.arange(m) / SR
+            f = rng.uniform(700, 1500)
+            x[i:i + m] += (np.sin(2 * np.pi * f * tt) * 0.6 + bp(noise(m), 1500, 5000) * 0.5) * np.exp(-tt / 0.025) * rng.uniform(0.25, 0.7)
+        return x * 0.8
+    if name == "chatter":   # teeth chattering with cold: quick light clicks in little bursts
+        n = int(1.6 * SR); x = np.zeros(n)
+        tk = 0.0
+        while tk < 1.5:
+            i = int(tk * SR); m = int(0.012 * SR)
+            x[i:i + m] += bp(noise(m), 2500, 7000) * env(m, 0.0005, 0.003) * rng.uniform(0.4, 0.8)
+            tk += rng.uniform(0.045, 0.07) + (0.18 if rng.uniform() < 0.12 else 0)
+        return x
+    if name == "ice_crack":   # a sharp crack that runs, then a low groan under the ice
+        n = int(2.2 * SR); t = np.arange(n) / SR; x = np.zeros(n)
+        for _ in range(40):
+            i = int(rng.uniform(0, 0.5) ** 1.3 * SR); m = int(0.03 * SR)
+            x[i:i + m] += bp(noise(m), 1500, 9000) * env(m, 0.0003, 0.006) * rng.uniform(0.4, 1.0)
+        x += np.sin(2 * np.pi * (55 + 12 * np.sin(2 * np.pi * 0.7 * t)) * t) * env(n, 0.2, 0.9) * 0.45
+        return x
     if name == "slide":
         n = int(1.4 * SR); t = np.arange(n) / SR
         return bp(noise(n), 1200, 6000) * np.sin(np.pi * t / 1.4) * 0.5

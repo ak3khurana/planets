@@ -696,12 +696,34 @@ def evening():
                  (HARP, 2, harp, {"vol": 95}), (FLUTE, 3, fl, {"vol": 85, "rev": 100})], 16
 
 
+def ice():
+    # Pemba's ice shelf: a waddling polar romp in G. Bassoon and pizzicato "oom-pah" feet, marimba and glockenspiel
+    # sparkle like snow, woodblock ticks; warm enough to sit under talk. 132 bpm, 32 bars (~58 s), loops.
+    bpm, bars = 132, 32
+    prog = ["G", "G", "C", "D", "G", "Em", "C", "D"]
+    ch = {"G": ("G2", "D3", "G4 B4 D5 B4"), "C": ("C3", "G2", "C5 E5 G5 E5"), "D": ("D3", "A2", "D5 F#5 A5 F#5"), "Em": ("E2", "B2", "E4 G4 B4 G4")}
+    bsn, pz, mar, gl, wb = [], [], [], [], []
+    for b in range(bars):
+        c = prog[b % 8]; r1, r2, ar = ch[c]; b0 = b * 4
+        pz += seq(f"{r1}:1 r:1 {r2}:1 r:1", start=b0, vel=88, stacc=0.4)
+        if b % 4 in (0, 2):
+            bsn += seq(f"r:1 {r1[0]}3:.5 r:.5 {r2[0]}3:.5 r:.5 {r1[0]}3:.5 r:.5", start=b0, vel=78, stacc=0.6)
+        notes = ar.split()
+        for k in range(4):
+            mar.append((b0 + k + 0.5, 0.3, p(notes[k]), 60 + (8 if k == 0 else 0)))
+        if b % 2 == 1:
+            gl += [(b0 + 3 + k * 0.25, 0.2, p(n) + 12, 50) for k, n in enumerate(notes)]
+        wb += [(b0 + k, 0.1, 76, 40 + (14 if k % 2 else 0)) for k in range(4)]
+    return bpm, [(BASSOON, 0, bsn, {"vol": 96}), (PIZZ, 1, pz, {"vol": 104}), (MARIMBA, 2, mar, {"vol": 96}),
+                 (GLOCK, 3, gl, {"vol": 70, "rev": 70}), (0, 9, wb, {"vol": 80})], bars * 4
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
         "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
         "lab": lab, "quiz": quiz, "think": think, "home": home, "gospel": gospel,
         "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "trunk": trunk, "sign": sign,
-        "slowmo": slowmo, "leak": leak, "cloud": cloud, "expanse": expanse, "evening": evening}
+        "slowmo": slowmo, "leak": leak, "cloud": cloud, "expanse": expanse, "evening": evening, "ice": ice}
 
 if __name__ == "__main__":
     import sys

@@ -23,5 +23,15 @@
   "voice": "086b7b59bee2c31a",
   "dur": 3.574,
   "who": "NARRATOR"
+ },
+ "sign_ice": {
+  "voice": "7ebf180ec9f167ac",
+  "dur": 1.343,
+  "who": "KIDS"
+ },
+ "sign_lab2": {
+  "voice": "4eaef49296adb288",
+  "dur": 2.153,
+  "who": "KIDS"
  }
 }
