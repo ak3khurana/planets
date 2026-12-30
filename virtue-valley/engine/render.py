@@ -201,6 +201,9 @@ class Stage:
         self.lines = plan.lines
         self.line_i = 0
         self.cam_line = None
+        self.shot_line = None         # line whose shot was last decided, and that shot (for variety)
+        self.shot_prev = None
+        self.shot_cur = None
         self.last_cut = -9
         self.last_speaker = None
         self.music = None
@@ -834,8 +837,8 @@ class Renderer:
             return "medium", ["applewood"]
         strong = m is not None and (m.emotion in STRONG or m.action is not None or m.delivery == "shout")
         if m is not None and m.look == "camera":
-            # talking straight to the viewer: always a medium or a close-up, never lost in a wide
-            return ("close" if strong or h < 0.5 else "medium"), [le.actors[0]]
+            # talking straight to the viewer: a close-up
+            return "close", [le.actors[0]]
         if strong:
             return ("close" if h < 0.45 else ("medium" if h < 0.95 else "wide")), [le.actors[0]]
         return ("medium" if h < 0.62 else ("close" if h < 0.83 else "wide")), [le.actors[0]]
@@ -881,6 +884,32 @@ class Renderer:
             z = max(1.0, z * 0.9)
         return cx, z
 
+    def fit_vertical(self, acts, keep, cx, cy, z):
+        """No head peeking up from the bottom edge: a character low in frame either shows their
+        whole face or drops out of frame (only matters when the camera follows someone up high)."""
+        hw = 960 / z
+        sy = lambda wy: 540 + (wy - cy) * z
+        kept = [a for a in acts if a.id in keep]
+        for a in acts:
+            if a.id in keep or a.id == "applewood" or a.move:
+                continue
+            if a.x + self.half_w(a) < cx - hw or a.x - self.half_w(a) > cx + hw:
+                continue                    # not in frame horizontally
+            h = a.ch.height
+            top_w = GROUND_Y + a.yo - h - 10
+            chin_w = GROUND_Y + a.yo - 0.55 * h
+            if sy(top_w) < 1080 and sy(chin_w) > 1020:
+                # option 1: push it fully out (the view moves up); keep the focus faces clear of the subtitles
+                c1 = top_w - 548 / z
+                if all(540 + (GROUND_Y + k.yo - 0.7 * k.ch.height - c1) * z <= 880 for k in kept):
+                    cy = min(cy, c1)
+                    continue
+                # option 2: bring the whole face in (the view moves down); keep the focus heads in frame
+                c2 = chin_w - 470 / z
+                if all(540 + (GROUND_Y + k.yo - k.ch.height - 10 - c2) * z >= 30 for k in kept):
+                    cy = max(cy, c2)
+        return cy
+
     def direct(self, st, cam, t, le, plan):
         """Set camera target; returns (smoothing tau, cut?)."""
         acts = [a for a in st.actors.values() if a.visible]
@@ -908,9 +937,21 @@ class Renderer:
         span = hi - lo + 420
         idx = next((i for i, l in enumerate(st.lines) if l is le), 0) if le is not None else 0
         opening = le is None or idx == 0
-        zw = clamp(1920 / span, 1.0, (1.12 if opening else 1.24) if len(xs) > 1 else 1.3)
+        zw = clamp(1920 / span, 1.0, (1.12 if opening else 1.24) if len(xs) > 1 else 1.15)   # a lone wide shows the world
         moving = any(a.move for a in acts)
         shot, focus = ("wide", []) if moving else self.shot_for(st, le)
+        # variety: the same speaker on consecutive lines alternates medium <-> close, never the same framing twice
+        if le is not None and not moving:
+            if le is not st.shot_line:
+                st.shot_line, st.shot_prev = le, st.shot_cur
+                m_ = le.mods
+                explicit = m_ is not None and (m_.shot or m_.look == "camera")
+                if (not explicit and st.shot_prev is not None and shot in ("medium", "close") and focus != ["applewood"]
+                        and st.shot_prev[0] == shot and st.shot_prev[1] == tuple(focus)):
+                    shot = "close" if shot == "medium" else "medium"
+                st.shot_cur = (shot, tuple(focus))
+            else:
+                shot = st.shot_cur[0] if st.shot_cur and st.shot_cur[1] == tuple(focus) else shot
         focus = [f for f in focus if f in st.actors and st.actors[f].visible]
         target = None
         keep = set(a.id for a in on) if shot == "wide" else set(focus)
@@ -977,6 +1018,8 @@ class Renderer:
             ty_ = ground_cy(z2) + (ty_ - ground_cy(tz_))
         else:
             ty_ = ty_ - (z2 - tz_) * 40
+        if not moving:
+            ty_ = self.fit_vertical(on, keep, tx_, ty_, z2)
         cam.set(tx_, ty_, z2)
         if snappy:
             return 0.12, False

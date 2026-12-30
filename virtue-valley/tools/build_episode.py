@@ -185,7 +185,7 @@ def main():
     final = os.path.join(a.out, base + ".mp4")
     dur = round(PLAN.duration * FPS) / FPS
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", wav, "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-t", f"{dur:.3f}",
                     "-metadata", f"title={long_title}",
                     "-metadata", "artist=Virtue Valley", "-metadata", "language=eng",
                     "-movflags", "+faststart", final], check=True)

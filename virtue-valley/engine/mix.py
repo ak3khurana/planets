@@ -56,6 +56,34 @@ def _smooth(env, att, rel):
     return out
 
 
+def deess(x, split=5000.0, thresh=0.15, att=0.0005, rel=0.03):
+    """Split-band de-esser: the band above `split` Hz is turned down only while its fast envelope
+    is above `thresh` (about the loudest 1 % of dialogue consonants); everything else is untouched.
+    lf + hf sums back to the input exactly when no gain is applied."""
+    from scipy.signal import butter, sosfiltfilt
+    x = x.astype(np.float64)
+    hf = sosfiltfilt(butter(4, split, "hp", fs=SR, output="sos"), x)
+    lf = x - hf
+    sq = hf * hf
+    w = int(0.001 * SR)
+    env = np.sqrt(np.convolve(sq, np.ones(w) / w, mode="same"))
+    # peak-hold style smoothing: fast attack, slower release (64-sample hop as in _smooth)
+    over = np.maximum(env / thresh, 1.0)
+    g_target = 1.0 / over
+    hop = 64
+    m = g_target[::hop]
+    a_dn = 1 - np.exp(-1 / max(1e-6, att * SR / hop))
+    a_up = 1 - np.exp(-1 / (rel * SR / hop))
+    o = np.empty_like(m)
+    v = 1.0
+    for i, t in enumerate(m):
+        v += (t - v) * (a_dn if t < v else a_up)
+        o[i] = v
+    # interpolate the gain sample by sample: a stepped gain on a loud high band would itself click
+    g = np.interp(np.arange(len(x)), np.arange(len(o)) * hop, o)
+    return (lf + hf * g).astype(np.float32)
+
+
 def build_audio(plan, out_wav):
     dur = plan.duration + 0.5
     n = int(dur * SR)
@@ -76,6 +104,8 @@ def build_audio(plan, out_wav):
             i = int(le.start * SR)
             # look-ahead: the music starts ducking a beat before the first syllable, never on top of it
             speech[max(0, i - int(DUCK_LEAD * SR)):i + len(a)] = 1.0
+    # de-ess: tame only the hardest consonant onsets ("t", "ch", "s") so they never tick on bright speakers
+    dlg = deess(dlg)
     # a small shared "room" glues the cast together like one studio session
     try:
         import pedalboard as pb
@@ -206,11 +236,11 @@ def build_audio(plan, out_wav):
     # loudness normalise to -14 LUFS (two-pass not needed for our consistent material)
     inp = ["-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw]
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y"] + inp +
-                       ["-af", "loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       ["-af", "loudnorm=I=-15:TP=-2.0:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True, check=True)
     js = r.stderr[r.stderr.rindex("{"): r.stderr.rindex("}") + 1]
     m = json.loads(js)
-    af = ("loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
+    af = ("loudnorm=I=-15:TP=-2.0:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
           "measured_thresh={input_thresh}:offset={target_offset}:linear=true").format(**m)
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", out_wav], check=True)
     os.remove(raw)
