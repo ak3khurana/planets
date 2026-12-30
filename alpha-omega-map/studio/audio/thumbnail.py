@@ -57,7 +57,7 @@ def outlined(base, xy, text, size, fill, stroke, sw, rot=0):
     base.alpha_composite(layer, (int(xy[0]), int(xy[1])))
 
 
-def brand_corner(base):
+def brand_corner(base, num='1'):
     # a gold Map-edge across the bottom-left corner holding a tiny parchment scroll with "1"
     d = ImageDraw.Draw(base)
     d.polygon([(0, H), (0, H - 150), (150, H)], fill=GOLD + (255,), outline=NIGHT + (255,))
@@ -68,7 +68,7 @@ def brand_corner(base):
     for cx in (x0, x0 + w):
         d.rounded_rectangle([cx - 7, y0 - 6, cx + 7, y0 + h + 6], 6, fill=(150, 90, 45, 255), outline=NIGHT + (255,), width=3)
     f = ImageFont.truetype(FONT, 46)
-    d.text((x0 + w / 2, y0 + h / 2 + 3), '1', font=f, fill=SCARLET + (255,), anchor='mm')
+    d.text((x0 + w / 2, y0 + h / 2 + 3), num, font=f, fill=SCARLET + (255,), anchor='mm')
 
 
 def main(src, out):
