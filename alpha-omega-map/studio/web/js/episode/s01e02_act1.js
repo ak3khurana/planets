@@ -356,10 +356,10 @@ export async function build(S, { stage, set }) {
   S.key('glow', 0.8, { t: 0 }).key('glow', 0, { t: tSw - 0.2, dur: 0.15 });
   S.key('sun', 0, { t: 0 }).key('sun', 1, { t: tSw + 0.1, dur: 2.2, ease: 'linear' }).key('sun', 2, { t: tSw + 2.3, dur: 1.4, ease: 'linear' });
   S.key('glow', 0.45, { t: tSw + 0.1, dur: 2.2 }).key('glow', 0.8, { t: tSw + 2.3, dur: 1.4 }).key('glow', 1.35, { t: tSw + 3.7, dur: 0.25, ease: 'out' }).key('glow', 1.05, { t: tSw + 4.2, dur: 1.5 });
-  S.key('rainbow', 0, { t: 0 }).key('rainbow', 1, { t: tSw + 3.75, dur: 0.6 });
+  S.key('rainbow', 0, { t: 0 }).key('rainbow', 1, { t: tSw + 3.75, dur: 0.6 }).key('rainbow', 0, { t: tSw + 10.4, dur: 1.6 });
   S.key('sweep', -0.5, { t: 0 }).key('sweep', 0.5, { t: tSw + 3.75, dur: 9, ease: 'linear' });
   S.sfx('electric_hum', { t: tSw + 0.1, gain: 0.12, dur: 3.6 });
-  S.key('show', 0, { t: 0 }).key('show', 1, { t: tSw + 0.1, dur: 1.2 }).key('show', 0, { t: tSw + 13, dur: 2.5 });
+  S.key('show', 0, { t: 0 }).key('show', 1, { t: tSw + 0.1, dur: 1.2 }).key('show', 0, { t: tSw + 10.4, dur: 1.6 });
   S.music('cue:wonder', { t: tSw + 0.3, gain: 0.36, fadeIn: 2.5, fadeOut: 2.0, dur: 16 });
   S.sfx('cymbal_swell_reveal', { t: tSw + 2.4, gain: 0.35 }).sfx('chime', { t: tSw + 3.75, gain: 0.35 });
   // the kids' faces in the red, then the orange
@@ -391,14 +391,14 @@ export async function build(S, { stage, set }) {
   const tPr = l23.t1 + 0.9;
   S.music('cue:mystery', { t: tPr - 0.2, gain: 0.3, fadeIn: 0.8, fadeOut: 1.5, dur: 14 });
   S.key('vis.pride', 1, { t: tPr - 0.1 });
-  const PRF = [LAMP.x + 0.95, LAMP.z + 0.42];
+  const PRF = [LAMP.x + 1.15, LAMP.z + 0.42];
   S.place('pride', PRF[0], PRF[1], [LAMP.x, LAMP.z], { t: tPr - 0.1 });
-  S.pose('pride', { spine: [32, 0, 0], neck: [26, 0, 0], head: [14, 0, 6] }, { t: tPr - 0.1, blend: 0 });
+  S.pose('pride', { spine: [16, 0, 0], neck: [12, 0, 0], head: [22, 0, 6] }, { t: tPr - 0.1, blend: 0 });
   S.look('pride', [DOME.x, DOME.y, DOME.z], { t: tPr - 0.1 });
   S.gest('pride', 'tilt', { t: tPr + 0.6, dur: 1.2 }).gest('pride', 'tilt', { t: tPr + 1.9, dur: 1.0, amt: -1 });
   // the mirror shot: over Pride's shoulder, its own face swimming in the lamp
-  S.cam({ pos: [LAMP.x - 0.2, 1.0, LAMP.z + 1.0], look: [LAMP.x + 0.22, 0.98, LAMP.z + 0.15], fov: 40, to: { pos: [LAMP.x - 0.17, 1.0, LAMP.z + 0.9], fov: 38 } }, { t: tPr });
-  S.key('glow', 0.65, { t: tPr - 0.3, dur: 0.3 });
+  S.cam({ pos: [LAMP.x - 0.5, 1.16, LAMP.z + 0.74], look: [LAMP.x + 0.26, 1.05, LAMP.z + 0.02], fov: 42, to: { pos: [LAMP.x - 0.44, 1.15, LAMP.z + 0.68], fov: 39 } }, { t: tPr });
+  S.key('glow', 0.3, { t: tPr - 0.3, dur: 0.3 });
   S.key('mirror', 0, { t: 0 }).key('mirror', 1, { t: tPr - 0.05 }).key('mirror', 0, { t: tPr + 3.0 });
   S.sfx('magic_shimmer', { t: tPr + 0.3, gain: 0.2 });
   // it slides round behind the table, to Eternity's ear
@@ -499,19 +499,20 @@ export async function build(S, { stage, set }) {
   S.face(['eternity', 'blessing', 'grace'], 'joy', { t: tS + 2.0 });
   // "Selah, we've got ten minutes. Can it wait?"
   const l27 = S.at(tS + 3.6).line(27, { look: false, to: 'selah', energy: 1.0, face: 'worried' });
-  S.cam({ pos: [0.9, 0.92, -6.25], look: [0.08, 0.98, -6.42], fov: 38 }, { t: l27.t0 - 0.2 });
+  S.cam({ pos: [1.09, 0.62, -6.06], look: [0.1, 0.92, -6.42], fov: 36, to: { pos: [1.05, 0.62, -6.07] } }, { t: l27.t0 - 0.2 });
   S.look('selah', 'eternity', { t: l27.t0 });
   // "No time passes at home while you're on the Map. But this can't wait."
   const l28 = S.at(l27.t1 + 0.4).line(28, { look: false, energy: 0.8, face: 'calm' });
-  S.cam({ pos: [0.6, 0.52, -5.5], look: [SEL[0], 0.4, SEL[1]], fov: 36, to: { pos: [0.61, 0.52, -5.58] } }, { t: l28.t0 - 0.2 });
+  const SELCU = { pos: [0.3, 0.58, -5.75], look: [SEL[0] - 0.02, 0.42, SEL[1] + 0.1], fov: 38 };
+  S.cam({ ...SELCU, to: { pos: [0.33, 0.58, -5.79] } }, { t: l28.t0 - 0.2 });
   S.look('selah', 'grace', { t: at(l28, 28, /But/i) });
   // "You're worried about the water above." looking up, as if through the seats, the roof and the rain
   const l29 = S.at(l28.t1 + 0.4).line(29, { look: false, energy: 0.85, face: 'calm' });
   S.look('selah', [SEL[0], 4, SEL[1] + 0.3], { t: l29.t0 - 0.2 });
   S.look(['eternity', 'blessing', 'grace'], [SEL[0], 4, SEL[1]], { t: l29.t0 + 0.4 });
-  S.cam({ pos: [0.68, 0.32, -5.9], look: [0.8, 3.0, -6.6], fov: 58, to: { look: [0.8, 3.1, -6.75] } }, { t: l29.t0 + 0.3 });
-  S.cam({ pos: [0.6, 0.52, -5.55], look: [SEL[0], 0.4, SEL[1]], fov: 33 }, { t: at(l29, 29, /Come/i) - 0.25 });
-  S.look('selah', 'blessing', { t: at(l29, 29, /Come/i) });
+  S.cam({ pos: [0.74, 0.46, -5.75], look: [0.77, 0.56, -6.25], fov: 46, to: { pos: [0.74, 0.44, -5.79], look: [0.77, 0.62, -6.25] } }, { t: l29.t0 + 0.3 });
+  S.cam({ ...SELCU, fov: 34 }, { t: at(l29, 29, /Come/i) - 0.25 });
+  S.look('selah', 'grace', { t: at(l29, 29, /Come/i) - 0.2 });
   // the Map rolls out of the satchel; Selah touches waypoint two; gold light folds around them
   const tMap = l29.t1 + 0.4;
   S.key('mapU', 0, { t: 0 }).key('mapU', 0.3, { t: tMap, dur: 1.2, ease: 'out' });
@@ -519,15 +520,15 @@ export async function build(S, { stage, set }) {
   const MAP0 = [SAT[0], -6.82];
   const WP2 = [MAP0[0] - (WAYPOINTS[1][1] - 0.5) * MAP_W, MAP0[1] + WAYPOINTS[1][0] * MAP_LEN];
   S.look(['eternity', 'blessing', 'grace', 'selah'], [WP2[0], 0, WP2[1]], { t: tMap + 0.4 });
-  S.cam({ pos: [WP2[0] + 0.45, 0.5, WP2[1] + 0.3], look: [WP2[0] - 0.08, 0.12, WP2[1] - 0.02], fov: 40, to: { pos: [WP2[0] + 0.4, 0.46, WP2[1] + 0.26] } }, { t: tMap });
+  S.cam({ pos: [WP2[0] - 0.36, 0.48, WP2[1] + 0.2], look: [WP2[0] + 0.08, 0.16, WP2[1]], fov: 44, to: { pos: [WP2[0] - 0.33, 0.46, WP2[1] + 0.19] } }, { t: tMap + 0.55 });
   const tTouch = tMap + 1.6;
-  S.move('selah', WP2[0] - 0.22, WP2[1] + 0.06, { t: tMap + 0.5, dur: 0.8, yaw: [WP2[0], WP2[1]] });
+  S.move('selah', WP2[0] + 0.17, WP2[1] + 0.02, { t: tMap + 0.2, dur: 0.45, yaw: [WP2[0], WP2[1]] });
   S.gest('selah', 'nod', { t: tTouch - 0.2, dur: 0.5 });
   S.key('pulse', 0, { t: 0 }).key('pulse', 1, { t: tTouch, dur: 0.4 });
   S.key('fold', 0, { t: 0 }).key('fold', 1, { t: tTouch + 0.2, dur: 1.6, ease: 'in' });
   S.sfx('chime', { t: tTouch, gain: 0.45 }).sfx('cymbal_swell_reveal', { t: tTouch + 0.1, gain: 0.45 }).sfx('whoosh', { t: tTouch + 1.3, gain: 0.9 });
   S.face(['eternity', 'blessing', 'grace'], 'awe', { t: tTouch });
-  S.cam({ pos: [1.25, 0.48, -5.25], look: [0.55, 0.4, -6.5], fov: 54, to: { pos: [1.2, 0.48, -5.4], fov: 48 } }, { t: tTouch + 0.3 });
+  S.cam({ pos: [0.05, 0.44, -5.42], look: [0.75, 0.32, -6.4], fov: 56, to: { pos: [0.1, 0.44, -5.5], fov: 50 } }, { t: tTouch + 0.3 });
   S.gfx('wash', { t: tTouch + 1.2, dur: 1.4, in: 0.5, out: 0.01, color: '#fff1c4' });
   S.at(tTouch + 2.6).end();
 
@@ -543,9 +544,9 @@ export async function build(S, { stage, set }) {
   // the mirror for Pride's shot: the lamp's brass and glass reflect the real room for these few seconds
   const mirrorRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
   const mirrorCam = new THREE.CubeCamera(0.05, 30, mirrorRT); mirrorCam.position.copy(DOME); set.root.add(mirrorCam);
-  const brass = [], glassM = set.lamp.userData.glassM;
+  const brass = [];
   set.lamp.traverse(o => { if (o.isMesh && o.material.metalness > 0.8 && !brass.includes(o.material)) brass.push(o.material); });
-  const brassEnv = brass.map(m => m.envMap), glassEnv = glassM.envMap;
+  const brassEnv = brass.map(m => m.envMap);
   const rb = set.lamp.userData.rb; rb.angle = 0.5; rb.penumbra = 0.25; rb.distance = 14;
   const ceilMats = [];
   set.root.traverse(o => { if (o.isMesh && o.material && o.material.emissiveIntensity > 0.3 && o.material.emissiveIntensity < 0.45 && !ceilMats.includes(o.material)) ceilMats.push(o.material); });
@@ -562,7 +563,7 @@ export async function build(S, { stage, set }) {
     const s = S.val('sun', t, 2);
     set.lamp.userData.set({ glow: S.val('glow', t, 0.8), rainbow: S.val('rainbow', t, 0), sweep: S.val('sweep', t, 0), spark: -1, smoke: -1, flicker: 0, t });
     const ud = set.lamp.userData, show = S.val('show', t, 0);
-    ud.light.intensity *= 1 + 5 * show; ud.light.distance = 6 + 4 * show; ud.rb.intensity *= 1 + 5 * show;
+    ud.light.intensity *= 1 + 5 * show; ud.light.distance = 6 + 4 * show; ud.rb.intensity *= 1 + 1.2 * show;
     for (const m of ceilMats) m.emissiveIntensity = 0.38 * (1 - 0.85 * show);
     if (show > 0.01) ud.rb.target.position.set(Math.sin(S.val('sweep', t, 0)) * 1.6, 2.2, -0.35);
     ud.coreM.emissive.copy(sunCol(SUN, s)); ud.light.color.copy(sunCol(LIT, s)); ud.halo.material.color.copy(sunCol(LIT, s));
@@ -570,11 +571,9 @@ export async function build(S, { stage, set }) {
     const mir = S.val('mirror', t, 0) > 0.5;
     if (mir) {
       for (const m of brass) { m.envMap = mirrorRT.texture; m.envMapIntensity = 1.6; m.roughness = 0.12; }
-      glassM.envMap = mirrorRT.texture; glassM.opacity = 0.62; glassM.envMapIntensity = 2.0;
       set.lamp.visible = false; mirrorCam.update(stage.renderer, stage.scene); set.lamp.visible = true;
     } else {
       brass.forEach((m, i) => { m.envMap = brassEnv[i]; m.envMapIntensity = 1; m.roughness = 0.28; });
-      glassM.envMap = glassEnv; glassM.envMapIntensity = 1;
     }
     // the poster corner, the cards
     set.posters.blessing.userData.curl(S.val('curl', t, 0));
@@ -582,6 +581,8 @@ export async function build(S, { stage, set }) {
     // under the bleachers, and the Map's gold
     const u = S.val('under', t, 0), sp = S.val('spill', t, 0), flick = 0.9 + 0.1 * Math.sin(t * 5.3) * Math.sin(t * 2.1);
     set.under(Math.max(u, 0.45 * show));
+    // a soft fill from the slats overhead, not a lamp in the kids' laps
+    if (u > 0.01) { set.lights.underLight.position.set(0.4, 1.15, -5.7); set.lights.underLight.intensity = u * 0.5; }
     spill.material.opacity = sp * (1 - u) * 0.8 * flick;
     spillUnder.material.opacity = sp * u * 0.22 * flick;
     mapLight.intensity = sp * (u > 0.5 ? 0.35 : 3.2) * flick;
