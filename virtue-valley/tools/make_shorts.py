@@ -552,7 +552,7 @@ class ShortMaker:
         return out
 
     # ---------------------------------------------------------------- audio
-    def build_audio(self, spec, parts, total, out_wav):
+    def build_audio(self, spec, parts, total, out_wav, ceil=0.76):
         n = int((total + 0.2) * SR)
         voice = np.zeros(n, np.float32)
         rest = np.zeros(n, np.float32)
@@ -633,7 +633,7 @@ class ShortMaker:
 
         # phones: -14 LUFS with a true-peak ceiling of -1.5 dBTP. Speech alone has too much crest for a clean
         # linear gain, so: gain, then a look-ahead limiter on the rare peaks, re-measured until on target.
-        lim = "alimiter=limit=0.76:attack=4:release=60:level=false:latency=true"
+        lim = f"alimiter=limit={ceil:.3f}:attack=4:release=60:level=false:latency=true"
         gain = -14.0 - float(measure("")["input_i"])
         for _ in range(3):
             chain = f"volume={gain:.2f}dB,{lim}"
@@ -769,14 +769,43 @@ class ShortMaker:
             self.bg_cache[key] = cover_scene(setting, tm)
         return self.bg_cache[key]
 
+    def final_audio(self, spec, parts, total, base):
+        """AAC that stays under -1 dBTP after encoding: AAC rings past a sample-peak limiter on sharp consonants,
+        so measure the encoded file and pull the ceiling down until it fits."""
+        wav, m4a = base + ".wav", base + ".m4a"
+        ceil = 0.76
+        for _ in range(4):
+            self.build_audio(spec, parts, total, wav, ceil)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "aac", "-b:a", "192k", m4a], check=True)
+            r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", m4a, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                               capture_output=True, text=True).stderr
+            tp = float(r[r.rindex("Peak:"):].split()[1])
+            if tp <= -1.0:
+                break
+            ceil *= 10 ** ((-1.3 - tp) / 20)
+        os.remove(wav)
+        return m4a
+
+    def remux(self, spec, out_dir):
+        """Rebuild only the audio of an already-rendered Short and swap it in (video stream copied)."""
+        parts, total = self.resolve(spec)
+        base = os.path.join(out_dir, f"Virtue_Valley_Ep{self.num:02d}_Short_{spec['key']}_{spec['slug']}")
+        mp4 = base + ".mp4"
+        m4a = self.final_audio(spec, parts, total, base)
+        tmp = base + ".remux.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", m4a, "-map", "0:v", "-map", "1:a", "-c", "copy",
+                        "-shortest", "-movflags", "+faststart", tmp], check=True)
+        os.replace(tmp, mp4)
+        os.remove(m4a)
+        return mp4, total
+
     def make(self, spec, out_dir, thumb_path, preview=None):
         parts, total = self.resolve(spec)
         lines = self.timed_lines(parts)
         base = os.path.join(out_dir, f"Virtue_Valley_Ep{self.num:02d}_Short_{spec['key']}_{spec['slug']}")
-        wav = base + ".wav"
         vid = base + ".video.mp4"
         if preview is None:
-            self.build_audio(spec, parts, total, wav)
+            m4a = self.final_audio(spec, parts, total, base)
         proc = None if preview is not None else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{VW}x{VH}",
                                  "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
                                  "-crf", "18", "-vf", "eq=saturation=1.13:contrast=1.035", "-pix_fmt", "yuv420p",
@@ -798,6 +827,8 @@ class ShortMaker:
                 if first:
                     ctx.pop("vcam", None)
                 c = self.scene_frame(ctx, q["src0"] + u, 1 / FPS, first)
+                if u > q["dur"] - 1 / FPS - 1e-6 or preview is not None:
+                    last_bg = self._blurred(self.vsurf.makeImageSnapshot())   # clean plate: before any text
                 bspan = next(((b0, b1, ph) for (b0, b1, ph) in breath if b0 <= T < b1), None)
                 if bspan is not None:
                     b0, b1, ph = bspan
@@ -807,8 +838,6 @@ class ShortMaker:
                     hook_title(c, spec["title"], self.accent, (T - back) if back is not None else T)
                 brand(c, T)
                 captions(c, lines, T)
-                if u > q["dur"] - 1 / FPS - 1e-6 or preview is not None:
-                    last_bg = self._blurred(self.vsurf.makeImageSnapshot())
             elif q["kind"] == "question":
                 c = self.vsurf.getCanvas()
                 sp = q["sp"]
@@ -837,10 +866,10 @@ class ShortMaker:
         proc.stdin.close()
         proc.wait()
         mp4 = base + ".mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", m4a, "-map", "0:v", "-map", "1:a", "-c", "copy",
                         "-shortest", "-movflags", "+faststart", mp4], check=True)
         os.remove(vid)
-        os.remove(wav)
+        os.remove(m4a)
         return mp4, total
 
     def _blurred(self, img):
@@ -897,6 +926,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "output", "shorts"))
     ap.add_argument("--thumb", default=None)
     ap.add_argument("--list", action="store_true", help="print each Short's resolved timeline and exit")
+    ap.add_argument("--remux", action="store_true", help="rebuild only the audio of already-rendered Shorts")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     mk = ShortMaker(a.script)
@@ -910,7 +940,7 @@ def main():
             parts, total = mk.resolve(spec)
             print(spec["key"], f"{total:.1f}s", [(p["kind"], round(p["t0"], 1), round(p["dur"], 1)) for p in parts])
             continue
-        mp4, total = mk.make(spec, a.out, thumb)
+        mp4, total = mk.remux(spec, a.out) if a.remux else mk.make(spec, a.out, thumb)
         print(mp4, f"{total:.1f}s", flush=True)
 
 
