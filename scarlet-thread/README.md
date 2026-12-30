@@ -10,9 +10,9 @@ This folder holds the plan and a complete pilot of **Story 1 · In the Beginning
 | [`scope-and-sequence.md`](scope-and-sequence.md) | All 144 stories in 12 movements, with passages and each story's line to Christ (generated from `series/sequence.json`) |
 | [`stories/001-in-the-beginning.md`](stories/001-in-the-beginning.md) | The finished pilot chapter: Before We Read, the story, Look Closely, Follow the Thread, Treasure Words, Wonder & Talk, Pray, Deeper Roots |
 | `art/001/*.svg`, `art/001/png/` | The ten scene masters (layered vector) and their 1920×1080 stills |
-| `video/out/` | The pilot episode MP4 |
+| `video/out/` | Captions (`.srt`). The episode MP4s are written here by the pipeline and kept out of git for size: a 1080p master and a 95 MB 1080p cut, plus the 720p cut used by the page |
 | `video/001-youtube.md` | The upload title, description, chapters, tags, and three Shorts ideas |
-| `site/index.html` | The presentation page (published as a private claude.ai artifact) |
+| `site/index.html` | The presentation page (also on claude.ai as a private page) |
 
 ## The pipeline (all open source, all scriptable)
 

@@ -7,3 +7,5 @@ video/out/render.log
 video/out/*-master.mp4
 __pycache__/
 art/001/png/
+video/out/*.mp4
+site/*.mp4
