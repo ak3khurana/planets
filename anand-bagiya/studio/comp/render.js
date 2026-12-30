@@ -28,7 +28,8 @@ async function load(tl, t0 = -Infinity, t1 = Infinity) {
     if (s.card && s.card.plate) plates.add(s.card.plate);
     if (s.card && s.card.inner) { plates.add(s.card.inner.set); for (const a of s.card.inner.actors || []) sprites.add(a.sprite || a.id); }
   }
-  const R = { sprites: {}, plates: {} };
+  const R = { sprites: {}, plates: {}, images: {} };
+  for (const s of shots) if (s.card && s.card.image && !R.images[s.card.image]) R.images[s.card.image] = await C.loadImage(s.card.image);
   for (const n of sprites) R.sprites[n] = await A.loadSprite(n);
   for (const n of plates) {
     try { R.plates[n] = await A.loadPlate(n); } catch (e) { if (!process.env.ALLOW_MISSING) throw e; console.error('missing plate', n); }
@@ -204,4 +205,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { load, renderShot, indexBy, resolveKey, actorBox };
+module.exports = { load, renderShot, indexBy, resolveKey, actorBox, camAt };

@@ -14,6 +14,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "studio"))
 sys.path.insert(0, HERE)
 from director import Film  # noqa: E402
 
+import json  # noqa: E402
+
+B = json.load(open(os.path.join(HERE, "brand.json"), encoding="utf-8"))   # channel, series and episode names: change them here
+THUMB = os.path.abspath(os.path.join(HERE, "..", "studio", "build", "pilot", "thumbs", B["thumbnail"]))
 OKRA = ["tinku", "pinku", "chinku"]
 D = ("dissolve", 0.6)
 G = ("glow", 1.0)
@@ -30,6 +34,28 @@ def build(prefetch=False):
     # ================================================================ 0 · OPENING
     # The garden friends pop up; Nani welcomes the children; everyone says hello; the title.
     F.mark("0 opening")
+    # cold open: the story's big moment in two lines, then the episode's own thumbnail as its title
+    F.music("suspense", gain=0.24)
+    F.ambience("wind", 0.08)
+    F.shot("elah_close", sky="day", preset="day", actors=dict(goliath=(3.2, 3.0, "l", {"scale": 2.4, "emotion": "mock"}),
+           david=(-2.6, 0.9, "r", {"emotion": "brave"})), cam=dict(fit="close", on=["goliath"], zoom=0.92))
+    F.prop("spear", "goliath", off=(0.5, -0.3), rot=0.08, scale=0.85, layer="back")
+    F.prop("staff", "david", off=(0.48, -0.42), rot=0.08)
+    F.wait(0.5)
+    F.say("goliath", "कोई है?! कोई है जो मुझसे लड़े?", "booming", look="cam", act=("puff", 1.4))
+    F.shot(keep=True, cam=dict(fit="close", on=["david"]))
+    F.prop("sling", "david", off=(0.22, -1.0), scale=1.0, spinning=True, t0=F.t, t1=F.t + 2.6)
+    F.sfx("whirl", gain=0.35)
+    F.sfx("whirl", dt=1.1, gain=0.3)
+    F.say("david", "परमेश्वर के नाम से!", "brave", look="goliath", pause=0.4)
+    F.sfx("whoosh", gain=0.35)
+    F.music_stop()
+    F.card(dict(type="image", image=THUMB, label=f"{B['series']}  ·  कहानी {B['episode_no']}  ·  {B['bible_ref']}"), trans=G)
+    F.sfx("sparkle", dt=0.3, gain=0.3)
+    F.music("hope", gain=0.26)
+    F.wait(0.7)
+    F.vo(B["episode_title"] + "।", "warm")
+    F.wait(1.4)
     F.ambience("birds", 0.12)
     F.music("calm", gain=0.32)
     pops = dict(tinku=0.6, pinku=0.95, chinku=1.3, aloo=2.1, baingan=2.9, bholu=3.8)
@@ -37,7 +63,7 @@ def build(prefetch=False):
                  baingan=(3.0, 3.8, "f"), bholu=(-0.3, 1.6, "f"), chhotu=(1.9, 0.4, "f"), nani=(-6.2, 2.2, "f"))
     acts = {k: (v[0], v[1], v[2], {"t0": F.t + pops.get(k, 0)} if k in pops else {}) for k, v in cast0.items()}
     acts["chhotu"] = (1.9, 0.4, "f", {"t0": F.t + 5.0})
-    F.shot("garden_dusk", sky="dusk", preset="dusk", actors=acts, cam=dict(fit="wide", vw=2600, cx=0.62, cy=0.62), particles="dust")
+    F.shot("garden_dusk", sky="dusk", preset="dusk", actors=acts, cam=dict(fit="wide", vw=2600, cx=0.62, cy=0.62), particles="dust", trans=G)
     F.push("wide", dur=6.5, vw=3000, cx=0.48, cy=0.55)
     for k, dt in pops.items():
         F.act(k, "pop", 0.9, dt=dt)
@@ -54,7 +80,7 @@ def build(prefetch=False):
     F.prop("bell", "nani", off=(0.42, -0.62), scale=1.0, t0=F.t, t1=F.t + 3.2)
     F.sfx("bell", dt=0.2, gain=0.3)
     F.wait(1.0)
-    F.say("nani", "नमस्ते बच्चों! आनंद बगिया में आपका स्वागत है।", "warm", look="cam")
+    F.say("nani", f"नमस्ते बच्चो! {B['channel']} में आपका स्वागत है।", "warm", look="cam")
     F.shot(keep=True, cam=dict(fit="medium", on=["chhotu"]))
     F.say("chhotu", "नमस्ते! मैं हूँ छोटू।", "happy", look="cam", act=("hop", 0.6))
     F.shot(keep=True, cam=dict(fit="full", on=OKRA))
@@ -65,11 +91,7 @@ def build(prefetch=False):
     F.say("bholu", "और मैं हूँ भोलू — इस बगिया का सबसे बड़ा कद्दू!", "proud", look="cam", act=("puff", 1.6))
     F.shot(keep=True, cam=dict(fit="full", on=["tinku", "baingan", "bholu", "chhotu", "nani"]))
     F.say("nani", "आज की कहानी बहुत ख़ास है। पर पहले देखो, बगिया में क्या हो रहा है!", "warm", look="cam")
-    F.card(dict(type="title", plate="garden_dusk", sky="dusk", title="छोटा दाऊद, बड़ा परमेश्वर",
-                subtitle="कहानी 1  ·  1 शमूएल 16–17"), trans=G)
-    F.wait(1.0)
-    F.vo("छोटा दाऊद, बड़ा परमेश्वर।", "warm")
-    F.wait(1.8)
+    F.wait(0.6)
 
     # ================================================================ 1 · बगिया — शाम
     F.mark("1 garden")
@@ -167,7 +189,7 @@ def build(prefetch=False):
     F.sfx("page", dt=0.5, gain=0.3)
     F.wait(1.2)
     F.push("medium", on=["nani"], dur=8)
-    F.say("nani", "तो सुनो बच्चों… बहुत, बहुत पुरानी बात है…", "gentle")
+    F.say("nani", "तो सुनो बच्चो… बहुत, बहुत पुरानी बात है…", "gentle")
     F.sfx("harp", gain=0.35)
     # into the storybook
     F.card(dict(type="book", hold=1.4, inner=dict(set="hills", sky="day", preset="day", particles="dust",
@@ -260,7 +282,7 @@ def build(prefetch=False):
     F.shot("jesse", sky="day", preset="day", trans=D,
            actors=dict(aloo=(-1.4, 2.0, "r"), tinku=(1.6, 3.4, "f"), pinku=(2.7, 3.7, "f"), chinku=(3.8, 3.4, "f"),
                        lahsun=(-9.0, 1.2, "r")), cam=dict(fit="wide", vw=3000))
-    F.vo("एक दिन परमेश्वर ने अपने नबी शमूएल को यिशै के घर भेजा। परमेश्वर ने कहा था — यिशै के बेटों में से एक को मैंने राजा होने के लिए चुना है।", "warm")
+    F.vo("एक दिन परमेश्वर ने अपने नबी शमूएल को बेतलेहेम में यिशै के पास भेजा। परमेश्वर ने कहा था — यिशै के बेटों में से एक को मैंने राजा होने के लिए चुना है।", "warm")
     F.prop("horn", "lahsun", off=(0.4, -0.36), rot=0.3, scale=0.55)
     F.move("lahsun", x=-4.4, d=1.4, dur=2.6, ease="out")
     F.wait(2.7)
@@ -314,7 +336,7 @@ def build(prefetch=False):
     F.vo("ऐसे यिशै के सात बेटे सामने आए — पर परमेश्वर ने किसी को नहीं चुना।", "warm")
     F.shot(keep=True, cam=dict(fit="medium", on=["lahsun", "aloo"]))
     F.say("lahsun", "यिशै, क्या तेरे सब लड़के यही हैं?", "neutral", look="aloo")
-    F.say("aloo", "हाँ… वो… एक और है। सबसे छोटा। वो भेड़-बकरियाँ चरा रहा है।", "sorry", act=("wobble", 1.4))
+    F.say("aloo", "नहीं… वो… एक और है। सबसे छोटा। वो भेड़-बकरियाँ चरा रहा है।", "sorry", act=("wobble", 1.4))
     F.shot(keep=True, cam=dict(fit="full", on=OKRA))
     F.emote(OKRA, "mock")
     F.say(OKRA, "वो? वो तो बहुत छोटा है!", "mock", voice="tinku", act=("bounce", 1.4, {"amp": 0.5}), listen=False)
@@ -343,15 +365,17 @@ def build(prefetch=False):
     F.sfx("harp", gain=0.4)
     F.sfx("sparkle", dt=0.4, gain=0.35)
     F.emote("david", "awe")
-    F.effect("glory", 5, k=1.0, fade=0.6)
-    F.wait(2.8)
+    F.effect("glory", 12, k=1.0, fade=0.6)
+    F.wait(0.8)
+    F.vo("शमूएल ने तेल का सींग लिया, और दाऊद के भाइयों के बीच उसके सिर पर तेल डाला। इसे अभिषेक कहते हैं।", "gentle", pause=0.3)
+    F.vo("यह इस बात का निशान था — कि परमेश्वर ने दाऊद को राजा होने के लिए चुन लिया है।", "gentle", pause=0.6)
     F.shot(keep=True, cam=dict(fit="full", on=OKRA))
     F.emote(OKRA, "surprised")
     F.act(OKRA, "boing", 0.6)
     F.sfx("wow", gain=0.3)
     F.wait(1.3)
     F.shot(keep=True, cam=dict(fit="full", on=["david", "lahsun", "aloo"]))
-    F.vo("उस दिन से परमेश्वर का आत्मा दाऊद पर बल से उतरा। पर अभी वह राजा नहीं बना था — वह फिर से अपनी भेड़ों के पास लौट गया।", "warm")
+    F.vo("उस दिन से यहोवा का आत्मा दाऊद पर बल से उतरता रहा। पर अभी वह राजा नहीं बना था — वह फिर से अपनी भेड़ों के पास लौट गया।", "warm")
     F.emote("david", "happy")
     F.move("david", x=-10.5, d=0.9, dur=2.2)
     F.move("lamb1", x=-10.5, d=0.9, dur=2.2)
@@ -365,7 +389,7 @@ def build(prefetch=False):
     chilis = dict(chili1=(5.0, 2.6, "l"), chili2=(6.2, 3.0, "l"), chili3=(7.2, 2.4, "l"), chili4=(5.8, 1.6, "l"))
     F.shot("elah", sky="day", preset="day", trans=D, actors=dict(**soldiers, **chilis), cam=dict(fit="wide", vw=3200))
     F.push("wide", dur=12, vw=2500, cx=0.5, cy=0.55)
-    F.vo("कुछ समय बाद, पलिश्ती लोग इस्राएल से युद्ध करने आए। एक पहाड़ पर पलिश्तियों की सेना, दूसरे पहाड़ पर इस्राएल की सेना — और बीच में एक तराई।", "warm")
+    F.vo("कुछ समय बाद, पलिश्ती लोग — जो इस्राएल के दुश्मन थे — युद्ध करने आए। एक पहाड़ पर पलिश्तियों की सेना, दूसरे पहाड़ पर इस्राएल की सेना — और बीच में एक तराई।", "warm")
     F.shot(keep=True, actors=dict(goliath=(1.8, 6.5, "f", {"scale": 2.2, "t0": F.t + 3.6, "emotion": "proud"})),
            cam=dict(fit="wide", vw=3200))
     for k in range(3):
@@ -384,14 +408,14 @@ def build(prefetch=False):
            **{k: (v[0] + 1.0, v[1] + 3.2, v[2]) for k, v in chilis.items()}), cam=dict(fit="full", on=["goliath"]))
     F.prop("spear", "goliath", off=(0.46, -0.3), rot=0.06, scale=0.85, layer="back")
     F.emote(list(chilis), "angry")
-    F.vo("उसके सिर पर पीतल का टोप था, शरीर पर भारी कवच, और उसका भाला एक मोटे खंभे जैसा था।", "warm")
+    F.vo("उसके सिर पर पीतल का टोप था, शरीर पर भारी कवच, और उसका भाला बहुत मोटा और भारी था।", "warm")
     F.shot(keep=True, cam=dict(fit="medium", on=["goliath"]))
     F.move("goliath", x=-1.4, dur=3.0, hop=False, face=False)
     F.act("goliath", "wobble", 3.0, amp=0.5)
     for k in range(3):
         F.sfx("thud", dt=k * 1.0, gain=0.35)
     F.wait(1.2)
-    F.say("goliath", "अरे इस्राएलियों! तुम लड़ाई के लिए क्यों खड़े हो?", "loud", act=("puff", 1.5))
+    F.say("goliath", "अरे इस्राएलियो! तुम लड़ाई के लिए क्यों खड़े हो?", "loud", act=("puff", 1.5))
     F.shot(keep=True, cam=dict(fit="close", on=["goliath"]))
     F.say("goliath", "अपने में से एक आदमी चुनो, जो मुझसे लड़े!", "booming")
     F.say("goliath", "अगर वह मुझे हरा दे, तो हम तुम्हारे दास बन जाएँगे। पर अगर मैं उसे हरा दूँ, तो तुम हमारे दास बनोगे!", "proud",
@@ -585,7 +609,7 @@ def build(prefetch=False):
     F.view("david", "f")
     F.emote("david", "excited")
     F.look("david", "cam")
-    F.vo("आओ बच्चों, दाऊद के साथ गिनें!", "happy", pause=0.6)
+    F.vo("आओ बच्चो, दाऊद के साथ गिनें!", "happy", pause=0.6)
     nums = ["१", "२", "३", "४", "५"]
     words = ["एक!", "दो!", "तीन!", "चार!", "पाँच!"]
     row = [(0.9 + i * 0.62, 2.7) for i in range(5)]   # where the stones rest, in a row in front of David
@@ -610,7 +634,13 @@ def build(prefetch=False):
         F.sfx("tink", dt=tp + 0.5, gain=0.2)
     F.wait(1.3)
     F.emote("david", "brave")
-    F.vo("उसने पत्थर अपनी चरवाहे वाली थैली में रखे, गोफन हाथ में लिया — और गोलियत की ओर चल पड़ा।", "warm")
+    F.vo("उसने पत्थर अपनी चरवाहे वाली थैली में रखे, और अपना गोफन हाथ में लिया।", "warm", pause=0.3)
+    F.shot(keep=True, cam=dict(fit="close", on=["david"]))
+    F.prop("sling", "david", off=(0.22, -1.0), scale=1.0, spinning=True, t0=F.t + 0.4, t1=F.t + 5.5)
+    F.sfx("whirl", dt=0.4, gain=0.25)
+    F.sfx("whirl", dt=1.5, gain=0.22)
+    F.vo("गोफन — यानी रस्सी और चमड़े की एक पट्टी, जिससे चरवाहे पत्थर बहुत दूर तक फेंक सकते थे।", "warm", pause=0.4)
+    F.vo("फिर दाऊद गोलियत की ओर चल पड़ा।", "warm")
 
     # ================================================================ 8 · आमने-सामने
     F.mark("8 battle")
@@ -646,7 +676,12 @@ def build(prefetch=False):
            cam=dict(fit="full", on=["goliath", "david"]))
     F.prop("staff", "david", off=(0.48, -0.42), rot=0.08)
     F.prop("spear", "goliath", off=(0.5, -0.3), rot=0.08, scale=0.85, layer="back")
-    F.move("david", x=-0.4, d=1.2, dur=3.0, dt=1.2, face=False)
+    F.move("goliath", x=2.4, d=3.0, dur=2.6, dt=0.1, face=False)
+    for k in range(3):
+        F.sfx("thud", dt=0.35 + 0.85 * k, gain=0.4)
+        F.effect("shake", 0.22, k=0.3, dt=0.35 + 0.85 * k, fade=0.05)
+    F.move("david", x=-0.4, d=1.2, dur=2.2, dt=2.2, face=False)
+    F.sfx("whoosh", dt=2.2, gain=0.3)
     F.emote(["carrot1", "radish1"], "wonder", dt=2.0)
     F.vo("गोलियत दाऊद की ओर बढ़ा। पर दाऊद डरा नहीं — वह दौड़कर उसकी ओर गया!", "warm")
     F.wait(0.4)
@@ -796,10 +831,52 @@ def build(prefetch=False):
     F.mark("10 verse")
     F.music("calm", gain=0.22)
     F.ambience("crickets", 0.08)
+    # recap: three questions for the children watching; each gets a moment to answer before a friend does
+    quiz = dict(nani=(-7.0, 2.8, "r", {"emotion": "warm"}), chhotu=(-4.4, 0.8, "l", {"emotion": "happy"}),
+                tinku=(-2.5, 2.6, "l", {"emotion": "happy"}), pinku=(-1.3, 1.8, "l", {"emotion": "happy"}),
+                chinku=(-3.6, 1.4, "l", {"emotion": "happy"}), bholu=(1.0, 2.8, "l", {"emotion": "happy"}))
+    F.shot("garden_night", sky="night", preset="night", trans=D, particles="fireflies", actors=quiz,
+           cam=dict(fit="full", on=["nani", "chhotu", "bholu"]))
+    F.say("nani", "कहानी तो पूरी हुई! अब देखें, किसने ध्यान से सुना। तीन सवाल!", "happy", look="cam", pause=0.5)
+
+    def think():
+        F.emote(list(quiz), "wonder")
+        for k in range(3):
+            F.sfx("tick", dt=0.25 + 0.75 * k, gain=0.15)
+        F.wait(2.6)
+
+    F.shot(keep=True, cam=dict(fit="medium", on=["nani"]))
+    F.big("सवाल 1", dur=2.2, pos=(0.5, 0.16))
+    F.say("nani", "पहला सवाल — परमेश्वर ने सबसे लंबे भाई, एलीआब को क्यों नहीं चुना?", "warm", look="cam")
+    think()
+    F.shot(keep=True, cam=dict(fit="medium", on=["chhotu"]))
+    F.say("chhotu", "क्योंकि परमेश्वर बाहर का रूप नहीं, दिल देखता है!", "happy", look="cam")
+    F.sfx("ding", gain=0.25)
+    F.emote(list(quiz), "happy")
+    F.say("nani", "बिल्कुल सही!", "happy", pause=0.6)
+    F.shot(keep=True, cam=dict(fit="medium", on=["nani"]))
+    F.big("सवाल 2", dur=2.2, pos=(0.5, 0.16))
+    F.say("nani", "दूसरा सवाल — दाऊद ने नाले से कितने चिकने पत्थर उठाए थे?", "warm", look="cam")
+    think()
+    F.shot(keep=True, cam=dict(fit="full", on=OKRA))
+    F.say(OKRA, "पाँच!", "excited", voice="tinku", act=("hop", 0.5), listen=False)
+    F.sfx("ding", gain=0.25)
+    F.emote(list(quiz), "happy")
+    F.say("nani", "शाबाश!", "happy", pause=0.6)
+    F.shot(keep=True, cam=dict(fit="medium", on=["nani"]))
+    F.big("सवाल 3", dur=2.2, pos=(0.5, 0.16))
+    F.say("nani", "और तीसरा सवाल — दाऊद गोलियत के पास किसके नाम से गया था?", "warm", look="cam")
+    think()
+    F.shot(keep=True, cam=dict(fit="medium", on=["bholu"]))
+    F.say("bholu", "सेनाओं के यहोवा के नाम से!", "proud", look="cam", act=("puff", 1.2))
+    F.sfx("ding", gain=0.25)
+    F.emote(list(quiz), "happy")
+    F.shot(keep=True, cam=dict(fit="full", on=["nani", "chhotu", "bholu"]))
+    F.say("nani", "वाह, भोलू! तुमने तो बहुत ध्यान से सुना!", "happy", look="bholu", pause=0.8)
     F.shot("garden_night", sky="night", preset="night", trans=D, particles="fireflies",
            actors=dict(nani=(-5.8, 1.6, "r", {"emotion": "warm"})), cam=dict(fit="medium", on=["nani"]))
     F.view("nani", "f")
-    F.say("nani", "बच्चों, आज का याद-वचन है — भजन संहिता, अध्याय छप्पन, पद तीन।", "warm", look="cam")
+    F.say("nani", "बच्चो, आज का याद-वचन है — भजन संहिता, अध्याय छप्पन, पद तीन।", "warm", look="cam")
     verse = "जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।"
     words = verse.replace(",", "").replace("।", "").split()
     lines_ix = [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9]]
@@ -831,7 +908,7 @@ def build(prefetch=False):
                   chinku=(-3.6, 1.4, "l", {"emotion": "happy"}), bholu=(1.0, 2.8, "l", {"emotion": "happy"}))
     F.shot("garden_night", sky="night", preset="night", trans=D, particles="fireflies", actors=circle,
            cam=dict(fit="full", on=["nani", "chhotu", "bholu"]))
-    F.say("nani", "अच्छा बच्चों, बताओ — तुम्हें कब डर लगता है?", "warm", look="chhotu")
+    F.say("nani", "अच्छा बच्चो, बताओ — तुम्हें कब डर लगता है?", "warm", look="chhotu")
     F.shot(keep=True, cam=dict(fit="full", on=OKRA))
     F.say("tinku", "मुझे अँधेरे में!", "small")
     F.say("pinku", "मुझे जब बादल गरजते हैं!", "scared")
@@ -876,10 +953,10 @@ def build(prefetch=False):
           caption=("यहोवा अपना मुख तेरी ओर करे,\nऔर तुझे शान्ति दे।", "गिनती 6:26"), pause=1.2)
     F.say("chhotu", "आमीन…", "gentle", pause=2.5)
     F.card(dict(type="end", plate="garden_night", sky="night", preset="night", title="फिर मिलेंगे!",
-                next="अगली कहानी: नूह की बड़ी नाव", line3="आनंद बगिया — बगिया के दोस्तों के साथ बाइबल की कहानियाँ", particles="fireflies"), trans=G)
+                next=f"अगली कहानी: {B['next']}", line3=f"{B['channel']} — {B['tagline']}", particles="fireflies"), trans=G)
     F.music("night", gain=0.28)
     F.wait(2.0)
-    F.vo("अगली बार — नूह की बड़ी नाव!", "happy")
+    F.vo(f"अगली बार — {B['next']}!", "happy")
     F.wait(20.0 - 2.0)
     F.music_stop()
     return F
@@ -897,7 +974,8 @@ if __name__ == "__main__":
         print("prefetched")
     else:
         F = build()
-        dur = F.build(out, None, mix="--nomix" not in sys.argv)
+        en = json.load(open(os.path.join(HERE, "captions_en.json"), encoding="utf-8"))
+        dur = F.build(out, None, mix="--nomix" not in sys.argv, captions_en=en)
         print("duration", round(dur, 1))
         for t, m in F.markers:
             print(f"{int(t // 60)}:{t % 60:04.1f}  {m}")

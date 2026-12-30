@@ -155,6 +155,28 @@ function offscreen(k) { if (!_off[k]) _off[k] = createCanvas(W, H); return _off[
 function drawCard(ctx, R, TL, G, shot, t, renderSet) {
   const c = shot.card, u = t - shot.t0, d = shot.t1 - shot.t0;
   if (c.type === 'black') { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); return; }
+  if (c.type === 'image') {
+    // a finished picture (the episode's thumbnail) shown full frame with a slow push-in, a sparkle sweep
+    // and an optional label band at the bottom (series and episode number)
+    const im = R.images[c.image];
+    const z = 1 + (c.zoom || 0.06) * easeInOut(clamp(u / Math.max(0.1, d)));
+    if (im) { ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(im, -W / 2, -H / 2, W, H); ctx.restore(); }
+    const sw = clamp((u - 0.25) / 1.1);
+    if (sw > 0 && sw < 1) {
+      const x = lerp(-W * 0.3, W * 1.3, sw), g = ctx.createLinearGradient(x - 160, 0, x + 160, H * 0.2);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,250,220,0.28)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    if (c.label) {
+      const a = clamp((u - 0.6) / 0.5) * clamp((d - u) / 0.4);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(20,40,20,0.55)'; roundRect(ctx, W / 2 - 470, H * 0.885, 940, 84, 42); ctx.fill();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      S.outlinedText(ctx, c.label, W / 2, H * 0.885 + 44, 48, '#fff8e7', '#1b3a1b', 'Baloo', '700', 0.14);
+      ctx.globalAlpha = 1;
+    }
+    return;
+  }
   if (c.type === 'title' || c.type === 'end' || c.type === 'verse') {
     if (c.plate && R.plates[c.plate]) { // blurred living background
       const inner = { ...shot, card: null, set: c.plate, sky: c.sky || 'gold', preset: c.preset || 'day', actors: c.actors || [], cam: c.cam, dof: true, particles: c.particles || 'sparkle', props: [], free: [] };

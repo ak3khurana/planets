@@ -433,7 +433,7 @@ class Film:
         self.t = t0 + js["duration"]
 
     # ---- output
-    def build(self, out_dir, song_dir, mix=True):
+    def build(self, out_dir, song_dir, mix=True, captions_en=None):
         os.makedirs(out_dir, exist_ok=True)
         if self.cur is not None:
             self.cur["t1"] = self.t
@@ -446,24 +446,85 @@ class Film:
         with open(os.path.join(out_dir, "timeline.json"), "w") as f:
             json.dump(tl, f, ensure_ascii=False)
         write_srt(self.audio, os.path.join(out_dir, "captions_hi.srt"))
+        if captions_en:
+            missing = sorted({a["text"] for a in self.audio if a.get("kind") == "dialogue" and a.get("text") and a["text"] not in captions_en})
+            if missing:
+                print("no English caption for:", *missing, sep="\n  ")
+            write_srt(self.audio, os.path.join(out_dir, "captions_en.srt"), translate=captions_en)
         if mix:
             import mixer
             mixer.mix(self, os.path.join(out_dir, "mix.wav"), dur)
         return dur
 
 
-def write_srt(audio, path):
-    """Hindi captions for YouTube, one cue per spoken line, straight from the dialogue timeline."""
+def _cue_chunks(text, width=46, max_lines=2):
+    """Split a caption into cues of at most max_lines lines of about width characters.  Lines break between
+    phrases (after punctuation) where possible, long phrases break near their middle, and no line is left
+    with a single short word."""
+    import re
+    phrases = [p for p in re.split(r"(?<=[।,;!?—…:])\s+", text.strip()) if p]
+
+    # a line should not start with a word that leans on the one before it (postpositions, auxiliaries)
+    lean = {"के", "की", "का", "को", "से", "में", "पर", "ने", "तक", "हुई", "हुआ", "हुए", "है", "हैं", "था", "थी", "थे",
+            "हूँ", "हो", "भी", "नहीं", "लिए", "वाले", "वाली", "वाला", "सकते", "सकता", "रहा", "रही", "रहे", "दे", "दो", "दूँगा"}
+
+    def split_long(p):
+        if len(p) <= width:
+            return [p]
+        ws = p.split()
+        if len(ws) < 2:
+            return [p]
+        # nor end on a genitive (के/की/का), which binds to the noun after it
+        best = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(p) / 2) + (14 if ws[k] in lean else 0)
+                   + (10 if ws[k - 1] in ("के", "की", "का") else 0))
+        return split_long(" ".join(ws[:best])) + split_long(" ".join(ws[best:]))
+
+    parts = [q for p in phrases for q in split_long(p)]
+    lines = []
+    for q in parts:
+        if lines and (len(lines[-1]) + 1 + len(q) <= width or len(q) < 10 and len(lines[-1]) + 1 + len(q) <= width * 1.3):
+            lines[-1] = f"{lines[-1]} {q}"
+        else:
+            lines.append(q)
+    # a short last line joins the one before it if that stays readable
+    if len(lines) > 1 and len(lines[-1]) < 10 and len(lines[-2]) + 1 + len(lines[-1]) <= width * 1.3:
+        lines[-2:] = [f"{lines[-2]} {lines[-1]}"]
+    return ["\n".join(lines[i:i + max_lines]) for i in range(0, len(lines), max_lines)]
+
+
+def write_srt(audio, path, translate=None):
+    """Captions for YouTube, straight from the dialogue timeline.  Each spoken line becomes one or more cues
+    of at most two short lines, timed in proportion to their length.  translate: optional {hindi: other}
+    for a second language with the same timing (lines without a translation keep the Hindi)."""
     def ts(t):
         ms = int(round(t * 1000))
         return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
     lines = sorted((a for a in audio if a.get("kind") == "dialogue" and a.get("text")), key=lambda a: a["t"])
+    # two voices saying the same words together (a chorus "आमीन!") make one caption, not two
+    merged = []
+    for a in lines:
+        if merged and a["text"] == merged[-1]["text"] and a["t"] - merged[-1]["t"] < 0.5:
+            m = merged[-1]
+            m["dur"] = max(m["t"] + m["dur"], a["t"] + a["dur"]) - m["t"]
+            continue
+        merged.append(dict(t=a["t"], dur=a["dur"], text=a["text"]))
+    lines = merged
+    n = 0
     with open(path, "w", encoding="utf-8") as f:
-        for i, a in enumerate(lines, 1):
-            t1 = a["t"] + a["dur"] + 0.25
-            if i < len(lines):
-                t1 = min(t1, lines[i]["t"] - 0.02)
-            f.write(f"{i}\n{ts(a['t'])} --> {ts(t1)}\n{a['text']}\n\n")
+        for i, a in enumerate(lines):
+            t0, t1 = a["t"], a["t"] + a["dur"] + 0.25
+            if i + 1 < len(lines):
+                t1 = min(t1, lines[i + 1]["t"] - 0.02)
+            t1 = max(t1, t0 + 0.6)          # overlapping voices: every caption stays up long enough to read
+            text = (translate or {}).get(a["text"], a["text"])
+            chunks = _cue_chunks(text)
+            total = sum(len(c) for c in chunks)
+            t = t0
+            for c in chunks:
+                te = t + (t1 - t0) * len(c) / total
+                n += 1
+                f.write(f"{n}\n{ts(t)} --> {ts(te - 0.01 if c is not chunks[-1] else te)}\n{c}\n\n")
+                t = te
 
 
 TWEAKS = {

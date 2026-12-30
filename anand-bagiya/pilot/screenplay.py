@@ -15,8 +15,8 @@ STORY = {"david": "दाऊद", "goliath": "गोलियत", "saul": "र�
          "pinku": "अबीनादाब", "chinku": "शम्मा", "carrot": "सैनिक", "radish": "सैनिक", "chili": "पलिश्ती", "nani": "नानी"}
 
 SCENES = {
-    "0 opening": ("शुरुआत", "Dusk in Nani's garden. The friends pop up one by one; Nani rings her bell and welcomes the children; "
-                  "each friend says hello; the title."),
+    "0 opening": ("शुरुआत", "Cold open: Goliath's challenge and David's sling, then the episode's own thumbnail as its title "
+                  "card. Dusk in Nani's garden: the friends pop up one by one; Nani welcomes the children; each friend says hello."),
     "1 garden": ("बगिया — शाम", "The garden gets ready for tomorrow's fair. Bholu mocks Chhotu for being small; Chhotu hides; "
                  "Nani finds him and gathers everyone under the neem tree for a story."),
     "2 hills": ("बेतलेहेम की पहाड़ियाँ", "Young David keeps his father's sheep, rescues a lamb, and prays Psalm 23 with his harp. "
@@ -31,7 +31,8 @@ SCENES = {
     "8 battle": ("आमने-सामने", "Goliath mocks; David answers in the name of the LORD; one stone; the Philistines flee; "
                  "Saul asks whose son he is. (1 शमूएल 17:41–58)"),
     "9 garden night": ("वापस बगिया", "Bholu says sorry. The next evening at the fair, Chhotu is afraid, prays, and recites his poem."),
-    "10 verse": ("याद-वचन", "The memory verse, said three times with the words on screen. (भजन संहिता 56:3)"),
+    "10 verse": ("सवाल और याद-वचन", "Three recap questions, each with a pause for the children watching to answer first; the memory "
+                 "verse, said three times with the words on screen (भजन संहिता 56:3); what are you afraid of?; a prayer together."),
     "11 blessing": ("आशीष", "Nani speaks the blessing softly as the children fall asleep. (गिनती 6:24–26)"),
 }
 

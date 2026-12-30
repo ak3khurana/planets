@@ -32,24 +32,26 @@ ENSEMBLES = {
     "soldiers": [("squeak1", 0, 0.7, -0.35, 0.0), ("squeak2", 0, 0.7, 0.35, 0.02)],
 }
 
-# speaking voices for dialogue (studio/audio/act.py).  Every character is a natural neural voice, used as it
-# comes: only a gentle speaking rate and a small pitch offset, never vocoder processing.  The two native Hindi
-# voices carry the main roles; Brian (a multilingual voice) gives the older men a distinct timbre.  Chhotu,
-# the lead, is Swara raised to a child's pitch: the multilingual Ava and Emma mispronounced Hindi in
-# proof-listening (छोटा -> "चोना", लड़ूँगा -> "लंगाय").  Run studio/qa_speech.py after any recast.
-# Keep offsets small: calm, simple, peaceful voices.
+# speaking voices for dialogue (studio/audio/act.py).  Every character is a natural neural voice used as it
+# comes: a gentle speaking rate and at most a small pitch offset, never vocoder processing and never a big
+# pitch raise (a woman's voice pushed up to sound like a child came out comic).  Five voices read Hindi
+# cleanly in proof-listening (difference from the script 1-2%): Swara and Madhur (Hindi), Manohar (a
+# Marathi voice, Devanagari read as Hindi), William and Brian (multilingual).  Each scene's speakers get
+# different voices, so children can tell who is talking.  Ava, Emma, Andrew and the Nepali voices were
+# tested and rejected: they mispronounce Hindi.  Run studio/qa_speech.py after any recast.
 AVA, BRIAN = "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural"
+MANOHAR, WILLIAM = "mr-IN-ManoharNeural", "en-AU-WilliamMultilingualNeural"
 SPEAKERS = {
-    "nani":    dict(voice=SW,    pitch=-4,  rate=-8),    # also the storyteller (narration)
-    "chhotu":  dict(voice=SW,    pitch=45,  rate=2),     # Chhotu and David: a child, native Hindi (clearest in proof-listening)
-    "bholu":   dict(voice=MA,    pitch=0,   rate=-3),
-    "goliath": dict(voice=MA,    pitch=-2,  rate=-6, gain=1.5),
-    "baingan": dict(voice=BRIAN, pitch=4,   rate=-5),    # Saul
-    "tinku":   dict(voice=MA,    pitch=10,  rate=0),
-    "pinku":   dict(voice=MA,    pitch=16,  rate=2),
-    "chinku":  dict(voice=MA,    pitch=22,  rate=4),
-    "aloo":    dict(voice=BRIAN, pitch=-3,  rate=-9),    # Jesse
-    "lahsun":  dict(voice=MA,    pitch=-3,  rate=-12),   # Samuel
-    "soldier": dict(voice=MA,    pitch=18,  rate=5),
-    "chili":   dict(voice=BRIAN, pitch=10,  rate=6),
+    "nani":    dict(voice=SW,      pitch=-4,  rate=-8),    # Nani, also the storyteller (narration)
+    "chhotu":  dict(voice=MA,      pitch=14,  rate=0),     # Chhotu and David: a young man's voice, the clearest Hindi voice
+    "bholu":   dict(voice=MANOHAR, pitch=0,   rate=-3),    # Bholu
+    "goliath": dict(voice=MANOHAR, pitch=-3,  rate=-6, gain=1.5),   # Bholu as Goliath: slower and louder, no effects
+    "baingan": dict(voice=BRIAN,   pitch=4,   rate=-5),    # Saul
+    "tinku":   dict(voice=WILLIAM, pitch=8,   rate=0),     # Tinku and Eliab
+    "pinku":   dict(voice=BRIAN,   pitch=12,  rate=2),     # Pinku and Abinadab
+    "chinku":  dict(voice=SW,      pitch=24,  rate=4),     # Chinku and Shammah, the youngest okra
+    "aloo":    dict(voice=MANOHAR, pitch=-2,  rate=-9),    # Jesse: warm and unhurried
+    "lahsun":  dict(voice=WILLIAM, pitch=-4,  rate=-12),   # Samuel: deep, calm and slow
+    "soldier": dict(voice=WILLIAM, pitch=14,  rate=4),
+    "chili":   dict(voice=BRIAN,   pitch=10,  rate=6),
 }

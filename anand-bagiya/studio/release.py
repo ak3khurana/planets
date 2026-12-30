@@ -5,7 +5,7 @@
 <build> is the folder finish.py wrote (the film master, songs/ and thumbs/).  The release holds:
   - thumbs/*.jpg   1280x720, under YouTube's 2 MB limit, ready to upload; *_phone.png are the size checks
   - <film>_720p.mp4  the whole film, two-pass to fit under GitHub's 100 MB file limit
-  - captions_hi.srt  Hindi captions for YouTube, from the dialogue timeline
+  - captions_hi.srt, captions_en.srt  Hindi and English captions for YouTube, from the dialogue timeline
   - songs/*.mp4    song cuts at 720p, only for a film that has songs
 The 1080p master stays in the build folder: that is the file to upload to YouTube.
 """
@@ -62,11 +62,12 @@ def film(build, rel):
 
 
 def captions(build, rel):
-    src = f"{build}/captions_hi.srt"
-    if os.path.exists(src):
-        with open(src, encoding="utf-8") as f, open(f"{rel}/captions_hi.srt", "w", encoding="utf-8") as g:
-            g.write(f.read())
-        print("captions", f"{rel}/captions_hi.srt")
+    for lang in ("hi", "en"):
+        src = f"{build}/captions_{lang}.srt"
+        if os.path.exists(src):
+            with open(src, encoding="utf-8") as f, open(f"{rel}/captions_{lang}.srt", "w", encoding="utf-8") as g:
+                g.write(f.read())
+            print("captions", f"{rel}/captions_{lang}.srt")
 
 
 def songs(build, rel):
