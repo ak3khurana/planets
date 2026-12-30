@@ -31,7 +31,7 @@ SFX = ("crash crack pop whoosh ding sparkle chime tick bell thunder splash boing
        "drumroll applause birds wind heartbeat snore slide page gulp tada rustle clap").split()
 FX = ("flash lightning screen_shake sparkles hearts confetti ripple seed_glow rain_on rain_off "
       "fireflies_on fireflies_off stone stone_grow stone_crumble glow unglow spots bloom "
-      "golden_blossom lanterns leaves_fall timelapse splash dim undim vine_glory").split()
+      "golden_blossom lanterns leaves_fall timelapse splash dim undim vine_glory specs_up specs_down").split()
 SEG_TYPES = "COLD_OPEN TITLE STORY QUESTION MANTRA SEED QUIZ MISSION GROWNUPS TEASER OUTRO VERSE PARABLE DIAGRAM PRAYER".split()
 
 # ---- Series 2+: shadow-puppet Bible stories (PARABLE), diagrams, memory verses, prayer

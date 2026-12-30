@@ -75,6 +75,7 @@ class Actor:
         self.spots = False
         self.exit_after = None
         self.hop = None
+        self.specs = None             # Bo's spectacles: (t0, from, to)
         rnd = random.Random(hash(cid) % 9999)
         self.phase = rnd.uniform(0, 6.28)
         self.next_blink = rnd.uniform(0.5, 3.0)
@@ -112,6 +113,7 @@ class Actor:
         self.move = (t, t + dur, x0, x1, y0, y1, run)
         if abs(x1 - x0) > 4:
             self.facing = 1 if x1 > x0 else -1
+            self.facing_locked = False        # a walk ends any held @face turn
         self.exit_after = t + dur if exit_dir else None
 
     def update(self, t):
@@ -215,6 +217,10 @@ class Actor:
         elif not self.holding:
             self.carry_from = None
         p.bloom = self.bloom
+        if self.specs is not None:
+            t0, s0, s1 = self.specs
+            u = clamp((t - t0) / 0.35, 0, 1)
+            p.specs_up = s0 + (s1 - s0) * acting.out_back(u, 1.6) if u < 1 else s1
         return p, dx, dy, rot, wsx, wsy
 
 
@@ -379,15 +385,37 @@ class Stage:
             pr = self.find_prop(a[0])
             if pr:
                 pr["id"] = a[1]
-                self.particles.sparkle(pr["x"], pr["y"] - 50, t, "#ffe27a", 14)
+                holder = self.actors.get(pr["holder"]) if pr["holder"] else None
+                if holder is not None and hasattr(holder, "hand_world"):
+                    sx_, sy_ = holder.hand_world[0], holder.hand_world[1] - 30
+                else:
+                    sx_, sy_ = pr["x"], pr["y"] - 45 * pr["scale"]
+                if any(k in a[1] for k in ("cracked", "broken", "torn")):
+                    # a break: a puff of dust and a few chips, never celebratory sparkles
+                    self.particles.puff(sx_, sy_ + 20, t, "#efe4d2")
+                    rr = random.Random(int(t * 1000))
+                    for _ in range(7):
+                        ang = rr.uniform(-math.pi * 0.95, -math.pi * 0.05)
+                        sp = rr.uniform(160, 340)
+                        self.particles._add(t, "rock", sx_ + rr.uniform(-25, 25), sy_ + 10, math.cos(ang) * sp,
+                                            math.sin(ang) * sp, rr.uniform(0.5, 0.8), "#3f6fd0", rr.uniform(6, 11),
+                                            g=900, rot=rr.uniform(0, 360), vr=rr.uniform(-400, 400))
+                elif "golden" in a[1]:
+                    self.particles.sparkle(sx_, sy_, t, "#ffe27a", 22)
+                else:
+                    self.particles.puff(sx_, sy_, t)
         elif n == "give":
             pr = self.find_prop(a[0])
             if not pr:
                 self.add_prop(a[0], 0.5)
                 pr = self.props[-1]
+                pr["fresh_t"] = t                  # not on stage: it simply appears in the hand
+            fresh = pr.get("fresh_t") == t
+            giver = None
             for other in self.actors.values():      # a prop lives in one hand only
                 if other.holding == a[0] and other.id != a[1]:
                     other.holding = None
+                    giver = other
             if a[0] == "scarf" and a[1] == "gigi":   # Gigi puts her scarf back on
                 self.props.remove(pr)
                 if self.actors.get("gigi"):
@@ -399,10 +427,18 @@ class Stage:
             act = self.actors.get(a[1])
             if act:
                 act.holding = a[0]
-                if was_free and not kw.get("instant"):
+                if giver is not None and hasattr(giver, "hand_world") and not kw.get("instant"):
+                    # handed over: it flies in a little arc from one hand to the other
+                    giver.action, giver.action_t = "point", t - 0.25
+                    pr["handoff"] = (t, giver.hand_world[0], giver.hand_world[1], act.id, 0.62, 60.0)
+                    act.hold_t = t + 0.42
+                    pr["held_from"] = act.hold_t
+                elif was_free and not (kw.get("instant") or kw.get("quiet") or fresh):
                     high = pr["y"] < GROUND_Y + act.yo - 200
                     act.action, act.action_t = ("reach" if high else "pickup"), t
-                    act.hold_t = t + 0.32
+                    # the prop glides from where it sits into the reaching hand
+                    pr["handoff"] = (t + 0.12, pr["x"], pr["y"], act.id, pr["scale"], 18.0)
+                    act.hold_t = t + 0.54
                     pr["held_from"] = act.hold_t
                     self.beat = (t, act.id, [(pr["x"], pr["y"] - 90 * pr["scale"])], 1.5)
                 else:
@@ -480,6 +516,12 @@ class Stage:
             if act and (self.stone is None or self.stone["owner"] != target or self.stone.get("gone")):
                 s0 = self.r.stone_start.get(self.plan.index, {}).get(target, 1.0)
                 self.stone = {"owner": target, "size": s0, "target": s0, "t": t, "x": act.x - 90 * act.facing, "gone": False}
+        elif name == "specs_up":
+            if act:
+                act.specs = (t, 1.0, 1.0)
+        elif name == "specs_down":
+            if act:
+                act.specs = (t + 0.55, 1.0, 0.0)          # after the reach brings the hoof up to the forehead
         elif name == "stone_grow":
             if self.stone:
                 self.stone["target"] = min(2.6, self.stone["target"] * 1.3)
@@ -698,6 +740,20 @@ class Renderer:
         # props (not held)
         for pr in st.props:
             if pr["holder"] is None or t < pr.get("held_from", -9):
+                ho = pr.get("handoff")
+                if ho is not None and 0 <= t - ho[0] < 0.42 and ho[3] in st.actors:
+                    rcv = st.actors[ho[3]]
+                    x1, y1 = getattr(rcv, "hand_world", (rcv.x, GROUND_Y + rcv.yo - rcv.ch.height * 0.45))
+                    if PROP_SIZE.get(pr["id"], 80) >= 120:
+                        y1 += 0.62 * PROP_SIZE[pr["id"]] * 0.5
+                    v = acting.smooth((t - ho[0]) / 0.42)
+                    c.save()
+                    c.translate(ho[1] + (x1 - ho[1]) * v, ho[2] + (y1 - ho[2]) * v - ho[5] * math.sin(math.pi * v))
+                    sk = ho[4] + (0.62 - ho[4]) * v
+                    c.scale(sk, sk)
+                    draw_prop(c, pr["id"], t)
+                    c.restore()
+                    continue
                 sd = pr.get("setdown")
                 if sd is not None and 0 <= t - sd[0] < 0.42:
                     # carried things are set down: they ride the bending hand to the floor, no tumble

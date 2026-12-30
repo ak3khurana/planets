@@ -62,6 +62,7 @@ class Pose:
     sy: float = 1.0
     spots: bool = False
     scarf: bool = True          # Gigi's red scarf (hidden while it is "lost")
+    specs_up: float = 0.0       # Grandpa Bo's spectacles pushed up onto his forehead (0 = on his nose)
     holding: str = None
     seed: int = 0
     tears: float = 0.0
@@ -837,11 +838,14 @@ class Bo(Character):
         for s, ex in ((-1, -22), (1, 38)):
             draw_eye(c, ex, -300, 14, pose, hide, side=s, iris="#3a2a20")
             draw_brow(c, ex, -324, 30, pose, s, color="#f4f1ea", width=8, bushy=True)
-        # spectacles
+        # spectacles (on his nose, or pushed up on his forehead where he can't find them)
+        su = pose.specs_up
+        sy_ = -300 - 52 * su
+        sr = 22 - 3 * su
         for ex in (-22, 38):
-            c.drawCircle(ex, -300, 22, stroke("#c9a227", 3.4))
-            c.drawCircle(ex, -300, 22, fill("#ffffff", alpha=0.1))
-        c.drawLine(0, -302, 16, -302, stroke("#c9a227", 3.4))
+            c.drawCircle(ex, sy_, sr, stroke("#c9a227", 3.4))
+            c.drawCircle(ex, sy_, sr, fill("#ffffff", alpha=0.1 + 0.25 * su))
+        c.drawLine(0, sy_ - 2, 16, sy_ - 2, stroke("#c9a227", 3.4))
         draw_mouth(c, 10, -240, 26, pose, lip="#2a2024")
         c.restore()
         # stick in front hand
