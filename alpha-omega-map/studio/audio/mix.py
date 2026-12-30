@@ -343,7 +343,7 @@ def sfx(name, dur=None, rate=1.0):
             x = np.stack([np.interp(idx, np.arange(len(x)), x[:, c]) for c in range(2)], 1)
         x = x / (np.abs(x).max() or 1) * 0.7
     if dur and len(x) < dur * SR:  # loop with crossfades
-        n, xf = int(dur * SR), int(0.5 * SR)
+        n, xf = int(dur * SR), min(int(0.5 * SR), len(x) // 4)   # short clips: a shorter crossfade, so the loop advances
         out = np.zeros((n, 2)); pos = 0
         ramp = np.linspace(0, 1, xf)[:, None]
         while pos < n:
@@ -358,8 +358,8 @@ def sfx(name, dur=None, rate=1.0):
         x = out
     elif dur:
         x = x[:int(dur * SR)].copy()
-        f = int(0.3 * SR)
-        x[-f:] *= np.linspace(1, 0, f)[:, None]
+        f = min(int(0.3 * SR), len(x) // 2)   # a fade no longer than half the clip
+        if f > 0: x[-f:] *= np.linspace(1, 0, f)[:, None]
     return x
 
 
