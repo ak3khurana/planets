@@ -1,0 +1,477 @@
+{
+ "name": "kami",
+ "bones": [
+  {
+   "name": "hips",
+   "parent": null,
+   "pos": [
+    0.0,
+    0.205,
+    -0.09
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "pos": [
+    0.0,
+    0.225,
+    0.0
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "pos": [
+    0.0,
+    0.23,
+    0.08
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "chest",
+   "pos": [
+    0.0,
+    0.245,
+    0.14
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "pos": [
+    0.0,
+    0.27,
+    0.185
+   ]
+  },
+  {
+   "name": "ear.L",
+   "parent": "head",
+   "pos": [
+    0.04,
+    0.33,
+    0.16
+   ]
+  },
+  {
+   "name": "ear.R",
+   "parent": "head",
+   "pos": [
+    -0.04,
+    0.33,
+    0.16
+   ]
+  },
+  {
+   "name": "tail1",
+   "parent": "hips",
+   "pos": [
+    0.0,
+    0.2,
+    -0.17
+   ]
+  },
+  {
+   "name": "tail2",
+   "parent": "tail1",
+   "pos": [
+    0.0,
+    0.175,
+    -0.27
+   ]
+  },
+  {
+   "name": "fleg.L",
+   "parent": "chest",
+   "pos": [
+    0.042,
+    0.2,
+    0.09
+   ]
+  },
+  {
+   "name": "fleg2.L",
+   "parent": "fleg.L",
+   "pos": [
+    0.095,
+    0.125,
+    0.115
+   ]
+  },
+  {
+   "name": "fpaw.L",
+   "parent": "fleg2.L",
+   "pos": [
+    0.072,
+    0.028,
+    0.145
+   ]
+  },
+  {
+   "name": "bleg.L",
+   "parent": "hips",
+   "pos": [
+    0.04,
+    0.195,
+    -0.1
+   ]
+  },
+  {
+   "name": "bleg2.L",
+   "parent": "bleg.L",
+   "pos": [
+    0.098,
+    0.125,
+    -0.125
+   ]
+  },
+  {
+   "name": "bpaw.L",
+   "parent": "bleg2.L",
+   "pos": [
+    0.074,
+    0.028,
+    -0.14
+   ]
+  },
+  {
+   "name": "fleg.R",
+   "parent": "chest",
+   "pos": [
+    -0.042,
+    0.2,
+    0.09
+   ]
+  },
+  {
+   "name": "fleg2.R",
+   "parent": "fleg.R",
+   "pos": [
+    -0.095,
+    0.125,
+    0.115
+   ]
+  },
+  {
+   "name": "fpaw.R",
+   "parent": "fleg2.R",
+   "pos": [
+    -0.072,
+    0.028,
+    0.145
+   ]
+  },
+  {
+   "name": "bleg.R",
+   "parent": "hips",
+   "pos": [
+    -0.04,
+    0.195,
+    -0.1
+   ]
+  },
+  {
+   "name": "bleg2.R",
+   "parent": "bleg.R",
+   "pos": [
+    -0.098,
+    0.125,
+    -0.125
+   ]
+  },
+  {
+   "name": "bpaw.R",
+   "parent": "bleg2.R",
+   "pos": [
+    -0.074,
+    0.028,
+    -0.14
+   ]
+  },
+  {
+   "name": "tail3",
+   "parent": "tail2",
+   "pos": [
+    0.0,
+    0.125,
+    -0.345
+   ]
+  },
+  {
+   "name": "jaw",
+   "parent": "head",
+   "pos": [
+    0.0,
+    0.272,
+    0.195
+   ]
+  },
+  {
+   "name": "brow.L",
+   "parent": "head",
+   "pos": [
+    0.05,
+    0.33486,
+    0.245
+   ]
+  },
+  {
+   "name": "brow.R",
+   "parent": "head",
+   "pos": [
+    -0.05,
+    0.33486,
+    0.245
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "skin",
+   "mat": {
+    "color": "#1FB2A6",
+    "roughness": 0.5,
+    "sheen": 0.5,
+    "sheenColor": "#a8fff0",
+    "pattern": "scales",
+    "patternScale": 14,
+    "clearcoat": 0.25,
+    "shift": true
+   },
+   "count": 14997,
+   "tris": 29998,
+   "position": 0,
+   "normal": 179964,
+   "skinIndex": 359928,
+   "skinWeight": 479904,
+   "index": 719856
+  },
+  {
+   "name": "skin_decal",
+   "decal": true,
+   "mat": {
+    "decal": true
+   },
+   "count": 983,
+   "tris": 1781,
+   "position": 1079832,
+   "normal": 1091628,
+   "uv": 1103424,
+   "skinIndex": 1111288,
+   "skinWeight": 1119152,
+   "index": 1134880
+  },
+  {
+   "name": "jaw",
+   "mat": {
+    "color": "#1FB2A6",
+    "roughness": 0.5,
+    "sheen": 0.5,
+    "sheenColor": "#a8fff0",
+    "pattern": "scales",
+    "patternScale": 14,
+    "clearcoat": 0.25,
+    "shift": true
+   },
+   "count": 1501,
+   "tris": 2998,
+   "position": 1156252,
+   "normal": 1174264,
+   "skinIndex": 1192276,
+   "skinWeight": 1204284,
+   "index": 1228300
+  },
+  {
+   "name": "crest",
+   "mat": {
+    "color": "#2fd0b8",
+    "roughness": 0.45,
+    "sheen": 0.4,
+    "clearcoat": 0.25,
+    "shift": true
+   },
+   "count": 1525,
+   "tris": 2998,
+   "position": 1264276,
+   "normal": 1282576,
+   "skinIndex": 1300876,
+   "skinWeight": 1313076,
+   "index": 1337476
+  },
+  {
+   "name": "belly",
+   "mat": {
+    "color": "#F07F2C",
+    "roughness": 0.5,
+    "sheen": 0.4,
+    "sheenColor": "#ffd0a0",
+    "pattern": "scales",
+    "patternScale": 14,
+    "clearcoat": 0.25,
+    "shift": true
+   },
+   "count": 3002,
+   "tris": 6000,
+   "position": 1373452,
+   "normal": 1409476,
+   "skinIndex": 1445500,
+   "skinWeight": 1469516,
+   "index": 1517548
+  },
+  {
+   "name": "bars",
+   "mat": {
+    "color": "#E8572A",
+    "roughness": 0.5,
+    "sheen": 0.4,
+    "pattern": "scales",
+    "patternScale": 14,
+    "clearcoat": 0.25,
+    "shift": true
+   },
+   "count": 3008,
+   "tris": 6000,
+   "position": 1589548,
+   "normal": 1625644,
+   "skinIndex": 1661740,
+   "skinWeight": 1685804,
+   "index": 1733932
+  },
+  {
+   "name": "lips",
+   "mat": {
+    "color": "#F07F2C",
+    "roughness": 0.5,
+    "sheen": 0.4,
+    "sheenColor": "#ffd0a0",
+    "pattern": "scales",
+    "patternScale": 14,
+    "clearcoat": 0.25,
+    "shift": true
+   },
+   "count": 1001,
+   "tris": 1998,
+   "position": 1805932,
+   "normal": 1817944,
+   "skinIndex": 1829956,
+   "skinWeight": 1837964,
+   "index": 1853980
+  },
+  {
+   "name": "lipsLow",
+   "mat": {
+    "color": "#F07F2C",
+    "roughness": 0.5,
+    "sheen": 0.4,
+    "sheenColor": "#ffd0a0",
+    "pattern": "scales",
+    "patternScale": 14,
+    "clearcoat": 0.25,
+    "shift": true
+   },
+   "count": 752,
+   "tris": 1500,
+   "position": 1877956,
+   "normal": 1886980,
+   "skinIndex": 1896004,
+   "skinWeight": 1902020,
+   "index": 1914052
+  },
+  {
+   "name": "mouth",
+   "mat": {
+    "color": "#5a1f30",
+    "roughness": 0.6
+   },
+   "count": 401,
+   "tris": 798,
+   "position": 1932052,
+   "normal": 1936864,
+   "skinIndex": 1941676,
+   "skinWeight": 1944884,
+   "index": 1951300
+  },
+  {
+   "name": "tongue",
+   "mat": {
+    "color": "#e0708a",
+    "roughness": 0.45,
+    "clearcoat": 0.3
+   },
+   "count": 401,
+   "tris": 798,
+   "position": 1960876,
+   "normal": 1965688,
+   "skinIndex": 1970500,
+   "skinWeight": 1973708,
+   "index": 1980124
+  }
+ ],
+ "height": 0.4,
+ "quad": true,
+ "face": {
+  "eyes": [
+   [
+    0.05,
+    0.303,
+    0.245
+   ],
+   [
+    -0.05,
+    0.303,
+    0.245
+   ]
+  ],
+  "eyeR": 0.027,
+  "iris": "#E8A33A",
+  "lid": "#1FB2A6",
+  "rect": [
+   -0.09,
+   0.22,
+   0.09,
+   0.38
+  ],
+  "mouth": [
+   0,
+   0.0
+  ],
+  "mouthW": 0.05,
+  "browY": 0.34349999999999997,
+  "browColor": null,
+  "browW": 0.0324,
+  "lashes": false,
+  "blush": 0.0,
+  "skin": "#1FB2A6",
+  "lip": "#5a2a2a",
+  "animal": true,
+  "lidMat": {
+   "color": "#1FB2A6",
+   "roughness": 0.5,
+   "sheen": 0.5,
+   "sheenColor": "#a8fff0",
+   "pattern": "scales",
+   "patternScale": 14,
+   "clearcoat": 0.25,
+   "shift": true
+  },
+  "slit": false,
+  "irisSize": 62,
+  "pupilSize": 26,
+  "sclera": "#e8f0d8",
+  "noMouth": true,
+  "lidScale": 1.0
+ },
+ "headTop": 0.4,
+ "eyeLine": 0.303,
+ "chin": 0.245,
+ "jawOpen": 24,
+ "sway": 0.5,
+ "browLift": 0.006,
+ "browTilt": 14,
+ "shiftZ": [
+  -0.4,
+  0.36
+ ]
+}

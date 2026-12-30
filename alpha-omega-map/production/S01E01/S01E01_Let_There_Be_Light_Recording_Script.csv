@@ -1,0 +1,236 @@
+line,take_name,character,direction,line_text,scene,cue_line
+1,S01E01_ETERNITY_0001,ETERNITY,"(to himself, tiny)",Borrowing these.,1. INT. FAMILY LIVING ROOM - EVENING,
+2,S01E01_ETERNITY_0002,ETERNITY,(flipping the loupe up),Last wire... aaand... done.,1. INT. FAMILY LIVING ROOM - EVENING,ETERNITY: Borrowing these.
+3,S01E01_GRACE_0003,GRACE,,Is it ready? Is it ready? Is-it-ready-is-it-ready-is-it—,1. INT. FAMILY LIVING ROOM - EVENING,ETERNITY: Last wire... aaand... done.
+4,S01E01_ETERNITY_0004,ETERNITY,,It's ready.,1. INT. FAMILY LIVING ROOM - EVENING,GRACE: Is it ready? Is it ready? Is-it-ready-is-it-ready-is-it—
+5,S01E01_ETERNITY_0005,ETERNITY,(game-show voice),Ladies and gentlemen! Mom! Dad! Blessing! ...And Truth!,1. INT. FAMILY LIVING ROOM - EVENING,ETERNITY: It's ready.
+6,S01E01_ETERNITY_0006,ETERNITY,,"For the science fair tomorrow... and for one small person who is very, very done with the dark...",1. INT. FAMILY LIVING ROOM - EVENING,ETERNITY: Ladies and gentlemen! Mom! Dad! Blessing! ...And Truth!
+7,S01E01_ETERNITY_0007,ETERNITY,,I give you... the SUNRISE LAMP!,1. INT. FAMILY LIVING ROOM - EVENING,"ETERNITY: For the science fair tomorrow... and for one small person who is very, very done with the dark..."
+8,S01E01_GRACE_0008,GRACE,(a gasp from her toes),It's so pretty!,1. INT. FAMILY LIVING ROOM - EVENING,ETERNITY: I give you... the SUNRISE LAMP!
+9,S01E01_BLESSING_0009,BLESSING,"(gently, lifting the booklet)",Did you check page three? About the—,1. INT. FAMILY LIVING ROOM - EVENING,GRACE: It's so pretty!
+10,S01E01_ETERNITY_0010,ETERNITY,,Blessing. I built it. I don't need page three. Countdown!,1. INT. FAMILY LIVING ROOM - EVENING,BLESSING: Did you check page three? About the—
+11,S01E01_ALL_0011,ALL,,Three... two... one!,1. INT. FAMILY LIVING ROOM - EVENING,ETERNITY: Blessing. I built it. I don't need page three. Countdown!
+12,S01E01_GRACE_0012,GRACE,,Whoooaaaa!,1. INT. FAMILY LIVING ROOM - EVENING,ALL: Three... two... one!
+13,S01E01_DAD_0013,DAD,(genuinely impressed),Eternity. That's beautiful.,1. INT. FAMILY LIVING ROOM - EVENING,GRACE: Whoooaaaa!
+14,S01E01_ETERNITY_0014,ETERNITY,,That's normal. That's a... feature.,1. INT. FAMILY LIVING ROOM - EVENING,DAD: Eternity. That's beautiful.
+15,S01E01_GRACE_0015,GRACE,(very small),Eternity... did you break the whole city?,1. INT. FAMILY LIVING ROOM - EVENING,ETERNITY: That's normal. That's a... feature.
+16,S01E01_ETERNITY_0016,ETERNITY,(high and thin),...Maybe?,1. INT. FAMILY LIVING ROOM - EVENING,GRACE: Eternity... did you break the whole city?
+17,S01E01_DAD_0017,DAD,(reading his phone),Power company says lightning hit the transformer. The whole neighborhood's out.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: ...Maybe?
+18,S01E01_ETERNITY_0018,ETERNITY,(a huge exhale),So it wasn't me.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),DAD: Power company says lightning hit the transformer. The whole neighborhood's out.
+19,S01E01_DAD_0019,DAD,(straight face),It wasn't you.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: So it wasn't me.
+20,S01E01_DAD_0020,DAD,(beat),Unless you're secretly lightning.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),DAD: It wasn't you.
+21,S01E01_ETERNITY_0021,ETERNITY,(lifting the lamp; one last sad puff of smoke),But this was me.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),DAD: Unless you're secretly lightning.
+22,S01E01_MOM_0022,MOM,,Hey. Before anybody panics...,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: But this was me.
+23,S01E01_DAD_AND_MOM_0023,DAD AND MOM,(together; a family saying),Let's take it to the Lord first.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),MOM: Hey. Before anybody panics...
+24,S01E01_DAD_0024,DAD,"(simple, real)","Lord, it's dark, and some of us are scared. Keep us safe. Keep the repair crews safe out in this storm. And help us trust You. Amen.",3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),DAD AND MOM: Let's take it to the Lord first.
+25,S01E01_ALL_0025,ALL,,Amen.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),"DAD: Lord, it's dark, and some of us are scared. Keep us safe. Keep the repair crews safe out in this storm. And help us trust You. Amen."
+26,S01E01_GRACE_0026,GRACE,,I prayed. But I'm still scared.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ALL: Amen.
+27,S01E01_MOM_0027,MOM,(gentle),"That's okay, baby. Scared people can pray. You know what King David wrote?",3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),GRACE: I prayed. But I'm still scared.
+28,S01E01_MOM_0028,MOM,(softly),"""What time I am afraid, I will trust in thee.""",3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),"MOM: That's okay, baby. Scared people can pray. You know what King David wrote?"
+29,S01E01_GRACE_0029,GRACE,(trying it out),What time I am afraid... I will trust in thee.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),"MOM: ""What time I am afraid, I will trust in thee."""
+30,S01E01_MOM_0030,MOM,(taps Grace's nose),That one's yours now.,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),GRACE: What time I am afraid... I will trust in thee.
+31,S01E01_DAD_0031,DAD,,"Mrs. Okafor's alone next door. I'm taking her some soup. Eternity, you're in charge.",3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),MOM: That one's yours now.
+32,S01E01_ETERNITY_0032,ETERNITY,(snapping to attention),On it. Let's solve it!,3. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),"DAD: Mrs. Okafor's alone next door. I'm taking her some soup. Eternity, you're in charge."
+33,S01E01_BLESSING_0033,BLESSING,(careful),"Eternity? I read the booklet. On page three it says the LED has a long leg and a short leg, and if you put it in—",4. INT. FAMILY LIVING ROOM - THE WORKBENCH - CONTINUOUS,ETERNITY: On it. Let's solve it!
+34,S01E01_ETERNITY_0034,ETERNITY,(not looking up),Blessing.,4. INT. FAMILY LIVING ROOM - THE WORKBENCH - CONTINUOUS,"BLESSING: Eternity? I read the booklet. On page three it says the LED has a long leg and a short leg, and if you put it in—"
+35,S01E01_BLESSING_0035,BLESSING,,"—the wrong way, it—",4. INT. FAMILY LIVING ROOM - THE WORKBENCH - CONTINUOUS,ETERNITY: Blessing.
+36,S01E01_ETERNITY_0036,ETERNITY,"(too sharp, too loud)",Blessing! I don't NEED your help! I built it. I can fix it. Myself.,4. INT. FAMILY LIVING ROOM - THE WORKBENCH - CONTINUOUS,"BLESSING: —the wrong way, it—"
+37,S01E01_BLESSING_0037,BLESSING,(quiet),...Okay.,4. INT. FAMILY LIVING ROOM - THE WORKBENCH - CONTINUOUS,ETERNITY: Blessing! I don't NEED your help! I built it. I can fix it. Myself.
+38,S01E01_GRACE_0038,GRACE,(whispering to Truth),Truth... is the dark bigger than the light?,5. INT. FAMILY LIVING ROOM - BY THE WINDOW,BLESSING: ...Okay.
+39,S01E01_DRAKON_0039,DRAKON,"(velvet, almost kind)","Clever girl. You've noticed. The dark is bigger. Much, much bigger.",5. INT. FAMILY LIVING ROOM - BY THE WINDOW,GRACE: Truth... is the dark bigger than the light?
+40,S01E01_DRAKON_0040,DRAKON,,And in the dark... nobody can see you. Nobody's coming. Not even God.,5. INT. FAMILY LIVING ROOM - BY THE WINDOW,"DRAKON: Clever girl. You've noticed. The dark is bigger. Much, much bigger."
+41,S01E01_DRAKON_0041,DRAKON,(honey),"And you, genius. You don't need them. Real geniuses work alone.",5. INT. FAMILY LIVING ROOM - BY THE WINDOW,DRAKON: And in the dark... nobody can see you. Nobody's coming. Not even God.
+42,S01E01_ETERNITY_0042,ETERNITY,(muttering),...I don't need anybody.,5. INT. FAMILY LIVING ROOM - BY THE WINDOW,"DRAKON: And you, genius. You don't need them. Real geniuses work alone."
+43,S01E01_GRACE_0043,GRACE,(running across the room),THERE'S A DRAGON IN THE WINDOW!,5. INT. FAMILY LIVING ROOM - BY THE WINDOW,ETERNITY: ...I don't need anybody.
+44,S01E01_ETERNITY_0044,ETERNITY,(not looking up),"It's a tree, Grace.",5. INT. FAMILY LIVING ROOM - BY THE WINDOW,GRACE: THERE'S A DRAGON IN THE WINDOW!
+45,S01E01_BLESSING_0045,BLESSING,(uneasy),Trees don't usually make Truth growl.,5. INT. FAMILY LIVING ROOM - BY THE WINDOW,"ETERNITY: It's a tree, Grace."
+46,S01E01_GRACE_0046,GRACE,(awed),Grandpa's chest is glowing.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,BLESSING: Trees don't usually make Truth growl.
+47,S01E01_BLESSING_0047,BLESSING,,Chests don't glow.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,GRACE: Grandpa's chest is glowing.
+48,S01E01_ETERNITY_0048,ETERNITY,"(getting up, intrigued despite himself)",Okay. That's a power source. Let's solve it.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,BLESSING: Chests don't glow.
+49,S01E01_BLESSING_0049,BLESSING,,"""I am Alpha and Omega, the beginning and the end, the first and the last.""",6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,ETERNITY: Okay. That's a power source. Let's solve it.
+50,S01E01_ETERNITY_0050,ETERNITY,(whisper),It's a map.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,"BLESSING: ""I am Alpha and Omega, the beginning and the end, the first and the last."""
+51,S01E01_BLESSING_0051,BLESSING,(whisper),Of the whole Bible.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,ETERNITY: It's a map.
+52,S01E01_GRACE_0052,GRACE,(whisper),Why are we whispering?,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,BLESSING: Of the whole Bible.
+53,S01E01_BLESSING_0053,BLESSING,,"Somebody wrote in the margin. ""Light."" Nineteen fifty-eight.",6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,GRACE: Why are we whispering?
+54,S01E01_GRACE_0054,GRACE,(tiny),...A sheep?,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,"BLESSING: Somebody wrote in the margin. ""Light."" Nineteen fifty-eight."
+55,S01E01_SELAH_0055,SELAH,"(warm, calm, a little amused)","A lamb, actually. Peace to you, little ones. My name is Selah.",6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,GRACE: ...A sheep?
+56,S01E01_BLESSING_0056,BLESSING,"(excited, way too fast)",Selah! I read about this! It's in the Psalms seventy-one times! It probably means... pause.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,"SELAH: A lamb, actually. Peace to you, little ones. My name is Selah."
+57,S01E01_SELAH_0057,SELAH,,Pause. And listen.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,BLESSING: Selah! I read about this! It's in the Psalms seventy-one times! It probably means... pause.
+58,S01E01_GRACE_0058,GRACE,,Are you... Jesus?,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,SELAH: Pause. And listen.
+59,S01E01_SELAH_0059,SELAH,(gently),"No, little one. I am only a lamb. But every lamb on this Map points to The Lamb.",6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,GRACE: Are you... Jesus?
+60,S01E01_ETERNITY_0060,ETERNITY,,"Okay, hold on. Glowing scroll. Talking lamb. What's your power source?",6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,"SELAH: No, little one. I am only a lamb. But every lamb on this Map points to The Lamb."
+61,S01E01_SELAH_0061,SELAH,(smiling),The same as the Map's. You'll see.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,"ETERNITY: Okay, hold on. Glowing scroll. Talking lamb. What's your power source?"
+62,S01E01_SELAH_0062,SELAH,(turning to Grace),Grace. You asked if the dark is bigger than the light. Would you like to see the very first time light met the dark?,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,SELAH: The same as the Map's. You'll see.
+63,S01E01_SELAH_0063,SELAH,,"Then everyone, hold on to the Map.",6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,SELAH: Grace. You asked if the dark is bigger than the light. Would you like to see the very first time light met the dark?
+64,S01E01_ETERNITY_0064,ETERNITY,,Never go anywhere without a light.,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,"SELAH: Then everyone, hold on to the Map."
+65,S01E01_SELAH_0065,SELAH,,And say it with me...,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,ETERNITY: Never go anywhere without a light.
+66,S01E01_ALL_0066,ALL,,OPEN THE MAP!,6. INT. FAMILY LIVING ROOM - THE CEDAR CHEST,SELAH: And say it with me...
+67,S01E01_NARRATOR_0067,NARRATOR,"(reverent, unhurried)",In the beginning God created the heaven and the earth.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,ALL: OPEN THE MAP!
+68,S01E01_BLESSING_0068,BLESSING,(whispering; he can't help himself),"I read about this! In Hebrew, ""created"" is bara. When the Bible uses bara that way, it's always God doing it. Only God makes something out of nothing.",8. EXT. THE DEEP - BEFORE THE FIRST DAY,NARRATOR: In the beginning God created the heaven and the earth.
+69,S01E01_ETERNITY_0069,ETERNITY,(whisper),Out of nothing.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,"BLESSING: I read about this! In Hebrew, ""created"" is bara. When the Bible uses bara that way, it's always God doing it. Only God makes something out of nothing."
+70,S01E01_ETERNITY_0070,ETERNITY,(shaking his head),I can't even make a lamp out of something.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,ETERNITY: Out of nothing.
+71,S01E01_NARRATOR_0071,NARRATOR,,"And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",8. EXT. THE DEEP - BEFORE THE FIRST DAY,ETERNITY: I can't even make a lamp out of something.
+72,S01E01_GRACE_0072,GRACE,(pressed against Selah; very small),It's so dark. And so big.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,"NARRATOR: And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters."
+73,S01E01_SELAH_0073,SELAH,,"Dark, yes. But not empty. Look.",8. EXT. THE DEEP - BEFORE THE FIRST DAY,GRACE: It's so dark. And so big.
+74,S01E01_SELAH_0074,SELAH,,"God was already here. ""The darkness hideth not from thee."" He sees in the dark like it's noon.",8. EXT. THE DEEP - BEFORE THE FIRST DAY,"SELAH: Dark, yes. But not empty. Look."
+75,S01E01_GRACE_0075,GRACE,(repeating it carefully),The darkness... hideth not from thee.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,"SELAH: God was already here. ""The darkness hideth not from thee."" He sees in the dark like it's noon."
+76,S01E01_NARRATOR_0076,NARRATOR,,"And God said,",8. EXT. THE DEEP - BEFORE THE FIRST DAY,GRACE: The darkness... hideth not from thee.
+77,S01E01_NARRATOR_0077,NARRATOR,,Let there be light:,8. EXT. THE DEEP - BEFORE THE FIRST DAY,"NARRATOR: And God said,"
+78,S01E01_NARRATOR_0078,NARRATOR,,and there was light.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,NARRATOR: Let there be light:
+79,S01E01_ETERNITY_0079,ETERNITY,"(laughing, overwhelmed)",WHOA! That's not a light source... that's EVERYWHERE!,8. EXT. THE DEEP - BEFORE THE FIRST DAY,NARRATOR: and there was light.
+80,S01E01_GRACE_0080,GRACE,,It's not dark! It's NOT DARK!,8. EXT. THE DEEP - BEFORE THE FIRST DAY,ETERNITY: WHOA! That's not a light source... that's EVERYWHERE!
+81,S01E01_GRACE_0081,GRACE,,Wait. Where's the sun?,8. EXT. THE DEEP - BEFORE THE FIRST DAY,GRACE: It's not dark! It's NOT DARK!
+82,S01E01_BLESSING_0082,BLESSING,(flipping through his Bible fast),The sun... the sun... the sun isn't made until... Day FOUR!,8. EXT. THE DEEP - BEFORE THE FIRST DAY,GRACE: Wait. Where's the sun?
+83,S01E01_ETERNITY_0083,ETERNITY,,That's impossible. Light needs a source.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,BLESSING: The sun... the sun... the sun isn't made until... Day FOUR!
+84,S01E01_SELAH_0084,SELAH,"(quiet, looking up)","It has one. ""God is light, and in him is no darkness at all."" God doesn't need the sun to make light. The sun needs God.",8. EXT. THE DEEP - BEFORE THE FIRST DAY,ETERNITY: That's impossible. Light needs a source.
+85,S01E01_BLESSING_0085,BLESSING,(realizing),"And look at the very last page! Revelation twenty-two: ""They need no candle, neither light of the sun; for the Lord God giveth them light.""",8. EXT. THE DEEP - BEFORE THE FIRST DAY,"SELAH: It has one. ""God is light, and in him is no darkness at all."" God doesn't need the sun to make light. The sun needs God."
+86,S01E01_ETERNITY_0086,ETERNITY,"(slowly, putting it together)",Light at the beginning... and light at the end.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,"BLESSING: And look at the very last page! Revelation twenty-two: ""They need no candle, neither light of the sun; for the Lord God giveth them light."""
+87,S01E01_ETERNITY_0087,ETERNITY,(beat),Alpha... and Omega.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,ETERNITY: Light at the beginning... and light at the end.
+88,S01E01_SELAH_0088,SELAH,(smiling; the answer is a question),What do you think that means?,8. EXT. THE DEEP - BEFORE THE FIRST DAY,ETERNITY: Alpha... and Omega.
+89,S01E01_NARRATOR_0089,NARRATOR,,"And God saw the light, that it was good: and God divided the light from the darkness.",8. EXT. THE DEEP - BEFORE THE FIRST DAY,SELAH: What do you think that means?
+90,S01E01_ETERNITY_0090,ETERNITY,(awed),He's not fighting the dark. He's just... putting it where He wants it.,8. EXT. THE DEEP - BEFORE THE FIRST DAY,"NARRATOR: And God saw the light, that it was good: and God divided the light from the darkness."
+91,S01E01_SELAH_0091,SELAH,,"Come. There's a place in the margin I think you'll love, Eternity.",8. EXT. THE DEEP - BEFORE THE FIRST DAY,ETERNITY: He's not fighting the dark. He's just... putting it where He wants it.
+92,S01E01_ECHO_0092,ECHO,,WELCOME TO THE MARGINS! The Margins! The Margins!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,"SELAH: Come. There's a place in the margin I think you'll love, Eternity."
+93,S01E01_GRACE_0093,GRACE,,It repeats things!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,ECHO: WELCOME TO THE MARGINS! The Margins! The Margins!
+94,S01E01_ECHO_0094,ECHO,,Repeats things! Repeats things!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,GRACE: It repeats things!
+95,S01E01_ECHO_0095,ECHO,(offended),I do NOT.,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,ECHO: Repeats things! Repeats things!
+96,S01E01_ECHO_0096,ECHO,(beat),Do not.,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,ECHO: I do NOT.
+97,S01E01_ECHO_0097,ECHO,,ARK CREW! ROLL CALL!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,ECHO: Do not.
+98,S01E01_PEMBA_0098,PEMBA,,Pemba! Antarctica! Brrr-illiant!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,ECHO: ARK CREW! ROLL CALL!
+99,S01E01_OLIVE_0099,OLIVE,,Olive! Europe!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,PEMBA: Pemba! Antarctica! Brrr-illiant!
+100,S01E01_OLIVE_0100,OLIVE,(squinting at Echo),Whooo's next?,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,OLIVE: Olive! Europe!
+101,S01E01_ZEKE_0101,ZEKE,,Zeke! Africa! White with black stripes. Don't argue.,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,OLIVE: Whooo's next?
+102,S01E01_MEI_0102,MEI,,Mei... Asia...,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,ZEKE: Zeke! Africa! White with black stripes. Don't argue.
+103,S01E01_MEI_0103,MEI,(falls asleep standing up),Zzz.,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,MEI: Mei... Asia...
+104,S01E01_JOEY_0104,JOEY,,Joey! Australia! Did I miss it?,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,MEI: Zzz.
+105,S01E01_SOAR_0105,SOAR,(dazed),Soar. North... America.,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,JOEY: Joey! Australia! Did I miss it?
+106,S01E01_ECHO_0106,ECHO,,Dusty! Dusty! Dusty!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,SOAR: Soar. North... America.
+107,S01E01_GRACE_0107,GRACE,,Please?,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,ECHO: Dusty! Dusty! Dusty!
+108,S01E01_DUSTY_0108,DUSTY,,Dusty. The Middle East. Thank you for asking nicely.,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,GRACE: Please?
+109,S01E01_ECHO_0109,ECHO,,And ME! Echo! South America! South America!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,DUSTY: Dusty. The Middle East. Thank you for asking nicely.
+110,S01E01_GRACE_0110,GRACE,"(spinning, delighted)",Animals from everywhere!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,ECHO: And ME! Echo! South America! South America!
+111,S01E01_ECHO_0111,ECHO,,Now... to the LAB! The Lab! The Lab!,9. EXT. THE MARGINS - GOLDEN BORDER-COUNTRY,GRACE: Animals from everywhere!
+112,S01E01_ETERNITY_0112,ETERNITY,(a kid in a candy store),This... is... the greatest room... I have ever been in.,10. INT. THE LIGHT LAB,ECHO: Now... to the LAB! The Lab! The Lab!
+113,S01E01_SELAH_0113,SELAH,,Ask it anything.,10. INT. THE LIGHT LAB,ETERNITY: This... is... the greatest room... I have ever been in.
+114,S01E01_ETERNITY_0114,ETERNITY,(rubbing his hands together),Let's solve it!,10. INT. THE LIGHT LAB,SELAH: Ask it anything.
+115,S01E01_ETERNITY_0115,ETERNITY,(pointing at Grace),Grace. Your question. Go.,10. INT. THE LIGHT LAB,ETERNITY: Let's solve it!
+116,S01E01_GRACE_0116,GRACE,,Is the dark bigger than the light?,10. INT. THE LIGHT LAB,ETERNITY: Grace. Your question. Go.
+117,S01E01_ETERNITY_0117,ETERNITY,,"See? There's no such thing as a dark-bulb. Trust me, I've tried. Dark isn't a thing. Dark is just what's left when light isn't there.",10. INT. THE LIGHT LAB,GRACE: Is the dark bigger than the light?
+118,S01E01_ETERNITY_0118,ETERNITY,,"You can't pour darkness into a room. But bring in one tiny light, and the dark has to move. Every single time.",10. INT. THE LIGHT LAB,"ETERNITY: See? There's no such thing as a dark-bulb. Trust me, I've tried. Dark isn't a thing. Dark is just what's left when light isn't there."
+119,S01E01_BLESSING_0119,BLESSING,(reading),"""And the light shineth in darkness; and the darkness comprehended it not."" John one five. The dark can't overpower it.",10. INT. THE LIGHT LAB,"ETERNITY: You can't pour darkness into a room. But bring in one tiny light, and the dark has to move. Every single time."
+120,S01E01_ETERNITY_0120,ETERNITY,,And light isn't just strong. It's FAST.,10. INT. THE LIGHT LAB,"BLESSING: ""And the light shineth in darkness; and the darkness comprehended it not."" John one five. The dark can't overpower it."
+121,S01E01_ETERNITY_0121,ETERNITY,,Light travels about three hundred thousand kilometers every second. That's seven and a half times around the whole Earth... in ONE second.,10. INT. THE LIGHT LAB,ETERNITY: And light isn't just strong. It's FAST.
+122,S01E01_GRACE_0122,GRACE,(trying to snap; failing),I can't even snap that fast.,10. INT. THE LIGHT LAB,ETERNITY: Light travels about three hundred thousand kilometers every second. That's seven and a half times around the whole Earth... in ONE second.
+123,S01E01_ETERNITY_0123,ETERNITY,,And the sun is so far away that its light still takes about eight minutes and twenty seconds to get here.,10. INT. THE LIGHT LAB,GRACE: I can't even snap that fast.
+124,S01E01_ETERNITY_0124,ETERNITY,,"And the internet? It travels as flashes of light through glass threads as thin as a hair, under the ocean. When Grandma video-calls, her face is riding on light!",10. INT. THE LIGHT LAB,ETERNITY: And the sun is so far away that its light still takes about eight minutes and twenty seconds to get here.
+125,S01E01_ETERNITY_0125,ETERNITY,,"White light is ALL the colors mixed together. Isaac Newton proved it with a prism, back in the sixteen-sixties. And raindrops act like millions of tiny prisms. That's a rainbow!",10. INT. THE LIGHT LAB,"ETERNITY: And the internet? It travels as flashes of light through glass threads as thin as a hair, under the ocean. When Grandma video-calls, her face is riding on light!"
+126,S01E01_KAMI_0126,KAMI,(soft),Excuse me...,10. INT. THE LIGHT LAB,"ETERNITY: White light is ALL the colors mixed together. Isaac Newton proved it with a prism, back in the sixteen-sixties. And raindrops act like millions of tiny prisms. That's a rainbow!"
+127,S01E01_KAMI_0127,KAMI,,"I use light too. I have tiny crystals in my skin. When I move them closer together or farther apart, they bounce back different colors.",10. INT. THE LIGHT LAB,KAMI: Excuse me...
+128,S01E01_GRACE_0128,GRACE,,So you're not painting yourself. You're... bending light!,10. INT. THE LIGHT LAB,"KAMI: I use light too. I have tiny crystals in my skin. When I move them closer together or farther apart, they bounce back different colors."
+129,S01E01_KAMI_0129,KAMI,(turning a proud pink),Exactly!,10. INT. THE LIGHT LAB,GRACE: So you're not painting yourself. You're... bending light!
+130,S01E01_ETERNITY_0130,ETERNITY,(lightbulb moment),"My lamp mixes light too. Red, green, and blue. That's how every screen in the world makes every color.",10. INT. THE LIGHT LAB,KAMI: Exactly!
+131,S01E01_GRACE_0131,GRACE,,He turned PLAID!,10. INT. THE LIGHT LAB,"ETERNITY: My lamp mixes light too. Red, green, and blue. That's how every screen in the world makes every color."
+132,S01E01_KAMI_0132,KAMI,(embarrassed),Too many colors at once.,10. INT. THE LIGHT LAB,GRACE: He turned PLAID!
+133,S01E01_GRACE_0133,GRACE,(turning to Eternity),Does Truth see all the colors too?,10. INT. THE LIGHT LAB,KAMI: Too many colors at once.
+134,S01E01_ETERNITY_0134,ETERNITY,,Not quite. We have three kinds of color cells. Dogs have two. Truth sees blue and yellow great... but red just looks brownish.,10. INT. THE LIGHT LAB,GRACE: Does Truth see all the colors too?
+135,S01E01_GRACE_0135,GRACE,(a gasp),THAT'S why he never finds the red ball!,10. INT. THE LIGHT LAB,ETERNITY: Not quite. We have three kinds of color cells. Dogs have two. Truth sees blue and yellow great... but red just looks brownish.
+136,S01E01_ECHO_0136,ECHO,,SELAH STOP! Selah Stop! Selah Stop!,10. INT. THE LIGHT LAB,GRACE: THAT'S why he never finds the red ball!
+137,S01E01_ECHO_0137,ECHO,,"Question one! In the beginning, what did God create? A: just the sun. B: the heaven and the earth. C: just the animals.",11. INT. THE LIGHT LAB - SELAH STOP QUIZ,ECHO: SELAH STOP! Selah Stop! Selah Stop!
+138,S01E01_ECHO_0138,ECHO,,It's B! The heaven and the earth! Heaven and earth!,11. INT. THE LIGHT LAB - SELAH STOP QUIZ,"ECHO: Question one! In the beginning, what did God create? A: just the sun. B: the heaven and the earth. C: just the animals."
+139,S01E01_ECHO_0139,ECHO,,Question two! Which came first? A: the sun. B: light. C: the moon.,11. INT. THE LIGHT LAB - SELAH STOP QUIZ,ECHO: It's B! The heaven and the earth! Heaven and earth!
+140,S01E01_ECHO_0140,ECHO,,"It's B! Light on Day One, the sun on Day Four! Day Four! Day Four!",11. INT. THE LIGHT LAB - SELAH STOP QUIZ,ECHO: Question two! Which came first? A: the sun. B: light. C: the moon.
+141,S01E01_ECHO_0141,ECHO,,Question three! How fast is light? A: race-car fast. B: three hundred thousand kilometers a second. C: cheetah fast.,11. INT. THE LIGHT LAB - SELAH STOP QUIZ,"ECHO: It's B! Light on Day One, the sun on Day Four! Day Four! Day Four!"
+142,S01E01_ECHO_0142,ECHO,,It's B! You're on fire! On fire!,11. INT. THE LIGHT LAB - SELAH STOP QUIZ,ECHO: Question three! How fast is light? A: race-car fast. B: three hundred thousand kilometers a second. C: cheetah fast.
+143,S01E01_ECHO_0143,ECHO,(beat),Not literally.,11. INT. THE LIGHT LAB - SELAH STOP QUIZ,ECHO: It's B! You're on fire! On fire!
+144,S01E01_NARRATOR_0144,NARRATOR,,"And God called the light Day, and the darkness he called Night.",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,ECHO: Not literally.
+145,S01E01_SELAH_0145,SELAH,(urgent but calm),"When this page's story ends, the door home closes. We need to go. Now.",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"NARRATOR: And God called the light Day, and the darkness he called Night."
+146,S01E01_DRAKON_0146,DRAKON,"(delighted, slow)",Leaving so soon?,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"SELAH: When this page's story ends, the door home closes. We need to go. Now."
+147,S01E01_GRACE_0147,GRACE,(tiny),It's the dragon from the window.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,DRAKON: Leaving so soon?
+148,S01E01_ETERNITY_0148,ETERNITY,,Nobody panic. I've got this.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,GRACE: It's the dragon from the window.
+149,S01E01_ETERNITY_0149,ETERNITY,(realizing),...The batteries are in the lamp.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,ETERNITY: Nobody panic. I've got this.
+150,S01E01_GRACE_0150,GRACE,,The broken lamp?,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,ETERNITY: ...The batteries are in the lamp.
+151,S01E01_ETERNITY_0151,ETERNITY,(deflating),...The broken lamp.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,GRACE: The broken lamp?
+152,S01E01_DRAKON_0152,DRAKON,(a low chuckle),The great engineer. No light. No plan.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,ETERNITY: ...The broken lamp.
+153,S01E01_FEAR_0153,FEAR,"(shrieking, darting from shadow to shadow)",It's getting darker! It's all going to go wrong!,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,DRAKON: The great engineer. No light. No plan.
+154,S01E01_DOUBT_0154,DOUBT,(circling Blessing; an upward lilt),"Are you suuure God made all this, little reader? Maybe nobody said anything. Maybe it all just... happened. All by itself.",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,FEAR: It's getting darker! It's all going to go wrong!
+155,S01E01_BLESSING_0155,BLESSING,(quiet at first),No.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"DOUBT: Are you suuure God made all this, little reader? Maybe nobody said anything. Maybe it all just... happened. All by itself."
+156,S01E01_BLESSING_0156,BLESSING,(then the loudest we have ever heard him),"It is written! ""And God said, Let there be light: and there was light."" It didn't just happen. God SAID it!",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,BLESSING: No.
+157,S01E01_PRIDE_0157,PRIDE,(strutting up to Eternity; silky),"Forget them, genius. You're the fast one. You could make it to that door alone. You never needed them.",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"BLESSING: It is written! ""And God said, Let there be light: and there was light."" It didn't just happen. God SAID it!"
+158,S01E01_ETERNITY_0158,ETERNITY,(quietly),No.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"PRIDE: Forget them, genius. You're the fast one. You could make it to that door alone. You never needed them."
+159,S01E01_ETERNITY_0159,ETERNITY,(turning to Blessing),"Blessing... I was wrong. You were trying to help, and I yelled at you.",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,ETERNITY: No.
+160,S01E01_ETERNITY_0160,ETERNITY,(beat),I'm sorry. I need you. We need each other.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"ETERNITY: Blessing... I was wrong. You were trying to help, and I yelled at you."
+161,S01E01_BLESSING_0161,BLESSING,"(surprised, then a small smile)","""Two are better than one."" Ecclesiastes four nine.",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,ETERNITY: I'm sorry. I need you. We need each other.
+162,S01E01_ETERNITY_0162,ETERNITY,(half a laugh),Of course you know the verse.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"BLESSING: ""Two are better than one."" Ecclesiastes four nine."
+163,S01E01_DRAKON_0163,DRAKON,(no longer smiling; his voice drops),Enough.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,ETERNITY: Of course you know the verse.
+164,S01E01_DRAKON_0164,DRAKON,(a whisper),Little one. It's dark now. Nobody can see you here. Not even God.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,DRAKON: Enough.
+165,S01E01_GRACE_0165,GRACE,(whispering to herself),What time I am afraid... I will trust in thee.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,DRAKON: Little one. It's dark now. Nobody can see you here. Not even God.
+166,S01E01_GRACE_0166,GRACE,(small but steady),"That's a lie. ""The darkness hideth not from thee."" God sees me. Right now.",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,GRACE: What time I am afraid... I will trust in thee.
+167,S01E01_TRUTH_0167,TRUTH,"(a big, brave BARK)",WOOF!,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"GRACE: That's a lie. ""The darkness hideth not from thee."" God sees me. Right now."
+168,S01E01_GRACE_0168,GRACE,(growing),And you're not the boss of the dark. God is.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,TRUTH: WOOF!
+169,S01E01_GRACE_0169,GRACE,(pointing at the great page),"He NAMED it! ""The darkness he called Night."" It's His!",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,GRACE: And you're not the boss of the dark. God is.
+170,S01E01_SELAH_0170,SELAH,(calm and clear),"""Submit yourselves therefore to God. Resist the devil, and he will flee from you.""",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"GRACE: He NAMED it! ""The darkness he called Night."" It's His!"
+171,S01E01_KIDS_0171,KIDS,(together),We belong to God. And we're not listening to you anymore!,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"SELAH: ""Submit yourselves therefore to God. Resist the devil, and he will flee from you."""
+172,S01E01_NARRATOR_0172,NARRATOR,,And the evening and the morning were the first day.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,KIDS: We belong to God. And we're not listening to you anymore!
+173,S01E01_DRAKON_0173,DRAKON,"(retreating, hissing, sinking into the shadows)","Enjoy your little light... There are two thousand, four hundred and ninety-nine more doors...",12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,NARRATOR: And the evening and the morning were the first day.
+174,S01E01_SELAH_0174,SELAH,,He can't touch what God did. All he can do is lie about it.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,"DRAKON: Enjoy your little light... There are two thousand, four hundred and ninety-nine more doors..."
+175,S01E01_SELAH_0175,SELAH,(beat),Come. Home.,12. EXT. THE MARGINS - THE PATH TO THE DOOR HOME,SELAH: He can't touch what God did. All he can do is lie about it.
+176,S01E01_SELAH_0176,SELAH,,"Whenever the Map glows, I'll be here.",13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),SELAH: Come. Home.
+177,S01E01_MOM_0177,MOM,,Found them!,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),"SELAH: Whenever the Map glows, I'll be here."
+178,S01E01_MOM_0178,MOM,(stopping; looking at the heap of kids),...Why are you all on the floor?,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),MOM: Found them!
+179,S01E01_GRACE_0179,GRACE,(innocent),We were... resting.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),MOM: ...Why are you all on the floor?
+180,S01E01_ETERNITY_0180,ETERNITY,,Very... restfully.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),GRACE: We were... resting.
+181,S01E01_ETERNITY_0181,ETERNITY,,Will you read me page three?,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: Very... restfully.
+182,S01E01_BLESSING_0182,BLESSING,(a big grin; he takes it),"""LED means light-emitting diode. A diode is a one-way door for electricity. The long leg goes to the positive side.""",13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: Will you read me page three?
+183,S01E01_ETERNITY_0183,ETERNITY,,I soldered it in backwards.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),"BLESSING: ""LED means light-emitting diode. A diode is a one-way door for electricity. The long leg goes to the positive side."""
+184,S01E01_GRACE_0184,GRACE,,You put the light in backwards?,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: I soldered it in backwards.
+185,S01E01_ETERNITY_0185,ETERNITY,(laughing at himself),I put the light in backwards.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),GRACE: You put the light in backwards?
+186,S01E01_ETERNITY_0186,ETERNITY,,You do the countdown.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: I put the light in backwards.
+187,S01E01_BLESSING_0187,BLESSING,(surprised; touched),Three... two...,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: You do the countdown.
+188,S01E01_ALL_THREE_0188,ALL THREE,,ONE!,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),BLESSING: Three... two...
+189,S01E01_BLESSING_0189,BLESSING,(he can't resist),"""Thy word is a lamp unto my feet, and a light unto my path.""",13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ALL THREE: ONE!
+190,S01E01_ETERNITY_0190,ETERNITY,"(groaning, smiling)",Psalm one-nineteen?,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),"BLESSING: ""Thy word is a lamp unto my feet, and a light unto my path."""
+191,S01E01_BLESSING_0191,BLESSING,,Verse one-oh-five.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: Psalm one-nineteen?
+192,S01E01_ETERNITY_0192,ETERNITY,,Even lamps need instructions.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),BLESSING: Verse one-oh-five.
+193,S01E01_DAD_0193,DAD,,Mrs. Okafor says thank you for the soup—,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: Even lamps need instructions.
+194,S01E01_DAD_0194,DAD,(seeing the glowing lamp),Whoa. You fixed it!,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),DAD: Mrs. Okafor says thank you for the soup—
+195,S01E01_ETERNITY_0195,ETERNITY,,We fixed it.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),DAD: Whoa. You fixed it!
+196,S01E01_ETERNITY_0196,ETERNITY,(nodding at Blessing),Blessing read the manual.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: We fixed it.
+197,S01E01_ETERNITY_0197,ETERNITY,,This was always yours.,13. INT. FAMILY LIVING ROOM - NIGHT (POWER OUT),ETERNITY: Blessing read the manual.
+198,S01E01_GRACE_0198,GRACE,,Daddy... is there a light for the dark inside people? Like when I'm mean? Or when Eternity was proud?,14. INT. FAMILY LIVING ROOM - LATER,ETERNITY: This was always yours.
+199,S01E01_ETERNITY_0199,ETERNITY,,Hey!,14. INT. FAMILY LIVING ROOM - LATER,GRACE: Daddy... is there a light for the dark inside people? Like when I'm mean? Or when Eternity was proud?
+200,S01E01_GRACE_0200,GRACE,,You were.,14. INT. FAMILY LIVING ROOM - LATER,ETERNITY: Hey!
+201,S01E01_ETERNITY_0201,ETERNITY,(a beat; honest),...I was.,14. INT. FAMILY LIVING ROOM - LATER,GRACE: You were.
+202,S01E01_DAD_0202,DAD,(gently),"Good question. The Bible says we all have a dark place inside. It's called sin. ""For all have sinned, and come short of the glory of God.""",14. INT. FAMILY LIVING ROOM - LATER,ETERNITY: ...I was.
+203,S01E01_GRACE_0203,GRACE,,Even you?,14. INT. FAMILY LIVING ROOM - LATER,"DAD: Good question. The Bible says we all have a dark place inside. It's called sin. ""For all have sinned, and come short of the glory of God."""
+204,S01E01_DAD_0204,DAD,,Even me.,14. INT. FAMILY LIVING ROOM - LATER,GRACE: Even you?
+205,S01E01_MOM_0205,MOM,,"But do you know what Jesus said? ""I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.""",14. INT. FAMILY LIVING ROOM - LATER,DAD: Even me.
+206,S01E01_DAD_0206,DAD,,"Jesus is God's Son. He never did one wrong thing. But He died on the cross to take the punishment for our sins. And on the third day, He rose again. He's alive.",14. INT. FAMILY LIVING ROOM - LATER,"MOM: But do you know what Jesus said? ""I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."""
+207,S01E01_MOM_0207,MOM,,"And the same God who said ""Let there be light"" on the very first day can shine His light into your heart.",14. INT. FAMILY LIVING ROOM - LATER,"DAD: Jesus is God's Son. He never did one wrong thing. But He died on the cross to take the punishment for our sins. And on the third day, He rose again. He's alive."
+208,S01E01_DAD_0208,DAD,,"We turn away from our sin, and we trust Jesus to save us. Not because we're good enough. Because He is.",14. INT. FAMILY LIVING ROOM - LATER,"MOM: And the same God who said ""Let there be light"" on the very first day can shine His light into your heart."
+209,S01E01_GRACE_0209,GRACE,(thinking hard),Every lamb points to The Lamb.,14. INT. FAMILY LIVING ROOM - LATER,"DAD: We turn away from our sin, and we trust Jesus to save us. Not because we're good enough. Because He is."
+210,S01E01_DAD_0210,DAD,(puzzled),Where'd you hear that?,14. INT. FAMILY LIVING ROOM - LATER,GRACE: Every lamb points to The Lamb.
+211,S01E01_KIDS_0211,KIDS,,Nowhere!,14. INT. FAMILY LIVING ROOM - LATER,DAD: Where'd you hear that?
+212,S01E01_DAD_0212,DAD,(smiling),"Well, it's true. The Bible calls Jesus ""the Lamb of God, which taketh away the sin of the world.""",14. INT. FAMILY LIVING ROOM - LATER,KIDS: Nowhere!
+213,S01E01_DAD_0213,DAD,,Let's thank Him.,14. INT. FAMILY LIVING ROOM - LATER,"DAD: Well, it's true. The Bible calls Jesus ""the Lamb of God, which taketh away the sin of the world."""
+214,S01E01_DAD_0214,DAD,,"Lord, thank You for light. Thank You for Jesus, the Light of the world. Shine in our hearts. Amen.",14. INT. FAMILY LIVING ROOM - LATER,DAD: Let's thank Him.
+215,S01E01_GRACE_0215,GRACE,,And thank You for page three.,14. INT. FAMILY LIVING ROOM - LATER,"DAD: Lord, thank You for light. Thank You for Jesus, the Light of the world. Shine in our hearts. Amen."
+216,S01E01_ALL_0216,ALL,,Amen.,14. INT. FAMILY LIVING ROOM - LATER,GRACE: And thank You for page three.
+217,S01E01_DAD_0217,DAD,(almost to himself),That's... my father's handwriting.,14. INT. FAMILY LIVING ROOM - LATER,ALL: Amen.
+218,S01E01_SELAH_0218,SELAH,,Every page of this Map has a scarlet thread. Follow it from the very first light...,15. INT. FAMILY LIVING ROOM - LATE NIGHT,DAD: That's... my father's handwriting.
+219,S01E01_SELAH_0219,SELAH,,"...and it always leads to Jesus. The God who said ""Let there be light"" sent His Son to be the Light of the world.",15. INT. FAMILY LIVING ROOM - LATE NIGHT,SELAH: Every page of this Map has a scarlet thread. Follow it from the very first light...
+220,S01E01_SELAH_0220,SELAH,,"Everybody has a dark place inside. Jesus died for our sins and rose again, so whoever trusts Him is forgiven.",15. INT. FAMILY LIVING ROOM - LATE NIGHT,"SELAH: ...and it always leads to Jesus. The God who said ""Let there be light"" sent His Son to be the Light of the world."
+221,S01E01_SELAH_0221,SELAH,,"If you want His light, you can talk to Him right now. Tell Him you're sorry, and that you trust Him. ""For whosoever shall call upon the name of the Lord shall be saved.""",15. INT. FAMILY LIVING ROOM - LATE NIGHT,"SELAH: Everybody has a dark place inside. Jesus died for our sins and rose again, so whoever trusts Him is forgiven."
+222,S01E01_SELAH_0222,SELAH,,"Then tell your mom or dad, your pastor, or a Christian friend. They'll be so glad.",15. INT. FAMILY LIVING ROOM - LATE NIGHT,"SELAH: If you want His light, you can talk to Him right now. Tell Him you're sorry, and that you trust Him. ""For whosoever shall call upon the name of the Lord shall be saved."""
+223,S01E01_EB_0223,EB,"(rumbling, warm)",Eb never forgets!,16. EXT. THE MARGINS - THE MEMORY MEADOW - DAY,"SELAH: Then tell your mom or dad, your pastor, or a Christian friend. They'll be so glad."
+224,S01E01_EB_0224,EB,(patting his pockets),...Has anyone seen my reading glasses?,16. EXT. THE MARGINS - THE MEMORY MEADOW - DAY,EB: Eb never forgets!
+225,S01E01_ALL_0225,ALL,,They're on your HEAD!,16. EXT. THE MARGINS - THE MEMORY MEADOW - DAY,EB: ...Has anyone seen my reading glasses?
+226,S01E01_EB_0226,EB,(a delighted trumpet),"So they are! Now, the very first verse in the whole Bible. Sing it with me!",16. EXT. THE MARGINS - THE MEMORY MEADOW - DAY,ALL: They're on your HEAD!
+227,S01E01_EB_0227,EB,(a huge trumpet),"PAAARP! One verse down... two thousand, four hundred and ninety-nine to go!",16. EXT. THE MARGINS - THE MEMORY MEADOW - DAY,"EB: So they are! Now, the very first verse in the whole Bible. Sing it with me!"
+228,S01E01_DAD_0228,DAD,,Thank you!,17. EXT. THE FAMILY GARDEN - MORNING,"EB: PAAARP! One verse down... two thousand, four hundred and ninety-nine to go!"
+229,S01E01_GRACE_0229,GRACE,,"Good morning, Day!",17. EXT. THE FAMILY GARDEN - MORNING,DAD: Thank you!
+230,S01E01_ETERNITY_0230,ETERNITY,(staring at it),It ripened overnight. That's... not how pears work.,17. EXT. THE FAMILY GARDEN - MORNING,"GRACE: Good morning, Day!"
+231,S01E01_BLESSING_0231,BLESSING,,"""The fruit of the Spirit is love, joy, peace...""",17. EXT. THE FAMILY GARDEN - MORNING,ETERNITY: It ripened overnight. That's... not how pears work.
+232,S01E01_GRACE_0232,GRACE,(quietly proud),I wasn't scared last night. Not at the end.,17. EXT. THE FAMILY GARDEN - MORNING,"BLESSING: ""The fruit of the Spirit is love, joy, peace..."""
+233,S01E01_ETERNITY_0233,ETERNITY,,"""And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters.""",17. EXT. THE FAMILY GARDEN - MORNING,GRACE: I wasn't scared last night. Not at the end.
+234,S01E01_ETERNITY_0234,ETERNITY,(dripping),...I'm going to need a towel.,17. EXT. THE FAMILY GARDEN - MORNING,"ETERNITY: ""And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters."""
+235,S01E01_DRAKON_0235,DRAKON,(a whisper),Two thousand... four hundred... and ninety-nine...,17. EXT. THE FAMILY GARDEN - MORNING,ETERNITY: ...I'm going to need a towel.

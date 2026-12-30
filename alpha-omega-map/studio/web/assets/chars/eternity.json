@@ -1,0 +1,407 @@
+{
+ "name": "eternity",
+ "bones": [
+  {
+   "name": "hips",
+   "parent": null,
+   "pos": [
+    0.0,
+    0.802,
+    0.0
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "pos": [
+    0.0,
+    0.9175,
+    0.0
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "pos": [
+    0.0,
+    1.0855000000000001,
+    0.0
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "chest",
+   "pos": [
+    0.0,
+    1.2750000000000001,
+    -0.005
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "pos": [
+    0.0,
+    1.3824,
+    -0.01
+   ]
+  },
+  {
+   "name": "upperarm.L",
+   "parent": "chest",
+   "pos": [
+    0.165,
+    1.2325000000000002,
+    0.0
+   ]
+  },
+  {
+   "name": "forearm.L",
+   "parent": "upperarm.L",
+   "pos": [
+    0.344980530712231,
+    1.0180075559266863,
+    0.0
+   ]
+  },
+  {
+   "name": "hand.L",
+   "parent": "forearm.L",
+   "pos": [
+    0.5056774331338658,
+    0.8264964451469419,
+    0.0
+   ]
+  },
+  {
+   "name": "upperarm.R",
+   "parent": "chest",
+   "pos": [
+    -0.165,
+    1.2325000000000002,
+    0.0
+   ]
+  },
+  {
+   "name": "forearm.R",
+   "parent": "upperarm.R",
+   "pos": [
+    -0.344980530712231,
+    1.0180075559266863,
+    0.0
+   ]
+  },
+  {
+   "name": "hand.R",
+   "parent": "forearm.R",
+   "pos": [
+    -0.5056774331338658,
+    0.8264964451469419,
+    0.0
+   ]
+  },
+  {
+   "name": "thigh.L",
+   "parent": "hips",
+   "pos": [
+    0.07,
+    0.76,
+    0.0
+   ]
+  },
+  {
+   "name": "shin.L",
+   "parent": "thigh.L",
+   "pos": [
+    0.0714,
+    0.3952,
+    0.01
+   ]
+  },
+  {
+   "name": "foot.L",
+   "parent": "shin.L",
+   "pos": [
+    0.0714,
+    0.075,
+    0.0
+   ]
+  },
+  {
+   "name": "thigh.R",
+   "parent": "hips",
+   "pos": [
+    -0.07,
+    0.76,
+    0.0
+   ]
+  },
+  {
+   "name": "shin.R",
+   "parent": "thigh.R",
+   "pos": [
+    -0.0714,
+    0.3952,
+    0.01
+   ]
+  },
+  {
+   "name": "foot.R",
+   "parent": "shin.R",
+   "pos": [
+    -0.0714,
+    0.075,
+    0.0
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "skin",
+   "mat": {
+    "color": "#BF8660",
+    "roughness": 0.5,
+    "sheen": 0.35,
+    "sheenColor": "#ffb08a",
+    "skin": true
+   },
+   "count": 11005,
+   "tris": 21998,
+   "position": 0,
+   "normal": 132060,
+   "skinIndex": 264120,
+   "skinWeight": 352160,
+   "index": 528240
+  },
+  {
+   "name": "skin_decal",
+   "decal": true,
+   "mat": {
+    "decal": true
+   },
+   "count": 2660,
+   "tris": 5057,
+   "position": 792216,
+   "normal": 824136,
+   "uv": 856056,
+   "skinIndex": 877336,
+   "skinWeight": 898616,
+   "index": 941176
+  },
+  {
+   "name": "hoodie",
+   "mat": {
+    "color": "#C8642B",
+    "roughness": 0.85,
+    "sheen": 0.5,
+    "sheenColor": "#ffbb88",
+    "pattern": "circuit"
+   },
+   "count": 3501,
+   "tris": 6998,
+   "position": 1001860,
+   "normal": 1043872,
+   "skinIndex": 1085884,
+   "skinWeight": 1113892,
+   "index": 1169908
+  },
+  {
+   "name": "apron",
+   "mat": {
+    "color": "#6B7F3A",
+    "roughness": 0.8,
+    "sheen": 0.3
+   },
+   "count": 3505,
+   "tris": 6998,
+   "position": 1253884,
+   "normal": 1295944,
+   "skinIndex": 1338004,
+   "skinWeight": 1366044,
+   "index": 1422124
+  },
+  {
+   "name": "jeans",
+   "mat": {
+    "color": "#3d4f6e",
+    "roughness": 0.85,
+    "sheen": 0.3
+   },
+   "count": 3501,
+   "tris": 6998,
+   "position": 1506100,
+   "normal": 1548112,
+   "skinIndex": 1590124,
+   "skinWeight": 1618132,
+   "index": 1674148
+  },
+  {
+   "name": "shoes",
+   "mat": {
+    "color": "#e8e2d6",
+    "roughness": 0.6
+   },
+   "count": 3503,
+   "tris": 6998,
+   "position": 1758124,
+   "normal": 1800160,
+   "skinIndex": 1842196,
+   "skinWeight": 1870220,
+   "index": 1926268
+  },
+  {
+   "name": "soles",
+   "mat": {
+    "color": "#c0392b",
+    "roughness": 0.5
+   },
+   "count": 3504,
+   "tris": 7000,
+   "position": 2010244,
+   "normal": 2052292,
+   "skinIndex": 2094340,
+   "skinWeight": 2122372,
+   "index": 2178436
+  },
+  {
+   "name": "watch",
+   "mat": {
+    "color": "#888c90",
+    "roughness": 0.3,
+    "metalness": 0.8
+   },
+   "count": 1342,
+   "tris": 2684,
+   "position": 2262436,
+   "normal": 2278540,
+   "skinIndex": 2294644,
+   "skinWeight": 2305380,
+   "index": 2326852
+  },
+  {
+   "name": "hair",
+   "mat": {
+    "color": "#33201a",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.9,
+     "coily": false,
+     "fade": [
+      0.0012,
+      0.0065
+     ],
+     "fadeTo": "#9a6646"
+    }
+   },
+   "count": 13001,
+   "tris": 25998,
+   "position": 2359060,
+   "normal": 2515072,
+   "skinIndex": 2671084,
+   "skinWeight": 2775092,
+   "index": 2983108,
+   "hairT": 3295084,
+   "hairAO": 3451096
+  },
+  {
+   "name": "band",
+   "mat": {
+    "color": "#4a5233",
+    "roughness": 0.75,
+    "sheen": 0.3
+   },
+   "count": 3500,
+   "tris": 7000,
+   "position": 3555104,
+   "normal": 3597104,
+   "skinIndex": 3639104,
+   "skinWeight": 3667104,
+   "index": 3723104
+  },
+  {
+   "name": "gear",
+   "mat": {
+    "color": "#B08A3E",
+    "roughness": 0.35,
+    "metalness": 0.75
+   },
+   "count": 1712,
+   "tris": 3420,
+   "position": 3807104,
+   "normal": 3827648,
+   "skinIndex": 3848192,
+   "skinWeight": 3861888,
+   "index": 3889280
+  },
+  {
+   "name": "lens",
+   "mat": {
+    "color": "#cfeaff",
+    "roughness": 0.04,
+    "metalness": 0.1,
+    "clearcoat": 1.0
+   },
+   "count": 598,
+   "tris": 1192,
+   "position": 3930320,
+   "normal": 3937496,
+   "skinIndex": 3944672,
+   "skinWeight": 3949456,
+   "index": 3959024
+  }
+ ],
+ "height": 1.62,
+ "armAngle": 40,
+ "face": {
+  "eyes": [
+   [
+    0.044649999999999995,
+    1.4769,
+    0.104864890918878
+   ],
+   [
+    -0.044649999999999995,
+    1.4769,
+    0.104864890918878
+   ]
+  ],
+  "eyeR": 0.02052,
+  "iris": "#3d2414",
+  "lid": "#BF8660",
+  "rect": [
+   -0.1175,
+   1.34,
+   0.1175,
+   1.5822
+  ],
+  "mouth": [
+   0,
+   1.4107500000000002
+  ],
+  "mouthW": 0.051699999999999996,
+  "browY": 1.508706,
+  "browColor": "#2A1B14",
+  "browW": 0.026676000000000002,
+  "lashes": false,
+  "blush": 0.2,
+  "skin": "#BF8660",
+  "lip": "#8c3b3b"
+ },
+ "headTop": 1.62,
+ "eyeLine": 1.4769,
+ "chin": 1.35,
+ "hands": {
+  "L": [
+   0.5056774331338658,
+   0.8264964451469419,
+   0.0
+  ],
+  "R": [
+   -0.5056774331338658,
+   0.8264964451469419,
+   0.0
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "sign_title": {
+  "voice": "1b112187355ab92d",
+  "dur": 3.371,
+  "who": "NARRATOR"
+ },
+ "sign_margins": {
+  "voice": "4e446dd17c14032c",
+  "dur": 1.009,
+  "who": "KIDS"
+ },
+ "sign_lab": {
+  "voice": "2696e91ad616c681",
+  "dur": 1.0,
+  "who": "KIDS"
+ },
+ "sign_meadow": {
+  "voice": "9a7af1423fc803ae",
+  "dur": 1.042,
+  "who": "KIDS"
+ },
+ "sign_title2": {
+  "voice": "086b7b59bee2c31a",
+  "dur": 3.574,
+  "who": "NARRATOR"
+ },
+ "sign_ice": {
+  "voice": "7ebf180ec9f167ac",
+  "dur": 1.343,
+  "who": "KIDS"
+ },
+ "sign_lab2": {
+  "voice": "4eaef49296adb288",
+  "dur": 2.153,
+  "who": "KIDS"
+ }
+}

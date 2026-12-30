@@ -1,0 +1,389 @@
+{
+ "name": "mom",
+ "bones": [
+  {
+   "name": "hips",
+   "parent": null,
+   "pos": [
+    0.0,
+    0.8340000000000001,
+    0.0
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "pos": [
+    0.0,
+    0.955,
+    0.0
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "pos": [
+    0.0,
+    1.131,
+    0.0
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "chest",
+   "pos": [
+    0.0,
+    1.3299999999999998,
+    -0.005
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "pos": [
+    0.0,
+    1.4424,
+    -0.01
+   ]
+  },
+  {
+   "name": "upperarm.L",
+   "parent": "chest",
+   "pos": [
+    0.17,
+    1.285,
+    0.0
+   ]
+  },
+  {
+   "name": "forearm.L",
+   "parent": "upperarm.L",
+   "pos": [
+    0.34355265461536566,
+    1.0781680003578757,
+    0.0
+   ]
+  },
+  {
+   "name": "hand.L",
+   "parent": "forearm.L",
+   "pos": [
+    0.49782168094013507,
+    0.894317334009321,
+    0.0
+   ]
+  },
+  {
+   "name": "upperarm.R",
+   "parent": "chest",
+   "pos": [
+    -0.17,
+    1.285,
+    0.0
+   ]
+  },
+  {
+   "name": "forearm.R",
+   "parent": "upperarm.R",
+   "pos": [
+    -0.34355265461536566,
+    1.0781680003578757,
+    0.0
+   ]
+  },
+  {
+   "name": "hand.R",
+   "parent": "forearm.R",
+   "pos": [
+    -0.49782168094013507,
+    0.894317334009321,
+    0.0
+   ]
+  },
+  {
+   "name": "thigh.L",
+   "parent": "hips",
+   "pos": [
+    0.075,
+    0.79,
+    0.0
+   ]
+  },
+  {
+   "name": "shin.L",
+   "parent": "thigh.L",
+   "pos": [
+    0.0765,
+    0.41080000000000005,
+    0.01
+   ]
+  },
+  {
+   "name": "foot.L",
+   "parent": "shin.L",
+   "pos": [
+    0.0765,
+    0.075,
+    0.0
+   ]
+  },
+  {
+   "name": "thigh.R",
+   "parent": "hips",
+   "pos": [
+    -0.075,
+    0.79,
+    0.0
+   ]
+  },
+  {
+   "name": "shin.R",
+   "parent": "thigh.R",
+   "pos": [
+    -0.0765,
+    0.41080000000000005,
+    0.01
+   ]
+  },
+  {
+   "name": "foot.R",
+   "parent": "shin.R",
+   "pos": [
+    -0.0765,
+    0.075,
+    0.0
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "skin",
+   "mat": {
+    "color": "#B47B55",
+    "roughness": 0.5,
+    "sheen": 0.35,
+    "sheenColor": "#ffb08a",
+    "skin": true
+   },
+   "count": 11005,
+   "tris": 21998,
+   "position": 0,
+   "normal": 132060,
+   "skinIndex": 264120,
+   "skinWeight": 352160,
+   "index": 528240
+  },
+  {
+   "name": "skin_decal",
+   "decal": true,
+   "mat": {
+    "decal": true
+   },
+   "count": 3134,
+   "tris": 5948,
+   "position": 792216,
+   "normal": 829824,
+   "uv": 867432,
+   "skinIndex": 892504,
+   "skinWeight": 917576,
+   "index": 967720
+  },
+  {
+   "name": "top",
+   "mat": {
+    "color": "#2A9D8F",
+    "roughness": 0.8,
+    "sheen": 0.4
+   },
+   "count": 3502,
+   "tris": 7000,
+   "position": 1039096,
+   "normal": 1081120,
+   "skinIndex": 1123144,
+   "skinWeight": 1151160,
+   "index": 1207192
+  },
+  {
+   "name": "cardigan",
+   "mat": {
+    "color": "#E58E9B",
+    "roughness": 0.9,
+    "sheen": 0.7,
+    "sheenColor": "#ffd6dd"
+   },
+   "count": 3501,
+   "tris": 6998,
+   "position": 1291192,
+   "normal": 1333204,
+   "skinIndex": 1375216,
+   "skinWeight": 1403224,
+   "index": 1459240
+  },
+  {
+   "name": "pants",
+   "mat": {
+    "color": "#34405a",
+    "roughness": 0.85,
+    "sheen": 0.3
+   },
+   "count": 3501,
+   "tris": 6998,
+   "position": 1543216,
+   "normal": 1585228,
+   "skinIndex": 1627240,
+   "skinWeight": 1655248,
+   "index": 1711264
+  },
+  {
+   "name": "shoes",
+   "mat": {
+    "color": "#e8e2d6",
+    "roughness": 0.6
+   },
+   "count": 3504,
+   "tris": 7000,
+   "position": 1795240,
+   "normal": 1837288,
+   "skinIndex": 1879336,
+   "skinWeight": 1907368,
+   "index": 1963432
+  },
+  {
+   "name": "steth",
+   "mat": {
+    "color": "#56606b",
+    "roughness": 0.3,
+    "metalness": 0.6
+   },
+   "count": 3502,
+   "tris": 7000,
+   "position": 2047432,
+   "normal": 2089456,
+   "skinIndex": 2131480,
+   "skinWeight": 2159496,
+   "index": 2215528
+  },
+  {
+   "name": "hair",
+   "mat": {
+    "color": "#33201a",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.9,
+     "coily": false,
+     "fade": [
+      0.0005,
+      0.0045
+     ],
+     "fadeTo": "#8f5f40"
+    }
+   },
+   "count": 13002,
+   "tris": 26000,
+   "position": 2299528,
+   "normal": 2455552,
+   "skinIndex": 2611576,
+   "skinWeight": 2715592,
+   "index": 2923624,
+   "hairT": 3235624,
+   "hairAO": 3391648
+  },
+  {
+   "name": "pencil",
+   "mat": {
+    "color": "#F6C531",
+    "roughness": 0.5
+   },
+   "count": 904,
+   "tris": 1804,
+   "position": 3495664,
+   "normal": 3506512,
+   "skinIndex": 3517360,
+   "skinWeight": 3524592,
+   "index": 3539056
+  },
+  {
+   "name": "ferrule",
+   "mat": {
+    "color": "#b9b4a6",
+    "roughness": 0.3,
+    "metalness": 0.8
+   },
+   "count": 180,
+   "tris": 356,
+   "position": 3560704,
+   "normal": 3562864,
+   "skinIndex": 3565024,
+   "skinWeight": 3566464,
+   "index": 3569344
+  },
+  {
+   "name": "eraser",
+   "mat": {
+    "color": "#E58E9B",
+    "roughness": 0.8
+   },
+   "count": 170,
+   "tris": 336,
+   "position": 3573616,
+   "normal": 3575656,
+   "skinIndex": 3577696,
+   "skinWeight": 3579056,
+   "index": 3581776
+  }
+ ],
+ "height": 1.68,
+ "armAngle": 40,
+ "face": {
+  "eyes": [
+   [
+    0.04408,
+    1.5369,
+    0.10586042332822013
+   ],
+   [
+    -0.04408,
+    1.5369,
+    0.10586042332822013
+   ]
+  ],
+  "eyeR": 0.01998,
+  "iris": "#3a2212",
+  "lid": "#B47B55",
+  "rect": [
+   -0.116,
+   1.4,
+   0.116,
+   1.6421999999999999
+  ],
+  "mouth": [
+   0,
+   1.4721
+  ],
+  "mouthW": 0.05104,
+  "browY": 1.567869,
+  "browColor": "#2A1B14",
+  "browW": 0.025974000000000004,
+  "lashes": true,
+  "blush": 0.3,
+  "skin": "#B47B55",
+  "lip": "#9c4450"
+ },
+ "headTop": 1.68,
+ "eyeLine": 1.5369,
+ "chin": 1.41,
+ "hands": {
+  "L": [
+   0.49782168094013507,
+   0.894317334009321,
+   0.0
+  ],
+  "R": [
+   -0.49782168094013507,
+   0.894317334009321,
+   0.0
+  ]
+ }
+}

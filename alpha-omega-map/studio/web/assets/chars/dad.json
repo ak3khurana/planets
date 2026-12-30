@@ -1,0 +1,389 @@
+{
+ "name": "dad",
+ "bones": [
+  {
+   "name": "hips",
+   "parent": null,
+   "pos": [
+    0.0,
+    0.8724,
+    0.0
+   ]
+  },
+  {
+   "name": "spine",
+   "parent": "hips",
+   "pos": [
+    0.0,
+    1.0165,
+    0.0
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine",
+   "pos": [
+    0.0,
+    1.2261,
+    0.0
+   ]
+  },
+  {
+   "name": "neck",
+   "parent": "chest",
+   "pos": [
+    0.0,
+    1.4649999999999999,
+    -0.005
+   ]
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "pos": [
+    0.0,
+    1.5779999999999998,
+    -0.01
+   ]
+  },
+  {
+   "name": "upperarm.L",
+   "parent": "chest",
+   "pos": [
+    0.215,
+    1.4095,
+    0.0
+   ]
+  },
+  {
+   "name": "forearm.L",
+   "parent": "upperarm.L",
+   "pos": [
+    0.3996984425976975,
+    1.1730967739179834,
+    0.0
+   ]
+  },
+  {
+   "name": "hand.L",
+   "parent": "forearm.L",
+   "pos": [
+    0.5659270409356252,
+    0.9603338704441684,
+    0.0
+   ]
+  },
+  {
+   "name": "upperarm.R",
+   "parent": "chest",
+   "pos": [
+    -0.215,
+    1.4095,
+    0.0
+   ]
+  },
+  {
+   "name": "forearm.R",
+   "parent": "upperarm.R",
+   "pos": [
+    -0.3996984425976975,
+    1.1730967739179834,
+    0.0
+   ]
+  },
+  {
+   "name": "hand.R",
+   "parent": "forearm.R",
+   "pos": [
+    -0.5659270409356252,
+    0.9603338704441684,
+    0.0
+   ]
+  },
+  {
+   "name": "thigh.L",
+   "parent": "hips",
+   "pos": [
+    0.085,
+    0.82,
+    0.0
+   ]
+  },
+  {
+   "name": "shin.L",
+   "parent": "thigh.L",
+   "pos": [
+    0.08670000000000001,
+    0.4264,
+    0.01
+   ]
+  },
+  {
+   "name": "foot.L",
+   "parent": "shin.L",
+   "pos": [
+    0.08670000000000001,
+    0.075,
+    0.0
+   ]
+  },
+  {
+   "name": "thigh.R",
+   "parent": "hips",
+   "pos": [
+    -0.085,
+    0.82,
+    0.0
+   ]
+  },
+  {
+   "name": "shin.R",
+   "parent": "thigh.R",
+   "pos": [
+    -0.08670000000000001,
+    0.4264,
+    0.01
+   ]
+  },
+  {
+   "name": "foot.R",
+   "parent": "shin.R",
+   "pos": [
+    -0.08670000000000001,
+    0.075,
+    0.0
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "name": "skin",
+   "mat": {
+    "color": "#B47B55",
+    "roughness": 0.5,
+    "sheen": 0.35,
+    "sheenColor": "#ffb08a",
+    "skin": true
+   },
+   "count": 11006,
+   "tris": 22000,
+   "position": 0,
+   "normal": 132072,
+   "skinIndex": 264144,
+   "skinWeight": 352192,
+   "index": 528288
+  },
+  {
+   "name": "skin_decal",
+   "decal": true,
+   "mat": {
+    "decal": true
+   },
+   "count": 1914,
+   "tris": 3599,
+   "position": 792288,
+   "normal": 815256,
+   "uv": 838224,
+   "skinIndex": 853536,
+   "skinWeight": 868848,
+   "index": 899472
+  },
+  {
+   "name": "shirt",
+   "mat": {
+    "color": "#3E6A9E",
+    "roughness": 0.85,
+    "sheen": 0.5,
+    "sheenColor": "#9fc0ee",
+    "pattern": "plaid"
+   },
+   "count": 3501,
+   "tris": 6998,
+   "position": 942660,
+   "normal": 984672,
+   "skinIndex": 1026684,
+   "skinWeight": 1054692,
+   "index": 1110708
+  },
+  {
+   "name": "jeans",
+   "mat": {
+    "color": "#4a4038",
+    "roughness": 0.85,
+    "sheen": 0.3
+   },
+   "count": 3501,
+   "tris": 6998,
+   "position": 1194684,
+   "normal": 1236696,
+   "skinIndex": 1278708,
+   "skinWeight": 1306716,
+   "index": 1362732
+  },
+  {
+   "name": "belt",
+   "mat": {
+    "color": "#3a2618",
+    "roughness": 0.4
+   },
+   "count": 3556,
+   "tris": 7000,
+   "position": 1446708,
+   "normal": 1489380,
+   "skinIndex": 1532052,
+   "skinWeight": 1560500,
+   "index": 1617396
+  },
+  {
+   "name": "tape",
+   "mat": {
+    "color": "#F26A1B",
+    "roughness": 0.35,
+    "clearcoat": 0.6
+   },
+   "count": 1002,
+   "tris": 2000,
+   "position": 1701396,
+   "normal": 1713420,
+   "skinIndex": 1725444,
+   "skinWeight": 1733460,
+   "index": 1749492
+  },
+  {
+   "name": "shoes",
+   "mat": {
+    "color": "#4a2e1e",
+    "roughness": 0.4,
+    "clearcoat": 0.3
+   },
+   "count": 3503,
+   "tris": 6998,
+   "position": 1773492,
+   "normal": 1815528,
+   "skinIndex": 1857564,
+   "skinWeight": 1885588,
+   "index": 1941636
+  },
+  {
+   "name": "beard",
+   "mat": {
+    "color": "#33201a",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.6,
+     "coily": false,
+     "fade": [
+      0.0,
+      0.0
+     ],
+     "fadeTo": "#8a5a3e"
+    }
+   },
+   "count": 6001,
+   "tris": 11998,
+   "position": 2025612,
+   "normal": 2097624,
+   "skinIndex": 2169636,
+   "skinWeight": 2217644,
+   "index": 2313660,
+   "hairT": 2457636,
+   "hairAO": 2529648
+  },
+  {
+   "name": "hair",
+   "mat": {
+    "color": "#33201a",
+    "roughness": 0.66,
+    "sheen": 0.12,
+    "sheenColor": "#8a5a3a",
+    "hair": {
+     "spec": 0.9,
+     "coily": false,
+     "fade": [
+      0.0012,
+      0.0065
+     ],
+     "fadeTo": "#8f5f40"
+    }
+   },
+   "count": 12002,
+   "tris": 24000,
+   "position": 2577656,
+   "normal": 2721680,
+   "skinIndex": 2865704,
+   "skinWeight": 2961720,
+   "index": 3153752,
+   "hairT": 3441752,
+   "hairAO": 3585776
+  },
+  {
+   "name": "glasses",
+   "mat": {
+    "color": "#2b2b2b",
+    "roughness": 0.3,
+    "metalness": 0.3
+   },
+   "count": 3323,
+   "tris": 6654,
+   "position": 3681792,
+   "normal": 3721668,
+   "skinIndex": 3761544,
+   "skinWeight": 3788128,
+   "index": 3841296
+  }
+ ],
+ "height": 1.82,
+ "armAngle": 38,
+ "face": {
+  "eyes": [
+   [
+    0.04655,
+    1.6797499999999999,
+    0.11108059166525239
+   ],
+   [
+    -0.04655,
+    1.6797499999999999,
+    0.11108059166525239
+   ]
+  ],
+  "eyeR": 0.018150000000000003,
+  "iris": "#2e1c10",
+  "lid": "#B47B55",
+  "rect": [
+   -0.1225,
+   1.535,
+   0.1225,
+   1.7814999999999999
+  ],
+  "mouth": [
+   0,
+   1.6096249999999999
+  ],
+  "mouthW": 0.053899999999999997,
+  "browY": 1.7078824999999997,
+  "browColor": "#2A1B14",
+  "browW": 0.023595000000000005,
+  "lashes": false,
+  "blush": 0.1,
+  "skin": "#B47B55",
+  "lip": "#8c3b3b"
+ },
+ "headTop": 1.8199999999999998,
+ "eyeLine": 1.6797499999999999,
+ "chin": 1.545,
+ "hands": {
+  "L": [
+   0.5659270409356252,
+   0.9603338704441684,
+   0.0
+  ],
+  "R": [
+   -0.5659270409356252,
+   0.9603338704441684,
+   0.0
+  ]
+ }
+}

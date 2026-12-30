@@ -1,0 +1,196 @@
+{
+ "_doc": "Vertical Shorts cut from the episode scenes. t0/t1 are scene seconds. hook: the first 2.4 s, big; header: what the hook shrinks to (defaults to the hook). prompts: extra call-outs {t, dur, head, sub} in scene seconds. Graphics already in the scene (lies, verses, facts, quiz, lyrics, names, confetti) are redrawn for 9:16 automatically.",
+ "episodes": {
+  "s01e01": {
+   "title": "LET THERE BE LIGHT",
+   "num": 1,
+   "folder": "production/S01E01/Shorts"
+  },
+  "s01e02": {
+   "title": "THE WATERS ABOVE",
+   "num": 2,
+   "folder": "production/S01E02/Shorts"
+  }
+ },
+ "shorts": [
+  {
+   "id": "S01E01_Short1_Dragon_in_the_Window",
+   "ep": "s01e01",
+   "scene": "s01e01_act1",
+   "t0": 95.35,
+   "t1": 135.3,
+   "hook": [
+    "A DRAGON",
+    "IN THE WINDOW?!"
+   ],
+   "header": [
+    "COUNT THE LIES!"
+   ],
+   "lieCounter": true,
+   "tryit": {
+    "head": "PLAY ALONG!",
+    "sub": "Truth growls at every lie. Count them!"
+   }
+  },
+  {
+   "id": "S01E01_Short2_Light_Before_the_Sun",
+   "ep": "s01e01",
+   "scene": "s01e01_act2",
+   "t0": 56.3,
+   "t1": 95.1,
+   "hook": [
+    "LIGHT...",
+    "BUT NO SUN?!"
+   ],
+   "header": [
+    "LIGHT BEFORE THE SUN?!"
+   ],
+   "fact_fmt": "DAY {v}",
+   "prompts": [
+    {
+     "t": 73.5,
+     "dur": 2.6,
+     "head": "QUICK, GUESS!",
+     "sub": "What day did God make the sun?"
+    }
+   ]
+  },
+  {
+   "id": "S01E01_Short3_The_Chameleon_Turned_Plaid",
+   "ep": "s01e01",
+   "scene": "s01e01_lab",
+   "t0": 79.9,
+   "t1": 121.9,
+   "hook": [
+    "THE CHAMELEON",
+    "TURNED PLAID!"
+   ],
+   "header": [
+    "HOW A CHAMELEON",
+    "CHANGES COLOR"
+   ],
+   "prompts": [
+    {
+     "t": 107.8,
+     "dur": 2.5,
+     "head": "GUESS!",
+     "sub": "Can a dog see red?"
+    }
+   ]
+  },
+  {
+   "id": "S01E01_Short4_Not_the_Boss_of_the_Dark",
+   "ep": "s01e01",
+   "scene": "s01e01_act3",
+   "t0": 100.1,
+   "t1": 148.95,
+   "hook": [
+    "SHE TOLD THE",
+    "DRAGON NO!"
+   ],
+   "header": [
+    "GRACE vs. THE DARK"
+   ],
+   "prompts": [
+    {
+     "t": 144.25,
+     "dur": 4.6,
+     "head": "SAY IT WITH THEM!",
+     "sub": "We belong to God!"
+    }
+   ]
+  },
+  {
+   "id": "S01E01_Short5_Genesis_1_1_Song",
+   "ep": "s01e01",
+   "scene": "s01e01_song",
+   "t0": 13.6,
+   "t1": 48.3,
+   "hook": [
+    "THE VERY FIRST",
+    "VERSE!"
+   ],
+   "header": [
+    "SING ALONG!"
+   ],
+   "lyricsY": 640
+  },
+  {
+   "id": "S01E02_Short1_Why_Is_the_Ceiling_Raining",
+   "ep": "s01e02",
+   "scene": "s01e02_coldopen",
+   "t0": 0.0,
+   "t1": 36.3,
+   "hook": [
+    "WHY IS THE CEILING",
+    "RAINING?!"
+   ],
+   "header": [
+    "SCIENCE FAIR SPLASH!"
+   ]
+  },
+  {
+   "id": "S01E02_Short2_Penguin_Huddle",
+   "ep": "s01e02",
+   "scene": "s01e02_margins",
+   "t0": 3.0,
+   "t1": 49.7,
+   "hook": [
+    "PENGUIN",
+    "BELLY SLIDE!"
+   ],
+   "header": [
+    "HOW PENGUINS",
+    "STAY WARM"
+   ],
+   "prompts": [
+    {
+     "t": 22.7,
+     "dur": 3.0,
+     "head": "HUDDLE UP!",
+     "sub": "Stand close to someone you love"
+    }
+   ]
+  },
+  {
+   "id": "S01E02_Short3_How_Heavy_Is_a_Cloud",
+   "ep": "s01e02",
+   "scene": "s01e02_lab",
+   "t0": 159.6,
+   "t1": 186.4,
+   "hook": [
+    "HOW HEAVY",
+    "IS ONE CLOUD?!"
+   ]
+  },
+  {
+   "id": "S01E02_Short4_When_Fear_Says_Give_Up",
+   "ep": "s01e02",
+   "scene": "s01e02_act3",
+   "t0": 10.2,
+   "t1": 45.0,
+   "hook": [
+    "FEAR SAID",
+    "\"GIVE UP!\""
+   ],
+   "header": [
+    "WHEN FEAR SHOWS UP"
+   ]
+  },
+  {
+   "id": "S01E02_Short5_Psalm_19_1_Song",
+   "ep": "s01e02",
+   "scene": "s01e02_song",
+   "t0": 1.5,
+   "t1": 39.9,
+   "hook": [
+    "SING THE",
+    "SKY VERSE!"
+   ],
+   "header": [
+    "SING ALONG!"
+   ],
+   "lyricsY": 640
+  }
+ ]
+}
