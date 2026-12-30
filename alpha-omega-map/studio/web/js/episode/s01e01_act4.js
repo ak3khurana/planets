@@ -75,12 +75,12 @@ export async function build(S, { stage, set, chars }) {
   table.traverse(o => { o.castShadow = o.receiveShadow = true; });
   table.position.set(CT[0], 0, CT[1]); set.root.add(table);
   set.obstacles.push([CT[0] - 0.36, 0, CT[1] - 0.36, CT[0] + 0.36, 0.44, CT[1] + 0.36]);
-  const candA = candle({ light: 4.0, seed: 1 }); candA.position.set(CT[0], 0.42, CT[1]); set.root.add(candA);
+  const candA = candle({ light: 2.9, decay: 1.3, seed: 1 }); candA.position.set(CT[0], 0.42, CT[1]); set.root.add(candA);
   candA.userData.light.castShadow = true;
   candA.userData.light.shadow.mapSize.set(512, 512); candA.userData.light.shadow.radius = 6; candA.userData.light.shadow.bias = -0.002;
   const candB = candle({ light: 2.2, seed: 2, h: 0.1, lightY: 0.25 }); candB.position.set(1.92, 0.88, -2.08); set.root.add(candB);
   // Mom's armful: three more candles that she sets on the table and lights (one real light, the rest glow)
-  const newC = [candle({ h: 0.16, light: 2.4, seed: 7 }), candle({ h: 0.09, light: 0, seed: 8 }), candle({ h: 0.13, light: 0, seed: 9, color: '#f2e2c4' })];
+  const newC = [candle({ h: 0.16, light: 1.8, decay: 1.3, seed: 7 }), candle({ h: 0.09, light: 0, seed: 8 }), candle({ h: 0.13, light: 0, seed: 9, color: '#f2e2c4' })];
   const NC = [[CT[0] - 0.18, 0.42, CT[1] + 0.1], [CT[0] + 0.15, 0.42, CT[1] + 0.16], [CT[0] + 0.05, 0.42, CT[1] - 0.2]];
   newC.forEach((c, i) => { set.root.add(c); S.prop('c' + i, c); });
   const bundle = new THREE.Group();
@@ -247,7 +247,7 @@ export async function build(S, { stage, set, chars }) {
   S.pose('eternity', { spine: [8, 0, 0], 'thigh.L': [-55, 0, 8], 'thigh.R': [-55, 0, -8], 'shin.L': [125, 0, 0], 'shin.R': [125, 0, 0],
     armR: W('chest', [-0.12, 0.05, 0.42], [0.6, -1, -0.2], [0, -80, 0]), armL: W('hips', [0.25, 0.12, 0.1], [0.6, -0.3, 1], [0, -40, 0]), rootYrel: -0.86 }, { t: tE + 2.4, blend: 0.4 });
   S.turn('eternity', [P0.blessing[0], P0.blessing[1]], { t: tE + 2.3, dur: 0.6 });
-  const l181 = S.at(tE + 2.9).line(181, { cam: { pos: [-0.25, 0.75, -0.2], look: [0.65, 0.6, -0.7], fov: 38 }, face: 'calm', energy: 0.6, to: 'blessing' });
+  const l181 = S.at(tE + 2.4).line(181, { cam: { pos: [-0.25, 0.75, -0.2], look: [0.65, 0.6, -0.7], fov: 38 }, face: 'calm', energy: 0.6, to: 'blessing' });
   // a big grin; he takes it
   S.pose('blessing', 'sitFloor', { t: l181.t0, blend: 0.5 }).turn('blessing', [P0.eternity[0], P0.eternity[1]], { t: l181.t0, dur: 0.6 });
   S.face('blessing', 'joy', { t: l181.t1 - 0.2 });
@@ -255,7 +255,7 @@ export async function build(S, { stage, set, chars }) {
   S.hold('book', 'blessing', 'L', { t: l181.t1 + 0.5, off: [0.05, -0.07, 0.03], rot: [0, 0, 80] });
   S.pose('blessing', 'holdBook', { t: l181.t1 + 0.4, blend: 0.4 }).pose('eternity', 'sitFloor', { t: l181.t1 + 0.5, blend: 0.4 });
   // they get up and go to the bench while Blessing reads
-  const l182 = S.at(l181.t1 + 1.2).line(182, { face: 'joy', energy: 0.9, look: false, beats: false });
+  const l182 = S.at(l181.t1 + 0.9).line(182, { face: 'joy', energy: 0.9, look: false, beats: false });
   S.look('blessing', null, { t: l182.t0 });
   const ET = [1.25, -1.42], GB = [2.15, -1.2], BB = [0.45, -1.0];
   S.pose(['eternity', 'grace'], 'stand', { t: l182.t0 + 0.6, blend: 0.5 });
@@ -373,11 +373,11 @@ export async function build(S, { stage, set, chars }) {
   const l195 = S.line(195, { cam: { frame: 'eternity', size: 'MCU', side: -30, height: 0.02 }, face: 'proud', to: 'dad', energy: 0.7, gap: 0.15 });
   const l196 = S.line(196, { face: 'happy', to: 'dad', energy: 0.7, noLook: ['blessing'] });
   S.look('eternity', 'blessing', { t: l196.t0 + 0.3 }).gest('eternity', 'nod', { t: l196.t0 + 0.4, dur: 0.5 });
-  S.cam({ frame: 'blessing', size: 'MCU', side: 50, height: 0.02 }, { t: l196.t0 + 0.5 });
+  S.cam({ ots: ['eternity', 'blessing'], back: 0.5, wide: 0.42, height: 0.02, fov: 32 }, { t: l196.t0 + 0.5 });
   S.face('blessing', 'proud', { t: l196.t0 + 0.6 }).look('blessing', 'eternity', { t: l196.t0 + 0.6 });
   // Dad and Mom share a look over the kids' heads. Proud.
   const tLk = l196.t1 + 0.3;
-  S.cam({ two: ['dad', 'mom'], size: 'MS', side: -25 }, { t: tLk });
+  S.cam({ two: ['dad', 'mom'], size: 'MS', side: 25 }, { t: tLk });
   S.look('dad', 'mom', { t: tLk }).look('mom', 'dad', { t: tLk + 0.2 });
   S.face(['dad', 'mom'], 'proud', { t: tLk + 0.2 });
   S.gest('mom', 'nod', { t: tLk + 0.9, dur: 0.6 });
@@ -389,13 +389,14 @@ export async function build(S, { stage, set, chars }) {
   S.move('eternity', 1.45, -0.95, { t: tY + 0.6, dur: 0.6, yaw: [1.75, -1.25] });
   S.turn('grace', [1.45, -0.95], { t: tY + 0.5, dur: 0.4 }).look('grace', 'eternity', { t: tY + 0.5 });
   S.cam({ pos: [2.55, 1.25, 0.35], look: [1.55, 1.0, -1.05], fov: 42 }, { t: tY });
-  const l197 = S.at(tY + 1.3).line(197, { face: 'calm', to: 'grace', energy: 0.5 });
+  const l197 = S.at(tY + 1.3).line(197, { cam: { frame: 'eternity', size: 'MCU', side: 25, height: -0.08, fov: 32 }, face: 'calm', to: 'grace', energy: 0.5 });
   S.pose('eternity', { spine: [14, 0, 0], arms: W('chest', [0.0, -0.3, 0.45], [0.6, -1, -0.2], [0, -80, 0]) }, { t: l197.t0, blend: 0.4 });
   S.face('grace', 'awe', { t: l197.t0 + 0.4 });
   S.hold('lamp', 'grace', 'chest', { t: l197.t1 + 0.4, off: [0, -0.3, 0.2], rot: [0, 0, 0] });
+  S.key('lampNear', 0, { t: 0 }).key('lampNear', 1, { t: l197.t1 + 0.2, dur: 0.6 });
   S.pose('grace', { chest: [4, 0, 0], arms: W('chest', [0.0, -0.3, 0.3], [0.6, -1, -0.2], [0, -80, 0]) }, { t: l197.t1 + 0.3, blend: 0.4 }).pose('eternity', 'stand', { t: l197.t1 + 0.4, blend: 0.4 });
   S.face('grace', 'joy', { t: l197.t1 + 0.5 }).look('grace', lampTop, { t: l197.t1 + 0.5 }).look('grace', 'eternity', { t: l197.t1 + 1.4 });
-  S.cam({ frame: 'grace', size: 'MCU', side: 0, height: 0.05, push: 0.06 }, { t: l197.t1 + 0.3 });
+  S.cam({ frame: 'grace', size: 'MCU', facing: -45, side: 45, height: 0.05, push: 0.06 }, { t: l197.t1 + 0.3 });
   S.sfx('magic_shimmer', { t: l197.t1 + 0.5, gain: 0.25 });
 
   // ---------------------------------------------------------------- LATER: the whole family on the couch
@@ -458,20 +459,16 @@ export async function build(S, { stage, set, chars }) {
   verse(l205, 205, /^"?I$/, /life/, 'I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.', 'John 8:12', 1.4);
   S.cam({ ...WIDE, to: { pos: [-0.5, 1.2, 0.7] } }, { t: at(l205, 205, /^"?I$/) - 0.3 });
   // the gospel, plainly
-  const l206 = S.at(l205.t1 + 0.5).line(206, { cam: { frame: 'dad', size: 'MCU', side: 10, height: 0.02, push: 0.08 }, face: 'calm', to: 'grace', energy: 0.5 });
+  const l206 = S.at(l205.t1 + 0.5).line(206, { cam: { frame: 'dad', size: 'MCU', side: 35, height: 0.02, push: 0.08 }, face: 'calm', to: 'grace', energy: 0.5 });
   S.look('grace', 'dad', { t: l206.t0 }).look(['eternity', 'blessing', 'mom'], 'dad', { t: l206.t0 + 0.3 });
-  S.cam({ pos: [GL[0] + 0.58, 1.12, GL[1] + 0.68], look: [GL[0], 1.0, GL[1]], fov: 36, to: { pos: [GL[0] + 0.5, 1.1, GL[1] + 0.6] } }, { t: at(l206, 206, /cross/i) - 0.2 });
+  S.cam({ frame: 'grace', size: 'CU', side: 30, height: 0.05, push: 0.05 }, { t: at(l206, 206, /cross/i) - 0.2 });
   S.face('grace', 'sad', { t: at(l206, 206, /cross/i) }).look('grace', [GL[0] + fw[0] * 0.3, 0.78, GL[1] + fw[1] * 0.3], { t: at(l206, 206, /cross/i) - 0.3 }).look('grace', 'dad', { t: at(l206, 206, /third/i) });
   S.cam({ frame: 'dad', size: 'CU', side: 20, height: 0.03 }, { t: at(l206, 206, /third/i) - 0.3 });
   S.face('grace', 'awe', { t: at(l206, 206, /rose/i) }).face('dad', 'happy', { t: at(l206, 206, /alive/i) - 0.3 });
   S.key('glow', 1.1, { t: at(l206, 206, /rose/i), dur: 1.2 });
   S.cam({ two: ['grace', 'dad'], size: 'MS', side: 30 }, { t: at(l206, 206, /alive/i) - 0.2 });
-  const l207 = S.at(l206.t1 + 0.4).line(207, { cam: { ...MOMCAM, pos: [MO[0] + 1.0, 1.18, MO[1] - 0.45] }, face: 'happy', to: 'grace', energy: 0.6 });
-  S.look('grace', 'mom', { t: l207.t0 + 0.1 });
-  S.cam({ pos: [GL[0] + 0.62, 1.1, GL[1] + 0.62], look: [GL[0], 1.0, GL[1]], fov: 38 }, { t: at(l207, 207, /shine/i) - 0.4 });
-  S.key('glow', 1.25, { t: at(l207, 207, /shine/i), dur: 1.0 }).key('glow', 1.05, { t: l207.t1 + 1, dur: 2 });
-  S.look('grace', [GL[0] + fw[0] * 0.3, 0.78, GL[1] + fw[1] * 0.3], { t: at(l207, 207, /shine/i) - 0.4 });
-  const l208 = S.at(l207.t1 + 0.4).line(208, { cam: { frame: 'dad', size: 'MCU', side: 15, height: 0.02 }, face: 'calm', to: 'grace', energy: 0.5 });
+  // (Mom's "same God who said Let there be light" line is said once, by Selah in the Scarlet Thread)
+  const l208 = S.at(l206.t1 + 0.6).line(208, { cam: { frame: 'dad', size: 'MCU', side: 15, height: 0.02 }, face: 'calm', to: 'grace', energy: 0.5 });
   S.look('grace', 'dad', { t: l208.t0 + 0.2 });
   S.gest('dad', 'shake', { t: at(l208, 208, /Not/), dur: 0.6, amt: 0.4 }).face('dad', 'happy', { t: at(l208, 208, /Because/) });
   // "Every lamb points to The Lamb."
@@ -556,6 +553,9 @@ export async function build(S, { stage, set, chars }) {
     candA.userData.update(t, Sc.val('candleA', t, 1)); candB.userData.update(t + 7, 1);
     newC.forEach((c, i) => c.userData.update(t + i * 2.3, Sc.val('c' + i, t, 0)));
     set.lamp.userData.set({ glow: Sc.val('glow', t, 0), rainbow: Sc.val('rainbow', t, 0), sweep: Sc.val('sweep', t, -1.3), spark: -1, smoke: -1, flicker: 0, t });
+    // in Grace's lap the lamp would blow her dress out: a softer falloff and a little less output while she holds it
+    const near = Sc.val('lampNear', t, 0), Ll = set.lamp.userData.light;
+    Ll.decay = 1.8 - 0.8 * near; Ll.intensity *= 1 - 0.45 * near; set.lamp.userData.glassM.emissiveIntensity *= 1 - 0.5 * near;
     const k = Sc.val('lampSmoke', t, -1);
     lampSmoke.visible = k >= 0 && k < 1;
     if (lampSmoke.visible) {
