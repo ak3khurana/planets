@@ -470,6 +470,7 @@ class ShortMaker:
         self.vig = vignette_image()
         self.ono_font = font("title", 104)
         self.build = os.path.join(ROOT, "build", f"ep{self.num:02d}")
+        self.all_lines = [le for sp in self.plan.segments for le in sp.lines]
         self.stems = self._stems()
         self.bg_cache = {}
 
@@ -501,14 +502,21 @@ class ShortMaker:
             if p["kind"] == "clip":
                 _, la = find_line(self.plan, p["a"])
                 _, lb = find_line(self.plan, p["b"])
-                q["src0"] = max(0.0, la.start - p["pre"])
-                q["src1"] = lb.end + p["post"]
+                # never let a neighbouring line bleed in: stop just before the next line, start just after the last
+                prev_end = max((le.end for le in self.all_lines if le.end <= la.start + 1e-3 and le is not la), default=0.0)
+                next_start = min((le.start for le in self.all_lines if le.start >= lb.end - 1e-3 and le is not lb),
+                                 default=1e9)
+                q["src0"] = max(0.0, la.start - p["pre"], prev_end + 0.06)
+                q["src1"] = min(lb.end + p["post"], next_start - 0.08)
             elif p["kind"] == "question":
                 sps = [sp for sp in self.plan.segments if sp.type == p["seg"]]
                 sp = sps[p.get("which", 0)]
                 cd = sp.card.get("countdown")
                 q["src0"] = sp.start
                 q["src1"] = (cd[0] + cd[1] + 0.9) if cd else sp.end
+                after = [le.start for le in self.all_lines if cd and le.start >= cd[0] + cd[1]]
+                if after:
+                    q["src1"] = min(q["src1"], min(after) - 0.08)
                 q["sp"] = sp
             else:
                 clipv = vo_clips[vi]
@@ -616,14 +624,26 @@ class ShortMaker:
         raw = out_wav + ".f32"
         out.astype(np.float32).tofile(raw)
         inp = ["-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw]
-        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y"] + inp +
-                           ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                           capture_output=True, text=True, check=True)
-        m = json.loads(r.stderr[r.stderr.rindex("{"): r.stderr.rindex("}") + 1])
-        af = ("loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:"
-              "measured_thresh={input_thresh}:offset={target_offset}:linear=true").format(**m)
-        subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", out_wav],
-                       check=True)
+
+        def measure(extra):
+            r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y"] + inp +
+                               ["-af", (extra + "," if extra else "") + "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                                "-f", "null", "-"], capture_output=True, text=True, check=True)
+            return json.loads(r.stderr[r.stderr.rindex("{"): r.stderr.rindex("}") + 1])
+
+        # phones: -14 LUFS with a true-peak ceiling of -1.5 dBTP. Speech alone has too much crest for a clean
+        # linear gain, so: gain, then a look-ahead limiter on the rare peaks, re-measured until on target.
+        lim = "alimiter=limit=0.76:attack=4:release=60:level=false:latency=true"
+        gain = -14.0 - float(measure("")["input_i"])
+        for _ in range(3):
+            chain = f"volume={gain:.2f}dB,{lim}"
+            m = measure(chain)
+            err = -14.0 - float(m["input_i"])
+            if abs(err) < 0.25:
+                break
+            gain += err
+        subprocess.run(["ffmpeg", "-v", "error", "-y"] + inp + ["-af", f"volume={gain:.2f}dB,{lim},aresample=48000",
+                                                                 "-ar", str(SR), "-c:a", "pcm_s24le", out_wav], check=True)
         os.remove(raw)
 
     # ---------------------------------------------------------------- video
