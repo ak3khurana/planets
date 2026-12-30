@@ -1,0 +1,372 @@
+{
+ "episode": 1,
+ "endThumb": "thumb-1-mine.jpg",
+ "note": "Five vertical teaser Shorts cut from Episode 1. segments are episode times (s); cam keys are [t, cx, cy, w, mode] in stage px (window is 3:4, w <= 810); mode 'cut' jumps, 'hold' holds until the next key, anything else eases from the previous key. shorts.cjs renders the window, lib/shorts.py frames it.",
+ "shorts": [
+  {
+   "id": "short-1-mine",
+   "title": "He Found ONE Coin... Would You Spend It? | Little Oak",
+   "headline": [
+    "Would YOU spend",
+    "your ONLY coin?"
+   ],
+   "segments": [
+    [
+     3.21,
+     38.6
+    ]
+   ],
+   "end": [
+    "Whose coin is it...",
+    "REALLY?"
+   ]
+  },
+  {
+   "id": "short-2-whose-coin",
+   "title": "Grandpa's ONE Question Stumped Sammy | Little Oak",
+   "headline": [
+    "Did Grandpa GIVE it...",
+    "or LEND it?"
+   ],
+   "segments": [
+    [
+     181.09,
+     216.5
+    ]
+   ],
+   "end": [
+    "Is there a",
+    "difference?"
+   ],
+   "override": [
+    {
+     "why": "'Whose coin is that?' pill (720,210)",
+     "from": 198.85,
+     "to": 200.65,
+     "blend": 0.4,
+     "keys": [
+      [
+       198.85,
+       720,
+       540,
+       810,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "why": "GIVE cards: left (560) on 'Did I give it to you?', right (1360) on 'to look after'",
+     "from": 203.35,
+     "to": 209.42,
+     "blend": 0,
+     "keys": [
+      [
+       203.35,
+       560,
+       540,
+       810,
+       "cut"
+      ],
+      [
+       205.0,
+       560,
+       540,
+       810,
+       "hold"
+      ],
+      [
+       205.9,
+       1360,
+       540,
+       810,
+       "ease"
+      ]
+     ]
+    },
+    {
+     "why": "misconception card (700,260) while Felix says 'possession is nine-tenths of the law', then back to Felix",
+     "from": 209.42,
+     "to": 216.5,
+     "blend": 0,
+     "keys": [
+      [
+       209.42,
+       1480,
+       540,
+       810,
+       "cut"
+      ],
+      [
+       209.8,
+       1480,
+       540,
+       810,
+       "hold"
+      ],
+      [
+       210.4,
+       720,
+       540,
+       810,
+       "ease"
+      ],
+      [
+       213.0,
+       720,
+       540,
+       810,
+       "hold"
+      ],
+      [
+       213.8,
+       1500,
+       540,
+       810,
+       "ease"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-3-library-book",
+   "title": "Whistle in the Mud vs. a LIBRARY Book | Little Oak",
+   "headline": [
+    "Whistle in the mud",
+    "vs. LIBRARY book"
+   ],
+   "segments": [
+    [
+     231.24,
+     266.17
+    ]
+   ],
+   "end": [
+    "Whose problem?",
+    "Whose book?"
+   ],
+   "override": [
+    {
+     "why": "cards: Benny's whistle (560,250) on 'whistle', Library book (1360,250) on 'library'",
+     "from": 255.9,
+     "to": 263.17,
+     "blend": 0.4,
+     "keys": [
+      [
+       255.9,
+       620,
+       540,
+       810,
+       "cut"
+      ],
+      [
+       259.4,
+       620,
+       540,
+       810,
+       "hold"
+      ],
+      [
+       260.2,
+       1320,
+       540,
+       810,
+       "ease"
+      ]
+     ]
+    },
+    {
+     "why": "THINK! cloud 'Whose problem? Whose book?' centered",
+     "from": 263.17,
+     "to": 266.17,
+     "blend": 0,
+     "keys": [
+      [
+       263.17,
+       955,
+       540,
+       810,
+       "cut"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-4-painted-sticks",
+   "title": "Would YOU Say NO to Felix? | Little Oak",
+   "headline": [
+    "Would YOU say",
+    "NO to Felix?"
+   ],
+   "segments": [
+    [
+     460.23,
+     498.6
+    ]
+   ],
+   "end": [
+    "A faithful steward",
+    "chooses well"
+   ],
+   "override": [
+    {
+     "why": "thought bubbles: coin with BELONGS TO GOD tag, Grandpa 'take care of it', then the swing '?'",
+     "from": 463.0,
+     "to": 473.76,
+     "blend": 0.5,
+     "keys": [
+      [
+       463.0,
+       1000,
+       540,
+       810,
+       "cut"
+      ],
+      [
+       465.0,
+       1000,
+       540,
+       810,
+       "hold"
+      ],
+      [
+       465.8,
+       1390,
+       540,
+       810,
+       "ease"
+      ],
+      [
+       469.2,
+       1390,
+       540,
+       810,
+       "hold"
+      ],
+      [
+       470.2,
+       1150,
+       540,
+       810,
+       "ease"
+      ]
+     ]
+    },
+    {
+     "why": "THINK! cloud 'What would a faithful steward do?'",
+     "from": 475.28,
+     "to": 478.28,
+     "blend": 0,
+     "keys": [
+      [
+       475.28,
+       1350,
+       540,
+       810,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "why": "FELIX'S FAST EXIT! marquee",
+     "from": 495.4,
+     "to": 498.6,
+     "blend": 0.5,
+     "keys": [
+      [
+       495.4,
+       1030,
+       540,
+       810,
+       "cut"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-5-psalm-24",
+   "title": "Who Owns EVERYTHING? Psalm 24:1 Sing-Along | Little Oak",
+   "headline": [
+    "Who owns",
+    "EVERYTHING?"
+   ],
+   "segments": [
+    [
+     713.69,
+     725.6
+    ],
+    [
+     751.82,
+     777.4
+    ]
+   ],
+   "end": [
+    "Sing it with",
+    "your family!"
+   ],
+   "fitBg": "#173226",
+   "override": [
+    {
+     "why": "recap board: the whole question line, letterboxed",
+     "from": 713.67,
+     "to": 725.6,
+     "blend": 0,
+     "keys": [
+      [
+       713.67,
+       960,
+       540,
+       1460,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "why": "song: window above the on-screen lyric banner (captions carry the lyrics); Hazel+Benny, pan to Benny+Sammy, end on the memory-verse badge",
+     "from": 751.8,
+     "to": 777.4,
+     "blend": 0,
+     "keys": [
+      [
+       751.8,
+       1110,
+       457,
+       686,
+       "cut"
+      ],
+      [
+       760.5,
+       1110,
+       457,
+       686,
+       "hold"
+      ],
+      [
+       762.5,
+       1450,
+       457,
+       686,
+       "ease"
+      ],
+      [
+       774.0,
+       1450,
+       457,
+       686,
+       "hold"
+      ],
+      [
+       775.5,
+       980,
+       457,
+       686,
+       "ease"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
