@@ -7,36 +7,36 @@ Would You Peek? 💎 Shiny on the Outside | Integrity for Kids | Virtue Valley E
 ## Description
 
 ```
-Ruby the apple keeps her promise to slow, careful Shelly, but when Grandpa Bo dozes off and the answer scroll rolls to her feet, one secret peek wins the Riddle Race and leaves her shiny on the outside and hollow on the inside.
+Ruby the apple keeps her promise to slow, careful Shelly, but when Grandpa Bo dozes off and the answer scroll rolls to her feet, one secret peek wins the Riddle Race and leaves her shiny on the outside and hollow on the inside, until she finds the courage to own up, even though nobody saw.
 
-In this 10-minute animated story, children (and grown-ups!) learn INTEGRITY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
+In this 12-minute animated story, children (and grown-ups!) learn INTEGRITY with the friends of Virtue Valley: Grandpa Bo the buffalo, Mama Clover the cow, Gigi the goat, Shelly the sheep, Ruby the apple, Benny the banana, Cody the carrot and Brij the brinjal.
 
 ✨ Today's chant: "Same inside, same outside — true all the way to the core!"
-🎯 Mission: When nobody is watching, I will do the right thing anyway, and keep my promises.
+🎯 Mission: When I want to peek and nobody is watching, I will do the right thing and whisper: "I saw me!"
 🧠 Pause-and-think questions, a 3-question quiz, and a Grown-Ups' Corner with research-based tips.
 
 CHAPTERS
 0:00 A Big Problem!
-0:48 The Virtue Tree
-1:23 Chapter 1: A Promise Is a Promise
-2:10 Chapter 2: Nobody Is Watching
-3:03 What Would You Do?
-3:24 Chapter 3: Shiny on the Outside
-4:20 Think About It!
-4:39 Chapter 4: Two Apples
-5:58 Chapter 5: I Saw Me
-6:58 Say It Together
-7:19 The Virtue Fruit
-7:47 Quiz Time!
-8:58 Your Mission
-9:10 Grown-Ups' Corner
-9:31 Next Time
-10:01 Goodbye!
+0:35 The Virtue Tree
+1:14 Chapter 1: Cross My Core
+2:12 Chapter 2: The Riddle Race
+3:38 What Would You Do?
+4:01 Chapter 3: Shiny on the Outside
+5:30 Think About It!
+5:50 Chapter 4: Two Apples
+7:17 Chapter 5: I Saw Me
+8:44 Say It Together
+9:07 The Virtue Fruit
+9:44 Quiz Time!
+10:55 Your Mission
+11:10 Grown-Ups' Corner
+11:29 Next Time
+11:58 Goodbye!
 
 FOR PARENTS & TEACHERS
-• Integrity is consistency: the same values in public and in private, practised until they become habits.
-• Before a choice, identity language helps: "Don't be a cheater" beats "Don't cheat" (Bryan, Adams & Monin, 2013).
-• Ask "How did it feel inside?" so the reward stays internal, not a prize.
+• Integrity is being the same person in private as in public. Children grow it by practicing, and by watching us.
+• Invite an identity: "You can be a promise-keeper." Preschoolers helped more when asked to be "helpers" than "to help" (Bryan, Master & Walton, 2014). After a slip, talk about the deed, not the label.
+• When a child owns up, thank them first, then repair together. Ask, "How does it feel inside?" so the reward stays inside.
 
 Collect all ten Virtue Fruits! This is episode 2 of 10. Watch in order to see the Golden Blossom bloom.
 #VirtueValley #Integrity #KidsStories #MoralStories #CharacterEducation
