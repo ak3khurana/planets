@@ -48,6 +48,7 @@ class Scene:
     fire: tuple = None                                 # (x, y, scale)
     table_y: float = None
     shelf_y: float = None
+    surfaces: list = field(default_factory=list)       # (kind, x0, x1, y): tables, counters, shelves props stand on
     stars: bool = False
     weather: str = "clear"
     time: str = "day"
@@ -600,6 +601,7 @@ def build(setting, time="day", weather="clear", bridge="whole"):
             near.drawRect(skia.Rect.MakeLTRB(760 + k * 52.5, 714, 786 + k * 52.5, 800), fill("#ffffff", alpha=0.85))
         sc.table_y = 702
         sc.shelf_y = 560
+        sc.surfaces = [("table", 760, 1180, 702)] + [("table", 120 + i * 420 - 160, 120 + i * 420 + 160, 730) for i in range(5)]
         meadow_flowers(near, -100, 2000, gy, H + 40, 40, seed=104)
         grass_tufts(fg, -200, 2100, H - 30, H + 100, 36, seed=105, s=1.6)
     elif setting == "bakery":
@@ -766,6 +768,7 @@ def interior_bakery(sky, far, near, fg, time, weather, sc):
             near.drawPath(rrect_path(x + 4, by - h * 0.6, w - 8, h * 0.3, 4), fill("#ffffff", alpha=0.6))
             x += w + rnd.uniform(10, 22)
     sc.shelf_y = 480
+    sc.surfaces += [("shelf", 410, 910, 480)]
     # oven at right
     ox = 1640
     oven = rrect_path(ox - 170, 430, 340, 450, 40)
@@ -784,6 +787,7 @@ def interior_bakery(sky, far, near, fg, time, weather, sc):
     for k in range(5):
         near.drawLine(820 + k * 110, 730, 820 + k * 110, 870, stroke("#7a5230", 3, 0.6))
     sc.table_y = 692
+    sc.surfaces += [("table", 780, 1300, 692)]
     # flour sacks
     for (x, s) in ((180, 1.0), (280, 0.85)):
         near.drawPath(smooth_closed([(x - 60 * s, 880), (x - 70 * s, 800), (x - 40 * s, 740), (x + 40 * s, 740), (x + 70 * s, 800), (x + 60 * s, 880)]), fill("#efe6d2"))
@@ -862,6 +866,7 @@ def interior_cottage(sky, far, near, fg, time, weather, sc):
     near.drawRect(skia.Rect.MakeLTRB(790, 726, 806, 880), fill("#6d4c34"))
     near.drawRect(skia.Rect.MakeLTRB(1014, 726, 1030, 880), fill("#6d4c34"))
     sc.table_y = 702
+    sc.surfaces += [("table", 760, 1060, 702), ("shelf", 1490, 1790, 560)]
     # floor + rug
     near.drawRect(skia.Rect.MakeLTRB(-PAD_X, 870, W + PAD_X, H + PAD_Y), fill(shader=lin(0, 870, 0, H, ["#a8774c", "#7a5230"])))
     near.drawOval(ellipse(960, 960, 620, 80), fill("#b5533c", alpha=0.85))

@@ -217,8 +217,12 @@ class Stage:
         return self.clock_from + d * ease(u)
 
     # ---- props
-    def prop_y(self, y):
+    def prop_y(self, y, x=None):
         sc = self.scene
+        if x is not None:
+            for kind, x0, x1, sy in sc.surfaces:          # stand on whatever table/counter/shelf is under the prop
+                if kind == y and x0 <= x <= x1:
+                    return sy
         if y == "table":
             return sc.table_y or GROUND_Y
         if y == "shelf":
@@ -228,7 +232,7 @@ class Stage:
         return GROUND_Y + 6
 
     def add_prop(self, pid, x, y="ground", scale=1.0, t=0):
-        self.props.append({"id": pid, "x": wx(x), "y": self.prop_y(y), "scale": float(scale), "holder": None, "t": t})
+        self.props.append({"id": pid, "x": wx(x), "y": self.prop_y(y, wx(x)), "scale": float(scale), "holder": None, "t": t})
 
     def find_prop(self, pid):
         for pr in self.props:
@@ -294,7 +298,7 @@ class Stage:
         elif n == "prop":
             self.add_prop(a[0], a[1], kw.get("y", "ground"), kw.get("scale", 1.0), t)
             if t > self.plan.start + 0.3 and not kw.get("quiet"):
-                self.particles.puff(wx(a[1]), self.prop_y(kw.get("y", "ground")) - 30, t)
+                self.particles.puff(wx(a[1]), self.prop_y(kw.get("y", "ground"), wx(a[1])) - 30, t)
         elif n == "unprop":
             pr = self.find_prop(a[0])
             if pr:
