@@ -59,12 +59,27 @@ def work(idx):
     return idx, time.time() - t0, f"{sp.type} {sp.end - sp.start:.1f}s"
 
 
+def wrap_caption(line, maxc=42):
+    """At most two balanced lines of ~42 characters (broadcast caption practice), breaking
+    after punctuation when that costs little."""
+    if len(line) <= maxc:
+        return line
+    words = line.split(" ")
+    best, best_score = line, 1e9
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        score = max(len(a), len(b)) + (0 if a[-1] in ",.!?:;" else 4) + (12 if max(len(a), len(b)) > maxc else 0)
+        if score < best_score:
+            best, best_score = a + "\n" + b, score
+    return best
+
+
 def write_srt(plan, path):
     with open(path, "w", encoding="utf-8") as f:
         for i, (s, e, spk, text, typ) in enumerate(plan.subtitles, 1):
             lab = SPEAKER_LABEL.get(spk)
             line = f"{lab}: {text}" if lab else text
-            f.write(f"{i}\n{fmt_srt(s)} --> {fmt_srt(e)}\n{line}\n\n")
+            f.write(f"{i}\n{fmt_srt(s)} --> {fmt_srt(e)}\n{wrap_caption(line)}\n\n")
 
 
 def next_title(script_path, num):
