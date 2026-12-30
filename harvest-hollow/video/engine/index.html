@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/local.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}#wrap{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0}#stage *{stroke-linejoin:round;stroke-linecap:round}
+#grain{position:absolute;inset:0;background:url(paper.png);mix-blend-mode:multiply;opacity:.32;pointer-events:none}</style></head>
+<body><div id="wrap"><svg id="svgroot" width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<svg id="stage" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div id="grain"></div></div>
+<script src="core.js"></script><script src="chars.js"></script><script src="fx.js"></script><script src="sets.js"></script><script src="ringwindow.js"></script><script src="stage.js"></script>
+<script>const Q=new URLSearchParams(location.search);
+// the shot list reads beat times while it loads, so the timeline is fetched synchronously first
+(function(){const x=new XMLHttpRequest();x.open('GET',Q.get('tl')||'../build/ep001/timeline.json',false);x.send();TL=JSON.parse(x.responseText);})();
+document.write('<script src="'+(Q.get('ep')||'../ep001/shots.js')+'"><\/script>');</script>
+</body></html>

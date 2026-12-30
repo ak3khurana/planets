@@ -1,0 +1,9 @@
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:block;src:url(Fraunces.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:block;src:url(Nunito.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:400 700;font-display:block;src:url(Caveat.woff2) format('woff2')}
+@font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:block;src:url(PatrickHand-400.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:block;src:url(IMFellEnglish-400.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:block;src:url(IMFellEnglish-400i.woff2) format('woff2')}
+
+@font-face{font-family:'GFS Didot';src:url(GFSDidot-greek.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'GFS Didot';src:url(GFSDidot-greekext.woff2) format('woff2');unicode-range:U+1F00-1FFF}

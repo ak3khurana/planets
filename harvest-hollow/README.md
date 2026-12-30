@@ -36,6 +36,7 @@ harvest-hollow/
 ├── episodes/sNN-*/epNNN-*.md  ← the 120 scripts, one folder per season
 ├── companion/                 ← Steward's Seed Journal (generated family workbook)
 ├── site/                      ← browsable website of the whole series (generated)
+├── video/                     ← the animation pipeline; Episode 1 is produced (see video/README.md)
 └── tools/
     ├── validate.py            ← checks every script against the format spec
     ├── build_site.py          ← regenerates site/ and EPISODE_INDEX.md
@@ -64,6 +65,8 @@ python3 harvest-hollow/tools/build_site.py        # rebuild the website and epis
 - `tools/check_scripture.py`: 276 cited KJV quotations match. Another 359 uncited KJV-style quotes, plus every line spoken by a Bible figure, were found verbatim in the KJV.
 
 **Round 2 fact-check (Dec 2026):** 302 factual claims were checked against sources. 234 were confirmed, 39 corrected, and 17 softened. Eight items still need a book, an official page, or a reviewer's sign-off. See [`FACT_CHECK_QUEUE.md`](FACT_CHECK_QUEUE.md) and the per-season reports in [`factcheck/`](factcheck/).
+
+**Episode 1 produced (Dec 2026):** *Who Owns the Garden?* is animated end to end: 14:12 at 1080p24 with character voices, three songs, an original score, captions and chapters. Every part is generated from code in [`video/`](video/), and [`video/README.md`](video/README.md) explains how to rebuild it. The voices are synthetic text-to-speech, and the songs are those voices re-pitched onto the melodies. A human cast and composer would replace both before public release.
 
 Before animation, the scripts go through expert review (theology, finance, child development), table reads, and kid testing. See [`PRODUCTION_ROADMAP.md`](PRODUCTION_ROADMAP.md). Items tagged `[VERIFY AT PRODUCTION]` must be re-checked at recording time, and items tagged `[LOCALIZE]` must be adapted for each language and region.
 
