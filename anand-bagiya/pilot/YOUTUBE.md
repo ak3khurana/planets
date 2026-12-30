@@ -10,7 +10,7 @@ Settings: **Made for Kids: Yes**. Category: Education. Language: Hindi. Captions
 
 **Thumbnail:** `release/thumbs/00_chhota_daud_bada_parmeshwar.jpg`
 
-**Video file:** the 1080p master `studio/build/pilot/episode.mp4`. The 720p copy in `release/` is for sharing and preview.
+**Video file:** the 1080p master `studio/build/pilot/chhota_daud_bada_parmeshwar.mp4`. The 720p copy in `release/` is for sharing and preview.
 
 **Description:**
 

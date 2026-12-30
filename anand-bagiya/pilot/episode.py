@@ -234,7 +234,7 @@ def build(prefetch=False):
     t0 = F.t
     F.wait(0.6)
     F.say("david", "चाहे मैं घोर अंधकार से भरी हुई तराई में होकर चलूँ,", "gentle", pause=0.3)
-    F.say("david", "तौभी हानि से न डरूँगा;", "brave", pause=0.2)
+    F.say("david", "तो भी हानि से न डरूँगा;", "brave", pause=0.2)
     dt, dur = since(F, t0)
     F.effect("black", dur + 0.6, k=0.42, dt=dt, fade=1.0)
     F.act(["lamb1", "lamb2"], "tremble", dur - 0.8, dt=dt + 0.8)
@@ -243,7 +243,7 @@ def build(prefetch=False):
     F.emote("david", "joy")
     F.sfx("sting_wonder", gain=0.25)
     F.say("david", "क्योंकि तू मेरे साथ रहता है।", "warm",
-          caption=("तौभी हानि से न डरूँगा,\nक्योंकि तू मेरे साथ रहता है।", "भजन संहिता 23:4"), pause=1.2)
+          caption=("तो भी हानि से न डरूँगा,\nक्योंकि तू मेरे साथ रहता है।", "भजन संहिता 23:4"), pause=1.2)
     F.shot(keep=True, cam=dict(fit="medium", on=["david", "lamb1"]))
     F.emote("lamb1", "sleepy")
     F.prop("zzz", "lamb1", off=(0.3, -1.0), scale=1.0)
@@ -314,7 +314,7 @@ def build(prefetch=False):
     F.vo("ऐसे यिशै के सात बेटे सामने आए — पर परमेश्वर ने किसी को नहीं चुना।", "warm")
     F.shot(keep=True, cam=dict(fit="medium", on=["lahsun", "aloo"]))
     F.say("lahsun", "यिशै, क्या तेरे सब लड़के यही हैं?", "neutral", look="aloo")
-    F.say("aloo", "हाँ… वो… एक और है। सबसे छोटा। वो भेड़ें चरा रहा है।", "sorry", act=("wobble", 1.4))
+    F.say("aloo", "हाँ… वो… एक और है। सबसे छोटा। वो भेड़-बकरियाँ चरा रहा है।", "sorry", act=("wobble", 1.4))
     F.shot(keep=True, cam=dict(fit="full", on=OKRA))
     F.emote(OKRA, "mock")
     F.say(OKRA, "वो? वो तो बहुत छोटा है!", "mock", voice="tinku", act=("bounce", 1.4, {"amp": 0.5}), listen=False)
@@ -335,7 +335,7 @@ def build(prefetch=False):
     F.emote(OKRA, "surprised")
     F.shot(keep=True, cam=dict(fit="medium", on=["david", "lahsun"]))
     F.effect("glory", 9, k=0.7, fade=1.0)
-    F.vo("तब यहोवा ने कहा — उठकर इसका अभिषेक कर; यही है वह।", "solemn")
+    F.vo("तब यहोवा ने कहा — उठकर इसका अभिषेक कर; यही है।", "solemn")
     F.move("lahsun", x=-3.4, d=1.1, dur=0.8)
     F.wait(0.8)
     F.shot(keep=True, cam=dict(fit="close", on=["david"]))
@@ -451,7 +451,7 @@ def build(prefetch=False):
     F.music_stop()
     F.say("goliath", "कोई है?! कोई है जो मुझसे लड़े?", "booming", listen=False)   # off screen: no one on screen lip-syncs it
     F.emote(["carrot1", "radish1", "carrot2", "radish2"], "scared")
-    F.say(["carrot1", "radish1", "carrot2", "radish2"], "भागो! भागो!", "scared", voice="soldier", listen=False)
+    F.say(["carrot1", "radish1", "carrot2", "radish2"], "भागो, भागो!", "scared", voice="soldier", listen=False)
     for s, x in (("carrot1", 12), ("radish1", 12), ("carrot2", -12), ("radish2", -12)):
         F.move(s, x=x, d=1.6, dur=1.4)
     F.sfx("whoosh", gain=0.4)
@@ -466,7 +466,7 @@ def build(prefetch=False):
     F.say("david", "ये कौन है, जो जीवित परमेश्वर की सेना को ललकारता है?", "brave", act=("puff", 2.0))
     F.shot(keep=True, actors=dict(tinku=(1.4, 1.2, "l", {"emotion": "angry", "scale": 1.15})), cam=dict(fit="full", on=["david", "tinku"]))
     F.act("tinku", "lean", 4.0, angle=-0.16)
-    F.say("tinku", "दाऊद! तू यहाँ क्या कर रहा है? उन थोड़ी-सी भेड़ों को जंगल में किसके भरोसे छोड़ आया? तू तो बस लड़ाई देखने आया है!", "angry", look="david")
+    F.say("tinku", "दाऊद! तू यहाँ क्या कर रहा है? उन थोड़ी-सी भेड़-बकरियों को जंगल में किसके भरोसे छोड़ आया? तू तो बस लड़ाई देखने आया है!", "angry", look="david")
     F.shot(keep=True, cam=dict(fit="medium", on=["david"]))
     F.say("david", "मैंने अब क्या किया? मैं तो बस पूछ रहा था!", "sad", look="tinku")
     F.emote("david", "brave")
@@ -504,7 +504,7 @@ def build(prefetch=False):
     F.music("pastoral", gain=0.24)
     F.shot(keep=True, cam=dict(fit="medium", on=["david"]))
     F.say("david", "महाराज, मैं अपने पिता की भेड़-बकरियाँ चराता हूँ।", "brave", look="saul")
-    F.say("david", "जब कोई शेर या भालू आकर झुंड में से मेमना उठा ले जाता, तो मैं उसके पीछे जाकर मेमने को छुड़ा लाता था।", "brave")
+    F.say("david", "जब कोई सिंह या भालू आकर झुंड में से मेमना उठा ले जाता, तो मैं उसके पीछे जाकर मेमने को छुड़ा लाता था।", "brave")
     F.music_stop()
     # shadow-puppet flashback
     F.card(dict(type="shadow", beast="lion", actors=[dict(id="lamb", sprite="lamb"), dict(id="david", sprite="david")]), trans=G)
@@ -521,8 +521,8 @@ def build(prefetch=False):
     F.music("hope", gain=0.24)
     F.shot("tent", sky="day", preset="interior", trans=G, actors=dict(saul=(0.0, 6.2, "f", {"z": 1.15, "emotion": "awe"}),
            david=(-0.4, 3.0, "f", {"emotion": "brave"}), carrot1=(-3.2, 4.4, "r"), radish1=(3.2, 4.4, "l")), cam=dict(fit="medium", on=["david"]))
-    F.say("david", "जिस यहोवा ने मुझे शेर और भालू के पंजे से बचाया, वही मुझे इस पलिश्ती के हाथ से भी बचाएगा!", "brave", act=("puff", 3.0),
-          caption=("जिस यहोवा ने मुझे सिंह और भालू के पंजे से बचाया है,\nवह मुझे उस पलिश्ती के हाथ से भी बचाएगा।", "1 शमूएल 17:37"))
+    F.say("david", "यहोवा जिसने मुझे सिंह और भालू दोनों के पंजे से बचाया है, वह मुझे उस पलिश्ती के हाथ से भी बचाएगा!", "brave", act=("puff", 3.0),
+          caption=("यहोवा जिसने मुझे सिंह और भालू दोनों के पंजे से बचाया है,\nवह मुझे उस पलिश्ती के हाथ से भी बचाएगा।", "1 शमूएल 17:37"))
     F.music_stop()
     F.shot(keep=True, cam=dict(fit="close", on=["saul"]))
     F.wait(1.0)
@@ -639,7 +639,7 @@ def build(prefetch=False):
           act=("puff", 3.5), caption=("मैं सेनाओं के यहोवा के नाम से\nतेरे पास आता हूँ", "1 शमूएल 17:45"))
     F.effect("glory", 6, k=0.55, fade=1.0)
     F.shot(keep=True, cam=dict(fit="close", on=["david"]))
-    F.say("david", "और सब जान लेंगे — कि युद्ध तो यहोवा का है!", "brave", act=("puff", 2.0), caption=("युद्ध तो यहोवा का है!", "1 शमूएल 17:47"))
+    F.say("david", "और सब जान लेंगे — कि संग्राम तो यहोवा का है!", "brave", act=("puff", 2.0), caption=("संग्राम तो यहोवा का है!", "1 शमूएल 17:47"))
     # the fight (1 Samuel 17:48-51): told, not shown in detail
     F.shot("elah_close", sky="day", preset="day", actors=dict(goliath=(3.4, 3.4, "l", {"scale": 2.2, "emotion": "mock"}),
            david=(-4.2, 1.0, "r", {"emotion": "brave"}), carrot1=(-7.4, 3.8, "r", {"emotion": "scared"}), radish1=(-6.4, 4.4, "r", {"emotion": "scared"})),

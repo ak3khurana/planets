@@ -54,7 +54,7 @@ Design rules for appeal: big heads and eyes (eyes about ⅓ of the face width), 
 - **Spoken storytelling, no songs.** The story is carried by Nani's narration and the characters' acting. Synthetic singing was tried in the pilot and was not good enough, so it is not used. Songs come back only when real singers record them.
 - **Voices are natural and calm.** Every character is a natural neural voice, used as it comes, with only a gentle speaking rate and a small pitch offset. No vocoder, no deepened or "monster" voices, no echo effects. Old characters are shown by a slow, gentle pace, not by a heavy voice.
 - **Calm background music.** Soft piano, harp, flute, strings and music box, low under the voices. No brass, drums or marching music. One cue per scene rather than constant changes.
-- **Scripture is spoken from the Hindi Bible (O.V.)** with the reference on screen.
+- **Scripture is spoken from the Hindi Bible (O.V., checked word for word against its revision, the IRV)** with the reference on screen. What is spoken matches the card on screen exactly.
 - **Closing blessing (Numbers 6:24–26)** is spoken softly by Nani over the same night music every episode, a ritual families can keep at bedtime.
 - Every line of every film is checked by speech recognition against the script before release (`studio/qa_speech.py`).
 

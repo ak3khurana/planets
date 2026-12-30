@@ -56,7 +56,7 @@ def main():
            "**Memory verse.** \"जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।\" — भजन संहिता 56:3",
            "",
            "**Form.** A spoken story with calm background music. There are no songs. Scripture lines follow the Hindi "
-           "Bible (O.V.) and show their reference on screen.",
+           "Bible (O.V., checked against the IRV) and show their reference on screen.",
            "",
            "*This file is generated from `episode.py` by `screenplay.py`. Times are from the finished film.*",
            ""]
