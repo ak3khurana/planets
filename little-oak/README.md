@@ -75,6 +75,8 @@ python3 little-oak/tools/build_site.py        # rebuild the website and episode 
 - Felix's neck was fixed;
 - the main characters got simpler names (Sammy Sparrow, Felix Fox, Professor Hoot).
 
+**Episode 1, review round 3 (Dec 2026):** every video file (the episode and all five Shorts) now carries a **Virtue Valley** watermark. The memory-verse song was rewritten to be far more melodious: a new hymn-like tune with harmony in F major, a warm band arrangement (guitar, harp, strings, choir "oohs", flute and glockenspiel), and a re-engineered singing voice that sings each syllable cleanly in tune. The characters' mouths now follow the singing, and the karaoke line lights each word as it is sung.
+
 Launch assets come with it: five thumbnails, five vertical teaser Shorts, an upload kit and a channel strategy (see [`launch/`](launch/)). Every part is generated from code in [`video/`](video/), and [`video/README.md`](video/README.md) explains how to rebuild it. The quality checks are in [`video/ep001/QA.md`](video/ep001/QA.md). The voices are synthetic text-to-speech, and the songs are those voices re-pitched onto the melodies. A human cast and composer would replace both before public release.
 
 Before animation, the scripts go through expert review (theology, finance, child development), table reads, and kid testing. See [`PRODUCTION_ROADMAP.md`](PRODUCTION_ROADMAP.md). Items tagged `[VERIFY AT PRODUCTION]` must be re-checked at recording time, and items tagged `[LOCALIZE]` must be adapted for each language and region.

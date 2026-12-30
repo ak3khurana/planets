@@ -29,7 +29,10 @@ is in [`YOUTUBE_CHANNEL_STRATEGY.md`](YOUTUBE_CHANNEL_STRATEGY.md).
    - Handle `@LittleOak…` (take the closest available).
    - Profile picture: the oak-leaf badge.
    - Banner: the LITTLE OAK title with the cast.
-   - Watermark: none, since watermarks are unavailable on made-for-kids videos.
+   - Watermark: the **Virtue Valley** mark (a sun over two hills, with the name) is burned into the video
+     files themselves: bottom-right of the episode and top-right of the picture in every Short (clear of the
+     Shorts buttons and title). YouTube's own branding watermark is unavailable on made-for-kids videos, so
+     do not add one in Studio. The source art is made by `video/watermark.cjs` (`build/brand/`).
 3. **About section** (adults read this):
    > Little Oak is an animated series that helps children learn to work, give, save, spend, invest and build as
    > faithful stewards of what belongs to God. Every episode pairs a story with a Bible memory verse (KJV), a

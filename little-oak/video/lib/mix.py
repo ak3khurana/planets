@@ -121,7 +121,7 @@ def voice_fx(x, fx):
 # featured moments (title, song backing, stings, end) sit higher
 CUE_LUFS = dict(chase=-27, fenton1=-28, tiptoe=-31, sting=-23, title=-25.5, morning=-31, fenton2=-30, lab=-32,
                 wonder=-30, jerusalem=-29, verses=-31, fenton3=-29, magpies=-29, torn=-32, resolve=-30, exit=-28,
-                heart=-32, prayer=-34, pipsong=-29, owl=-33, sprouts=-32, challenge=-29, recap=-31, song=-25.5,
+                heart=-32, prayer=-34, pipsong=-29, owl=-33, sprouts=-32, challenge=-29, recap=-31, song=-25,
                 shop=-31, question=-26, nexttime=-25, grownups=-33, outro=-24)
 DUCK_DB = 7.0
 # sfx are peak-normalized (.8); relative level in dB
@@ -133,6 +133,7 @@ SFX_DB = dict(default=-13, crack=-6, thud=-9, splat=-8, tumble=-9, skid=-10, hay
 VO_LUFS = -19.0
 SONG_LUFS = dict(title=-19.5, song=-19.5, pipsong=-21.0)
 SONG_AT = dict(title='t00', song='m00', pipsong='b29')
+SONG_WET = dict(title=.16, song=.22, pipsong=.20)        # the verse song gets a little more air
 
 
 def main(ep):
@@ -178,7 +179,7 @@ def main(ep):
         if y.ndim == 1: y = np.stack([y, y], 1)
         y = y * db(SONG_LUFS[name] - lufs(y))
         w = np.stack([oaconvolve(y[:, 0], PLATE[:, 0]), oaconvolve(y[:, 1], PLATE[:, 1])], 1)
-        out = w * .16; out[:len(y)] += y
+        out = w * SONG_WET[name]; out[:len(y)] += y
         add(songs, out, S(beat))
     # ── sfx
     for e in tl['sfx']:

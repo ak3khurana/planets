@@ -80,6 +80,10 @@ def build(ep, extra_caps=None):
         for c in json.load(open(spath)):
             st = beats[c["beat"]]["start"] + c["offset"]
             tl["clips"].append(dict(who=c["who"], beat=c["beat"], file=None, start=round(st, 3), end=round(st + c["dur"], 3), env=c["env"], fx="sung", v=0))
+    swpath = os.path.join(ROOT, "build", ep, "sungwords.json")  # karaoke timing of the sung lines
+    if os.path.exists(swpath):
+        tl["sungwords"] = [dict(beat=l["beat"], start=round(beats[l["beat"]]["start"] + l["start"], 3), end=round(beats[l["beat"]]["start"] + l["end"], 3),
+                                words=[round(beats[l["beat"]]["start"] + w, 3) for w in l["words"]]) for l in json.load(open(swpath))]
     wpath = os.path.join(ROOT, "build", ep, "words.json")
     if os.path.exists(wpath):
         tl["words"] = json.load(open(wpath))

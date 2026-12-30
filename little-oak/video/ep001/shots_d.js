@@ -291,49 +291,76 @@ cut(S('q10'), t => {
 });
 
 // ═════════════ MEMORY VERSE SONG (11 bars @ 100 BPM = 2.4 s per bar) ═════════════
-const SONG = [ // [bar, bars, text, echo?]
+const SONG = [ // [bar, bars, text, echo?]  (bars are the fallback timing; TL.sungwords has the sung word onsets)
   [1, 1, 'The earth is the LORD’s!', 0], [2, 1, 'The earth is the LORD’s!', 1],
   [3, 1, 'And the fulness thereof!', 0], [4, 1, 'And the fulness thereof!', 1],
   [5, 2, 'The world, and they that dwell therein,', 0], [7, 1, 'every one is His to love!', 0],
   [8, 1, 'Psalm twenty-four, verse one!', 0], [9, 1, 'Psalm twenty-four, verse one!', 0],
 ];
 const BAR = 2.4;
+// each line: absolute start/end and the moment each word is sung (from the song builder), or an even split
+let _songLines = null;
+function songLines() {
+  if (_songLines) return _songLines;
+  const sw = (TL.sungwords || []).filter(l => l.beat === 'm00');
+  _songLines = SONG.map(([b, n, text, echo], i) => {
+    const words = text.split(' ');
+    const l = sw[i];
+    if (l && l.words.length === words.length) return { text, words, echo, start: l.start, end: l.end, at: l.words };
+    const a = S('m00') + b * BAR, d = n * BAR * .85;
+    return { text, words, echo, start: a, end: a + d, at: words.map((w, k) => a + d * k / words.length) };
+  });
+  return _songLines;
+}
+function songLineAt(t) {
+  const L = songLines();
+  let cur = null;
+  for (let i = 0; i < L.length; i++) {
+    const nxt = L[i + 1] ? L[i + 1].at[0] - .45 : Infinity;
+    if (t >= L[i].at[0] - .45 && t < Math.min(nxt, L[i].end + .9)) cur = L[i];
+  }
+  return cur;
+}
 function songCast(t, lt) {
   const beat = lt / (BAR / 4), ph = beat % 1, clap = Math.exp(-ph * 7);
   const bob = Math.abs(Math.sin(beat * Math.PI)) * 14;
   let s = '';
-  const echo = SONG.find(([b, n, , e]) => lt >= b * BAR && lt < (b + n) * BAR && e);
+  const line = songLineAt(t), echo = line && line.echo && t >= line.at[0] - .2 && t < line.end + .3 ? line : null;
   const singing = lt >= BAR && lt < 10 * BAR;
-  const m = singing ? .5 + .5 * Math.sin(lt * 14) : 0;
-  s += A('grandpa', t, { x: 360, y: 1000 - bob * .3, s: .8, talk: m * .8, smile: true, look: [.3, -.2] });
-  s += A('hazel', t, { x: 980, y: 1010 - bob, s: 1.0, pose: clap > .5 ? 'hug' : 'clip', mood: 'joy', talk: m, tilt: Math.sin(beat * Math.PI) * 5 });
-  s += A('benny', t, { x: 1230, y: 1015 - bob, s: .98, f: -1, pose: clap > .5 ? 'excited' : 'idle', mood: 'happy', talk: m, tilt: -Math.sin(beat * Math.PI) * 5 });
-  s += A('sammy', t, { x: 1460, y: 1000 - bob * 1.4, s: 1.05, f: -1, pose: 'hover', mood: 'joy', talk: m, wind: .3 });
+  // mouths follow the sung voices themselves (sung envelopes in the timeline): Grandpa rests during the kids' echoes
+  s += A('grandpa', t, { x: 360, y: 1000 - bob * .3, s: .8, smile: true, look: [.3, -.2] });
+  s += A('hazel', t, { x: 980, y: 1010 - bob, s: 1.0, pose: clap > .5 ? 'hug' : 'clip', mood: 'joy', tilt: Math.sin(beat * Math.PI) * 5 });
+  s += A('benny', t, { x: 1230, y: 1015 - bob, s: .98, f: -1, pose: clap > .5 ? 'excited' : 'idle', mood: 'happy', tilt: -Math.sin(beat * Math.PI) * 5 });
+  s += A('sammy', t, { x: 1460, y: 1000 - bob * 1.4, s: 1.05, f: -1, pose: 'hover', mood: 'joy', wind: .3 });
   // claps: little star bursts on every beat
   if (clap > .3 && singing) s += FX.star(1100, 860, 10 * clap, clap, '#fff6c0') + FX.star(980 + 40, 840, 7 * clap, clap) + FX.star(1460, 820, 8 * clap, clap);
   // birds join the echoes
-  if (echo) s += CH.birdie({ x: 1660, y: 900 - bob, s: 1.2, f: -1, t, col: '#6f9ad0' }) + CH.birdie({ x: 1760, y: 910 - bob, s: 1.1, f: -1, t, col: '#e8a05a' }) + FX.notes(t, echo[0] * BAR + S('m00'), 1700, 820, 3, BAR);
+  if (echo) s += CH.birdie({ x: 1660, y: 900 - bob, s: 1.2, f: -1, t, col: '#6f9ad0' }) + CH.birdie({ x: 1760, y: 910 - bob, s: 1.1, f: -1, t, col: '#e8a05a' }) + FX.notes(t, echo.at[0] - .2, 1700, 820, 3, BAR);
   return s;
 }
 function songLyrics(lt) {
-  const cur = SONG.find(([b, n]) => lt >= b * BAR - .4 && lt < (b + n) * BAR);
+  const t = lt + S('m00'), cur = songLineAt(t);
   let s = `<g transform="translate(960 110)"><rect x="-230" y="-44" width="460" height="80" rx="40" fill="#fff7e2" stroke="${OUT}" stroke-width="5"/>${txt(0, 12, 'Psalm 24:1', { size: 44, fill: '#6b3f12', stroke: false })}</g>`;
   if (!cur) return s;
-  const [b, n, text, echo] = cur;
-  const u = clamp((lt - b * BAR) / (n * BAR * .85));
-  const words = text.split(' '), size = 70, wch = size * .47, total = text.length * wch;
-  let acc = 0, curW = -1;
-  const spans = words.map((w, i) => { const st = acc / text.length; acc += w.length + 1; const lit = u >= st; if (lit) curW = i; return [w, lit, st]; });
-  const tsp = (fillFn) => spans.map(([w, lit], i) => `<tspan fill="${fillFn(lit)}">${esc(w)}${i < spans.length - 1 ? ' ' : ''}</tspan>`).join('');
+  const { text, words, echo, at } = cur;
+  const size = Math.min(70, 1080 / (text.length * .47)), wch = size * .47, total = text.length * wch;   // long lines shrink: the pill stays clear of the corner watermark
+  // a word lights up the moment it is sung
+  let curW = -1;
+  words.forEach((w, i) => { if (t >= at[i] - .06) curW = i; });
+  const tsp = (fillFn) => words.map((w, i) => `<tspan fill="${fillFn(i <= curW)}">${esc(w)}${i < words.length - 1 ? ' ' : ''}</tspan>`).join('');
   const attrs = `x="960" y="1010" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="${size}"`;
   s += `<rect x="${f1(960 - total / 2 - 60)}" y="926" width="${f1(total + 120)}" height="118" rx="59" fill="#2a1a10" opacity=".5"/>`;
   s += `<text ${attrs} stroke="${OUT}" stroke-width="12" paint-order="stroke">${tsp(lit => lit ? (echo ? '#bfe6ff' : '#ffe08a') : '#fff7e6')}</text>`;
-  if (echo) s += txt(960, 905, '(echo!)', { size: 34, font: 'Nunito', fill: '#bfe6ff', sw: 6 });
-  if (curW >= 0) {
-    const pre = words.slice(0, curW).join(' ').length + (curW ? 1 : 0), mid = pre + words[curW].length / 2;
-    const bx = 960 - total / 2 + mid * wch, hop = Math.abs(Math.sin(u * words.length * Math.PI)) * 28;
-    s += `<g transform="translate(${f1(bx)} ${f1(918 - hop)}) scale(.34)">${acorn(0, 0, 1)}</g>`;
-  }
+  if (echo) s += txt(960, 858, '(echo!)', { size: 34, font: 'Nunito', fill: '#bfe6ff', sw: 6 });   // above the hopping acorn
+  // the acorn hops from word to word, landing on each one as it is sung
+  const k = Math.max(0, curW), nx = Math.min(words.length - 1, k + 1);
+  const span = Math.max(.15, (curW + 1 < words.length ? at[curW + 1] : cur.end) - (curW >= 0 ? at[k] : at[0] - .45));
+  const u = clamp((t - (curW >= 0 ? at[k] : at[0] - .45)) / span);
+  const centre = i => { const pre = words.slice(0, i).join(' ').length + (i ? 1 : 0); return 960 - total / 2 + (pre + words[i].length / 2) * wch; };
+  const x0 = curW >= 0 ? centre(k) : centre(0) - 120, x1 = curW >= 0 && curW + 1 < words.length ? centre(nx) : x0;
+  const glideU = clamp((u - .55) / .45), bx = lerp(x0, x1, Ease.sine(glideU));
+  const hop = Math.sin(Math.PI * glideU) * 34 + (u < .12 ? (1 - u / .12) * 6 : 0);
+  s += `<g transform="translate(${f1(bx)} ${f1(918 - hop)}) scale(.34)">${acorn(0, 0, 1)}</g>`;
   return s;
 }
 trans(S('m00'), 'leaf', 1.1, { seed: 18 });

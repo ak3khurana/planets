@@ -8,7 +8,8 @@ speaker's color), the audio (episode mix for the same segments, then the sung ".
 under the end card), loudness to -14 LUFS / -1.5 dBTP, and writes out/<ep>-shorts/<id>.mp4.
 
 Layout (YouTube Shorts safe zones): headline 120–330 px from the top; picture 360–1800; captions centered
-at y 1462, kept left of the right-hand button column (x < 950) and above the title/channel area.
+at y 1462, kept left of the right-hand button column (x < 950) and above the title/channel area; the
+Virtue Valley watermark at the top-right of the picture, clear of the buttons and the title area.
 
 usage: python3 lib/shorts.py ep001 [id ...]
 """
@@ -22,6 +23,7 @@ from mix import true_peaks, limit_gain  # noqa: E402
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 SR, FPS = 48000, 24
 VIDEO_Y, CAP_X, CAP_Y = 360, 505, 1462
+WM = os.path.join(ROOT, 'build', 'brand', 'wm_short.png')   # Virtue Valley watermark (node watermark.cjs): top-right of the picture
 END_DUR = 4.0
 TAG = (64.6, 68.6)       # episode-mix span of the sung "...in LITTLE OAK!" (title song), used under the end card
 LUFS, CEIL = -14.0, 10 ** (-1.5 / 20)
@@ -220,12 +222,13 @@ def compose(ep, sh, fonts):
     total = dur + END_DUR
     fg = (f"[0:v]tpad=stop_mode=clone:stop_duration={END_DUR},split[a][b];"
           f"[a]scale=1440:1920,crop=1080:1920,gblur=sigma=30,eq=brightness=-0.16:saturation=1.15[bg];"
-          f"[bg][b]overlay=0:{VIDEO_Y}[v1];[v1][1:v]overlay=0:0[v2];"
+          f"[bg][b]overlay=0:{VIDEO_Y}[v0];[v0][4:v]overlay=W-w-28:{VIDEO_Y + 22}[v1];[v1][1:v]overlay=0:0[v2];"
           f"[v2]ass={ass}:fontsdir={fonts}[v3];"
           f"[2:v]format=rgba,fade=t=in:st={dur:.3f}:d=0.45:alpha=1[e];[v3][e]overlay=0:0:enable='gte(t,{dur:.3f})'[v4];"
           f"[v4]fade=t=out:st={total - .35:.3f}:d=0.35[v]")
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.3f}', '-i', head,
            '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.3f}', '-i', end, '-i', wav,
+           '-loop', '1', '-framerate', str(FPS), '-t', f'{total:.3f}', '-i', WM,
            '-filter_complex', fg, '-map', '[v]', '-map', '3:a', '-t', f'{total:.3f}',
            '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-profile:v', 'high',
            '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart',

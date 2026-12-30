@@ -2,7 +2,7 @@
 // (renderFrame(t) is a pure function of time), stream JPEG frames into their own ffmpeg encoder,
 // then the chunks are joined and muxed with the mix, soft subtitles and chapter marks.
 //
-// usage: node render.cjs ep001 [--workers 4] [--from 0] [--to <end>] [--out out/ep001.mp4] [--bench 48]
+// usage: node render.cjs ep001 [--workers 4] [--from 0] [--to <end>] [--out out/ep001.mp4] [--bench 48] [--no-watermark]
 // needs: a static server on :8765 rooted at video/ (python3 -m http.server 8765 --bind 127.0.0.1)
 'use strict';
 const { chromium } = require('playwright');
@@ -21,6 +21,10 @@ const BENCH = +opt('bench', 0);
 const CRF = opt('crf', '19');
 const URL_ = `http://127.0.0.1:8765/engine/index.html?tl=../build/${ep}/timeline.json&ep=../${ep}/shots.js`;
 const CH_DIR = path.resolve(ROOT, opt('chunks', path.join(BD, 'chunks'))); fs.mkdirSync(CH_DIR, { recursive: true }); fs.mkdirSync(path.dirname(OUT), { recursive: true });
+// the Virtue Valley watermark (node watermark.cjs), bottom-right, burned in while each chunk is encoded
+const WM = path.join(ROOT, 'build', 'brand', 'wm_episode.png'), WM_ON = !args.includes('--no-watermark');
+if (WM_ON && !fs.existsSync(WM)) { console.error('missing ' + WM + ': run  node watermark.cjs  first (or pass --no-watermark)'); process.exit(1); }
+const WM_ARGS = WM_ON ? ['-i', WM, '-filter_complex', '[0:v][1:v]overlay=W-w-36:H-h-30'] : [];
 
 const f0 = Math.round(T0 * FPS), f1 = Math.round(T1 * FPS);
 const total = f1 - f0;
@@ -35,7 +39,7 @@ async function worker(w, a, b, progress) {
   await pg.evaluate(() => boot());
   const cdp = await pg.context().newCDPSession(pg);
   const file = path.join(CH_DIR, `${ep}_f${String(a).padStart(6, '0')}-${String(b).padStart(6, '0')}.mp4`);
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', ...WM_ARGS,
     '-c:v', 'libx264', '-preset', 'medium', '-crf', CRF, '-tune', 'animation', '-pix_fmt', 'yuv420p', '-threads', '1',
     '-x264-params', 'keyint=48:min-keyint=24', '-r', String(FPS), file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const ffDone = new Promise((res, rej) => ff.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))));

@@ -9,7 +9,7 @@ import json, math, os, subprocess, sys
 import mido
 
 sys.path.insert(0, os.path.dirname(__file__))
-from songdefs import midi, TITLE_CHORDS, SONG_CHORDS, TITLE, SONG, PIPSONG, TITLE_BPM, SONG_BPM, PIP_BPM
+from songdefs import midi, tr, TITLE_CHORDS, SONG_CHORDS, TITLE, SONG, PIPSONG, TITLE_BPM, SONG_BPM, PIP_BPM
 
 SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
 SR = 48000
@@ -463,22 +463,81 @@ def cue_recap(sec):
 
 
 def cue_song(sec):
-    s = Song(SONG_BPM); n = 44
-    gt = s.track(P['steel'], vol=84, pan=50, rev=45); bs = s.track(P['abass'], vol=92, rev=25)
-    dr = s.track(0, drum=True, vol=86); gl = s.track(P['glock'], vol=62, rev=70, pan=80)
-    mel = s.track(P['whistle'], vol=60, rev=60, pan=66); banjo = s.track(P['banjo'], vol=60, pan=34, rev=35)
-    strum(gt, SONG_CHORDS, 0, n, octave=3, vel=68)
-    bass(bs, SONG_CHORDS, 0, n, 'oompah', vel=88)
-    arp(banjo, SONG_CHORDS, 4, n - 4, pat=(0, 2, 4, 1), sub=.5, octave=4, vel=48, span=1.2)
-    grid(dr, 0, n, {'kick': [0, 2], 'clap': [1, 3]}, 88)
-    grid(dr, 0, 4, {'clap': [0, 1, 2, 3]}, 92)
-    for role, at, notes, _ in SONG:
+    """The memory-verse song (F major, 100 BPM, 44 beats): a warm acoustic band under the singers.
+    Intro (beats 0-4): a little glockenspiel and harp motif, the kids clap in. Call and echo (4-19.5):
+    nylon guitar picking, a gentle two-feel bass, soft kick and shaker, claps on 2 and 4; the glockenspiel
+    sparkles an octave above every echo. The soaring second half (19.5-39): strings and choir 'oohs' bloom,
+    piano chords, a flute doubles the tune. Ending (39-44): a rolled harp chord and a rising glock arpeggio."""
+    s = Song(SONG_BPM); n = 44; END = 39
+    CH = SONG_CHORDS; HOME = CH[-1][0]
+
+    def voicing(c, lo):
+        """Chord tones packed into the octave from `lo` up (smooth voice leading, no leaps)."""
+        return sorted(lo + (p - lo) % 12 for p in chord(c, 4))
+
+    def root(c, lo='E2'): m = midi(lo); return m + (chord(c, 4)[0] - m) % 12
+    gt = s.track(P['nylon'], vol=92, pan=48, rev=55)
+    bs = s.track(P['abass'], vol=96, rev=30)
+    st = s.track(P['slowstr'], vol=78, pan=78, rev=90, cho=30)
+    oo = s.track(P['oohs'], vol=62, pan=40, rev=95, cho=40)
+    pn = s.track(P['piano'], vol=70, pan=70, rev=70)
+    fl = s.track(P['flute'], vol=58, pan=84, rev=80)
+    gl = s.track(P['glock'], vol=64, pan=88, rev=85)
+    hp = s.track(P['harp'], vol=80, pan=30, rev=85)
+    dr = s.track(0, drum=True, vol=80, rev=40)
+    # intro: a bright little call on glock + harp over a soft F chord, everyone clapping in
+    motif = ' '.join(f'{tr(t.split(":")[0]) if not t.startswith("R") else "R"}:{t.split(":")[1]}'
+                     for t in 'R:.5 D5:.5 G5:1 A5:.5 B5:.5 D6:1'.split())
+    gl.mel(0, motif, vel=70); hp.mel(0, motif, vel=58, oct_shift=-1)
+    gl.mel(2, motif, vel=62, oct_shift=-1)
+    pad(st, CH, 0, 4, octave=4, vel=40)
+    grid(dr, 0, 4, {'clap': [0, 1, 2, 3]}, 78)
+    # guitar picking (bass note, then the chord rising and falling in eighths)
+    for b0, c_, d in expand(CH, END):
+        if b0 < 2: continue
+        u = voicing(c_, midi('G3')); pat = [root(c_), u[0], u[1], u[2], u[1], u[0], u[1], u[2]]
+        x = 0.0; k = 0
+        while x < d - 1e-6:
+            gt.n(b0 + x, .9, pat[k % 8], 66 + (8 if k % 4 == 0 else 0) - (6 if k % 2 else 0)); x += .5; k += 1
+    # bass: root on 1, fifth on 3; a passing note leans into the next chord in the soaring half
+    for b0, c_, d in expand(CH, END):
+        if b0 < 4: continue
+        r = root(c_); fifth = r + 7 if r + 7 <= midi('D3') else r - 5
+        bs.n(b0, min(d, 2) * .92, r, 90)
+        if d >= 4: bs.n(b0 + 2, 1.8, fifth, 80)
+        elif d == 2 and b0 >= 19.5: bs.n(b0 + 1.5, .45, fifth, 70)
+    bs.n(END, 5, root(HOME), 92)
+    # drums: soft kick on 1 and 3, shaker eighths, claps on 2 and 4; a little lift into the second half
+    grid(dr, 4, END - 4, {'kick': [0, 2], 'clap': [1, 3], 'shaker': [0, .5, 1, 1.5, 2, 2.5, 3, 3.5]}, 70)
+    for x, v in ((18.5, 60), (19, 66), (19.25, 72)): dr.n(x, .2, DR['tomhi'] if x < 19 else DR['tomlo'], v)
+    dr.n(20, 1, DR['tri'], 70); dr.n(END, 2, DR['tri'], 78); dr.n(END, 2, DR['ride'], 50)
+    # strings: a soft bed from the second call, blooming in the second half
+    for b0, c_, d in expand(CH, END):
+        if b0 < 12: continue
+        v = 44 if b0 < 19.5 else 56
+        for p in voicing(c_, midi('E4')): st.n(b0, d * .99, p, v)
+        if b0 >= 19.5: st.n(b0, d * .99, root(c_, 'C3'), v - 6)
+    for p in voicing(HOME, midi('E4')) + [root(HOME, 'C3')]: st.n(END, 5, p, 60)
+    # choir oohs and piano in the soaring half
+    for b0, c_, d in expand(CH, END):
+        if b0 < 20: continue
+        for p in voicing(c_, midi('A3')): oo.n(b0, d * .98, p, 46)
+        top = voicing(c_, midi('C5'))
+        for x in range(int(d)):
+            for j, p in enumerate(top): pn.n(b0 + x + j * .02, .9, p, (50 if x % 2 == 0 else 42) - j * 2)
+    for p in voicing(HOME, midi('A3')): oo.n(END, 5, p, 52)
+    # the tune: flute doubles the full choir softly; glock sparkles an octave above the echoes
+    for line in SONG:
+        role, at, notes = line[0], line[1], line[2]
         b = at
         for nm, d, _syl in notes:
-            mel.n(b, d * .9, nm, 56)
-            if role == 'KIDS': gl.n(b, d, midi(nm) + 12, 50)
+            if role == 'KIDS': gl.n(b, min(d, 1), midi(nm) + 12, 50)
+            elif at >= 19.5: fl.n(b, d * .95, midi(nm) + 12, 40)    # an octave above the singers, so it never covers a word
             b += d
-    ending(gt, 40, 'G', 3, 80, 4); dr.n(40, 1, DR['crash'], 96)
+    # ending: rolled harp chord, rising glock arpeggio, guitar lets the last chord ring
+    for j, p in enumerate([midi(tr(x)) for x in ('G2', 'D3', 'G3', 'B3', 'D4', 'G4', 'B4', 'D5')]): hp.n(END + j * .12, 4.5, p, 72 - j * 2)
+    for j, p in enumerate([midi(tr(x)) for x in ('G5', 'B5', 'D6', 'G6')]): gl.n(END + .5 + j * .5, 2.5, p, 66 - j * 3)
+    for j, p in enumerate([root(HOME)] + voicing(HOME, midi('G3'))): gt.n(END + j * .04, 4.5, p, 74)
     s.length = n
     return s
 
