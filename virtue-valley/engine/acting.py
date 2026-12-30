@@ -264,8 +264,32 @@ class Acting:
             wsy *= 1 - 0.07 * k
             wsx *= 1 + 0.05 * k
 
-        # walking / running / hop-skipping
-        if a.move:
+        # walking / running / hop-skipping; a level-changing hop has its own crouch, flight and landing
+        hop = a.hop_phase(t) if a.move and hasattr(a, "hop_phase") else None
+        if hop is not None:
+            hph, v = hop
+            if hph == "crouch":
+                k = smooth(v)
+                wsy *= 1 - 0.16 * k
+                wsx *= 1 + 0.1 * k
+                set_arms(p, "fear", 0.6 * k)
+                p.leg_l, p.leg_r = 8 * k, -8 * k
+                rot += 4 * a.facing * k
+            elif hph == "flight":
+                k = math.sin(math.pi * v)
+                wsy *= 1 + 0.1 * (1 - v) * (1 - k * 0.4)
+                wsx *= 1 - 0.06 * (1 - v)
+                set_arms(p, "both_up", 0.75 - 0.35 * v)
+                p.leg_l, p.leg_r = 22 * k, -16 * k
+                rot += 6 * a.facing * (1 - v)
+                p.head_dy -= 4 * k
+            else:
+                k = math.sin(math.pi * v) * (1 - 0.4 * v)
+                wsy *= 1 - 0.14 * k
+                wsx *= 1 + 0.09 * k
+                set_arms(p, "open", 0.4 * k)
+                p.head_dy += 6 * k
+        elif a.move and not (a.hop is not None and a.hop[0] <= t < a.hop[1]):
             wt, run = a.walking(t)
             skip = not run and emo in ("happy", "joyful", "excited", "proud") and a.move[3] != a.move[2]
             f = 3.4 if run else (2.0 if skip else 2.4)

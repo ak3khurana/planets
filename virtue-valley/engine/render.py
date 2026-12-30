@@ -74,6 +74,7 @@ class Actor:
         self.glow_t = -9
         self.spots = False
         self.exit_after = None
+        self.hop = None
         rnd = random.Random(hash(cid) % 9999)
         self.phase = rnd.uniform(0, 6.28)
         self.next_blink = rnd.uniform(0.5, 3.0)
@@ -91,8 +92,23 @@ class Actor:
         y1 = YOFF.get(y, self.yo) if y else self.yo
         speed = 620 if run else 300
         dur = max(0.45, abs(x1 - x0) / speed)
+        self.hop = None
         if y1 != y0:
-            dur = max(dur, 0.7)
+            # changing level (onto a stool, a rock, a stage): walk along the floor, then crouch and jump up;
+            # or hop down first and walk on. Never a diagonal float.
+            d = 1 if x1 >= x0 else -1
+            up = y1 < y0
+            HOP = 0.66
+            far = abs(x1 - x0) > 70
+            if up:
+                xa = x1 - 55 * d if far else x0
+                tw = max(0.35, abs(xa - x0) / speed) if far else 0.0
+                self.hop = (t + tw, t + tw + HOP, xa, x1, t, t + tw, x0, xa)
+            else:
+                xb = x0 + 55 * d if far else x1
+                tw = max(0.35, abs(x1 - xb) / speed) if far else 0.0
+                self.hop = (t, t + HOP, x0, xb, t + HOP, t + HOP + tw, xb, x1)
+            dur = tw + HOP
         self.move = (t, t + dur, x0, x1, y0, y1, run)
         if abs(x1 - x0) > 4:
             self.facing = 1 if x1 > x0 else -1
@@ -106,13 +122,44 @@ class Actor:
                 self.move = None
                 if self.exit_after is not None:
                     self.visible = False
+            elif self.hop is not None:
+                th0, th1, hx0, hx1, tw0, tw1, wx0, wx1 = self.hop
+                if tw0 <= t < tw1:
+                    self.x = wx0 + (wx1 - wx0) * ease((t - tw0) / (tw1 - tw0))
+                    self.yo = y0 if th0 >= tw1 else y1
+                elif th0 <= t < th1:
+                    ph, v = self.hop_phase(t)
+                    if ph == "crouch":
+                        self.x, self.yo = hx0, y0
+                    elif ph == "flight":
+                        arc = 110 if y1 < y0 else 55
+                        self.x = hx0 + (hx1 - hx0) * acting.smooth(v)
+                        self.yo = y0 + (y1 - y0) * v - arc * math.sin(math.pi * v)
+                    else:
+                        self.x, self.yo = hx1, y1
+                else:
+                    self.x, self.yo = (wx0, y0) if t < tw0 else (hx0, y0)
             else:
                 u = (t - t0) / (t1 - t0)
                 e = ease(u)
                 self.x = x0 + (x1 - x0) * e
-                self.yo = y0 + (y1 - y0) * e - (90 * math.sin(math.pi * u) if y1 != y0 else 0)
+                self.yo = y0 + (y1 - y0) * e
         if self.bloom_t is not None:
             self.bloom = clamp((t - self.bloom_t) / 1.2, 0, 1)
+
+    def hop_phase(self, t):
+        """During a level-changing hop: ("crouch" | "flight" | "land", 0..1); else None."""
+        if not self.move or self.hop is None:
+            return None
+        th0, th1 = self.hop[0], self.hop[1]
+        if not th0 <= t < th1:
+            return None
+        tau = t - th0
+        if tau < 0.16:
+            return "crouch", tau / 0.16
+        if tau < 0.52:
+            return "flight", (tau - 0.16) / 0.36
+        return "land", (tau - 0.52) / 0.14
 
     def walking(self, t):
         if not self.move:
