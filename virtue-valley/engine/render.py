@@ -14,7 +14,7 @@ import cards
 from art import (H, W, clamp, draw_text, ease, ease_out, ease_out_back, fill, font, glow, hexc, lerp, lin,
                  oval_path, poly, rad, rrect_path, shade, stroke, wrap, with_alpha)
 from characters import CAST, EMO, INK, Pose, star
-from props import draw_prop
+from props import draw_prop, SIZE as PROP_SIZE
 from settings import GROUND_Y, PAD_X, PAD_Y, PARALLAX, build
 from timeline import FPS, VIRTUE_COLORS
 import series
@@ -209,7 +209,9 @@ class Actor:
             else:
                 if self.carry_from is None:
                     self.carry_from = t
-                acting.set_arms(p, "carry", acting.smooth((t - self.carry_from) / 0.3), "r")
+                big = PROP_SIZE.get(self.holding, 80) >= 120
+                acting.set_arms(p, "carry2" if big else "carry", acting.smooth((t - self.carry_from) / 0.3),
+                                "both" if big else "r")
         elif not self.holding:
             self.carry_from = None
         p.bloom = self.bloom
@@ -338,7 +340,14 @@ class Stage:
         elif n in ("move", "run"):
             act = self.actors.get(a[0])
             if act:
-                act.start_move(t, self.clear_x(a[0], wx(a[1]), kw.get("y")), kw.get("y"), run=(n == "run"))
+                tx_ = self.clear_x(a[0], wx(a[1]), kw.get("y"))
+                if kw.get("y") == "mid":
+                    # climbing onto a stool: land in the middle of the seat
+                    st_ = [pr for pr in self.props if pr["id"] == "stool" and pr["holder"] is None
+                           and abs(pr["x"] - tx_) < 140]
+                    if st_:
+                        tx_ = min(st_, key=lambda pr: abs(pr["x"] - tx_))["x"]
+                act.start_move(t, tx_, kw.get("y"), run=(n == "run"))
         elif n == "face":
             act = self.actors.get(a[0])
             if act:
@@ -405,9 +414,22 @@ class Stage:
                 if act:
                     act.holding = None
                     x0, y0 = getattr(act, "hand_world", (act.x + 60 * act.facing, GROUND_Y + act.yo - act.ch.height * 0.45))
-                    pr["x"] = act.x + 70 * act.facing
+                    big = PROP_SIZE.get(pr["id"], 80) >= 120
+                    pr["x"] = act.x + (95 if big else 70) * act.facing
                     pr["y"] = GROUND_Y + 6
-                    pr["fall"] = (t, x0, y0, pr["x"], pr["y"], act.facing)
+                    # does it break? (a crash sound or a swap to its broken self follows) - otherwise it is set down
+                    breaks = any(0 <= e[0] - t < 1.3 and ((e[1].name == "sfx" and e[1].args and e[1].args[0] in
+                                 ("crash", "smash", "shatter", "thud", "splat", "clatter", "break"))
+                                 or (e[1].name == "swap" and e[1].args and e[1].args[0] == pr["id"]))
+                                 for e in self.events[self.ev_i:self.ev_i + 12])
+                    pr.pop("fall", None); pr.pop("setdown", None)
+                    if breaks or act.yo < -40:
+                        pr["fall"] = (t, x0, y0, pr["x"], pr["y"], act.facing)
+                    else:
+                        if big:
+                            y0 += 0.62 * PROP_SIZE.get(pr["id"], 80) * 0.5
+                        pr["setdown"] = (t, x0, y0, pr["x"], pr["y"])
+                        act.action, act.action_t = "pickup", t
                     self.beat = (t, act.id, [(x0, y0), (pr["x"], pr["y"])], 2.0)
                     pr["t"] = -9
                 pr["holder"] = None
@@ -676,6 +698,17 @@ class Renderer:
         # props (not held)
         for pr in st.props:
             if pr["holder"] is None or t < pr.get("held_from", -9):
+                sd = pr.get("setdown")
+                if sd is not None and 0 <= t - sd[0] < 0.42:
+                    # carried things are set down: they ride the bending hand to the floor, no tumble
+                    v = acting.smooth((t - sd[0]) / 0.42)
+                    c.save()
+                    c.translate(sd[1] + (sd[3] - sd[1]) * v, sd[2] + (sd[4] - sd[2]) * v)
+                    sk = pr["scale"] * (0.62 + 0.38 * v)
+                    c.scale(sk, sk)
+                    draw_prop(c, pr["id"], t)
+                    c.restore()
+                    continue
                 fall = pr.get("fall")
                 if fall is not None:
                     t0, x0, y0, x1, y1, fdir = fall
@@ -887,7 +920,8 @@ class Renderer:
         if a.holding and t >= a.hold_t:
             pop = acting.out_back(min(1.0, (t - a.hold_t) / 0.28), 2.2)
             c.save()
-            c.translate(hx, hy + 34)
+            big = PROP_SIZE.get(a.holding, 80) >= 120
+            c.translate(hx, hy + 34 + (0.62 * PROP_SIZE.get(a.holding, 80) * 0.5 if big else 0))
             c.scale(0.62 * (0.55 + 0.45 * pop), 0.62 * (0.55 + 0.45 * pop))
             if a.facing < 0:
                 c.scale(-1, 1)
