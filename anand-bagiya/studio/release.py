@@ -34,6 +34,8 @@ def thumbs(build, rel):
     os.makedirs(f"{rel}/thumbs", exist_ok=True)
     for p in sorted(glob.glob(f"{build}/thumbs/*.png")):
         name = os.path.basename(p)
+        if not name[:2].isdigit():      # banner_bg.png and other working images are not thumbnails
+            continue
         if name.endswith("_phone.png"):
             Image.open(p).save(f"{rel}/thumbs/{name}")
             continue
