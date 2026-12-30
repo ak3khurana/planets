@@ -381,7 +381,7 @@ HOST: This week, plan one quiet "extra apples" kindness as a family. And share y
 === TEASER | setting=bakery | time=day | music=mystery
 @cast benny 0.36 happy
 @cast clover 0.64 happy
-@prop seedling 0.5 y=shelf
+@prop seedling 0.5 y=table
 NARRATOR: Next time on Virtue Valley... Mama Clover is going away for a whole week!
 CLOVER (loving, look=benny): Benny, will you water my three baby daisies every evening while I'm gone?
 @give watering_can benny

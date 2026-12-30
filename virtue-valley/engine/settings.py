@@ -738,9 +738,13 @@ def interior_bakery(sky, far, near, fg, time, weather, sc):
     sky.restore()
     sky.drawPath(win, stroke("#7a5230", 16))
     sky.drawLine(wx - wr, wy, wx + wr, wy, stroke("#7a5230", 8)); sky.drawLine(wx, wy - wr, wx, wy + wr, stroke("#7a5230", 8))
-    # sign
-    sky.drawPath(rrect_path(760, 70, 400, 90, 20), fill("#7a5230"))
-    draw_text(sky, "Milk & Honey Bakery", 960, 130, font("hand", 46), "#ffe9b0", align="center")
+    # sign: a header board on top of the shelf unit, on the shelves' own layer so nothing
+    # slides across it. y 252-326 keeps it whole in every wide shot (z <= 1.3) and clear of
+    # every head; the left lamp (shade bottom y=240) hangs just above it like a sign light.
+    near.drawPath(rrect_path(404, 258, 520, 74, 16), fill("#3a2412", alpha=0.18))
+    near.drawPath(rrect_path(400, 252, 520, 74, 16), fill("#7a5230"))
+    near.drawPath(rrect_path(408, 260, 504, 58, 11), stroke("#a8774c", 3, 0.7))
+    draw_text(near, "Milk & Honey Bakery", 660, 304, font("hand", 46), "#ffe9b0", align="center")
     # shelves left (boards at 480/640/760)
     near.drawRect(skia.Rect.MakeLTRB(400, 330, 920, 880), fill("#a8774c", alpha=0.35))
     for by in (480, 640, 770):
