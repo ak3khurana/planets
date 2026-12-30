@@ -25,8 +25,9 @@ VERSION = "k3"
 VOICES = {
     "NARRATOR": dict(voice="af_heart", speed=1.02, semis=0.0, formant=0.0, air=1.5),
     "HOST": dict(voice="af_heart:0.55,bf_emma:0.45", speed=1.0, semis=-0.5, formant=-0.5, air=1.0),
-    "bo": dict(voice="bm_george:0.8,bm_fable:0.2", speed=0.92, semis=-1.0, formant=-0.5, air=0.8),
-    "clover": dict(voice="bf_emma", speed=1.0, semis=0.5, formant=0.3, air=1.5),
+    # British voices are phonemized as British English: with US phonemes their "pot" sounds like "part"
+    "bo": dict(voice="bm_george:0.8,bm_fable:0.2", speed=0.92, semis=-1.0, formant=-0.5, air=0.8, lang="en-gb"),
+    "clover": dict(voice="bf_emma", speed=1.0, semis=0.5, formant=0.3, air=1.5, lang="en-gb"),
     "applewood": dict(voice="af_kore:0.6,bf_isabella:0.4", speed=0.92, semis=-1.0, formant=-0.5, air=1.0),
     "gigi": dict(voice="af_bella:0.6,af_sky:0.4", speed=1.03, semis=2.0, formant=0.6, air=1.8),
     "shelly": dict(voice="af_nicole:0.55,af_sky:0.45", speed=0.98, semis=2.2, formant=0.8, air=1.8),
@@ -119,9 +120,12 @@ def params(speaker, emotion=None, delivery=None):
         paced = PACE_HI
     elif paced < PACE_LO:
         paced = min(speed, PACE_LO)
-    return dict(voice=voice, speed=round(paced, 3), semis=round(v["semis"] + se, 2),
-                formant=v["formant"], gain=g, air=v["air"], whisper=delivery == "whisper",
-                shout=delivery == "shout", pause=PAUSE_ADD)
+    out = dict(voice=voice, speed=round(paced, 3), semis=round(v["semis"] + se, 2),
+               formant=v["formant"], gain=g, air=v["air"], whisper=delivery == "whisper",
+               shout=delivery == "shout", pause=PAUSE_ADD)
+    if v.get("lang"):
+        out["lang"] = v["lang"]
+    return out
 
 
 def _key(text, p):
@@ -332,7 +336,7 @@ def render_line(text, p):
         say = speakable(piece)
         if not re.search(r"\w", say):
             continue
-        a, sr = k.create(say, voice=st, speed=min(2.0, max(0.5, p["speed"])), lang="en-us")
+        a, sr = k.create(say, voice=st, speed=min(2.0, max(0.5, p["speed"])), lang=p.get("lang", "en-us"))
         a = _trim(np.asarray(a, dtype=np.float32), sr)
         ws = align(piece.split(), a, sr)
         words_all += [[t + a0, t + b0, w] for a0, b0, w in ws]

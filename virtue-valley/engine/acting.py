@@ -484,6 +484,15 @@ def action_motion(action, u, tau, t, p, facing):
         set_arms(p, "point", clamp(k, 0, 1.1), "r")
         rot += 4 * k * facing
         dx += 6 * k * facing
+    elif action == "breathe":
+        # a slow, deep breath in: chest fills, shoulders and head rise, eyes soften; held, then released
+        b = smooth(min(1.0, u / 0.45)) * (1.0 if u < 0.8 else smooth((1 - u) / 0.2))
+        wsy *= 1 + 0.07 * b
+        wsx *= 1 + 0.035 * b
+        p.head_dy -= 9 * b
+        p.head_rot -= 3 * b * facing
+        set_arms(p, "open", 0.35 * b)
+        p.blink = max(p.blink, 0.55 * b)
     elif action == "sigh":
         k = math.sin(math.pi * u)
         wsy *= 1 - 0.08 * k; p.head_dy += 11 * k

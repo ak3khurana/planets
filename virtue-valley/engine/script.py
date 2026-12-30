@@ -11,7 +11,7 @@ EMOTIONS = ("neutral happy joyful excited sad hurt worried scared angry surprise
 ACTIONS = "jump hop bounce shake tremble nod headshake shrink spin wiggle lean wave cheer point sigh bow hug".split()
 # v2 acting poses (elbows): reach up/forward, hands to cheeks, crouch + cover eyes, lean + peek,
 # hand on chin, hands on hips, hands over mouth, shoulders up
-ACTIONS += "reach gasp hide peek think hips cover shrug".split()
+ACTIONS += "reach gasp hide peek think hips cover shrug breathe".split()
 EMOTES = "exclaim question heart sparkle sweat zzz music idea storm tear anger dots star".split()
 SETTINGS = "meadow virtue_tree bakery garden river fair forest orchard cottage pond hilltop vine_arbor".split()
 TIMES = "dawn day sunset night".split()

@@ -360,11 +360,12 @@ def chapter_card(c, rel, num, name, col):
 
 def caption(c, txt, u):
     a = clamp(u / 0.3, 0, 1) * clamp((3.2 - u) / 0.4, 0, 1)
-    f = font("hand", 58)
-    w = f.measureText(txt) + 80
+    f = font("hand", 54)
+    w = f.measureText(txt) + 76
     c.save()
-    c.translate(960, 130 + 10 * (1 - ease_out(clamp(u / 0.4, 0, 1))))
-    c.rotate(-1.5)
+    # top-left corner: clear of the chapter ribbon and set signs (top centre) and the watermark (top right)
+    c.translate(70 + w / 2, 104 + 10 * (1 - ease_out(clamp(u / 0.4, 0, 1))))
+    c.rotate(-2.0)
     panel(c, -w / 2, -48, w, 86, 16, "#fff6dc", 0.95 * a, border="#c9a46a", bw=4)
     draw_text(c, txt, 0, 18, f, "#5a3a22", "center", alpha=a)
     c.restore()

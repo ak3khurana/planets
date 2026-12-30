@@ -25,7 +25,7 @@ SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
 YOFF = {"ground": 0, "mid": -150, "high": -240}
 ACTION_DUR = {"jump": 0.9, "hop": 0.55, "bounce": 1.4, "shake": 0.7, "tremble": 1.6, "nod": 0.8, "headshake": 0.9,
               "shrink": 1.6, "spin": 0.6, "wiggle": 1.0, "lean": 1.3, "wave": 1.5, "cheer": 1.3, "point": 1.6,
-              "sigh": 1.5, "bow": 1.4, "hug": 2.0,
+              "sigh": 1.5, "bow": 1.4, "hug": 2.0, "breathe": 2.6,
               "reach": 1.8, "pickup": 0.7, "gasp": 1.5, "hide": 2.4, "peek": 2.0, "think": 2.6, "hips": 2.2,
               "cover": 1.8, "shrug": 1.3}
 NAME_RX = {cid: re.compile(rx) for cid, rx in {

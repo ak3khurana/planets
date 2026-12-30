@@ -66,7 +66,7 @@ BO (happy, wave, look=camera): Good morning, little ones! I'm Grandpa Bo, keeper
 BO (thinking, point): Long ago, a Golden Blossom glowed up there. Then it faded.
 BO (happy, nod): But when ten virtues are truly lived, ten Virtue Fruits will glow, and the blossom will bloom again.
 NARRATOR: Not one fruit glows yet. Which will be first?
-BO (thinking, think, look=camera): Today's virtue is honesty. Is honesty just not telling lies? Or is it something more? Keep that question in your pocket.
+BO (thinking, think, look=camera): Today's virtue is honesty. Is honesty just not telling lies? Or is it something more? Keep that question in your pocket for later.
 
 # ---------------------------------------------------------------- ACT 1: hiding it (open loop #3: the grey stone)
 === STORY | setting=bakery | time=day | music=tension | chapter="The Crack in the Pot"
@@ -169,10 +169,10 @@ CLOVER (happy, reach): Now, one spoonful of honey from my special pot...
 @music sad
 CLOVER (surprised, gasp): Oh no. My grandmother's pot... it's cracked!
 @emotion cody surprised
-CLOVER (sad, look=benny): Benny, you were here all day. Did you bump the shelf?
+CLOVER (sad, look=benny): Benny, you were napping right by the shelf. Did you bump it?
 BENNY (worried, headshake): No, Mama Clover. I was asleep. Honest!
 @emotion clover thinking
-CLOVER (thinking, think, look=gigi): Gigi, did you see what happened this morning?
+CLOVER (thinking, think, look=gigi): Gigi, you were here this morning. Did you see anything?
 @pause 0.8
 @emotion gigi guilty
 GIGI (guilty, shrug): Maybe... it was the wind?
@@ -207,7 +207,7 @@ RUBY (excited, wave, look=gigi): Gigi, come play leapfrog! You're the best leape
 @emotion gigi tired
 GIGI (tired, sigh): I can't today. My legs feel so heavy.
 @emotion shelly worried
-SHELLY (worried, think, look=gigi): You haven't climbed anything all day. Not even the fence.
+SHELLY (worried, think, look=gigi): You haven't climbed a single thing all afternoon. Not even the fence!
 @enter benny 0.85 from=right sad
 @action benny sigh
 RUBY (sad, point, look=benny): Look at Benny. He's all by himself.
@@ -247,7 +247,7 @@ BO (happy, look=gigi): So they are! Thank you, Gigi.
 @emotion bo loving
 @move bo 0.59
 BO (loving, look=gigi): That's a heavy stone you're carrying.
-GIGI (sad, tear, shot=close): I cracked Mama Clover's pot and hid it. Now Benny's in trouble.
+GIGI (sad, tear, shot=close): I cracked Mama Clover's pot, and I hid the crack. Now Benny's in trouble.
 BO (loving, nod): When I was a calf, I ate my brother's honey cake and said a squirrel did it.
 @emotion gigi surprised
 GIGI (surprised, look=bo): A squirrel?
@@ -262,10 +262,12 @@ BO (loving, look=gigi): And a mistake is something you did. It's not who you are
 @move gigi 0.44
 @pause 0.4
 @give story_stone gigi
-BO (happy, look=camera): Hold my Story Stone, for brave words. Now, a Brave Breath. Breathe with us!
-NARRATOR (slow): Breathe in... two... three... four.
+BO (happy, look=camera): Here, hold my Story Stone. It's for brave words. Now, let's take a Brave Breath. Breathe with us!
+@action gigi breathe
+NARRATOR: Breathe in slowly, like you're smelling a flower.
 @pause 2
-NARRATOR (slow): And breathe out... two... three... four.
+@action gigi sigh
+NARRATOR: And breathe out, like you're blowing out a candle.
 @pause 1.5
 @emotion gigi determined
 GIGI (determined, nod): I want to be an honest goat.
@@ -294,8 +296,10 @@ NARRATOR: Let's find out together.
 @enter benny 0.16 from=left sad
 @fx stone gigi
 NARRATOR: Gigi brought Benny with her. Then she took one more Brave Breath.
+@action gigi breathe
+@pause 1.4
 @action gigi sigh
-@pause 1
+@pause 0.6
 GIGI (guilty, look=clover): Mama Clover? Benny? I need to tell you something.
 GIGI (guilty, shot=close): It wasn't the wind. And it wasn't Benny. It was me.
 @emotion clover surprised
@@ -353,11 +357,11 @@ NARRATOR: Gigi found the bravest words. Let's say them together!
 CODY (shy, look=benny): Sorry I blamed you, Benny.
 BENNY (happy, shrug): That's okay. I do roll a little.
 BO (happy, look=camera): Remember my question? Honesty is more than not telling lies. It's letting the truth out, even when it's hard.
-BO (proud, point): Gigi did just that. Look up, everyone!
+BO (proud, point): That's just what Gigi did. Now, everyone, look up!
 @fx seed_glow
 @sfx chime
 NARRATOR: The very first Virtue Fruit is glowing! Golden like honey. Golden like the truth.
-ALL (joyful, cheer): Wow!
+ALL (joyful, cheer): Wow! It's glowing!
 BO (happy, look=camera): Tell the truth, set your heart free. One fruit glows. Nine to go!
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
@@ -390,7 +394,7 @@ POINT: Children hide mistakes mostly out of fear. A calm first reaction makes th
 POINT: Thank the confession first, then repair together: "Thank you for telling me. Now let's fix it."
 POINT: Separate the act from the child: "You made a mistake," never "You are a liar."
 HOST: Welcome to the Grown-Ups' Corner. In one study, stories that praised honesty made children more truthful, while stories that punished lying did not.
-HOST: So Mama Clover thanks Gigi first. Tonight, ask: when is telling the truth hard for you? Then share a time it was hard for you, too.
+HOST: That's why Mama Clover thanks Gigi first. And tonight, ask: when is telling the truth hard for you? Then share a time when it was hard for you, too.
 
 # ---------------------------------------------------------------- OPEN LOOP → EP 2
 === TEASER | setting=fair | time=day | music=mystery
