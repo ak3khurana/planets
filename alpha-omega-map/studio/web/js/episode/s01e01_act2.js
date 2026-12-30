@@ -113,13 +113,16 @@ export async function build(S, { stage, set, chars }) {
   S.face(['eternity', 'blessing', 'grace'], 'awe', { t: S.cursor + 0.4 });
   const l76 = S.line(76, { look: false, gap: 0.1 });
   // three full seconds of stillness: a very slow push on Grace's face
-  S.cam({ frame: 'grace', size: 'CU', side: 4, height: -0.1, push: 0.12 }, { t: l76.t1 + 0.6 });
+  S.cam({ frame: 'grace', size: 'CU', side: 4, height: -0.04, push: 0.1, fov: 24 }, { t: l76.t1 + 0.6 });
+  S.sfx('cymbal_swell_reveal', { t: l76.t1 + 0.9, gain: 0.32 });
   S.at(l76.t1 + 3.0);
   const l77 = S.line(77, { look: false, gap: 0 });
   const tL = l77.t1 - 0.02;
   // LIGHT. From everywhere at once.
-  S.key('light', 0, { t: tL }).key('light', 1, { t: tL, dur: 0.45, ease: 'out' });
-  S.key('flash', 0, { t: tL - 0.01 }).key('flash', 0.95, { t: tL - 0.01, dur: 0.06 }).key('flash', 0, { t: tL + 0.08, dur: 1.7, ease: 'out' });
+  // the sky blazes past full (white), then settles into gold
+  S.key('light', 0, { t: tL }).key('light', 1.8, { t: tL, dur: 0.3, ease: 'out' }).key('light', 1, { t: tL + 0.35, dur: 1.8, ease: 'inOut' });
+  S.sfx('heavenly_choir_chord', { t: tL + 0.02, gain: 0.5 }).sfx('timpani_roll_hit', { t: tL - 1.6, gain: 0.35 });
+  S.key('flash', 0, { t: tL - 0.01 }).key('flash', 0.95, { t: tL - 0.01, dur: 0.06 }).key('flash', 0, { t: tL + 0.08, dur: 1.1, ease: 'out' });
   S.music('cue:light', { t: tL - 0.03, gain: 0.62, fadeIn: 0.01 });
   S.sfx('whoosh', { t: tL, gain: 0.6, rate: 0.6 });
   S.cam({ pos: [0.25, 0.62, 3.3], look: [0, 0.55, 0], fov: 50, to: { pos: [0.25, 0.7, 3.6] } }, { t: tL });
@@ -138,7 +141,7 @@ export async function build(S, { stage, set, chars }) {
 
   // "and there was light."  The ocean is liquid gold. No sun anywhere.
   S.at(tL + 1.35);
-  S.cam({ pos: [10, 4.8, 15], look: [0, 0.6, 0], fov: 36, to: { pos: [7.6, 3.6, 11.8] } });
+  S.cam({ pos: [2.9, 0.32, 5.6], look: [-0.4, 1.9, -5], fov: 52, to: { pos: [2.3, 0.3, 4.6], look: [-0.3, 2.1, -5] } });
   const l78 = S.line(78, { look: false, gap: 0.5 });
   S.look('eternity', [1, 8, 6], { t: l78.t1 + 0.2 }).look('eternity', [-3, 5, 9], { t: l78.t1 + 1.6 });
   const l79 = S.line(79, { cam: { frame: 'eternity', size: 'MCU', side: -20, height: 0.05 }, face: 'joy', energy: 1.2, look: false });
@@ -204,6 +207,13 @@ export async function build(S, { stage, set, chars }) {
   const l87 = S.line(87, { cam: { frame: 'eternity', size: 'CU', side: -6, push: 0.05 }, face: 'awe', energy: 0.7 });
   const l88 = S.line(88, { cam: { frame: 'selah', size: 'MCU', side: 16 }, face: 'happy', energy: 0.8, gap: 0.6 });
   S.gest('selah', 'headTilt', { t: l88.t0 + 0.2, dur: 1.2 });
+  // a beat for the children watching to answer out loud: Selah turns and asks us
+  const tQ = l88.t1 + 0.05, SQ = [SL[0] + 0.05, SL[1] - 0.25];
+  S.cam({ pos: [SQ[0] - 0.16, 0.47, SQ[1] + 1.0], look: [SQ[0] - 0.02, 0.45, SQ[1]], fov: 26, to: { pos: [SQ[0] - 0.14, 0.47, SQ[1] + 0.86] } }, { t: tQ });
+  S.look('selah', [SQ[0] - 0.16, 0.5, SQ[1] + 1.0], { t: tQ - 0.1 });
+  S.face('selah', 'happy', { t: tQ });
+  S.sfx('chime', { t: tQ + 0.35, gain: 0.22 });
+  S.at(tQ + 2.3);
 
   // "And God saw the light, that it was good: and God divided the light from the darkness."
   S.music('cue:divide', { t: S.cursor - 0.2, gain: 0.45, fadeIn: 1.5 });

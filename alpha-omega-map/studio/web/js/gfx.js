@@ -222,7 +222,7 @@ const DRAW = {
     g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
     g.fillStyle = C.lgold; rrect(g, -330, -70, 660, 140, 70); g.fill(); g.shadowColor = 'transparent';
     g.strokeStyle = C.night; g.lineWidth = 8; rrect(g, -330, -70, 660, 140, 70); g.stroke();
-    g.fillStyle = C.night; g.font = '72px Luckiest'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TRY IT AT HOME!', 0, 8);
+    g.fillStyle = C.night; g.font = '72px Luckiest'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(it.head || 'TRY IT AT HOME!', 0, 8);
     if (it.sub) { g.font = '600 38px Fredoka'; const sw = g.measureText(it.sub).width + 60; g.fillStyle = C.night; rrect(g, -sw / 2, 92, sw, 64, 32); g.fill(); g.fillStyle = '#fff'; g.fillText(it.sub, 0, 126); }
     if (it.lines) {   // a few steps, one under another
       g.font = '600 36px Fredoka'; const lw = Math.max(...it.lines.map(l => g.measureText(l).width)) + 70;

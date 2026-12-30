@@ -21,7 +21,7 @@ function flameTexture() {
   return flameTex;
 }
 
-export function candle({ h = 0.12, r = 0.032, color = '#e6cfa0', light = 3.0, seed = 1, holder = true, lightY = 0.32 } = {}) {
+export function candle({ h = 0.12, r = 0.032, color = '#e6cfa0', light = 3.0, seed = 1, holder = true, lightY = 0.32 , decay = 2 } = {}) {
   const g = new THREE.Group();
   const wax = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.02, h, 24), std(color, 0.6, { emissive: new THREE.Color('#ff8a30'), emissiveIntensity: 0.06 }));
   wax.position.y = h / 2; wax.castShadow = true; g.add(wax);
@@ -36,7 +36,7 @@ export function candle({ h = 0.12, r = 0.032, color = '#e6cfa0', light = 3.0, se
   const flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTexture(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
   flame.center.set(0.5, 0.05); flame.position.y = h + 0.004; g.add(flame);
   const halo = glowSprite('#ffae55', 0.16, 0.3); halo.position.y = h + 0.03; g.add(halo);
-  const pl = new THREE.PointLight('#ffa24a', light, 0, 2); pl.position.y = h + lightY; g.add(pl);
+  const pl = new THREE.PointLight('#ffa24a', light, 0, decay); pl.position.y = h + lightY; g.add(pl);
   g.userData.update = (t, lit = 1) => {
     const f = 0.86 + 0.07 * noise(t * 7, seed) + 0.05 * noise(t * 19, seed + 3) + 0.02 * Math.sin(t * 41 + seed);
     flame.visible = halo.visible = lit > 0.01;

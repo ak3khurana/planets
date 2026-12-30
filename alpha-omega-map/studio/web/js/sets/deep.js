@@ -36,13 +36,28 @@ vec3 skyCol(vec3 d) {
   float cl = fbm(vec2(atan(d.x, -d.z) * 2.2, y * 3.0) + uTime * 0.012);
   vec3 darkTop = vec3(0.012, 0.016, 0.06), darkHor = vec3(0.045, 0.055, 0.15);
   vec3 dark = mix(darkHor, darkTop, smoothstep(-0.05, 0.6, y)) * (0.8 + 0.45 * cl);
-  vec3 litTop = vec3(0.86, 0.76, 0.52), litHor = vec3(1.32, 0.98, 0.5);
-  vec3 lit = mix(litHor, litTop, smoothstep(-0.05, 0.75, y)) * (0.92 + 0.16 * cl);
-  float L = uLight * (1.0 - darkMask(d) * 0.97);
+  // the lit sky: radiant from every side at once (no sun, no single source). A blazing gold-white band all
+  // round the horizon, warm cream above it, a pale luminous blue at the top; slow veils of gold drifting
+  // across it, and soft columns of brighter light standing all the way round like a cathedral of light.
+  float az = atan(d.x, -d.z);
+  vec3 litHor = vec3(1.05, 0.68, 0.3), litMid = vec3(0.72, 0.44, 0.36), litTop = vec3(0.14, 0.28, 0.7);
+  vec3 lit = mix(litHor, litMid, smoothstep(0.0, 0.2, y));
+  lit = mix(lit, litTop, smoothstep(0.14, 0.7, y));
+  float vn = fbm(vec2(az * 2.6 + uTime * 0.045, y * 5.0 - uTime * 0.07));
+  float veil = smoothstep(0.5, 0.86, vn) * smoothstep(0.03, 0.3, y) * (1.0 - smoothstep(0.7, 1.0, y));
+  lit += vec3(1.0, 0.72, 0.36) * veil * 0.6;
+  float col = 0.5 + 0.5 * sin(az * 19.0 + fbm(vec2(az * 3.0, uTime * 0.08)) * 7.0);
+  col = col * col; col = col * col; col = col * col;                       // pow 8 without pow()
+  lit += vec3(0.9, 0.78, 0.55) * col * smoothstep(0.0, 0.35, y) * (1.0 - smoothstep(0.45, 0.9, y)) * 0.22;
+  lit *= 0.93 + 0.14 * cl;
+  float Lc = clamp(uLight, 0.0, 1.0);
+  float L = Lc * (1.0 - darkMask(d) * 0.97);
   vec3 c = mix(dark, lit, L);
+  // the first instant overshoots: the whole sky blazes white, then settles into gold
+  c += vec3(1.1, 1.0, 0.85) * clamp(uLight - 1.0, 0.0, 1.0) * (1.0 - darkMask(d));
   // the edge of the dark curtain glows faintly where the light meets it
   float m = darkMask(d);
-  c += vec3(0.8, 0.6, 0.35) * uDivide * uLight * m * (1.0 - m) * 1.2;
+  c += vec3(0.8, 0.6, 0.35) * uDivide * Lc * m * (1.0 - m) * 1.2;
   return c;
 }`;
 
@@ -121,9 +136,14 @@ vec3 waves(vec2 x, float t, int count, float calm) {
         vec3 R = reflect(-V, N); R.y = abs(R.y);
         float fr = 0.02 + 0.98 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
         float dm = darkMask(normalize(vec3(vW.x, 0.0, vW.z)));
-        float L = uLight * (1.0 - dm * 0.97);
-        vec3 deep = mix(vec3(0.004, 0.008, 0.03), vec3(0.52, 0.3, 0.06), L);
+        float L = clamp(uLight, 0.0, 1.0) * (1.0 - dm * 0.97);
+        vec3 deep = mix(vec3(0.004, 0.008, 0.03), vec3(0.02, 0.2, 0.26), L);
         vec3 c = deep * (1.0 - fr) + skyCol(R) * fr;
+        // the lit sea twinkles: tiny glints that flash on and off all over the water
+        vec2 cell = floor(vW.xz * 5.0);
+        float tw = hash(cell + floor(uTime * 2.5 + hash(cell) * 7.0));
+        float glint = step(0.965, tw) * smoothstep(0.55, 1.0, R.y) * (0.6 + 0.4 * sin(uTime * 9.0 + hash(cell) * 40.0));
+        c += vec3(2.2, 1.8, 1.1) * glint * L * near;
         // gold rippled light on the water where the Spirit moves
         float rip = 0.55 + 0.45 * sin(loc.x * 5.0 - uTime * 5.0 + noise(vW.xz * 2.0) * 3.0);
         c += vec3(2.6, 1.7, 0.6) * shim * rip * (1.0 - 0.6 * L);
@@ -132,7 +152,7 @@ vec3 waves(vec2 x, float t, int count, float calm) {
         // distance haze into the sky color (there is no horizon line)
         float dist = length(vW - cameraPosition);
         vec3 hz = skyCol(normalize(vec3(-V.x, 0.015, -V.z)));
-        c = mix(c, hz, 1.0 - exp(-dist * 0.018));
+        c = mix(c, hz, 1.0 - exp(-dist * mix(0.018, 0.007, L)));
         gl_FragColor = vec4(c, 1.0);
       }`,
   }));
@@ -160,6 +180,17 @@ vec3 waves(vec2 x, float t, int count, float calm) {
     opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
   motes.frustumCulled = false; root.add(motes);
 
+  // glory specks: hundreds of tiny lights hanging in the air all around, drifting up and twinkling once the light comes
+  const NG = 420, gg = new THREE.BufferGeometry(), gp = new Float32Array(NG * 3), gseed = [];
+  for (let i = 0; i < NG; i++) {
+    const a = Math.random() * Math.PI * 2, r = 2.5 + Math.pow(Math.random(), 0.7) * 34;
+    gseed.push([Math.cos(a) * r, Math.sin(a) * r, Math.random(), Math.random()]);
+  }
+  gg.setAttribute('position', new THREE.BufferAttribute(gp, 3));
+  const glory = new THREE.Points(gg, new THREE.PointsMaterial({ size: 0.16, map: halo.material.map, color: '#fff0c2', transparent: true,
+    opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glory.frustumCulled = false; root.add(glory);
+
   // ---------------------------------------------------------------- lights (for the characters and the raft)
   const hemi = new THREE.HemisphereLight('#3346a0', '#7a5a24', 0.9); root.add(hemi);
   const glow = new THREE.PointLight('#ffc860', 3.2, 9, 1.6); glow.position.set(0, 0.25, 0); root.add(glow);
@@ -181,21 +212,28 @@ vec3 waves(vec2 x, float t, int count, float calm) {
     state: { t: 0, light: 0, divide: 0, shim: [0, 0, 0, 0], under: 0, flash: 0, mapPulse: 0 },
     update(t) {
       const s = set.state; s.t = t;
-      const L = s.light;
-      uni.uTime.value = t; uni.uLight.value = L; uni.uDivide.value = s.divide; uni.uUnder.value = s.under;
+      const L = Math.min(1, s.light);
+      uni.uTime.value = t; uni.uLight.value = s.light; uni.uDivide.value = s.divide; uni.uUnder.value = s.under;
       uni.uShim.value.set(...s.shim);
       map.userData.update(t, { u: 1, pulse: s.mapPulse, egg: 1 });
-      hemi.color.copy(c1.set('#3346a0').lerp(c2.set('#fff0cf'), L));
+      hemi.color.copy(c1.set('#3346a0').lerp(c2.set('#e2e9ff'), L));
       hemi.groundColor.copy(c1.set('#7a5a24').lerp(c2.set('#ffc45a'), L));
-      hemi.intensity = lerp(0.9, 1.35, L) * (1 - 0.35 * s.divide * L);
+      hemi.intensity = lerp(0.9, 0.95, L) * (1 - 0.35 * s.divide * L);
       glow.intensity = lerp(3.2, 0.6, L);
       under.intensity = s.under * 9;
-      rim.color.copy(c1.set('#7f9bff').lerp(c2.set('#fff6e2'), L)); rim.intensity = lerp(1.3, 1.1, L);
-      top.intensity = lerp(0.2, 1.1, L);
-      fill.intensity = lerp(0, 0.45, L);
+      rim.color.copy(c1.set('#7f9bff').lerp(c2.set('#ffd49a'), L)); rim.intensity = lerp(1.3, 1.7, L);
+      top.intensity = lerp(0.2, 1.45, L);
+      fill.intensity = lerp(0, 0.3, L);
       haloPlane.material.opacity = 0.35 * (1 - 0.7 * L) + 0.4 * s.under;
       stage.grade.uniforms.flash.value = s.flash;
-      stage.bloom.strength = lerp(0.35, 0.22, L); stage.bloom.threshold = lerp(0.9, 1.1, L);
+      stage.bloom.strength = lerp(0.35, 0.26, L) + 0.3 * Math.max(0, s.light - 1); stage.bloom.threshold = lerp(0.9, 1.05, L);
+      for (let i = 0; i < NG; i++) {
+        const [x, z, r3, r4] = gseed[i];
+        const life = (t * 0.06 + r3) % 1;
+        gp[i * 3] = x + Math.sin(t * 0.3 + r4 * 9) * 0.3; gp[i * 3 + 1] = -0.1 + life * 9 + r4 * 2; gp[i * 3 + 2] = z;
+      }
+      gg.attributes.position.needsUpdate = true;
+      glory.material.opacity = L * (1 - 0.6 * s.divide) * 0.9;
       // motes
       const [sx, sz, sa, sd] = s.shim, a = sd * Math.PI / 180;
       for (let i = 0; i < NM; i++) {

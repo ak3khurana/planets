@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { SPOTS, booklet, flashlight } from '../sets/livingroom.js';
 import { glowSprite, std, smooth, clamp, lerp } from '../kit.js';
+import { POSES } from '../acting.js';
 import { candle, phoneTorch, drakonEyes, inkSmoke, mapScroll, swirl, hoofprints, MAP_LEN, WAYPOINTS, MAP_W } from '../props.js';
 
 export const set = 'livingroom';
@@ -30,7 +31,7 @@ async function partA(S, { stage, set }) {
   table.traverse(o => { o.castShadow = o.receiveShadow = true; });
   table.position.set(CT[0], 0, CT[1]); set.root.add(table);
   set.obstacles.push([CT[0] - 0.36, 0, CT[1] - 0.36, CT[0] + 0.36, 0.44, CT[1] + 0.36]);
-  const candA = candle({ light: 4.5, seed: 1 }); candA.position.set(CT[0], 0.42, CT[1]); set.root.add(candA);
+  const candA = candle({ light: 3.2, decay: 1.3, seed: 1 }); candA.position.set(CT[0], 0.42, CT[1]); set.root.add(candA);
   const candA2 = candle({ h: 0.08, light: 0.0, seed: 5 }); candA2.position.set(CT[0] + 0.12, 0.42, CT[1] + 0.06); set.root.add(candA2);
   const candB = candle({ light: 2.4, seed: 2, h: 0.1, lightY: 0.25 }); candB.position.set(1.92, 0.88, -2.08); set.root.add(candB);
   candA.userData.light.castShadow = true;
@@ -178,6 +179,8 @@ async function partA(S, { stage, set }) {
     S.look(n, null, { t: tH });
   }
   S.pose('truth', 'lie', { t: tH + 1.2, blend: 0.6 });
+  // Mom lowers her phone torch while the family holds hands, so it doesn't blast Grace's dress
+  S.key('phoneOn', 0.28, { t: tG + 0.4, dur: 0.8 });
   S.face(order, 'prayer', { t: tH + 0.6, blend: 0.5 });
   S.music('../assets/music/hymn_amazing_grace_piano.wav', { t: tH, gain: 0.22, fadeIn: 2.5 });
 
@@ -205,17 +208,19 @@ async function partA(S, { stage, set }) {
   const GM = [(RP.grace[0] + GK[0]) / 2, (RP.grace[1] + GK[1]) / 2];
   S.cam({ pos: [GM[0] + 0.2, 2.4, GM[1] + 0.3], look: [GM[0], 0.5, GM[1]], fov: 46, to: { pos: [GM[0] + 0.12, 2.3, GM[1] + 0.22] } }, { t: l26.t1 - 0.45 });
   S.pose('mom', 'kneel', { t: l26.t1 + 0.6, blend: 0.6 });
+  // Dad gives Mom room (and clears the edge of her close-ups)
+  S.move('dad', RP.dad[0] + 0.28, RP.dad[1] - 0.38, { t: l26.t1 + 0.2, dur: 1.1, yaw: [GK[0], GK[1]] });
   S.turn('grace', [GK[0], GK[1]], { t: l26.t1, dur: 0.6 });
   S.look('mom', 'grace', { t: l26.t1 }).look('grace', 'mom', { t: l26.t1 + 0.4 });
-  const l27 = S.at(l26.t1 + 1.5).line(27, { cam: { ots: ['grace', 'mom'], back: 0.5, wide: 0.28, height: 0.02, fov: 34 }, face: 'calm', look: false });
-  const l28 = S.line(28, { cam: { ots: ['grace', 'mom'], back: 0.45, wide: 0.22, height: 0.0, fov: 30, push: 0.1 }, face: 'happy', look: false, beats: false, gap: 0.5 });
+  const l27 = S.at(l26.t1 + 1.5).line(27, { cam: { ots: ['grace', 'mom'], back: 0.55, wide: 0.4, height: 0.02, fov: 34 }, face: 'calm', look: false });
+  const l28 = S.line(28, { cam: { ots: ['grace', 'mom'], back: 0.5, wide: 0.36, height: 0.0, fov: 30, push: 0.1 }, face: 'happy', look: false, beats: false, gap: 0.5 });
   S.gfx('verse', { t: l28.t0 - 0.3, dur: (l28.t1 - l28.t0) + 0.9, text: 'What time I am afraid, I will trust in thee.', ref: 'Psalm 56:3', words: L[28].words.map(w => [w[0], w[1] + 0.3, w[2] + 0.3]) });
-  const l29 = S.line(29, { cam: { ots: ['mom', 'grace'], back: 0.42, wide: 0.24, height: -0.06, fov: 30 }, face: 'thinking', look: false });
+  const l29 = S.line(29, { cam: { ots: ['mom', 'grace'], back: 0.5, wide: 0.48, height: 0.06, fov: 30 }, face: 'thinking', look: false });
   S.gfx('verse', { t: l29.t0 - 0.2, dur: (l29.t1 - l29.t0) + 0.8, text: 'What time I am afraid, I will trust in thee.', ref: 'Psalm 56:3', words: L[29].words.map(w => [w[0], w[1] + 0.2, w[2] + 0.2]) });
   S.face('grace', 'happy', { t: l29.t1 - 0.3 });
   // Mom taps Grace's nose
-  const l30 = S.line(30, { cam: { two: ['mom', 'grace'], size: 'MS', side: 0, fov: 34, height: -0.1, facing: 0, auto: false }, face: 'happy', look: false });
-  S.pose('mom', { ...{}, armR: W('eyes', [0, -0.04, 0.02], [0.6, -1, -0.3], [0, -80, 0]) }, { t: l30.t0 + 0.3, blend: 0.25 });
+  const l30 = S.line(30, { cam: { frame: 'grace', size: 'MCU', facing: 74, side: -40, fov: 38, height: 0.02, push: 0.06 }, face: 'happy', look: false });
+  S.pose('mom', { ...POSES.kneel, armR: W('eyes', [0, -0.04, 0.02], [0.6, -1, -0.3], [0, -80, 0]) }, { t: l30.t0 + 0.3, blend: 0.25 });
   S.pose('mom', 'kneel', { t: l30.t0 + 0.75, blend: 0.4 });
   S.face('grace', 'joy', { t: l30.t0 + 0.6 }).gest('grace', 'bounce', { t: l30.t0 + 0.6, dur: 0.6, amt: 0.5 });
   S.sfx('chime', { t: l30.t0 + 0.58, gain: 0.25 });
@@ -234,6 +239,7 @@ async function partB(S, c) {
   S.pose('mom', 'stand', { t: S.cursor, blend: 0.6 });
   S.move('mom', RP.mom[0] + 0.1, RP.mom[1] - 0.1, { t: S.cursor, dur: 1.2, yaw: [RP.dad[0], RP.dad[1]] });
   const l31 = S.line(31, { cam: { frame: 'dad', size: 'MS', side: 15, fov: 34 }, face: 'calm' });
+  S.key('phoneOn', 1, { t: l31.t0, dur: 1.0 });
   S.look('dad', 'eternity', { t: l31.t0 + word(31, 9) - 0.2 });
   S.pose('dad', { armL: W('chest', [0.2, -0.3, 0.38], [0.6, -1, -0.2], [0, -70, 0]), armR: W('upperarm.%', [0.25, -0.35, 0.9], [0.3, -1, 0], [0, -90, 0]) }, { t: l31.t0 + word(31, 10), blend: 0.3 });
   const l32 = S.line(32, { cam: { frame: 'eternity', size: 'MCU', side: -10, fov: 32 }, face: 'brave', to: 'dad' });
@@ -283,7 +289,7 @@ async function partB(S, c) {
 
   // "Eternity? I read the booklet..."
   const LAMPCAM = { pos: [1.88, 1.12, -1.9], look: [1.2, 1.36, -1.38], fov: 40 };
-  const l33 = S.at(tB + 3.6).line(33, { cam: { frame: 'blessing', size: 'MCU', side: 25, fov: 32 }, face: 'neutral', look: false });
+  const l33 = S.at(tB + 3.0).line(33, { cam: { frame: 'blessing', size: 'MCU', side: 25, fov: 32 }, face: 'neutral', look: false });
   S.gest('eternity', 'tinker', { t: l33.t0, dur: 2.5 });
   S.cam({ ...LAMPCAM, to: { pos: [1.84, 1.13, -1.86] } }, { t: l33.t0 + word(33, 8) - 0.1 });
   S.cam({ frame: 'blessing', size: 'MCU', side: 20, fov: 32, push: 0.05 }, { t: l33.t0 + word(33, 16) - 0.1 });
@@ -307,7 +313,7 @@ async function partB(S, c) {
   S.sfx('book_close', { t: tQ - 0.2, gain: 0.5 });
   const l37 = S.at(tQ).line(37, { face: 'hurt', look: false, energy: 0.5, gap: 0 });
   S.face('eternity', 'frustrated', { t: l37.t0 });
-  S.wait(2.0);   // hold on his hurt: no music
+  S.wait(1.3);   // hold on his hurt: no music
   // he sits alone by the bookshelf; Truth looks from one brother to the other
   const tS = S.cursor;
   S.turn('eternity', 180, { t: tS, dur: 0.5 });
@@ -321,9 +327,9 @@ async function partB(S, c) {
   S.look('truth', 'blessing', { t: tS + 0.4, }).look('truth', 'eternity', { t: tS + 1.5 }).look('truth', 'blessing', { t: tS + 2.6 });
   S.sfx('dog_whine', { t: tS + 0.8, gain: 0.5 });
   S.gest('truth', 'headTilt', { t: tS + 1.6, dur: 1.0 });
-  S.cam({ pos: [1.2, 1.2, 2.4], look: [2.3, 0.6, 0.6], fov: 40, to: { pos: [1.4, 1.15, 2.1] } }, { t: tS + 3.0 });
-  S.music('cue:hurt', { t: tS + 2.6, gain: 0.22, fadeIn: 1.5 });
-  S.at(tS + 4.2);
+  S.cam({ pos: [1.2, 1.2, 2.4], look: [2.3, 0.6, 0.6], fov: 40, to: { pos: [1.4, 1.15, 2.1] } }, { t: tS + 2.6 });
+  S.music('cue:hurt', { t: tS + 2.2, gain: 0.22, fadeIn: 1.5 });
+  S.at(tS + 3.5);
   return { ET, BL, LAMPCAM };
 }
 
@@ -360,23 +366,25 @@ async function partC(S, c, b) {
   S.key('eyeOpen', 0, { t: 0 }).key('eyeOpen', 1, { t: tR + 1.2, dur: 2.0, ease: 'in' });
   S.key('eyeSlit', 0.4, { t: 0 }).key('eyeSlit', 0.12, { t: tR + 3.0, dur: 1.0 });
   S.sfx('drakon_breath', { t: tR + 1.0, gain: 0.5 });
-  S.face('grace', 'fear', { t: tR + 2.6 });
+  S.face('grace', 'scared', { t: tR + 2.6 });
   // "Clever girl. You've noticed. The dark is bigger."
-  const l39 = S.at(tR + 3.6).line(39, { look: false, cam: { pos: [-0.35, 1.0, -2.47], look: [-0.3, 0.95, -1.9], fov: 40 } });
+  const l39 = S.at(tR + 3.6).line(39, { look: false, cam: { pos: [-0.38, 0.98, -2.78], look: [-0.3, 0.86, -1.9], fov: 32 } });
   S.cam({ pos: [-1.15, 1.48, -1.5], look: [-1.15, 1.62, -3.05], fov: 48, to: { pos: [-1.15, 1.52, -1.75], fov: 44 } }, { t: l39.t0 + word(39, 4) - 0.1 });
   S.key('eyeLook', 0, { t: 0 }).key('eyeLook', 0.6, { t: l39.t0, dur: 1.0 });
-  S.cam({ pos: [-0.12, 1.0, -2.47], look: [-0.32, 0.93, -1.9], fov: 38 }, { t: l39.t0 + word(39, 8) - 0.1 });
+  S.cam({ pos: [-0.1, 1.0, -2.62], look: [-0.32, 0.93, -1.9], fov: 29 }, { t: l39.t0 + word(39, 8) - 0.1 });
   S.turn('grace', 160, { t: l39.t0 + word(39, 8) - 0.4, dur: 0.3 });
   S.look('grace', [-0.9, 1.5, -3.0], { t: l39.t0 });
   S.gfx('lie', { t: l39.t1 + 0.15, dur: 1.7 });
   S.sfx('lie_buzz', { t: l39.t1 + 0.15, gain: 0.7 }).sfx('dog_growl', { t: l39.t1 + 0.2, gain: 0.7 });
   S.cam({ pos: [0.1, 0.36, -2.5], look: [0.0, 0.34, -1.8], fov: 44 }, { t: l39.t1 + 0.1 });
   S.gest('truth', 'bark', { t: l39.t1 + 0.3, dur: 0.4, amt: 0.4 });
+  S.gfx('tryit', { t: l39.t1 + 1.9, dur: 4.6, head: 'PLAY ALONG!', sub: 'Count the lies! Truth growls at every one.', x: 0.5, y: 0.17 });
+  S.sfx('plink', { t: l39.t1 + 1.95, gain: 0.35 });
   // "And in the dark... nobody can see you. Nobody's coming. Not even God."
   const l40 = S.at(l39.t1 + 1.6).line(40, { look: false, cam: { ...BEHIND, pos: [0.3, 1.05, -1.1], to: { pos: [0.18, 1.07, -1.35] } } });
   S.key('eyeSlit', 0.1, { t: l40.t0 + word(40, 6) }).key('eyeSlit', 0.3, { t: l40.t0 + word(40, 6), dur: 0.8 });
-  S.cam({ pos: [-0.45, 1.0, -2.47], look: [-0.3, 0.9, -1.9], fov: 48, to: { pos: [-0.42, 0.98, -2.44], fov: 42 } }, { t: l40.t0 + word(40, 9) - 0.1 });
-  S.face('grace', 'fear', { t: l40.t0 + word(40, 9) });
+  S.cam({ pos: [-0.46, 1.0, -2.66], look: [-0.3, 0.9, -1.9], fov: 34, to: { pos: [-0.43, 0.98, -2.6], fov: 30 } }, { t: l40.t0 + word(40, 9) - 0.1 });
+  S.face('grace', 'scared', { t: l40.t0 + word(40, 9) });
   S.gfx('lie', { t: l40.t1 + 0.15, dur: 1.7, rot: 7, x: 0.52 });
   S.sfx('lie_buzz', { t: l40.t1 + 0.15, gain: 0.7 }).sfx('dog_growl', { t: l40.t1 + 0.15, gain: 0.95 });
   S.gest('truth', 'bark', { t: l40.t1 + 0.2, dur: 0.4 });
@@ -392,11 +400,11 @@ async function partC(S, c, b) {
   const OVER = { pos: [2.35, 1.3, -0.95], look: [0.4, 1.35, -2.4], fov: 40 };
   const l41 = S.at(tBack + 2.0).line(41, { look: false, cam: { ...OVER, to: { pos: [2.2, 1.3, -1.05] } } });
   S.key('violet', 0, { t: 0 }).key('violet', 1, { t: l41.t0, dur: 2.5 });
-  S.cam({ frame: 'eternity', size: 'MCU', side: 70, fov: 32, push: 0.12, auto: false }, { t: l41.t0 + word(41, 5) - 0.1 });
+  S.cam({ pos: [ET[0] - 0.08, 1.04, ET[1] - 0.52], look: [ET[0], 1.36, ET[1]], fov: 46, to: { pos: [ET[0] - 0.06, 1.06, ET[1] - 0.45] } }, { t: l41.t0 + word(41, 5) - 0.1 });
   S.gfx('lie', { t: l41.t1 + 0.15, dur: 1.7, x: 0.48 });
   S.sfx('lie_buzz', { t: l41.t1 + 0.15, gain: 0.7 });
   // he never looks up, but he mutters it as if it were his own thought
-  const l42 = S.at(l41.t1 + 1.5).line(42, { cam: { ...LAMPCAM, pos: [1.8, 1.14, -1.82], fov: 34 }, face: 'frustrated', look: false, energy: 0.5 });
+  const l42 = S.at(l41.t1 + 1.2).line(42, { cam: { pos: [ET[0] + 0.18, 1.05, ET[1] - 0.55], look: [ET[0], 1.38, ET[1]], fov: 40 }, face: 'frustrated', look: false, energy: 0.5 });
   // lightning: the eyes are gone
   const tL = l42.t1 + 0.5;
   S.key('flash', 0, { t: 0 }).key('flash', 1, { t: tL }).key('flash', 0.2, { t: tL, dur: 0.15 }).key('flash', 0.7, { t: tL + 0.2 }).key('flash', 0, { t: tL + 0.2, dur: 0.45 });
@@ -519,6 +527,10 @@ async function partD(S, c, b, w) {
   S.key('selahScale', 0.4, { t: 0 }).key('selahScale', 1, { t: tS + 2.8, dur: 0.6, ease: 'out' });
   const sDir = [(P.grace[0] + P.eternity[0]) / 2 - WP0[0], (P.grace[1] + P.eternity[1]) / 2 - WP0[1]];
   const sl = Math.hypot(...sDir), SP = [WP0[0] + sDir[0] / sl * 0.35, WP0[1] + sDir[1] / sl * 0.35];
+  // Selah's shots are placed by hand: from the kids' side of her, at a lamb's eye level, so we always see her face
+  const KM = [(P.grace[0] + P.eternity[0] + P.blessing[0]) / 3, (P.grace[1] + P.eternity[1] + P.blessing[1]) / 3];
+  const yawK = Math.atan2(KM[0] - SP[0], KM[1] - SP[1]) / D2R;
+  const SL = (o = {}) => ({ frame: 'selah', facing: yawK, size: o.size || 'MCU', side: o.side ?? -35, fov: o.fov || 30, height: o.height ?? 0.02, push: o.push || 0 });
   S.place('selah', WP0[0], WP0[1], [SP[0], SP[1]], { t: tS + 2.7 });
   S.pose('selah', 'stand', { t: tS + 2.7, blend: 0 });
   S.move('selah', SP[0], SP[1], { t: tS + 3.6, dur: 1.2 });
@@ -526,18 +538,17 @@ async function partD(S, c, b, w) {
   // Truth's tail goes wild
   S.pose('truth', 'stand', { t: tS + 3.0, blend: 0.3 }).gest('truth', 'wag', { t: tS + 3.2, dur: 4.0 });
   S.look('truth', 'selah', { t: tS + 3.0 });
-  S.cam({ frame: 'selah', size: 'MS', side: 10, fov: 36, height: 0.1, auto: false }, { t: tS + 3.4 });
+  S.cam(SL({ size: 'MS', side: -25, push: 0.12, fov: 34 }), { t: tS + 3.4 });
   S.look(['eternity', 'blessing', 'grace'], 'selah', { t: tS + 3.2 });
   const l54 = S.at(tS + 4.6).line(54, { cam: { frame: 'grace', size: 'CU', side: 0, fov: 32, auto: false }, face: 'awe', look: false, energy: 0.6 });
   // "A lamb, actually. Peace to you, little ones. My name is Selah."
-  const SL = (o = {}) => ({ frame: 'selah', size: 'MCU', side: 0, fov: 34, height: 0.02, ...o });
   const l55 = S.line(55, { cam: SL({ push: 0.06 }), face: 'calm', look: false });
   S.look('selah', 'grace', { t: l55.t0 - 0.3 }).look('selah', 'blessing', { t: l55.t0 + word(55, 4) }).look('selah', 'eternity', { t: l55.t0 + word(55, 8) });
   S.face(['eternity', 'blessing', 'grace'], 'happy', { t: l55.t0 + 1.5 });
   const l56 = S.line(56, { cam: { frame: 'blessing', size: 'MCU', side: 0, fov: 32, auto: false }, face: 'joy', to: 'selah', rate: 1.05 });
   S.gest('blessing', 'bounce', { t: l56.t0 + 0.4, dur: 1.4, amt: 0.4 }).gest('blessing', 'pushGlasses', { t: l56.t0 + word(56, 6), dur: 0.7 });
   S.look('selah', 'blessing', { t: l56.t0 });
-  const l57 = S.line(57, { cam: SL(), face: 'happy', look: false });
+  const l57 = S.line(57, { cam: SL({ side: -30 }), face: 'happy', look: false });
   S.gest('selah', 'headTilt', { t: l57.t0, dur: 1.2 });
   // Grace steps closer. She has a big question.
   const GQ = [lerp(P.grace[0], SP[0], 0.45), lerp(P.grace[1], SP[1], 0.45)];
@@ -547,25 +558,15 @@ async function partD(S, c, b, w) {
   S.look('selah', 'grace', { t: l58.t0 });
   const l59 = S.line(59, { cam: SL({ size: 'MS', side: -40, height: 0.05, fov: 36, push: 0.1 }), face: 'calm', look: false, gap: 0.5 });
   S.face('grace', 'happy', { t: l59.t0 + 3.0 });
-  // Eternity circles Selah with his loupe down, inspecting
-  const tE = l59.t1 + 0.2;
-  S.gest('eternity', 'flipLoupe', { t: tE, dur: 0.7 });
-  const around = (a) => [SP[0] + Math.sin(a) * 0.62, SP[1] + Math.cos(a) * 0.62];
-  const a0 = Math.atan2(P.eternity[0] - SP[0], P.eternity[1] - SP[1]);
-  S.move('eternity', ...around(a0 + 0.9), { t: tE + 0.2, dur: 1.6, yaw: SP });
-  S.move('eternity', ...around(a0 + 1.8), { t: tE + 1.9, dur: 1.6, yaw: SP });
-  S.pose('eternity', 'leanIn', { t: tE + 0.3, blend: 0.5 });
-  S.look('eternity', 'selah', { t: tE });
-  const l60 = S.at(tE + 0.3).line(60, { cam: { pos: [SP[0] + 0.3, 1.45, SP[1] + 2.0], look: [SP[0], 0.55, SP[1]], fov: 42, to: { pos: [SP[0] - 0.3, 1.4, SP[1] + 1.9] } }, face: 'thinking', look: false });
-  S.look('selah', 'eternity', { t: l60.t0 + 1 });
-  S.pose('eternity', 'thinkChin', { t: l60.t0 + word(60, 7) - 0.2, blend: 0.4 });
-  const l61 = S.line(61, { cam: SL(), face: 'happy', look: false });
-  S.turn('selah', [GQ[0], GQ[1]], { t: l61.t1 - 0.2, dur: 0.6 });
-  S.look('selah', 'grace', { t: l61.t1 });
-  const l62 = S.at(l61.t1 + 0.4).line(62, { cam: SL({ size: 'MS', side: 40, height: 0.05, fov: 36 }), face: 'calm', look: false, gap: 0.2 });
+  // Eternity flips his loupe down and leans in, inspecting (no line: it keeps the scene moving)
+  const tE = l59.t1 + 0.1;
+  S.gest('eternity', 'flipLoupe', { t: tE - 1.6, dur: 0.7 });
+  S.turn('selah', [GQ[0], GQ[1]], { t: tE - 0.3, dur: 0.6 });
+  S.look('selah', 'grace', { t: tE });
+  const l62 = S.at(tE + 0.3).line(62, { cam: SL({ size: 'MS', side: -30, height: 0.05, fov: 36 }), face: 'calm', look: false, gap: 0.2 });
   S.cam({ frame: 'grace', size: 'CU', side: 0, fov: 32, auto: false }, { t: l62.t0 + word(62, 9) - 0.1 });
   S.face('grace', 'worried', { t: l62.t0 + word(62, 9) });
-  S.cam(SL({ size: 'MCU', side: 35, height: 0.03, fov: 34 }), { t: l62.t0 + word(62, 13) - 0.1 });
+  S.cam(SL({ size: 'MCU', side: -40, height: 0.03, fov: 34 }), { t: l62.t0 + word(62, 13) - 0.1 });
   // Grace hugs Truth tight; looks at the window; looks at Selah; a tiny nod
   const tN = l62.t1 + 0.1;
   S.move('truth', GQ[0] + 0.2, GQ[1] + 0.15, { t: tN - 0.8, dur: 0.6, yaw: [GQ[0], GQ[1]] });
@@ -587,11 +588,11 @@ async function partD(S, c, b, w) {
   const EM = onMap(0.24, 1.4);
   const tA2 = S.move('eternity', EM[0], EM[1], { t: tA + 0.4, dur: 1.0, mode: 'run', yaw: onMap(0.16, 0.5) });
   S.pose('eternity', { armR: W('spine', [0.1, -0.05, 0.25], [0.6, -1, -0.2], [0, -80, 0]) }, { t: tA + 0.6, blend: 0.3 });
-  const l64 = S.at(tA2 + 0.1).line(64, { cam: { pos: [EM[0] + 1.26, 1.35, EM[1] + 0.32], look: [EM[0], 1.18, EM[1]], fov: 34 }, face: 'proud', look: false });
+  const l64 = S.at(tA2 + 0.1).line(64, { cam: { pos: [EM[0] + 1.3, 1.42, EM[1] + 0.34], look: [EM[0], 1.36, EM[1]], fov: 34 }, face: 'proud', look: false });
   S.pose('eternity', 'stand', { t: l64.t1, blend: 0.5 });
   // everyone kneels and puts a hand on the Map
   for (const n of ['eternity', 'blessing', 'grace']) S.pose(n, 'kneelBoth', { t: l64.t1 + 0.2, blend: 0.5 });
-  const l65 = S.at(l64.t1 + 0.4).line(65, { cam: SL({ side: 0, size: 'MS' }), face: 'joy', look: false });
+  const l65 = S.at(l64.t1 + 0.4).line(65, { cam: SL({ side: -30, size: 'MS' }), face: 'joy', look: false });
   S.music('stop', { t: l65.t0, fadeOut: 0.6 });
   const l66 = S.line(66, { who: ['eternity', 'blessing', 'grace'], cam: { pos: [WP0[0] - 0.3, 2.25, WP0[1] + 0.55], look: [WP0[0], 0.1, WP0[1]], fov: 46, to: { pos: [WP0[0] - 0.2, 1.75, WP0[1] + 0.38], fov: 40 } }, face: 'joy', look: false, energy: 1.3 });
   S.music('cue:openmap', { t: l66.t0 - 0.1, gain: 0.45, fadeIn: 0.05 });
