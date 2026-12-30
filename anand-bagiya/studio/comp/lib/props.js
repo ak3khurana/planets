@@ -229,16 +229,16 @@ function drawCard(ctx, R, TL, G, shot, t, renderSet) {
     S.outlinedText(ctx, c.ref, W / 2, H * 0.42 + lines.length * size * 1.3 + 20, 52, '#c5f0a4', '#1b3a1b', 'Baloo', '700', 0.18);
     ctx.globalAlpha = 1;
   } else if (c.type === 'end') {
+    // centred: videos made for kids get no YouTube end-screen elements, so nothing is reserved for them
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    S.drawLogoMark(ctx, W * 0.25, H * 0.3, 110, clamp(u / 0.5));
+    S.drawLogoMark(ctx, W / 2, H * 0.27, 130, clamp(u / 0.5));
     ctx.globalAlpha = clamp((u - 0.4) / 0.5);
-    S.outlinedText(ctx, c.title || 'फिर मिलेंगे!', W * 0.25, H * 0.55, 84, '#ffffff', '#7a3a08');
-    S.outlinedText(ctx, c.next || '', W * 0.25, H * 0.7, 50, '#fff3c4', '#5a3a08', 'Baloo', '700');
-    S.outlinedText(ctx, c.line3 || '', W * 0.25, H * 0.8, 40, '#ffffff', '#1b3a1b', 'Baloo', '700');
+    S.outlinedText(ctx, c.title || 'फिर मिलेंगे!', W / 2, H * 0.52, 110, '#ffffff', '#7a3a08');
+    ctx.globalAlpha = clamp((u - 0.9) / 0.5);
+    S.outlinedText(ctx, c.next || '', W / 2, H * 0.68, 64, '#fff3c4', '#5a3a08', 'Baloo', '700');
+    ctx.globalAlpha = clamp((u - 1.4) / 0.5);
+    S.outlinedText(ctx, c.line3 || '', W / 2, H * 0.8, 44, '#ffffff', '#1b3a1b', 'Baloo', '700');
     ctx.globalAlpha = 1;
-    // end-screen safe zones on the right (YouTube video + subscribe elements) — soft frames
-    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 4;
-    for (const [x, y, w, h] of [[W * 0.53, H * 0.12, W * 0.4, H * 0.36], [W * 0.53, H * 0.54, W * 0.4, H * 0.36]]) { roundRect(ctx, x, y, w, h, 24); ctx.stroke(); }
   } else if (c.type === 'book') {
     // Nani's storybook: the next scene appears as a sepia illustration on the page, then we fly into it
     const inner = c.inner;

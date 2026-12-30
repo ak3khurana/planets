@@ -192,7 +192,12 @@ async function main() {
       if (fl > 0) { ctx.fillStyle = `rgba(255,255,245,${fl})`; ctx.fillRect(0, 0, W, H); }
       const fb = fxLevel(TL.fx, 'black', t);
       if (fb > 0) { ctx.fillStyle = `rgba(0,0,0,${fb})`; ctx.fillRect(0, 0, W, H); }
-      if (!TL.noWatermark) S.watermark(ctx, t, TL.duration);
+      if (!TL.noWatermark) {
+        // fade out over picture cards (the thumbnail title card, the end card): they show the logo themselves
+        let k = 1;
+        for (const s of TL.shots) if (s.card && (s.card.type === 'image' || s.card.type === 'end')) k = Math.min(k, clamp(Math.max(s.t0 - t, t - s.t1) / 0.5));
+        S.watermark(ctx, t, TL.duration, k);
+      }
     };
     draw();
     while (await A.settle()) draw();   // a variant frozen during this frame was not decoded yet: draw it again

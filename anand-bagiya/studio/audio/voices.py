@@ -41,13 +41,14 @@ ENSEMBLES = {
 # tested and rejected: they mispronounce Hindi.  Run studio/qa_speech.py after any recast.
 AVA, BRIAN = "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural"
 MANOHAR, WILLIAM = "mr-IN-ManoharNeural", "en-AU-WilliamMultilingualNeural"
+HYUNSU = "ko-KR-HyunsuMultilingualNeural"   # reads Hindi clearly (4% in the Tinku audition, where William drifted into English)
 SPEAKERS = {
     "nani":    dict(voice=SW,      pitch=-4,  rate=-8),    # Nani, also the storyteller (narration)
     "chhotu":  dict(voice=MA,      pitch=14,  rate=0),     # Chhotu and David: a young man's voice, the clearest Hindi voice
     "bholu":   dict(voice=MANOHAR, pitch=0,   rate=-3),    # Bholu
     "goliath": dict(voice=MANOHAR, pitch=-3,  rate=-6, gain=1.5),   # Bholu as Goliath: slower and louder, no effects
     "baingan": dict(voice=BRIAN,   pitch=4,   rate=-5),    # Saul
-    "tinku":   dict(voice=WILLIAM, pitch=8,   rate=0),     # Tinku and Eliab
+    "tinku":   dict(voice=HYUNSU,  pitch=6,   rate=0),     # Tinku and Eliab
     "pinku":   dict(voice=BRIAN,   pitch=12,  rate=2),     # Pinku and Abinadab
     "chinku":  dict(voice=SW,      pitch=24,  rate=4),     # Chinku and Shammah, the youngest okra
     "aloo":    dict(voice=MANOHAR, pitch=-2,  rate=-9),    # Jesse: warm and unhurried

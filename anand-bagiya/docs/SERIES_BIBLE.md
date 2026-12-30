@@ -19,7 +19,7 @@ Before launch, check that the YouTube handle (`@AnandBagiya`), the domain and tr
 
 ## 2. Premise
 
-Behind an ordinary Indian home there is a kitchen garden. Its vegetables are a family. Every evening, when the lamps come on, they gather under the old neem tree, and **नानी गोभी** opens her big storybook: "तो सुनो बच्चों…" As she reads, the garden turns into the world of the Bible, and the vegetables become its people.
+Behind an ordinary Indian home there is a kitchen garden. Its vegetables are a family. Every evening, when the lamps come on, they gather under the old neem tree, and **नानी गोभी** opens her big storybook: "तो सुनो बच्चो…" As she reads, the garden turns into the world of the Bible, and the vegetables become its people.
 
 Every episode begins with a real problem a child faced that day, such as fear, jealousy, lying or feeling small. It ends with that child living out what the Bible story taught.
 
@@ -38,11 +38,11 @@ The vegetables are a **repertory company** (बगिया कंपनी). Th
 
 | actor | vegetable | personality | voice design | pilot role |
 |---|---|---|---|---|
-| **नानी गोभी** | cauliflower grandmother. Her white florets are curly hair; she wears round gold spectacles and a leaf shawl | storyteller; warm, wise, playful, loves chai and riddles; "तो सुनो बच्चों…" | grandmotherly: a soft, warm, natural female voice, a little slower | narrator |
-| **छोटू मटर** | a little pea with a curly tendril | the youngest lead; curious and kind, with a big heart, but worries he is too small | a child's voice: light and clear, natural, never processed | दाऊद (David) |
+| **नानी गोभी** | cauliflower grandmother. Her white florets are curly hair; she wears round gold spectacles and a leaf shawl | storyteller; warm, wise, playful, loves chai and riddles; "तो सुनो बच्चो…" | grandmotherly: a soft, warm, natural female voice, a little slower | narrator |
+| **छोटू मटर** | a little pea with a curly tendril | the youngest lead; curious and kind, with a big heart, but worries he is too small | a calm, warm young voice, raised only slightly. Not pushed to a child's pitch: in the pilot a pitched-up voice sounded like a cartoon, not a brave shepherd | दाऊद (David) |
 | **भोलू कद्दू** | a big orange pumpkin | loud show-off, very funny, soft-hearted underneath; loves playing villains | a friendly, natural male voice; louder when boasting, never deepened | गोलियत (Goliath) |
 | **बैंगन चाचा** | a tall, glossy eggplant | dramatic actor who insists on playing kings | a calm, natural male voice | राजा शाऊल (King Saul) |
-| **भिंडी तिकड़ी** (टिंकू, पिंकू, चिंकू) | three tall, slim okra brothers | posh trio who finish each other's sentences | one natural male voice, three gentle pitches | the brothers एलीआब, अबीनादाब, शम्मा |
+| **भिंडी तिकड़ी** (टिंकू, पिंकू, चिंकू) | three tall, slim okra brothers | posh trio who finish each other's sentences | three different voices, so the brothers can be told apart when they talk over each other; the youngest is the highest | the brothers एलीआब, अबीनादाब, शम्मा |
 | **आलू दादा** | an old potato with a big white moustache | gentle, slow, proud of every child | a gentle, slow, natural voice: old age is shown by pace, not by a heavy voice | यिशै (Jesse) |
 | **लहसुन बाबा** | a garlic bulb; his roots are a long white beard | quiet holy elder who listens before speaking | slow and calm, natural (never deepened) | शमूएल (Samuel) |
 | ensemble | carrots and radishes (soldiers), red chillies (the hot-headed army), little cauliflower florets (the lambs) | | | |
@@ -64,7 +64,7 @@ Design rules for appeal: big heads and eyes (eyes about ⅓ of the face width), 
 |---|---|---|
 | 1 | Opening: the friends say hello, the title | 0:40 |
 | 2 | The garden today: a child's problem | 1:30–2:00 |
-| 3 | "तो सुनो बच्चों…": the storybook transformation | 0:15 |
+| 3 | "तो सुनो बच्चो…": the storybook transformation | 0:15 |
 | 4 | The Bible story in three acts | 9–11:00 |
 | 5 | Back to the garden: the child lives the lesson | 1:30–2:00 |
 | 6 | Memory verse: spoken, then repeated by the children, on screen with its reference | 0:30 |
@@ -88,9 +88,9 @@ Design rules for appeal: big heads and eyes (eyes about ⅓ of the face width), 
 **Watermark ("bug") burned into every video**
 - The sun-and-sprout mark plus the wordmark, in white with a soft 40% black shadow, at **72% opacity**.
 - Height **5.5% of the frame** (59 px at 1080p), placed **top-right** with a 3.5% margin.
-- Top-right keeps it clear of YouTube's own channel watermark (bottom-right), the progress bar and the lyric captions (bottom third).
-- Hidden during the first 5 seconds (the title card carries the brand) and the last 20 seconds (end-screen elements). It fades in and out over 0.5 seconds and never jumps.
-- Also upload a 150×150 transparent PNG of the sun-and-sprout mark as the YouTube **branding watermark** (Customisation → Branding), shown for the entire video. It doubles as a subscribe button.
+- Top-right keeps it clear of the progress bar and the captions (bottom third).
+- Hidden during the first 5 seconds (the cold open and title card carry the brand) and the last 20 seconds (the end card). It fades in and out over 0.5 seconds and never jumps.
+- This burned-in mark is the only brand mark viewers will see. YouTube does not show the channel's branding watermark, cards or end screens on videos made for kids.
 
 **Typography.** Baloo 2 for titles, Mukta for captions. Captions are at least 46 px at 1080p, cream with a dark outline, inside the bottom 20%.
 

@@ -182,9 +182,10 @@ function drawLogoMark(ctx, cx, cy, r, alpha = 1) {
   ctx.restore();
 }
 
-function watermark(ctx, t, dur) {
+function watermark(ctx, t, dur, k = 1) {
   // bible spec: top-right, 72% opacity, 5.5% of frame height, 3.5% margin, hidden first 5 s / last 20 s
-  const a = clamp((t - 5) / 0.6) * clamp((dur - 20 - t) / 0.6);
+  // k: extra fade (0 over full-frame picture cards, which carry their own logo)
+  const a = clamp((t - 5) / 0.6) * clamp((dur - 20 - t) / 0.6) * k;
   if (a <= 0) return;
   const r = H * 0.055 / 2, m = H * 0.035;
   drawLogoMark(ctx, W - m - r, m + r, r, 0.72 * a);

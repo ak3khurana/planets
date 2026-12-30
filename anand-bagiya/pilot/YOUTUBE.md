@@ -2,7 +2,7 @@
 
 Everything needed to upload episode 1 and its five Shorts, in the order you will need it. The channel name, series name and episode titles come from `docs/NAMING.md`. The brand strings live in `pilot/brand.json`.
 
-**Files**
+**Files** (the film runs 15:36)
 
 | What | File |
 |---|---|
@@ -63,18 +63,18 @@ Everything needed to upload episode 1 and its five Shorts, in the order you will
 ⏱️ अध्याय
 0:00 गोलियत की ललकार! और बगिया के दोस्त
 0:42 बगिया में: भोलू और छोटू
-2:16 चरवाहा दाऊद और भजन 23
-3:32 शमूएल यिशै के घर: परमेश्वर दिल देखता है
-5:42 एला की तराई: गोलियत
-7:18 दाऊद छावनी में
-8:13 राजा शाऊल का तंबू
-9:28 पाँच चिकने पत्थर — गिनो साथ में!
-10:09 दाऊद और गोलियत आमने-सामने
-11:35 वापस बगिया में: माफ़ी और छोटू की कविता
-12:39 तीन सवाल: किसने ध्यान से सुना?
-13:27 याद-वचन: भजन संहिता 56:3
-13:49 तुम्हें कब डर लगता है? और प्रार्थना
-14:37 सोने से पहले की आशीष
+2:18 चरवाहा दाऊद और भजन 23
+3:33 शमूएल यिशै के घर: परमेश्वर दिल देखता है
+5:44 एला की तराई: गोलियत
+7:20 दाऊद छावनी में
+8:16 राजा शाऊल का तंबू
+9:32 पाँच चिकने पत्थर — गिनो साथ में!
+10:12 दाऊद और गोलियत आमने-सामने
+11:38 वापस बगिया में: माफ़ी और छोटू की कविता
+12:42 तीन सवाल: किसने ध्यान से सुना?
+13:31 याद-वचन: भजन संहिता 56:3
+13:53 तुम्हें कब डर लगता है? और प्रार्थना
+14:42 सोने से पहले की आशीष
 
 👨‍👩‍👧 माता-पिता और शिक्षकों के लिए — कहानी के बाद बच्चों से बात कीजिए:
 1) परमेश्वर ने सबसे लंबे भाई एलीआब को क्यों नहीं चुना? (1 शमूएल 16:7)
@@ -103,7 +103,7 @@ YouTube shows the first three hashtags above the title, so they are the last lin
 
 | Setting | Value | Why |
 |---|---|---|
-| Audience | **Yes, it's made for kids** | Required by law (COPPA) for children's content. YouTube then turns off comments, cards, end screens and personalised ads on this video. That is expected. |
+| Audience | **Yes, it's made for kids** | Required by law (COPPA) for children's content. YouTube then turns off comments, cards, end screens, the branding watermark and personalised ads on this video. That is expected, and the film carries its own brand mark and end card. |
 | Altered or synthetic content | No | The question covers realistic people, places and events. This is clearly animated, and no real person's voice is used. |
 | Category | Education | |
 | Video language | Hindi | |

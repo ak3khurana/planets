@@ -1,14 +1,67 @@
 # Story 1 review: every error found and how it was fixed
 
-This review covers the first cut of "छोटा दाऊद, बड़ा परमेश्वर". It answers the feedback on that cut: the singing was not acceptable, several voices were too heavy (the bearded garlic Samuel, the moustached potato Jesse, the pumpkin Bholu/Goliath), and the script needed a careful proofread with its gaps filled.
+This file lists every error found in "छोटा दाऊद, बड़ा परमेश्वर" and how each was fixed. There have been two reviews:
 
-The film was rebuilt as a **spoken story with calm background music**. Every line was proofread three ways:
+- **Round 2 (v3, this version)** answers the feedback on v2. David's voice was "too funny", and the next step asked for higher-quality proofreading, the thumbnail inside the episode, naming, Shorts and an upload kit. It is the section directly below.
+- **Round 1 (v2)** answers the feedback on the first cut: the singing, the heavy voices, and the proofread with gaps filled. It is sections A to E further down.
+
+Every line was proofread three ways each round:
 
 - **Against the Bible.** Each scripture line was checked word for word against the Hindi Bible, using the open text of the Indian Revised Version (the revision of the O.V.).
 - **As Hindi.** The whole script was read for spelling, grammar and wording a child can follow.
 - **By listening.** Speech recognition transcribed every spoken line and compared it with the script (`speech_check.md`).
 
-The final film was also checked frame by frame, one frame every six seconds.
+The finished film was then checked frame by frame.
+
+## Round 2 (v3)
+
+### Voices
+
+| # | Error in v2 | Fix |
+|---|---|---|
+| 41 | **David's voice was "too funny".** Chhotu and David used the female voice Swara, pushed up to a child's pitch. It averaged about 340 Hz and sounded like a cartoon chipmunk, not a brave shepherd. | **Recast with Madhur, a calm young man's voice, raised only slightly (about 120–130 Hz).** Ten voice settings were tested on David's nine hardest lines and measured for clarity and pitch. Madhur was the clearest, at 1.6–2.2% difference from the script. Two others were rejected as unclear: Sagar (17.5%) and Andrew (5.8%). |
+| 42 | **Seven characters shared one voice.** Madhur played Bholu, Goliath, Samuel, the three okra brothers and the soldiers, so characters talking to each other (Samuel and Eliab, for example) sounded alike. | The cast is now spread over six clear voices, with different pace and pitch inside each. See "Voice cast" below. |
+| 43 | **Tinku's first voice drifted into English.** Proof-listening the new cast flagged Tinku (William). A test across voices showed it was the voice, not the recogniser: "मैं टिंकू! मैं पिंकू! और मैं चिंकू!" was transcribed as the English "matching coo, mapping coo", while the native Hindi voices got it exactly. | Five candidate voices were auditioned on Tinku's lines. **Hyunsu** was the clearest (4% against William's 32%), and no one else in the cast uses it, so Tinku stays distinct. |
+| 44 | Three very short lines were unclear in any voice: "मैं टिंकू!" (the मैं was swallowed), the lone quiz answer "पाँच!" (0.7 s), and "थोड़ा नीचे…" (heard as "पोरा निजे"). | Small rewrites that also play better: "**मैं हूँ टिंकू!**", in the same pattern as "मैं हूँ छोटू" and "मैं हूँ भोलू"; the okras answer "**पाँच! पाँच!**", as excited children do; and Pinku contradicts his brother: "थोड़ा ऊपर…" "**नहीं, थोड़ा नीचे…**" "बस! एकदम परफ़ेक्ट!". Each was tested and now comes back word for word. |
+
+### Script
+
+| # | Error in v2 | Fix |
+|---|---|---|
+| 45 | Samuel asks "यिशै, क्या तेरे सब लड़के यही हैं?" and Jesse answered "**हाँ**… वो… एक और है". Saying "yes" and then "there is one more" contradicts itself. | "**नहीं**… वो… एक और है।" |
+| 46 | Vocative plurals had a nasal: "बच्चों!" (5 lines) and "अरे इस्राएलियों!". In standard Hindi, the form used to call out to people has no nasal. | "बच्चो!", "अरे इस्राएलियो!" |
+| 47 | 1 शमूएल 16:1: "शमूएल को **यिशै के घर** भेजा". The Bible says "मैं तुझ को **बेतलेहेमी यिशै के पास** भेजता हूँ", and the place matters: we have just seen Bethlehem. | "शमूएल को बेतलेहेम में यिशै के पास भेजा।" |
+| 48 | 1 शमूएल 16:13: "**परमेश्वर** का आत्मा दाऊद पर बल से **उतरा**". The Bible says "उस दिन से लेकर भविष्य को **यहोवा** का आत्मा दाऊद पर बल से **उतरता रहा**": it stayed with him, not just once. | "उस दिन से यहोवा का आत्मा दाऊद पर बल से उतरता रहा।" |
+| 49 | Goliath's spear was "एक मोटे खंभे जैसा" (like a thick pillar). The Bible says its shaft was like a weaver's beam: thick and heavy, not a pillar. | "उसका भाला बहुत मोटा और भारी था।" |
+| 50 | Three words a young child does not know were used without explanation: **अभिषेक**, **गोफन** and **पलिश्ती**. | **अभिषेक:** two narration lines say what it means. Samuel pours oil on David's head among his brothers, "इसे अभिषेक कहते हैं", and it is the sign that God has chosen him to be king. **गोफन:** a close-up of the sling with "गोफन — यानी रस्सी और चमड़े की एक पट्टी, जिससे चरवाहे पत्थर बहुत दूर तक फेंक सकते थे।" **पलिश्ती:** "पलिश्ती लोग — जो इस्राएल के दुश्मन थे —". |
+| 51 | Nothing checked what the child had learned. | **Three recap questions** after the story: why God did not choose Eliab, how many stones, and in whose name David went. Each question shows "सवाल 1/2/3" and then pauses with a soft ticking for the child at home to answer, before a friend answers and Nani praises them. |
+
+### Picture, excitement and packaging
+
+| # | Error in v2 | Fix |
+|---|---|---|
+| 52 | **No hook.** The film opened slowly in the garden, and a child could leave in the first seconds. | **Cold open.** Goliath booms "कोई है?! कोई है जो मुझसे लड़े?", David's sling spins, he cries "परमेश्वर के नाम से!", and then the title appears. |
+| 53 | The thumbnail did not appear in the episode. | **The thumbnail is now the title card.** It shows after the cold open with a slow zoom, a sparkle and the line "नानी की बाइबल कहानियाँ · कहानी 1 · 1 शमूएल 16–17". The narrator reads the title. |
+| 54 | **Thumbnail:** about 40% of the picture was empty grass, and David was small. | **Reframed:** David is large in front, Goliath looms behind, and the words sit in the sky. Two variants were added for YouTube's Test & Compare: "दाऊद और गोलियत" and "डरो मत!". |
+| 55 | Goliath's approach was only told ("गोलियत दाऊद की ओर बढ़ा"). | Now it is shown: Goliath strides forward with three ground-shaking steps, and then David runs toward him. |
+| 56 | **Captions:** long lines made cues of up to four lines, and some lines broke in awkward places. | Each spoken line is split into cues of at most two short lines, at phrase breaks. A line never starts with a word that leans on the one before it. For example, "…सेनाओं के यहोवा / के नाम से…" became "…सेनाओं के यहोवा के नाम से / तेरे पास आता हूँ —". |
+| 57 | Two voices saying "आमीन!" together made two overlapping captions, one of which ended before it began. | Same words at the same moment now make one caption. Every caption stays up at least 0.6 s. |
+| 58 | No English captions. | `captions_en.srt`: every line, with Bible verses in standard English wording ("the LORD"). |
+| 59 | The old upload sheet planned an end screen. YouTube turns off end screens, cards and comments on videos made for kids, which this film must be. | Fixed in the kit (`YOUTUBE.md`). The film's own last 20 seconds already show "फिर मिलेंगे!" and the next story. |
+| 60 | The channel name was typed out in several places. | One source: `pilot/brand.json` holds the channel, series, episode, next story and thumbnail. |
+| 61 | The end card kept two empty frames on the right for YouTube's end-screen elements. Videos made for kids cannot have them, so they would have stayed empty for 20 seconds. | The frames were removed and the end card centred: logo, "फिर मिलेंगे!", the next story and the channel line. |
+| 62 | The corner watermark also showed over the thumbnail title card, beside the thumbnail's own logo. | The watermark now fades out over full-frame picture cards (the title card and the end card). |
+
+### New in this round
+
+- **Naming study** (`docs/NAMING.md`): eight channel names scored on six tests, series and episode options, and a recommendation.
+- **Five Shorts** (`release/shorts/`): vertical cuts re-rendered from the film. A 3:4 window follows whoever is speaking, and captions sit inside the Shorts safe area. Each ends with a closing tag that points to the full story.
+- **Upload kit** (`YOUTUBE.md`): channel setup, three titles, three thumbnails, the description with chapters, tags, settings, Shorts metadata, a posting plan and a checklist.
+- **Channel art** (`release/channel/`): profile picture and banner.
+
+---
+
+# Round 1 (v2)
 
 ## A. Sound
 
@@ -77,34 +130,38 @@ The final film was also checked frame by frame, one frame every six seconds.
 | 39 | Captions were promised but never made. | `captions_hi.srt` is written from the film's own timeline: every spoken line with exact times. |
 | 40 | `SCREENPLAY.md` said "sunrise" for a scene that is dusk in the film, and still listed the songs. | `SCREENPLAY.md` is now generated from the film itself (`screenplay.py`), so it cannot drift from the film. |
 
-### Voice cast
+### Voice cast (as recast in round 2)
 
 | Character | Voice | Setting |
 |---|---|---|
 | Nani (also the storyteller) | Swara (Hindi, female) | a little lower and slower: warm, unhurried |
-| Chhotu (and David) | Swara (Hindi, female) | raised to a child's pitch (about 8 semitones above Nani) |
-| Bholu | Madhur (Hindi, male) | natural pitch, slightly slow |
-| Goliath | Madhur | natural pitch, slower and a little louder. No echo, no growl. |
+| Chhotu (and David) | Madhur (Hindi, male) | a calm young man's voice, raised only slightly |
+| Bholu | Manohar (male; a Marathi voice that reads Hindi cleanly) | natural pitch, slightly slow |
+| Goliath | Manohar | lower, slower and a little louder. No echo, no growl. |
+| Jesse | Manohar | slightly lower, slow |
 | King Saul | Brian (multilingual, male) | natural, slightly slow |
-| Jesse | Brian | natural, slow |
-| Samuel | Madhur | natural, slow |
-| Tinku, Pinku, Chinku (and Jesse's sons) | Madhur | raised in three steps, so the three okras sound different |
-| Soldiers, Philistines | Madhur, Brian | light and quick |
+| Samuel | William (multilingual, male) | lower and slowest: an old prophet |
+| Tinku (and Eliab) | Hyunsu (multilingual, male) | a little higher. Chosen in an audition on his lines: the clearest of five |
+| Pinku (and Abinadab) | Brian | higher and a little quick |
+| Chinku (and Shammah) | Swara | high and quick: the youngest brother |
+| Soldiers | William | light and quick |
+| Philistines | Brian | light and quick |
 
 ## D. Proof-listening
 
-All 142 different spoken lines were transcribed with Whisper (medium) and compared with the script. The full table is in `speech_check.md`.
+Every spoken line was transcribed with Whisper (medium) and compared with the script. The full table is in `speech_check.md`. Round 2 re-checked every line of the final cut (156 different lines).
 
-| | First check (first cast) | Final check |
-|---|---|---|
-| Average difference from the script, all lines | 8.5% | 6.0% (median 2.1%) |
-| Chhotu and David (45 lines) | 14.6% | 7.8% |
-| Narration (24 lines) | 4.4% | 4.3% |
-| Soldiers (5 lines) | 11.5% | 4.8% |
+| | First check (first cast) | Round 1 final (v2) | Round 2 final (v3) |
+|---|---|---|---|
+| Average difference from the script, all lines | 8.5% | 6.0% (median 2.1%) | **4.5%** (median 2.0%) |
+| Chhotu and David | 14.6% | 7.8% (45 lines) | **6.2%** (46 lines) |
+| Narration | 4.4% | 4.3% (24 lines) | 5.0% (28 lines, including the new explanations) |
+| Soldiers | 11.5% | 4.8% (5 lines) | **2.8%** (5 lines) |
+| Lines flagged | | 4 | **1**: "अध्याय छप्पन, पद तीन", which the recogniser writes as the digits 56 and 3 |
 
 A small difference is normal, because the recogniser spells by ear (it writes छोटा as "चोटा" and दाऊद as "दाहूद"). The comparison ignores those spelling habits.
 
-The lines still flagged are not voice errors:
+The lines flagged in round 1 were not voice errors:
 
 - **The counting words "तीन", "चार", "पाँच".** Single words are too short for the recogniser. Played in sequence, as the viewer hears them, all five come back correct: "एक, दो, तीन, चार, पाच".
 - **Chinku's "मैं? मैं? मैं?".** The recogniser merges repeated short words. The audio has three separate bursts of speech, one for each "मैं".
@@ -118,3 +175,5 @@ The scripture references were checked as well. Psalm 56:3 is numbered 56:4 in so
 - The voices are synthetic. They are clean and calm, but a real voice actor would bring more warmth and timing.
 - In close shots of Goliath with David, Goliath's helmet runs off the top of the frame. This is on purpose, to show how big he is next to David.
 - The music is generated here from a small set of instruments. It is calm, but simple.
+- Several characters use multilingual voices: King Saul, Pinku and the Philistines (Brian); Samuel and the soldiers (William); and Tinku (Hyunsu). They are clear (2–5% in the speech check), but next to the native Hindi voices (Swara, Madhur, Manohar) a careful listener may hear a slight foreign accent. Only two native Hindi voices exist in the free voice set, so the cast mixes in these to keep characters distinct.
+- In the Shorts, the 3:4 window follows whoever is speaking. Props that sit far from the speaker can fall outside it, except where the Short sets a wide view (as for the five counted stones).
