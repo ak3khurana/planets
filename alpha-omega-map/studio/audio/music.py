@@ -638,12 +638,70 @@ def leak():
                  (TREM, 5, trem, {"vol": 95, "cc": [(56, 11, 30), (63, 11, 120)]})], 64
 
 
+def cloud():
+    # inside a cloud sitting on the sea: hushed high strings, a soft "oo" choir, a flute breathing a three-note
+    # figure, and slow celesta drops, all hanging on an open fifth that never quite settles
+    bpm = 60
+    st = seq("D3+A3+E4:8 C3+G3+E4:8 D3+A3+E4:8 B2+F#3+E4:8", vel=44)
+    hi = seq("A5+E6:8 G5+E6:8 A5+E6:8 F#5+E6:8", vel=34)
+    ch = seq("A3+E4:8 G3+E4:8 A3+E4:8 F#3+D4:8", vel=40)
+    fl = seq("r:4 E5:1.5 D5:.5 A4:4 r:6 E5:1.5 F#5:.5 E5:4 r:10", vel=54)
+    cel = [(2 + k * 2.75, 1.5, p(n), 40) for k, n in enumerate("E6 B5 A6 E6 D6 B5 E6 A5 E6 B5".split())]
+    swell = [(0, 11, 30), (8, 11, 80), (20, 11, 95), (30, 11, 50)]
+    return bpm, [(STRINGS, 0, st, {"vol": 95, "cc": swell, "rev": 120}), (TREM, 1, hi, {"vol": 60, "rev": 120}),
+                 (CHOIR, 2, ch, {"vol": 75, "rev": 127}), (FLUTE, 3, fl, {"vol": 80, "rev": 110}),
+                 (CELESTA, 4, cel, {"vol": 70, "rev": 120, "pan": 90})], 32
+
+
+def expanse():
+    # "Let there be a firmament": not a crash. A long, rising swell, like an orchestra standing up. Low strings
+    # alone, then the choir, then horns, the chords climbing until the whole orchestra opens on D major, wide and
+    # held, with the harp running up and down like wind and a horn singing a long, spreading line over it
+    bpm = 64
+    prog = ["D2+A2+D3+E3", "D2+A2+D3+G3", "D2+B2+E3+G3", "D2+A2+E3+A3", "D2+A2+D3+F#3+A3", "G1+D2+B2+D3+G3", "D2+A2+D3+F#3+A3", "D2+A2+D3+F#3+A3"]
+    st = []
+    for i, c in enumerate(prog):
+        up = "+".join(n[:-1] + str(int(n[-1]) + 1) for n in c.split("+")[1:]) if i >= 3 else ""
+        st += seq(f"{c + ('+' + up if up else '')}:4", start=i * 4, vel=60 + i * 7)
+    choir = seq("r:4 A3+D4:4 B3+E4:4 C#4+E4:4 D4+F#4+A4:4 D4+G4+B4:4 D4+F#4+A4:8", vel=58)
+    horns = seq("r:8 E3+B3:4 E3+A3:4 F#3+A3+D4:4 G3+B3+D4:4 F#3+A3+D4:8", vel=92)
+    tune = seq("r:16 A4:2 D5:2 E5:1 F#5:1 A5:6 G5:1 F#5:1 E5:2 D5:4 r:2", vel=96)
+    harp = []
+    for k in range(16):
+        notes = "D4 F#4 A4 D5 F#5 A5 D6 A5 F#5 D5 A4 F#4".split()
+        for j, n in enumerate(notes):
+            harp.append((16 + k + j / 12, 0.3, p(n), 50 + 3 * (k % 4)))
+    timp = [(15 + k * 0.125, 0.1, p("D2"), 40 + k * 9) for k in range(8)] + [(16, 2, p("D2"), 96)]
+    swell = [(0, 11, 25), (8, 11, 70), (14, 11, 110), (16, 11, 127), (30, 11, 100)]
+    return bpm, [(STRINGS, 0, st, {"vol": 115, "cc": swell, "rev": 100}), (CHOIR, 1, choir, {"vol": 100, "cc": swell, "rev": 120}),
+                 (HORN, 2, horns, {"vol": 100, "cc": swell}), (HORN, 3, tune, {"vol": 110, "rev": 90}),
+                 (HARP, 4, harp, {"vol": 90, "pan": 80, "rev": 100}), (TIMP, 5, timp, {"vol": 110})], 32
+
+
+def evening():
+    # evening and morning: the strings warm into G, dim through E minor and C as the blue comes, a music-box celesta
+    # rocks gently like a lullaby, then the light returns on D with a soft harp sweep (no birdsong yet: that's Day Five)
+    bpm = 66
+    bars = [("G2+D3+B3", 4, "G5", "B5"), ("E2+B2+G3", 2, "E5", "G5"), ("C2+G2+E3", 2, "C5", "E5"), ("D2+A2+F#3", 4, "D5", "F#5"), ("G2+D3+B3", 4, "G5", "B5")]
+    st, cel, b0 = [], [], 0
+    for ch, n, a, b in bars:
+        st += seq(f"{ch}:{n}", start=b0, vel=56)
+        for k in range(n):
+            cel.append((b0 + k, 0.9, p(a if k % 2 == 0 else b), 48 if ch.startswith(("E2", "C2")) else 54))
+        b0 += n
+    harp = [(8 + j * 0.08, 1.5, p(n), 60 + j * 2) for j, n in enumerate("D3 A3 D4 F#4 A4 D5 F#5 A5".split())]
+    fl = seq("r:9 A5:1 F#5:1 D5:1 G5:4", vel=60)
+    swell = [(0, 11, 70), (4, 11, 50), (7, 11, 60), (8, 11, 100)]
+    return bpm, [(STRINGS, 0, st, {"vol": 100, "cc": swell, "rev": 110}), (CELESTA, 1, cel, {"vol": 90, "rev": 110}),
+                 (HARP, 2, harp, {"vol": 95}), (FLUTE, 3, fl, {"vol": 85, "rev": 100})], 16
+
+
 CUES = {"workshop": workshop, "fanfare": fanfare, "countdown": countdown, "wonder": wonder, "tension": tension, "maybe": maybe,
         "candle": candle, "hurt": hurt, "drakon": drakon, "chest": chest, "selah": selah, "openmap": openmap,
         "spirit": spirit, "light": light, "divide": divide, "theme": theme, "rollcall": rollcall, "margins": margins,
         "lab": lab, "quiz": quiz, "think": think, "home": home, "gospel": gospel,
         "prayer": prayer, "mystery": mystery, "thread": thread, "memory": memory, "trunk": trunk, "sign": sign,
-        "slowmo": slowmo, "leak": leak}
+        "slowmo": slowmo, "leak": leak, "cloud": cloud, "expanse": expanse, "evening": evening}
 
 if __name__ == "__main__":
     import sys

@@ -20,6 +20,7 @@ CALLOUTS = {
     "sign_margins": ("KIDS", "(excited, shouting)", "The Margins!"),
     "sign_lab": ("KIDS", "(excited, shouting)", "The Light Lab!"),
     "sign_meadow": ("KIDS", "(excited, shouting)", "Memory Meadow!"),
+    "sign_title2": ("NARRATOR", "(warm, a storyteller)", "Episode two... The waters above!"),
 }
 
 

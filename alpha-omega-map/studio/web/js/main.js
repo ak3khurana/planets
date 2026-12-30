@@ -12,10 +12,12 @@ import { buildTitles, buildPassage } from './sets/mapworld.js';
 import { buildMargins, buildLab, buildPath } from './sets/margins.js';
 import { buildGarden } from './sets/garden.js';
 import { buildGym, GYM } from './sets/gym.js';
+import { buildWaters } from './sets/waters.js';
 
 const SETS = {
   livingroom: (stage) => ({ set: buildLivingRoom(stage), bounds: ROOM }),
   deep: (stage) => ({ set: buildDeep(stage), bounds: null }),
+  waters: (stage) => ({ set: buildWaters(stage), bounds: null }),
   titles: (stage) => ({ set: buildTitles(stage), bounds: null }),
   passage: (stage) => ({ set: buildPassage(stage), bounds: null }),
   margins: async (stage) => ({ set: await buildMargins(stage), bounds: null }),
