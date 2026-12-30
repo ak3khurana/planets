@@ -1,65 +1,64 @@
 # आनंद बगिया · Upload sheet: Story 1
 
-Settings for every upload: **Made for Kids: Yes**, Category: Education, Language: Hindi, Captions: Hindi (from the lyric/dialogue timeline) and English. License: Standard YouTube for the upload itself; the source and songs are released for free worship, school and family use (see the series bible, section 10).
+Settings: **Made for Kids: Yes**. Category: Education. Language: Hindi. Captions: upload `release/captions_hi.srt` as Hindi; it holds every spoken line with exact times. License: Standard YouTube.
 
 ---
 
-## Full story (18:07)
+## Full story (14:12)
 
-**Title:** छोटा दाऊद, बड़ा परमेश्वर 🎵 दाऊद और गोलियत | बाइबल कहानी गीतों में | आनंद बगिया
+**Title:** छोटा दाऊद, बड़ा परमेश्वर | दाऊद और गोलियत | बच्चों के लिए बाइबल कहानी | आनंद बगिया
 
-**Thumbnail:** `release/thumbs/00_chhota_daud_bada_parmeshwar.jpg` (upload the 1080p master from `studio/build/pilot/`)
+**Thumbnail:** `release/thumbs/00_chhota_daud_bada_parmeshwar.jpg`
+
+**Video file:** the 1080p master `studio/build/pilot/episode.mp4`. The 720p copy in `release/` is for sharing and preview.
 
 **Description:**
 
 > सब छोटू को छोटा समझते थे… पर नानी की कहानी ने सब बदल दिया! 🌱
-> सुनिए चरवाहे दाऊद की सच्ची कहानी, जिसने पाँच कंकड़ और परमेश्वर पर भरोसे के साथ दानव गोलियत का सामना किया। साथ में सात नए गीत, जिन्हें बच्चे गाते-गाते याद कर लें।
+> सुनिए चरवाहे दाऊद की सच्ची कहानी। उसके पास न तलवार थी, न कवच — बस एक गोफन, पाँच चिकने पत्थर, और परमेश्वर पर बड़ा भरोसा।
 >
-> 📖 बाइबल: 1 शमूएल 16–17
+> 📖 बाइबल: 1 शमूएल 16–17 (वचन हिंदी बाइबल O.V. से)
 > ✨ याद-वचन: "जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।" (भजन संहिता 56:3)
 > 💛 सीख: परमेश्वर बाहर का रूप नहीं, दिल देखता है। मैं छोटा हूँ, पर मेरा परमेश्वर बड़ा है!
 >
-> 🎵 इस कहानी के गीत
-> आनंद बगिया · मेरा चरवाहा · मैं हूँ गोलियत · पाँच कंकड़ · मेरा परमेश्वर बड़ा है · आशीष
->
 > ⏱️ अध्याय
-> 0:00 आनंद बगिया (शीर्षक गीत)
-> 0:47 बगिया में शाम: भोलू और छोटू
-> 2:23 चरवाहा दाऊद 🎵 मेरा चरवाहा
-> 4:40 शमूएल यिशै के घर
-> 6:36 एला की तराई 🎵 मैं हूँ गोलियत
-> 8:47 दाऊद छावनी में
-> 9:35 राजा शाऊल का तंबू
-> 10:44 🎵 पाँच कंकड़
-> 11:24 आमने-सामने 🎵 मेरा परमेश्वर बड़ा है
-> 14:10 वापस बगिया में: भोलू की माफ़ी
-> 15:48 याद-वचन
-> 16:17 🎵 आशीष (लोरी)
+> 0:00 नमस्ते! बगिया के दोस्त
+> 0:35 बगिया में: भोलू और छोटू
+> 2:10 चरवाहा दाऊद और भजन 23
+> 3:26 शमूएल यिशै के घर
+> 5:18 एला की तराई: गोलियत
+> 6:51 दाऊद छावनी में
+> 7:48 राजा शाऊल का तंबू
+> 9:04 पाँच चिकने पत्थर
+> 9:35 दाऊद और गोलियत आमने-सामने
+> 11:02 वापस बगिया में: भोलू की माफ़ी और छोटू की कविता
+> 12:07 याद-वचन और प्रार्थना
+> 13:17 सोने से पहले की आशीष
 >
 > माता-पिता और शिक्षकों के लिए: कहानी के बाद बच्चों से पूछिए:
-> 1) शमूएल ने सबसे लंबे बेटे को क्यों नहीं चुना? 2) दाऊद को किस पर भरोसा था? 3) जब तुम्हें डर लगता है, तब तुम कौन-सा वचन याद करोगे?
+> 1) शमूएल ने सबसे लंबे बेटे को क्यों नहीं चुना?
+> 2) दाऊद को किस पर भरोसा था?
+> 3) तुम्हें कब डर लगता है? तब तुम कौन-सा वचन याद करोगे?
 >
-> English: Little Chhotu the pea feels too small, until Nani tells the true story of David and Goliath. Seven original Hindi songs, voice acting and 3D animation. A Bible story for children ages 2–8.
+> English: Little Chhotu the pea feels too small, until Nani tells the true story of David and Goliath. A calm, spoken Bible story in Hindi for children aged 3–8, with the Bible verses on screen.
 
-**Tags:** bible story hindi, दाऊद और गोलियत, david and goliath hindi, hindi christian songs for kids, bachon ki bible kahani, यीशु गीत बच्चों के लिए, sunday school hindi, बच्चों के गीत, hindi kids songs, bible songs hindi, आनंद बगिया, anand bagiya
+**Tags:** bible story hindi, दाऊद और गोलियत, david and goliath hindi, bachon ki bible kahani, बच्चों की बाइबल कहानी, sunday school hindi, hindi bible story for kids, भजन 23, आनंद बगिया, anand bagiya
 
-**Playlist:** कहानियाँ (बाइबल के क्रम में)  ·  **End screen (last 20 s):** next story teaser + subscribe + the songs playlist.
+**Playlist:** कहानियाँ (बाइबल के क्रम में)
+
+**End screen (last 18 s):** next story teaser ("अगली बार — नूह की बड़ी नाव!") + subscribe.
 
 ---
 
-## Song cuts
+## Shorts (vertical, 30–45 s, cut from the film)
 
-Each song cut is the song's scene from the film with the clean song master, an opening title banner and a 12-second end screen.
-
-| File | Title | Thumbnail |
+| Moment | Time in film | Title |
 |---|---|---|
-| `songs/01_charwaha.mp4` | मेरा चरवाहा 🎵 भजन 23 बच्चों के लिए \| आनंद बगिया | `02_mera_charwaha.jpg` |
-| `songs/02_goliath.mp4` | मैं हूँ गोलियत! 🎵 मज़ेदार गीत \| दाऊद और गोलियत \| आनंद बगिया | `03_main_hoon_goliath.jpg` |
-| `songs/03_kankad.mp4` | पाँच कंकड़ 🎵 गिनती गीत (1 से 5) \| आनंद बगिया | `04_paanch_kankad.jpg` |
-| `songs/04_anthem.mp4` | मेरा परमेश्वर बड़ा है! 🎵 Action Song \| आनंद बगिया | `05_mera_parmeshwar_bada_hai.jpg` |
-| `songs/05_anthem_reprise.mp4` | मैं छोटा, वो बड़ा! 🎵 मेरा परमेश्वर बड़ा है (रिप्राइज़) \| आनंद बगिया | `06_bada_hai_reprise.jpg` |
-| `songs/06_aashish.mp4` | आशीष 🎵 सोने से पहले की लोरी (गिनती 6:24–26) \| आनंद बगिया | `07_aashish.jpg` |
+| The okra brothers get the fair ready: "थोड़ा ऊपर… थोड़ा नीचे… परफ़ेक्ट!" | 0:35 | टिंकू, पिंकू, चिंकू: एकदम परफ़ेक्ट! \| आनंद बगिया |
+| David speaks Psalm 23 to his lamb | 2:10 | "यहोवा मेरा चरवाहा है" — भजन 23 \| आनंद बगिया |
+| "यहोवा की दृष्टि मन पर रहती है" (Samuel and Jesse's sons) | 3:26 | परमेश्वर दिल देखता है \| 1 शमूएल 16:7 \| आनंद बगिया |
+| Saul's armour is too big | 7:48 | राजा का कवच… बहुत बड़ा! \| आनंद बगिया |
+| Count the five stones with David | 9:04 | दाऊद के साथ गिनो: एक से पाँच! \| आनंद बगिया |
+| "तुम्हें कब डर लगता है?" and the prayer | 12:07 | जब डर लगे, तो क्या करें? \| भजन 56:3 \| आनंद बगिया |
 
-The theme song (`01_aanand_bagiya.jpg`) is released later as the channel trailer, once there are three stories.
-
-**Shorts (vertical, 30–45 s):** the okra brothers' "परफ़ेक्ट!" gag · "कोई है?!" (Chhotu's echo scatters the soldiers) · the armour gag · the "पाँच कंकड़" counting chorus · "मैं छोटा हूँ, पर मेरा परमेश्वर बड़ा है!"
+The channel trailer is made once there are three stories.

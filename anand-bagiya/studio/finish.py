@@ -128,7 +128,8 @@ def song_cuts(build, song_dir, episode_video):
 
 
 if __name__ == "__main__":
-    build, song_dir = sys.argv[1], sys.argv[2]
+    build = sys.argv[1]
+    song_dir = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else None   # only for films with songs
     workers = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 4
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     ep_v = os.path.join(build, "episode_video.mp4")
@@ -137,7 +138,7 @@ if __name__ == "__main__":
         render_video(os.path.join(build, "timeline.json"), ep_v, workers)
         mux(ep_v, os.path.join(build, "mix.wav"), ep)
         print("episode", ep, flush=True)
-    if only in (None, "songs"):
+    if only in (None, "songs") and song_dir and json.load(open(os.path.join(build, "timeline.json"))).get("songs"):
         song_cuts(build, song_dir, ep_v)
     if only in (None, "thumbs"):
         sh(f"node {COMP}/thumb.js {os.path.join(HERE, '..', 'pilot', 'thumbs.json')} {os.path.join(build, 'thumbs')}")

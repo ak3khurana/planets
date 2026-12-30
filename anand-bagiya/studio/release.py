@@ -5,8 +5,8 @@
 <build> is the folder finish.py wrote (the film master, songs/ and thumbs/).  The release holds:
   - thumbs/*.jpg   1280x720, under YouTube's 2 MB limit, ready to upload; *_phone.png are the size checks
   - <film>_720p.mp4  the whole film, two-pass to fit under GitHub's 100 MB file limit
-  - songs/*.mp4    the song cuts at 720p
-  - audio/*.m4a    the clean song masters, for playing at home or in Sunday school (with --audio <song_dir>)
+  - captions_hi.srt  Hindi captions for YouTube, from the dialogue timeline
+  - songs/*.mp4    song cuts at 720p, only for a film that has songs
 The 1080p master stays in the build folder: that is the file to upload to YouTube.
 """
 import glob
@@ -61,6 +61,14 @@ def film(build, rel):
     print("film", out, round(os.path.getsize(out) / 1e6, 1), "MB at", video_k, "kbps")
 
 
+def captions(build, rel):
+    src = f"{build}/captions_hi.srt"
+    if os.path.exists(src):
+        with open(src, encoding="utf-8") as f, open(f"{rel}/captions_hi.srt", "w", encoding="utf-8") as g:
+            g.write(f.read())
+        print("captions", f"{rel}/captions_hi.srt")
+
+
 def songs(build, rel):
     os.makedirs(f"{rel}/songs", exist_ok=True)
     for p in sorted(glob.glob(f"{build}/songs/*.mp4")):
@@ -87,7 +95,8 @@ def audio(song_dir, rel):
 if __name__ == "__main__":
     build, rel = sys.argv[1], sys.argv[2]
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
-    for name, fn in (("thumbs", thumbs), ("film", film), ("songs", songs)):
+    os.makedirs(rel, exist_ok=True)
+    for name, fn in (("thumbs", thumbs), ("captions", captions), ("film", film), ("songs", songs)):
         if only in (None, name):
             fn(build, rel)
     if "--audio" in sys.argv and only in (None, "audio"):

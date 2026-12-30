@@ -1,289 +1,237 @@
 # छोटा दाऊद, बड़ा परमेश्वर
-### आनंद बगिया · कहानी 1 · 1 शमूएल 16–17 · about 17½ minutes
+### आनंद बगिया · कहानी 1 · 1 शमूएल 16–17 · 14:11
 
 **Lesson.** When you feel small and afraid, trust God: He is bigger than any giant. God looks at the heart, and the battle is the LORD's.
 
 **Memory verse.** "जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।" — भजन संहिता 56:3
 
-**Songs.**
-1. आनंद बगिया (theme)
-2. मेरा चरवाहा (Psalm 23)
-3. मैं हूँ गोलियत (villain song)
-4. पाँच कंकड़ (counting)
-5. मेरा परमेश्वर बड़ा है (anthem, with a reprise)
-6. आशीष (Numbers 6:24–26 blessing)
+**Form.** A spoken story with calm background music. There are no songs. Scripture lines follow the Hindi Bible (O.V.) and show their reference on screen.
 
-**Notation.**
-- `VO` is a voice-over by नानी गोभी.
-- *[emotion]* tags drive the voice acting and the face animation.
-- **SFX** marks sound effects; ♪ marks a sung line.
+*This file is generated from `episode.py` by `screenplay.py`. Times are from the finished film.*
 
 ---
 
-## 0 · THEME — आनंद बगिया  *(0:00–0:42)*
+## 0 · शुरुआत  *(0:00–0:35)*
 
-Sunrise over the kitchen garden. Dew sparkles, and a bee drifts past. The camera glides along the rows as each actor pops up into frame: the भिंडी trio in a line, आलू दादा adjusting his moustache, बैंगन चाचा striking a royal pose, भोलू कद्दू bouncing so hard the ground shakes, and finally little छोटू मटर, who pops up last and waves. नानी गोभी rings a small brass bell under the neem tree. The logo builds itself: the sun rises behind **आ**, and a sprout uncurls from the headline stroke.
+Dusk in Nani's garden. The friends pop up one by one; Nani rings her bell and welcomes the children; each friend says hello; the title.
 
-♪ **SONG 1 — आनंद बगिया**
-
----
-
-## 1 · बगिया — शाम  *(0:42–2:40)*
-
-Golden hour. The garden is getting ready for tomorrow's **बगिया मेला**: marigold garlands, string lights, and a tiny stage made from an upturned wooden crate.
-
-The **भिंडी तिकड़ी** are hanging lights.
-- **टिंकू:** थोड़ा ऊपर…
-- **पिंकू:** थोड़ा नीचे…
-- **चिंकू:** बस! एकदम परफ़ेक्ट!
-- **SFX** *the string of lights drops on all three heads — tink-tink-tink.*
-- **तीनों** *[dazed, in unison]:* …परफ़ेक्ट।
-
-On the crate stage, **छोटू मटर** practises, eyes closed, humming a melody that doesn't have words yet. *(Music: the anthem melody, soft, on solo bansuri. This seeds the song he will sing at the end.)*
-
-**SFX** *THUD… THUD…* **भोलू कद्दू** bounces in, and the crate jumps.
-
-- **भोलू** *[loud, showing off]:* हटो, हटो, हटो! कल मेले में गाना तो मैं गाऊँगा — सबसे बड़ा, सबसे ज़ोरदार!
-  *(He spots छोटू.)* अरे! छोटू? तू? स्टेज पर?
-  *[laughs]* हा हा हा! तू तो इतना छोटा है कि माइक भी तुझे ढूँढता रह जाएगा!
-- **भिंडी तिकड़ी** *[giggling in unison]:* हि-हि-हि!
-- **छोटू** *[small voice]:* पर… मैंने बहुत अभ्यास किया है…
-- **भोलू:** छोटे लोग, छोटी आवाज़! जा, पत्तों में छुप जा!
-
-छोटू's lip trembles. He rolls away and hides under a broad pumpkin leaf. *(Music: a lonely bansuri phrase.)* भोलू keeps bouncing, unaware he has hurt him.
-
-**नानी गोभी** comes along the path holding a cup of chai, humming. She notices the leaf trembling and lifts it gently.
-
-- **नानी** *[warm, teasing]:* अरे! ये कौन छुपा बैठा है? हमारा छोटू?
-- **छोटू** *[sniffing]:* नानी… मैं बहुत छोटा हूँ। मुझसे कुछ नहीं होगा।
-- **नानी:** हम्म… छोटा? *(She smiles and taps his nose.)* तुम्हें पता है? परमेश्वर को छोटों से बड़े-बड़े काम करवाना बहुत पसंद है।
-- **छोटू** *[eyes widen]:* सच, नानी?
-- **नानी:** बिल्कुल सच! चलो, सबको बुलाओ। आज मैं तुम्हें एक ऐसे लड़के की कहानी सुनाऊँगी, जिसे सब छोटा समझते थे।
-
-**Under the neem tree.** Clay lamps flicker on. The children gather on a mat: छोटू at the front, भोलू at the back pretending not to care, the भिंडी trio and the little फूलगोभी florets. नानी opens a huge, glowing storybook.
-
-- **नानी:** तो सुनो बच्चों… बहुत, बहुत पुरानी बात है…
-
-The camera pushes into the page. The illustrated hills come alive: golden light swirls, and the page turns into the real world of the story.
+- `0:08.0` **नानी:** नमस्ते बच्चों! आनंद बगिया में आपका स्वागत है।
+- `0:13.3` **छोटू:** नमस्ते! मैं हूँ छोटू।
+- `0:16.3` **टिंकू:** मैं टिंकू!
+- `0:17.3` **पिंकू:** मैं पिंकू!
+- `0:18.2` **चिंकू:** और मैं चिंकू!
+- `0:19.4` **भोलू:** और मैं हूँ भोलू — इस बगिया का सबसे बड़ा कद्दू!
+- `0:23.2` **नानी:** आज की कहानी बहुत ख़ास है। पर पहले देखो, बगिया में क्या हो रहा है!
+- `0:31.0` **नानी (कथा):** छोटा दाऊद, बड़ा परमेश्वर।
+- `0:35.8` **टिंकू:** थोड़ा ऊपर…
 
 ---
 
-## 2 · बेतलेहेम की पहाड़ियाँ — सुबह  *(2:40–4:40)*
+## 1 · बगिया — शाम  *(0:35–2:09)*
 
-- **VO:** बेतलेहेम नाम के गाँव के पास, हरी-भरी पहाड़ियों पर, एक छोटा-सा चरवाहा लड़का रहता था। उसका नाम था — दाऊद।
+The garden gets ready for tomorrow's fair. Bholu mocks Chhotu for being small; Chhotu hides; Nani finds him and gathers everyone under the neem tree for a story.
 
-**दाऊद** (छोटू) wears a little shepherd's head-cloth and a sash, and carries a staff. The **lambs** (little cauliflower florets) gambol around him. One lamb wanders towards the edge of a rock, and दाऊद scoops it back.
-
-- **दाऊद** *[gentle]:* अरे-अरे, नन्हीं! इधर आओ। डरो मत — मैं हूँ ना।
-
-He sits on a rock with his small harp, and the lambs snuggle around him.
-
-♪ **SONG 2 — मेरा चरवाहा** *(भजन संहिता 23)*
-- The lambs sway, and one falls asleep against his side.
-- On "अँधेरी घाटी", clouds pass over the sun and the lambs huddle close.
-- On "तू साथ है", the sun bursts out again.
-
----
-
-## 3 · यिशै का घर  *(4:40–6:40)*
-
-A simple stone house with a courtyard.
-
-- **VO:** एक दिन परमेश्वर ने अपने नबी शमूएल को यिशै के घर भेजा। परमेश्वर ने कहा था — यिशै के बेटों में से एक को मैंने राजा होने के लिए चुना है।
-
-**शमूएल** (लहसुन बाबा) arrives carrying a horn of oil. **यिशै** (आलू दादा) bows.
-
-- **यिशै** *[proud]:* पधारिए, शमूएल बाबा! ये रहे मेरे बेटे!
-
-The **भिंडी तिकड़ी** stand in a row, very tall, chins up. **एलीआब** (टिंकू) steps forward and poses.
-
-- **एलीआब:** मैं हूँ एलीआब — सबसे लंबा, सबसे सुंदर!
-- **शमूएल** *[impressed, to himself]:* निश्चय यही है वह, जिसे परमेश्वर ने चुना है!
-
-Soft light falls from above, a wind chime sounds, and the music stops.
-
-- **VO** *[reverent]:* पर यहोवा ने शमूएल से कहा — "उसके रूप और उसकी लंबाई पर दृष्टि न कर… मनुष्य तो बाहर का रूप देखता है, परन्तु यहोवा की दृष्टि मन पर रहती है।"
-- *On-screen verse card: **1 शमूएल 16:7***
-
-The comedy rhythm picks up again:
-- **शमूएल:** नहीं… यह नहीं।
-- **अबीनादाब** (पिंकू) *[pushing forward]:* तो फिर मैं!
-- **शमूएल:** यह भी नहीं।
-- **शम्मा** (चिंकू) *[hopping]:* मैं? मैं? मैं?
-- **शमूएल:** नहीं।
-- **VO:** ऐसे सात बेटे सामने आए — पर परमेश्वर ने किसी को नहीं चुना।
-- **शमूएल:** यिशै, क्या तेरे सब लड़के यही हैं?
-- **यिशै** *[scratching his head]:* हाँ… वो… एक और है। सबसे छोटा। वो भेड़ें चरा रहा है।
-- **भिंडी तिकड़ी** *[snickering]:* वो? वो तो बहुत छोटा है!
-- **शमूएल** *[firm]:* उसे बुलवा भेज। जब तक वह न आए, हम नहीं बैठेंगे।
-
-**दाऊद** runs in, panting, with a lamb perched on his head. Light swells around him.
-
-- **VO:** तब यहोवा ने कहा — "उठ, इसी का अभिषेक कर; यही है वह।"
-
-शमूएल pours the oil. A golden glow with sparkles surrounds दाऊद, and the music swells. The three brothers' mouths fall open.
-
-- **VO:** उस दिन से परमेश्वर का आत्मा दाऊद पर बल से उतरा। पर अभी वह राजा नहीं बना था — वह फिर से अपनी भेड़ों के पास लौट गया।
+- `0:37.1` **पिंकू:** थोड़ा नीचे…
+- `0:38.3` **चिंकू:** बस! एकदम परफ़ेक्ट!
+- `0:41.8` **टिंकू, पिंकू, चिंकू (साथ में):** …परफ़ेक्ट।
+- `0:43.1` **छोटू:** छोटा हूँ मैं, छोटा सही… पर मेरा प्रभु…
+- `0:51.6` **भोलू:** हटो, हटो, हटो! कल मेले में कविता तो मैं ही सुनाऊँगा — क्योंकि मैं सबसे बड़ा हूँ!
+- `0:59.0` **भोलू:** अरे! छोटू? तू? स्टेज पर?
+- `1:04.0` **भोलू:** तू तो इतना छोटा है कि माइक भी तुझे ढूँढता रह जाएगा!
+- `1:08.5` **छोटू:** पर… मैंने बहुत अभ्यास किया है…
+- `1:12.3` **भोलू:** छोटे लोग, छोटी आवाज़! जा, पत्तों में छुप जा!
+- `1:23.1` **नानी:** अरे! ये कौन छुपा बैठा है? हमारा छोटू?
+- `1:29.1` **छोटू:** नानी… मैं बहुत छोटा हूँ। मुझसे कुछ नहीं होगा।
+- `1:35.5` **नानी:** हम्म… छोटा?
+- `1:38.3` **नानी:** तुम्हें पता है? परमेश्वर को छोटों से बड़े-बड़े काम करवाना बहुत पसंद है।
+- `1:45.2` **छोटू:** सच, नानी?
+- `1:46.8` **नानी:** बिल्कुल सच! चलो, सबको बुलाओ। आज मैं तुम्हें एक ऐसे लड़के की कहानी सुनाऊँगी, जिसे सब छोटा समझते थे।
+- `2:00.5` **नानी:** तो सुनो बच्चों… बहुत, बहुत पुरानी बात है…
 
 ---
 
-## 4 · एला की तराई  *(6:40–8:40)*
+## 2 · बेतलेहेम की पहाड़ियाँ  *(2:09–3:25)*
 
-A wide shot of two hills with a valley and a brook between them. On one side are the tents of **Israel**: carrot and radish soldiers in helmets, and **राजा शाऊल** (बैंगन चाचा) on a throne, wearing a crown.
+Young David keeps his father's sheep, rescues a lamb, and prays Psalm 23 with his harp. (1 शमूएल 16:11; भजन संहिता 23)
 
-- **VO:** कुछ समय बाद, पलिश्ती लोग इस्राएल से युद्ध करने आए। एक पहाड़ पर पलिश्तियों की सेना, दूसरे पहाड़ पर इस्राएल की सेना — और बीच में एक तराई।
-
-**SFX** *BOOM… BOOM…* Helmets rattle and the pebbles hop. A colossal shadow climbs over the far hill. Then **गोलियत** (भोलू) rises into view from a low angle: a bronze helmet, armour like a huge cooking pot, and an enormous spear.
-
-- **VO:** पलिश्तियों में एक दानव था — गोलियत! वह छह हाथ से भी ज़्यादा लंबा था!
-
-The epic music hits a single brass stab, then breaks into a comic march as गोलियत grins.
-
-♪ **SONG 3 — मैं हूँ गोलियत**
-- He struts while the red-chilli army chants "हो! हो!" behind him.
-- The Israelite soldiers dive behind rocks and whisper their line.
-- शाऊल slides down behind his throne until only his crown shows.
-
-After the song:
-- **गोलियत:** चालीस दिन से मैं ललकार रहा हूँ — कोई है? कोई नहीं? हा! हा! हा!
-- **VO:** हर सुबह, हर शाम, चालीस दिन तक गोलियत ऐसे ही चिल्लाता रहा — और इस्राएल के सारे सैनिक डर के मारे काँपते रहे।
+- `2:10.0` **नानी (कथा):** बेतलेहेम नाम के गाँव के पास, हरी-भरी पहाड़ियों पर, एक छोटा-सा चरवाहा लड़का रहता था। उसका नाम था — दाऊद।
+- `2:24.6` **दाऊद:** अरे-अरे, नन्ही! इधर आओ। डरो मत — मैं हूँ ना।
+- `2:35.1` **नानी (कथा):** दाऊद को अपनी भेड़ों से बहुत प्यार था। वह उनके लिए वीणा बजाता, और परमेश्वर से बातें करता था।
+- `2:44.5` **दाऊद:** जैसे मैं तुम्हारी देखभाल करता हूँ, वैसे ही परमेश्वर मेरी देखभाल करता है।
+- `2:51.0` **दाऊद:** यहोवा मेरा चरवाहा है; मुझे कुछ घटी न होगी।
+- `2:55.6` **दाऊद:** वह मुझे हरी-हरी चराइयों में बैठाता है; वह मुझे सुखदाई जल के झरने के पास ले चलता है।
+- `3:03.4` **दाऊद:** चाहे मैं घोर अंधकार से भरी हुई तराई में होकर चलूँ,
+- `3:07.3` **दाऊद:** तौभी हानि से न डरूँगा;
+- `3:09.3` **दाऊद:** क्योंकि तू मेरे साथ रहता है।
+- `3:12.4` **दाऊद:** सो जाओ, नन्ही। डरो मत — परमेश्वर हमारे साथ है।
+- `3:18.9` **नानी (कथा):** दाऊद छोटा था — पर परमेश्वर पर उसका भरोसा बहुत बड़ा था।
+- `3:26.0` **नानी (कथा):** एक दिन परमेश्वर ने अपने नबी शमूएल को यिशै के घर भेजा। परमेश्वर ने कहा था — यिशै के बेटों में से एक को मैंने राजा होने के लिए चुना है।
 
 ---
 
-## 5 · दाऊद छावनी में  *(8:40–10:10)*
+## 3 · यिशै का घर  *(3:25–5:18)*
 
-**At home.** यिशै hands दाऊद a basket.
+Samuel comes to Jesse's house. The tall sons are passed over; the LORD looks at the heart; David is anointed. (1 शमूएल 16:1–13)
 
-- **यिशै:** बेटा दाऊद, ये भुना अनाज, ये दस रोटियाँ और ये पनीर अपने भाइयों को दे आ। और उनका हाल-चाल लेकर आना।
-- **दाऊद:** जी, पिताजी!
-
-**Travel montage.** A tiny pea hops over big hills, the basket bouncing.
-
-**At the camp.** गोलियत's voice booms from off-screen: "कोई है?!" The soldiers stampede past दाऊद, screaming "भागो!" The dust settles, and दाऊद stands alone, blinking.
-
-- **दाऊद** *[puzzled, then indignant]:* ये कौन है जो जीवते परमेश्वर की सेना को ललकारता है?
-
-**एलीआब** bends down from his great height, frowning.
-
-- **एलीआब:** दाऊद! तू यहाँ क्या कर रहा है? उन थोड़ी-सी भेड़ों को जंगल में किसके भरोसे छोड़ आया? तू तो बस लड़ाई देखने आया है!
-- **दाऊद:** मैंने अब क्या किया? मैं तो बस पूछ रहा था!
-
-A carrot soldier sprints off.
-
-- **गाजर सैनिक:** महाराज! महाराज! एक लड़का कह रहा है कि वो गोलियत से लड़ेगा!
-
----
-
-## 6 · शाऊल का तंबू  *(10:10–11:30)*
-
-- **शाऊल** *[dramatic]:* लाओ उसे!
-
-दाऊद enters. शाऊल looks straight ahead, then left, then right… then slowly down, down, down… and finds him.
-
-- **शाऊल:** तू? तू तो लड़का ही है! और वह लड़कपन से योद्धा है!
-- **दाऊद:** महाराज, मैं अपने पिता की भेड़ें चराता हूँ। जब कोई शेर या भालू आकर झुंड में से मेमना उठा ले जाता, तो मैं उसके पीछे जाकर मेमने को छुड़ा लाता था।
-
-**Flashback in shadow-puppet style.** Black paper silhouettes play on a glowing golden page.
-- A lion snatches a lamb. दाऊद chases it and the lamb is free.
-- A bear does the same, with the same result.
-
-**SFX** a paper-theatre roar, a drum and a cymbal.
-
-- **दाऊद** *[sure]:* जिस यहोवा ने मुझे शेर और भालू के पंजे से बचाया, वही मुझे इस पलिश्ती के हाथ से भी बचाएगा!
-- **शाऊल** *[after a long look]:* जा… यहोवा तेरे साथ रहे।
-  *(Then, flustered:)* पर रुक! मेरा कवच पहन ले!
-
-**The armour gag.**
-1. Two soldiers lower the royal helmet onto दाऊद, and it swallows him completely.
-2. **SFX** *clank… clank…* The helmet walks on its own and bonks into the tent pole. **SFX** *BOINK!* It wobbles and falls. **SFX** *धड़ाम!*
-3. दाऊद pops out of the helmet like a pea from a pod.
-
-- **दाऊद:** महाराज, मैं इन्हें पहनकर चल ही नहीं सकता। मुझे इनकी आदत नहीं है।
-
-He picks up his own staff and sling.
+- `3:41.2` **यिशै:** पधारिए, शमूएल जी! ये रहे मेरे बेटे।
+- `3:47.7` **एलीआब:** मैं हूँ एलीआब — सबसे लंबा, सबसे सुंदर!
+- `3:51.9` **शमूएल:** निश्चय यही है वह, जिसे परमेश्वर ने चुना है!
+- `3:57.5` **नानी (कथा):** पर यहोवा ने शमूएल से कहा — उसके रूप और उसकी लंबाई पर दृष्टि न कर… मनुष्य तो बाहर का रूप देखता है, परन्तु यहोवा की दृष्टि मन पर रहती है।
+- `4:12.9` **शमूएल:** नहीं… परमेश्वर ने इसे नहीं चुना।
+- `4:17.3` **अबीनादाब:** तो फिर मैं!
+- `4:18.4` **शमूएल:** यहोवा ने इसको भी नहीं चुना।
+- `4:21.2` **शम्मा:** मैं? मैं? मैं?
+- `4:23.9` **शमूएल:** इसको भी नहीं।
+- `4:25.4` **नानी (कथा):** ऐसे यिशै के सात बेटे सामने आए — पर परमेश्वर ने किसी को नहीं चुना।
+- `4:31.7` **शमूएल:** यिशै, क्या तेरे सब लड़के यही हैं?
+- `4:34.7` **यिशै:** हाँ… वो… एक और है। सबसे छोटा। वो भेड़ें चरा रहा है।
+- `4:42.8` **एलीआब, अबीनादाब, शम्मा (साथ में):** वो? वो तो बहुत छोटा है!
+- `4:45.9` **शमूएल:** उसे बुलवा भेज। जब तक वह न आए, हम भोजन करने नहीं बैठेंगे।
+- `4:55.4` **नानी (कथा):** तब यहोवा ने कहा — उठकर इसका अभिषेक कर; यही है वह।
+- `5:05.8` **नानी (कथा):** उस दिन से परमेश्वर का आत्मा दाऊद पर बल से उतरा। पर अभी वह राजा नहीं बना था — वह फिर से अपनी भेड़ों के पास लौट गया।
+- `5:18.2` **नानी (कथा):** कुछ समय बाद, पलिश्ती लोग इस्राएल से युद्ध करने आए। एक पहाड़ पर पलिश्तियों की सेना, दूसरे पहाड़ पर इस्राएल की सेना — और बीच में एक तराई।
 
 ---
 
-## 7 · नाला  *(11:30–12:15)*
+## 4 · एला की तराई  *(5:18–6:51)*
 
-A sparkling brook with smooth, round stones. दाऊद kneels and picks up the stones one by one, holding each up to the light.
+Two armies, one valley, and Goliath's challenge. Israel is afraid for forty days. (1 शमूएल 17:1–16)
 
-♪ **SONG 4 — पाँच कंकड़** *(counting, with on-screen numbers १–५ and 1–5)*
-
-He drops the five stones into his shepherd's bag and pats it.
-
----
-
-## 8 · आमने-सामने  *(12:15–15:10)*
-
-The open valley. An extreme scale shot: गोलियत's foot fills the frame, and tiny दाऊद stands beside one toe.
-
-- **गोलियत** *[booming laugh, bending down]:* हा हा हा! ये क्या? एक मटर का दाना? क्या मैं कुत्ता हूँ जो तू लाठी लेकर आया है?
-  आ इधर — मैं तुझे चटनी बना दूँगा!
-
-दाऊद stands calm and firm. The music drops away to a single held string note.
-
-- **दाऊद:** तू तलवार और भाला और बरछी लेकर मेरे पास आता है; परन्तु मैं सेनाओं के यहोवा के नाम से तेरे पास आता हूँ — जो इस्राएली सेना का परमेश्वर है, जिसको तूने ललकारा है!
-  और सब जान लेंगे — कि युद्ध तो यहोवा का है!
-
-♪ **SONG 5 — मेरा परमेश्वर बड़ा है**
-- **Verse 1** (दाऊद): he steps forward, one step per phrase.
-- **Chorus**: दाऊद runs towards the giant. *"दाऊद फुर्ती से दौड़ा"* (1 Sam 17:48). The soldiers peek out over the rocks.
-- **Verse 2**, the action, told in sound:
-  - *घूँ-घूँ-घूँ*: the sling whirls in slow motion.
-  - *सूँ-सूँ-सूँ*: the stone flies, with speed lines as the camera rides behind it.
-  - *टन्न!*: it hits the middle of the forehead. White impact flash, a ringing bell.
-  - गोलियत's eyes cross. He wobbles… wobbles…
-  - *धड़ाम!*: he falls. The screen shakes, a dust cloud rises, and birds burst up.
-- **Silence.** One beat.
-- **मिर्ची सेना:** भागो!!! The chilli army flees over the hill.
-- The Israelite soldiers leap up, cheering.
-- **Bridge** (दाऊद, quiet, then building): *छोटा हूँ मैं, छोटा सही…*
-- **Final chorus with a key change**: the whole camp joins in. शाऊल dances with his crown askew, and the three brothers lift दाऊद onto their shoulders.
-
-- **VO:** उस दिन सबने जाना — युद्ध तलवार से नहीं, परमेश्वर से जीता जाता है।
+- `5:38.4` **नानी (कथा):** पलिश्तियों की सेना में एक बहुत ही लंबा-चौड़ा योद्धा था। उसका नाम था — गोलियत! वह छह हाथ और एक बित्ता ऊँचा था — यानी लगभग तीन मीटर!
+- `5:54.1` **नानी (कथा):** उसके सिर पर पीतल का टोप था, शरीर पर भारी कवच, और उसका भाला एक मोटे खंभे जैसा था।
+- `6:04.1` **गोलियत:** अरे इस्राएलियों! तुम लड़ाई के लिए क्यों खड़े हो?
+- `6:08.5` **गोलियत:** अपने में से एक आदमी चुनो, जो मुझसे लड़े!
+- `6:12.3` **गोलियत:** अगर वह मुझे हरा दे, तो हम तुम्हारे दास बन जाएँगे। पर अगर मैं उसे हरा दूँ, तो तुम हमारे दास बनोगे!
+- `6:21.8` **पलिश्ती (साथ में):** गोलियत! गोलियत!
+- `6:23.9` **सैनिक:** श्श्श… छुप जाओ!
+- `6:26.6` **सैनिक:** मैं तो उससे कभी नहीं लड़ूँगा!
+- `6:28.9` **नानी (कथा):** यह सुनकर राजा शाऊल और इस्राएल की सारी सेना बहुत डर गई।
+- `6:34.2` **गोलियत:** मैं आज इस्राएल की सेना को ललकारता हूँ! कोई है, जो मुझसे लड़े?
+- `6:41.4` **नानी (कथा):** हर सुबह और हर शाम, चालीस दिन तक गोलियत ऐसे ही ललकारता रहा — और इस्राएल के सैनिक डर के मारे काँपते रहे।
 
 ---
 
-## 9 · वापस बगिया — रात, और अगले दिन मेला  *(15:10–16:20)*
+## 5 · दाऊद छावनी में  *(6:51–7:48)*
 
-The book closes with a soft glow, and we're back under the neem tree. The children are wide-eyed.
+Jesse sends David with food; David hears the challenge; Eliab scolds him; David says he will fight. (1 शमूएल 17:17–31)
 
-- **भोलू** *[sheepish, scuffing the ground]:* नानी… गोलियत भी तो… सबको छोटा समझता था। बिल्कुल मेरी तरह।
-  *(Turning to छोटू:)* सॉरी छोटू। माफ़ कर दे।
-- **छोटू** *[bright]:* माफ़ किया, भोलू भैया!
-  *(A beat. He stands tall, as tall as a pea can.)* मैं छोटा हूँ — पर मेरा परमेश्वर बड़ा है!
-- **नानी** *[proud]:* शाबाश! और याद रखना — परमेश्वर बाहर का रूप नहीं, दिल देखता है।
-
-**The next night, at the बगिया मेला.** Strings of lights glow over a crowd of vegetables. छोटू steps up onto the crate stage, and the crowd falls silent. Close on his eyes: so many faces. He swallows. He closes his eyes and whispers:
-
-- **छोटू** *[whisper]:* जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।
-
-He opens his eyes.
-
-♪ **SONG 5 — REPRISE.** छोटू sings the chorus and the bridge.
-- **भोलू** lowers the microphone stand to छोटू's height, then joins in on harmony.
-- The whole garden sings, the lights twinkle, and marigold petals rain down.
+- `6:51.1` **यिशै:** बेटा दाऊद, ये भुना अनाज और ये दस रोटियाँ अपने भाइयों को दे आ। और उनका हाल-चाल लेकर आना।
+- `7:00.1` **दाऊद:** जी, पिताजी!
+- `7:07.4` **गोलियत:** कोई है?! कोई है जो मुझसे लड़े?
+- `7:11.6` **सैनिक (साथ में):** भागो! भागो!
+- `7:16.1` **दाऊद:** ये कौन है, जो जीवित परमेश्वर की सेना को ललकारता है?
+- `7:20.5` **एलीआब:** दाऊद! तू यहाँ क्या कर रहा है? उन थोड़ी-सी भेड़ों को जंगल में किसके भरोसे छोड़ आया? तू तो बस लड़ाई देखने आया है!
+- `7:31.4` **दाऊद:** मैंने अब क्या किया? मैं तो बस पूछ रहा था!
+- `7:36.0` **दाऊद:** अगर कोई उससे नहीं लड़ेगा… तो मैं लड़ूँगा! परमेश्वर मेरे साथ है।
+- `7:42.8` **सैनिक:** महाराज! महाराज! एक लड़का कह रहा है कि वो गोलियत से लड़ेगा!
 
 ---
 
-## 10 · याद-वचन  *(16:20–16:50)*
+## 6 · शाऊल का तंबू  *(7:48–9:04)*
 
-**नानी** speaks to the camera, warmly.
+David before King Saul: the lion and the bear, and the armour that does not fit. (1 शमूएल 17:32–39)
 
-- **नानी:** बच्चों, आज का याद-वचन है — भजन संहिता छप्पन, तीन।
-- *On-screen card: "जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।" — भजन संहिता 56:3*
-- She says it once, then the children repeat it after her twice, while each word lights up as it is spoken.
-- **नानी:** जब भी डर लगे, बस याद करना — तुम छोटे हो सकते हो, पर तुम्हारा परमेश्वर बहुत बड़ा है।
+- `7:48.9` **राजा शाऊल:** लाओ उसे!
+- `7:56.1` **दाऊद:** महाराज, किसी का मन उसके कारण न घबराए। आपका दास जाकर उस पलिश्ती से लड़ेगा।
+- `8:03.7` **राजा शाऊल:** तू? तू तो लड़का ही है! और वह लड़कपन से ही योद्धा है!
+- `8:09.0` **दाऊद:** महाराज, मैं अपने पिता की भेड़-बकरियाँ चराता हूँ।
+- `8:13.3` **दाऊद:** जब कोई शेर या भालू आकर झुंड में से मेमना उठा ले जाता, तो मैं उसके पीछे जाकर मेमने को छुड़ा लाता था।
+- `8:34.0` **दाऊद:** जिस यहोवा ने मुझे शेर और भालू के पंजे से बचाया, वही मुझे इस पलिश्ती के हाथ से भी बचाएगा!
+- `8:42.4` **राजा शाऊल:** जा… यहोवा तेरे साथ रहे।
+- `8:45.9` **राजा शाऊल:** पर रुक! मेरा कवच पहन ले!
+- `8:57.1` **दाऊद:** महाराज, मैं इन्हें पहनकर चल ही नहीं सकता। मुझे इनकी आदत नहीं है।
 
 ---
 
-## 11 · आशीष  *(16:50–17:50)*
+## 7 · नाला  *(9:04–9:35)*
 
-Night. The children grow sleepy under the stars, and नानी tucks them in under leaf blankets. Fireflies rise.
+Five smooth stones, counted aloud with the children. (1 शमूएल 17:40)
 
-♪ **SONG 6 — आशीष** *(गिनती 6:24–26)*
+- `9:04.8` **नानी (कथा):** दाऊद ने अपनी लाठी ली, और नाले के पास गया।
+- `9:09.2` **दाऊद:** मुझे चिकने-चिकने पत्थर चाहिए।
+- `9:11.8` **नानी (कथा):** आओ बच्चों, दाऊद के साथ गिनें!
+- `9:15.2` **दाऊद:** एक!
+- `9:16.7` **दाऊद:** दो!
+- `9:18.1` **दाऊद:** तीन!
+- `9:19.6` **दाऊद:** चार!
+- `9:21.1` **दाऊद:** पाँच!
+- `9:22.6` **दाऊद:** पाँच चिकने पत्थर! अब मैं तैयार हूँ।
+- `9:27.6` **नानी (कथा):** उसने पत्थर अपनी चरवाहे वाली थैली में रखे, गोफन हाथ में लिया — और गोलियत की ओर चल पड़ा।
 
-The camera rises into the stars. The end card shows the logo and **आनंद बगिया**, with a 20-second end screen.
+---
 
-**Teaser** (VO over a silhouette of an ark in the rain): अगली बार — नूह की बड़ी नाव!
+## 8 · आमने-सामने  *(9:35–11:02)*
+
+Goliath mocks; David answers in the name of the LORD; one stone; the Philistines flee; Saul asks whose son he is. (1 शमूएल 17:41–58)
+
+- `9:38.9` **गोलियत:** ये क्या? एक छोटा-सा मटर का दाना?
+- `9:42.7` **गोलियत:** क्या मैं कुत्ता हूँ, जो तू लाठी लेकर मेरे पास आता है?
+- `9:47.0` **गोलियत:** आ इधर! मैं तुझे चिड़ियों का दाना बना दूँगा!
+- `9:52.6` **दाऊद:** तू तलवार और भाला और बरछी लेकर मेरे पास आता है;
+- `9:56.4` **दाऊद:** परन्तु मैं सेनाओं के यहोवा के नाम से तेरे पास आता हूँ — जो इस्राएली सेना का परमेश्वर है, जिसको तूने ललकारा है!
+- `10:05.6` **दाऊद:** और सब जान लेंगे — कि युद्ध तो यहोवा का है!
+- `10:09.4` **नानी (कथा):** गोलियत दाऊद की ओर बढ़ा। पर दाऊद डरा नहीं — वह दौड़कर उसकी ओर गया!
+- `10:17.5` **दाऊद:** परमेश्वर के नाम से!
+- `10:22.4` **नानी (कथा):** पत्थर सीधा गोलियत के माथे पर जा लगा!
+- `10:27.3` **नानी (कथा):** और वह बड़ा योद्धा मुँह के बल धरती पर गिर पड़ा।
+- `10:31.4` **पलिश्ती (साथ में):** भागो!
+- `10:32.1` **नानी (कथा):** यह देखकर पलिश्ती डर के मारे भाग गए!
+- `10:36.6` **सैनिक (साथ में):** परमेश्वर ने हमें जिता दिया!
+- `10:39.6` **राजा शाऊल:** बेटा, तू किसका पुत्र है?
+- `10:42.3` **दाऊद:** मैं आपके दास, बेतलेहेमी यिशै का पुत्र हूँ।
+- `10:46.9` **दाऊद:** मैं तो छोटा हूँ… पर मेरा परमेश्वर बहुत बड़ा है।
+- `10:54.2` **नानी (कथा):** उस दिन सबने जाना — युद्ध तलवार से नहीं, परमेश्वर से जीता जाता है।
+
+---
+
+## 9 · वापस बगिया  *(11:02–12:07)*
+
+Bholu says sorry. The next evening at the fair, Chhotu is afraid, prays, and recites his poem.
+
+- `11:03.9` **भोलू:** नानी… गोलियत भी तो… सबको छोटा समझता था। बिल्कुल मेरी तरह।
+- `11:13.6` **भोलू:** सॉरी छोटू। माफ़ कर दे।
+- `11:16.9` **छोटू:** माफ़ किया, भोलू भैया!
+- `11:19.7` **छोटू:** मैं छोटा हूँ — पर मेरा परमेश्वर बड़ा है!
+- `11:23.2` **नानी:** शाबाश! और याद रखना — परमेश्वर बाहर का रूप नहीं, दिल देखता है।
+- `11:31.9` **नानी (कथा):** अगली शाम, बगिया में मेला लगा। और अब, कविता सुनाने की बारी थी — छोटू की!
+- `11:42.2` **छोटू:** जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।
+- `11:47.9` **छोटू:** छोटा हूँ मैं, छोटा सही,
+- `11:50.6` **छोटू:** पर मेरा प्रभु छोटा नहीं!
+- `11:52.9` **छोटू:** पहाड़ों से बड़ा, सागर से बड़ा —
+- `11:55.7` **छोटू:** मेरा परमेश्वर सबसे बड़ा!
+- `12:00.1` **भोलू:** वाह, छोटू! आज तो तूने सबसे बड़ी बात कह दी!
+- `12:04.9` **छोटू:** धन्यवाद, भोलू भैया!
+- `12:07.7` **नानी:** बच्चों, आज का याद-वचन है — भजन संहिता, अध्याय छप्पन, पद तीन।
+
+---
+
+## 10 · याद-वचन  *(12:07–13:17)*
+
+The memory verse, said three times with the words on screen. (भजन संहिता 56:3)
+
+- `12:14.9` **नानी:** जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।
+- `12:20.2` **छोटू:** जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।
+- `12:24.9` **चिंकू:** जिस समय मुझे डर लगेगा, मैं तुझ पर भरोसा रखूँगा।
+- `12:29.4` **नानी:** अच्छा बच्चों, बताओ — तुम्हें कब डर लगता है?
+- `12:33.8` **टिंकू:** मुझे अँधेरे में!
+- `12:35.4` **पिंकू:** मुझे जब बादल गरजते हैं!
+- `12:37.5` **चिंकू:** और मुझे… जब मम्मी पास नहीं होतीं।
+- `12:41.5` **भोलू:** और मुझे… मकड़ी से!
+- `12:44.4` **नानी:** डर सबको लगता है — बड़ों को भी। पर जब भी डर लगे, बस याद करना — तुम छोटे हो सकते हो, पर तुम्हारा परमेश्वर बहुत बड़ा है।
+- `12:56.7` **नानी:** आओ, आँखें बंद करें और मिलकर प्रार्थना करें।
+- `13:01.3` **नानी:** प्यारे परमेश्वर, जब हमें डर लगे, तो हमें याद दिलाना कि तू हमारे साथ है। धन्यवाद कि तू सबसे बड़ा है। यीशु के नाम में, आमीन।
+- `13:15.2` **छोटू:** आमीन!
+- `13:15.2` **टिंकू, पिंकू, चिंकू, भोलू (साथ में):** आमीन!
+
+---
+
+## 11 · आशीष  *(13:17–14:11)*
+
+Nani speaks the blessing softly as the children fall asleep. (गिनती 6:24–26)
+
+- `13:18.2` **नानी:** अब सोने का समय हो गया। सोने से पहले, आओ मैं तुम्हें परमेश्वर की आशीष सुनाऊँ।
+- `13:27.4` **नानी:** यहोवा तुझे आशीष दे, और तेरी रक्षा करे।
+- `13:32.6` **नानी:** यहोवा तुझ पर अपने मुख का प्रकाश चमकाए, और तुझ पर अनुग्रह करे।
+- `13:39.6` **नानी:** यहोवा अपना मुख तेरी ओर करे, और तुझे शान्ति दे।
+- `13:45.5` **छोटू:** आमीन…
+- `13:50.7` **नानी (कथा):** अगली बार — नूह की बड़ी नाव!

@@ -1,6 +1,6 @@
 # आनंद बगिया · Anand Bagiya — Series Bible
 
-> **गीतों में बाइबल की कहानियाँ** — *Bible stories in songs*
+> **बगिया के दोस्तों के साथ बाइबल की कहानियाँ** — *Bible stories with the garden friends*
 > Motto: **उसकी महिमा, हमारा आनंद** — *His glory, our joy*
 
 ---
@@ -38,37 +38,37 @@ The vegetables are a **repertory company** (बगिया कंपनी). Th
 
 | actor | vegetable | personality | voice design | pilot role |
 |---|---|---|---|---|
-| **नानी गोभी** | cauliflower grandmother. Her white florets are curly hair; she wears round gold spectacles and a leaf shawl | storyteller; warm, wise, playful, loves chai and riddles; "तो सुनो बच्चों…" | grandmotherly: soft female voice, slower, lower, slightly breathy | narrator |
-| **छोटू मटर** | a little pea with a curly tendril | the youngest lead; curious and kind, with a big heart, but worries he is too small; a natural singer | child: female voice, high pitch, formants raised | दाऊद (David) |
-| **भोलू कद्दू** | a big orange pumpkin | loud show-off, very funny, soft-hearted underneath; loves playing villains | big kid: male voice, lowered pitch and formants | गोलियत (Goliath) |
-| **बैंगन चाचा** | a tall, glossy eggplant | dramatic actor who insists on playing kings | theatrical baritone | राजा शाऊल (King Saul) |
-| **भिंडी तिकड़ी** (टिंकू, पिंकू, चिंकू) | three tall, slim okra brothers | posh trio who finish each other's sentences | one male voice at three pitches | the brothers एलीआब, अबीनादाब, शम्मा |
-| **आलू दादा** | an old potato with a big white moustache | gentle, slow, proud of every child | old man: low, slow, airy | यिशै (Jesse) |
-| **लहसुन बाबा** | a garlic bulb; his roots are a long white beard | quiet holy elder who listens before speaking | deep and calm | शमूएल (Samuel) |
+| **नानी गोभी** | cauliflower grandmother. Her white florets are curly hair; she wears round gold spectacles and a leaf shawl | storyteller; warm, wise, playful, loves chai and riddles; "तो सुनो बच्चों…" | grandmotherly: a soft, warm, natural female voice, a little slower | narrator |
+| **छोटू मटर** | a little pea with a curly tendril | the youngest lead; curious and kind, with a big heart, but worries he is too small | a child's voice: light and clear, natural, never processed | दाऊद (David) |
+| **भोलू कद्दू** | a big orange pumpkin | loud show-off, very funny, soft-hearted underneath; loves playing villains | a friendly, natural male voice; louder when boasting, never deepened | गोलियत (Goliath) |
+| **बैंगन चाचा** | a tall, glossy eggplant | dramatic actor who insists on playing kings | a calm, natural male voice | राजा शाऊल (King Saul) |
+| **भिंडी तिकड़ी** (टिंकू, पिंकू, चिंकू) | three tall, slim okra brothers | posh trio who finish each other's sentences | one natural male voice, three gentle pitches | the brothers एलीआब, अबीनादाब, शम्मा |
+| **आलू दादा** | an old potato with a big white moustache | gentle, slow, proud of every child | a gentle, slow, natural voice: old age is shown by pace, not by a heavy voice | यिशै (Jesse) |
+| **लहसुन बाबा** | a garlic bulb; his roots are a long white beard | quiet holy elder who listens before speaking | slow and calm, natural (never deepened) | शमूएल (Samuel) |
 | ensemble | carrots and radishes (soldiers), red chillies (the hot-headed army), little cauliflower florets (the lambs) | | | |
 
 Design rules for appeal: big heads and eyes (eyes about ⅓ of the face width), pupils with two highlights, soft glossy 3D skin, rounded silhouettes readable in black, and one signature shape per character (tendril, ribs, florets, moustache, beard).
 
-## 5. Music identity
+## 5. Sound identity
 
-- **Theme song "आनंद बगिया"** (about 40 s) opens every episode. It is call-and-response, and a toddler can join in by the second chorus.
-- Each episode has **4–5 story songs that move the plot**: one character or villain song, one counting or learning song, one Scripture song, and one anthem that carries the lesson.
-- **Closing blessing (Numbers 6:24–26)** is sung as a lullaby with the **same melody every episode**, a ritual families can keep at bedtime for life.
-- The sound blends Indian instruments (bansuri, santoor, sitar, tabla, dholak, harmonium) with an orchestra (strings, brass, timpani) for epic Bible moments.
-- Melody rules: a range of about an octave (C4–D5), so a child or parent can sing unaccompanied; strong repetition; a 4-beat hook in every chorus; Hindi word stress on the strong beat.
-- Every song is archived as melody, chords and lyrics, so it can be performed live, printed in a songbook or re-recorded by human singers.
+- **Spoken storytelling, no songs.** The story is carried by Nani's narration and the characters' acting. Synthetic singing was tried in the pilot and was not good enough, so it is not used. Songs come back only when real singers record them.
+- **Voices are natural and calm.** Every character is a natural neural voice, used as it comes, with only a gentle speaking rate and a small pitch offset. No vocoder, no deepened or "monster" voices, no echo effects. Old characters are shown by a slow, gentle pace, not by a heavy voice.
+- **Calm background music.** Soft piano, harp, flute, strings and music box, low under the voices. No brass, drums or marching music. One cue per scene rather than constant changes.
+- **Scripture is spoken from the Hindi Bible (O.V.)** with the reference on screen.
+- **Closing blessing (Numbers 6:24–26)** is spoken softly by Nani over the same night music every episode, a ritual families can keep at bedtime.
+- Every line of every film is checked by speech recognition against the script before release (`studio/qa_speech.py`).
 
-## 6. Episode structure (15–20 minutes)
+## 6. Episode structure (about 15 minutes)
 
 | | beat | about |
 |---|---|---|
-| 1 | Theme song | 0:40 |
+| 1 | Opening: the friends say hello, the title | 0:40 |
 | 2 | The garden today: a child's problem | 1:30–2:00 |
 | 3 | "तो सुनो बच्चों…": the storybook transformation | 0:15 |
-| 4 | The Bible story in three acts, with 3–4 songs | 10–12:00 |
-| 5 | Back to the garden: the child lives the lesson (often a reprise) | 1:30–2:00 |
+| 4 | The Bible story in three acts | 9–11:00 |
+| 5 | Back to the garden: the child lives the lesson | 1:30–2:00 |
 | 6 | Memory verse: spoken, then repeated by the children, on screen with its reference | 0:30 |
-| 7 | Blessing lullaby and end card | 1:00 |
+| 7 | Spoken blessing and end card | 1:00 |
 
 ## 7. Brand
 
@@ -108,27 +108,27 @@ A thumbnail must work at **168×94 px** on a phone. Squint at it: you should sti
 ## 9. Release plan
 
 - **Long form:** one full story film every two weeks.
-- **Song cuts:** each story song released as its own 2–4 minute video, with lyrics on screen.
-- **Shorts:** 3–5 vertical moments per film, such as a chorus hook or a funny gag.
-- **Compilations:** "सारे गाने" jukeboxes, plus a bedtime-blessing loop.
+- **Scene cuts:** a favourite scene (for example the five stones) released as its own 2–3 minute video.
+- **Shorts:** 3–5 vertical moments per film, such as a memory verse or a funny gag.
+- **Compilations:** stories back to back, plus a bedtime-blessing loop.
 - **Made for Kids = Yes** on every upload. Captions in Hindi, plus an English subtitle track.
-- **Playlists:** stories in Bible order, songs, bedtime.
+- **Playlists:** stories in Bible order, memory verses, bedtime.
 
 ## 10. A thousand-year legacy
 
-The children's works that have lasted for centuries are the Psalms, the parables, the Panchatantra and the oldest lullabies. What they share: **truth that does not age, melody and rhyme that live without paper or screen, simple shapes that any teller can retell, and communities that pass them on freely.** We build for that.
+The children's works that have lasted for centuries are the Psalms, the parables, the Panchatantra and the oldest lullabies. What they share: **truth that does not age, words that live without paper or screen, simple shapes that any teller can retell, and communities that pass them on freely.** We build for that.
 
-1. **Content that does not age.** Scripture, universal childhood feelings and simple, well-made melodies. No memes, slang, gadgets or trends.
-2. **Songs that live without screens.** Every song should be singable by a mother without any instrument. Melodies are kept as sheet music and MusicXML, and there will be a printed songbook.
-3. **Keep the source, not just the output.** Scripts, lyrics, melodies, character models and the production engine are stored as plain, open formats (text, JSON, PNG, FLAC, MusicXML). Any future studio can regenerate every film at higher resolution, in new languages, or with human singers. A video file is a copy; the source is the work.
+1. **Content that does not age.** Scripture, universal childhood feelings and simple, well-told stories. No memes, slang, gadgets or trends.
+2. **Words that live without screens.** Every memory verse and every story should be retellable by a mother at bedtime, with no screen. Scripts are kept as plain text, and there will be a printed storybook.
+3. **Keep the source, not just the output.** Scripts, character models and the production engine are stored as plain, open formats (text, JSON, PNG, FLAC, MusicXML). Any future studio can regenerate every film at higher resolution, in new languages, or with human voice actors and singers. A video file is a copy; the source is the work.
 4. **Every language of India.** All voices are generated from text, so each story can be produced in Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi, Kannada, Malayalam, Odia, Assamese, Urdu, Nepali and English, then far beyond.
-5. **Free to sing and teach.** Hymns lasted because churches could sing them freely. License the songs for free worship, school and family use, and the videos under CC BY-NC-ND 4.0, so they spread without being distorted.
+5. **Free to tell and teach.** Hymns lasted because churches could use them freely. License the stories for free worship, school and family use, and the videos under CC BY-NC-ND 4.0, so they spread without being distorted.
 6. **Stewardship beyond any one person.** A trust holds the work under a written statement of faith. An editorial board (a theologian, a children's educator, a Hindi editor and a musician) reviews every script, and there is a written succession plan.
 7. **Redundant archives.** Keep the git repository (source and text), the Internet Archive (masters), offline cold copies (M-DISC or LTO) and a printed master book of scripts and scores in a church or library archive. Check the archives against checksums every year.
 8. **Roadmap.**
    - Year 1: 12 Old Testament stories.
-   - Years 2–3: 24 more stories, plus a Psalms songbook.
+   - Years 2–3: 24 more stories, plus a picture storybook.
    - Years 3–4: the life of Jesus and the parables, told in storybook style, and the Acts of the Apostles.
    - Year 5: a complete **52-story cycle**, one Sunday-school year, with lesson kits and colouring pages.
    - Within a decade: 10 languages, picture books, and a stage show for Christmas and Easter.
-   - Beyond: the cast and songs become heritage, re-mastered from the source as technology changes, while the stories stay the same.
+   - Beyond: the cast and stories become heritage, re-mastered from the source as technology changes, while the stories stay the same.

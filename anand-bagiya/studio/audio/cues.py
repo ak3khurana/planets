@@ -1,7 +1,7 @@
-"""Underscore cues and stings: short orchestral beds under dialogue, rendered through FluidSynth.
+"""Underscore: calm, gentle beds under the dialogue, rendered through FluidSynth.
 
-Each style is a chord loop + orchestration; motifs quote the episode's songs so the score feels
-composed rather than generic (the theme's 'आनंद बगिया' hook, Psalm 23's opening, the anthem)."""
+Each style is a slow chord loop with soft instruments and an occasional short melody.  The music
+sits quietly under the voices; it never competes with them."""
 import hashlib
 import os
 
@@ -14,37 +14,28 @@ CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cache", 
 
 M = A.midi_of
 STYLES = {
+    # A calm palette only: soft piano, harp, flute, strings, music box.  No brass, drums, tuba or bassoon.
     # name: bpm, meter, chords, {ch: (program, vol, pan)}, motif (notes in beats from bar 0), pattern
-    "garden":   dict(bpm=92, meter=4, chords=["D", "Bm", "G", "A"], inst={0: (A.FLUTE, 78, 70), 1: (A.NYLON, 88, 50), 2: (A.FBASS, 80, 64), 3: (A.STRINGS, 52, 64)},
-                     motif=[("A4", 0.5), ("D5", 1), ("C#5", 0.5), ("B4", 0.5), ("A4", 1.5)], pat="arp"),
-    "pastoral": dict(bpm=80, meter=3, chords=["G", "C", "G", "D"], inst={0: (A.FLUTE, 74, 70), 1: (A.HARP, 90, 50), 2: (A.CELLO, 64, 64), 3: (A.SLOWSTR, 50, 64)},
-                     motif=[("D4", 1), ("G4", 1), ("A4", 1), ("B4", 2)], pat="waltz"),
-    "wonder":   dict(bpm=66, meter=4, chords=["F", "Dm", "Bb", "C"], inst={0: (A.GLOCK, 60, 70), 1: (A.HARP, 80, 50), 2: (A.SLOWSTR, 70, 64), 3: (A.CHOIR, 58, 64)},
-                     motif=[("C5", 1), ("F5", 1), ("A5", 2)], pat="pad"),
-    "tension":  dict(bpm=72, meter=4, chords=["Dm", "Dm", "A#", "A"], inst={1: (A.TREM, 82, 64), 2: (A.CELLO, 90, 64), 3: (A.TIMP, 96, 64), 4: (A.HORN, 60, 60)},
-                     motif=None, pat="tension"),
-    "comic":    dict(bpm=112, meter=4, chords=["G", "D", "G", "D"], inst={0: (A.BASSOON, 84, 70), 1: (A.PIZZ, 96, 50), 2: (A.ABASS, 80, 64), 3: (A.CLARINET, 66, 60)},
-                     motif=[("G3", 0.5), ("B3", 0.5), ("D4", 0.5), ("B3", 0.5), ("G3", 1)], pat="pizz"),
-    "march":    dict(bpm=100, meter=4, chords=["Dm", "Dm", "A", "Dm"], inst={0: (A.TUBA, 96, 64), 1: (A.BRASS, 80, 60), 2: (A.TUBA, 90, 64), 3: (A.TIMP, 90, 64)},
-                     motif=[("D3", 1), ("D3", 1), ("D3", 1), ("F3", 1)], pat="march"),
-    "camp":     dict(bpm=104, meter=4, chords=["C", "G", "C", "G"], inst={0: (A.FLUTE, 70, 70), 1: (A.PIZZ, 84, 50), 2: (A.FBASS, 76, 64), 3: (A.STRINGS, 50, 64)},
-                     motif=[("G4", 0.5), ("C5", 0.5), ("E5", 1), ("D5", 0.5), ("C5", 0.5)], pat="pizz"),
-    "tender":   dict(bpm=72, meter=4, chords=["F", "C", "Dm", "Bb"], inst={0: (A.PIANO, 74, 60), 1: (A.PIANO, 64, 50), 2: (A.CELLO, 66, 64), 3: (A.SLOWSTR, 52, 64)},
+    "calm":     dict(bpm=66, meter=4, chords=["F", "C", "Dm", "Bb"], inst={0: (A.FLUTE, 50, 70), 1: (A.PIANO, 72, 58), 2: (A.CELLO, 48, 64), 3: (A.SLOWSTR, 46, 64)},
                      motif=[("A4", 1), ("G4", 1), ("F4", 2)], pat="piano"),
-    "night":    dict(bpm=64, meter=3, chords=["F", "Bb", "F", "C"], inst={0: (A.MUSICBOX, 64, 70), 1: (A.HARP, 70, 50), 2: (A.SLOWSTR, 54, 64), 3: (A.CHOIR, 40, 64)},
+    "pastoral": dict(bpm=72, meter=3, chords=["G", "C", "G", "D"], inst={0: (A.FLUTE, 54, 70), 1: (A.HARP, 78, 50), 2: (A.CELLO, 46, 64), 3: (A.SLOWSTR, 42, 64)},
+                     motif=[("D5", 1), ("B4", 1), ("G4", 1), ("A4", 3)], pat="waltz"),
+    "playful":  dict(bpm=88, meter=4, chords=["C", "F", "G", "C"], inst={0: (A.GLOCK, 46, 70), 1: (A.PIZZ, 66, 50), 2: (A.PIZZ, 58, 64)},
+                     motif=[("G5", 0.5), ("E5", 0.5), ("C5", 1)], pat="pizz"),
+    "night":    dict(bpm=60, meter=3, chords=["F", "Bb", "F", "C"], inst={0: (A.MUSICBOX, 50, 70), 1: (A.HARP, 62, 50), 2: (A.SLOWSTR, 46, 64), 3: (A.CHOIR, 28, 64)},
                      motif=[("C5", 1), ("F5", 1), ("G5", 1), ("A5", 3)], pat="waltz"),
-    "triumph":  dict(bpm=116, meter=4, chords=["C", "F", "G", "C"], inst={0: (A.TRUMPET, 92, 64), 1: (A.BRASS, 90, 60), 2: (A.FBASS, 90, 64), 3: (A.STRINGS, 80, 64), 4: (A.TIMP, 90, 64)},
-                     motif=[("G4", 0.5), ("A4", 0.5), ("G4", 2), ("C5", 1)], pat="anthem"),
-    "sad":      dict(bpm=68, meter=4, chords=["Am", "F", "C", "G"], inst={0: (A.PANFLUTE, 80, 64), 2: (A.CELLO, 60, 64), 3: (A.SLOWSTR, 56, 64)},
-                     motif=[("E5", 1.5), ("D5", 0.5), ("C5", 1), ("A4", 1)], pat="pad"),
-    "sacred":   dict(bpm=60, meter=4, chords=["F", "Bb", "F", "C"], inst={1: (A.HARP, 70, 50), 2: (A.SLOWSTR, 76, 64), 3: (A.CHOIR, 70, 64)},
+    "sacred":   dict(bpm=56, meter=4, chords=["F", "Bb", "F", "C"], inst={1: (A.HARP, 58, 50), 2: (A.SLOWSTR, 62, 64), 3: (A.CHOIR, 44, 64)},
                      motif=None, pat="pad"),
+    "suspense": dict(bpm=56, meter=4, chords=["Dm", "Dm", "Bb", "A"], inst={2: (A.CELLO, 58, 64), 3: (A.SLOWSTR, 50, 64)},
+                     motif=None, pat="pad"),
+    "hope":     dict(bpm=72, meter=4, chords=["C", "G", "Am", "F"], inst={0: (A.FLUTE, 52, 70), 1: (A.PIANO, 66, 58), 2: (A.CELLO, 50, 64), 3: (A.SLOWSTR, 50, 64)},
+                     motif=[("E5", 1), ("D5", 1), ("C5", 2)], pat="piano"),
 }
 
 
 def cue(style, seconds, seed=0):
     """Render an underscore bed of the given length (stereo float32)."""
-    key = hashlib.md5(f"{style}|{seconds:.2f}|{seed}|2".encode()).hexdigest()
+    key = hashlib.md5(f"{style}|{seconds:.2f}|{seed}|3".encode()).hexdigest()
     path = os.path.join(CACHE, key + ".npy")
     if os.path.exists(path):
         return np.load(path)

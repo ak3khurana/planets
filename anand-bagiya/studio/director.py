@@ -246,7 +246,7 @@ class Film:
             return
         y = ACT.act(spk, text, emotion)
         d = len(y) / SR
-        self.audio.append(dict(kind="dialogue", t=self.t, data=y, gain=gain, room=self.room))
+        self.audio.append(dict(kind="dialogue", t=self.t, data=y, gain=gain, room=self.room, text=text, who=spk, actor=whos[0], actors=list(whos), dur=d))
         vis = visemes_from_audio(y)
         on_screen = [a["id"] for a in self.cur["actors"]] if self.cur and not self.cur.get("card") else []
         for w in whos:
@@ -273,7 +273,7 @@ class Film:
             return
         y = ACT.act("nani", text, emotion)
         d = len(y) / SR
-        self.audio.append(dict(kind="dialogue", t=self.t, data=y, gain=1.0, room="vo"))
+        self.audio.append(dict(kind="dialogue", t=self.t, data=y, gain=1.0, room="vo", text=text, who="narrator", actor="narrator", dur=d))
         if caption:
             self.captions.append(dict(kind="verse", t0=round(self.t, 3), t1=round(self.t + d + 1.2, 3), text=caption[0], ref=caption[1] if len(caption) > 1 else None, top=False))
         self.t += d + pause
@@ -445,10 +445,25 @@ class Film:
                   looks=self.looks, actions=self.actions, captions=self.captions, fx=self.fx, markers=self.markers, songs=self.songs)
         with open(os.path.join(out_dir, "timeline.json"), "w") as f:
             json.dump(tl, f, ensure_ascii=False)
+        write_srt(self.audio, os.path.join(out_dir, "captions_hi.srt"))
         if mix:
             import mixer
             mixer.mix(self, os.path.join(out_dir, "mix.wav"), dur)
         return dur
+
+
+def write_srt(audio, path):
+    """Hindi captions for YouTube, one cue per spoken line, straight from the dialogue timeline."""
+    def ts(t):
+        ms = int(round(t * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    lines = sorted((a for a in audio if a.get("kind") == "dialogue" and a.get("text")), key=lambda a: a["t"])
+    with open(path, "w", encoding="utf-8") as f:
+        for i, a in enumerate(lines, 1):
+            t1 = a["t"] + a["dur"] + 0.25
+            if i < len(lines):
+                t1 = min(t1, lines[i]["t"] - 0.02)
+            f.write(f"{i}\n{ts(a['t'])} --> {ts(t1)}\n{a['text']}\n\n")
 
 
 TWEAKS = {

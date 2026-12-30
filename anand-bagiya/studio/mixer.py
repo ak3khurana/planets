@@ -195,14 +195,16 @@ def ambience(name, d):
     return x.astype(np.float32)
 
 
+# Rooms are kept light: a touch of air outdoors, a little more indoors.  No echo effects, no bass boost:
+# voices should sound simple, close and calm.
 ROOMS = {
-    "outdoor": Pedalboard([HighpassFilter(80), Reverb(room_size=0.25, damping=0.7, wet_level=0.04, dry_level=1.0, width=0.6)]),
-    "interior": Pedalboard([HighpassFilter(80), Reverb(room_size=0.4, damping=0.5, wet_level=0.12, dry_level=0.95, width=0.8)]),
-    "valley": Pedalboard([HighpassFilter(70), Reverb(room_size=0.8, damping=0.4, wet_level=0.12, dry_level=0.95, width=1.0)]),
-    "vo": Pedalboard([HighpassFilter(70), LowShelfFilter(180, 1.5), Reverb(room_size=0.2, damping=0.8, wet_level=0.03, dry_level=1.0, width=0.5)]),
+    "outdoor": Pedalboard([HighpassFilter(80), Reverb(room_size=0.2, damping=0.8, wet_level=0.03, dry_level=1.0, width=0.6)]),
+    "interior": Pedalboard([HighpassFilter(80), Reverb(room_size=0.3, damping=0.7, wet_level=0.06, dry_level=1.0, width=0.7)]),
+    "vo": Pedalboard([HighpassFilter(70), Reverb(room_size=0.15, damping=0.85, wet_level=0.02, dry_level=1.0, width=0.5)]),
 }
-VOICE_CHAIN = Pedalboard([PeakFilter(250, -2.0, 1.0), PeakFilter(3000, 2.5, 1.0), HighShelfFilter(9000, 1.5),
-                          Compressor(threshold_db=-20, ratio=3, attack_ms=5, release_ms=80)])
+ROOMS["valley"] = ROOMS["outdoor"]
+VOICE_CHAIN = Pedalboard([PeakFilter(250, -1.5, 1.0), PeakFilter(3000, 1.5, 1.0),
+                          Compressor(threshold_db=-20, ratio=2.5, attack_ms=8, release_ms=100)])
 
 
 def read_wav(path):
@@ -265,7 +267,7 @@ def mix(film, out_wav, dur):
     k = np.exp(-1 / (0.35 * SR / 64))
     for i in range(64, n, 64):
         rel[i:i + 64] = np.maximum(sm[i:i + 64], rel[i - 1] * k)
-    duck = (1 - 0.62 * rel)[:, None]
+    duck = (1 - 0.55 * rel)[:, None]   # music already sits low; dip it a little more under speech
     mixd = dial + songs * 1.5 + music * duck + fx + amb * duck * 0.8
     master = Pedalboard([Compressor(threshold_db=-16, ratio=2.2, attack_ms=15, release_ms=180), Limiter(threshold_db=-1.5, release_ms=100)])
     mixd = master(mixd.T.copy().astype(np.float32), SR).T
