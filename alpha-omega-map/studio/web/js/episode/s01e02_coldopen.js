@@ -220,28 +220,36 @@ export async function build(S, { stage, set }) {
   // ---------------------------------------------------------------- 9. Grace's colour test for Truth (24.4 - 28.6)
   // a low two-shot in profile, a little toward Grace; the cards cheat round to face both Truth and us
   const t9 = t8 + 3.0;
-  S.cam({ pos: [0.2, 0.62, ROW_Z + 1.95], look: [0.06, 0.55, ROW_Z + 0.78], fov: 32, to: { pos: [0.19, 0.61, ROW_Z + 1.85] } }, { t: t9 });
+  S.cam({ pos: [0.32, 0.42, ROW_Z + 2.25], look: [0.06, 0.7, ROW_Z + 0.78], fov: 36, to: { pos: [0.31, 0.42, ROW_Z + 2.15] } }, { t: t9 });
+  // Grace cheats toward the lens for her own shot (the turn happens on the cut), so the speaker's face reads, not her ear
+  S.turn('grace', [0.5, ROW_Z + 1.7], { t: t9 - 0.05, dur: 0.02 });
   S.look('grace', 'truth', { t: t9 - 0.3 }).look('truth', 'grace', { t: t9 - 0.3 });
   S.face('grace', 'joy', { t: t9 - 0.3 });
   const blue = card('#2a6fd6'), yellow = card('#f2c230');
   set.root.add(blue, yellow);
   S.prop('blue', blue).prop('yellow', yellow);
   const tableTop = 0.56 + 0.004, gt = SPOTS.graceTable;
-  S.put('blue', [gt.x - 0.16, tableTop, gt.z + 0.12], [-90, 0, 0], { t: 0 });
-  S.put('yellow', [gt.x + 0.0, tableTop, gt.z + 0.14], [-90, 0, 0], { t: 0 });
+  // the scene's blue and yellow take the place of the set's, so there is only ever one of each
+  set.cards[0].visible = set.cards[1].visible = false;
+  const homeB = [gt.x - 0.2, tableTop, gt.z + 0.1], homeY = [gt.x - 0.07, tableTop, gt.z + 0.1];
+  S.put('blue', homeB, [-90, 0, -8.6], { t: 0 });
+  S.put('yellow', homeY, [-90, 0, -2.9], { t: 0 });
   const l4 = S.at(t9 + 0.3).line(5, { look: false, energy: 1.2 });
   const tY = l4.t0 + word(5, wi(5, /^yellow/i)) - 0.2;
   const tGood = l4.t0 + word(5, wi(5, /^Good/i));
-  const showAt = [0.06, 0.6, TR[1] - 0.02], cardRot = [0, 35, 0];
+  const showAt = [0.07, 0.5, GR[1] + 0.2], cardRot = [0, 30, 0];
   S.put('blue', showAt, cardRot, { t: l4.t0 - 0.25, dur: 0.3 });
   S.pose('grace', { armR: W('world', [showAt[0] - 0.02, showAt[1] - 0.09, showAt[2] + 0.01], [0.5, -1, -0.2], [0, -90, 0]) }, { t: l4.t0 - 0.25, blend: 0.3 });
   S.gest('truth', 'headTilt', { t: l4.t0 + 0.25, dur: 1.0 });
-  S.put('blue', [gt.x - 0.16, tableTop, gt.z + 0.12], [-90, 0, 0], { t: tY - 0.05, dur: 0.3 });
+  S.put('blue', homeB, [-90, 0, -8.6], { t: tY - 0.05, dur: 0.3 });
   S.put('yellow', showAt, cardRot, { t: tY - 0.05, dur: 0.3 });
   S.pose('grace', { armL: W('world', [showAt[0] - 0.02, showAt[1] - 0.09, showAt[2] - 0.01], [0.5, -1, -0.2], [0, -90, 0]) }, { t: tY - 0.05, blend: 0.3 });
   S.gest('truth', 'headTilt', { t: tY + 0.3, dur: 1.0, amt: -1 });
-  S.put('yellow', [gt.x + 0.0, tableTop, gt.z + 0.14], [-90, 0, 0], { t: tGood - 0.15, dur: 0.3 });
-  S.pose('grace', 'cheer', { t: tGood - 0.1, blend: 0.3 });
+  S.put('yellow', homeY, [-90, 0, -2.9], { t: tGood - 0.15, dur: 0.3 });
+  // "Good!": hands come down to a clap and a hop (arms up would cover her face from this side)
+  S.pose('grace', 'relaxed', { t: tGood - 0.15, blend: 0.25 });
+  S.gest('grace', 'clap', { t: tGood, dur: 0.9 });
+  S.gest('grace', 'hop', { t: tGood + 0.1, dur: 0.6 });
   S.gest('truth', 'wag', { t: tGood, dur: 1.6 });
   S.sfx('dog_bark2', { t: l4.t1 + 0.05, gain: 0.45 });
 
@@ -263,9 +271,14 @@ export async function build(S, { stage, set }) {
   // ---------------------------------------------------------------- 11. PLINK. PLINK. PLINK. (34.6 - 37.3)
   // up near the ceiling, looking at the stain: three drops swell in a line and let go, one after another, toward Grace's table
   const t11 = l5.t1 + 0.35;
-  S.cam({ pos: [0.05, 3.3, ROW_Z + 1.05], look: [0.05, GYM.h, ROW_Z + 0.05], fov: 42, to: { pos: [0.05, 3.45, ROW_Z + 0.95], fov: 40 } }, { t: t11 });
+  S.cam({ pos: [0.1, 5.0, ROW_Z + 1.05], look: [0.05, GYM.h, ROW_Z + 0.1], fov: 40, to: { pos: [0.1, 5.15, ROW_Z + 0.95], fov: 37 } }, { t: t11 });
   const kidTop = 0.56 + 0.005;
-  const xs = [-0.3, 0.05, 0.4];
+  const xs = [-0.13, 0.04, 0.2];
+  // the first one lets go: cut down to the table and wait for them, over the cards, Grace and Truth at the edge of frame
+  const tFall = t11 + 0.75 + 0.7 + 0.12;
+  S.cam({ pos: [0.72, 1.3, ROW_Z + 0.74], look: [-0.05, 0.6, ROW_Z + 0.16], fov: 46, to: { pos: [0.68, 1.24, ROW_Z + 0.7], fov: 43 } }, { t: tFall });
+  S.face('grace', 'surprised', { t: tFall + 0.6, blend: 0.15 }).look('grace', [0.0, 0.56, ROW_Z + 0.15], { t: tFall + 0.5 });
+  S.look('truth', [0.05, 0.6, ROW_Z + 0.15], { t: tFall + 0.7 });
   xs.forEach((x, i) => {
     const t0 = t11 + 0.75 + i * 0.42;
     set.drip(t0, { x, z: ROW_Z + 0.12, y: kidTop, size: 2.2 });
@@ -283,7 +296,7 @@ export async function build(S, { stage, set }) {
     if (slow) drop.update(stage, dropAt(t), t); else drop.mesh.visible = false;
     // the lamp, dimmed in its own close-up so the drop and bead read against the glass instead of vanishing into the glow
     const lampCU = t >= SLOW && t < t3;
-    set.lamp.userData.set({ glow: lampCU ? 0.42 : 0.8, rainbow: 0, sweep: 0, spark: -1, smoke: -1, flicker: 0, t });
+    set.lamp.userData.set({ glow: lampCU ? 0.2 : 0.8, rainbow: 0, sweep: 0, spark: -1, smoke: -1, flicker: 0, t });
     // the bead on the glass, sliding in fits and starts
     if (t >= tB0 && t < tB1 + 2) {
       const u = clamp((t - tB0) / (tB1 - tB0), 0, 1);

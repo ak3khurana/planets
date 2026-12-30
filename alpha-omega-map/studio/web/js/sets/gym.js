@@ -676,7 +676,8 @@ export async function buildGym(stage, { crowd = true } = {}) {
     // the steel frame underneath: posts at every bay and an X brace between them
     for (let x = BL.x0 + 0.3; x < BL.x1; x += 1.6) {
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, dy, 0.05), steel); post.position.set(x, dy / 2, zf - 0.05); bleach.add(post);
-      if (i > 0 && x + 1.6 < BL.x1) {
+      // (one bay is left open: SPOTS.under, where the kids gather with the Map)
+      if (i > 0 && x + 1.6 < BL.x1 && Math.abs(x + 0.8 - SPOTS.under.x) > 0.5) {
         const len = Math.hypot(1.6, dy - 0.1);
         for (const s of [-1, 1]) {
           const br = new THREE.Mesh(new THREE.BoxGeometry(len, 0.03, 0.02), steel);
@@ -737,9 +738,11 @@ export async function buildGym(stage, { crowd = true } = {}) {
   const kidT = foldingTable(0.82, 0.55, KID_TABLE_H, '#FFF3C4', null); kidT.position.copy(SPOTS.graceTable); fair.add(kidT);
   const gp = trifold('colors', { W: 0.6, H: 0.6, wing: 0.3, angle: 0.5 }); gp.position.set(SPOTS.graceTable.x, KID_TABLE_H, SPOTS.graceTable.z - 0.18); fair.add(shadowAll(gp));
   posters.grace = gp;
-  for (const [i, col] of ['#2a6fd6', '#f2c230', '#c0392b', '#27ae60'].entries()) {
+  // blue, yellow, red, green: a scene that hands one to Grace hides the set's copy (set.cards[i].visible = false)
+  const cards = ['#2a6fd6', '#f2c230', '#c0392b', '#27ae60'].map((col, i) => {
     const card = rbox(0.12, 0.004, 0.16, 0.002, std(col, 0.7)); card.position.set(SPOTS.graceTable.x - 0.2 + i * 0.13, KID_TABLE_H + 0.003, SPOTS.graceTable.z + 0.1); card.rotation.y = (i - 1.5) * 0.1; fair.add(card);
-  }
+    return card;
+  });
   const clouds = cottonClouds(posters.blessing);
   // Eternity's box of parts under his table
   const box = rbox(0.45, 0.3, 0.35, 0.01, std('#b98a56', 0.9)); box.position.set(SPOTS.eternityTable.x + 0.4, 0.15, ROW_Z + 0.05); fair.add(box);
@@ -778,7 +781,7 @@ export async function buildGym(stage, { crowd = true } = {}) {
   const people = crowd ? await loadCrowd(root) : [];
 
   const set = {
-    root, lamp, pan, drips, posters, clouds, stain, bleachers: bleach, crowd: people.map(p => p.c),
+    root, lamp, pan, drips, posters, cards, clouds, stain, bleachers: bleach, crowd: people.map(p => p.c),
     obstacles: [
       // tables (the Section C row, the far row) and the bleachers
       [-7.8, 0, ROW_Z - 0.45, 6.2, TABLE_H + 0.95, ROW_Z + 0.4], [-6.6, 0, 2.2, 6.6, TABLE_H + 0.95, 3.0],

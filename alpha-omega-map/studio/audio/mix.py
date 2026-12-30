@@ -243,6 +243,40 @@ def synth(name, dur=None):
         if name == "pat_paper":     # a dull pat into wet card
             x += lp(noise(n), 1200) * env(n, 0.0005, 0.012) * 1.2
         return x
+    if name == "keys_jingle":   # a big ring of keys bouncing on a belt, one jangle a step
+        n = int((dur or 2.0) * SR); x = np.zeros(n); k = 0.0
+        while k < (dur or 2.0) - 0.1:
+            i = int(k * SR)
+            for _ in range(int(rng.integers(2, 5))):
+                f = rng.uniform(2800, 7200); j = i + int(rng.uniform(0, 0.03) * SR); m = min(n - j, int(0.25 * SR))
+                if m <= 0: continue
+                tt = np.arange(m) / SR
+                x[j:j + m] += np.sin(2 * np.pi * f * tt) * np.exp(-tt / rng.uniform(0.03, 0.09)) * rng.uniform(0.3, 1)
+            k += rng.uniform(0.17, 0.26)
+        return bp(x, 1800, 9000) * 0.4
+    if name == "wheel_squeak":   # mop-bucket casters: a low rumble and a rhythmic squeak
+        n = int((dur or 3.0) * SR); t = np.arange(n) / SR
+        rum = lp(noise(n), 180) * 0.5
+        sq = np.sin(2 * np.pi * (1900 + 250 * np.sin(2 * np.pi * 0.7 * t)) * t) * np.clip(np.sin(2 * np.pi * 2.6 * t), 0, 1) ** 6 * 0.25
+        return (rum + sq) * np.minimum(1, t / 0.1) * np.minimum(1, (t[-1] - t) / 0.2 + 1e-3)
+    if name == "walkie_chirp":   # press-to-talk: a short double beep, then the squelch
+        n = int(0.45 * SR); t = np.arange(n) / SR
+        beep = np.sin(2 * np.pi * 1450 * t) * ((t < 0.06) | ((t > 0.09) & (t < 0.14)))
+        sq = bp(noise(n), 900, 3800) * np.exp(-np.maximum(0, t - 0.16) / 0.06) * (t > 0.16) * 0.6
+        return beep * 0.5 + sq
+    if name == "walkie_reply":   # a garbled radio voice answering: chopped, band-limited, no words
+        n = int((dur or 1.6) * SR); t = np.arange(n) / SR
+        syl = np.clip(np.sin(2 * np.pi * 4.3 * t + 2 * np.sin(2 * np.pi * 1.1 * t)), 0, 1) ** 2
+        v = bp(noise(n), 500, 2600) * 0.5 + np.sin(2 * np.pi * (180 + 40 * np.sin(2 * np.pi * 3 * t)) * t) * 0.4
+        x = np.tanh(v * syl * 2.5) * 0.5
+        x[: int(0.05 * SR)] += bp(noise(int(0.05 * SR)), 900, 3800) * 0.5
+        return bp(x, 400, 3200)
+    if name == "map_hum":   # the Map waking: a low golden drone with a slow shimmer on top
+        n = int((dur or 5.0) * SR); t = np.arange(n) / SR
+        x = sum(np.sin(2 * np.pi * f * t + ph) * a for f, ph, a in ((73.4, 0, 0.5), (110.0, 1, 0.35), (146.8, 2, 0.25), (220.0, 0.5, 0.12)))
+        x = x * (0.8 + 0.2 * np.sin(2 * np.pi * 0.5 * t))
+        sh = bp(noise(n), 3000, 8000) * 0.05 * (0.5 + 0.5 * np.sin(2 * np.pi * 3.1 * t))
+        return (x + sh) * np.minimum(1, t / 1.2) * np.minimum(1, (t[-1] - t) / 0.8 + 1e-3)
     if name == "pa_chime":   # the school PA's two-tone "ding-dong", a little boxy
         n = int(2.6 * SR); t = np.arange(n) / SR; x = np.zeros(n)
         for k, f in enumerate((784.0, 622.3)):
