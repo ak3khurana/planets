@@ -50,6 +50,10 @@ CAST = {
     "JOEY":     dict(voice="en-AU-NatashaNeural", rate=10, pitch=6, shift=1.05),
     "SOAR":     dict(voice="en-US-GuyNeural", rate=-4, pitch=-4),
     "DUSTY":    dict(voice="en-IE-ConnorNeural", rate=-8, pitch=-4),
+    # S01E02
+    "MR. BAXTER": dict(voice="en-US-EricNeural", rate=-6, pitch=-4, shift=0.97),
+    "MS. OSEI":   dict(voice="en-NG-EzinneNeural", rate=-2, pitch=0),
+    "LITTLE KID": dict(voice="en-US-AnaNeural", rate=8, pitch=12, shift=1.08),
 }
 GROUPS = {"ALL": ["ETERNITY", "BLESSING", "GRACE", "DAD", "MOM"], "KIDS": ["ETERNITY", "BLESSING", "GRACE"],
           "ALL THREE": ["ETERNITY", "BLESSING", "GRACE"], "DAD AND MOM": ["DAD", "MOM"]}
