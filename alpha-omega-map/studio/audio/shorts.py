@@ -200,20 +200,41 @@ class Short:
                           rnd.uniform(0, 6.28), rnd.uniform(3, 9), rnd.choice([LGOLD, RED, SKY, GREEN, PARCH, (214, 88, 154)]),
                           rnd.uniform(14, 26)) for _ in range(140)]
 
-    # captions: chunks of up to 4 words / 20 characters, split at the end of a sentence or clause
+    # captions: whole sentences where they fit (28 characters, two rows); a longer sentence is split into
+    # balanced pieces, preferably after a comma, and a short sentence joins the next one when both fit
     def build_cues(self):
+        txt = lambda ch: ' '.join(t[0] for t in ch)
         cues = []
         for v in self.voices:
-            cur = []
-            for k, tk in enumerate(v['toks']):
-                trial = ' '.join(t[0] for t in cur + [tk])
-                if cur and (len(trial) > 20 or len(cur) >= 4):
-                    cues.append({'who': v['who'], 'toks': cur}); cur = []
+            sents, cur = [], []
+            for tk in v['toks']:
                 cur.append(tk)
-                if re.search(r'[.?!,;:]["\u201d]?$', tk[0]) and k < len(v['toks']) - 1 and len(cur) >= 2:
-                    cues.append({'who': v['who'], 'toks': cur}); cur = []
+                if re.search(r'[.?!]["\u201d]?$', tk[0]):
+                    sents.append(cur); cur = []
             if cur:
-                cues.append({'who': v['who'], 'toks': cur})
+                sents.append(cur)
+            pieces, whole = [], []
+            for sn in sents:
+                n = 1 if len(txt(sn)) <= 28 else math.ceil(len(txt(sn)) / 22)
+                if n <= 1:
+                    pieces.append(sn); whole.append(True); continue
+                rest = sn
+                for k in range(n, 1, -1):   # cut off one piece at a time, near len/k, a comma counting as closer
+                    target = len(txt(rest)) / k
+                    best, bi = 1e9, 1
+                    for i in range(1, len(rest)):
+                        cost = abs(len(txt(rest[:i])) - target) - (6 if re.search(r'[,;:\u2014]$', rest[i - 1][0]) else 0)
+                        if cost < best:
+                            best, bi = cost, i
+                    pieces.append(rest[:bi]); whole.append(False); rest = rest[bi:]
+                pieces.append(rest); whole.append(False)
+            merged, mw = [], []
+            for pc, wh in zip(pieces, whole):   # two short whole sentences share a caption
+                if merged and wh and mw[-1] and len(txt(merged[-1])) + len(txt(pc)) + 1 <= 22 and (len(merged[-1]) <= 2 or len(pc) <= 2):
+                    merged[-1] = merged[-1] + pc
+                else:
+                    merged.append(pc); mw.append(wh)
+            cues += [{'who': v['who'], 'toks': pc} for pc in merged]
         # a chunk said while a card shows the same words is left to the card
         mid = lambda c: (c['toks'][0][1] + c['toks'][-1][2]) / 2
         cues = [c for c in cues if not any(a - 0.1 <= mid(c) <= b + 0.1 for a, b in self.quiet)]
