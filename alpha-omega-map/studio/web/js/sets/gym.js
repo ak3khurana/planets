@@ -569,9 +569,9 @@ export async function buildGym(stage, { crowd = true } = {}) {
   for (let i = 0; i <= WIN.n; i++) bar(0.08, WIN.y1 - WIN.y0, WIN.x0 + i * pw, (WIN.y0 + WIN.y1) / 2);
   for (let i = 0; i < WIN.n; i++) bar(pw, 0.04, WIN.x0 + (i + 0.5) * pw, (WIN.y0 + WIN.y1) / 2);
   root.add(winFrame);
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(60, 18), new THREE.MeshBasicMaterial({
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), new THREE.MeshBasicMaterial({
     map: canvasTex(64, 256, (c, w, hh) => { const gr = c.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, '#8d97a6'); gr.addColorStop(0.6, '#b8c0cb'); gr.addColorStop(1, '#a3aab3'); c.fillStyle = gr; c.fillRect(0, 0, w, hh); }) }));
-  sky.position.set(0, 6, z0 - 14); root.add(sky);
+  sky.position.set(0, 15, z0 - 14); root.add(sky);   // tall enough for a steep look up through the windows
   const trees = new THREE.Mesh(new THREE.PlaneGeometry(60, 3), new THREE.MeshBasicMaterial({ transparent: true,
     map: canvasTex(1024, 64, (c, w, hh) => { const r = rng(4); c.fillStyle = '#6e7a72'; for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(r() * w, hh, 10 + r() * 26, 0, 7); c.fill(); } }) }));
   trees.position.set(0, 4.3, z0 - 12); root.add(trees);
@@ -778,6 +778,28 @@ export async function buildGym(stage, { crowd = true } = {}) {
   const underLight = new THREE.PointLight('#8fa6c8', 0, 4, 2); underLight.position.set(SPOTS.under.x, 0.6, SPOTS.under.z); root.add(underLight);
 
   bakeStatic(root, new Set([lamp, pan, drips.group, rainOut, glass, stain, posters.blessing, clouds.cirrus, exitGlow, underLight, shafts]));
+  // Act Three: the drizzle breaks up into big, slow, shining white clouds with blue between (through the high windows)
+  const clearSky = new THREE.Mesh(new THREE.PlaneGeometry(60, 18), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, fog: false,
+    map: canvasTex(2048, 640, (c, w, hh) => {
+      const r = rng(23);
+      const gr = c.createLinearGradient(0, 0, 0, hh); gr.addColorStop(0, '#3f86d8'); gr.addColorStop(0.55, '#7fb4ea'); gr.addColorStop(1, '#bcd8f2');
+      c.fillStyle = gr; c.fillRect(0, 0, w, hh);
+      // cumulus: soft-shaded heaps of white, grey-blue underneath
+      for (let k = 0; k < 9; k++) {
+        const cx = 120 + k * 230 + (r() - 0.5) * 90, cy = 260 + (r() - 0.5) * 160, sc = 0.7 + r() * 0.6;
+        for (let j = 0; j < 16; j++) {
+          const x = cx + (r() - 0.5) * 230 * sc, y = cy - Math.abs(r() - 0.5) * 120 * sc, rad = (40 + r() * 55) * sc;
+          const g2 = c.createRadialGradient(x, y - rad * 0.3, rad * 0.1, x, y, rad);
+          g2.addColorStop(0, 'rgba(255,255,255,1)'); g2.addColorStop(0.7, 'rgba(242,246,252,0.95)'); g2.addColorStop(1, 'rgba(200,214,232,0)');
+          c.fillStyle = g2; c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill();
+        }
+        c.fillStyle = 'rgba(170,190,215,0.35)'; c.beginPath(); c.ellipse(cx, cy + 30 * sc, 170 * sc, 26 * sc, 0, 0, 7); c.fill();
+      }
+    }) }));
+  clearSky.material.map.wrapS = THREE.RepeatWrapping;
+  clearSky.position.set(0, 6, z0 - 13.9); root.add(clearSky);
+  const clearTop = new THREE.Mesh(new THREE.PlaneGeometry(60, 24), new THREE.MeshBasicMaterial({ color: '#3f86d8', transparent: true, opacity: 0, depthWrite: false, fog: false }));
+  clearTop.position.set(0, 26.95, z0 - 13.9); root.add(clearTop);
   const people = crowd ? await loadCrowd(root) : [];
 
   const set = {
@@ -802,6 +824,13 @@ export async function buildGym(stage, { crowd = true } = {}) {
       }
     },
     drip(t0, spec) { drips.add(t0, spec); },
+    // the sky clearing (0..1): call from the scene's after(), after under(), so it applies to the frame being rendered
+    clear(cl, t) {
+      clearSky.material.opacity = cl; clearTop.material.opacity = cl; clearSky.material.map.offset.x = t * 0.003;
+      rainOut.material.opacity = 0.22 * (1 - cl); glass.material.opacity = 0.6 * (1 - 0.7 * cl);
+      windowLight.intensity += 0.9 * cl; windowLight.color.set('#c7d3e4').lerp(new THREE.Color('#fff0d6'), cl);
+      key.intensity += 0.3 * cl;
+    },
     // Under the bleachers (0..1): the room's light falls away, and only the slats (and the Map) light the dust.
     // Call it from the scene's after() so it applies to the frame being rendered.
     under(u) {
