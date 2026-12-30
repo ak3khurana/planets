@@ -10,6 +10,8 @@ export async function build(S) {
     t: 0, dur: 16, verseDur: NEXT_AT, nextDur: NEXT_DUR, window: true,
     verse: 'In the beginning God created the heaven and the earth.', ref: 'Genesis 1:1 (KJV)',
     head: 'NEXT TIME ON THE MAP', next: 'Day Two: is there WATER in the SKY?!', read: 'Read ahead with your family: Genesis 1:6-8',
+    mission: 'Tonight, switch off the lights with your family, say "Let there be light!" together, then switch them back on.',
+    clue: { n: 1, letter: 'I', total: 8 },
   });
   // the theme carries the verse, ducks under the clips' dialogue, and returns for the logo
   S.music('cue:theme', { t: 0, gain: 0.34, fadeIn: 0.05, dur: NEXT_AT + 0.4, fadeOut: 0.6 });

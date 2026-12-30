@@ -5,7 +5,7 @@
 **Format:** Animated family adventure series · 50 seasons × 50 episodes = **2,500 episodes** · ~30 minutes each (30:00 story + ~1:00 end-credit song)
 **Scope:** Every waypoint from “In the beginning” (Genesis 1:1, KJV) to “The grace of our Lord Jesus Christ be with you all. Amen.” (Revelation 22:21, KJV), in canonical order, with no gaps.
 **Audience:** Kids 5–12 first, built so teens and adults stay in the room, and written so that someone who has never believed can be moved, understand the gospel, and be invited to Jesus Christ.
-**Companion documents:** `SEASON_MAP.md` (all 50 seasons) · `SEASON_01_EPISODE_GUIDE.md` (all 50 episodes of Season 1)
+**Companion documents:** `SEASON_MAP.md` (all 50 seasons) · `SEASON_01_EPISODE_GUIDE.md` (all 50 episodes of Season 1) · `STORYLINE_UPGRADE.md` (the season engine: Drakon's plan to close the Map, the five Map Moves, Map Clues, the callback ledger and the Shorts formula; it governs where it adds to this bible)
 
 ---
 

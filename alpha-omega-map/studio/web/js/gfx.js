@@ -486,7 +486,16 @@ const DRAW = {
         g.textAlign = 'center';
       });
       g.font = '700 54px Fredoka'; g.fillStyle = C.gold; g.fillText(it.ref || 'Genesis 1:1', W / 2, 440 + lines.length * 104 + 30);
-      g.font = '500 38px Fredoka'; g.fillStyle = 'rgba(243,227,189,0.8)'; g.fillText(it.verseNote || 'Say it with your family tonight!', W / 2, 440 + lines.length * 104 + 120);
+      if (it.mission) {
+        // the Map Mission: one thing to do at home before next week (made-for-kids videos have no comments, so the
+        // call to action is something to do, not something to type)
+        const y0 = 440 + lines.length * 104 + 108;
+        g.font = '52px Luckiest'; g.lineWidth = 10; g.strokeStyle = C.night; g.strokeText('MAP MISSION', W / 2, y0); g.fillStyle = C.lgold; g.fillText('MAP MISSION', W / 2, y0);
+        g.font = '600 40px Fredoka'; g.fillStyle = C.parch;
+        wrap(g, it.mission, 1400).forEach((ln, i) => g.fillText(ln.join(' '), W / 2, y0 + 58 + i * 48));
+      } else {
+        g.font = '500 38px Fredoka'; g.fillStyle = 'rgba(243,227,189,0.8)'; g.fillText(it.verseNote || 'Say it with your family tonight!', W / 2, 440 + lines.length * 104 + 120);
+      }
     }
     // 2. next time on the Map: Day Two, the waters above and the waters below
     a = fade(T1, T2);
@@ -520,16 +529,49 @@ const DRAW = {
         g.stroke();
       }
       for (let k = 0; k < 3; k++) { const cx = px - 240 + k * 230 + Math.sin(v * 0.6 + k) * 20, cy = py - 100 + (k % 2) * 30; g.fillStyle = 'rgba(255,255,255,0.92)'; for (const [dx, dy, rr] of [[0, 0, 34], [36, -12, 40], [74, 0, 32]]) { g.beginPath(); g.arc(cx + dx, cy + dy, rr, 0, 7); g.fill(); } }
-      const sep = clamp(v / 1.2, 0, 1);
-      g.fillStyle = `rgba(255,236,170,${0.85 * sep})`; g.fillRect(px - pw / 2, py - 6 * sep, pw, 12 * sep);
+      if (it.pic === 'land') {
+        // Day Three: dry land rises out of the sea and the first green things come up on it
+        const rise = outCubic(clamp(v / 1.4, 0, 1));
+        g.fillStyle = '#8a6a3c'; g.beginPath(); g.moveTo(px - 300, py + ph / 2);
+        for (let x = -300; x <= 300; x += 10) g.lineTo(px + x, py + 60 - rise * (120 * Math.cos(x / 300 * Math.PI / 2)) + Math.sin(x * 0.05) * 6);
+        g.lineTo(px + 300, py + ph / 2); g.fill();
+        g.fillStyle = '#4fae4a'; g.beginPath(); g.moveTo(px - 300, py + ph / 2);
+        for (let x = -300; x <= 300; x += 10) g.lineTo(px + x, py + 66 - rise * (120 * Math.cos(x / 300 * Math.PI / 2)));
+        g.lineTo(px + 300, py + 76); g.lineTo(px - 300, py + 76); g.fill();
+        for (let k = 0; k < 9; k++) {
+          const x = -240 + k * 60, top = py + 62 - 120 * Math.cos(x / 300 * Math.PI / 2), grow = clamp((v - 1.2 - k * 0.12) / 0.5, 0, 1);
+          if (grow <= 0) continue;
+          g.strokeStyle = '#2f8a3a'; g.lineWidth = 5; g.beginPath(); g.moveTo(px + x, top); g.lineTo(px + x, top - 34 * grow); g.stroke();
+          g.fillStyle = '#6cc35a'; for (const sgn of [-1, 1]) { g.beginPath(); g.ellipse(px + x + sgn * 10 * grow, top - 30 * grow, 11 * grow, 5 * grow, sgn * 0.5, 0, 7); g.fill(); }
+        }
+      } else {
+        const sep = clamp(v / 1.2, 0, 1);
+        g.fillStyle = `rgba(255,236,170,${0.85 * sep})`; g.fillRect(px - pw / 2, py - 6 * sep, pw, 12 * sep);
+      }
       g.restore();
       g.strokeStyle = C.gold; g.lineWidth = 6; rrect(g, px - pw / 2, py - ph / 2, pw, ph, 28); g.stroke();
       g.font = '600 58px Fredoka'; g.fillStyle = C.parch; g.fillText(it.next || 'Day Two: the waters above and the waters below!', W / 2, 805);
       g.font = '500 38px Fredoka'; g.fillStyle = 'rgba(243,227,189,0.8)'; g.fillText(it.read || 'Read ahead: Genesis 1:6-8', W / 2, 885);
       }
     }
-    // 3. the logo
-    if (u > T2 - 0.2) { g.globalAlpha = 1; DRAW.logo(g, u - T2 + 0.2, { dur: (it.dur ?? 20) - T2 + 0.2, y: 0.42 }); }
+    // 3. the logo, and this episode's Map Clue: one letter of Grandpa's margin note (Season 1 spells a word per arc)
+    if (u > T2 - 0.2) { g.globalAlpha = 1; DRAW.logo(g, u - T2 + 0.2, { dur: (it.dur ?? 20) - T2 + 0.2, y: it.clue ? 0.36 : 0.42 }); }
+    if (it.clue && u > T2 + 0.5) {
+      const v = u - T2 - 0.5, end = (it.dur ?? 20) - T2 - 0.5;
+      const a3 = clamp(v / 0.25, 0, 1) * clamp((end - v) / 0.5, 0, 1), pop = outBack(v / 0.45), y = 850;
+      g.globalAlpha = a3; g.textBaseline = 'middle';
+      g.save(); g.translate(W / 2, y); g.scale(pop, pop); g.rotate(-0.06 + 0.03 * Math.sin(v * 3));
+      g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
+      g.fillStyle = C.parch; rrect(g, -78, -78, 156, 156, 18); g.fill(); g.shadowColor = 'transparent';
+      g.strokeStyle = C.gold; g.lineWidth = 6; rrect(g, -70, -70, 140, 140, 14); g.stroke();
+      g.font = '120px Luckiest'; g.fillStyle = C.scarlet; g.textAlign = 'center'; g.fillText(it.clue.letter, 0, 10);
+      g.restore();
+      g.textAlign = 'right'; g.font = '62px Luckiest'; g.lineWidth = 12; g.strokeStyle = C.night;
+      g.strokeText(`MAP CLUE #${it.clue.n}`, W / 2 - 120, y); g.fillStyle = C.lgold; g.fillText(`MAP CLUE #${it.clue.n}`, W / 2 - 120, y);
+      g.textAlign = 'left'; g.font = '600 42px Fredoka'; g.fillStyle = C.parch;
+      g.fillText(it.clue.note || `Write it down! Collect all ${it.clue.total ?? 8}.`, W / 2 + 120, y);
+      g.textAlign = 'center';
+    }
     g.restore();
   },
   // a quick color wash (e.g. the white of "Let there be light" on top of everything)
