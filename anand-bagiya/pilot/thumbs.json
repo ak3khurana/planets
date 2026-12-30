@@ -7,7 +7,7 @@
   "actors": [
    {
     "id": "goliath",
-    "x": 3.0,
+    "x": 2.6,
     "d": 3.4,
     "view": "l",
     "scale": 2.4,
@@ -17,8 +17,8 @@
    },
    {
     "id": "david",
-    "x": -2.4,
-    "d": 0.2,
+    "x": -1.6,
+    "d": -2.4,
     "view": "r",
     "scale": 1.0,
     "emotion": "brave",
@@ -49,14 +49,15 @@
    }
   ],
   "cam": {
-   "fit": "full",
+   "fit": "medium",
    "on": [
-    "goliath",
     "david"
    ],
-   "dy": 0.04
+   "dx": 0.18,
+   "dy": -0.12,
+   "zoom": 0.62
   },
-  "glory": 0.25,
+  "glory": 0.5,
   "words": [
    {
     "text": "छोटा दाऊद",
@@ -68,9 +69,141 @@
     "fill": "#FFD23F"
    }
   ],
-  "wordsX": 560,
-  "wordsY": 140,
+  "wordsX": 540,
+  "wordsY": 120,
   "wordsSize": 140
+ },
+ {
+  "out": "00b_daud_aur_goliyat.png",
+  "set": "elah_close",
+  "sky": "day",
+  "preset": "day",
+  "actors": [
+   {
+    "id": "goliath",
+    "x": -2.6,
+    "d": 3.4,
+    "view": "r",
+    "scale": 2.4,
+    "emotion": "mock",
+    "open": 0.7,
+    "lookAt": "david"
+   },
+   {
+    "id": "david",
+    "x": 1.6,
+    "d": -2.4,
+    "view": "l",
+    "scale": 1.0,
+    "emotion": "brave",
+    "open": 0.0
+   }
+  ],
+  "props": [
+   {
+    "kind": "sling",
+    "on": "david",
+    "off": [
+     0.46,
+     -0.5
+    ],
+    "scale": 0.7,
+    "layer": "front"
+   },
+   {
+    "kind": "spear",
+    "on": "goliath",
+    "off": [
+     -0.5,
+     -0.3
+    ],
+    "rot": -0.08,
+    "scale": 0.85,
+    "layer": "back"
+   }
+  ],
+  "cam": {
+   "fit": "medium",
+   "on": [
+    "david"
+   ],
+   "dx": -0.18,
+   "dy": -0.12,
+   "zoom": 0.62
+  },
+  "glory": 0.25,
+  "words": [
+   {
+    "text": "दाऊद और",
+    "scale": 0.8,
+    "fill": "#ffffff"
+   },
+   {
+    "text": "गोलियत",
+    "fill": "#FFD23F"
+   }
+  ],
+  "wordsX": 1380,
+  "wordsY": 130,
+  "wordsSize": 150
+ },
+ {
+  "out": "00c_daro_mat.png",
+  "set": "elah_close",
+  "sky": "day",
+  "preset": "day",
+  "actors": [
+   {
+    "id": "goliath",
+    "x": 3.2,
+    "d": 4.6,
+    "view": "l",
+    "scale": 2.4,
+    "emotion": "booming",
+    "open": 0.6,
+    "lookAt": "david"
+   },
+   {
+    "id": "david",
+    "x": -0.6,
+    "d": -2.6,
+    "view": "f",
+    "scale": 1.0,
+    "emotion": "brave",
+    "open": 0.3
+   }
+  ],
+  "props": [
+   {
+    "kind": "sling",
+    "on": "david",
+    "off": [
+     -0.46,
+     -0.5
+    ],
+    "scale": 0.7,
+    "layer": "front"
+   }
+  ],
+  "cam": {
+   "fit": "medium",
+   "on": [
+    "david"
+   ],
+   "dx": 0.05,
+   "dy": -0.14,
+   "zoom": 0.7
+  },
+  "glory": 0.7,
+  "words": [
+   {
+    "text": "डरो मत!",
+    "fill": "#FFD23F"
+   }
+  ],
+  "wordsX": 470,
+  "wordsY": 150,
+  "wordsSize": 170
  },
  {
   "out": "01_aanand_bagiya.png",
