@@ -1,0 +1,311 @@
+{
+ "episode": 1,
+ "title": "In the Beginning",
+ "passage": "Genesis 1:1–2:3",
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "pitch": "-2Hz",
+ "next": "Story 2 · The Garden and the Image-Bearers",
+ "duration": 377.564,
+ "shots": [
+  {
+   "scene": "s00-deep",
+   "pre": 1.5,
+   "post": 1.2,
+   "dim": 0.55,
+   "start": 0.0,
+   "voice": 1.5,
+   "vdur": 9.864,
+   "text": "Close your eyes. It's dark, isn't it? Now imagine a darkness even darker than that... before there was anything at all. Who do you think was there?",
+   "end": 12.564
+  },
+  {
+   "card": "title",
+   "scene": "s00-deep",
+   "dur": 6.5,
+   "start": 12.564,
+   "end": 19.064
+  },
+  {
+   "scene": "s00-deep",
+   "post": 0.8,
+   "start": 19.064,
+   "voice": 19.364,
+   "vdur": 10.632,
+   "text": "Before there were mountains, or mornings. Before there were puppies, or pine trees, or people. Before there was one single star in the sky... there was God.",
+   "end": 30.796
+  },
+  {
+   "scene": "s00-deep",
+   "post": 0.7,
+   "start": 30.796,
+   "voice": 31.096,
+   "vdur": 13.272,
+   "text": "God never had a beginning. He has always been. Always the Father. Always the Son. Always the Holy Spirit. One God, perfectly happy, and perfectly loving, needing nothing at all.",
+   "end": 45.068
+  },
+  {
+   "scene": "s00-deep",
+   "post": 1.0,
+   "verse": [
+    "In the beginning God created the heavens and the earth.",
+    "Genesis 1:1"
+   ],
+   "start": 45.068,
+   "voice": 45.368,
+   "vdur": 9.456,
+   "text": "And then, because he is good, and because he loves to show his glory, God made a world. In the beginning, God created the heavens and the earth.",
+   "end": 55.824
+  },
+  {
+   "scene": "s00-deep",
+   "post": 1.0,
+   "start": 55.824,
+   "voice": 56.124,
+   "vdur": 16.824,
+   "text": "At first, the earth was empty, and without shape. Dark, deep water covered everything. But God was not far away. The Spirit of God was hovering over the waters, like a great eagle spreading its wings over its nest. Something wonderful was about to happen.",
+   "end": 73.948
+  },
+  {
+   "scene": "s01-light",
+   "pre": 0.6,
+   "post": 1.4,
+   "verse": [
+    "“Let there be light,” and there was light.",
+    "Genesis 1:3"
+   ],
+   "start": 73.948,
+   "voice": 74.548,
+   "vdur": 4.008,
+   "text": "Then God spoke. Let there be light! And there was light.",
+   "end": 79.956
+  },
+  {
+   "scene": "s01-light",
+   "post": 1.0,
+   "start": 79.956,
+   "voice": 80.256,
+   "vdur": 18.36,
+   "text": "God didn't need a hammer, or a match. He didn't need to try hard, or try twice. He simply said the word, and light leapt into being, pushing the darkness back like a curtain. God called the light day, and the darkness he called night. And there was evening, and there was morning. The first day.",
+   "end": 99.616
+  },
+  {
+   "scene": "s02-sky",
+   "pre": 0.4,
+   "post": 1.0,
+   "start": 99.616,
+   "voice": 100.016,
+   "vdur": 15.0,
+   "text": "On the second day, God made a great wide space, stretched over the earth like the roof of an enormous tent. Waters above, waters below, and in between, the wide open sky. And there was evening, and there was morning. The second day.",
+   "end": 116.016
+  },
+  {
+   "scene": "s03-land",
+   "pre": 0.4,
+   "post": 0.6,
+   "start": 116.016,
+   "voice": 116.416,
+   "vdur": 11.328,
+   "text": "On the third day, God said, Let the waters be gathered into one place, so that the dry land may appear. And up rose the land! Hills and valleys, beaches and mountains.",
+   "end": 128.344
+  },
+  {
+   "scene": "s03-land",
+   "post": 1.0,
+   "start": 128.344,
+   "voice": 128.644,
+   "vdur": 17.568,
+   "text": "Then God spoke to the bare ground, and it burst into green. Grass, and ferns, and flowers, and trees. Olive, and fig, and palm, and pomegranate. And every one of them carried seeds tucked inside, ready to make more. And God saw that it was good.",
+   "end": 147.212
+  },
+  {
+   "scene": "s04-lights",
+   "pre": 0.4,
+   "post": 0.8,
+   "verse": [
+    "And He made the stars as well.",
+    "Genesis 1:16"
+   ],
+   "start": 147.212,
+   "voice": 147.612,
+   "vdur": 12.744,
+   "text": "On the fourth day, God filled the sky with lights. The great golden sun, to rule the day. The silver moon, to rule the night. And then the Bible adds, almost like a whisper: He made the stars as well.",
+   "end": 161.156
+  },
+  {
+   "scene": "s04-lights",
+   "post": 1.2,
+   "start": 161.156,
+   "voice": 161.456,
+   "vdur": 5.256,
+   "text": "Billions and billions of stars. And God knows every single one of them by name.",
+   "end": 167.912
+  },
+  {
+   "scene": "s05-teem",
+   "pre": 0.4,
+   "post": 1.0,
+   "start": 167.912,
+   "voice": 168.312,
+   "vdur": 18.384,
+   "text": "On the fifth day, God filled the sea and the sky. The sea was splashing with fish, and jellyfish, and great whales singing in the deep. And the sky was fluttering with wings. Eagles and sparrows, geese and swallows, and parrots as bright as a paint box. And God saw that it was good.",
+   "end": 187.696
+  },
+  {
+   "scene": "s06-creatures",
+   "pre": 0.4,
+   "post": 1.0,
+   "start": 187.696,
+   "voice": 188.096,
+   "vdur": 18.384,
+   "text": "On the sixth day, God filled the land. Lions, and lambs. Elephants, and ants. Bears, and beetles. Horses, and hedgehogs. Creatures that roar, and creatures that squeak. Creatures that gallop, and creatures that creep. And God saw that it was good.",
+   "end": 207.48
+  },
+  {
+   "scene": "s07-image",
+   "pre": 0.5,
+   "post": 0.8,
+   "verse": [
+    "“Let Us make man in Our image, after Our likeness.”",
+    "Genesis 1:26"
+   ],
+   "start": 207.48,
+   "voice": 207.98,
+   "vdur": 12.624,
+   "text": "Then God did something different. Listen to how he said it. Let us make man in our image. Let us. The Father, the Son, and the Holy Spirit, together, making something very special.",
+   "end": 221.404
+  },
+  {
+   "scene": "s07-image",
+   "post": 0.8,
+   "start": 221.404,
+   "voice": 221.704,
+   "vdur": 14.472,
+   "text": "So God made the first man, and the first woman. Not just a clever kind of animal. They were made in the image of God, like living mirrors, made to show what God is like. They could know him, and love him, and take care of his world.",
+   "end": 236.976
+  },
+  {
+   "scene": "s07-image",
+   "post": 1.0,
+   "start": 236.976,
+   "voice": 237.276,
+   "vdur": 8.424,
+   "text": "And that is true of you, too. Every person you will ever meet was made in the image of God. That's why every single person matters so much.",
+   "end": 246.7
+  },
+  {
+   "scene": "s07-image",
+   "post": 1.4,
+   "verse": [
+    "And God looked upon all that He had made, and indeed, it was very good.",
+    "Genesis 1:31"
+   ],
+   "start": 246.7,
+   "voice": 247.0,
+   "vdur": 10.536,
+   "text": "Then God looked at everything he had made. Every star. Every seed. Every sparrow. Every person. And it was not just good. It was very good.",
+   "end": 258.936
+  },
+  {
+   "scene": "s08-rest",
+   "pre": 0.6,
+   "post": 0.8,
+   "start": 258.936,
+   "voice": 259.536,
+   "vdur": 12.24,
+   "text": "On the seventh day, God rested. Not because he was tired. God never gets tired. He rested the way a king sits down on his throne, when his palace is finished, and everything is in its place.",
+   "end": 272.576
+  },
+  {
+   "scene": "s08-rest",
+   "post": 1.6,
+   "start": 272.576,
+   "voice": 272.876,
+   "vdur": 8.64,
+   "text": "The world was full of light, and life, and goodness. And the King was at home with his people. But this was only the beginning of the story.",
+   "end": 283.116
+  },
+  {
+   "card": "thread",
+   "scene": "s09-word",
+   "dur": 4.5,
+   "start": 283.116,
+   "end": 287.616
+  },
+  {
+   "scene": "s09-word",
+   "post": 1.0,
+   "verse": [
+    "In the beginning was the Word, and the Word was with God, and the Word was God.",
+    "John 1:1"
+   ],
+   "start": 287.616,
+   "voice": 287.916,
+   "vdur": 17.688,
+   "text": "Did you see the golden thread in every picture? It shows God's good plan, running through the whole Bible. Many years later, a man named John wrote another, In the beginning. In the beginning was the Word, and the Word was with God, and the Word was God. Through him, all things were made.",
+   "end": 306.604
+  },
+  {
+   "scene": "s09-word",
+   "post": 0.8,
+   "verse": [
+    "The Word became flesh and made His dwelling among us.",
+    "John 1:14"
+   ],
+   "start": 306.604,
+   "voice": 306.904,
+   "vdur": 14.88,
+   "text": "Who is the Word? It's Jesus! The one who said, Let there be light, would one day come into the world he made, as a tiny baby in Bethlehem. The Word became flesh, and made his dwelling among us. He is the light of the world.",
+   "end": 322.584
+  },
+  {
+   "scene": "s09-word",
+   "post": 1.6,
+   "start": 322.584,
+   "voice": 322.884,
+   "vdur": 3.288,
+   "text": "Keep following the thread. It's leading us to him.",
+   "end": 327.772
+  },
+  {
+   "card": "treasure",
+   "scene": "s04-lights",
+   "dur": 3.5,
+   "start": 327.772,
+   "end": 331.272
+  },
+  {
+   "scene": "s04-lights",
+   "post": 1.5,
+   "big": [
+    "In the beginning God created the heavens and the earth.",
+    "Genesis 1:1"
+   ],
+   "dim": 0.5,
+   "start": 331.272,
+   "voice": 331.572,
+   "vdur": 14.112,
+   "text": "Here are our treasure words. Say them with me. In the beginning, God created the heavens and the earth. Genesis, chapter one, verse one. One more time! In the beginning, God created the heavens and the earth.",
+   "end": 347.184
+  },
+  {
+   "scene": "s08-rest",
+   "pre": 0.8,
+   "post": 1.8,
+   "dim": 0.35,
+   "label": "Let's pray",
+   "start": 347.184,
+   "voice": 347.984,
+   "vdur": 20.28,
+   "text": "Let's pray. Dear God, you made the light and the sky, the sea and the land, and every single star. And you made me, in your image. Thank you that Jesus, your Word, made all things, and came to be our Light. Help me to see your glory today, and to thank you for every good gift. In Jesus' name. Amen.",
+   "end": 370.064
+  },
+  {
+   "card": "end",
+   "scene": "s00-deep",
+   "dur": 7.0,
+   "start": 370.064,
+   "end": 377.064
+  }
+ ]
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Scarlet Thread</title>
+<meta name="claude:search" content="A plan and pilot for a children's story Bible and video series in which one thread runs through all 144 stories, gold in Eden, scarlet from the Fall to the cross, and gold again at the end. Watch the six-minute animated pilot of Genesis 1, read the full illustrated first chapter with its prayer and questions, and browse the art direction, the 144-story plan, the episode format and the doctrinal guardrails. Deep midnight pages with jewel-colored cut-paper illustrations, like a modern illustrated storybook.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12162E;--deep:#0C0F22;--ink:#FFF3DA;--soft:rgba(255,243,218,.74);--gold:#F4C04A;--scarlet:#E23B4E;--teal:#57C4B8;--pink:#E8479A;--line:rgba(255,243,218,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.62 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+a{color:var(--gold)}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:60ch}
+.intro{color:var(--soft);max-width:68ch;margin:0 0 28px}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 75% 30%,#24204A 0,var(--bg) 60%);padding-bottom:28px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.2vw,84px);letter-spacing:-.01em}
+.hero .sub{font:500 18px/1.3 Fraunces,serif;color:var(--gold);margin:0 0 14px}
+.thread-rule{display:block;width:min(420px,100%);height:28px;margin:14px 0 18px}
+.figs{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.figs li{color:var(--soft);font-size:15px}.figs b{display:block;font:600 34px/1 Fraunces,serif;color:var(--ink)}
+.player{margin:0}
+.player video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.player figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:22px 0 4px;margin-top:8px;scrollbar-width:none}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:500 15px/1.2 Fraunces,serif;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* story */
+.story{background:var(--deep)}
+.storyhead{max-width:720px;margin:0 auto 10px}
+.storyhead p{color:var(--soft);margin:6px 0 0}
+.storyhead blockquote{margin:22px 0 0;padding:16px 20px;border-radius:10px;background:rgba(244,192,74,.1);font:500 20px/1.4 Fraunces,serif;color:var(--ink)}
+.prose{max-width:680px;margin:0 auto}
+.prose p,.prose li{font-size:18px}
+.prose strong{color:#FFE7A3;font-weight:600}
+.prose blockquote{margin:18px 0;padding:4px 0 4px 18px;border-left:3px solid var(--gold);color:var(--ink)}
+.prose blockquote p{font-size:18px}
+h3.sec{font-size:30px;margin:44px 0 10px;color:var(--gold)}
+.pic{max-width:1240px;margin:30px auto}
+.pic img{width:100%;height:auto;border-radius:6px}
+.pic figcaption{max-width:680px;margin:10px auto 0;font:500 15px/1.4 Fraunces,serif;color:var(--soft)}
+
+/* thread */
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:20px 0 8px}
+.bar span{display:block}
+.barlab{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);gap:10px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin-top:30px}
+.rule{padding:20px;border-radius:12px;background:rgba(255,243,218,.05)}
+.rule h3{font-size:22px;margin-bottom:8px}.rule p{margin:0;color:var(--soft);font-size:16px}
+
+/* art */
+.art{background:linear-gradient(#12162E,#171A3A)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(24px,4vw,56px)}
+.two h3{font-size:24px;margin-bottom:12px;color:var(--teal)}
+.two ol,.two ul{margin:0;padding-left:22px}.two li{margin-bottom:10px;color:var(--soft)}.two li b{color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px;margin-top:34px}
+.gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+
+/* movements */
+.mvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+.mv{background:rgba(255,243,218,.05);border-radius:12px;overflow:hidden;padding:0 18px 14px}
+.inks{display:flex;height:12px;margin:0 -18px 14px}.inks i{flex:1}
+.mvn{margin:0;font:500 14px/1.3 Fraunces,serif;color:var(--gold)}
+.mv h3{font-size:24px;margin:4px 0 6px}
+.meta{margin:0 0 8px;font-size:14px;color:var(--soft)}
+details summary{list-style:none;cursor:pointer;font:500 15px/1 Fraunces,serif;color:var(--ink);min-height:44px;display:flex;align-items:center}
+details summary::before{content:"▸";margin-right:10px;color:var(--gold)}details[open] summary::before{content:"▾"}
+.stories{list-style:none;padding:0;margin:0 0 6px}
+.stories li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.stories b{font:600 15px/1.3 Fraunces,serif;color:var(--gold)}.stories strong{color:var(--ink)}.stories em{color:var(--soft)}
+
+/* video */
+.timeline{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:20px 0 14px}
+.seg{height:100%}
+.legend{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:6px 20px}
+.legend li{display:flex;align-items:center;gap:10px;font-size:15px}.legend li span:last-child{margin-left:auto;color:var(--soft);font-variant-numeric:tabular-nums}
+.dot{width:14px;height:14px;border-radius:4px;flex:none}
+.steps{counter-reset:s;list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.steps li{counter-increment:s;padding:16px 18px;border-radius:12px;background:rgba(255,243,218,.05);color:var(--soft);font-size:15px}
+.steps li::before{content:counter(s);display:block;font:600 28px/1 Fraunces,serif;color:var(--gold);margin-bottom:6px}
+.steps b{color:var(--ink)}
+
+/* doctrine + decisions */
+.doc{background:var(--deep)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.card{padding:20px;border-radius:12px;background:rgba(255,243,218,.05)}
+.card h3{font-size:21px;margin-bottom:8px}.card p{margin:0;font-size:15px;color:var(--soft)}
+.decide .card{border-top:4px solid var(--scarlet)}
+.files{font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--soft);background:rgba(0,0,0,.25);padding:16px 18px;border-radius:10px;overflow-x:auto;white-space:pre;margin-top:24px}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="sub">A story Bible and video series for children · pilot</p>
+      <h1>The Scarlet Thread</h1>
+      <svg class="thread-rule" viewBox="0 0 420 28" aria-hidden="true"><path d="M2,16 C70,2 120,26 190,14 C232,7 236,26 214,24 C196,22 210,4 248,10 C310,20 360,6 418,14" fill="none" stroke="#F4C04A" stroke-width="5" stroke-linecap="round"/></svg>
+      <p class="lede">One thread runs through every picture of all 144 stories. It is gold in Eden, turns scarlet from the Fall to the cross, and is gold again in the city where God lives with his people. Here is the whole plan, with Story 1 finished three ways: a chapter, ten original illustrations, and a narrated animated episode.</p>
+      <ul class="figs">
+        <li><b>144</b>stories</li><li><b>12</b>movements</li><li><b>6:17</b>pilot episode</li><li><b>10</b>original scenes</li>
+      </ul>
+    </div>
+    <figure class="player">
+      <video controls preload="metadata" playsinline poster="img/s01-light.jpg">
+        <source src="001-in-the-beginning-720p.mp4" type="video/mp4">
+        <track kind="captions" src="captions.vtt" srclang="en" label="English">
+      </video>
+      <figcaption>Episode 1 · In the Beginning · a pilot animatic with a synthetic scratch voice and a temporary score, to be replaced by a human narrator and a composer. Captions are in the CC menu.</figcaption>
+    </figure>
+  </div>
+  <nav class="scroll wrap" aria-label="Sections">
+    <a href="#story">Read Story 1</a><a href="#thread">The thread</a><a href="#art">Art direction</a><a href="#map">All 144 stories</a><a href="#video">Video format</a><a href="#doctrine">Doctrine</a><a href="#decisions">Decisions for you</a>
+  </nav>
+</header>
+
+<section class="story band" id="story">
+  <div class="storyhead">
+    <h2>Story 1 · In the Beginning</h2>
+    <p>Movement I, The Good Beginning · Genesis 1:1–2:3, with John 1:1–14 · read aloud in about 10 minutes</p>
+    <blockquote>Big Truth: God made everything out of nothing, just by speaking, and everything he made was very good.</blockquote>
+  </div>
+  <div class="prose"><p><strong>Movement I — The Good Beginning</strong> · Genesis 1:1–2:3 · with John 1:1–14</p>
+<blockquote>
+<p><strong>Big Truth:</strong> God made everything out of nothing, just by speaking — and everything he made was very good.</p>
+</blockquote>
+
+<h3 class="sec" id="s1-before-we-read">Before We Read</h3>
+<p>Close your eyes. It's dark, isn't it? Now imagine a darkness <em>even darker</em> than that — before there were eyes to close, before there was anything at all.</p>
+<p>Who do you think was there?</p>
+
+<h3 class="sec" id="s1-the-story">The Story</h3>
+</div><figure class="pic"><img src="img/s00-deep.jpg" alt="The Spirit over the deep" loading="lazy" width="1600" height="900"><figcaption>Picture 00 · The Spirit over the deep</figcaption></figure><div class="prose">
+<p>Before there were mountains or mornings,
+before there were puppies or pine trees or people,
+before there was one single star in the sky —
+there was God.</p>
+<p>God never had a beginning. He has <em>always</em> been. Always the Father, always the Son, always the Holy Spirit — one God, perfectly happy and perfectly loving, needing nothing at all.</p>
+<p>And then, because he is good, and because he loves to show how glorious he is, God made a world.</p>
+<p><strong>"In the beginning God created the heavens and the earth."</strong></p>
+<p>He didn't start with wood or clay or stone. There wasn't any. God made everything out of <em>nothing</em>.</p>
+<p>At first the earth was empty and without shape. Dark, deep water covered everything, and darkness lay over the water like a heavy blanket. There was no up or down you could see. There was nothing to see <em>by</em>.</p>
+<p>But God was not far away. The Bible says the Spirit of God was <em>hovering</em> over the waters — like a great eagle spreading its wings over its nest, ready to bring something to life.</p>
+<p>Something wonderful was about to happen.</p>
+</div><figure class="pic"><img src="img/s01-light.jpg" alt="Let there be light" loading="lazy" width="1600" height="900"><figcaption>Picture 01 · Let there be light</figcaption></figure><div class="prose">
+<p>Then God spoke.</p>
+<p><strong>"Let there be light."</strong></p>
+<p>And there was light!</p>
+<p>God didn't need a hammer or a match. He didn't need to try hard or try twice. He simply said the word — and light leapt into being, bright and clean and brand new, pushing the darkness back like a curtain.</p>
+<p>God saw that the light was good. He separated the light from the darkness. He called the light "day," and the darkness he called "night."</p>
+<p>And there was evening, and there was morning — the first day.</p>
+</div><figure class="pic"><img src="img/s02-sky.jpg" alt="Waters above, waters below" loading="lazy" width="1600" height="900"><figcaption>Picture 02 · Waters above, waters below</figcaption></figure><div class="prose">
+<p>On the second day, God spoke again, and made a great wide space to stretch over the earth like the roof of an enormous tent. Waters above, waters below — and in between, the wide open sky.</p>
+<p>And there was evening, and there was morning — the second day.</p>
+</div><figure class="pic"><img src="img/s03-land.jpg" alt="Dry land and green things" loading="lazy" width="1600" height="900"><figcaption>Picture 03 · Dry land and green things</figcaption></figure><div class="prose">
+<p>On the third day God said, "Let the waters be gathered into one place, so that the dry land may appear." And the waters rushed and rolled and tumbled away, and up rose the land — hills and valleys, beaches and mountains, stones and sand. God called the dry land "earth," and the gathered waters he called "seas." And God saw that it was good.</p>
+<p>But God wasn't finished. He spoke to the bare brown ground, and it burst into green: grass soft enough to lie down in, ferns uncurling like sleepy fingers, flowers opening their faces, and trees — olive and fig and palm and pomegranate — tall enough to climb. And every one of them was carrying seeds tucked inside, ready to make more. God built "more" right into his world.</p>
+<p>And God saw that it was good.</p>
+<p>And there was evening, and there was morning — the third day.</p>
+<p>Now the world had its <em>places</em>: day and night, sky and sea, and land. But the places were empty, like rooms waiting for people to move in. So God began to <em>fill</em> them.</p>
+</div><figure class="pic"><img src="img/s04-lights.jpg" alt="Sun, moon, and stars" loading="lazy" width="1600" height="900"><figcaption>Picture 04 · Sun, moon, and stars</figcaption></figure><div class="prose">
+<p>On the fourth day, God filled the sky with lights. He made the great golden sun to rule the day, and the silver moon to rule the night — to mark the days and the seasons and the years, like a clock God hung in the sky.</p>
+<p>And then the Bible adds, almost like a whisper: <strong>"He made the stars as well."</strong></p>
+<p>Billions and billions of stars — more than all the grains of sand on all the beaches of the world — and God made them as easily as you say "hello." He knows how many there are, and he calls every one of them by name.</p>
+<p>And God saw that it was good.</p>
+<p>And there was evening, and there was morning — the fourth day.</p>
+</div><figure class="pic"><img src="img/s05-teem.jpg" alt="The waters teem, the birds fly" loading="lazy" width="1600" height="900"><figcaption>Picture 05 · The waters teem, the birds fly</figcaption></figure><div class="prose">
+<p>On the fifth day, God filled the sea and the sky. "Let the waters teem with living creatures, and let birds fly above the earth!"</p>
+<p>Suddenly the sea was splashing and swishing with life: silver minnows and striped fish, wobbly jellyfish, and great whales singing in the deep. And the sky was flapping and fluttering with wings: eagles and sparrows, geese and swallows, parrots as bright as a paint box.</p>
+<p>God blessed them and said, "Be fruitful and multiply." And God saw that it was good.</p>
+<p>And there was evening, and there was morning — the fifth day.</p>
+</div><figure class="pic"><img src="img/s06-creatures.jpg" alt="The animals of the land" loading="lazy" width="1600" height="900"><figcaption>Picture 06 · The animals of the land</figcaption></figure><div class="prose">
+<p>On the sixth day, God filled the land. "Let the earth bring forth living creatures!" And out they came: lions and lambs, elephants and ants, bears and beetles, horses and hedgehogs — creatures that roar and creatures that squeak, creatures that gallop and creatures that creep. The giraffe stretched its long neck. The rabbit twitched its nose.</p>
+<p>And God saw that it was good.</p>
+</div><figure class="pic"><img src="img/s07-image.jpg" alt="Made in God&#x27;s image" loading="lazy" width="1600" height="900"><figcaption>Picture 07 · Made in God&#x27;s image</figcaption></figure><div class="prose">
+<p>Then God did something different. Listen to the way he said it:</p>
+<p><strong>"Let Us make man in Our image, after Our likeness."</strong></p>
+<p><em>Let Us.</em> The Father, the Son, and the Holy Spirit — together, at the very beginning, making something very special.</p>
+<p>So God made the first man and the first woman. (We'll hear much more about them in the next story.) They were not just a clever kind of animal. They were made <em>in the image of God</em> — like living mirrors, made to show what God is like. They could know God and talk with God. They could love him and love each other. And they could take care of his world, the way a good king and queen care for their kingdom.</p>
+<p>And here is something amazing: that is true of <em>you</em>, too. Every person you will ever meet — tall or tiny, young or old, near or far, whatever they look like and wherever they live — is made in the image of God. That's why every single person matters so much.</p>
+<p>God blessed the man and the woman. Then God looked at everything he had made — every star, every seed, every sparrow, every person — and it was not just good.</p>
+<p><strong>It was very good.</strong></p>
+<p>And there was evening, and there was morning — the sixth day.</p>
+</div><figure class="pic"><img src="img/s08-rest.jpg" alt="The seventh day" loading="lazy" width="1600" height="900"><figcaption>Picture 08 · The seventh day</figcaption></figure><div class="prose">
+<p>On the seventh day, God rested.</p>
+<p>Not because he was tired — God never gets tired. He rested the way a king sits down on his throne when his palace is finished and everything is in its place. The work was done, and it was beautiful.</p>
+<p>God blessed the seventh day and made it holy: a day to stop, and to enjoy him, and to delight in all he had made.</p>
+<p>The world was full of light and life and goodness. The King was at home in his world, and his people were at home with him.</p>
+<p>But this was only the beginning of the story…</p>
+
+<h3 class="sec" id="s1-look-closely">Look Closely</h3>
+<ul>
+<li><strong>Picture 00:</strong> Can you find any stars? Not yet! Stars come on Day 4. Look for the <em>very first</em> sparkle of gold — the start of the thread.</li>
+<li><strong>Picture 01:</strong> Where is the sun? There isn't one! The sun isn't made until Day 4. Light came first — straight from God's word. Can you see the thread tie its first loop?</li>
+<li><strong>Picture 03:</strong> Find a fruit that's been cut open. What's inside? (Seeds — "fruit with seed in it.")</li>
+<li><strong>Picture 04:</strong> God calls every star by name. How many can you count before you run out of breath?</li>
+<li><strong>Picture 06:</strong> Find the smallest creature in the picture. God made that one too, and saw that it was good.</li>
+<li><strong>Picture 08:</strong> Look at the border around the picture. Can you find something from each of the six days?</li>
+</ul>
+
+<h3 class="sec" id="s1-follow-the-thread">Follow the Thread</h3>
+<p>Did you spot the golden thread in every picture? It shows God's good plan, running through the whole Bible from the very first page to the very last.</p>
+<p>Many years later, a man named John wrote <em>another</em> "In the beginning." Listen:</p>
+<blockquote>
+<p><strong>"In the beginning was the Word, and the Word was with God, and the Word was God… Through Him all things were made, and without Him nothing was made that has been made."</strong> — John 1:1, 3</p>
+</blockquote>
+<p>Who is "the Word"? It's <strong>Jesus</strong>, the Son of God!</p>
+<p>When God spoke the world into being, the Son was there, making everything. The Bible says that <em>all things were created through him and for him</em> (Colossians 1:16). The stars are his. The seas are his. <em>You</em> are his.</p>
+<p>And here is the most surprising part: the one who said "Let there be light" would one day come <em>into</em> the world he made — as a tiny baby in Bethlehem. "The Word became flesh and made His dwelling among us" (John 1:14). He would call himself "the light of the world."</p>
+<p>Soon in our story, the world will grow dark with sin. But the God who made light shine out of darkness on the very first day is the same God who still makes his light shine into dark hearts today:</p>
+<blockquote>
+<p><strong>"For God, who said, 'Let light shine out of darkness,' made His light shine in our hearts to give us the light of the knowledge of the glory of God in the face of Jesus Christ."</strong> — 2 Corinthians 4:6</p>
+</blockquote>
+<p>Keep following the thread. It's leading us to him.</p>
+</div><figure class="pic"><img src="img/s09-word.jpg" alt="The Word became flesh" loading="lazy" width="1600" height="900"><figcaption>Picture 09 · The Word became flesh</figcaption></figure><div class="prose">
+
+<h3 class="sec" id="s1-treasure-words">Treasure Words</h3>
+<blockquote>
+<p><strong>"In the beginning God created the heavens and the earth."</strong>
+— Genesis 1:1</p>
+</blockquote>
+<p><em>Say it with motions:</em> "In the beginning" (hands together, then open like a book) · "God" (point up) · "created" (sweep both arms wide) · "the heavens" (wiggle fingers high like stars) · "and the earth" (pat the ground).</p>
+
+<h3 class="sec" id="s1-wonder-amp-talk">Wonder &amp; Talk</h3>
+<p><strong>For little ones (ages 3–5)</strong>
+1. What did God make on the day you like best?
+2. How did God make the light? (He <em>said</em> it!)</p>
+<p><strong>For growing ones (ages 6–8)</strong>
+3. God made everything just by speaking. What does that tell us about how strong God is?
+4. Every person is made in God's image. How should that change the way we treat someone who is different from us?</p>
+<p><strong>For older ones (ages 9–12)</strong>
+5. God was already perfectly happy as Father, Son, and Spirit. He didn't <em>need</em> a world. So why do you think he made one? <em>(Read Psalm 19:1 and Revelation 4:11.)</em>
+6. God rested on the seventh day — not because he was tired. What do you think it means that he "rested"? What might rest look like for us?</p>
+
+<h3 class="sec" id="s1-pray">Pray</h3>
+<blockquote>
+<p>Dear God,
+you made the light and the sky, the sea and the land,
+the sun and the moon, and every single star.
+You made the fish and the birds and the animals —
+and you made me, in your image.
+Everything you make is good.
+Thank you that Jesus, your Word, made all things,
+and came into the world to be our Light.
+Help me to see your glory in the sky today,
+to treat every person as someone you made,
+and to thank you for every good gift.
+In Jesus' name, amen.</p>
+</blockquote>
+
+<h3 class="sec" id="s1-deeper-roots-em-for-grown-ups-em">Deeper Roots <em>(for grown-ups)</em></h3>
+<ul>
+<li><strong>Out of nothing.</strong> Genesis 1 is not God shaping pre-existing stuff; he speaks and things exist (Hebrews 11:3; Psalm 33:6, 9). Children should hear early that God is not one more thing <em>in</em> the universe — he is its Maker, and he depends on nothing.</li>
+<li><strong>Forming, then filling.</strong> Days 1–3 make the <em>realms</em> (light/dark, sky/sea, land); Days 4–6 <em>fill</em> them with their rulers and creatures (lights, fish and birds, animals and people). We let the shape of the text show through the shape of the story.</li>
+<li><strong>The Trinity at creation.</strong> The Spirit hovers (1:2), God speaks his Word (1:3; John 1:1–3), and God says "Let Us…" (1:26). The full revelation of the Trinity comes in the New Testament, which itself reads Genesis 1 this way (John 1; Colossians 1:16–17; Hebrews 1:2).</li>
+<li><strong>The image of God.</strong> Every human being — of every age, ability and ethnicity — bears God's image (Genesis 9:6; James 3:9). This is the root of human dignity, and the reason the illustrations show the first people as Near-Eastern, not European.</li>
+<li><strong>Rest.</strong> God's rest is royal, not recuperative (Isaiah 40:28): the King takes his throne in a finished creation, which Scripture often describes as his temple (Isaiah 66:1–2; Psalm 132:13–14).</li>
+<li><strong>What we have <em>not</em> added.</strong> The text does not tell us what the first people looked like, how long ago creation happened, or how long the days were; faithful Christians have held different views on those last two. We tell the story as the text gives it and leave those questions for older readers and their churches.</li>
+</ul>
+
+<p>**</p></div>
+  <p class="prose" style="color:var(--soft);font-size:14px;margin-top:30px">Scripture quotations are from the Berean Standard Bible (BSB), public domain. Every quotation was checked word-for-word against the BSB text.</p>
+</section>
+
+<section class="band" id="thread">
+  <div class="wrap">
+    <h2>One thread from the first page to the last</h2>
+    <p class="intro">This is the signature device of the series. Children look for it on every page, and in the films it draws itself on and pulls the camera into the next story. By story 144 they have followed one line from "In the beginning" to "I am making all things new."</p>
+    <div class="bar" role="img" aria-label="Thread color by story: gold for stories 1 to 2, scarlet for 3 to 143, gold for 144">
+      <span style="width:3%;background:var(--gold)"></span><span style="width:95%;background:#C8102E"></span><span style="width:2%;background:var(--gold)"></span>
+    </div>
+    <div class="barlab"><span>Gold · stories 1–2, Eden</span><span>Scarlet · 3–143, the Fall to the cross and beyond</span><span>Gold · 144, all things new</span></div>
+    <div class="rules">
+      <div class="rule"><h3>Enter where the last one left</h3><p>The thread enters each picture at the left edge, at the same height it left the picture before. The whole book is one line.</p></div>
+      <div class="rule"><h3>Loops are God acting</h3><p>It ties a loop at "Let there be light" and when it circles the first man and woman.</p></div>
+      <div class="rule"><h3>Knots are promises</h3><p>It ties a knot at each covenant: the seventh day, Noah, Abraham, Sinai, David, and the new covenant. Children can count them.</p></div>
+      <div class="rule"><h3>It touches the Christ-point</h3><p>The Passover doorpost, the bronze serpent's pole, Rahab's window, the Bethlehem doorway, the cross. In text, <em>Follow the Thread</em> uses links the New Testament itself makes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="art band" id="art">
+  <div class="wrap">
+    <h2>What we learned from your spreads, and what makes ours our own</h2>
+    <p class="intro">We studied the four photographed spreads for <em>how</em> they work, and borrowed no composition, figure or layout. The pilot scenes below are built from these rules as layered vector masters: they print at any size and animate as a 2.5D camera move.</p>
+    <div class="two">
+      <div>
+        <h3>Principles from the reference spreads</h3>
+        <ol>
+          <li><b>Flat shapes, printed texture.</b> Bold forms roughened by grain and sprayed stipple, like ink on paper.</li>
+          <li><b>Jewel colors on a dark ground.</b> Magenta, teal, saffron and emerald glowing on ink-navy.</li>
+          <li><b>Overprinting.</b> Translucent shapes cross and make new colors. Light comes from layering.</li>
+          <li><b>Symbol at holy moments.</b> When God acts the picture turns iconic and symmetrical.</li>
+          <li><b>Pattern as storytelling.</b> Garment bands, rhythmic hills, scalloped water.</li>
+          <li><b>Frames within frames.</b> Arches and windows turn a scene into a stage.</li>
+          <li><b>Scale and crop.</b> Forms bleed off the page; small figures on huge land.</li>
+          <li><b>Dignified figures.</b> Calm profiles and varied skin, never caricature.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Our own visual language</h3>
+        <ul>
+          <li><b>The thread,</b> in every picture, under the rules above.</li>
+          <li><b>Cut-paper depth.</b> Each scene is 8–13 stacked planes with paper shadows. That is the book's look and the film's camera.</li>
+          <li><b>Riso ink sets.</b> Five inks per movement, with stippled shading in place of gradients.</li>
+          <li><b>Woodcut contour lines</b> in water and land.</li>
+          <li><b>Loom borders.</b> A woven band of motifs per movement, used where the work is finished (the seventh day, the tabernacle, "It is finished").</li>
+          <li><b>Light grammar.</b> God's presence is the pointed-oval mandorla. Created lights are round, so children never confuse the sun with God's glory. Notice the Day 1 light is not a sun.</li>
+          <li><b>People of the text.</b> Near-Eastern and African faces and skin, with no European default.</li>
+          <li><b>No one draws "in the style of" a living artist,</b> human or machine.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gallery">
+      <img src="img/s00-deep.jpg" alt="Wings of light hover over dark water" loading="lazy">
+      <img src="img/s01-light.jpg" alt="Darkness parts around a tall mandorla of light" loading="lazy">
+      <img src="img/s02-sky.jpg" alt="Waters above, open sky, waters below" loading="lazy">
+      <img src="img/s03-land.jpg" alt="Hills rise, trees and a cut pomegranate" loading="lazy">
+      <img src="img/s04-lights.jpg" alt="Sun and moon with the thread looping each" loading="lazy">
+      <img src="img/s05-teem.jpg" alt="Birds above, a whale and fish below" loading="lazy">
+      <img src="img/s06-creatures.jpg" alt="A procession of land animals" loading="lazy">
+      <img src="img/s07-image.jpg" alt="The first man and woman in a garden arch" loading="lazy">
+      <img src="img/s08-rest.jpg" alt="The seventh day, framed by a woven border" loading="lazy">
+      <img src="img/s09-word.jpg" alt="Light pours from a Bethlehem doorway" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="map">
+  <div class="wrap">
+    <h2>144 stories in 12 movements</h2>
+    <p class="intro">Twelve movements of twelve echo the tribes and apostles named on the gates and foundations of the city (Revelation 21:12–14). One movement a month makes a year of family readings, or a three-a-week video season. Each movement has its own five-ink set and border, and every story carries its line to Christ. It includes lesser-known stories too: Shiphrah and Puah, the daughters of Zelophehad, Mephibosheth, Josiah's lost book.</p>
+    <div class="mvs"><article class="mv"><div class="inks"><i style="background:#12162E"></i><i style="background:#1F8A8A"></i><i style="background:#F7C548"></i><i style="background:#E8479A"></i><i style="background:#8CC84B"></i></div><p class="mvn">I · stories 1–12</p><h3>The Good Beginning</h3><p class="meta">Genesis 1–11; Job<br>Border: waves, seeds and the first stars · Thread: gold → scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>1</b><span><strong>In the Beginning</strong> <em>Genesis 1:1–2:3</em><br>The Word who spoke light is Jesus (John 1:1–5).</span></li><li><b>2</b><span><strong>The Garden and the Image-Bearers</strong> <em>Genesis 2:4–25</em><br>A garden-temple where God walks with his people — the city at the end is a garden again.</span></li><li><b>3</b><span><strong>The Lie in the Garden</strong> <em>Genesis 3:1–7</em><br>The thread turns scarlet: sin brings death, and rescue will cost blood.</span></li><li><b>4</b><span><strong>Where Are You?</strong> <em>Genesis 3:8–13</em><br>God comes looking for hiders; Jesus came to seek and save the lost (Luke 19:10).</span></li><li><b>5</b><span><strong>The First Promise</strong> <em>Genesis 3:14–24</em><br>A son of Eve will crush the serpent; God covers shame with skins.</span></li><li><b>6</b><span><strong>Two Brothers, Two Offerings</strong> <em>Genesis 4:1–16</em><br>Abel&#x27;s blood cries out; Jesus&#x27; blood speaks a better word (Hebrews 12:24).</span></li><li><b>7</b><span><strong>Enoch Walked With God</strong> <em>Genesis 5:21–24; Hebrews 11:5</em><br>Death is not the end for those who walk with God.</span></li><li><b>8</b><span><strong>Noah Builds an Ark</strong> <em>Genesis 6</em><br>One door of rescue — Jesus is the door (John 10:9).</span></li><li><b>9</b><span><strong>The Waters Rise</strong> <em>Genesis 7:1–8:19</em><br>Judgment falls, but those inside are safe — &#x27;in Christ&#x27; (1 Peter 3:20–21).</span></li><li><b>10</b><span><strong>The Rainbow Promise</strong> <em>Genesis 8:20–9:17</em><br>God binds himself by covenant; he keeps every promise.</span></li><li><b>11</b><span><strong>The Tower That Reached Too High</strong> <em>Genesis 11:1–9</em><br>Pride scatters; at Pentecost the Spirit gathers every tongue (Acts 2).</span></li><li><b>12</b><span><strong>Job and the God of the Storm</strong> <em>Job 1–2; 38–42</em><br>A righteous man suffers without knowing why; Jesus, the truly righteous one, suffered for us.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#2A1E3F"></i><i style="background:#E2A33B"></i><i style="background:#C8553D"></i><i style="background:#3E6FA8"></i><i style="background:#F2E3C6"></i></div><p class="mvn">II · stories 13–24</p><h3>The Family of Promise</h3><p class="meta">Genesis 12–50<br>Border: tent stripes, stars and sand · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>13</b><span><strong>God Calls Abram</strong> <em>Genesis 12:1–9</em><br>Through Abraham&#x27;s seed, blessing for all nations — Jesus (Galatians 3:8, 16).</span></li><li><b>14</b><span><strong>Count the Stars</strong> <em>Genesis 15</em><br>Righteousness by faith; God alone walks between the pieces.</span></li><li><b>15</b><span><strong>The God Who Sees</strong> <em>Genesis 16; 21:8–21</em><br>The outsider is seen and heard by God.</span></li><li><b>16</b><span><strong>Laughter in the Tent</strong> <em>Genesis 18:1–15; 21:1–7</em><br>Is anything too hard for the Lord? A promised son born by a miracle.</span></li><li><b>17</b><span><strong>The Lord Will Provide</strong> <em>Genesis 22</em><br>A father, an only son, a hill, a substitute — Calvary in shadow.</span></li><li><b>18</b><span><strong>A Bride for Isaac</strong> <em>Genesis 24</em><br>A bride sought from far away; Christ and his church.</span></li><li><b>19</b><span><strong>Twin Brothers and a Stolen Blessing</strong> <em>Genesis 25:19–34; 27</em><br>Grace chooses the undeserving (Romans 9:10–13).</span></li><li><b>20</b><span><strong>A Stairway to Heaven</strong> <em>Genesis 28:10–22</em><br>Jesus is the ladder between heaven and earth (John 1:51).</span></li><li><b>21</b><span><strong>Jacob Wrestles With God</strong> <em>Genesis 32–33</em><br>Blessed through weakness, renamed by grace.</span></li><li><b>22</b><span><strong>Joseph&#x27;s Coat and Joseph&#x27;s Dreams</strong> <em>Genesis 37</em><br>The beloved son, rejected and sold by his brothers.</span></li><li><b>23</b><span><strong>From the Prison to the Palace</strong> <em>Genesis 39–41</em><br>Humbled then exalted, he feeds the world.</span></li><li><b>24</b><span><strong>God Meant It for Good</strong> <em>Genesis 42–50</em><br>The worst thing became the saving thing — like the cross.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#1B2A4A"></i><i style="background:#2E7BB5"></i><i style="background:#D9B26F"></i><i style="background:#B8322E"></i><i style="background:#EDE0C2"></i></div><p class="mvn">III · stories 25–36</p><h3>Out of Egypt</h3><p class="meta">Exodus; Leviticus<br>Border: reeds, bricks and sea-scallops · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>25</b><span><strong>Two Brave Midwives</strong> <em>Exodus 1</em><br>God guards the line of promise through ordinary courage.</span></li><li><b>26</b><span><strong>A Baby in a Basket</strong> <em>Exodus 2:1–10</em><br>A baby saved from a king&#x27;s slaughter — like Jesus (Matthew 2).</span></li><li><b>27</b><span><strong>The Bush That Did Not Burn</strong> <em>Exodus 3–4</em><br>I AM WHO I AM; Jesus says &#x27;Before Abraham was, I am&#x27; (John 8:58).</span></li><li><b>28</b><span><strong>Let My People Go</strong> <em>Exodus 5–10</em><br>The Lord is stronger than every false god.</span></li><li><b>29</b><span><strong>The Blood on the Door</strong> <em>Exodus 11–12</em><br>When I see the blood I will pass over you — Christ our Passover lamb (1 Corinthians 5:7).</span></li><li><b>30</b><span><strong>A Path Through the Sea</strong> <em>Exodus 13:17–15:21</em><br>Rescue through the waters; salvation is the Lord&#x27;s.</span></li><li><b>31</b><span><strong>Bread From Heaven, Water From the Rock</strong> <em>Exodus 16–17</em><br>Jesus is the bread of life; the rock was Christ (1 Corinthians 10:4).</span></li><li><b>32</b><span><strong>Thunder on the Mountain</strong> <em>Exodus 19–20</em><br>God&#x27;s holy law shows us our need of a perfect law-keeper.</span></li><li><b>33</b><span><strong>The Golden Calf</strong> <em>Exodus 32</em><br>Moses stands in the gap — a picture of our mediator.</span></li><li><b>34</b><span><strong>Show Me Your Glory</strong> <em>Exodus 33–34</em><br>Full of grace and truth: we see God&#x27;s glory in Jesus (John 1:14).</span></li><li><b>35</b><span><strong>A Tent for God to Live In</strong> <em>Exodus 25–31; 35–40</em><br>The Word &#x27;tabernacled&#x27; among us (John 1:14).</span></li><li><b>36</b><span><strong>The Day of Covering</strong> <em>Leviticus 16</em><br>One goat dies, one carries sin away — Jesus does both.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#2B2116"></i><i style="background:#C9A24B"></i><i style="background:#6E7F3A"></i><i style="background:#C8102E"></i><i style="background:#F3E7CF"></i></div><p class="mvn">IV · stories 37–48</p><h3>The Wilderness and the Land</h3><p class="meta">Numbers; Deuteronomy; Joshua; Judges 4–7<br>Border: manna dots, knotted cord and city walls · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>37</b><span><strong>Twelve Spies, Two Brave Hearts</strong> <em>Numbers 13–14</em><br>Unbelief keeps us out; faith trusts the promise-keeper.</span></li><li><b>38</b><span><strong>The Snake on the Pole</strong> <em>Numbers 21:4–9</em><br>Look and live — the Son of Man lifted up (John 3:14–15).</span></li><li><b>39</b><span><strong>Balaam&#x27;s Donkey</strong> <em>Numbers 22–24</em><br>A star shall come out of Jacob (Numbers 24:17).</span></li><li><b>40</b><span><strong>The Daughters Who Asked</strong> <em>Numbers 27:1–11</em><br>Bold faith in God&#x27;s promised inheritance — and God says yes.</span></li><li><b>41</b><span><strong>Love the Lord With All Your Heart</strong> <em>Deuteronomy 6; 34</em><br>The greatest command, perfectly kept by Jesus; a prophet greater than Moses.</span></li><li><b>42</b><span><strong>Rahab&#x27;s Scarlet Cord</strong> <em>Joshua 2; 6:22–25</em><br>A scarlet cord in the window: saved by grace, grafted into Jesus&#x27; family line (Matthew 1:5).</span></li><li><b>43</b><span><strong>Crossing the Jordan</strong> <em>Joshua 3–4</em><br>God goes first through the waters of death.</span></li><li><b>44</b><span><strong>The Commander and the Falling Walls</strong> <em>Joshua 5:13–6:27</em><br>The battle belongs to the Lord.</span></li><li><b>45</b><span><strong>The Day the Sun Stood Still</strong> <em>Joshua 10</em><br>The Lord fights for his people.</span></li><li><b>46</b><span><strong>Choose This Day</strong> <em>Joshua 24</em><br>As for me and my house, we will serve the Lord.</span></li><li><b>47</b><span><strong>Deborah, Barak and Jael</strong> <em>Judges 4–5</em><br>God raises up deliverers — pointing to the final Deliverer.</span></li><li><b>48</b><span><strong>Gideon&#x27;s Small Army</strong> <em>Judges 6–7</em><br>God&#x27;s power is made perfect in weakness.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#2E1F33"></i><i style="background:#D8A93E"></i><i style="background:#9B7BB5"></i><i style="background:#5F8B4C"></i><i style="background:#F4E9D2"></i></div><p class="mvn">V · stories 49–60</p><h3>Judges, Ruth and the First Kings</h3><p class="meta">Judges 13–16; Ruth; 1 Samuel<br>Border: barley sheaves and sling stones · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>49</b><span><strong>Samson&#x27;s Strength and Weakness</strong> <em>Judges 13–16</em><br>In his death he defeated his enemies — like Jesus.</span></li><li><b>50</b><span><strong>Where You Go, I Will Go</strong> <em>Ruth 1–2</em><br>A foreigner welcomed under the wings of the Lord.</span></li><li><b>51</b><span><strong>The Kinsman-Redeemer</strong> <em>Ruth 3–4</em><br>Boaz redeems Ruth; from their family line comes David — and Jesus, our Redeemer.</span></li><li><b>52</b><span><strong>Hannah&#x27;s Prayer</strong> <em>1 Samuel 1–2:11</em><br>God lifts the humble; Mary sings the same song (Luke 1:46–55).</span></li><li><b>53</b><span><strong>Speak, Lord, for Your Servant Is Listening</strong> <em>1 Samuel 3</em><br>God speaks; Jesus is God&#x27;s final Word (Hebrews 1:1–2).</span></li><li><b>54</b><span><strong>The Ark Among the Philistines</strong> <em>1 Samuel 4–6</em><br>Dagon falls before the Lord; no idol can stand.</span></li><li><b>55</b><span><strong>Give Us a King!</strong> <em>1 Samuel 8–10</em><br>The people want a king like the nations; God will give a King like no other.</span></li><li><b>56</b><span><strong>To Obey Is Better</strong> <em>1 Samuel 15</em><br>Jesus obeyed perfectly where we fail.</span></li><li><b>57</b><span><strong>The Lord Looks at the Heart</strong> <em>1 Samuel 16</em><br>The overlooked shepherd boy from Bethlehem is anointed.</span></li><li><b>58</b><span><strong>David and the Giant</strong> <em>1 Samuel 17</em><br>One champion fights for all — Jesus defeats our greatest enemy.</span></li><li><b>59</b><span><strong>Jonathan&#x27;s Covenant</strong> <em>1 Samuel 18–20</em><br>A friend who gives up his crown — the love of Christ.</span></li><li><b>60</b><span><strong>Mercy in the Cave</strong> <em>1 Samuel 24</em><br>David spares his enemy; Jesus loved his enemies.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#24133A"></i><i style="background:#7B3FA0"></i><i style="background:#C83A5A"></i><i style="background:#E9B949"></i><i style="background:#F6E6CF"></i></div><p class="mvn">VI · stories 61–72</p><h3>The House of David</h3><p class="meta">2 Samuel; Psalms; 1 Kings 1–12; Proverbs<br>Border: lyres, crowns and pomegranates · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>61</b><span><strong>Abigail the Peacemaker</strong> <em>1 Samuel 25</em><br>She steps between wrath and the guilty — a picture of our peacemaker.</span></li><li><b>62</b><span><strong>David Dances Before the Ark</strong> <em>2 Samuel 6</em><br>Joy in the presence of God.</span></li><li><b>63</b><span><strong>A House That Will Last Forever</strong> <em>2 Samuel 7</em><br>A son of David whose kingdom has no end (Luke 1:32–33).</span></li><li><b>64</b><span><strong>A Seat at the King&#x27;s Table</strong> <em>2 Samuel 9</em><br>Lame Mephibosheth welcomed for Jonathan&#x27;s sake — we are welcomed for Jesus&#x27; sake.</span></li><li><b>65</b><span><strong>David&#x27;s Sin and Nathan&#x27;s Story</strong> <em>2 Samuel 11–12</em><br>Even the best king needs forgiveness.</span></li><li><b>66</b><span><strong>Create in Me a Clean Heart</strong> <em>Psalm 51</em><br>Washed whiter than snow.</span></li><li><b>67</b><span><strong>The Lord Is My Shepherd</strong> <em>Psalm 23</em><br>Jesus is the Good Shepherd (John 10:11).</span></li><li><b>68</b><span><strong>Solomon Asks for Wisdom</strong> <em>1 Kings 3</em><br>Something greater than Solomon is here (Matthew 12:42).</span></li><li><b>69</b><span><strong>The Glory Fills the Temple</strong> <em>1 Kings 8</em><br>Jesus is the true temple (John 2:19–21).</span></li><li><b>70</b><span><strong>The Way of Wisdom</strong> <em>Proverbs 1–4; 8</em><br>Christ is the wisdom of God (1 Corinthians 1:24).</span></li><li><b>71</b><span><strong>The Queen of Sheba Visits</strong> <em>1 Kings 10</em><br>The nations come to the king&#x27;s light (Isaiah 60:3).</span></li><li><b>72</b><span><strong>The Kingdom Breaks in Two</strong> <em>1 Kings 11–12</em><br>Divided people wait for one Shepherd-King (Ezekiel 37:24).</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#1E1A2B"></i><i style="background:#E4572E"></i><i style="background:#F3A712"></i><i style="background:#4C8DBA"></i><i style="background:#F1E6D0"></i></div><p class="mvn">VII · stories 73–84</p><h3>Prophets of Fire and Mercy</h3><p class="meta">1 Kings 17 – 2 Kings 19; Jonah; Isaiah<br>Border: flames, ravens and jars of oil · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>73</b><span><strong>Elijah and the Ravens</strong> <em>1 Kings 17</em><br>God provides; Jesus raised a widow&#x27;s only son too (Luke 7:11–17).</span></li><li><b>74</b><span><strong>Fire on Mount Carmel</strong> <em>1 Kings 18</em><br>The Lord, he is God!</span></li><li><b>75</b><span><strong>A Gentle Whisper</strong> <em>1 Kings 19</em><br>God meets the weary and gives rest.</span></li><li><b>76</b><span><strong>The Chariot of Fire</strong> <em>2 Kings 2</em><br>Taken up to heaven — Jesus ascended (Acts 1:9).</span></li><li><b>77</b><span><strong>A Jar That Never Ran Dry</strong> <em>2 Kings 4</em><br>Little becomes much in God&#x27;s hands — loaves and fish ahead.</span></li><li><b>78</b><span><strong>The Little Girl Who Spoke Up</strong> <em>2 Kings 5</em><br>Washed and made clean by grace, not by merit (Luke 4:27).</span></li><li><b>79</b><span><strong>Open His Eyes</strong> <em>2 Kings 6:8–23</em><br>Those who are with us are more than those who are with them.</span></li><li><b>80</b><span><strong>Jonah Runs Away</strong> <em>Jonah 1–2</em><br>Three days in the deep — the sign of Jonah (Matthew 12:40).</span></li><li><b>81</b><span><strong>God&#x27;s Mercy for Nineveh</strong> <em>Jonah 3–4</em><br>God&#x27;s heart for every nation.</span></li><li><b>82</b><span><strong>Holy, Holy, Holy</strong> <em>Isaiah 6</em><br>A burning coal takes guilt away; Isaiah saw Jesus&#x27; glory (John 12:41).</span></li><li><b>83</b><span><strong>Hezekiah Spreads Out the Letter</strong> <em>2 Kings 18–19</em><br>Bring your fears to the King of heaven.</span></li><li><b>84</b><span><strong>The Servant Who Would Suffer</strong> <em>Isaiah 52:13–53:12</em><br>Pierced for our transgressions — the clearest look at the cross before the cross.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#14213D"></i><i style="background:#2F5DA8"></i><i style="background:#E0B43A"></i><i style="background:#9C2E3B"></i><i style="background:#EFE3C8"></i></div><p class="mvn">VIII · stories 85–96</p><h3>Exile and Return</h3><p class="meta">2 Kings 22–25; Jeremiah; Lamentations; Daniel; Ezekiel; Ezra; Esther; Nehemiah; Malachi<br>Border: glazed-brick lions and city gates · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>85</b><span><strong>King Josiah Finds the Book</strong> <em>2 Kings 22–23</em><br>God&#x27;s Word changes hearts and kingdoms.</span></li><li><b>86</b><span><strong>The Potter and the New Covenant</strong> <em>Jeremiah 18; 31:31–34</em><br>A new heart, written on by God — fulfilled in Jesus&#x27; blood (Luke 22:20).</span></li><li><b>87</b><span><strong>Jerusalem Falls</strong> <em>2 Kings 25; Lamentations 3:22–24</em><br>Even in judgment his mercies are new every morning.</span></li><li><b>88</b><span><strong>Daniel Will Not Bow</strong> <em>Daniel 1</em><br>Faithful in a foreign land.</span></li><li><b>89</b><span><strong>The Fourth Man in the Fire</strong> <em>Daniel 3</em><br>God is with his people in the fire.</span></li><li><b>90</b><span><strong>The Writing on the Wall</strong> <em>Daniel 5</em><br>Every proud kingdom falls; Christ&#x27;s kingdom stands.</span></li><li><b>91</b><span><strong>Daniel in the Lions&#x27; Den</strong> <em>Daniel 6</em><br>Sealed in, then brought out alive — an empty-tomb shadow.</span></li><li><b>92</b><span><strong>Dry Bones Live!</strong> <em>Ezekiel 37</em><br>The Spirit gives life to the dead.</span></li><li><b>93</b><span><strong>Going Home</strong> <em>Ezra 1–3; Haggai 2</em><br>A greater glory will fill a greater house.</span></li><li><b>94</b><span><strong>For Such a Time as This</strong> <em>Esther</em><br>God works unseen to save his people.</span></li><li><b>95</b><span><strong>Nehemiah Builds the Wall</strong> <em>Nehemiah 1–6; 8</em><br>God rebuilds the broken.</span></li><li><b>96</b><span><strong>The Sun of Righteousness Will Rise</strong> <em>Malachi 3–4</em><br>Four hundred quiet years of waiting for the Messenger and the Lord.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#10152E"></i><i style="background:#F4C04A"></i><i style="background:#E8A0B8"></i><i style="background:#3FA7A0"></i><i style="background:#FFF3DA"></i></div><p class="mvn">IX · stories 97–108</p><h3>The King Has Come</h3><p class="meta">Matthew 1–4; Luke 1–5; John 1–4<br>Border: stars, lambs and doves · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>97</b><span><strong>The Word Became Flesh</strong> <em>John 1:1–18</em><br>The thread arrives: God himself comes.</span></li><li><b>98</b><span><strong>The Angel and Mary</strong> <em>Luke 1:26–56</em><br>Nothing is impossible with God; the son of David is coming.</span></li><li><b>99</b><span><strong>A Baby in a Manger</strong> <em>Luke 2:1–20</em><br>Good news of great joy for all people.</span></li><li><b>100</b><span><strong>Simeon and Anna</strong> <em>Luke 2:22–40</em><br>Waiting eyes see the salvation of God.</span></li><li><b>101</b><span><strong>Wise Men and a Wicked King</strong> <em>Matthew 2</em><br>The nations come to worship the true King.</span></li><li><b>102</b><span><strong>In My Father&#x27;s House</strong> <em>Luke 2:41–52</em><br>The Son who always did his Father&#x27;s will.</span></li><li><b>103</b><span><strong>Behold, the Lamb of God</strong> <em>Matthew 3; John 1:29–34</em><br>Father, Son and Spirit at the river; the Lamb who takes away sin.</span></li><li><b>104</b><span><strong>Tempted in the Wilderness</strong> <em>Matthew 4:1–11</em><br>Where Adam and Israel fell, Jesus stood.</span></li><li><b>105</b><span><strong>Come, Follow Me</strong> <em>Luke 5:1–11</em><br>He calls sinners to be fishers of people.</span></li><li><b>106</b><span><strong>Water Into Wine</strong> <em>John 2:1–11</em><br>The first sign: the best wine of the kingdom.</span></li><li><b>107</b><span><strong>You Must Be Born Again</strong> <em>John 3:1–21</em><br>For God so loved the world.</span></li><li><b>108</b><span><strong>Living Water</strong> <em>John 4</em><br>The Savior of the world meets an outsider at a well.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#0F2A3A"></i><i style="background:#2C8C99"></i><i style="background:#F2C14E"></i><i style="background:#E76F51"></i><i style="background:#F4EBD9"></i></div><p class="mvn">X · stories 109–120</p><h3>The Kingdom Comes Near</h3><p class="meta">The Gospels<br>Border: fish, loaves and nets · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>109</b><span><strong>Through the Roof</strong> <em>Mark 2:1–12</em><br>The Son of Man has authority to forgive sins.</span></li><li><b>110</b><span><strong>Blessed Are the Poor in Spirit</strong> <em>Matthew 5–7</em><br>The King describes his kingdom — and lives it.</span></li><li><b>111</b><span><strong>Even the Wind and Waves Obey Him</strong> <em>Mark 4:35–41</em><br>The Creator of the sea is in the boat.</span></li><li><b>112</b><span><strong>Little Girl, Get Up</strong> <em>Mark 5:21–43</em><br>Jesus is stronger than sickness and death.</span></li><li><b>113</b><span><strong>Bread for Five Thousand</strong> <em>John 6:1–40</em><br>I am the bread of life.</span></li><li><b>114</b><span><strong>Walking on the Water</strong> <em>Matthew 14:22–33</em><br>Take heart; it is I.</span></li><li><b>115</b><span><strong>Shining on the Mountain</strong> <em>Matthew 17:1–13</em><br>This is my beloved Son; listen to him.</span></li><li><b>116</b><span><strong>Who Is My Neighbor?</strong> <em>Luke 10:25–37</em><br>Jesus is the neighbor who crossed the road to rescue us — and sends us to do likewise.</span></li><li><b>117</b><span><strong>Lost and Found</strong> <em>Luke 15</em><br>Heaven rejoices over one sinner who repents.</span></li><li><b>118</b><span><strong>Let the Children Come</strong> <em>Mark 10:13–16</em><br>The kingdom belongs to such as these.</span></li><li><b>119</b><span><strong>Zacchaeus Comes Down</strong> <em>Luke 19:1–10</em><br>The Son of Man came to seek and save the lost.</span></li><li><b>120</b><span><strong>Lazarus, Come Out!</strong> <em>John 11</em><br>I am the resurrection and the life.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#160F1E"></i><i style="background:#C8102E"></i><i style="background:#F2B134"></i><i style="background:#5E3A7A"></i><i style="background:#F7EDDD"></i></div><p class="mvn">XI · stories 121–132</p><h3>The Cross and the Crown</h3><p class="meta">The Gospels; Acts 1–2<br>Border: thorns turning into blossoms · Thread: scarlet</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>121</b><span><strong>The King on a Donkey</strong> <em>Matthew 21:1–17</em><br>Your King comes to you, humble (Zechariah 9:9).</span></li><li><b>122</b><span><strong>The Servant Washes Feet</strong> <em>John 13:1–17</em><br>The Lord of glory kneels.</span></li><li><b>123</b><span><strong>The Last Supper</strong> <em>Luke 22:7–23</em><br>This is my body; this cup is the new covenant in my blood.</span></li><li><b>124</b><span><strong>Not My Will</strong> <em>Matthew 26:36–56</em><br>In a garden, the second Adam obeys.</span></li><li><b>125</b><span><strong>The Rooster Crows</strong> <em>Luke 22:54–62</em><br>Peter fails; Jesus&#x27; love does not.</span></li><li><b>126</b><span><strong>It Is Finished</strong> <em>Matthew 27; John 19</em><br>The whole scarlet thread leads here: the Lamb dies in our place, the curtain tears.</span></li><li><b>127</b><span><strong>He Is Not Here!</strong> <em>Matthew 28:1–10; John 20:1–18</em><br>Death is defeated; the serpent&#x27;s head is crushed.</span></li><li><b>128</b><span><strong>The Road to Emmaus</strong> <em>Luke 24:13–35</em><br>Jesus traces the thread through all the Scriptures himself.</span></li><li><b>129</b><span><strong>My Lord and My God</strong> <em>John 20:24–31</em><br>These are written that you may believe.</span></li><li><b>130</b><span><strong>Breakfast on the Beach</strong> <em>John 21</em><br>Three denials, three restorations: &#x27;Feed my sheep.&#x27;</span></li><li><b>131</b><span><strong>Go and Make Disciples</strong> <em>Matthew 28:16–20; Acts 1:1–11</em><br>The risen King ascends and sends.</span></li><li><b>132</b><span><strong>The Spirit Comes Like Fire</strong> <em>Acts 2</em><br>Babel reversed: every tongue hears of the mighty works of God.</span></li></ol></details></article><article class="mv"><div class="inks"><i style="background:#0E1730"></i><i style="background:#F4C04A"></i><i style="background:#3FB8AF"></i><i style="background:#E8479A"></i><i style="background:#FFF7E6"></i></div><p class="mvn">XII · stories 133–144</p><h3>To the Ends of the Earth — All Things New</h3><p class="meta">Acts; the Letters; Revelation<br>Border: ships, flames, and the river and tree of life · Thread: scarlet → gold</p><details><summary>The 12 stories</summary><ol class="stories"><li><b>133</b><span><strong>In the Name of Jesus, Walk!</strong> <em>Acts 3–4</em><br>Salvation in no other name.</span></li><li><b>134</b><span><strong>Stephen Sees Heaven Open</strong> <em>Acts 6–7</em><br>The Son of Man standing at God&#x27;s right hand.</span></li><li><b>135</b><span><strong>Philip and the Chariot</strong> <em>Acts 8:26–40</em><br>He reads Isaiah 53 — and finds Jesus.</span></li><li><b>136</b><span><strong>Saul Meets Jesus</strong> <em>Acts 9:1–22</em><br>The chief of sinners shown mercy.</span></li><li><b>137</b><span><strong>Good News for Every Nation</strong> <em>Acts 10</em><br>God shows no partiality.</span></li><li><b>138</b><span><strong>The Prison Doors Open</strong> <em>Acts 12; 16</em><br>Chains fall; a jailer believes with his household.</span></li><li><b>139</b><span><strong>Shipwrecked but Safe</strong> <em>Acts 27–28</em><br>Nothing can stop the gospel reaching Rome.</span></li><li><b>140</b><span><strong>Nothing Can Separate Us</strong> <em>Romans 8</em><br>No condemnation; no separation.</span></li><li><b>141</b><span><strong>The Greatest Is Love</strong> <em>1 Corinthians 13; 1 John 4:7–19</em><br>We love because he first loved us.</span></li><li><b>142</b><span><strong>Stand Firm in the Armor of God</strong> <em>Ephesians 6:10–20</em><br>Strong in the Lord and his mighty power.</span></li><li><b>143</b><span><strong>Worthy Is the Lamb</strong> <em>Revelation 4–5</em><br>The slain Lamb on the throne, praised by every tribe and tongue.</span></li><li><b>144</b><span><strong>All Things New</strong> <em>Revelation 21–22</em><br>The thread turns gold again: garden, city and God with his people forever.</span></li></ol></details></article></div>
+  </div>
+</section>
+
+<section class="band art" id="video">
+  <div class="wrap">
+    <h2>Every chapter becomes a 6–8 minute episode</h2>
+    <p class="intro">This is the pilot's actual structure, measured from its timeline. Each story also yields a 45–60 second vertical Short (one <em>Look Closely</em> fact or the memory verse), a family audio episode, a coloring page and a Sunday-school card.</p>
+    <div class="timeline" role="img" aria-label="Pilot episode segments over time"><div class="seg" style="width:3.33%;background:#1F8A8A" title="Cold open 0:00–0:12"></div><div class="seg" style="width:1.72%;background:#F4C04A" title="Title 0:12–0:19"></div><div class="seg" style="width:69.94%;background:#E8479A" title="The Story 0:19–4:43"></div><div class="seg" style="width:11.83%;background:#C8102E" title="Follow the Thread 4:43–5:27"></div><div class="seg" style="width:5.14%;background:#F29E38" title="Treasure Words 5:27–5:47"></div><div class="seg" style="width:6.06%;background:#57C4B8" title="Pray 5:47–6:10"></div><div class="seg" style="width:1.99%;background:#6B3FA0" title="Next time 6:10–6:17"></div></div>
+    <ul class="legend"><li><span class="dot" style="background:#1F8A8A"></span><b>Cold open</b><span>0:00 – 0:12</span></li><li><span class="dot" style="background:#F4C04A"></span><b>Title</b><span>0:12 – 0:19</span></li><li><span class="dot" style="background:#E8479A"></span><b>The Story</b><span>0:19 – 4:43</span></li><li><span class="dot" style="background:#C8102E"></span><b>Follow the Thread</b><span>4:43 – 5:27</span></li><li><span class="dot" style="background:#F29E38"></span><b>Treasure Words</b><span>5:27 – 5:47</span></li><li><span class="dot" style="background:#57C4B8"></span><b>Pray</b><span>5:47 – 6:10</span></li><li><span class="dot" style="background:#6B3FA0"></span><b>Next time</b><span>6:10 – 6:17</span></li></ul>
+    <ol class="steps">
+      <li><b>Script and review.</b> The chapter is adapted to a 700–900 word narration and signed off by a theological reviewer and an educator.</li>
+      <li><b>Voice.</b> A warm human narrator at about 140 words a minute. Timings, captions and the cut all follow the audio.</li>
+      <li><b>Layered art.</b> 8–10 scenes per story as vector masters, with moving elements on their own layers.</li>
+      <li><b>Animation.</b> A 2.5D parallax camera, gentle ambient loops, the thread drawing on, transitions that follow the thread.</li>
+      <li><b>Score.</b> An original cue per movement, with a three-note thread motif. The pilot uses a generated temp score.</li>
+      <li><b>Publish.</b> Marked "Made for Kids", SRT captions, chapters in the description, a playlist per movement.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band doc" id="doctrine">
+  <div class="wrap">
+    <h2>Doctrinal guardrails</h2>
+    <p class="intro">The series holds historic, orthodox Protestant faith: the creeds, Scripture's authority, the Trinity, creation out of nothing, the Fall, Christ fully God and man, his substitutionary death and bodily resurrection, grace through faith, and his return.</p>
+    <div class="cards">
+      <div class="card"><h3>God, then Christ, then us</h3><p>Every story asks what it shows about God and how it points to Jesus before it asks how we should live. Bible heroes are rescued sinners, not role models with a moral attached.</p></div>
+      <div class="card"><h3>Faithful to the text</h3><p>Scripture's lines are quoted exactly (BSB). Color never changes meaning, and legends stay out: no apple, no named "three kings," no whale for the "great fish."</p></div>
+      <div class="card"><h3>God is not drawn as a man</h3><p>The Father appears as light, cloud, fire and voice. The Spirit appears only in biblical images: breath, wind, fire, and the dove at the baptism.</p></div>
+      <div class="card"><h3>Hard things, told honestly</h3><p>The Flood, Jericho and the cross are told truthfully and proportioned for ages 3–5, without lingering on violence.</p></div>
+      <div class="card"><h3>Disputed questions left open</h3><p>On the age of the earth, baptism and the millennium, the story tells the text and <em>Deeper Roots</em> names the question, unless you adopt a stated position.</p></div>
+      <div class="card"><h3>Two reviewers sign every script</h3><p>A pastor or seminary-trained reviewer and a children's educator check it against a 10-point list covering quotations, typology, age-fit, depiction and captions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band decide" id="decisions">
+  <div class="wrap">
+    <h2>Decisions for you before full production</h2>
+    <div class="cards">
+      <div class="card"><h3>1 · The name</h3><p>"The Scarlet Thread" is a working title. The phrase is common in sermons and books, so run a title and trademark search before branding. Alternatives: <em>The Thread of Promise</em>, <em>One Thread</em>.</p></div>
+      <div class="card"><h3>2 · Depicting Jesus</h3><p>(A) reverently, as a first-century Jewish man; or (B) only by light, from behind, or by his hands. Decide before Movement IX art begins. Story 1 shows the incarnation only as light.</p></div>
+      <div class="card"><h3>3 · Confession and secondary issues</h3><p>Keep disputed questions open, or adopt a stated confession that the stories and <em>Deeper Roots</em> follow.</p></div>
+      <div class="card"><h3>4 · Translation</h3><p>The BSB is public domain: free for print, video and translation. The ESV and CSB need a license for a commercial series beyond their quotation limits.</p></div>
+      <div class="card"><h3>5 · Artists and voice</h3><p>Commission a lead illustrator, a narrator and a composer. Purely AI-generated art generally cannot be copyrighted in the US, and you will want to own this library.</p></div>
+      <div class="card"><h3>6 · Age band and languages</h3><p>The pilot film speaks to ages 4–8 and the book reaches to 12. Choose which languages get captions first, then dubs.</p></div>
+    </div>
+    <div class="files">Repository: ak3khurana/planets · branch claude/upbeat-hawking-4j369l · folder scarlet-thread/
+series-bible.md                  the full plan: vision, doctrine, chapter anatomy, art rules, video, roadmap
+scope-and-sequence.md            all 144 stories with passages and their line to Christ
+stories/001-in-the-beginning.md  the finished pilot chapter
+art/scenes/*.py, art/001/*.svg   the ten scene masters (layered vector) and their generators
+video/001-script.json            the narration script, shot by shot
+video/out/001-in-the-beginning.mp4, captions.srt, 001-youtube.md   the pilot episode, captions and upload text
+video/*.py, *.mjs, player.html   the open pipeline: voice, score, compositor, encoder</div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Scripture quotations: Berean Standard Bible, public domain. Illustrations, score and text are original to this project. The pilot narration is a synthetic scratch voice used only for timing.</div></footer>
+</body>
+</html>

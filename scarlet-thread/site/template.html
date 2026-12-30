@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Scarlet Thread</title>
+<meta name="claude:search" content="A plan and pilot for a children's story Bible and video series in which one thread runs through all 144 stories, gold in Eden, scarlet from the Fall to the cross, and gold again at the end. Watch the six-minute animated pilot of Genesis 1, read the full illustrated first chapter with its prayer and questions, and browse the art direction, the 144-story plan, the episode format and the doctrinal guardrails. Deep midnight pages with jewel-colored cut-paper illustrations, like a modern illustrated storybook.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12162E;--deep:#0C0F22;--ink:#FFF3DA;--soft:rgba(255,243,218,.74);--gold:#F4C04A;--scarlet:#E23B4E;--teal:#57C4B8;--pink:#E8479A;--line:rgba(255,243,218,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.62 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+a{color:var(--gold)}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:60ch}
+.intro{color:var(--soft);max-width:68ch;margin:0 0 28px}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 75% 30%,#24204A 0,var(--bg) 60%);padding-bottom:28px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.2vw,84px);letter-spacing:-.01em}
+.hero .sub{font:500 18px/1.3 Fraunces,serif;color:var(--gold);margin:0 0 14px}
+.thread-rule{display:block;width:min(420px,100%);height:28px;margin:14px 0 18px}
+.figs{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.figs li{color:var(--soft);font-size:15px}.figs b{display:block;font:600 34px/1 Fraunces,serif;color:var(--ink)}
+.player{margin:0}
+.player video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.player figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:22px 0 4px;margin-top:8px;scrollbar-width:none}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:500 15px/1.2 Fraunces,serif;min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* story */
+.story{background:var(--deep)}
+.storyhead{max-width:720px;margin:0 auto 10px}
+.storyhead p{color:var(--soft);margin:6px 0 0}
+.storyhead blockquote{margin:22px 0 0;padding:16px 20px;border-radius:10px;background:rgba(244,192,74,.1);font:500 20px/1.4 Fraunces,serif;color:var(--ink)}
+.prose{max-width:680px;margin:0 auto}
+.prose p,.prose li{font-size:18px}
+.prose strong{color:#FFE7A3;font-weight:600}
+.prose blockquote{margin:18px 0;padding:4px 0 4px 18px;border-left:3px solid var(--gold);color:var(--ink)}
+.prose blockquote p{font-size:18px}
+h3.sec{font-size:30px;margin:44px 0 10px;color:var(--gold)}
+.pic{max-width:1240px;margin:30px auto}
+.pic img{width:100%;height:auto;border-radius:6px}
+.pic figcaption{max-width:680px;margin:10px auto 0;font:500 15px/1.4 Fraunces,serif;color:var(--soft)}
+
+/* thread */
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:20px 0 8px}
+.bar span{display:block}
+.barlab{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);gap:10px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin-top:30px}
+.rule{padding:20px;border-radius:12px;background:rgba(255,243,218,.05)}
+.rule h3{font-size:22px;margin-bottom:8px}.rule p{margin:0;color:var(--soft);font-size:16px}
+
+/* art */
+.art{background:linear-gradient(#12162E,#171A3A)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(24px,4vw,56px)}
+.two h3{font-size:24px;margin-bottom:12px;color:var(--teal)}
+.two ol,.two ul{margin:0;padding-left:22px}.two li{margin-bottom:10px;color:var(--soft)}.two li b{color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px;margin-top:34px}
+.gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+
+/* movements */
+.mvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+.mv{background:rgba(255,243,218,.05);border-radius:12px;overflow:hidden;padding:0 18px 14px}
+.inks{display:flex;height:12px;margin:0 -18px 14px}.inks i{flex:1}
+.mvn{margin:0;font:500 14px/1.3 Fraunces,serif;color:var(--gold)}
+.mv h3{font-size:24px;margin:4px 0 6px}
+.meta{margin:0 0 8px;font-size:14px;color:var(--soft)}
+details summary{list-style:none;cursor:pointer;font:500 15px/1 Fraunces,serif;color:var(--ink);min-height:44px;display:flex;align-items:center}
+details summary::before{content:"▸";margin-right:10px;color:var(--gold)}details[open] summary::before{content:"▾"}
+.stories{list-style:none;padding:0;margin:0 0 6px}
+.stories li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.stories b{font:600 15px/1.3 Fraunces,serif;color:var(--gold)}.stories strong{color:var(--ink)}.stories em{color:var(--soft)}
+
+/* video */
+.timeline{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:20px 0 14px}
+.seg{height:100%}
+.legend{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:6px 20px}
+.legend li{display:flex;align-items:center;gap:10px;font-size:15px}.legend li span:last-child{margin-left:auto;color:var(--soft);font-variant-numeric:tabular-nums}
+.dot{width:14px;height:14px;border-radius:4px;flex:none}
+.steps{counter-reset:s;list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.steps li{counter-increment:s;padding:16px 18px;border-radius:12px;background:rgba(255,243,218,.05);color:var(--soft);font-size:15px}
+.steps li::before{content:counter(s);display:block;font:600 28px/1 Fraunces,serif;color:var(--gold);margin-bottom:6px}
+.steps b{color:var(--ink)}
+
+/* doctrine + decisions */
+.doc{background:var(--deep)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.card{padding:20px;border-radius:12px;background:rgba(255,243,218,.05)}
+.card h3{font-size:21px;margin-bottom:8px}.card p{margin:0;font-size:15px;color:var(--soft)}
+.decide .card{border-top:4px solid var(--scarlet)}
+.files{font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--soft);background:rgba(0,0,0,.25);padding:16px 18px;border-radius:10px;overflow-x:auto;white-space:pre;margin-top:24px}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="sub">A story Bible and video series for children · pilot</p>
+      <h1>The Scarlet Thread</h1>
+      <svg class="thread-rule" viewBox="0 0 420 28" aria-hidden="true"><path d="M2,16 C70,2 120,26 190,14 C232,7 236,26 214,24 C196,22 210,4 248,10 C310,20 360,6 418,14" fill="none" stroke="#F4C04A" stroke-width="5" stroke-linecap="round"/></svg>
+      <p class="lede">One thread runs through every picture of all 144 stories. It is gold in Eden, turns scarlet from the Fall to the cross, and is gold again in the city where God lives with his people. Here is the whole plan, with Story 1 finished three ways: a chapter, ten original illustrations, and a narrated animated episode.</p>
+      <ul class="figs">
+        <li><b>144</b>stories</li><li><b>12</b>movements</li><li><b>{{DUR}}</b>pilot episode</li><li><b>10</b>original scenes</li>
+      </ul>
+    </div>
+    <figure class="player">
+      <video controls preload="metadata" playsinline poster="img/s01-light.jpg">
+        <source src="001-in-the-beginning-720p.mp4" type="video/mp4">
+        <track kind="captions" src="captions.vtt" srclang="en" label="English">
+      </video>
+      <figcaption>Episode 1 · In the Beginning · a pilot animatic with a synthetic scratch voice and a temporary score, to be replaced by a human narrator and a composer. Captions are in the CC menu.</figcaption>
+    </figure>
+  </div>
+  <nav class="scroll wrap" aria-label="Sections">
+    <a href="#story">Read Story 1</a><a href="#thread">The thread</a><a href="#art">Art direction</a><a href="#map">All 144 stories</a><a href="#video">Video format</a><a href="#doctrine">Doctrine</a><a href="#decisions">Decisions for you</a>
+  </nav>
+</header>
+
+<section class="story band" id="story">
+  <div class="storyhead">
+    <h2>Story 1 · In the Beginning</h2>
+    <p>Movement I, The Good Beginning · Genesis 1:1–2:3, with John 1:1–14 · read aloud in about 10 minutes</p>
+    <blockquote>Big Truth: God made everything out of nothing, just by speaking, and everything he made was very good.</blockquote>
+  </div>
+  <div class="prose">{{STORY}}</div>
+  <p class="prose" style="color:var(--soft);font-size:14px;margin-top:30px">Scripture quotations are from the Berean Standard Bible (BSB), public domain. Every quotation was checked word-for-word against the BSB text.</p>
+</section>
+
+<section class="band" id="thread">
+  <div class="wrap">
+    <h2>One thread from the first page to the last</h2>
+    <p class="intro">This is the signature device of the series. Children look for it on every page, and in the films it draws itself on and pulls the camera into the next story. By story 144 they have followed one line from "In the beginning" to "I am making all things new."</p>
+    <div class="bar" role="img" aria-label="Thread color by story: gold for stories 1 to 2, scarlet for 3 to 143, gold for 144">
+      <span style="width:3%;background:var(--gold)"></span><span style="width:95%;background:#C8102E"></span><span style="width:2%;background:var(--gold)"></span>
+    </div>
+    <div class="barlab"><span>Gold · stories 1–2, Eden</span><span>Scarlet · 3–143, the Fall to the cross and beyond</span><span>Gold · 144, all things new</span></div>
+    <div class="rules">
+      <div class="rule"><h3>Enter where the last one left</h3><p>The thread enters each picture at the left edge, at the same height it left the picture before. The whole book is one line.</p></div>
+      <div class="rule"><h3>Loops are God acting</h3><p>It ties a loop at "Let there be light" and when it circles the first man and woman.</p></div>
+      <div class="rule"><h3>Knots are promises</h3><p>It ties a knot at each covenant: the seventh day, Noah, Abraham, Sinai, David, and the new covenant. Children can count them.</p></div>
+      <div class="rule"><h3>It touches the Christ-point</h3><p>The Passover doorpost, the bronze serpent's pole, Rahab's window, the Bethlehem doorway, the cross. In text, <em>Follow the Thread</em> uses links the New Testament itself makes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="art band" id="art">
+  <div class="wrap">
+    <h2>What we learned from your spreads, and what makes ours our own</h2>
+    <p class="intro">We studied the four photographed spreads for <em>how</em> they work, and borrowed no composition, figure or layout. The pilot scenes below are built from these rules as layered vector masters: they print at any size and animate as a 2.5D camera move.</p>
+    <div class="two">
+      <div>
+        <h3>Principles from the reference spreads</h3>
+        <ol>
+          <li><b>Flat shapes, printed texture.</b> Bold forms roughened by grain and sprayed stipple, like ink on paper.</li>
+          <li><b>Jewel colors on a dark ground.</b> Magenta, teal, saffron and emerald glowing on ink-navy.</li>
+          <li><b>Overprinting.</b> Translucent shapes cross and make new colors. Light comes from layering.</li>
+          <li><b>Symbol at holy moments.</b> When God acts the picture turns iconic and symmetrical.</li>
+          <li><b>Pattern as storytelling.</b> Garment bands, rhythmic hills, scalloped water.</li>
+          <li><b>Frames within frames.</b> Arches and windows turn a scene into a stage.</li>
+          <li><b>Scale and crop.</b> Forms bleed off the page; small figures on huge land.</li>
+          <li><b>Dignified figures.</b> Calm profiles and varied skin, never caricature.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Our own visual language</h3>
+        <ul>
+          <li><b>The thread,</b> in every picture, under the rules above.</li>
+          <li><b>Cut-paper depth.</b> Each scene is 8–13 stacked planes with paper shadows. That is the book's look and the film's camera.</li>
+          <li><b>Riso ink sets.</b> Five inks per movement, with stippled shading in place of gradients.</li>
+          <li><b>Woodcut contour lines</b> in water and land.</li>
+          <li><b>Loom borders.</b> A woven band of motifs per movement, used where the work is finished (the seventh day, the tabernacle, "It is finished").</li>
+          <li><b>Light grammar.</b> God's presence is the pointed-oval mandorla. Created lights are round, so children never confuse the sun with God's glory. Notice the Day 1 light is not a sun.</li>
+          <li><b>People of the text.</b> Near-Eastern and African faces and skin, with no European default.</li>
+          <li><b>No one draws "in the style of" a living artist,</b> human or machine.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gallery">
+      <img src="img/s00-deep.jpg" alt="Wings of light hover over dark water" loading="lazy">
+      <img src="img/s01-light.jpg" alt="Darkness parts around a tall mandorla of light" loading="lazy">
+      <img src="img/s02-sky.jpg" alt="Waters above, open sky, waters below" loading="lazy">
+      <img src="img/s03-land.jpg" alt="Hills rise, trees and a cut pomegranate" loading="lazy">
+      <img src="img/s04-lights.jpg" alt="Sun and moon with the thread looping each" loading="lazy">
+      <img src="img/s05-teem.jpg" alt="Birds above, a whale and fish below" loading="lazy">
+      <img src="img/s06-creatures.jpg" alt="A procession of land animals" loading="lazy">
+      <img src="img/s07-image.jpg" alt="The first man and woman in a garden arch" loading="lazy">
+      <img src="img/s08-rest.jpg" alt="The seventh day, framed by a woven border" loading="lazy">
+      <img src="img/s09-word.jpg" alt="Light pours from a Bethlehem doorway" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="map">
+  <div class="wrap">
+    <h2>144 stories in 12 movements</h2>
+    <p class="intro">Twelve movements of twelve echo the tribes and apostles named on the gates and foundations of the city (Revelation 21:12–14). One movement a month makes a year of family readings, or a three-a-week video season. Each movement has its own five-ink set and border, and every story carries its line to Christ. It includes lesser-known stories too: Shiphrah and Puah, the daughters of Zelophehad, Mephibosheth, Josiah's lost book.</p>
+    <div class="mvs">{{MOVEMENTS}}</div>
+  </div>
+</section>
+
+<section class="band art" id="video">
+  <div class="wrap">
+    <h2>Every chapter becomes a 6–8 minute episode</h2>
+    <p class="intro">This is the pilot's actual structure, measured from its timeline. Each story also yields a 45–60 second vertical Short (one <em>Look Closely</em> fact or the memory verse), a family audio episode, a coloring page and a Sunday-school card.</p>
+    <div class="timeline" role="img" aria-label="Pilot episode segments over time">{{SEGS}}</div>
+    <ul class="legend">{{SEGROWS}}</ul>
+    <ol class="steps">
+      <li><b>Script and review.</b> The chapter is adapted to a 700–900 word narration and signed off by a theological reviewer and an educator.</li>
+      <li><b>Voice.</b> A warm human narrator at about 140 words a minute. Timings, captions and the cut all follow the audio.</li>
+      <li><b>Layered art.</b> 8–10 scenes per story as vector masters, with moving elements on their own layers.</li>
+      <li><b>Animation.</b> A 2.5D parallax camera, gentle ambient loops, the thread drawing on, transitions that follow the thread.</li>
+      <li><b>Score.</b> An original cue per movement, with a three-note thread motif. The pilot uses a generated temp score.</li>
+      <li><b>Publish.</b> Marked "Made for Kids", SRT captions, chapters in the description, a playlist per movement.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band doc" id="doctrine">
+  <div class="wrap">
+    <h2>Doctrinal guardrails</h2>
+    <p class="intro">The series holds historic, orthodox Protestant faith: the creeds, Scripture's authority, the Trinity, creation out of nothing, the Fall, Christ fully God and man, his substitutionary death and bodily resurrection, grace through faith, and his return.</p>
+    <div class="cards">
+      <div class="card"><h3>God, then Christ, then us</h3><p>Every story asks what it shows about God and how it points to Jesus before it asks how we should live. Bible heroes are rescued sinners, not role models with a moral attached.</p></div>
+      <div class="card"><h3>Faithful to the text</h3><p>Scripture's lines are quoted exactly (BSB). Color never changes meaning, and legends stay out: no apple, no named "three kings," no whale for the "great fish."</p></div>
+      <div class="card"><h3>God is not drawn as a man</h3><p>The Father appears as light, cloud, fire and voice. The Spirit appears only in biblical images: breath, wind, fire, and the dove at the baptism.</p></div>
+      <div class="card"><h3>Hard things, told honestly</h3><p>The Flood, Jericho and the cross are told truthfully and proportioned for ages 3–5, without lingering on violence.</p></div>
+      <div class="card"><h3>Disputed questions left open</h3><p>On the age of the earth, baptism and the millennium, the story tells the text and <em>Deeper Roots</em> names the question, unless you adopt a stated position.</p></div>
+      <div class="card"><h3>Two reviewers sign every script</h3><p>A pastor or seminary-trained reviewer and a children's educator check it against a 10-point list covering quotations, typology, age-fit, depiction and captions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band decide" id="decisions">
+  <div class="wrap">
+    <h2>Decisions for you before full production</h2>
+    <div class="cards">
+      <div class="card"><h3>1 · The name</h3><p>"The Scarlet Thread" is a working title. The phrase is common in sermons and books, so run a title and trademark search before branding. Alternatives: <em>The Thread of Promise</em>, <em>One Thread</em>.</p></div>
+      <div class="card"><h3>2 · Depicting Jesus</h3><p>(A) reverently, as a first-century Jewish man; or (B) only by light, from behind, or by his hands. Decide before Movement IX art begins. Story 1 shows the incarnation only as light.</p></div>
+      <div class="card"><h3>3 · Confession and secondary issues</h3><p>Keep disputed questions open, or adopt a stated confession that the stories and <em>Deeper Roots</em> follow.</p></div>
+      <div class="card"><h3>4 · Translation</h3><p>The BSB is public domain: free for print, video and translation. The ESV and CSB need a license for a commercial series beyond their quotation limits.</p></div>
+      <div class="card"><h3>5 · Artists and voice</h3><p>Commission a lead illustrator, a narrator and a composer. Purely AI-generated art generally cannot be copyrighted in the US, and you will want to own this library.</p></div>
+      <div class="card"><h3>6 · Age band and languages</h3><p>The pilot film speaks to ages 4–8 and the book reaches to 12. Choose which languages get captions first, then dubs.</p></div>
+    </div>
+    <div class="files">Repository: ak3khurana/planets · branch claude/upbeat-hawking-4j369l · folder scarlet-thread/
+series-bible.md                  the full plan: vision, doctrine, chapter anatomy, art rules, video, roadmap
+scope-and-sequence.md            all 144 stories with passages and their line to Christ
+stories/001-in-the-beginning.md  the finished pilot chapter
+art/scenes/*.py, art/001/*.svg   the ten scene masters (layered vector) and their generators
+video/001-script.json            the narration script, shot by shot
+video/out/001-in-the-beginning.mp4, captions.srt, 001-youtube.md   the pilot episode, captions and upload text
+video/*.py, *.mjs, player.html   the open pipeline: voice, score, compositor, encoder</div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Scripture quotations: Berean Standard Bible, public domain. Illustrations, score and text are original to this project. The pilot narration is a synthetic scratch voice used only for timing.</div></footer>
+</body>
+</html>

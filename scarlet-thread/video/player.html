@@ -1,0 +1,250 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Scarlet Thread player</title>
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces.ttf)}
+@font-face{font-family:Fraunces;font-style:italic;src:url(fonts/Fraunces-Italic.ttf)}
+@font-face{font-family:Literata;src:url(fonts/Literata.ttf)}
+@font-face{font-family:Literata;font-style:italic;src:url(fonts/Literata-Italic.ttf)}
+html,body{margin:0;background:#0b0d1e;overflow:hidden}
+#scenes{position:absolute;inset:0;z-index:0}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0b0d1e}
+.scene{position:absolute;inset:0;will-change:opacity}
+.scene>*{position:absolute;left:-120px;top:-80px;width:2160px;height:1240px;will-change:transform}
+#dim{position:absolute;inset:0;background:#070918;opacity:0}
+.ov{position:absolute;opacity:0;color:#FFF3DA;text-align:center}
+#verse{left:200px;right:200px;bottom:84px;font:italic 400 50px/1.25 Literata,serif;text-shadow:0 2px 18px rgba(7,9,24,.85),0 0 3px rgba(7,9,24,.9)}
+#verse small{display:block;margin-top:14px;font:600 28px/1 Fraunces,serif;font-style:normal;color:#F4C04A;letter-spacing:.02em}
+#big{left:180px;right:180px;top:300px;font:500 82px/1.18 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;text-shadow:0 4px 30px rgba(7,9,24,.8)}
+#big small{display:block;margin-top:34px;font:600 40px/1 Fraunces,serif;color:#F4C04A}
+#label{left:0;right:0;top:90px;font:italic 500 56px/1 Fraunces,serif;color:#FFE7A3;text-shadow:0 2px 20px rgba(7,9,24,.9)}
+.card{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#FFF3DA;opacity:0}
+.card h1{margin:0;font:600 150px/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;letter-spacing:-.01em;text-shadow:0 6px 40px rgba(7,9,24,.7)}
+.card h2{margin:28px 0 0;font:500 58px/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100}
+.card p{margin:22px 0 0;font:500 34px/1 Fraunces,serif;color:#F4C04A;letter-spacing:.02em}
+.card svg{width:1100px;height:90px;margin:18px auto 0;overflow:visible}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scenes"></div>
+  <div id="dim"></div>
+  <div id="scrim" style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(rgba(7,9,24,0),rgba(7,9,24,.82) 62%);opacity:0"></div>
+  <div class="ov" id="verse"></div>
+  <div class="ov" id="big"></div>
+  <div class="ov" id="label"></div>
+  <div class="card" id="c-title"><h1>The Scarlet Thread</h1><svg viewBox="0 0 1100 90"><path class="cl" d="M20,50 C200,10 320,80 520,46 C640,26 640,80 560,72 C500,64 560,20 660,40 C820,72 940,24 1080,46"/></svg><h2>Story 1 · In the Beginning</h2><p>Genesis 1:1 – 2:3</p></div>
+  <div class="card" id="c-thread"><h1 style="font-size:120px">Follow the Thread</h1><svg viewBox="0 0 1100 90"><path class="cl" d="M20,46 C260,80 420,10 560,46 C700,82 860,14 1080,46"/></svg><p>John 1:1–14</p></div>
+  <div class="card" id="c-treasure"><h1 style="font-size:120px">Treasure Words</h1><svg viewBox="0 0 1100 90"><path class="cl" d="M120,46 C360,16 740,76 980,46"/></svg></div>
+  <div class="card" id="c-end"><p style="margin:0 0 26px">Next time</p><h2 style="margin:0;font-size:84px">The Garden and the Image-Bearers</h2><svg viewBox="0 0 1100 90"><path class="cl" d="M20,46 C260,12 420,82 560,46 C700,12 860,80 1080,46"/></svg><p style="color:#FFF3DA;opacity:.8">The Scarlet Thread · Story 2</p></div>
+  <div id="black" style="position:absolute;inset:0;background:#000;opacity:1"></div>
+</div>
+<script>
+{
+const Q = new URLSearchParams(location.search);
+const BUILD = Q.get('build') || 'build/001';
+const LAYERS = Q.get('layers') || '../art/build/001';
+
+// Per-scene direction: camera focus, push-in, and when the thread draws on (fractions of the scene's time on screen)
+const DIRECT = {
+  's00-deep':      { focus: [960, 560], zoom: [1.0, 1.10], pan: [40, -30], thread: [0.80, 0.97] },
+  's01-light':     { focus: [960, 480], zoom: [1.12, 1.0], pan: [30, -30], thread: [0.12, 0.55] },
+  's02-sky':       { focus: [960, 540], zoom: [1.0, 1.06], pan: [60, -60], thread: [0.05, 0.5] },
+  's03-land':      { focus: [960, 600], zoom: [1.0, 1.08], pan: [70, -70], thread: [0.05, 0.45] },
+  's04-lights':    { focus: [960, 420], zoom: [1.0, 1.07], pan: [60, -50], thread: [0.05, 0.6] },
+  's05-teem':      { focus: [960, 560], zoom: [1.0, 1.07], pan: [60, -60], thread: [0.05, 0.6] },
+  's06-creatures': { focus: [960, 640], zoom: [1.0, 1.08], pan: [80, -60], thread: [0.05, 0.5] },
+  's07-image':     { focus: [960, 470], zoom: [1.0, 1.12], pan: [20, -20], thread: [0.05, 0.35] },
+  's08-rest':      { focus: [960, 560], zoom: [1.0, 1.06], pan: [40, -40], thread: [0.05, 0.4] },
+  's09-word':      { focus: [1000, 600], zoom: [1.0, 1.10], pan: [60, -40], thread: [0.1, 0.55] },
+};
+// Scene-specific choreography layered on top of ambient(): id -> (t, u) => partial motion
+const E = x => ease(x);
+const FX = {
+  's00-deep': { 'L3-shimmer': (t) => ({ o: 0.75 + 0.25 * S(t * 2.3) }) },
+  's02-sky': {
+    'L1-above-far': (t, u) => ({ x: 50 * u }), 'L2-above-mid': (t, u) => ({ x: -70 * u }),
+    'L3-above-near': (t, u) => ({ x: 90 * u, y: -15 * u }), 'L4-streaks': (t, u) => ({ x: 160 * u }),
+  },
+  's03-land': {   // "let dry land appear": the land rises, the waters run off to the sides
+    'L1-far': (t, u) => ({ y: 160 * (1 - E(u * 5)) }), 'L2-mid': (t, u) => ({ y: 220 * (1 - E(u * 4.5 - 0.15)) }),
+    'L3-waters': (t, u) => ({ s: 1 + 0.10 * E(u * 4) }),
+    'L4-near': (t, u) => ({ y: 260 * (1 - E(u * 4 - 0.35)) }), 'L5-blossom': (t, u) => ({ s: 0.96 + 0.04 * E(u * 3 - 0.6) }),
+    'L6-front': (t, u) => ({ y: 300 * (1 - E(u * 3.5 - 0.5)) }),
+  },
+  's05-teem': { 'L1-sun': (t) => ({ r: t * 1.5 }) },
+  's07-image': {
+    'L3-man': (t) => ({ y: -4 * S(t * 0.9) }), 'L4-woman': (t) => ({ y: -4 * S(t * 0.9 + Math.PI) }),
+    'L5-motes': (t, u) => ({ y: -60 * u, o: 0.7 + 0.3 * S(t * 1.7) }),
+  },
+  's08-rest': { 'L1-glow': (t) => ({ s: 1 + 0.015 * S(t * 0.9) }), 'L0-sky': (t, u) => ({}) },
+  's09-word': {
+    'L5-glory': (t, u) => ({ o: 0.3 + 0.7 * E((u - 0.38) / 0.22), s: 0.97 + 0.03 * E((u - 0.38) / 0.22), r: 0 }),
+    'L3-star': (t) => ({ s: 1 + 0.04 * S(t * 1.8) }),
+  },
+};
+const FIXED = /border/;   // layers locked to the frame (woven borders)
+const TRANS = 2.0; // seconds of parallax push between scenes
+
+// Ambient motion by layer name: returns {x,y,r,s,o,sk} given local time t (s) and progress u (0..1)
+const S = Math.sin;
+function ambient(id, t, u, d) {
+  const m = { x: 0, y: 0, r: 0, s: 1, o: 1, sk: 0 };
+  if (/rays/.test(id)) m.r = t * 2.2;
+  if (/wings/.test(id)) { m.s = 1 + 0.014 * S(t * 1.1); m.y = -7 * S(t * 0.55); }
+  if (/(light|glory|-sun)$/.test(id)) m.s = 1 + 0.012 * S(t * 1.6);
+  if (/sea|swell|front|wave|water|lake|reflect/.test(id)) { m.y = (3 + 8 * d) * S(t * 0.9 + d * 3); m.x = 10 * S(t * 0.35 + d); }
+  if (/stars-?a|stars$|twinkle-?a/.test(id)) m.o = 0.72 + 0.28 * S(t * 1.4);
+  if (/stars-?b|twinkle(-?b)?$/.test(id)) m.o = 0.72 + 0.28 * S(t * 1.4 + Math.PI);
+  if (/cloud|mist/.test(id)) m.x = -120 * u;
+  if (/bird|flock|geese/.test(id)) { m.x = 220 * u; m.y = 7 * S(t * 1.3); }
+  if (/fish|school/.test(id)) { m.x = 150 * u; m.y = 5 * S(t * 1.1); }
+  if (/whale/.test(id)) { m.x = 110 * u; m.r = 0.8 * S(t * 0.45); }
+  if (/jelly/.test(id)) m.y = -70 * u + 6 * S(t * 1.5);
+  if (/kelp|weed|grass|fern|plants/.test(id)) m.sk = 1.3 * S(t * 0.9);
+  if (/darkleft/.test(id)) m.x = -190 * Math.min(1, u * 1.6);
+  if (/darkright/.test(id)) m.x = 190 * Math.min(1, u * 1.6);
+  if (/moon/.test(id)) m.y = -26 * u;
+  if (/people|figures|couple/.test(id)) m.s = 1 + 0.004 * S(t * 0.8);
+  return m;
+}
+
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const lerp = (a, b, u) => a + (b - a) * u;
+let TL, blocks = [], scenes = {};
+
+async function load() {
+  TL = await (await fetch(`${BUILD}/timeline.json`)).json();
+  // merge consecutive shots on the same scene into blocks
+  for (const s of TL.shots) {
+    const last = blocks[blocks.length - 1];
+    if (last && last.scene === s.scene) last.end = s.end;
+    else blocks.push({ scene: s.scene, start: s.start, end: s.end });
+  }
+  const box = document.getElementById('scenes');
+  for (const name of [...new Set(blocks.map(b => b.scene))]) {
+    const J = await (await fetch(`${LAYERS}/${name}/scene.json`)).json();
+    const el = document.createElement('div');
+    el.className = 'scene'; el.style.opacity = 0; box.appendChild(el);
+    const items = [];
+    for (const L of J.layers) {
+      const img = new Image(); img.src = `${LAYERS}/${name}/${L.id}.png`; el.appendChild(img);
+      await img.decode();
+      items.push({ ...L, el: img });
+      if (L.threads.length) {
+        const [bx, by, bw, bh] = J.bleed;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', `${bx} ${by} ${bw} ${bh}`);
+        svg.innerHTML = L.threads.join('');
+        el.appendChild(svg);
+        const paths = [...svg.querySelectorAll('path')].map(p => { const len = p.getTotalLength(); p.style.strokeDasharray = `${len} ${len + 10}`; return { p, len }; });
+        items.push({ ...L, id: L.id + '-live', el: svg, paths });
+      }
+    }
+    scenes[name] = { el, items };
+  }
+  document.querySelectorAll('.card .cl').forEach(p => {
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#F4C04A'); p.setAttribute('stroke-width', '7'); p.setAttribute('stroke-linecap', 'round');
+    const len = p.getTotalLength(); p.style.strokeDasharray = `${len} ${len}`; p.dataset.len = len;
+  });
+  await document.fonts.ready;
+  return TL.duration;
+}
+
+function placeScene(name, t, block, push, alpha) {
+  const D = DIRECT[name] || { focus: [960, 540], zoom: [1, 1.06], pan: [40, -40], thread: [0.05, 0.5] };
+  const dur = block.end - block.start;
+  const lt = t - block.start, u = Math.max(0, Math.min(1, lt / dur)), eu = ease(u);
+  const zoom = lerp(D.zoom[0], D.zoom[1], eu), pan = lerp(D.pan[0], D.pan[1], eu);
+  const S = scenes[name];
+  // alpha = reveal progress: a soft wipe uncovers the incoming scene from the right, the way the thread travels
+  S.el.style.opacity = 1;
+  S.el.style.zIndex = alpha < 1 ? 2 : 1;
+  const e = 100 - alpha * 125, m = alpha >= 1 ? 'none' : `linear-gradient(to right, transparent ${e.toFixed(2)}%, #000 ${(e + 25).toFixed(2)}%)`;
+  S.el.style.maskImage = m; S.el.style.webkitMaskImage = m;
+  for (const L of S.items) {
+    const d = L.depth, m = ambient(L.id, lt, u, d);
+    const fx = FX[name] && FX[name][L.id.replace(/-live$/, '')];
+    if (fx) Object.assign(m, fx(lt, u));
+    if (FIXED.test(L.id)) { L.el.style.transform = `translate(${(push * 0.35).toFixed(2)}px,0)`; continue; }
+    const sc = (1 + (zoom - 1) * (0.35 + 0.65 * d)) * m.s;
+    const tx = pan * (0.2 + 1.2 * d) + m.x + push * (0.3 + 0.7 * d);
+    const ox = (L.origin ? L.origin[0] : D.focus[0]) + 120, oy = (L.origin ? L.origin[1] : D.focus[1]) + 80;
+    L.el.style.transformOrigin = `${ox}px ${oy}px`;
+    L.el.style.transform = `translate(${tx.toFixed(2)}px,${m.y.toFixed(2)}px) rotate(${m.r.toFixed(3)}deg) scale(${sc.toFixed(5)}) skewX(${m.sk.toFixed(3)}deg)`;
+    L.el.style.opacity = m.o;
+    if (L.paths) {
+      const p = ease((u - D.thread[0]) / (D.thread[1] - D.thread[0]));
+      for (const { p: el, len } of L.paths) el.style.strokeDashoffset = (len * (1 - p)).toFixed(1);
+    }
+  }
+}
+
+function fadeWin(t, a, b, fi = 0.6, fo = 0.6) {
+  return Math.min(ease((t - a) / fi), ease((b - t) / fo));
+}
+
+window.renderFrame = (t) => {
+  // scenes
+  for (const name in scenes) { scenes[name].el.style.opacity = 0; scenes[name].el.style.maskImage = 'none'; }
+  const i = Math.max(0, blocks.findIndex(b => t >= b.start && t < b.end));
+  const cur = blocks[i], next = blocks[i + 1];
+  const tStart = next ? next.start - TRANS * 0.45 : Infinity;
+  if (next && t >= tStart && next.scene !== cur.scene) {
+    const p = ease((t - tStart) / TRANS);
+    placeScene(cur.scene, t, cur, -95 * p, 1);
+    placeScene(next.scene, t, next, 95 * (1 - p), p);
+  } else if (i > 0 && t < cur.start + TRANS * 0.55 && blocks[i - 1].scene !== cur.scene) {
+    const prev = blocks[i - 1], p = ease((t - (cur.start - TRANS * 0.45)) / TRANS);
+    placeScene(prev.scene, t, prev, -95 * p, 1);
+    placeScene(cur.scene, t, cur, 95 * (1 - p), p);
+  } else placeScene(cur.scene, t, cur, 0, 1);
+
+  // overlays
+  let dim = 0, verse = null, big = null, label = null;
+  for (const c of ['title', 'thread', 'treasure', 'end']) document.getElementById('c-' + c).style.opacity = 0;
+  for (const s of TL.shots) {
+    if (s.dim) dim = Math.max(dim, s.dim * fadeWin(t, s.start, s.end, 1, 1));
+    if (s.card) {
+      const a = fadeWin(t, s.start, s.end, 0.9, 0.9);
+      dim = Math.max(dim, 0.5 * a);
+      const el = document.getElementById('c-' + s.card);
+      el.style.opacity = a;
+      const k = ease((t - s.start - 0.4) / 2.2);
+      el.querySelectorAll('.cl').forEach(p => p.style.strokeDashoffset = (p.dataset.len * (1 - k)).toFixed(1));
+    }
+    if (s.verse && s.text) {
+      // estimate when the quoted words are spoken from their position in the narration text
+      const words = s.text.toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+      const vw = s.verse[0].toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+      let at = -1;
+      for (let k = 0; k < 4 && at < 0; k++) {   // tolerate a different first word ("And He made…" vs "He made…")
+        const key = vw.slice(k, k + 3).join(' ');
+        for (let w = 0; w < words.length; w++) if (words.slice(w, w + 3).join(' ') === key) { at = Math.max(0, w - k) / words.length; break; }
+      }
+      if (at < 0) at = Math.max(0, 1 - 6.5 / s.vdur);  // paraphrased in the narration: show it as the line closes
+      const a0 = s.voice + at * s.vdur - 0.2, a1 = Math.min(a0 + 7.5, s.end + 0.4);
+      const a = fadeWin(t, a0, a1, 0.7, 0.7);
+      if (a > 0) verse = [s.verse, a];
+    }
+    if (s.big) { const a = fadeWin(t, s.start + 0.4, s.end, 1, 1); if (a > 0) big = [s.big, a]; }
+    if (s.label) { const a = fadeWin(t, s.start + 0.3, s.end, 1, 1); if (a > 0) label = [s.label, a]; }
+  }
+  const set = (id, v, html) => { const el = document.getElementById(id); el.style.opacity = v ? v[1] : 0; if (v) el.innerHTML = html(v[0]); };
+  set('verse', verse, v => `${v[0]}<small>${v[1]}</small>`);
+  document.getElementById('scrim').style.opacity = verse ? verse[1] : 0;
+  set('big', big, v => `${v[0]}<small>${v[1]}</small>`);
+  set('label', label, v => v);
+  document.getElementById('dim').style.opacity = dim;
+  // open from black, close to black
+  const fade = Math.min(ease(t / 1.6), ease((TL.duration - t) / 2));
+  document.getElementById('black').style.opacity = (1 - fade).toFixed(3);
+};
+
+window.ready = load();
+}
+</script>
+</body>
+</html>
