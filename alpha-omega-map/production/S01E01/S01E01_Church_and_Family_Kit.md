@@ -3,19 +3,19 @@
 **Bible passage:** Genesis 1:1–5
 **Memory verse:** "In the beginning God created the heaven and the earth." (Genesis 1:1, KJV)
 **Big idea:** *God's light is stronger than any darkness, and Jesus is the Light of the world.*
-**Ages:** 4–12, with notes for each age group. **Time:** 45 minutes (the episode is about 17 minutes).
+**Ages:** 4–12, with notes for each age group. **Time:** 50 minutes. The episode is about 21 minutes.
 
 ---
 
-## The 45-minute lesson
+## The 50-minute lesson
 
 | Time | Activity |
 |---|---|
 | 0:00–0:05 | **Welcome game: "Lights Out, Lights On."** Dim the lights. Ask: "What's something that feels scary in the dark?" Then switch on one small flashlight: "What happened to the dark?" |
-| 0:05–0:22 | **Watch the episode.** Tell the kids: "Every time Truth the puppy growls, someone is telling a lie. Count the lies!" (There are four.) |
-| 0:22–0:32 | **Talk it over:** questions below, by age group. |
-| 0:32–0:40 | **Try it:** one of the experiments below. |
-| 0:40–0:45 | **Memory Verse Song and prayer.** Sing "In the Beginning" with the actions (clap, clap, whoosh, stomp, stomp). Pray together. |
+| 0:05–0:26 | **Watch the episode.** Tell the kids: "Every time Truth the puppy growls, someone is telling a lie. Count the lies!" (There are four.) |
+| 0:26–0:36 | **Talk it over:** questions below, by age group. |
+| 0:36–0:44 | **Try it:** one of the experiments below. |
+| 0:44–0:50 | **Memory Verse Song and prayer.** Sing "In the Beginning" with the actions (clap, clap, whoosh, stomp, stomp). Pray together. |
 
 ---
 

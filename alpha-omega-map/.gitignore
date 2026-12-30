@@ -12,3 +12,7 @@ assets/video/
 assets/instruments/
 assets/manifest.json
 assets/CREDITS.md
+
+# rendered videos and markers (delivered directly, too big for git)
+production/**/*.mp4
+production/**/*.r3ok

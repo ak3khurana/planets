@@ -59,14 +59,14 @@ A Bible channel for children must be marked **"Made for Kids"** on YouTube. That
 | Position | Top-right corner, inset 4% of frame width from the top and right edges |
 | Size | 6% of frame height (65 px on a 1080p master; 130 px on 4K) |
 | Look | White with a soft drop shadow, at 65% opacity |
-| Hidden during | The title sequence (the full logo is on screen) and the 20-second end slate |
+| Hidden during | The title sequence (the full logo is on screen) and the end slate |
 | Never over | A face, a verse card or a quiz answer. Layouts keep the top-right zone clear. |
 
-## End slate (burned in, 20 seconds)
+## End slate (burned in, 16–20 seconds)
 
-1. The memory verse card (Lora on parchment) and the reference (0–8 s).
-2. "Next time on the Map..." with a 5-second teaser clip (8–14 s).
-3. The full logo with the tagline, and the theme chorus instrumental (14–20 s).
+1. The memory verse card (Lora on parchment) and the reference (first 5 s).
+2. "Next time on the Map..." with about 8 seconds of the next episode's own footage playing in the card's window, or an illustration when that episode isn't animated yet.
+3. The full logo with the tagline, the take-home mission and the Map Clue, over the theme chorus instrumental.
 
 ## Thumbnails
 
@@ -82,7 +82,9 @@ A Bible channel for children must be marked **"Made for Kids"** on YouTube. That
 
 **Test:** shrink it to 160 pixels wide. A 5-year-old should still be able to say what's happening.
 
-### Episode 1 thumbnail concepts (make all three and test them)
+### Episode 1 thumbnail concepts
+
+A ("NO SUN?!") and B ("DRAGON?!") are made; Episode 2 has "100 ELEPHANTS?!" and "RAINING INSIDE?!". YouTube's Test & Compare doesn't run on Made-for-Kids videos, so the two are tested by hand, A-B-A over three weeks (`YOUTUBE_LAUNCH_STRATEGY.md`, section 6).
 
 | | Layout | Words |
 |---|---|---|
@@ -92,6 +94,6 @@ A Bible channel for children must be marked **"Made for Kids"** on YouTube. That
 
 ## Titles and descriptions
 
-- **Title pattern:** `Let There Be Light! | The Alpha & Omega Map S1 E1 | Genesis 1 for Kids`
+- **Title pattern:** `Let There Be Light! | Genesis 1 Creation Story for Kids | Alpha & Omega Map S1 E1`. The words parents search for go in the first 45 characters, because that's what a phone shows; the show name goes last.
 - **Description:** start with a one-sentence hook, then list the memory verse (KJV), the Bible passage, the science topics, the free church and family kit link, and the music credits.
-- **Chapters** (timestamps in the description help parents): Cold open, Theme, Into the Map, Let there be light, Light Lab, Selah Stop quiz, The door home, The Scarlet Thread, Memory Verse Song.
+- **Chapters** (timestamps in the description help parents and teachers): generated from the finished cut by `studio/audio/chapters.py`. The ready-to-paste titles, descriptions, tags and chapters for each episode are in `S01E0x/S01E0x_YouTube_Upload.md`.

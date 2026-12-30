@@ -653,7 +653,9 @@ class Short:
                         f'[0:a]afade=t=in:d=0.08,afade=t=out:st={fo:.3f}:d=0.5[m];[1:a]volume=0.45[w];'
                         f'[m][w]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[o]',
                         '-map', '[o]', '-ar', '48000', aud], check=True)
-        folder = self.ep['folder']; os.makedirs(folder, exist_ok=True)
+        # the spec's folder is relative to the project root (alpha-omega-map), two levels above this file
+        folder = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', self.ep['folder']))
+        os.makedirs(folder, exist_ok=True)
         out = f"{folder}/{self.s['id']}.mp4"
         n = round(self.dur * FPS)
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid,
