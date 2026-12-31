@@ -1,5 +1,6 @@
 """Compile a parsed episode + TTS into a frame-accurate production timeline."""
 import math
+import os
 import re
 from dataclasses import dataclass, field
 
@@ -7,6 +8,7 @@ import numpy as np
 
 import series
 import tts
+import script as _script
 from script import KIDS, spoken_lines
 
 FPS = 24
@@ -15,7 +17,8 @@ GAP_CHANGE = 0.39
 LEAD = 0.55
 TAIL = 0.5
 CHAPTER_LEAD = 2.0
-NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+       "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
 
 VIRTUE_COLORS = ["#ffc83d", "#3d8bff", "#ff6fa8", "#4cd07d", "#ff8a2b", "#3ed6e0", "#9b6bff", "#ff4d4d", "#9be04a", "#dde8ff"]
 
@@ -105,16 +108,34 @@ class Synth:
 
 def chorus_speakers(onstage):
     kids = [k for k in KIDS if k in onstage] or KIDS
+    if tts.CBX:      # ENGINE 4: natural voices pace freely, so a smaller chorus (lead + 3) stays crisp
+        lead = [CHORUS_LEAD] if CHORUS_LEAD in kids else []
+        kids = (lead + [k for k in kids if k not in lead])[:4]
     return kids
 
 
 CHORUS_LEAD = None     # v3: the episode's focus character leads the chorus, a little louder
+CHOIR = list(KIDS)     # who voices the automatic chorus lines (mantra, verse, bye-bye)
 
 
 def mix_chorus(clips, lead=None):
     n = max(len(c.audio) for c in clips) + int(0.08 * tts.SR)
     out = np.zeros(n, dtype=np.float32)
     rng = np.random.default_rng(1)
+    if tts.CBX and lead is not None and len(clips) > 1:
+        # ENGINE 4: fit every voice to the lead's length so the chorus lands together
+        import pedalboard as pb
+        L = len(clips[lead].audio)
+        fitted = []
+        for i, c in enumerate(clips):
+            r = len(c.audio) / L
+            if i != lead and 0.7 < r < 1.4 and abs(r - 1) > 0.02:
+                a = pb.time_stretch(c.audio[None, :], tts.SR, stretch_factor=r, high_quality=True)[0]
+                c = tts.Clip(a.astype(np.float32), c.words)
+            fitted.append(c)
+        clips = fitted
+        n = max(len(c.audio) for c in clips) + int(0.08 * tts.SR)
+        out = np.zeros(n, dtype=np.float32)
     for i, c in enumerate(clips):
         if lead is None:
             off = int(rng.uniform(0, 0.06) * tts.SR)
@@ -125,7 +146,7 @@ def mix_chorus(clips, lead=None):
         rms = np.sqrt(np.mean(c.audio ** 2)) + 1e-9
         g = (1.0 if i == lead else 0.5) * 0.1 / rms
         out[off:off + len(c.audio)] += c.audio * g
-    words = clips[0].words
+    words = clips[lead].words if (tts.CBX and lead is not None) else clips[0].words
     peak = np.abs(out).max() or 1
     out = out / peak * 0.9
     return tts.Clip(out, words)
@@ -211,12 +232,27 @@ def engine_v3(ep):
         return False
 
 
+def engine_v4(ep):
+    """ENGINE: 4 (the five-season plan): warm natural art grade, rolling hills, new voices."""
+    try:
+        return int(str(ep.header.get("ENGINE", "0")).strip() or 0) >= 4
+    except ValueError:
+        return False
+
+
 def compile_episode(ep, onstage_lookup=None):
     series.set_active(ep.header.get("SERIES", 1))
+    if series.ACTIVE >= 11:                       # five-season cast names in subtitles
+        SPEAKER_LABEL.update(SPEAKER_LABEL_V4)
     V3 = engine_v3(ep)
     tts.EXPRESSIVE = V3
-    global CHORUS_LEAD
+    # ENGINE 4: natural neural voices (Chatterbox). VV_CBX=0 falls back to the fast Kokoro voices
+    # (tools/preview.py does so by default, for quick picture checks).
+    tts.CBX = engine_v4(ep) and os.environ.get("VV_CBX", "1") != "0"
+    global CHORUS_LEAD, KIDS, CHOIR
     CHORUS_LEAD = ep.header.get("THUMB_CHAR", "").strip() or None
+    KIDS = list(_script.KIDS_S) if series.ACTIVE >= 11 else list(_script.KIDS)
+    CHOIR = chorus_speakers(KIDS)
     SID = series.ACTIVE
     num = int(ep.header["EPISODE"])
     finale = series.finale(num)
@@ -238,7 +274,7 @@ def compile_episode(ep, onstage_lookup=None):
     auto["mantra_n"] = synth.add(mantra, "NARRATOR", "happy")
     auto["your_turn"] = synth.add("Now YOU say it!", "NARRATOR", "excited")
     auto["all_together"] = synth.add("One more time, all together!", "NARRATOR", "excited")
-    auto["mantra_all"] = [synth.add(mantra, k, "joyful") for k in KIDS]
+    auto["mantra_all"] = [synth.add(mantra, k, "joyful") for k in CHOIR]
     auto["wonderful"] = synth.add("Wonderful!", "NARRATOR", "joyful")
     auto["quiz_intro"] = synth.add("Quiz time! Let's see what you remember!", "NARRATOR", "excited")
     auto["quiz_outro"] = synth.add("Amazing remembering! You're a Virtue Valley superstar!", "NARRATOR", "joyful")
@@ -248,7 +284,7 @@ def compile_episode(ep, onstage_lookup=None):
     else:
         auto["outro1"] = synth.add("Thank you for growing with us in Virtue Valley. Remember...", "NARRATOR", "loving")
         auto["outro2"] = synth.add("The valley is always here for you. Goodbye, little hearts!", "NARRATOR", "loving")
-    auto["bye"] = [synth.add("Bye-bye!", k, "joyful") for k in KIDS]
+    auto["bye"] = [synth.add("Bye-bye!", k, "joyful") for k in CHOIR]
     if SID > 1:
         auto["v_together"] = synth.add("Now let's say it together!", "NARRATOR", "excited")
         auto["v_hide1"] = synth.add("Uh-oh! Some words are hiding! Can you still say it?", "NARRATOR", "excited")
@@ -283,9 +319,9 @@ def compile_episode(ep, onstage_lookup=None):
         if seg.type == "VERSE":
             vt = seg.fields["TEXT"]
             seg.fields["_read"] = synth.add(vt, "bo", "loving", "slow")
-            seg.fields["_kids"] = [synth.add(vt, k, "happy") for k in KIDS]
+            seg.fields["_kids"] = [synth.add(vt, k, "happy") for k in CHOIR]
             seg.fields["_ref"] = synth.add(speak_ref(seg.params["ref"]), "NARRATOR", "happy")
-            seg.fields["_refkid"] = [synth.add(speak_ref(seg.params["ref"]), k, "joyful") for k in KIDS]
+            seg.fields["_refkid"] = [synth.add(speak_ref(seg.params["ref"]), k, "joyful") for k in CHOIR]
         if seg.type == "QUIZ":
             for i, q in enumerate(seg.quiz):
                 q["_q"] = synth.add(f"Question {NUM[i + 1]}. {q['Q']}", "NARRATOR", "happy")
@@ -563,7 +599,7 @@ def compile_episode(ep, onstage_lookup=None):
                     if last_spk is not None:
                         t += GAP_SAME if it.speaker == last_spk else GAP_CHANGE
                     if it.speaker == "ALL":
-                        clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in KIDS])
+                        clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in CHOIR])
                         actors = list(KIDS)
                     else:
                         clip = synth.get(synth.add(it.text, it.speaker, it.emotion, it.delivery))
@@ -594,7 +630,7 @@ def compile_episode(ep, onstage_lookup=None):
                     if last_spk is not None:
                         t += GAP_CHANGE
                     if it.speaker == "ALL":
-                        clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in KIDS])
+                        clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in CHOIR])
                         actors = list(KIDS)
                     else:
                         clip = synth.get(synth.add(it.text, it.speaker, it.emotion, it.delivery))
@@ -624,7 +660,7 @@ def compile_episode(ep, onstage_lookup=None):
                 if last_spk is not None:
                     t += 0.5
                 if it.speaker == "ALL":
-                    clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in KIDS])
+                    clip = clip_of([synth.add(it.text, k, it.emotion, it.delivery) for k in CHOIR])
                     actors = list(KIDS)
                     plan.card["amen"] = t
                 else:
@@ -776,6 +812,9 @@ def place_reminders(plans, v3=False):
 SPEAKER_LABEL = {"NARRATOR": None, "HOST": None, "ALL": "Everyone", "bo": "Grandpa Bo", "clover": "Mama Clover",
                  "gigi": "Gigi", "shelly": "Shelly", "ruby": "Ruby", "benny": "Benny", "cody": "Cody", "brij": "Brij",
                  "applewood": "Mother Applewood"}
+# the five-season cast names (SEASON: header)
+SPEAKER_LABEL_V4 = dict(SPEAKER_LABEL, bo="Grandpa Barnaby", clover="Mama Maple", gigi="Gracie", shelly="Lily",
+                        benny="Sunny", cody="Dash", brij="Ezra", pip="Pip", olive="Miss Olive")
 
 
 def _sub_chunks(words, max_chars):

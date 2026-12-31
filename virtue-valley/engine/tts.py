@@ -35,6 +35,9 @@ VOICES = {
     "benny": dict(voice="am_puck:0.55,af_sky:0.45", speed=1.0, semis=2.2, formant=0.8, air=1.5),
     "cody": dict(voice="am_liam:0.5,af_sky:0.5", speed=1.08, semis=2.5, formant=1.0, air=1.5),
     "brij": dict(voice="hm_psi:0.45,am_michael:0.2,af_sky:0.35", speed=1.0, semis=2.2, formant=0.8, air=1.5),
+    # five-season characters (quick-preview voices; the real cast is VOICES_V4)
+    "pip": dict(voice="af_bella:0.6,af_sky:0.4", speed=1.0, semis=3.0, formant=1.2, air=1.8),
+    "olive": dict(voice="af_kore", speed=0.95, semis=-0.5, formant=-0.3, air=1.0),
 }
 
 VOICES_V1 = {
@@ -116,6 +119,8 @@ def style(spec):
 
 
 def params(speaker, emotion=None, delivery=None):
+    if CBX:
+        return params_v4(speaker, emotion, delivery)
     v = dict(VOICES[speaker])
     sp, se, g = 1.0, 0.0, 0.0
     if emotion in EMO:
@@ -517,13 +522,23 @@ def synth_many(requests, concurrency=None):
     os.makedirs(CACHE, exist_ok=True)
     out = []
     todo = 0
+    if CBX:                               # ENGINE 4: speak every missing line in one batch first
+        need, seen = [], set()
+        for text, speaker, emotion, delivery in requests:
+            p = params(speaker, emotion, delivery)
+            key = _key(text, p)
+            if key not in seen and not os.path.exists(os.path.join(CACHE, key + ".json")):
+                seen.add(key)
+                need.append((key, text, p))
+        if need:
+            _cbx_run(need)
     for text, speaker, emotion, delivery in requests:
         p = params(speaker, emotion, delivery)
         key = _key(text, p)
         wav = os.path.join(CACHE, key + ".npy")
         js = os.path.join(CACHE, key + ".json")
         if not (os.path.exists(wav) and os.path.exists(js)):
-            a, words = render_line(text, p)
+            a, words = _cbx_post(key, text, p) if p.get("engine") == "cbx1" else render_line(text, p)
             np.save(wav + ".tmp.npy", a)
             os.replace(wav + ".tmp.npy", wav)
             with open(js, "w") as f:
@@ -538,3 +553,198 @@ def synth_many(requests, concurrency=None):
 
 def synth(text, speaker, emotion=None, delivery=None):
     return synth_many([(text, speaker, emotion, delivery)])[0]
+
+
+# ================================================================== ENGINE 4: natural neural voices
+# Client feedback on the Kokoro cast: line endings and some characters "sound robotic". The causes
+# were the pitch/formant shifting applied to the finished audio, voice blends and hard trims. From
+# ENGINE 4 every line is spoken by Chatterbox Turbo (ResembleAI, MIT licence), which clones a short
+# reference clip per character and speaks with its own natural melody, breath and timing. The
+# children's references are made once from Kokoro with a gentle lift; nothing is pitch-shifted
+# afterwards. Every take is checked by speech recognition (tools/cbx_worker.py) and retried if a
+# word is missed. Style tags ([happy], [fear], [surprised], [whispering]) colour the delivery.
+CBX = False                       # set per episode by timeline.compile_episode (ENGINE >= 4)
+CBX_PY = os.environ.get("VV_CBX_PY", "/home/user/venvs/cbx/bin/python")
+CBX_WORKER = os.path.join(ROOT, "tools", "cbx_worker.py")
+REFS = os.path.join(ROOT, "build", "voices")
+REF_TEXT = ("Good morning, everyone! Today is a very special day in the valley. The sun is warm, "
+            "the birds are singing, and I have a wonderful story to tell you. Are you ready? Let's begin!")
+# reference recipe per character: Kokoro voice, pitch lift (semitones), formant lift, speed
+VOICES_V4 = {
+    "NARRATOR": ("af_heart", 0.0, 0.0, 1.0),        # warm storyteller
+    "HOST": ("af_heart", 0.0, 0.0, 1.0),
+    "bo": ("am_michael", -1.5, -0.8, 0.9),          # Grandpa Barnaby: warm, slow, low
+    "clover": ("af_sarah", 0.0, 0.0, 0.98),         # Mama Maple: warm mother
+    "olive": ("af_kore", -0.5, -0.3, 0.96),         # Miss Olive: calm, low, wise
+    "applewood": ("af_kore", -1.5, -0.8, 0.9),      # Mother Applewood: old and soft
+    "gigi": ("af_bella", 2.0, 0.6, 1.03),           # Gracie (~250 Hz)
+    "shelly": ("af_nicole", 3.5, 1.5, 0.98),        # Lily: soft, shy
+    "ruby": ("af_aoede", 2.5, 1.0, 1.02),           # Ruby: bright, confident
+    "benny": ("af_river", 2.0, 1.0, 1.0),           # Sunny (~195 Hz)
+    "cody": ("af_nova", 2.0, 1.2, 1.05),            # Dash: quick, high energy (~240 Hz)
+    "brij": ("af_alloy", 2.0, 1.0, 0.98),           # Ezra: calm, a little older (~175 Hz)
+    "pip": ("af_bella", 4.5, 2.5, 1.0),             # Pip: the littlest (~285 Hz)
+}
+TAGS_V4 = {"happy": "[happy]", "joyful": "[happy]", "excited": "[happy]", "proud": "[happy]",
+           "scared": "[fear]", "surprised": "[surprised]", "angry": "[angry]"}
+CBX_RULES = [(r"\bthe LORD\b", "the Lord"), (r"\bThe LORD\b", "The Lord"), (r"\bLORD\b", "Lord"),
+             (r"(?i)\bhmm-hmm\b", "Mm-hmm")]
+LEVEL_V4 = -23.5                  # active RMS (dBFS) of a line, matched to the Kokoro cast's level
+
+
+def cbx_text(text):
+    t = text.replace("—", ", ").replace("–", ", ").replace("…", "...")
+    t = re.sub(r"\.{3,}", "...", t)
+    t = re.sub(r"\b([A-Z][A-Z'\-]+)\b", lambda m: m.group(1) if m.group(1) in SMALL_CAPS | {"LORD"}
+               else m.group(1).lower(), t)
+    for a, b in CBX_RULES:
+        t = re.sub(a, b, t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return re.sub(r"\s+([,.!?;:])", r"\1", t)
+
+
+def params_v4(speaker, emotion=None, delivery=None):
+    g = 0.0
+    if emotion in EMO:
+        g += EMO[emotion][2] * 0.5
+    tag = TAGS_V4.get(emotion, "")
+    if speaker == "NARRATOR" and not tag:
+        tag = "[narration]"               # a storyteller's melody (measured: wider, slower)
+    if delivery == "whisper":
+        tag, g = "[whispering]", g - 2.0
+    elif delivery == "shout":
+        tag, g = tag or "[happy]", g + 1.5
+    return dict(engine="cbx1", ref=list(VOICES_V4.get(speaker, VOICES_V4["NARRATOR"])), tag=tag,
+                gain=round(g, 2), air=1.2, whisper=delivery == "whisper", shout=delivery == "shout")
+
+
+def ref_path(recipe):
+    voice, semis, formant, speed = recipe
+    name = f"{voice}_{semis:+.1f}_{formant:+.1f}_{speed:.2f}.wav"
+    path = os.path.join(REFS, name)
+    if not os.path.exists(path):
+        import pedalboard as pb
+        import soundfile as sf
+        os.makedirs(REFS, exist_ok=True)
+        a, sr = engine().create(REF_TEXT, voice=style(voice), speed=speed, lang="en-us")
+        a = np.asarray(a, np.float32)
+        if abs(formant) > 0.05:
+            a = pb.time_stretch(a[None], sr, stretch_factor=1.0, pitch_shift_in_semitones=formant,
+                                high_quality=True, preserve_formants=False)[0]
+        if abs(semis - formant) > 0.05:
+            a = pb.time_stretch(a[None], sr, stretch_factor=1.0, pitch_shift_in_semitones=semis - formant,
+                                high_quality=True, preserve_formants=True)[0]
+        sf.write(path + ".tmp.wav", a, sr)
+        os.replace(path + ".tmp.wav", path)
+    return path
+
+
+def _cbx_run(todo):
+    """todo: [(key, text, params)]. Speaks every missing line in one go (model loaded once per process)."""
+    import subprocess
+    raw = os.path.join(CACHE, "cbx_raw")
+    os.makedirs(raw, exist_ok=True)
+    jobs = []
+    for key, text, p in todo:
+        say = cbx_text(text)
+        jobs.append(dict(ref=ref_path(p["ref"]), text=(p["tag"] + " " + say) if p["tag"] else say, expect=say,
+                         out=os.path.join(raw, key + ".wav"), meta=os.path.join(raw, key + ".json")))
+    jobs = [j for j in jobs if not (os.path.exists(j["out"]) and os.path.exists(j["meta"]))]
+    if not jobs:
+        return
+    jf = os.path.join(raw, f"jobs_{os.getpid()}.json")
+    with open(jf, "w") as f:
+        json.dump(jobs, f)
+    n = max(1, int(os.environ.get("VV_CBX_PROCS", "1")))
+    threads = max(1, int(os.environ.get("VV_CBX_THREADS", str(max(1, (os.cpu_count() or 4) // n)))))
+    print(f"  voices: {len(jobs)} lines with Chatterbox ({n} x {threads} threads)", flush=True)
+    procs = [subprocess.Popen([CBX_PY, CBX_WORKER, jf, "--shard", f"{i}/{n}", "--threads", str(threads)])
+             for i in range(n)]
+    for pr in procs:
+        pr.wait()
+    missing = [j for j in jobs if not os.path.exists(j["meta"])]
+    if missing:
+        raise RuntimeError(f"Chatterbox failed on {len(missing)} lines, e.g. {missing[0]['expect'][:60]}")
+
+
+def _map_words(words, asr, dur):
+    """Script words -> times, from the recogniser's word timings (matched by spelling)."""
+    import difflib
+    sw = [re.sub(r"[^a-z0-9']", "", w.lower()) for w in words]
+    aw = [re.sub(r"[^a-z0-9']", "", w[2].lower()) for w in asr]
+    times = [None] * len(words)
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, sw, aw, autojunk=False).get_opcodes():
+        if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1):
+            for k in range(i2 - i1):
+                times[i1 + k] = (asr[j1 + k][0], asr[j1 + k][1])
+        elif tag == "replace":
+            s, e = asr[j1][0], asr[j2 - 1][1]
+            for k in range(i2 - i1):
+                times[i1 + k] = (s + (e - s) * k / (i2 - i1), s + (e - s) * (k + 1) / (i2 - i1))
+    i = 0
+    while i < len(times):
+        if times[i] is None:
+            j = i
+            while j < len(times) and times[j] is None:
+                j += 1
+            s = times[i - 1][1] if i > 0 else 0.0
+            e = times[j][0] if j < len(times) else dur
+            e = max(e, s + 0.05 * (j - i))
+            for k in range(i, j):
+                times[k] = (s + (e - s) * (k - i) / (j - i), s + (e - s) * (k - i + 1) / (j - i))
+            i = j
+        else:
+            i += 1
+    out, last = [], 0.0
+    for w, (s, e) in zip(words, times):
+        s = min(max(s, last), dur)
+        e = min(max(e, s + 0.02), dur)
+        out.append([round(s, 3), round(e, 3), w])
+        last = s
+    return out
+
+
+def _chain_v4(p):
+    import pedalboard as pb
+    fx = [pb.HighpassFilter(cutoff_frequency_hz=70),
+          pb.PeakFilter(cutoff_frequency_hz=250, gain_db=-1.0, q=0.8),
+          pb.PeakFilter(cutoff_frequency_hz=3200, gain_db=1.5, q=0.9),
+          pb.HighShelfFilter(cutoff_frequency_hz=8000, gain_db=p["air"], q=0.7),
+          pb.Compressor(threshold_db=-22, ratio=2.2, attack_ms=8, release_ms=120)]
+    return pb.Pedalboard(fx)
+
+
+def _cbx_post(key, text, p):
+    import soundfile as sf
+    from scipy.signal import resample_poly
+    raw = os.path.join(CACHE, "cbx_raw")
+    a, sr = sf.read(os.path.join(raw, key + ".wav"), dtype="float32")
+    with open(os.path.join(raw, key + ".json")) as f:
+        meta = json.load(f)
+    # gentle trim: keep a breath of room at both ends and fade, never cut a word's tail off hard
+    peak = float(np.max(np.abs(a))) or 1.0
+    idx = np.where(np.abs(a) > 0.02 * peak)[0]
+    if len(idx):
+        s = max(0, idx[0] - int(0.03 * sr))
+        e = min(len(a), idx[-1] + int(0.14 * sr))
+        a = a[s:e].copy()
+        off = s / sr
+    else:
+        off = 0.0
+    fi, fo = int(0.01 * sr), min(len(a) // 3, int(0.08 * sr))
+    a[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)
+    a[len(a) - fo:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))).astype(np.float32)
+    dur = len(a) / sr
+    asr = [[w[0] - off, w[1] - off, w[2]] for w in meta["words"]]
+    words = _map_words(text.split(), asr, dur)
+    a = resample_poly(a, SR, sr).astype(np.float32) if sr != SR else a
+    a = _chain_v4(p)(a[None, :], SR)[0]
+    hop = 480
+    n = len(a) // hop
+    if n > 2:
+        e = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, axis=1))
+        act = e[e > e.max() * 0.1]
+        lvl = 20 * np.log10(np.sqrt(np.mean(act ** 2)) + 1e-9)
+        a = a * 10 ** ((LEVEL_V4 + p["gain"] - lvl) / 20)
+    a = np.clip(a, -0.98, 0.98).astype(np.float32)
+    return a, words

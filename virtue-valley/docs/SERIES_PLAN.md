@@ -1,3 +1,5 @@
+> **SUPERSEDED** by `docs/SEASONS_PLAN.md` (five seasons × twenty virtues, ~20-minute episodes). Kept for reference.
+
 # Virtue Valley: Master Series Plan (25 series × 10 episodes)
 
 *"Little Hearts, Big Values" → "The Fruit of the Spirit" → … → "The Greatest Is Love."*

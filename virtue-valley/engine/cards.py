@@ -16,7 +16,41 @@ from fxlib import star_path
 
 INK = "#2b2233"
 OPT_COLS = {"A": "#ff5c6c", "B": "#3d8bff", "C": "#2fbf71"}
+# ENGINE 4 (set per episode by render.set_look): the cards' neon UI colours become warm, moderate ones
+# (terracotta, cornflower, sage, honey, plum) and the title card opens on a soft warm glow, not a white
+# flash. Everything is also warm-graded (art.warm_grade). False = the older cards, unchanged.
+V4 = False
+_SOFT = {"#ff5c6c": "#e0796c", "#3d8bff": "#6b8fd0", "#2fbf71": "#5aa97a", "#ff2a2a": "#d65a4e", "#3ea6ff": "#6a9fd4",
+         "#ffd23f": "#f0c45c", "#7dffb0": "#b5e0bd", "#7fd0ff": "#a9d0ea", "#ff5c8a": "#df7b8f", "#ff8a2b": "#e89350",
+         "#9b6bff": "#9884c8", "#b6f06a": "#d3e39a", "#45b649": "#86b062", "#ffe066": "#ffe08c", "#ffb703": "#eeb04a",
+         # faithcards (icons, verse game, chart, prayer)
+         "#ff4f7d": "#df6f86", "#ff6f9a": "#e2829a", "#e8504a": "#d0675c", "#5aa8e8": "#79a8d2", "#47c46a": "#6aae76",
+         "#ffb21a": "#eaae48", "#2fb7a8": "#5aa89e", "#3d7bff": "#6a8ccc", "#ff5a4a": "#e06b5e", "#6b7bff": "#8590cc",
+         "#2fb56a": "#5aa777", "#ffd34d": "#f2c862", "#7ab8e8": "#8db6d6"}
+
+
+def soft(col):
+    """A card colour in the current look (ENGINE 4: its warm, moderate stand-in)."""
+    return _SOFT.get(col, col) if V4 else col
 KIDS = ["gigi", "shelly", "ruby", "benny", "cody", "brij"]
+
+
+def five_season():
+    """The five-season plan (script header SEASON: n -> series 11+): Pip and Miss Olive join the line-ups.
+    Older episodes keep their line-ups exactly."""
+    return series.ACTIVE >= 11
+
+
+def kids():
+    """The young friends in a row: Pip, the littlest, stands in the middle in the five-season episodes."""
+    return KIDS[:3] + ["pip"] + KIDS[3:] if five_season() else KIDS
+
+
+def side_scale(cid, h=520):
+    """Scale for a character standing at the side of a card, `h` px tall (Pip stays the smallest)."""
+    if cid == "applewood":
+        return 0.6 * h / 520
+    return h / max(CAST[cid].height, 240)
 VIRTUE_NAMES = ["Honesty", "Integrity", "Compassion", "Kindness", "Hard Work", "Punctuality", "Meticulousness",
                 "Courage", "Honoring Parents", "Respecting Elders"]
 
@@ -257,7 +291,7 @@ def countdown_ring(c, cx, cy, r, t, t0, secs, col):
         draw_text(c, str(n), 0, r * 0.36, font("title", r * 1.0), shade(col, -0.25), "center")
         c.restore()
     else:
-        c.drawPath(smooth_open([(-r * 0.4, 0), (-r * 0.1, r * 0.3), (r * 0.45, -r * 0.35)], 0.2), stroke("#2fbf71", 18, a))
+        c.drawPath(smooth_open([(-r * 0.4, 0), (-r * 0.1, r * 0.3), (r * 0.45, -r * 0.35)], 0.2), stroke(soft("#2fbf71"), 18, a))
     c.restore()
 
 
@@ -268,7 +302,7 @@ def option_pill(c, x, y, w, h, letter, text, t, appear_t, hl=0.0, state=None):
         return
     k = ease_out_back(clamp(u / 0.45, 0, 1))
     a = clamp(u / 0.2, 0, 1)
-    col = OPT_COLS[letter]
+    col = soft(OPT_COLS[letter])
     dim = 0.45 if state == "wrong" else 1.0
     c.save()
     c.translate(x + w / 2, y + h / 2)
@@ -289,7 +323,7 @@ def option_pill(c, x, y, w, h, letter, text, t, appear_t, hl=0.0, state=None):
     for i, ln in enumerate(lines[:2]):
         draw_text(c, ln, h + 26, y0 + i * lh, f, INK, "left", alpha=a * dim)
     if state == "correct":
-        c.drawCircle(w - h / 2 - 6, h / 2, h * 0.34, fill("#2fbf71"))
+        c.drawCircle(w - h / 2 - 6, h / 2, h * 0.34, fill(soft("#2fbf71")))
         c.drawPath(smooth_open([(w - h / 2 - 28, h / 2), (w - h / 2 - 10, h / 2 + 18), (w - h / 2 + 18, h / 2 - 16)], 0.2), stroke("#ffffff", 9))
     c.restore()
 
@@ -379,7 +413,7 @@ def teaser_banner(c, rel):
     c.translate(330, 120)
     c.rotate(-4 + 1.5 * math.sin(rel * 2))
     c.scale(k, k)
-    ribbon(c, 0, 0, "NEXT TIME...", "#9b6bff", 58, 1.0)
+    ribbon(c, 0, 0, "NEXT TIME...", soft("#9b6bff"), 58, 1.0)
     draw_text(c, "on Virtue Valley", 0, 84, font("hand", 44), "#ffffff", "center", outline_color="#3a2066", outline_w=7)
     c.restore()
 
@@ -387,23 +421,32 @@ def teaser_banner(c, rel):
 def fruit_row(c, cx, cy, n_lit, r, t, new_idx=None, new_u=9.0):
     N = series.cfg()["counter_n"]
     gap = r * 2.7
-    x0 = cx - gap * (N - 1) / 2
+    per, rows = N, 1
+    if N > 12:
+        # a long season (20 fruits): two rows of ten, a little smaller, the second row nudged half a
+        # step so the fruits nest; the pair of rows sits where the single row was
+        per, rows = (N + 1) // 2, 2
+        r *= 0.85
+        gap = r * 3.0
+    x0 = cx - gap * (per - 1) / 2 - (gap * 0.25 if rows > 1 else 0)
     for i in range(N):
-        x = x0 + i * gap
+        row = i // per
+        x = x0 + (i % per) * gap + row * gap * 0.5
+        y = cy if rows == 1 else cy - r * 1.2 + row * r * 2.45
         col = series.color(i + 1)
         if i < n_lit and i != new_idx:
-            glow(c, x, cy, r * 2.4, col, 0.5)
-            fxlib.fruit_shape(c, x, cy, r, col, True, math.sin(t * 2 + i))
+            glow(c, x, y, r * 2.4, col, 0.5)
+            fxlib.fruit_shape(c, x, y, r, col, True, math.sin(t * 2 + i))
         elif i == new_idx:
             k = ease_out_back(clamp(new_u / 0.6, 0, 1))
             if k > 0:
-                glow(c, x, cy, r * (2.4 + 3 * (1 - clamp(new_u / 1.5, 0, 1))), col, 0.7)
-                fxlib.fruit_shape(c, x, cy, r * k, col, True, math.sin(t * 2 + i))
+                glow(c, x, y, r * (2.4 + 3 * (1 - clamp(new_u / 1.5, 0, 1))), col, 0.7)
+                fxlib.fruit_shape(c, x, y, r * k, col, True, math.sin(t * 2 + i))
             else:
-                fxlib.fruit_shape(c, x, cy, r, col, False)
+                fxlib.fruit_shape(c, x, y, r, col, False)
         else:
-            c.drawCircle(x, cy, r * 0.75, fill("#ffffff", alpha=0.25))
-            c.drawCircle(x, cy, r * 0.75, stroke("#ffffff", 3, 0.6))
+            c.drawCircle(x, y, r * 0.75, fill("#ffffff", alpha=0.25))
+            c.drawCircle(x, y, r * 0.75, stroke("#ffffff", 3, 0.6))
 
 
 # The top-right corner (x 1684-1824, y 54-154) is kept free for the channel watermark, which sits
@@ -474,7 +517,7 @@ def logo(c, cx, cy, s, t, t_in=0.0, tagline=True, alpha=1.0):
             c.save()
             c.translate(x + cw / 2, y - 260 * drop + wob)
             c.rotate(3 * math.sin(t * 1.4 + k))
-            gcol = ["#ffe066", "#ffb703"] if row == 0 else ["#b6f06a", "#45b649"]
+            gcol = [soft(g_) for g_ in (["#ffe066", "#ffb703"] if row == 0 else ["#b6f06a", "#45b649"])]
             sh = lin(0, -110, 0, 0, [gcol[0], gcol[1]])
             draw_text(c, ch, 0, 0, f, "#ffffff", "center", outline_color="#3a1f4d", outline_w=22, alpha=alpha,
                       shadow=(0, 12, "#1a1028", 0.35, 4))
@@ -544,7 +587,9 @@ def title_card(r, c, plan, t, rel, state):
     c.drawPaint(fill(shader=lin(0, 0, 0, H, [hexc("#2a1650", 0.35), hexc("#000000", 0), hexc("#2a1650", 0.45)], [0, 0.5, 1])))
     rays(c, 960, 380, rel, "#fff1a6", 0.10)
     bokeh(c, rel, r.color, 30, 5, 0.2)
-    if rel < 0.6:
+    if V4 and rel < 1.2:
+        c.drawPaint(fill("#fff1d8", alpha=0.3 * (1 - ease(rel / 1.2))))      # a soft warm glow, never a white flash
+    elif rel < 0.6 and not V4:
         c.drawPaint(fill("#ffffff", alpha=0.8 * (1 - rel / 0.6)))
     # logo: big, then rises
     up = ease(clamp((rel - 5.3) / 0.8, 0, 1))
@@ -554,12 +599,15 @@ def title_card(r, c, plan, t, rel, state):
     # characters pop in
     order = ["bo", "gigi", "shelly", "ruby", "clover", "benny", "cody", "brij"]
     xs = [200, 410, 610, 800, 1120, 1310, 1510, 1720]
+    if five_season():
+        order = ["bo", "gigi", "shelly", "ruby", "pip", "clover", "olive", "benny", "cody", "brij"]
+        xs = [175, 360, 535, 710, 880, 1050, 1250, 1450, 1610, 1765]
     for i, (cid, x) in enumerate(zip(order, xs)):
         u = rel - 2.3 - i * 0.16
         if u < 0:
             continue
         k = ease_out_back(clamp(u / 0.5, 0, 1))
-        s = 0.78 if cid in ("bo", "clover") else 0.92
+        s = 0.78 if cid in ("bo", "clover", "olive") else 0.92
         y = 1000 + (1 - k) * 420
         draw_char(c, cid, x, y, s, rel, "joyful" if (int(rel * 0.6 + i) % 3 == 0) else "happy", wave=(i % 2 == 0 and rel > 3.5),
                   bounce=0.9 if rel < 5.5 else 0.0, phase=i * 0.37, facing=1 if x < 960 else -1)
@@ -654,7 +702,7 @@ def question_card(r, c, plan, t, rel, state):
     if cd and cd[0] <= t < cd[0] + cd[1]:
         emo = "thinking"
     ch = CAST[cid]
-    s = 520 / ch.height if cid != "applewood" else 0.6
+    s = side_scale(cid) if five_season() else (520 / ch.height if cid != "applewood" else 0.6)
     draw_char(c, cid, 300, 990, s, t, emo, m, le is not None, 1, (0.6, -0.2) if emo == "thinking" else (0.5, 0.0), phase=0.3)
     if cd:
         countdown_ring(c, 300, 250, 100, t, cd[0], cd[1], col if col != "#dde8ff" else "#8aa6e8")
@@ -730,13 +778,14 @@ def mantra_card(r, c, plan, t, rel, state):
         u = t - wt
         kk = ease_out_back(clamp(u / 0.4, 0, 1))
         c.save(); c.translate(960, 560); c.scale(kk * (1 + 0.05 * math.sin(t * 8)), kk * (1 + 0.05 * math.sin(t * 8)))
-        ribbon(c, 0, 0, "YOUR TURN!", "#ff5c8a", 64)
+        ribbon(c, 0, 0, "YOUR TURN!", soft("#ff5c8a"), 64)
         c.restore()
     # kids row
     chorus = phase == "m3"
     beat = phase in ("m2", "m3")
-    for i, cid in enumerate(KIDS):
-        x = 220 + i * 296
+    row = kids()
+    for i, cid in enumerate(row):
+        x = 220 + i * 296 if len(row) == 6 else 190 + i * 1540 / (len(row) - 1)
         m = 0.0
         sp = False
         if chorus:
@@ -761,7 +810,7 @@ def quiz_card(r, c, plan, t, rel, state):
     bokeh(c, rel, "#fff1a6", 20, 13, 0.12)
     k = ease_out_back(clamp(rel / 0.5, 0, 1))
     c.save(); c.translate(1120, 92); c.scale(k, k)
-    ribbon(c, 0, 0, "QUIZ TIME!", "#ff8a2b", 66)
+    ribbon(c, 0, 0, "QUIZ TIME!", soft("#ff8a2b"), 66)
     c.restore()
     qs = plan.card.get("q", [])
     cur = None
@@ -815,7 +864,7 @@ def quiz_card(r, c, plan, t, rel, state):
             bo_emo, bo_act = "joyful", "cheer"
             if not state.get(("burst", cur)):
                 state[("burst", cur)] = True
-                state.setdefault("parts", fxlib.Particles()).sparkle(1180, 420 + ["A", "B", "C"].index(q["ANSWER"]) * 150 + 60, t, "#7dffb0", 30)
+                state.setdefault("parts", fxlib.Particles()).sparkle(1180, 420 + ["A", "B", "C"].index(q["ANSWER"]) * 150 + 60, t, soft("#7dffb0"), 30)
     else:
         # superstar finale
         u = t - (qs[-1]["end"] if qs else plan.start)
@@ -891,12 +940,12 @@ def mission_card(r, c, plan, t, rel, state):
     c.restore()
     cid = _side_char(r, plan, t)
     m, le = mouth_for(plan, cid, t)
-    s = 520 / CAST[cid].height
+    s = side_scale(cid) if five_season() else 520 / CAST[cid].height
     draw_char(c, cid, 250, 1000, s, t, "excited" if not le else "happy", m, le is not None, 1, (0.5, -0.1),
               arms=(20, 70 + 10 * math.sin(t * 2)), phase=0.5)
     sp = rel % 4
     if sp < 2.2:
-        fxlib.draw_emote(c, "sparkle", 280, 1000 - 520 - 10, sp)
+        fxlib.draw_emote(c, "sparkle", 280, 1000 - (CAST[cid].height * s if five_season() else 520) - 10, sp)
 
 
 def grownups_card(r, c, plan, t, rel, state):
@@ -937,14 +986,17 @@ def outro_card(r, c, plan, t, rel, state):
     logo(c, 960, 180, 0.52, rel + 5, 0.0, tagline=False)
     order = ["benny", "gigi", "shelly", "bo", "clover", "ruby", "cody", "brij"]
     xs = [170, 390, 600, 830, 1090, 1320, 1530, 1750]
+    if five_season():
+        order = ["benny", "gigi", "shelly", "olive", "bo", "pip", "clover", "ruby", "cody", "brij"]
+        xs = [150, 330, 505, 680, 870, 1030, 1185, 1380, 1565, 1760]
     bye = None
     for le in plan.lines:
         if le.speaker == "ALL":
             bye = le
     for i, (cid, x) in enumerate(zip(order, xs)):
-        s = 0.8 if cid in ("bo", "clover") else 0.95
+        s = 0.8 if cid in ("bo", "clover", "olive") else 0.95
         m, sp = 0.0, False
-        if bye and bye.start <= t < bye.end and cid in KIDS:
+        if bye and bye.start <= t < bye.end and cid in kids():
             fi = int((t - bye.start) * FPS)
             m = _mv(bye, fi)
             sp = True
@@ -1027,6 +1079,7 @@ def yt_button(c, cx, cy, w, h, label, base, on, k, icon=None, tapped=0.0):
     """A chunky, bouncy button. on = 0..1 (pressed state blend)."""
     if k <= 0:
         return
+    base = tuple(soft(b_) for b_ in base)
     sq = 1 - 0.12 * math.sin(math.pi * clamp(tapped / 0.18, 0, 1)) if 0 < tapped < 0.18 else 1 + 0.12 * math.sin(math.pi * clamp((tapped - 0.18) / 0.3, 0, 1)) if 0.18 <= tapped < 0.48 else 1.0
     c.save(); c.translate(cx, cy); c.scale(k * sq, k * (2 - sq) if sq != 1 else k)
     body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, h / 2), h / 2, h / 2))
@@ -1044,7 +1097,7 @@ def yt_button(c, cx, cy, w, h, label, base, on, k, icon=None, tapped=0.0):
     elif icon == "play":
         c.drawPath(_rr_path(-w / 2 + 44, -34, 90, 68, 20), fill("#ffffff"))
         tri = poly([(-w / 2 + 78, -18), (-w / 2 + 78, 18), (-w / 2 + 108, 0)])
-        c.drawPath(tri, fill(mix("#ff2a2a", "#7a7a7a", on)))
+        c.drawPath(tri, fill(mix(soft("#ff2a2a"), "#7a7a7a", on)))
     dark_text = sum(int(tc[i:i + 2], 16) for i in (1, 3, 5)) < 300
     draw_text(c, label, tx, 24, f, tc, "center", outline_color=None if dark_text else "#2b2233",
               outline_w=0 if dark_text else 8)
@@ -1073,7 +1126,7 @@ def reminder_pop(c, u):
         c.clipPath(clip, skia.ClipOp.kIntersect, True)
         gx = -300 + 2100 * ease(g)
         c.drawPath(poly([(gx, -10), (gx + 140, -10), (gx + 40, 190), (gx - 100, 190)]),
-                   fill("#ffffff", alpha=0.75 * math.sin(math.pi * g)))
+                   fill("#ffffff", alpha=(0.3 if V4 else 0.75) * math.sin(math.pi * g)))
         c.restore()
     taps = {"like": 1.2, "sub": 2.1, "share": 3.0}
     on1 = clamp((u - taps["like"]) / 0.15, 0, 1)
@@ -1132,7 +1185,7 @@ def cta_card(r, c, plan, t, rel, state):
     parts = state.setdefault("parts", fxlib.Particles())
     if t >= tl and not state.get("b1"):
         state["b1"] = True
-        parts.sparkle(1000, 430, t, "#7fd0ff", 34)
+        parts.sparkle(1000, 430, t, soft("#7fd0ff"), 34)
         parts.hearts(960, 380, t)
     if t >= ts and not state.get("b2"):
         state["b2"] = True

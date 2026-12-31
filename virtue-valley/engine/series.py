@@ -24,6 +24,21 @@ SERIES = {
         counter="SPIRIT FRUITS", counter_n=9, hub="vine_arbor",
         cta_start="Are you enjoying the story? Ask a grown-up to tap LIKE... and SUBSCRIBE, so you never miss a Spirit Fruit!",
     ),
+    # ---- the five-season plan: 20 virtues a season, ~20-minute episodes (header SEASON: n -> 10 + n)
+    11: dict(
+        title="Good Roots",
+        short="Virtue Valley",
+        names=["Honesty", "Integrity", "Compassion", "Kindness", "Hard Work", "Punctuality", "Carefulness",
+               "Courage", "Honoring Parents", "Respecting Elders", "Sharing", "Responsibility", "Listening",
+               "Good Manners", "Teamwork", "Tidiness", "Fairness", "Perseverance", "Helpfulness", "Gratitude"],
+        # warm, moderate fruit colours (no neon): honey, cornflower, rose, sage, apricot, teal, plum, brick,
+        # olive, slate, peach, denim, sun, berry, moss, sky, gold, terracotta, lilac, harvest
+        colors=["#e8b04a", "#6b8fd6", "#e48a9a", "#7fb685", "#ec9a5c", "#5fb3ad", "#9a7bc0", "#d0614f",
+                "#a7b85a", "#8fa3b8", "#f0a98a", "#5f80a8", "#f2c75c", "#c0607a", "#6f9a63", "#7db6d9",
+                "#d9a441", "#c97b54", "#b49ad0", "#e0a24f"],
+        counter="VIRTUE FRUITS", counter_n=20, hub="virtue_tree",
+        cta_start="",
+    ),
 }
 
 ACTIVE = 1
@@ -44,7 +59,7 @@ def color(ep, n=None):
 
 
 def name(ep, n=None):
-    return cfg(n)["names"][(ep - 1) % 10]
+    return cfg(n)["names"][(ep - 1) % len(cfg(n)["names"])]      # 10 virtues a series, 20 a five-season season
 
 
 def accent(ep, n=None):

@@ -12,6 +12,10 @@ Built for kids' attention on a phone-sized tile:
     bottom-left), and nothing important bottom-right, where YouTube shows the duration;
   * a LIKE / SUBSCRIBE / SHARE button column on the right edge, the way kids see the
     buttons beside a phone video.
+
+Five-season episodes (header SEASON: n) are drawn from their THUMB_* header in the ENGINE 4 look
+(natural sets, warm grade, saturation <= 1.08, honey/cream light instead of white bursts and a dark
+vignette); older episodes keep their saturated look unchanged.
 """
 import glob
 import math
@@ -703,10 +707,103 @@ def thumbnail_s2(path, out_dir, h, num):
     return base + ".jpg"
 
 
+# ------------------------------------------------------------------ five seasons (SEASON: n)
+# Natural, warm, bright and inviting (docs/SEASONS_PLAN.md §2-3): the scene keeps its own colour
+# (saturation <= 1.08, a little lift), light is honey/cream, not white, and the edge falls off to
+# a soft warm brown instead of a dark virtue-colour vignette.
+SEASON_SAT, SEASON_BRIGHT = 1.08, 1.05
+SEASON_NIGHT = (1.0, 1.2)
+SEASON_LIGHT = "#fff1d6"
+SEASON_TEXT = ("#fffaf0", "#f3c867")
+SEASON_EMOTE = {"scared": "exclaim", "surprised": "exclaim", "worried": "question", "sneaky": "question",
+                "thinking": "question", "guilty": "dots", "sad": "dots", "hurt": "dots", "angry": "dots",
+                "loving": "heart", "happy": "star", "joyful": "star", "excited": "star", "proud": "star"}
+SEASON_HERO_S = {"benny": 2.75, "bo": 2.9, "clover": 3.0, "brij": 2.9, "cody": 3.0, "applewood": 2.9}  # tall ones
+SEASON_OPEN = {"scared": (0.75, 0.9), "surprised": (0.8, 1.0), "worried": (0.25, 0.4), "excited": (0.7, 0.3),
+               "joyful": (0.7, 0.3), "happy": (0.5, 0.2), "angry": (0.4, 0.0)}
+
+
+def season_look(h):
+    """ENGINE 4 sets and grade for five-season episodes; the older look for everything else."""
+    import render
+    render.set_look("SEASON" in h)
+
+
+def two_lines(text):
+    """'WHO CRACKED IT?' -> ['WHO', 'CRACKED IT?'] (most even split)."""
+    w = text.split()
+    if len(w) < 2:
+        return [text]
+    best = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - len(" ".join(w[i:]))))
+    return [" ".join(w[:best]), " ".join(w[best:])]
+
+
+def season_scene(c, h, num, tm="day", zoom=1.12, hero_k=1.0, with_prop=True, hero_x=600):
+    """Backdrop, light, hero, story object and words for a five-season thumbnail (no chrome)."""
+    sid = int(h["SERIES"])
+    series.set_active(sid)
+    accent = series.accent(num, sid)
+    setting = h.get("THUMB_SETTING", series.cfg(sid)["hub"]).strip() or series.cfg(sid)["hub"]
+    night = tm == "night"
+    bg = cards.scene_still(setting, tm, "clear", "whole", blur=2.5)
+    p = skia.Paint()
+    p.setColorFilter(saturate(*(SEASON_NIGHT if night else (SEASON_SAT, SEASON_BRIGHT))))
+    c.save()
+    c.translate(960, 540)
+    c.scale(zoom, zoom)
+    c.translate(-960, -540)
+    c.drawImage(bg, 0, 0, SAMPLING, p)
+    c.restore()
+    hx, hy = hero_x, 420
+    warm = mix(accent, SEASON_LIGHT, 0.6)
+    sunburst(c, hx, hy, SEASON_LIGHT, warm, n=20, alpha=0.16 if not night else 0.12, rot=4)
+    glow(c, hx, hy, 640, SEASON_LIGHT, 0.42 if not night else 0.3)
+    edge = mix(shade(accent, -0.55), "#4a2e1f", 0.5)
+    c.drawPaint(fill(shader=rad(960, 520, 1300, [hexc("#000000", 0), hexc(edge, 0.08), hexc(edge, 0.45)],
+                                [0, 0.62, 1])))
+    pid = h.get("THUMB_PROP", "none").strip()
+    if with_prop and pid != "none":
+        sticker(c, lambda k: (burst(k, 1330, 840, 215, mix(accent, SEASON_LIGHT, 0.45), n=13, rot=10, edge="#5a3a2a"),
+                              prop(k, pid, 1330, 900, 3.2, rot=-8)), outer=12, inner=7, shadow=0.3)
+    cid = h.get("THUMB_CHAR", "gigi").strip()
+    cid = cid if cid in CAST else "gigi"
+    emo = h.get("THUMB_EMOTION", "happy").strip()
+    hero_s = SEASON_HERO_S.get(cid, 3.3) * hero_k
+    mo, mr = SEASON_OPEN.get(emo, (0.3, 0.2))
+    sticker(c, lambda k: char(k, cid, hx, 1160, hero_s, emo, mouth=mo, mround=mr, arms=(40, 40),
+                              look=(0.8, -0.15), shock=0.6 if emo in ("scared", "surprised") else 0.0), shadow=0.3)
+    emote(c, SEASON_EMOTE.get(emo, "sparkle"), hx + 230, 240)
+    big_text(c, two_lines(h.get("THUMB_TEXT", h.get("TITLE", "")).upper()), 1235, 290, accent, maxw=690,
+             max_size=235, cols=SEASON_TEXT)
+    return accent
+
+
+def thumbnail_season(h, out_dir, num):
+    surf = skia.Surface(W, H)
+    c = surf.getCanvas()
+    accent = season_scene(c, h, num)
+    badge(c, num, h["VIRTUE"].upper(), accent)
+    cards.logo(c, 205, 955, 0.48, 9.0, 0.0, tagline=False)
+    action_rail(c)
+    img = surf.makeImageSnapshot()
+    small = skia.Surface(1280, 720)
+    sc = small.getCanvas()
+    sc.scale(1280 / W, 720 / H)
+    sc.drawImage(img, 0, 0, skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+    base = os.path.join(out_dir, f"Virtue_Valley_Season{int(h['SEASON'])}_E{num:02d}_thumbnail")
+    simg = small.makeImageSnapshot()
+    simg.save(base + ".png")
+    simg.save(base + ".jpg", skia.kJPEG, 92)
+    return base + ".jpg"
+
+
 def thumbnail(path, out_dir):
     ep, _errs = parse(path)
     h = ep.header
     num = int(h["EPISODE"])
+    season_look(h)
+    if "SEASON" in h:
+        return thumbnail_season(h, out_dir, num)
     if int(h.get("SERIES", 1) or 1) > 1:
         series.set_active(int(h["SERIES"]))
         return thumbnail_s2(path, out_dir, h, num)

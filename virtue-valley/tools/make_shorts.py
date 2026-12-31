@@ -808,7 +808,8 @@ class ShortMaker:
             m4a = self.final_audio(spec, parts, total, base)
         proc = None if preview is not None else subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{VW}x{VH}",
                                  "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
-                                 "-crf", "18", "-vf", "eq=saturation=1.13:contrast=1.035", "-pix_fmt", "yuv420p",
+                                 "-crf", "18", "-vf", ("null" if R.V4 else "eq=saturation=1.13:contrast=1.035"),  # ENGINE 4: no saturation push
+                                 "-pix_fmt", "yuv420p",
                                  "-threads", "2", vid], stdin=subprocess.PIPE)
         thumb = skia.Image.open(thumb_path)
         nfr = int(round(total * FPS))

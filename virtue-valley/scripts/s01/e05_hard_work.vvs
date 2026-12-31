@@ -1,0 +1,606 @@
+SEASON: 1
+ENGINE: 4
+EPISODE: 5
+VIRTUE: Hard Work
+TITLE: Sunny's Shortcut Garden
+MANTRA: Little by little, day by day — hard work grows the sweetest fruit.
+LOGLINE: Two weeks before the Harvest Garden Contest, sleepy Sunny the banana tries every shortcut and turns his garden into mud soup, until a jug of cream, Jesus' story of two builders and little Pip's one faithful seed teach him that the sweetest things grow little by little, day by day.
+THUMB_TEXT: TOO MUCH WATER?
+THUMB_CHAR: sunny
+THUMB_EMOTION: surprised
+THUMB_PROP: mud
+THUMB_SETTING: garden
+
+# Open loops: (1) how did Sunny make mud soup, and can anything grow? (cold open -> Ch3 -> Ch7)
+#             (2) the Big Question: is there a shortcut to sweet fruit? (recap -> Ch6 "Roots First")
+#             (3) Pip's buried seed: why keep watering what you can't see? (Ch4 -> Q2 -> Ch7 -> Ch8)
+# Shown, not told: Sunny stops eating snacks when his heart is heavy; he is hungry again at the end.
+# Garden layout: Sunny's plot about x 0.38, Pip's seed (pebble) about x 0.5, the shed on the far right.
+# Timeline: Day 1 announcement and flood; Day 2 wiggle break; Day 4 sprouts, the bakery and the story;
+#           Day 5 the repair and the new start; ten mornings of ten tiny minutes; Contest Day.
+
+# ---------------------------------------------------------------- HOOK: the flood
+=== COLD_OPEN | setting=garden | time=day | music=tension
+@cast sunny 0.32 excited facing=right
+@cast pip 0.7 worried facing=left
+@prop pebble 0.5
+@prop water_jug 0.24 scale=1.3
+@give water_jug sunny
+NARRATOR (whisper): This is Sunny. He wants a blue-ribbon garden... by tomorrow.
+SUNNY (excited, look=camera): Ten times the water means ten times faster!
+PIP (worried, look=sunny): Sunny? That's a really big jug.
+SUNNY (proud, look=pip): Big jug, big plants! Grow, seeds, grow!
+@sfx whoosh
+@sfx splash
+@fx splash
+@drop water_jug
+@unprop water_jug
+@prop mud 0.44 scale=1.6
+@music sad
+@pause 1.2
+SUNNY (surprised, sweat, shot=close): Okay... maybe that was too much water.
+PIP (surprised, look=sunny): Is it soup now? Can we eat it?
+@pause 0.6
+@emotion pip sad
+PIP (sad, look=camera): Peep. My seed was right there.
+NARRATOR (slow): The Harvest Garden Contest is two weeks away. And Sunny's garden is mud soup.
+SUNNY (embarrassed, look=camera): In my defense, it was a really good shortcut.
+NARRATOR: How does a banana turn a garden into soup? And can anything good still grow here?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- THE VIRTUE TREE: Pip counts, the Big Question (Virtue Fruits 4/20)
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast pip 0.36 excited facing=right
+@cast barnaby 0.6 happy facing=left
+@sfx birds
+BARNABY (happy, wave, look=camera): Good morning, little ones. Welcome back to the Great Virtue Tree.
+PIP (excited, bounce): Can I count the fruits? Please, please?
+BARNABY (happy, nod): Go ahead, Pip.
+PIP (excited, point): One, two, three, four. Four of twenty!
+@fx sparkles
+@sfx chime
+BARNABY (proud, point): Honey gold for honesty. Blue for integrity. Rose for compassion. Sage green for kindness.
+PIP (sneaky, whisper, look=camera): I know who did the secret kindness. But I won't tell.
+BARNABY (happy, look=pip): Spoken like a true deputy.
+BARNABY (thinking, look=camera): Today's root is hard work. And here's my question.
+BARNABY (thinking, look=camera, shot=close): Is there a shortcut to sweet fruit?
+BARNABY (happy, look=camera): Keep this question in your pocket.
+@action pip reach
+PIP (proud, look=camera): Wing up. Question in. Wing down. Peep!
+@pause 0.6
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 1: the contest, one seed, shortcut one
+=== STORY | setting=garden | time=day | music=playful | chapter="Two Weeks to Grow"
+@caption Two weeks before the contest...
+@cast sunny 0.16 sleepy facing=right
+@cast pip 0.3 excited facing=right
+@cast olive 0.5 happy
+@cast ruby 0.68 excited facing=left
+@cast ezra 0.82 happy facing=left
+@prop seed_bag 0.42
+@sfx birds
+OLIVE (happy, wave): Good morning, gardeners! Who-who is ready for the Harvest Garden Contest?
+RUBY (excited, hop): Me! My garden will be the best one.
+OLIVE (happy, point): Every friend gets a little plot and a bag of seeds. In two weeks, we judge.
+OLIVE (proud): And the best garden wins the blue ribbon.
+@emotion sunny excited
+@emote sunny exclaim
+SUNNY (excited, look=camera): A blue ribbon? I want it. I just don't want the waiting part.
+EZRA (happy, nod): I made a plan. One seed per hole, one finger deep. Measure twice, plant once!
+OLIVE (loving, look=pip): And for our littlest gardener, one sunflower seed.
+PIP (surprised, look=olive): Just one?
+OLIVE (happy, nod): Just one. Give it a little water every morning.
+PIP (determined, nod): Every morning. I will be very serious.
+@give seed_bag sunny
+NARRATOR: Ruby dug neat little holes. Ezra measured. And Sunny?
+SUNNY (excited, idea): Why dig twenty holes? One big hole! All the seeds at once! Extra deep!
+@action sunny shake
+@sfx rustle
+@drop seed_bag
+SUNNY (proud, look=camera): Shortcut number one.
+EZRA (worried, look=sunny): Sunny, seeds need room. And that deep, they can't find the sun.
+SUNNY (happy, wave): They're smart seeds. They'll figure it out.
+PIP (excited, bounce): Me too! Me too! All my seeds at once!
+@pause 0.6
+PIP (thinking, look=camera): Oh. I only have one.
+@sfx boing
+@move pip 0.46
+@action pip lean
+@prop pebble 0.5
+NARRATOR: Pip has no fingers. So he planted his seed one toe deep. Then he put a pebble beside it, to mark the spot.
+SUNNY (sleepy, look=camera): All this planting is tiring. Nap time.
+@emotion sunny sleepy
+@emote sunny zzz
+@sfx snore
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 2: Dash "runs" the watering
+=== STORY | setting=garden | time=day | music=playful | chapter="Shortcut Number Two"
+@caption One hour later...
+@cast sunny 0.24 sleepy facing=right
+@cast pip 0.46 happy facing=left
+@cast olive 0.64 happy facing=left
+@prop pebble 0.5
+@prop watering_can 0.34
+@emote sunny zzz
+@sfx snore
+@pause 0.6
+@emotion sunny surprised
+SUNNY (surprised, exclaim): A whole hour! And nothing is growing?
+SUNNY (thinking, idea): They need water. But watering is work. I know! Shortcut number two!
+@sfx whoosh
+@enter dash 0.86 from=right excited
+DASH (excited, bounce): Did somebody say shortcut? I'm the fastest carrot in the valley. Root-tastic!
+SUNNY (sneaky, look=dash): Dash, will you run my watering? I'll pay you one honey cake.
+@pause 0.5
+SUNNY (embarrassed, look=dash): Okay, half a honey cake.
+DASH (excited, nod): Deal! Ready, set, go!
+@give watering_can dash
+@run dash 0.08
+@sfx splash
+@exit dash to=left
+NARRATOR: Dash watered the path. He watered a rock. He even watered Miss Olive.
+OLIVE (surprised, shake): Who-who turned on the rain? I'd better go dry my feathers.
+@exit olive to=right
+@sfx whoosh
+@enter dash 0.1 from=left excited
+DASH (proud, look=sunny): Done! Fastest watering ever!
+PIP (happy, shake, look=dash): You watered me too! Peep!
+SUNNY (thinking, look=dash): Dash... I think you ran right past my garden.
+DASH (surprised): I did? I was going too fast to stop. Got to go! Race practice!
+@exit dash to=left
+@pause 0.6
+SUNNY (determined, look=camera): Fine. I'll do it myself. All the water, all at once!
+PIP (worried, look=sunny): Sunny? My seed is right next to yours.
+SUNNY (happy, look=pip): Don't worry, Pip. More water means more growing. For everybody!
+
+# ---------------------------------------------------------------- QUESTION 1 (choice)
+=== QUESTION | kind=choice | seconds=6
+Q: Sunny wants his seeds to grow faster. What would you do?
+A: Give them a little water every day
+B: Pour on all the water at once
+C: Dig them up to check on them
+NARRATOR: What would you do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Waiting is hard, isn't it? Let's see what Sunny does.
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 3: mud soup (the cold open, caught up)
+=== STORY | setting=garden | time=day | music=playful | chapter="Mud Soup"
+@cast sunny 0.3 excited facing=right
+@cast pip 0.64 worried facing=left
+@prop pebble 0.5
+@prop water_jug 0.22 scale=1.3
+@give water_jug sunny
+SUNNY (excited, shout): Operation Super Splash! Ten times the water means ten times faster!
+PIP (worried, look=sunny): Sunny? That's a really big jug.
+SUNNY (proud, look=pip): Big jug, big plants! Grow, seeds, grow!
+@sfx whoosh
+@sfx splash
+@fx splash
+@fx screen_shake
+@drop water_jug
+@unprop water_jug
+@prop mud 0.44 scale=1.6
+@music sad
+@pause 1
+SUNNY (surprised, sweat, shot=close): Okay... maybe that was too much water.
+NARRATOR: So that's how it happened.
+PIP (sad, look=sunny): Peep. My seed was right there. Now it's under the soup.
+@pause 0.8
+SUNNY (embarrassed, look=pip): Sorry, Pip. It's probably fine. Right?
+@sfx whoosh
+@enter dash 0.86 from=right excited
+DASH (excited, look=sunny): I came back for my half a honey cake. Whoa! Who made chocolate pudding?
+SUNNY (sad, look=dash): It's not pudding, Dash. It's my garden.
+@emotion dash embarrassed
+DASH (thinking, look=sunny): Want me to run the mud away? Super fast?
+SUNNY (tired, headshake): No more running, please.
+@pause 0.8
+@move pip 0.54
+PIP (sad, whisper): Don't worry, seed. I'll still come tomorrow.
+NARRATOR (slow): Sunny's shortcut made a muddy mess. And the mess reached Pip's little seed, too.
+
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: Miss Olive's class before a big job)
+=== STORY | setting=meadow | time=dawn | music=playful
+@caption The next morning, at the Little Acorn School...
+@cast gracie 0.18 happy
+@cast pip 0.32 excited
+@cast olive 0.5 happy
+@cast lily 0.68 happy
+@cast sunny 0.84 tired
+OLIVE (happy, look=camera): Good morning, class! Today we weed our gardens. That's a big job.
+OLIVE (happy, look=camera): So first, let's shake out our wiggles. You too, at home. Stand up!
+OLIVE (happy, reach): Stretch up tall, like a tree reaching for the sun.
+@action gracie reach
+@action pip reach
+PIP (excited, reach): I'm a tree! A very short tree.
+OLIVE (happy, wiggle): Now wiggle your leaves. Wiggle, wiggle!
+@action gracie wiggle
+@action lily wiggle
+SUNNY (tired, wiggle): My leaves are still asleep.
+@music pastoral
+OLIVE (loving, breathe): Now one slow breath in... and out.
+@action lily breathe
+@action sunny breathe
+@pause 2.5
+LILY (shy, look=olive): I feel like a calm tree now.
+OLIVE (loving, look=camera): Then sit down softly, like a leaf landing. Roots ready!
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 4: everyone else's sprouts; the heavy feeling
+=== STORY | setting=garden | time=dawn | music=pastoral | chapter="Because It's Morning"
+@caption Three days later...
+@cast ruby 0.12 happy
+@cast gracie 0.22 excited
+@cast lily 0.32 happy
+@cast sunny 0.66 sad
+@prop mud 0.46 scale=1.6
+@prop honey_cakes 0.76
+@fx timelapse
+NARRATOR: Day by day, little green sprouts popped up all over the garden.
+RUBY (proud, point): My beans are up! In neat little lines. Core-rect!
+GRACIE (excited, jump): Leaping lettuce! My lettuce is leaping!
+@sfx boing
+NARRATOR: But Sunny's garden was still mud. Dry, crusty mud.
+RUBY (thinking, look=sunny): Sunny, where are your sprouts?
+SUNNY (embarrassed): They're... shy.
+NARRATOR: Sunny didn't nap. He didn't snack. He just sat.
+@enter pip 0.56 from=right happy
+@give watering_can pip
+PIP (happy): Good morning, seed. Here's your drink.
+@sfx splash
+NARRATOR: Every morning, Pip gave his seed a little water. Very seriously.
+@drop watering_can
+SUNNY (thinking, look=pip): Pip, your seed is under all that mud. Why do you keep watering it?
+PIP (happy, look=sunny): Because it's morning.
+@pause 0.8
+LILY (thinking, look=gracie): I noticed something... Sunny hasn't touched his honey cakes.
+GRACIE (surprised, look=sunny): Sunny, not eating? That's not like you!
+@give honey_cakes sunny
+SUNNY (sad, look=pip): Here, Pip. You can have my honey cakes.
+@give honey_cakes pip
+PIP (surprised, look=sunny): All of them? Are you sick?
+@enter olive 0.88 from=right thinking
+OLIVE (thinking, look=sunny): Let's think it through together, Sunny. How long did planting take you?
+SUNNY (embarrassed): About one minute. Then I took a nap.
+OLIVE (happy): And how long does a seed take to grow?
+SUNNY (thinking): Longer than a nap?
+OLIVE (loving, nod): I wonder. Maybe Pip knows.
+PIP (happy, look=sunny): I know! Seeds take lots of mornings.
+@emotion sunny sad
+@pause 0.6
+SUNNY (sad, look=camera): It's too late anyway. The contest is too soon. I quit.
+@exit sunny to=left
+@pause 1
+
+# ---------------------------------------------------------------- QUESTION 2 (think)
+=== QUESTION | kind=think | seconds=6
+Q: Pip can't see his seed under the mud. Why does he keep watering it?
+A: He enjoys making puddles
+B: He believes it's still growing
+C: He forgot about the mud
+NARRATOR: Pip can't see anything yet. So why does he keep going? Think...
+@countdown
+NARRATOR: Sometimes good things grow where we can't see them. Let's keep watching.
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 5: the butter jug; the mentor arrives
+=== STORY | setting=bakery | time=day | music=warm | chapter="Churn, Churn, Churn"
+@caption That afternoon, at the Milk and Honey Bakery...
+@cast maple 0.7 happy facing=left
+@prop honey_cakes 0.62 y=table
+@enter sunny 0.42 from=left sad
+MAPLE (surprised, look=sunny): Oh, my stars and butter! Sunny, you're muddy right up to your peel.
+SUNNY (sad): I made mud soup. I buried Pip's seed. And now I quit.
+@move maple 0.58
+MAPLE (loving, look=sunny): Come here, sweet pea. Tell me what happened.
+SUNNY (guilty): I wanted the blue ribbon fast. So I tried shortcuts. Lots of them.
+SUNNY (guilty, shot=close): Then I flooded everything. Even Pip's tiny seed.
+@pause 0.6
+MAPLE (loving, nod): Thank you for telling me. That's a heavy thing to carry alone.
+MAPLE (loving): Mud washes off, sweet pea. And mistakes can be mended.
+MAPLE (thinking): We'll find a way to make it right. But first, I need a helper.
+@prop water_jug 0.5 y=table
+@give water_jug sunny
+MAPLE (happy): Let's churn some butter. Churning means shaking and shaking, until the cream turns into butter.
+SUNNY (excited, shake): Easy! Shake, shake, shake. Is it butter yet?
+MAPLE (happy, headshake): Not yet.
+@action sunny shake
+@pause 0.8
+SUNNY (tired, sweat): Is it butter now? My arms feel like noodles.
+MAPLE (loving, headshake): Not yet. Cream only turns into butter if you keep going.
+SUNNY (tired, look=camera): Is there a shortcut?
+MAPLE (happy): Nope. Not one.
+@action sunny shake
+@pause 1.2
+@sfx knock
+@emote sunny exclaim
+SUNNY (surprised): Whoa! Something's different in there!
+MAPLE (joyful, look=sunny): That's butter, sweet pea. You stuck with it!
+SUNNY (proud, shot=close): I made butter. With my own noodle arms.
+MAPLE (proud, look=sunny): That's hard work, Sunny. A little more, and a little more, until it's done.
+@sfx rustle
+@enter barnaby 0.12 from=left happy
+@enter dash 0.24 from=left excited
+@enter gracie 0.86 from=right excited
+GRACIE (excited, look=maple): Ooh! Is that fresh butter?
+DASH (proud, look=sunny): I smelled it from the meadow. I only ran past the bakery twice.
+@emotion sunny sad
+SUNNY (sad, look=barnaby): Grandpa Barnaby, I can make butter. But my garden is ruined.
+BARNABY (loving, look=sunny): Then come and sit, all of you. Let me tell you a story from the Good Book.
+@sfx page
+
+# ---------------------------------------------------------------- BIBLE STORY: the wise and foolish builders
+=== PARABLE | title="The Wise and Foolish Builders" | ref="Matthew 7:24-27" | mood=day
+@music parable
+@scene mountain
+@puppet jesus jesus 0.3 facing=right
+@puppet lis1 woman 0.62 facing=left
+@puppet lis2 boy 0.74 facing=left
+@pact lis1 sit
+@pact lis2 sit
+BARNABY (loving): One day, Jesus sat on a hillside and taught a big crowd about God.
+BARNABY (loving): At the end, He told them a story about two builders.
+@scene field
+@puppet wise man 0.08 facing=right
+@puppet rock1 rock 0.3 scale=1.7
+@pmove wise 0.18
+BARNABY (thinking): The first man was wise. He built his house on the rock, slow and solid.
+@pact wise help
+@sfx knock
+NARRATOR: Dig, dig, dig. It was slow, hard work.
+@pact wise stand
+@puppet house1 house 0.3 scale=0.85
+BARNABY (happy): Then he built his house right on the rock.
+@puppet fool man 0.92 facing=left
+@pmove fool 0.84
+@puppet house2 house 0.68
+BARNABY (thinking): The second man was foolish. He built his house on the sand. Quick and easy!
+NARRATOR: No digging. No strong base underneath. Just sand.
+GRACIE (worried, whisper): On sand? Sand is wiggly.
+@pfx storm_on
+@sfx wind
+BARNABY (slow): Then the rain came down. The floods came up. Strong gusts blew and beat on both houses.
+@pause 1
+BARNABY (loving): The house on the rock did not fall. It stood strong, because it was built on the rock.
+@pfx shake
+@pexit house2 right
+@sfx splash
+BARNABY (sad, slow): But the house on the sand... fell down. And what a big fall it was.
+@pause 1
+DASH (surprised, whisper): Whoa. Built fast... and gone fast.
+@pfx storm_off
+@scene mountain mood=sunset
+@puppet jesus jesus 0.3 facing=right
+@puppet lis1 woman 0.62 facing=left
+@puppet lis2 boy 0.74 facing=left
+@pact lis1 sit
+@pact lis2 sit
+BARNABY (loving): Jesus said that everyone who hears His words and does them is like the wise builder.
+BARNABY (thinking): And everyone who hears them but doesn't do them is like the foolish one.
+BARNABY (loving, look=camera): Hearing is easy. Doing takes work, day after day. But what you build that way stands strong.
+
+# ---------------------------------------------------------------- RESOLUTION 1: the link, the Big Question answered
+=== STORY | setting=bakery | time=sunset | music=warm | chapter="Roots First"
+@cast barnaby 0.14 loving
+@cast dash 0.26 happy
+@cast sunny 0.42 thinking
+@cast maple 0.6 happy
+@cast gracie 0.86 happy
+@prop honey_cakes 0.62 y=table
+SUNNY (surprised, look=barnaby): My garden was a sand house! Fast and easy... and it all washed away.
+BARNABY (loving, nod): Now you know. Knowing is the start. Doing is the building.
+BARNABY (thinking, look=camera): Remember the question in your pocket? Is there a shortcut to sweet fruit?
+SUNNY (thinking): No shortcut. Build on the rock. A little bit, every day.
+BARNABY (loving, look=sunny): Roots first, then fruits. And Sunny? God loves you just as much on mud soup days.
+@emotion sunny determined
+SUNNY (determined): Tomorrow, I start again. The slow way. But first... I have to help Pip.
+GRACIE (excited, look=sunny): A rock-house banana!
+DASH (excited, bounce): I can build things super fast too!
+@pause 0.8
+DASH (embarrassed, look=camera): On the rock. Slowly. Got it.
+@sfx boing
+MAPLE (joyful, look=sunny): Take your butter, sweet pea. You earned every lump.
+
+# ---------------------------------------------------------------- RESOLUTION 2: the repair, grace, the plan, the boring middle
+=== STORY | setting=garden | time=dawn | music=pastoral | chapter="Ten Tiny Minutes"
+@caption The next morning, very early...
+@cast pip 0.62 happy facing=left
+@prop mud 0.46 scale=1.6
+@give watering_can pip
+@sfx birds
+@enter sunny 0.28 from=left determined
+PIP (surprised, look=sunny): Sunny? You're awake? Is it a holiday?
+SUNNY (guilty, look=pip): Pip, I'm sorry. My shortcut buried your seed. Can I help you fix it?
+@pause 0.6
+PIP (happy, nod): I forgive you. You can help. But gently!
+SUNNY (loving, look=pip): Thank you, Pip.
+@move sunny 0.4
+@action sunny lean
+@sfx rustle
+@unprop mud
+@pause 0.6
+@prop seedling 0.5
+@sfx sparkle
+@fx sparkles pip
+PIP (joyful, hop): A sprout! It was growing under there all along!
+SUNNY (surprised, shot=close): You kept watering, even when you couldn't see it.
+PIP (proud): Because it's morning.
+@enter ezra 0.84 from=right happy
+@give notebook ezra
+EZRA (happy, look=sunny): I heard you're starting over. Want to make a plan together?
+SUNNY (happy, nod): Yes, please. The slow way.
+EZRA (proud): Ten tiny minutes a day. And a sun on your chart, every time.
+EZRA (happy): One seed per hole, one finger deep. A little water, not a flood.
+PIP (excited, bounce): Me too! Me too! One toe deep. I have a very tiny toe.
+@fx timelapse
+NARRATOR: So every morning, Sunny did his ten tiny minutes. Dig. Drop. Pat. A little water.
+@sfx ding
+NARRATOR: And every morning, a sun went on his chart.
+@fx timelapse
+@caption One week later...
+@exit ezra to=right
+@emotion sunny tired
+SUNNY (tired, sigh): Today, ten tiny minutes feels like ten huge hours. Maybe I'll skip, just once.
+PIP (happy): Good morning, seed. Here's your drink.
+SUNNY (tired, look=pip): Pip, don't you ever get tired of watering?
+PIP (thinking, look=sunny): Yes. But it's morning.
+@pause 0.8
+@emotion sunny happy
+SUNNY (happy, look=camera): Okay, okay. Ten tiny minutes. Let's go!
+
+# ---------------------------------------------------------------- RESOLUTION 3: Contest Day (peak; warm ending)
+=== STORY | setting=garden | time=day | music=triumph | chapter="Contest Day"
+@caption Contest Day!
+@cast ezra 0.12 proud
+@cast ruby 0.22 happy
+@cast olive 0.34 happy
+@cast sunny 0.48 happy
+@cast pip 0.64 excited
+@cast gracie 0.76 excited
+@prop basket 0.18
+@prop chart 0.4
+@prop flowerpot 0.5
+@prop sunflowers 0.6 scale=1.8
+NARRATOR: Little by little, day by day, two weeks went by. And then it was Contest Day!
+OLIVE (happy, wave): Welcome, gardeners! Let's see what grew.
+OLIVE (happy, look=ezra): Ezra, your tomatoes are round, and red, and... measured?
+EZRA (proud, nod): Twice!
+@sfx drumroll
+@pause 0.8
+OLIVE (proud): The blue ribbon goes to... Ezra's tomatoes!
+@give medal ezra
+@sfx applause
+SUNNY (joyful, cheer, look=ezra): Hooray, Ezra! You earned it!
+RUBY (surprised, look=sunny): You're cheering? Even though you didn't win?
+SUNNY (proud): Look at my garden. It's small. But every little plant is healthy.
+SUNNY (proud, look=camera): I grew them ten tiny minutes at a time.
+OLIVE (loving, look=sunny): I noticed. Ten suns on your chart. Ten mornings, one after another.
+OLIVE (proud): So I made one more ribbon. The Faithful Gardener ribbon... for Sunny!
+@fx sparkles sunny
+@sfx ding
+SUNNY (surprised, shot=close): For me? A faithful gardener?
+RUBY (happy, look=sunny): Core-rect! You earned that one, Sunny.
+PIP (excited, point): Look up! Way up! My sunflower!
+GRACIE (excited, look=pip): Leaping lettuce! I'll climb the shed and see.
+@move gracie 0.86 y=high
+GRACIE (surprised, look=camera): It's taller than me, even up here! It's the tallest thing in the valley!
+EZRA (thinking): Except the Virtue Tree. I measured.
+PIP (proud, look=camera): Peep! One seed. Every morning.
+@pause 0.8
+@music warm
+SUNNY (loving, look=camera, shot=close): I didn't win the blue ribbon. But the sweetest thing I grew was... me.
+@move pip 0.56
+@action pip hug
+@action sunny hug
+@fx hearts
+@pause 0.8
+SUNNY (joyful, look=camera): And now I'm hungry again! Who wants a snack?
+PIP (excited, bounce): Me too! Me too!
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Sunny grew a garden, and a hard-working heart. Let's say it together!
+
+# ---------------------------------------------------------------- MEMORY VERSE
+=== VERSE | ref="Colossians 3:23"
+TEXT: And whatever you do, work heartily, as for the Lord, and not for men,
+BARNABY (loving): God's Word has a treasure for us. Heartily means with all your heart.
+
+# ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD (three seeds of hard work)
+=== DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
+STEP: s1 | Start: begin, even if it's small | seed
+STEP: s2 | Stick: keep going when it's boring | clock
+STEP: s3 | Finish: do it all the way | star
+OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who can tell me what's inside a fruit?
+PIP (excited): Seeds! I know about seeds!
+OLIVE (happy): Yes, Pip! And hard work has three.
+@reveal s1
+OLIVE (happy): Seed one is Start. Begin, even when it's small. Like Pip, with one tiny seed.
+@reveal s2
+OLIVE (thinking): Seed two is Stick. Keep going, even when it's boring. Ten tiny minutes, every day.
+@reveal s3
+OLIVE (proud): Seed three is Finish. Do it all the way to the end. Like cream, shaken all the way to butter.
+SUNNY (happy): Start, stick, finish! And then, a snack.
+OLIVE (loving, look=camera): Let's think it through together. Which seed will you plant this week?
+
+# ---------------------------------------------------------------- REWARD: the fifth fruit (Virtue Fruits 5/20); the engine sets the Virtue Tree
+=== SEED | time=sunset | music=wonder
+@cast gracie 0.14 happy
+@cast lily 0.24 happy
+@cast ruby 0.34 happy
+@cast sunny 0.44 proud
+@cast barnaby 0.56 happy
+@cast pip 0.66 excited
+@cast ezra 0.76 happy
+@cast dash 0.86 happy
+BARNABY (happy): A sleepy banana learned to start, to stick, and to finish.
+BARNABY (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The fifth Virtue Fruit is glowing! Apricot, warm and sweet.
+ALL (joyful, cheer): Wow!
+PIP (excited, hop): Five! Five of twenty!
+LILY (happy, look=sunny): I noticed something... it's the color of the sky at sunrise.
+PIP (excited, look=sunny): Sunrise means morning. Watering time!
+BARNABY (loving, look=camera): That glow is a picture of what God grew in Sunny, little by little.
+BARNABY (happy, look=camera): Five fruits glow. Fifteen more to grow!
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What happened when Sunny poured on all the water at once?
+A: His seeds grew super fast
+B: His garden turned into mud soup
+C: He grew a banana tree
+ANSWER: B
+WHY: Too much at once makes a mess. Good things grow little by little.
+Q: In Jesus' story, which house stood strong in the storm?
+A: The house built fast on the sand
+B: The house made of honey cakes
+C: The house built on the rock
+ANSWER: C
+WHY: The wise builder built on the rock. Hearing Jesus' words and doing them is like building on the rock.
+Q: What did Pip do every single morning?
+A: Gave his seed a little water
+B: Dug up his seed to check it
+C: Took a long nap
+ANSWER: A
+WHY: Pip kept going, even when he couldn't see his seed. One seed, watered every morning, grew the tallest sunflower.
+
+# ---------------------------------------------------------------- PRAYER (in Sunny's own words)
+=== PRAYER
+SUNNY (loving): Dear God, thank you for loving me, even on mud soup days.
+SUNNY (loving): Please help me keep going when my work feels slow and boring.
+PIP (loving): And help all the little ones learning to work hard. Like me.
+ALL (loving): Amen!
+
+=== MISSION
+TEXT: Every day this week, I will finish one job all the way to the end, the first time I'm asked.
+NARRATOR: Here's your Hard Work Mission! When a grown-up asks you to do a job, start the very first time they ask.
+NARRATOR: Stick with it, even if it's boring. Then finish it, all the way to the end!
+
+=== GROWNUPS
+POINT: Praise effort and strategy, not talent: "You stuck with it, even when it was boring!"
+POINT: Break big goals into small daily steps. Children given near, bite-sized goals learned faster and grew more confident (Bandura & Schunk, 1981).
+POINT: Work is worship: "Whatever you do, work heartily, as for the Lord" (Colossians 3:23).
+TALK: What job is hardest for you to finish?
+TALK: What could our family do for ten tiny minutes a day?
+HOST: Welcome to the Grown-Ups' Corner.
+HOST: In Carol Dweck's research, children praised for effort chose harder puzzles. They kept trying longer than children praised for being smart.
+HOST: So notice the work, not just the result. Try saying, "You kept going, even when it was boring."
+HOST: This week, pick one ten-tiny-minutes job, and do it together, side by side.
+
+# ---------------------------------------------------------------- NEXT TIME: Punctuality (Ep 6)
+=== TEASER | setting=hilltop | time=day | music=mystery
+@cast ezra 0.3 happy
+@cast dash 0.62 excited
+@prop balloon 0.16
+NARRATOR: Next time on Virtue Valley... a big balloon, ready to float over the whole valley!
+DASH (excited, jump): A balloon ride? Up in the sky? Root-tastic!
+EZRA (happy, look=dash): It leaves at nine o'clock sharp. I checked twice.
+DASH (happy, look=camera): No problem. I'm the fastest carrot around. I'll just finish one more thing first.
+@sfx tick
+NARRATOR: Just one more minute... and then one more. Will Dash be there on time?
+@pause 1
+NARRATOR (slow): Until then, keep growing, little by little. Goodbye, friends!
+
+=== OUTRO

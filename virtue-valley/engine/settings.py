@@ -10,8 +10,14 @@ from dataclasses import dataclass, field
 
 import skia
 
+import art
 from art import (blob, ellipse, fill, glow, hexc, lin, mix, oval_path, poly, rad, rrect_path, shade,
                  smooth_closed, smooth_open, soft_shadow, stroke, draw_text, font)
+
+# ENGINE 4 (the five-season look, docs/SEASONS_PLAN.md §3): set per episode by render.Renderer.
+# Natural rolling hills with atmospheric depth instead of snow-capped triangle peaks, a soft warm
+# sky with a cream haze at the horizon, sage greens, warm shadows. False = the older look, unchanged.
+V4 = False
 
 W, H = 1920, 1080
 PAD_X, PAD_Y = 240, 140
@@ -34,6 +40,89 @@ GRADE = {
 }
 WEATHER_GRADE = {"clear": (1, 1, 1), "cloudy": (0.9, 0.92, 0.96), "rain": (0.72, 0.77, 0.88), "storm": (0.56, 0.6, 0.76)}
 INTERIOR_NIGHT = (0.86, 0.74, 0.64)
+
+# ---- ENGINE 4 palettes: soft warm skies (a cream / peach haze at the horizon), gentler night and
+# weather grades (moonlit blue-violet, not cold navy; rain is a warm grey, not steel blue)
+SKY_V4 = {
+    "dawn": (["#8d8fc0", "#b7a4c8", "#e2bcbc", "#f3ccb4", "#f9dcbb"], [0, 0.3, 0.58, 0.8, 1.0]),
+    "day": (["#80acd6", "#9fc1de", "#c6dae4", "#e8e2d2", "#f4e4ca"], [0, 0.3, 0.58, 0.8, 1.0]),
+    "sunset": (["#5f5592", "#946c9f", "#d3908e", "#edb388", "#f6d09c"], [0, 0.3, 0.58, 0.8, 1.0]),
+    "night": (["#181e42", "#212953", "#2f3765", "#43426e", "#5a4c72"], [0, 0.3, 0.58, 0.82, 1.0]),
+}
+SKY_WEATHER_V4 = {"cloudy": ("#b9b4b0", 0.42), "rain": ("#9e9b9e", 0.6), "storm": ("#4d4a56", 0.72)}
+GRADE_V4 = {"dawn": (1.0, 0.94, 0.94), "day": (1.0, 1.0, 1.0), "sunset": (1.0, 0.88, 0.79), "night": (0.45, 0.48, 0.7)}
+WEATHER_GRADE_V4 = {"clear": (1, 1, 1), "cloudy": (0.93, 0.93, 0.94), "rain": (0.8, 0.8, 0.84), "storm": (0.64, 0.64, 0.72)}
+INTERIOR_NIGHT_V4 = (0.88, 0.77, 0.67)
+# far sets: the haze distant hills fade into (atmospheric perspective: farther = lighter, warmer,
+# softer), and the light the whole far layer is tinted by (it sits outside the near layer's grade)
+HAZE_V4 = {"dawn": "#e4cbd3", "day": "#ece2cd", "sunset": "#d6a7a6", "night": "#8f88b2"}
+HAZE_DEPTH_V4 = {"dawn": 1.4, "day": 1.0, "sunset": 1.45, "night": 1.1}     # low sun: distant hills melt into the glow
+HAZE_WEATHER_V4 = {"cloudy": ("#d3cfca", 0.5, 1.25), "rain": ("#bdbabb", 0.7, 1.5), "storm": ("#8a8790", 0.8, 1.6)}
+FAR_LIGHT_V4 = {"dawn": (0.98, 0.92, 0.93), "day": (1.0, 1.0, 1.0), "sunset": (1.0, 0.86, 0.78), "night": (0.4, 0.43, 0.62)}
+CLOUD_V4 = {"dawn": ("#fdeae3", "#e2bcc2"), "day": ("#fffbf3", "#e3d9d5"), "sunset": ("#fbd6ba", "#d89e98"),
+            "night": ("#4f5585", "#3b3f69"), "cloudy": ("#d9d4cf", "#aaa5a5"), "rain": ("#c0bbb9", "#908c91"),
+            "storm": ("#78747f", "#4f4c59")}
+_TIME, _WEATHER = "day", "clear"          # the set being painted (for the far-layer haze)
+
+
+def time_grade(time):
+    return (GRADE_V4 if V4 else GRADE)[time]
+
+
+def sky_cols(time):
+    """The clear-sky gradient colours for a time of day (also seen through interior windows)."""
+    return SKY_V4[time][0] if V4 else SKY[(time, "clear")]
+
+
+# a hue -> saturation ceiling for the set palette (degrees, max HSV saturation)
+_SAT_CAP = [(0, 0.64), (20, 0.68), (45, 0.68), (62, 0.62), (78, 0.5), (150, 0.46), (180, 0.44), (250, 0.44),
+            (275, 0.34), (330, 0.36), (350, 0.58), (360, 0.64)]
+
+
+def _cap_at(h):
+    for (h0, c0), (h1, c1) in zip(_SAT_CAP, _SAT_CAP[1:]):
+        if h0 <= h <= h1:
+            return c0 + (c1 - c0) * (h - h0) / (h1 - h0)
+    return 0.6
+
+
+def natural(r, g, b):
+    """ENGINE 4 set palette (applied to every colour while a background is painted): greens lean
+    yellow-sage rather than neon lime, blues and water soften toward cornflower and slate, primaries
+    become earthy (brick, honey, plum). Colours that are already gentle pass through unchanged."""
+    h, s, v = art.to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    if s < 0.05:
+        return r, g, b
+    if 82.0 < h < 178.0:                       # greens: toward yellow-sage, and a touch less bright
+        w = 1.0 - art._smooth(150.0, 178.0, h)
+        h -= (h - 82.0) * 0.5 * w
+        v *= 1.0 - 0.07 * w * art._smooth(0.55, 0.95, v) * art._smooth(0.25, 0.5, s)
+    if h < 22.0 or h > 340.0:                  # reds lean brick / terracotta rather than pink
+        d = h if h < 22.0 else h - 360.0
+        h = (h + 6.0 * (1.0 - abs(d) / 22.0 if d > -20.0 else 0.0)) % 360.0
+    m = _cap_at(h)
+    knee = 0.68 * m
+    if s > knee:
+        s = knee + (m - knee) * (1.0 - math.exp(-(s - knee) / (m - knee)))
+    rr, gg, bb = art.from_hsv(h, s, v)
+    return int(round(rr * 255)), int(round(gg * 255)), int(round(bb * 255))
+
+
+def haze():
+    """The horizon haze of the set being painted, and how much thicker the air is (weather)."""
+    hz, k = HAZE_V4[_TIME], HAZE_DEPTH_V4[_TIME]
+    if _WEATHER in HAZE_WEATHER_V4:
+        wc, wm, kw = HAZE_WEATHER_V4[_WEATHER]
+        hz, k = mix(hz, wc, wm), max(k, kw)
+    return hz, k
+
+
+def far_col(col, depth):
+    """A far-set colour seen through the air: mixed toward the horizon haze by its depth (0..1)."""
+    if not V4:
+        return col
+    hz, k = haze()
+    return mix(col, hz, min(0.92, depth * k))
 
 
 @dataclass
@@ -88,7 +177,51 @@ def blit_layer(c, img, sampling=None):
 
 
 # ------------------------------------------------------------------ elements
+def sky_layer_v4(c, time, weather):
+    """A soft, warm natural sky: cornflower overhead easing to a cream / peach haze at the horizon,
+    a gentle sun (no hard white disc), soft high wisps for depth; at night a deep blue-violet with
+    a warm glow low down, quiet stars and an ivory moon."""
+    cols, pos = SKY_V4[time]
+    if weather in SKY_WEATHER_V4:
+        target, k = SKY_WEATHER_V4[weather]
+        cols = [mix(cc, target, k * (0.85 + 0.15 * i / 4)) for i, cc in enumerate(cols)]
+    c.drawRect(skia.Rect.MakeLTRB(-PAD_X, -PAD_Y, W + PAD_X, H + PAD_Y),
+               fill(shader=lin(0, -PAD_Y, 0, 720, cols, pos)))
+    rnd = random.Random(3)
+    hz = cols[-1]
+    # soft horizontal haze wisps (very low contrast), a painterly depth to the sky
+    for i in range(7):
+        x, y = rnd.uniform(-100, 2000), rnd.uniform(120, 470)
+        c.drawOval(ellipse(x, y, rnd.uniform(260, 520), rnd.uniform(10, 22)),
+                   fill(mix(cols[1], "#fff8ec", 0.5) if time != "night" else mix(cols[2], hz, 0.5),
+                        alpha=rnd.uniform(0.06, 0.12), blur=14))
+    if time == "night":
+        for _ in range(170):
+            x, y = rnd.uniform(-PAD_X, W + PAD_X), rnd.uniform(-PAD_Y, 600)
+            r = rnd.choice([0.8, 1.0, 1.0, 1.3, 1.6, 2.0])
+            a = rnd.uniform(0.3, 0.8) * (1 - 0.6 * max(0.0, (y - 300) / 300))
+            c.drawCircle(x, y, r, fill(rnd.choice(["#fffaf0", "#fff1d6", "#e8e6ff"]), alpha=a))
+            if r >= 1.6:
+                c.drawCircle(x, y, r * 3.2, fill("#fff1d6", alpha=a * 0.12, blur=2))
+        if weather == "clear":
+            mx, my = 1500, 170
+            glow(c, mx, my, 300, "#c9c3e8", 0.3, blend=None)
+            glow(c, mx, my, 120, "#fff4dc", 0.25, blend=None)
+            c.drawCircle(mx, my, 58, fill(shader=rad(mx - 18, my - 18, 78, ["#fbf6e6", "#efe6cc", "#d9cfb2"])))
+            for (dx, dy, r) in ((-18, 10, 10), (14, -16, 7), (20, 18, 5)):
+                c.drawCircle(mx + dx, my + dy, r, fill("#ddd2b4", alpha=0.55))
+    elif weather == "clear":
+        sx, sy = {"dawn": (520, 640), "day": (360, 150), "sunset": (1380, 610)}[time]
+        col = {"dawn": "#ffd9b0", "day": "#fff3d6", "sunset": "#ffc48a"}[time]
+        glow(c, sx, sy, 600, col, 0.3, blend=None)
+        glow(c, sx, sy, 220, mix(col, "#fffaf0", 0.6), 0.38, blend=None)
+        c.drawCircle(sx, sy, 60, fill(mix(col, "#fffaf0", 0.7), alpha=0.6, blur=10))
+        c.drawCircle(sx, sy, 52, fill(shader=rad(sx - 10, sy - 10, 64, ["#fffaf0", mix(col, "#fffaf0", 0.45)])))
+
+
 def sky_layer(c, time, weather):
+    if V4:
+        return sky_layer_v4(c, time, weather)
     cols = SKY.get((time, "clear"))
     if weather in ("cloudy", "rain", "storm"):
         grey = {"cloudy": 0.35, "rain": 0.55, "storm": 0.72}[weather]
@@ -119,9 +252,11 @@ def sky_layer(c, time, weather):
 def cloud_image(seed, scale=1.0, color="#ffffff", shadow="#d7e3f3", alpha=0.95):
     rnd = random.Random(seed)
     w, h = int(420 * scale), int(200 * scale)
-    surf = skia.Surface(w, h)
+    pad = int(h * 0.4) if V4 else 0          # V4: room above the puffs, so no lobe is cut flat
+    surf = skia.Surface(w, h + pad)
     c = surf.getCanvas()
     c.clear(skia.ColorTRANSPARENT)
+    c.translate(0, pad)
     base = h * 0.72
     path = skia.Path()
     n = rnd.randint(4, 6)
@@ -131,11 +266,101 @@ def cloud_image(seed, scale=1.0, color="#ffffff", shadow="#d7e3f3", alpha=0.95):
         path.addCircle(x, base - r * 0.6, r)
     path.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(w * 0.1, base - h * 0.22, w * 0.9, base + h * 0.06), h * 0.14, h * 0.14))
     u = skia.Op(path, skia.Path(), skia.PathOp.kUnion_PathOp) or path
+    if V4:
+        # softer, painterly cloud: a feathered edge, a sunlit top and a warm shaded belly
+        p = fill(shader=lin(0, base - h * 0.6, 0, base, [color, color, shadow], [0, 0.5, 1]), alpha=alpha, blur=0.9 * scale + 0.4)
+        c.drawPath(u, p)
+        c.save()
+        c.clipPath(u, doAntiAlias=True)
+        for i in range(3):
+            x = w * rnd.uniform(0.25, 0.7)
+            c.drawOval(ellipse(x, base - h * 0.42, w * 0.16, h * 0.12), fill(mix(color, "#fffdf6", 0.6), alpha=0.35 * alpha, blur=8 * scale))
+        c.restore()
+        return surf.makeImageSnapshot()
     c.drawPath(u, fill(shader=lin(0, base - h * 0.6, 0, base, [color, color, shadow], [0, 0.55, 1]), alpha=alpha))
     return surf.makeImageSnapshot()
 
 
+def ridge_y(x, y, amp, seed):
+    """A soft rolling skyline: a few long, gentle sine swells (deterministic per seed)."""
+    rnd = random.Random(seed)
+    k = [(rnd.uniform(430, 620), rnd.uniform(0, 6.3), 0.5), (rnd.uniform(210, 300), rnd.uniform(0, 6.3), 0.3),
+         (rnd.uniform(95, 140), rnd.uniform(0, 6.3), 0.12)]
+    return y - amp * (0.5 + sum(a * math.sin(x / f + p) for f, p, a in k))
+
+
+def ridge(c, y, amp, col, depth, seed, trees=0.0, tree_r=(5.0, 9.0), bottom=None, light=0.1):
+    """One layer of rolling hills / a distant forested ridge, seen through the haze. trees > 0 puts a
+    soft tree line along its crest (crowns slightly darker than the hill). Returns the crest function."""
+    rnd = random.Random(seed * 7 + 1)
+    top_c = far_col(shade(col, light), depth)
+    bot_c = far_col(shade(col, -0.06), depth)
+    xs = list(range(-PAD_X - 40, W + PAD_X + 60, 8))
+    pts = [(x, ridge_y(x, y, amp, seed)) for x in xs]
+    p = skia.Path()
+    p.moveTo(*pts[0])
+    for pt in pts[1:]:
+        p.lineTo(*pt)
+    yb = bottom or (H + PAD_Y)
+    p.lineTo(xs[-1], yb)
+    p.lineTo(xs[0], yb)
+    p.close()
+    ymin = min(py for _, py in pts)
+    c.drawPath(p, fill(shader=lin(0, ymin, 0, ymin + amp * 2 + 140, [top_c, bot_c])))
+    if trees > 0:
+        # woods along the crest: runs of overlapping crowns, with open stretches between them
+        tc = far_col(shade(col, -0.1), depth)
+        tl = far_col(mix(col, "#f4ecc8", 0.18), depth)
+        x = xs[0] + rnd.uniform(0, 200)
+        while x < xs[-1]:
+            # a wood: a soft domed mass of crowns, tallest in its middle, sunk into the hill
+            run = rnd.uniform(140, 420) * trees
+            x_start = x
+            crowns = []
+            while x < x_start + run:
+                u = (x - x_start) / run
+                e = math.sin(math.pi * u) ** 0.6
+                r = rnd.uniform(*tree_r) * (0.55 + 0.75 * e)
+                crowns.append((x, ridge_y(x, y, amp, seed) + r * (0.75 - 0.5 * e), r))
+                x += r * rnd.uniform(0.55, 0.85)
+            for (cx_, cy_, r) in crowns:
+                c.drawCircle(cx_, cy_, r, fill(tc))
+                # the wood's foot follows the hill's contour (no scalloped underside)
+                c.drawRect(skia.Rect.MakeLTRB(cx_ - r * 0.9, cy_, cx_ + r * 0.9, ridge_y(cx_, y, amp, seed) + r * 0.55), fill(tc))
+            for (cx_, cy_, r) in crowns:
+                c.drawCircle(cx_ - r * 0.28, cy_ - r * 0.3, r * 0.55, fill(tl, alpha=0.35))
+            x += rnd.uniform(160, 560) * (1.25 - trees)
+    return lambda xx: ridge_y(xx, y, amp, seed)
+
+
+def haze_band(c, y0, y1, alpha=0.5):
+    """Air between far layers: a haze that fades in toward the horizon line (transparent at the top)."""
+    hz = haze()[0]
+    c.drawRect(skia.Rect.MakeLTRB(-PAD_X, y0, W + PAD_X, y1 + 400),
+               fill(shader=lin(0, y0, 0, y1, [hexc(hz, 0.0), hexc(hz, alpha)])))
+
+
+def far_light(c, time):
+    """The far layer sits outside the near layer's time-of-day grade: tint it here."""
+    lt = FAR_LIGHT_V4[time]
+    if lt != (1.0, 1.0, 1.0):
+        p = skia.Paint()
+        p.setColor4f(skia.Color4f(lt[0], lt[1], lt[2], 1.0))
+        p.setBlendMode(skia.BlendMode.kModulate)
+        c.drawPaint(p)
+
+
+def ridges_v4(c, y, height, seed, n=2):
+    """V4 stand-in for the snowy peaks: a distant blue-green forested ridge or two, no snow."""
+    ridge(c, y - height * 0.45, height * 0.42, "#7d9e95", 0.42, seed, trees=0.7, tree_r=(9, 15))
+    if n > 1:
+        haze_band(c, y - height * 0.6, y + 10, 0.18)
+        ridge(c, y - height * 0.2, height * 0.3, "#88a67f", 0.27, seed + 1, trees=0.85, tree_r=(12, 20))
+
+
 def mountains(c, y, palette, seed=1, height=300, snow=True):
+    if V4:
+        return ridges_v4(c, y, height, seed, n=len(palette))
     rnd = random.Random(seed)
     for layer, (col, hmul) in enumerate(palette):
         pts = [(-PAD_X, y + 200)]
@@ -168,9 +393,25 @@ def hills(c, y, col, amp=60, seed=2, bottom=None, highlight=True):
     p.lineTo(-PAD_X - 100, bottom or (H + PAD_Y))
     p.close()
     c.drawPath(p, fill(shader=lin(0, y - amp, 0, y + 260, [shade(col, 0.1), col, shade(col, -0.12)])))
+    if V4:
+        mottle(c, p, col, seed, y - amp, y + 200, n=18, size=(120, 260))
     if highlight:
         c.drawPath(smooth_open(pts), stroke(shade(col, 0.25), 5, 0.5))
     return pts
+
+
+def mottle(c, path, col, seed, y0, y1, n=30, size=(140, 320)):
+    """V4: painterly texture inside a grassy shape - soft sunlit and shaded patches, low contrast."""
+    rnd = random.Random(seed * 13 + 5)
+    c.save()
+    c.clipPath(path, doAntiAlias=True)
+    for i in range(n):
+        x, yy = rnd.uniform(-PAD_X, W + PAD_X), rnd.uniform(y0, y1)
+        rx = rnd.uniform(*size)
+        light = i % 3 != 0
+        tint = mix(col, "#f2e7b4", 0.35) if light else mix(col, "#4f5a3a", 0.3)
+        c.drawOval(ellipse(x, yy, rx, rx * rnd.uniform(0.18, 0.32)), fill(tint, alpha=rnd.uniform(0.12, 0.22), blur=rx * 0.22))
+    c.restore()
 
 
 def tree_round(c, x, y, s=1.0, greens=("#5e9e4c", "#4f8a40", "#76b85c"), seed=0, fruit=None):
@@ -255,6 +496,9 @@ def ground(c, y, top="#8fd16b", bottom="#5ea84a"):
     p.lineTo(-PAD_X, H + PAD_Y)
     p.close()
     c.drawPath(p, fill(shader=lin(0, y - 20, 0, H + PAD_Y, [top, bottom])))
+    if V4:
+        mottle(c, p, top, int(y), y - 20, H + PAD_Y, n=34)
+        c.drawPath(p, fill(shader=lin(0, y - 24, 0, y + 90, [hexc("#fff1c8", 0.22), hexc("#fff1c8", 0.0)])))
 
 
 def fence(c, x0, x1, y, s=1.0, col="#c8a27a"):
@@ -297,7 +541,55 @@ def cottage_ext(c, x, y, s=1.0, wall="#f3e2c0", roof="#b5533c", window_light=Fal
         c.drawLine(wx + 18 * s, y - 110 * s, wx + 18 * s, y - 74 * s, stroke("#7a4a2a", 3 * s))
 
 
+def fields(c, crest, depth, seed, x0=-PAD_X, x1=W + PAD_X, n=14, rows=(14, 70)):
+    """Patchwork fields on a far hillside, each edged by a little hedgerow."""
+    rnd = random.Random(seed * 3 + 2)
+    tints = ["#d2cc94", "#a9c07e", "#9cb172", "#c1cf96", "#b9b67c"]
+    hedge = far_col("#6f8a55", depth)
+    for i in range(n):
+        x = rnd.uniform(x0, x1)
+        w = rnd.uniform(140, 300)
+        top = crest(x) + rnd.uniform(*rows)
+        h = rnd.uniform(16, 34)
+        sk = rnd.uniform(-0.12, 0.12)
+        quad = poly([(x - w / 2, top + sk * w / 2), (x + w / 2, top - sk * w / 2), (x + w / 2 + 14, top - sk * w / 2 + h),
+                     (x - w / 2 - 14, top + sk * w / 2 + h)])
+        c.drawPath(quad, fill(far_col(rnd.choice(tints), depth), alpha=0.7))
+        xx = x - w / 2
+        while xx < x + w / 2:
+            yy = top + sk * (x - xx) + 1
+            r = rnd.uniform(2.6, 4.4) * (1.2 - depth)
+            c.drawCircle(xx, yy, r, fill(hedge, alpha=0.85))
+            xx += r * rnd.uniform(1.0, 1.7)
+
+
+def far_valley_v4(c, time, seed=4):
+    """Soft layered country: a distant blue-green forested ridge, a nearer sage ridge, rolling
+    patchwork fields with hedgerows, a front hill with tree clumps and a few cottages; every layer
+    a little lighter and warmer (hazier) the farther away it is."""
+    ridge(c, 505, 60, "#7d9e95", 0.42, seed, trees=0.7, tree_r=(9, 15))
+    haze_band(c, 440, 590, 0.18)
+    ridge(c, 580, 46, "#88a67f", 0.27, seed + 1, trees=0.85, tree_r=(12, 20))
+    haze_band(c, 530, 650, 0.1)
+    f1 = ridge(c, 640, 40, "#a8bf7c", 0.14, seed + 2, light=0.08)
+    fields(c, f1, 0.14, seed)
+    f2 = ridge(c, 702, 30, "#a0ba73", 0.05, seed + 3, light=0.06)
+    rnd = random.Random(seed)
+    greens = ("#7e9a5a", "#6f8c50", "#93ad6a")
+    for i in range(12):
+        x = rnd.uniform(-150, 2070)
+        tree_round(c, x, f2(x) + rnd.uniform(14, 40), rnd.uniform(0.26, 0.38), greens=greens, seed=i)
+    for i in range(5):
+        x = 120 + i * 380 + rnd.uniform(-90, 90)
+        cottage_ext(c, x, f2(x) + 22, 0.22, roof=rnd.choice(["#b8654c", "#c48a52", "#8e6b80", "#a0584a"]))
+    for i in range(6):
+        x = rnd.uniform(-150, 2070)
+        tree_round(c, x, f1(x) + rnd.uniform(8, 30), rnd.uniform(0.18, 0.24), greens=tuple(far_col(g, 0.28) for g in greens), seed=40 + i)
+
+
 def far_valley(c, time, seed=4):
+    if V4:
+        return far_valley_v4(c, time, seed)
     mountains(c, 560, [("#8fa6d8", 1.0), ("#9fb9e0", 0.7)], seed=seed, height=260)
     hills(c, 640, "#a8d58f", amp=50, seed=seed + 1, highlight=False)
     hills(c, 700, "#93cb78", amp=40, seed=seed + 2, highlight=False)
@@ -410,6 +702,19 @@ def vine_arbor(c, x, y, s=1.0):
 
 # ------------------------------------------------------------------ settings
 def build(setting, time="day", weather="clear", bridge="whole"):
+    if not V4:
+        return _build(setting, time, weather, bridge)
+    # V4: every colour painted into the set goes through the natural palette (then the global grade)
+    global _TIME, _WEATHER
+    _TIME, _WEATHER = time, weather
+    prev = art.set_pre(natural)
+    try:
+        return _build(setting, time, weather, bridge)
+    finally:
+        art.set_pre(prev)
+
+
+def _build(setting, time="day", weather="clear", bridge="whole"):
     layers = {}
     surfs = {}
     for name in ("sky", "far", "near", "fg"):
@@ -418,9 +723,9 @@ def build(setting, time="day", weather="clear", bridge="whole"):
     far_s, far = surfs["far"]
     near_s, near = surfs["near"]
     fg_s, fg = surfs["fg"]
-    sc = Scene(key=(setting, time, weather, bridge), layers={}, grade=GRADE[time], weather=weather, time=time, setting=setting)
-    wg = WEATHER_GRADE[weather]
-    sc.grade = tuple(a * b for a, b in zip(GRADE[time], wg))
+    sc = Scene(key=(setting, time, weather, bridge), layers={}, grade=time_grade(time), weather=weather, time=time, setting=setting)
+    wg = (WEATHER_GRADE_V4 if V4 else WEATHER_GRADE)[weather]
+    sc.grade = tuple(a * b for a, b in zip(time_grade(time), wg))
     sc.stars = time == "night" and weather == "clear"
     interior = setting in ("bakery", "cottage")
     sc.interior = interior
@@ -430,6 +735,8 @@ def build(setting, time="day", weather="clear", bridge="whole"):
         ccol = {"dawn": ("#ffe9f0", "#e9b9c8"), "day": ("#ffffff", "#d7e3f3"), "sunset": ("#ffd1b0", "#d98a8a"), "night": ("#55628f", "#3a4670")}[time]
         if weather in ("cloudy", "rain", "storm"):
             ccol = ("#b9c2d0", "#7d8798") if weather != "storm" else ("#6f7890", "#454c60")
+        if V4:
+            ccol = CLOUD_V4[weather if weather in CLOUD_V4 else time]
         n = 5 if weather == "clear" else 9
         rnd = random.Random(hash((setting, time)) % 1000)
         for i in range(n):
@@ -635,11 +942,13 @@ def build(setting, time="day", weather="clear", bridge="whole"):
     if time == "night" and not interior:
         for (x, y) in []:
             pass
+    if V4 and not interior:
+        far_light(far, time)
     for name in ("sky", "far", "near", "fg"):
         layers[name] = surfs[name][0].makeImageSnapshot()
     sc.layers = layers
     if interior and time == "night":
-        sc.grade = INTERIOR_NIGHT
+        sc.grade = INTERIOR_NIGHT_V4 if V4 else INTERIOR_NIGHT
     elif interior:
         sc.grade = (1.0, 0.98, 0.95) if time != "sunset" else (1.0, 0.9, 0.82)
     return sc
@@ -753,7 +1062,7 @@ def interior_bakery(sky, far, near, fg, time, weather, sc):
     wx, wy, wr = 1240, 330, 130
     win = oval_path(wx, wy, wr, wr)
     sky.save(); sky.clipPath(win, doAntiAlias=True)
-    cols = SKY[(time, "clear")]
+    cols = sky_cols(time)
     sky.drawRect(skia.Rect.MakeLTRB(wx - wr, wy - wr, wx + wr, wy + wr), fill(shader=lin(0, wy - wr, 0, wy + wr, cols[:2] + cols[2:])))
     sky.drawPath(smooth_closed([(wx - wr, wy + 60), (wx - 40, wy + 20), (wx + 60, wy + 40), (wx + wr, wy + 30), (wx + wr, wy + wr), (wx - wr, wy + wr)]), fill("#86c768"))
     if time == "night":
@@ -837,7 +1146,7 @@ def interior_cottage(sky, far, near, fg, time, weather, sc):
     wx, wy, ww, wh = 1180, 180, 320, 260
     win = rrect_path(wx, wy, ww, wh, 16)
     sky.save(); sky.clipPath(win, doAntiAlias=True)
-    cols = SKY[(time, "clear")]
+    cols = sky_cols(time)
     if weather in ("rain", "storm"):
         cols = [mix(cc, "#2b3245", 0.65) for cc in cols]
     sky.drawRect(skia.Rect.MakeXYWH(wx, wy, ww, wh), fill(shader=lin(0, wy, 0, wy + wh, cols)))

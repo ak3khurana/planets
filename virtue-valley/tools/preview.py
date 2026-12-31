@@ -11,6 +11,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.environ.setdefault("VV_CBX", "0")     # quick Kokoro voices for picture checks; VV_CBX=1 for the real cast
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(ROOT, "engine"))
 

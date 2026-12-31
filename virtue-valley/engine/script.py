@@ -6,6 +6,19 @@ SPEAKERS = ["NARRATOR", "BO", "CLOVER", "GIGI", "SHELLY", "RUBY", "BENNY", "CODY
             "BRIJ", "APPLEWOOD", "ALL", "HOST"]
 CHAR_IDS = ["bo", "clover", "gigi", "shelly", "ruby", "benny", "cody", "brij", "applewood"]
 KIDS = ["gigi", "shelly", "ruby", "benny", "cody", "brij"]
+# The five-season cast (SEASON: header). Scripts use the new names; they map onto the engine's
+# existing character ids, so every drawing, voice and older script keeps working.
+ALIAS = {"barnaby": "bo", "maple": "clover", "gracie": "gigi", "lily": "shelly", "sunny": "benny",
+         "dash": "cody", "ezra": "brij"}
+CHAR_IDS += ["pip", "olive"]          # Pip the chick (the littlest), Miss Olive the owl (teacher)
+KIDS_S = KIDS + ["pip"]               # the five-season kids (older episodes keep their chorus exactly)
+SPEAKERS += [n.upper() for n in ALIAS] + ["PIP", "OLIVE"]
+
+
+def cid(name):
+    """A character name as written in a script -> the engine's character id."""
+    n = name.lower()
+    return ALIAS.get(n, n)
 EMOTIONS = ("neutral happy joyful excited sad hurt worried scared angry surprised guilty proud "
             "thinking sleepy determined embarrassed loving shy sneaky tired").split()
 ACTIONS = "jump hop bounce shake tremble nod headshake shrink spin wiggle lean wave cheer point sigh bow hug".split()
@@ -53,9 +66,10 @@ DELIVERY = "whisper shout slow fast".split()
 SHOTS = "close medium wide".split()
 HEADER_KEYS = ["EPISODE", "VIRTUE", "TITLE", "MANTRA", "LOGLINE", "THUMB_TEXT", "THUMB_CHAR",
                "THUMB_EMOTION", "THUMB_PROP", "THUMB_SETTING"]
-OPTIONAL_HEADER = ["SERIES", "ENGINE"]   # ENGINE: 3 = expressive voices, silent like/subscribe
+OPTIONAL_HEADER = ["SERIES", "ENGINE", "SEASON"]   # ENGINE: 3 = expressive voices, silent like/subscribe;
+# SEASON: n = the five-season plan (20 virtues a season, ~20-minute episodes); it sets SERIES to 10 + n
 
-SPEAKER_TO_ID = {s: s.lower() for s in SPEAKERS}
+SPEAKER_TO_ID = {s: cid(s) for s in SPEAKERS}
 
 
 class ScriptError(Exception):
@@ -130,7 +144,7 @@ def parse_line(raw, lineno, errors):
     if spk not in SPEAKERS:
         errors.append(f"{lineno}: unknown speaker {spk}")
         return None
-    ln = Line(speaker=spk if spk in ("NARRATOR", "ALL", "HOST") else spk.lower(), text=text.strip(), lineno=lineno)
+    ln = Line(speaker=spk if spk in ("NARRATOR", "ALL", "HOST") else cid(spk), text=text.strip(), lineno=lineno)
     if mods:
         for tok in [t.strip() for t in mods.split(",") if t.strip()]:
             if tok in EMOTIONS:
@@ -144,7 +158,7 @@ def parse_line(raw, lineno, errors):
             elif tok in ("?",):
                 ln.emote = "question"
             elif tok.startswith("look="):
-                ln.look = tok[5:].lower()
+                ln.look = cid(tok[5:])
                 if ln.look not in CHAR_IDS and ln.look not in ("camera",):
                     errors.append(f"{lineno}: look= unknown character {ln.look}")
             elif tok.startswith("shot="):
@@ -167,6 +181,8 @@ def parse_directive(raw, lineno, errors):
     args, kw = [], {}
     if name in ("caption",):
         return Directive(name, [rest], {}, lineno)
+    if name not in ("puppet", "pmove", "pact", "pface", "pexit", "pfx", "scene"):   # stage: names -> ids
+        toks = [toks[0]] + [ALIAS.get(t.lower(), t) if "=" not in t else t for t in toks[1:]]
     for t in toks[1:]:
         if "=" in t:
             k, v = t.split("=", 1)
@@ -356,6 +372,10 @@ def parse(path):
                 errors.append(f"{i}: bad header line: {s[:60]}")
                 continue
             header[m.group(1)] = m.group(2).strip()
+            if m.group(1) == "SEASON" and header["SEASON"].isdigit():
+                header.setdefault("SERIES", str(10 + int(header["SEASON"])))
+            elif m.group(1) == "THUMB_CHAR":
+                header["THUMB_CHAR"] = cid(header["THUMB_CHAR"])
             continue
         if s.startswith("@"):
             d = parse_directive(s, i, errors)
@@ -482,7 +502,7 @@ def check(ep):
                 if len(txt.split()) > 30:
                     errors.append(f"{tag}: memory verse too long ({len(txt.split())} words, max 30)")
             for it in seg.items:
-                if it.kind == "line" and it.speaker not in ("NARRATOR", "bo", "clover", "applewood"):
+                if it.kind == "line" and it.speaker not in ("NARRATOR", "bo", "clover", "applewood", "olive"):
                     errors.append(f"{it.lineno}: VERSE intro lines are spoken by BO, CLOVER, APPLEWOOD or NARRATOR")
         if seg.type == "PARABLE":
             if not p.get("title") or not p.get("ref"):
@@ -532,8 +552,10 @@ def check(ep):
         if seg.type == "PRAYER":
             if not any(it.kind == "line" for it in seg.items):
                 errors.append(f"{tag}: needs prayer lines")
-        if seg.type == "SEED" and series > 1 and seg.params.get("setting", "vine_arbor") != "vine_arbor":
+        if seg.type == "SEED" and 1 < series < 11 and seg.params.get("setting", "vine_arbor") != "vine_arbor":
             errors.append(f"{tag}: Series 2 reward scene is at the vine_arbor")
+        if seg.type == "SEED" and series >= 11 and seg.params.get("setting", "virtue_tree") != "virtue_tree":
+            errors.append(f"{tag}: the Season reward scene is at the virtue_tree")
         # on-stage check
         if seg.type in ("COLD_OPEN", "STORY", "TEASER", "SEED"):
             onstage = set()
@@ -548,7 +570,7 @@ def check(ep):
                         errors.append(f"{it.lineno}: HOST only allowed in GROWNUPS")
                     if it.speaker not in ("NARRATOR", "ALL", "HOST") and it.speaker not in onstage:
                         errors.append(f"{it.lineno}: {it.speaker} speaks but is not on stage")
-                    if it.speaker == "ALL" and not (onstage & set(KIDS)):
+                    if it.speaker == "ALL" and not (onstage & set(KIDS_S)):
                         errors.append(f"{it.lineno}: ALL speaks but no young friends on stage")
     return errors
 

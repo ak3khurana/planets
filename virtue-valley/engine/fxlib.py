@@ -229,6 +229,41 @@ def fruit_shape(c, x, y, r, col, lit, pulse=0.0, alpha=1.0):
     c.drawOval(ellipse(x - rr * 0.36, y - rr * 0.4, rr * 0.24, rr * 0.14), fill("#ffffff", alpha=0.8 * alpha))
 
 
+def _tree20():
+    """Twenty fruit places on the Great Virtue Tree for a twenty-virtue season, relative to the foot of
+    the trunk: four staggered tiers that follow the dome of the canopy, the crown's centre kept clear for
+    the Golden Blossom, and a little hand-set jitter so it never reads as a grid. They light in a
+    spread-out order (each new fruit as far as possible from the ones already glowing), so the tree
+    fills evenly all season instead of one corner at a time."""
+    tiers = [(-626, [-142, 142]),
+             (-575, [-272, -172, -72, 72, 172, 272]),
+             (-498, [-318, -212, -106, 0, 106, 212, 318]),
+             (-410, [-242, -122, 0, 122, 242])]
+    jit = [(4, -6), (-5, 4), (6, 3), (-3, -5), (5, 6), (-6, -2), (2, 5), (-4, 6), (6, -4), (-2, -6),
+           (3, 4), (-6, 3), (5, -5), (-3, 6), (4, 2), (-5, -4), (2, -6), (-4, 5), (6, 2), (-2, 4)]
+    pts = [(x, y + (14 if abs(x) > 250 else 0)) for y, xs in tiers for x in xs]
+    pts = [(x + jx, y + jy) for (x, y), (jx, jy) in zip(pts, jit)]
+    order = [min(range(len(pts)), key=lambda i: (pts[i][0] + 106) ** 2 + (pts[i][1] + 498) ** 2)]
+    while len(order) < len(pts):
+        rest = [i for i in range(len(pts)) if i not in order]
+        order.append(max(rest, key=lambda i: (min((pts[i][0] - pts[j][0]) ** 2 + (pts[i][1] - pts[j][1]) ** 2
+                                                  for j in order), -i)))
+    return [pts[i] for i in order]
+
+
+TREE20 = _tree20()
+
+
+def fruit_slots(sc):
+    """Where the fruits hang in this scene. A twenty-virtue season (series.cfg()['counter_n'] == 20) spreads
+    twenty over the Virtue Tree; every other series keeps the scene's own slots."""
+    if series.cfg()["counter_n"] == 20 and sc.blossom and sc.fruits and len(sc.fruits) < 20:
+        bx, by = sc.blossom
+        fx, fy = bx, by + 690           # the foot of the trunk (settings.virtue_tree puts the blossom 690 above it)
+        return [(fx + x, fy + y) for x, y in TREE20]
+    return sc.fruits
+
+
 def _seed_progress(seed_t, t):
     if seed_t is None:
         return None
@@ -237,7 +272,7 @@ def _seed_progress(seed_t, t):
 
 def draw_fruit_buds(c, sc, lit, seed_t, t, ep=None):
     u = _seed_progress(seed_t, t)
-    for i, (x, y) in enumerate(sc.fruits):
+    for i, (x, y) in enumerate(fruit_slots(sc)):
         col = series.color(i + 1)
         is_new = (seed_t is not None and i == lit)
         if i < lit:
@@ -254,8 +289,9 @@ def draw_fruit_buds(c, sc, lit, seed_t, t, ep=None):
 
 def draw_fruit_glow(c, sc, lit, seed_t, t, ep):
     u = _seed_progress(seed_t, t)
-    full = lit >= len(sc.fruits)          # everything already lit (a finale): the reward makes them all pulse
-    for i, (x, y) in enumerate(sc.fruits):
+    slots = fruit_slots(sc)
+    full = lit >= len(slots)              # everything already lit (a finale): the reward makes them all pulse
+    for i, (x, y) in enumerate(slots):
         col = series.color(i + 1)
         if full and seed_t is not None and u is not None and 0 <= u < 1.6:
             k = math.sin(math.pi * clamp(u / 1.6, 0, 1))

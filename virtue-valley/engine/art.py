@@ -13,11 +13,109 @@ W, H = 1920, 1080
 def hexc(h, a=1.0):
     h = h.lstrip("#")
     r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    if _GRADE is not None or _PRE is not None:
+        r, g, b = _graded(r, g, b)
     return skia.Color(r, g, b, int(max(0, min(1, a)) * 255))
 
 
 def rgb(r, g, b, a=1.0):
-    return skia.Color(int(r), int(g), int(b), int(max(0, min(1, a)) * 255))
+    r, g, b = int(r), int(g), int(b)
+    if _GRADE is not None or _PRE is not None:
+        r, g, b = _graded(r, g, b)
+    return skia.Color(r, g, b, int(max(0, min(1, a)) * 255))
+
+
+# ------------------------------------------------------------------ ENGINE 4: the warm grade
+# Every colour the engine draws (scenes, characters, props, cards, text, glows, gradients) is made by
+# hexc() / rgb(), so the five-season look grades colour at its source: each distinct colour is
+# transformed once and cached, which costs nothing per pixel (a full-frame skia filter pass costs
+# 12-65 ms a frame). _GRADE is the global grade (set per episode by render.Renderer); _PRE is an extra
+# palette step used only while painting the background sets (settings.build). Both None = old look.
+_GRADE = None
+_PRE = None
+_XCACHE = {}
+
+
+def _graded(r, g, b):
+    k = (r, g, b, _PRE, _GRADE)
+    v = _XCACHE.get(k)
+    if v is None:
+        v = (r, g, b)
+        if _PRE is not None:
+            v = _PRE(*v)
+        if _GRADE is not None:
+            v = _GRADE(*v)
+        if len(_XCACHE) > 200000:
+            _XCACHE.clear()
+        _XCACHE[k] = v
+    return v
+
+
+def set_grade(fn):
+    """Install (or, with None, remove) the global per-colour grade."""
+    global _GRADE
+    _GRADE = fn
+
+
+def set_pre(fn):
+    """Install the set-painting palette step; returns the previous one (to restore)."""
+    global _PRE
+    prev, _PRE = _PRE, fn
+    return prev
+
+
+def _smooth(a, b, x):
+    t = min(1.0, max(0.0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def to_hsv(r, g, b):
+    """0..1 floats -> (hue in degrees, s, v)."""
+    mx, mn = max(r, g, b), min(r, g, b)
+    d = mx - mn
+    if mx <= 0 or d <= 1e-9:
+        return 0.0, 0.0, mx
+    if mx == r:
+        h = ((g - b) / d) % 6
+    elif mx == g:
+        h = (b - r) / d + 2
+    else:
+        h = (r - g) / d + 4
+    return h * 60.0, d / mx, mx
+
+
+def from_hsv(h, s, v):
+    h = (h % 360) / 60.0
+    i = int(h) % 6
+    f = h - int(h)
+    p, q, t = v * (1 - s), v * (1 - s * f), v * (1 - s * (1 - f))
+    return [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)][i]
+
+
+WARM_LIFT = (9 / 255, 7 / 255, 8 / 255)          # blacks lifted a touch, toward a warm brown-violet
+WARM_WHITE = (251 / 255, 248 / 255, 240 / 255)   # whites roll off to a soft warm cream, never pure white
+
+
+def warm_grade(r, g, b):
+    """The ENGINE 4 grade (docs/SEASONS_PLAN.md §3). Saturation drives arousal and brightness drives
+    pleasantness (Valdez & Mehrabian 1994), so: a 'vibrance-down' that takes up to ~24% of the chroma
+    out of vivid colours (neon blues, greens and magentas most; skin-like warm oranges and honey
+    least; pale and dark colours hardly at all), then a slightly warm white balance, blacks lifted a
+    touch, and no pure white. 0..255 ints in and out."""
+    r, g, b = r / 255.0, g / 255.0, b / 255.0
+    h, s, v = to_hsv(r, g, b)
+    if s > 0.0:
+        d = min(abs(h - 28.0), 360.0 - abs(h - 28.0))      # hue distance from skin / honey orange
+        protect = 1.0 - _smooth(18.0, 62.0, d)
+        amt = 0.24 * (1.0 - 0.6 * protect) * _smooth(0.22, 0.92, s) * (0.45 + 0.55 * _smooth(0.2, 0.75, v))
+        y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+        k = 1.0 - amt
+        r, g, b = y + (r - y) * k, y + (g - y) * k, y + (b - y) * k
+    out = []
+    for c_, lo, hi in zip((r, g, b), WARM_LIFT, WARM_WHITE):
+        c_ = min(1.0, max(0.0, c_))
+        out.append(int(round(255 * (lo + (hi - lo) * c_))))
+    return tuple(out)
 
 
 def mix(c1, c2, t):

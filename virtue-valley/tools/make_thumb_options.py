@@ -4,6 +4,9 @@ plus a comparison sheet that shows every option at the sizes people actually see
 the big desktop tile, the phone home feed, and the small 'up next' tile, on light and dark themes.
 
     python3 tools/make_thumb_options.py [--ep N] [--out DIR]   # options for Episode N (1 or 2)
+    python3 tools/make_thumb_options.py --script scripts/s01/e01_honesty.vvs [--out DIR]
+        # a five-season episode (SEASON: n): three options from its THUMB_* header in the natural,
+        # warm ENGINE 4 look (saturation <= 1.08): A as written, B golden hour, C close-up
 
 Every option keeps the channel's fixed grammar (fruit badge + virtue top-left, logo bottom-left,
 LIKE / SUBSCRIBE / SHARE column on the right, bottom-right left clear for the duration stamp)
@@ -287,7 +290,48 @@ def compare_sheet(paths, labels, out):
     return out
 
 
+SEASON_OPTIONS = [
+    ("A", "as written", dict()),
+    ("B", "golden hour", dict(tm="sunset")),
+    ("C", "close-up", dict(zoom=1.2, hero_k=1.15, with_prop=False, hero_x=640)),
+]
+
+
+def main_season(path):
+    from script import parse
+    h = parse(path)[0].header
+    if "SEASON" not in h:
+        raise SystemExit(f"{path}: no SEASON header (use --ep N for the older episodes)")
+    num = int(h["EPISODE"])
+    season = int(h["SEASON"])
+    mt.season_look(h)
+    out = os.path.join(ROOT, "output", "thumbnail_options", f"season{season}_e{num:02d}")
+    if "--out" in sys.argv:
+        out = sys.argv[sys.argv.index("--out") + 1]
+    os.makedirs(out, exist_ok=True)
+    paths, labels = [], []
+    for key, desc, kw in SEASON_OPTIONS:
+        surf = skia.Surface(W, H)
+        c = surf.getCanvas()
+        accent = mt.season_scene(c, h, num, **kw)
+        chrome(c, num, h["VIRTUE"], accent)
+        small = skia.Surface(1280, 720)
+        sc = small.getCanvas()
+        sc.scale(1280 / W, 720 / H)
+        sc.drawImage(surf.makeImageSnapshot(), 0, 0, skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+        img = small.makeImageSnapshot()
+        base = os.path.join(out, f"S{season}E{num:02d}_thumb_{key}_{desc.replace(' ', '_').replace('-', '')}")
+        img.save(base + ".png")
+        img.save(base + ".jpg", skia.kJPEG, 92)
+        paths.append(base + ".jpg")
+        labels.append(f"{key}  {desc.upper()}")
+        print(base + ".jpg", os.path.getsize(base + ".jpg") // 1024, "KB")
+    print(compare_sheet(paths, labels, os.path.join(out, f"S{season}E{num:02d}_thumbnail_options_compare.jpg")))
+
+
 def main():
+    if "--script" in sys.argv:
+        return main_season(sys.argv[sys.argv.index("--script") + 1])
     num = int(sys.argv[sys.argv.index("--ep") + 1]) if "--ep" in sys.argv else 1
     out = os.path.join(ROOT, "output", "thumbnail_options", f"ep{num:02d}")
     if "--out" in sys.argv:

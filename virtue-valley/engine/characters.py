@@ -940,4 +940,485 @@ class Applewood(Character):
             c.restore()
 
 
-CAST = {cls.id: cls() for cls in (Gigi, Shelly, Ruby, Benny, Cody, Brij, Clover, Bo, Applewood)}
+# ------------------------------------------------------------------ shared bird parts (Pip, Miss Olive)
+def _bez(p0, p1, p2, p3, t):
+    u = 1 - t
+    x = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0]
+    y = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]
+    dx = 3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0])
+    dy = 3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1])
+    n = math.hypot(dx, dy) or 1.0
+    return x, y, dx / n, dy / n
+
+
+def taper_path(pts_w, cap_end=True):
+    """Closed outline around a centre line [(x, y, tx, ty, width)...] with round caps."""
+    left = [(x - ty * w / 2, y + tx * w / 2) for x, y, tx, ty, w in pts_w]
+    right = [(x + ty * w / 2, y - tx * w / 2) for x, y, tx, ty, w in pts_w]
+    p = skia.Path()
+    p.moveTo(*left[0])
+    for q in left[1:]:
+        p.lineTo(*q)
+    x, y, tx, ty, w = pts_w[-1]
+    a0 = math.atan2(tx, -ty)                     # left normal direction
+    for i in range(1, 12):
+        a = a0 - math.pi * i / 12
+        p.lineTo(x + math.cos(a) * w / 2, y + math.sin(a) * w / 2)
+    for q in reversed(right):
+        p.lineTo(*q)
+    x, y, tx, ty, w = pts_w[0]
+    a0 = math.atan2(-tx, ty)
+    for i in range(1, 12):
+        a = a0 - math.pi * i / 12
+        p.lineTo(x + math.cos(a) * w / 2, y + math.sin(a) * w / 2)
+    p.close()
+    return p
+
+
+def feather(x, y, ang, length, width):
+    """A single rounded feather from its base (x, y) along angle `ang` (radians)."""
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def P(u, v):
+        return (x + ca * u - sa * v, y + sa * u + ca * v)
+    return smooth_closed([P(0, -width * 0.42), P(length * 0.55, -width * 0.5), P(length, 0),
+                          P(length * 0.55, width * 0.5), P(0, width * 0.42), P(-length * 0.12, 0)], 0.55)
+
+
+def wing(c, x, y, length, angle, w0, w1, color, tip, line=INK, outward=1, bend=0.0, stretch=1.0, n=3,
+         flen=None, spread=26.0, bars=None, lw=2.6):
+    """A feathered wing that works as an arm: the same two-part rubber-hose geometry as limb()
+    (so every acting pose works), drawn as a tapered wing with a little fan of feather 'fingers'
+    at the hand. A straight, stretched wing (point / reach) pushes its middle feather out like a finger."""
+    (ex, ey), (hx, hy), (ux, uy), (fx, fy), half = arm_geom(x, y, length, angle, outward, bend, stretch)
+    k = 0.62 * half
+    P0, P1, P2, P3 = (x, y), (x + k * ux, y + k * uy), (hx - k * fx, hy - k * fy), (hx, hy)
+    if abs(bend) < 0.5:
+        P1, P2 = (x + (hx - x) / 3, y + (hy - y) / 3), (x + 2 * (hx - x) / 3, y + 2 * (hy - y) / 3)
+    pts = []
+    for i in range(17):
+        t = i / 16
+        bx, by, tx, ty = _bez(P0, P1, P2, P3, t)
+        pts.append((bx, by, tx, ty, w0 + (w1 - w0) * t))
+    body = taper_path(pts)
+    flen = flen or w1 * 1.25
+    poke = clamp01((stretch - 1.04) / 0.12) * clamp01(1 - (abs(bend) - 15) / 25)
+    base = math.atan2(fy, fx)
+    feathers = []
+    for i in range(n):
+        off = (i - (n - 1) / 2) / max(1, (n - 1) / 2)          # -1 .. 1
+        a = base + math.radians(spread * off) * (1 - 0.55 * poke) * outward * -1
+        ln = flen * (1 - 0.1 * abs(off)) * (1 + 0.55 * poke * (1 - abs(off)) - 0.15 * poke * abs(off))
+        bx_, by_ = hx - fx * w1 * 0.3, hy - fy * w1 * 0.3
+        feathers.append(feather(bx_, by_, a, ln, w1 * 0.62))
+    c.drawPath(body, stroke(line, lw * 2, 0.85))
+    for fp in feathers:
+        c.drawPath(fp, stroke(line, lw * 2, 0.85))
+    for fp in feathers:
+        c.drawPath(fp, fill(tip))
+        if bars:
+            c.save(); c.clipPath(fp, doAntiAlias=True)
+            c.drawPath(fp, stroke(bars, max(1.5, w1 * 0.1), 0.55))
+            c.restore()
+    c.drawPath(body, fill(color))
+    # a couple of soft feather lines down the forearm
+    for j, t in enumerate((0.55, 0.75)):
+        bx, by, tx, ty = _bez(P0, P1, P2, P3, t)
+        wv = (w0 + (w1 - w0) * t) * 0.32
+        c.drawLine(bx - ty * wv * outward, by + tx * wv * outward, bx + tx * wv * 1.6 - ty * wv * outward * 0.2,
+                   by + ty * wv * 1.6 + tx * wv * outward * 0.2, stroke(shade(color, -0.22), max(1.5, w1 * 0.1), 0.6))
+    return hx, hy
+
+
+def clamp01(v):
+    return 0.0 if v < 0 else 1.0 if v > 1 else v
+
+
+def draw_beak(c, x, y, w, pose, col, col_d, hu=None, hl=None, hook=0.0, skew=0.0, inner="#6e2430", tongue="#ee8a8f",
+              lw=2.4):
+    """A beak that is also the mouth. It reads the same expression and speech inputs as draw_mouth:
+    the gape line smiles or frowns, the lower beak drops to speak (rounder on round visemes), and
+    'o' / 'open_smile' / shock open it. `hook` lets the upper beak curve down over the lower one (owls)."""
+    e = emo(pose)
+    sm = e.get("smile", 0.3)
+    shape = e.get("mouth", "smile")
+    m = pose.mouth if pose.speaking else 0.0
+    hu = hu if hu is not None else w * 0.55
+    hl = hl if hl is not None else w * 0.34
+    r = pose.mround if m > 0.04 else 0.0
+    if pose.shock > 0:
+        o = 0.6 + 0.55 * pose.shock
+    elif m > 0.04:
+        o = 0.14 + 0.95 * m * (1 + 0.25 * max(r, 0) - 0.15 * max(-r, 0))
+    elif shape == "open_smile":
+        o = 0.55
+    elif shape == "o":
+        o = 0.62
+    else:
+        o = 0.0
+    drop = o * w * 0.62
+    k = max(-0.7, min(1.0, sm))
+    if shape == "flat" or (shape == "o" and m <= 0.04) or pose.shock > 0:
+        k = 0.0
+    if FROWN_TALK and m > 0.04 and sm < -0.2:
+        k = max(-0.7, sm)
+    wide = (1 - 0.16 * r) if m > 0.04 else 1.0
+    hw = w / 2 * wide
+    curve = k * w * 0.3
+    L, R = (x - hw, y - curve * 0.5), (x + hw, y - curve * 0.5)
+    ax = x + skew
+    # mouth inside
+    if drop > 0.6:
+        lw_ = hw * 0.86
+        mp = skia.Path()
+        mp.moveTo(*L)
+        mp.quadTo(x, y + curve, *R)
+        mp.lineTo(x + lw_, y - curve * 0.5 + drop)
+        mp.quadTo(ax, y + drop + hl * 0.25 + max(0.0, curve), x - lw_, y - curve * 0.5 + drop)
+        mp.close()
+        c.drawPath(mp, fill(inner))
+        c.save(); c.clipPath(mp, doAntiAlias=True)
+        c.drawOval(ellipse(x + skew * 0.5, y + drop + hl * 0.1, hw * 0.62, drop * 0.42 + 1), fill(tongue))
+        c.restore()
+        c.drawPath(mp, stroke(INK, lw, 0.9))
+    # lower beak
+    lw_ = hw * 0.86
+    lo = skia.Path()
+    lo.moveTo(x - lw_, y - curve * 0.5 + drop)
+    lo.quadTo(x, y + curve * 0.85 + drop, x + lw_, y - curve * 0.5 + drop)
+    lo.cubicTo(x + lw_ * 0.7, y + drop + hl * 0.8, ax + lw_ * 0.25, y + drop + hl, ax, y + drop + hl)
+    lo.cubicTo(ax - lw_ * 0.3, y + drop + hl, x - lw_ * 0.75, y + drop + hl * 0.75, x - lw_, y - curve * 0.5 + drop)
+    lo.close()
+    c.drawPath(lo, fill(shader=lin(0, y + drop, 0, y + drop + hl, [col, col_d])))
+    c.drawPath(lo, stroke(INK, lw, 0.85))
+    # upper beak
+    up = skia.Path()
+    up.moveTo(*L)
+    up.cubicTo(x - hw * 0.8, y - hu * 0.55, ax - hw * 0.45, y - hu, ax, y - hu)
+    up.cubicTo(ax + hw * 0.45, y - hu, x + hw * 0.8, y - hu * 0.55, *R)
+    if hook > 0:
+        hy = y + hl * hook + drop * 0.15
+        up.cubicTo(x + hw * 0.55, y + hl * hook * 0.3, ax + hw * 0.22, hy, ax, hy)
+        up.cubicTo(ax - hw * 0.22, hy, x - hw * 0.55, y + hl * hook * 0.3, *L)
+    else:
+        up.quadTo(x, y + curve, *L)
+    up.close()
+    c.drawPath(up, fill(shader=lin(0, y - hu, 0, y + hl * hook, [shade(col, 0.22), col, col_d], [0, 0.5, 1])))
+    c.drawOval(ellipse(ax - hw * 0.28, y - hu * 0.55, hw * 0.22, hu * 0.12), fill("#ffffff", alpha=0.55))
+    for s in (-1, 1):
+        c.drawCircle(ax + s * hw * 0.24, y - hu * 0.32, max(1.0, w * 0.035), fill(col_d, alpha=0.9))
+    c.drawPath(up, stroke(INK, lw, 0.85))
+    # the closed gape line carries the expression
+    if drop <= 0.6:
+        g = skia.Path()
+        if shape == "wavy":
+            g.moveTo(x - hw, y)
+            g.cubicTo(x - hw * 0.4, y - w * 0.12, x - hw * 0.1, y + w * 0.12, x + hw * 0.2, y)
+            g.quadTo(x + hw * 0.6, y - w * 0.08, x + hw, y)
+        elif shape == "smirk":
+            g.moveTo(x - hw, y + w * 0.04)
+            g.quadTo(x + hw * 0.1, y + w * 0.1, x + hw * 1.05, y - w * 0.14)
+        else:
+            g.moveTo(*L)
+            g.quadTo(x, y + curve, *R)
+        c.drawPath(g, stroke(INK, lw * 1.1, 0.95))
+        if k > 0.3 and shape != "smirk":            # smile creases at the corners
+            for s in (-1, 1):
+                cx_, cy_ = x + s * hw, y - curve * 0.5
+                c.drawPath(smooth_open([(cx_ - s * w * 0.04, cy_ + w * 0.03), (cx_ + s * w * 0.08, cy_ - w * 0.04 * k),
+                                        (cx_ + s * w * 0.12, cy_ - w * 0.14 * k)]), stroke(INK, lw * 0.9, 0.8))
+
+
+def scallop(cx, cy, rx, ry, n=16, amp=0.05, a0=0.0, a1=2 * math.pi, closed=True, phase=0.0):
+    """A fluffy outline: soft round bumps between little inward cusps."""
+    p = skia.Path()
+    steps = n
+
+    def pt(a, k):
+        return cx + math.cos(a) * rx * k, cy + math.sin(a) * ry * k
+    p.moveTo(*pt(a0 + phase, 1 - amp * 0.35))
+    for i in range(steps):
+        aa = a0 + phase + (a1 - a0) * i / steps
+        ab = a0 + phase + (a1 - a0) * (i + 1) / steps
+        am = (aa + ab) / 2
+        p.quadTo(*pt(am, 1 + amp * 1.5), *pt(ab, 1 - amp * 0.35))
+    if closed:
+        p.close()
+    return p
+
+
+# ------------------------------------------------------------------ PIP the chick
+class Pip(Character):
+    """The littlest friend: a round, fluffy, butter-yellow chick in a blue neckerchief."""
+    id, name, height, color, width = "pip", "Pip", 168, "#f2c14e", 104
+    skin = "#f8d978"
+
+    YEL, YEL_L, YEL_D = "#f8d978", "#fff0b8", "#e0b24c"
+    ORANGE, ORANGE_D = "#f0a24a", "#cf7a2c"
+    SCARF, SCARF_D = "#5d8fcf", "#3f6aa8"
+
+    def hand(self, pose):
+        return hand_pos(36, -74, 30, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
+
+    def draw(self, c, pose):
+        Y, YL, YD = self.YEL, self.YEL_L, self.YEL_D
+        OR, ORD = self.ORANGE, self.ORANGE_D
+        # little orange legs and three-toed feet
+        for lx, ang in ((-14, pose.leg_l), (14, pose.leg_r)):
+            c.save(); c.translate(lx, -24); c.rotate(ang)
+            for wdt, col, a in ((9.5, INK, 0.85), (5, OR, 1.0)):
+                c.drawLine(0, 0, 0, 20, stroke(col, wdt, a))
+                for tx, ty in ((-9, 25), (1, 26), (10, 24)):
+                    c.drawLine(0, 20, tx + 3, ty, stroke(col, wdt, a))
+            c.restore()
+        # body
+        c.save(); c.translate(0, -56); c.scale(pose.sx, pose.sy); c.translate(0, 56)
+        body = scallop(0, -58, 46, 40, n=18, amp=0.035, phase=0.1)
+        c.drawPath(body, fill(shader=rad(-14, -78, 72, [YL, Y, YD], [0, 0.55, 1])))
+        c.save(); c.clipPath(body, doAntiAlias=True)
+        c.drawOval(ellipse(8, -46, 28, 24), fill(YL, alpha=0.75))          # fluffy chest
+        for fx, fy in ((-2, -44), (12, -36), (22, -48), (4, -30)):
+            c.drawPath(smooth_open([(fx - 5, fy - 3), (fx, fy + 2), (fx + 5, fy - 3)]), stroke(YD, 2.2, 0.55))
+        c.restore()
+        if pose.spots:
+            spots_on(c, body, 0, -58, 44, 38, 91)
+        c.drawPath(body, stroke(INK, 3.0, 0.85))
+        wing(c, -36, -74, 30, pose.arm_l, 21, 12.5, Y, shade(Y, -0.06), outward=1, bend=pose.bend_l, stretch=pose.stretch_l,
+             n=3, flen=16, spread=34, lw=2.4)
+        c.restore()
+        # head group (pivot at the neck)
+        hd = pose.head_dy * 0.7
+        c.save(); c.translate(0, -84 + hd); c.rotate(pose.head_rot); c.translate(0, 84)
+        # neckerchief knot + tails at the back of the neck
+        sw = math.sin(pose.t * 3.2) * 3
+        for i, (tx, ty) in enumerate(((-36, -66 + sw), (-30, -62 - sw * 0.6))):
+            tail = smooth_closed([(-22, -88), (tx - 4, ty - 6), (tx, ty), (-16, -84)])
+            c.drawPath(tail, fill(self.SCARF_D if i else self.SCARF)); c.drawPath(tail, stroke(INK, 2, 0.75))
+        # tuft
+        for i, (ang, ln) in enumerate(((-30, 16), (-6, 24), (20, 18))):
+            c.save(); c.translate(4, -156); c.rotate(ang + 6 * math.sin(pose.t * 2.6 + i))
+            tf = smooth_closed([(0, 4), (-5, -ln * 0.45), (2, -ln), (6, -ln * 0.4)])
+            c.drawPath(tf, fill(Y)); c.drawPath(tf, stroke(INK, 2.2, 0.85))
+            c.restore()
+        head = scallop(4, -118, 46, 42, n=22, amp=0.018, phase=0.3)
+        c.drawPath(head, fill(shader=rad(-12, -140, 74, [YL, Y, YD], [0, 0.55, 1])))
+        if pose.spots:
+            spots_on(c, head, 4, -118, 40, 36, 92)
+        c.drawPath(head, stroke(INK, 3.0, 0.85))
+        # neckerchief band + front triangle
+        band = smooth_closed([(-30, -86), (-6, -80), (26, -80), (40, -86), (34, -76), (4, -71), (-26, -76)], 0.4)
+        tri = smooth_closed([(-6, -82), (30, -82), (14, -58)], 0.25)
+        c.drawPath(tri, fill(shader=lin(0, -82, 0, -58, [self.SCARF, self.SCARF_D])))
+        for dx_, dy_ in ((8, -76), (18, -74), (13, -66)):
+            c.drawCircle(dx_, dy_, 2.2, fill("#f4f1e6", alpha=0.9))
+        c.drawPath(tri, stroke(INK, 2.4, 0.85))
+        c.drawPath(band, fill(shader=lin(0, -88, 0, -72, [self.SCARF, self.SCARF_D])))
+        c.drawPath(band, stroke(INK, 2.4, 0.85))
+        # face
+        draw_cheeks(c, 9, -104, 31, 11, pose, color="#ff9a78")
+        for s, ex in ((-1, -11), (1, 27)):
+            draw_eye(c, ex, -122, 14.5, pose, Y, side=s, lid_color=Y, iris="#3b2a22")
+            draw_brow(c, ex, -144, 11, pose, s, color="#b9822c", width=4.8)
+        draw_beak(c, 9, -104, 19, pose, OR, ORD, hu=10, hl=7, skew=2.0, lw=2.2)
+        c.restore()
+        wing(c, 36, -74, 30, pose.arm_r, 21, 12.5, Y, shade(Y, -0.06), outward=-1, bend=pose.bend_r, stretch=pose.stretch_r,
+             n=3, flen=16, spread=34, lw=2.4)
+
+
+# ------------------------------------------------------------------ MISS OLIVE the tawny owl
+class Olive(Character):
+    """The schoolteacher: a warm tawny owl in an olive-green shawl, half-moon reading glasses on a chain."""
+    id, name, height, color, width = "olive", "Miss Olive", 360, "#a7b85a", 200
+    skin = "#a87a4e"
+    lashes = True
+
+    BROWN, BROWN_D, CARAMEL, CREAM = "#a87a4e", "#7a5232", "#cf9e64", "#f4e4c6"
+    DISC, DISC_RIM = "#efd5aa", "#9a6a3e"
+    SHAWL, SHAWL_D, SHAWL_L = "#8d9a4c", "#66743a", "#a9b665"
+    GOLD = "#c9a23a"
+    PIVOT = 214
+    SHOULDER = (70, -198)
+
+    def hand(self, pose):
+        return hand_pos(self.SHOULDER[0], self.SHOULDER[1], 62, pose.arm_r, bend=pose.bend_r, stretch=pose.stretch_r)
+
+    def head_path(self):
+        return smooth_closed([(6, -340), (58, -332), (88, -300), (90, -262), (72, -224), (40, -202), (6, -196),
+                              (-30, -202), (-62, -224), (-80, -262), (-78, -300), (-48, -332)])
+
+    def head_matrix(self, pose):
+        m = skia.Matrix()
+        m.setTranslate(0, self.PIVOT)
+        m.postRotate(pose.head_rot)
+        m.postTranslate(0, -self.PIVOT + pose.head_dy)
+        return m
+
+    # the shawl: over both shoulders, the two ends crossing at the acorn brooch, a V of chest showing above it
+    EDGE_L = [(-90, -192), (-50, -166), (-12, -140), (4, -112)]
+    EDGE_R = [(30, -114), (40, -142), (78, -168), (106, -194)]
+
+    def shawl_path(self):
+        return smooth_closed([(-84, -230), (-44, -236), (-6, -212), (13, -170), (32, -212), (60, -236), (98, -230),
+                              (112, -212)] + self.EDGE_R[::-1][1:] + [(18, -124)] + self.EDGE_L[::-1][:-1] +
+                             [(-96, -208)], 0.42)
+
+    def draw_shawl(self, c, t):
+        sh = self.shawl_path()
+        c.drawPath(sh, fill(shader=lin(0, -234, 0, -110, [self.SHAWL_L, self.SHAWL, self.SHAWL_D], [0, 0.45, 1])))
+        c.save(); c.clipPath(sh, doAntiAlias=True)
+        for i in range(-9, 10):          # knitted ribs, draping in toward the brooch
+            x0 = 13 + i * 13
+            c.drawPath(smooth_open([(x0, -240), (13 + (x0 - 13) * 0.75, -190), (13 + (x0 - 13) * 0.35, -120)]),
+                       stroke(self.SHAWL_D, 2.2, 0.42))
+        for yy in (-212, -196):
+            c.drawPath(smooth_open([(-96, yy), (-40, yy - 8), (13, yy + 18), (66, yy - 8), (114, yy)]),
+                       stroke(self.SHAWL_L, 2.4, 0.45))
+        c.restore()
+        # fringe along the hanging edges
+        for edge in (self.EDGE_L[1:], self.EDGE_R[:-1]):
+            for i in range(len(edge) - 1):
+                (x0, y0), (x1, y1) = edge[i], edge[i + 1]
+                for k in range(3):
+                    u = (k + 0.5) / 3
+                    bx, by = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+                    sway = 1.4 * math.sin(t * 2.2 + bx * 0.1)
+                    c.drawLine(bx, by, bx + sway, by + 9, stroke(self.SHAWL_D, 3.2))
+        c.drawPath(sh, stroke(INK, 2.8, 0.85))
+        # acorn brooch (the Little Acorn School)
+        bx, by = 13, -150
+        nut = smooth_closed([(bx - 9, by - 2), (bx + 9, by - 2), (bx + 7, by + 10), (bx, by + 16), (bx - 7, by + 10)])
+        c.drawPath(nut, fill(shader=lin(bx - 9, 0, bx + 9, 0, ["#e6b062", "#b8782e"]))); c.drawPath(nut, stroke(INK, 2, 0.8))
+        cap = smooth_closed([(bx - 11, by + 1), (bx - 8, by - 8), (bx + 8, by - 8), (bx + 11, by + 1)], 0.4)
+        c.drawPath(cap, fill("#7a5232"))
+        for k in range(3):
+            c.drawLine(bx - 7 + k * 7, by - 6, bx - 9 + k * 7, by, stroke("#5a3a20", 1.6, 0.8))
+        c.drawPath(cap, stroke(INK, 2, 0.8))
+        c.drawLine(bx, by - 8, bx + 3, by - 14, stroke("#5a3a20", 2.6))
+        c.drawCircle(bx - 3, by + 4, 2, fill("#ffffff", alpha=0.7))
+
+    def draw(self, c, pose):
+        B, BD, CA, CR = self.BROWN, self.BROWN_D, self.CARAMEL, self.CREAM
+        P = self.PIVOT
+        sx_, sy_ = self.SHOULDER
+        # feathered legs + feet
+        for lx, ang in ((-26, pose.leg_l), (26, pose.leg_r)):
+            c.save(); c.translate(lx, -36); c.rotate(ang)
+            leg = smooth_closed([(-12, 0), (12, 0), (11, 22), (0, 28), (-11, 22)], 0.5)
+            c.drawPath(leg, fill(CR)); c.drawPath(leg, stroke(INK, 2.4, 0.8))
+            for tx, ty in ((-13, 36), (0, 37), (13, 35)):
+                c.drawLine(0, 26, tx, ty, stroke(INK, 10, 0.85))
+            for tx, ty in ((-13, 36), (0, 37), (13, 35)):
+                c.drawLine(0, 26, tx, ty, stroke("#e0b04e", 5.5))
+                c.drawCircle(tx + (2 if tx >= 0 else -2), ty + 1, 2.2, fill("#4a3a30"))
+            c.restore()
+        # body
+        c.save(); c.translate(0, -150); c.scale(pose.sx, pose.sy); c.translate(0, 150)
+        body = smooth_closed([(0, -258), (58, -246), (88, -196), (92, -130), (76, -74), (40, -40), (0, -32),
+                              (-40, -40), (-76, -74), (-92, -130), (-88, -196), (-58, -246)])
+        shaded_fill(c, body, B, hi=0.18, rim=0.22)
+        c.save(); c.clipPath(body, doAntiAlias=True)
+        belly = smooth_closed([(12, -214), (58, -180), (66, -104), (44, -50), (10, -36), (-24, -50), (-42, -104),
+                               (-34, -180)])
+        c.drawPath(belly, fill(shader=rad(8, -130, 110, [shade(CR, 0.3), CR, shade(CR, -0.08)])))
+        rows = ((-122, 5), (-98, 4), (-74, 3))
+        for j, (yy, n) in enumerate(rows):          # tawny chevrons on the chest
+            for i in range(n):
+                xx = 10 + (i - (n - 1) / 2) * 22 + (5 if j % 2 else 0)
+                c.drawPath(smooth_open([(xx - 6, yy - 4), (xx, yy + 2), (xx + 6, yy - 4)]), stroke(CA, 3, 0.85))
+        for yy in (-170, -125, -82):             # feather layers on the flanks
+            for s in (-1, 1):
+                c.drawPath(smooth_open([(s * 94, yy - 10), (s * 76, yy + 4), (s * 62, yy - 4)]), stroke(BD, 2.4, 0.4))
+        c.restore()
+        if pose.spots:
+            spots_on(c, body, 0, -140, 80, 96, 101)
+        c.drawPath(body, stroke(INK, 3.2, 0.85))
+        # back wing (it comes out from under the shawl)
+        wing(c, -sx_, sy_, 62, pose.arm_l, 36, 24, B, BD, outward=1, bend=pose.bend_l, stretch=pose.stretch_l, n=4,
+             flen=30, spread=20, bars=CA, lw=2.6)
+        self.draw_shawl(c, pose.t)
+        c.restore()
+        # head group (pivot at the neck)
+        c.save(); c.translate(0, -P + pose.head_dy); c.rotate(pose.head_rot); c.translate(0, P)
+        # ear tufts: splayed feathers
+        for s in (-1, 1):
+            bx_, by_ = 6 + s * 48, -320
+            sw = 3 * math.sin(pose.t * 1.5 + s)
+            for k, (deg, ln, col) in enumerate(((50, 34, B), (32, 48, BD), (14, 38, B))):
+                a = math.radians(-90 + s * (deg + sw))
+                fp = feather(bx_ - s * k * 7, by_ + k * 2, a, ln, 14)
+                c.drawPath(fp, stroke(INK, 4.6, 0.85)); c.drawPath(fp, fill(col))
+                c.drawLine(bx_ - s * k * 6, by_ + k * 2, bx_ - s * k * 6 + math.cos(a) * ln * 0.75,
+                           by_ + k * 2 + math.sin(a) * ln * 0.75, stroke(CA, 1.6, 0.6))
+        head = self.head_path()
+        shaded_fill(c, head, B, hi=0.2, rim=0.2)
+        c.save(); c.clipPath(head, doAntiAlias=True)
+        c.drawPath(smooth_open([(-40, -330), (6, -318), (52, -330)]), stroke(BD, 3, 0.35))
+        c.drawPath(smooth_open([(-56, -316), (6, -302), (68, -316)]), stroke(BD, 3, 0.25))
+        c.restore()
+        if pose.spots:
+            spots_on(c, head, 6, -270, 74, 60, 102)
+        c.drawPath(head, stroke(INK, 3.2, 0.85))
+        # facial disc: two soft rings around the eyes, meeting at the beak
+        eyes = ((-1, -22), (1, 38))
+        disc = skia.Path()
+        for _, ex in eyes:
+            disc.addOval(ellipse(ex, -270, 41, 44))
+        disc.addPath(smooth_closed([(-26, -250), (8, -220), (42, -250), (8, -268)], 0.4))
+        disc = skia.Op(disc, skia.Path(), skia.PathOp.kUnion_PathOp) or disc
+        c.drawPath(disc, fill(shader=rad(8, -272, 84, [shade(self.DISC, 0.35), self.DISC, shade(self.DISC, -0.08)],
+                                         [0, 0.6, 1])))
+        c.save(); c.clipPath(disc, doAntiAlias=True)
+        for _, ex in eyes:
+            for i in range(14):
+                a = 2 * math.pi * i / 14
+                c.drawLine(ex + math.cos(a) * 27, -270 + math.sin(a) * 29, ex + math.cos(a) * 39, -270 + math.sin(a) * 42,
+                           stroke(CA, 2, 0.4))
+        c.restore()
+        c.drawPath(disc, stroke(self.DISC_RIM, 3.4, 0.8))
+        # the V of feathers between the eyes, down to the beak
+        c.drawPath(smooth_closed([(1, -308), (15, -308), (12, -270), (8, -262), (4, -270)], 0.4), fill(CA, alpha=0.8))
+        draw_cheeks(c, 8, -244, 54, 15, pose, color="#ec8f7c")
+        for s, ex in eyes:
+            draw_eye(c, ex, -272, 19.5, pose, self.DISC, lashes=True, side=s, lid_color=shade(self.DISC, -0.05),
+                     iris="#4a2a16")
+            draw_brow(c, ex, -301, 22, pose, s, color="#6a4426", width=6)
+        draw_beak(c, 8, -246, 24, pose, "#e3b25e", "#b7863a", hu=22, hl=12, hook=0.95, skew=0.0, lw=2.4)
+        # half-moon reading glasses perched on the beak, on a beaded chain
+        for _, ex in eyes:
+            lens = skia.Path()
+            lens.moveTo(ex - 22, -262)
+            lens.lineTo(ex + 22, -262)
+            lens.cubicTo(ex + 22, -245, ex - 22, -245, ex - 22, -262)
+            lens.close()
+            c.drawPath(lens, fill("#ffffff", alpha=0.16))
+            c.drawLine(ex - 12, -257, ex - 4, -257, stroke("#ffffff", 2.2, 0.6))
+            c.drawPath(lens, stroke(self.GOLD, 2.6))
+        c.drawPath(smooth_open([(0, -262), (8, -268), (16, -262)]), stroke(self.GOLD, 2.6))
+        bead = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3.6)
+        bead.setColor(hexc(self.GOLD))
+        bead.setStrokeCap(skia.Paint.kRound_Cap)
+        bead.setPathEffect(skia.DashPathEffect.Make([0.1, 7.0], 0))
+        for pts in ([(-44, -262), (-60, -238), (-58, -212)], [(60, -262), (78, -238), (78, -212)]):
+            ch_ = smooth_open(pts)
+            c.drawPath(ch_, stroke(self.GOLD, 1.4, 0.9))
+            c.drawPath(ch_, bead)
+        c.restore()
+        # front wing: its shoulder tucks under the chin and the shawl
+        hp = skia.Path(self.head_path())
+        hp.transform(self.head_matrix(pose))
+        near = skia.Op(hp, oval_path(sx_, sy_, 46, 46), skia.PathOp.kIntersect_PathOp)
+        c.save()
+        if near is not None:
+            c.clipPath(near, skia.ClipOp.kDifference, True)
+        wing(c, sx_, sy_, 62, pose.arm_r, 36, 24, B, BD, outward=-1, bend=pose.bend_r, stretch=pose.stretch_r, n=4,
+             flen=30, spread=20, bars=CA, lw=2.6)
+        c.restore()
+        c.save()
+        c.clipPath(hp, skia.ClipOp.kDifference, True)
+        c.translate(0, -150); c.scale(pose.sx, pose.sy); c.translate(0, 150)
+        c.clipPath(oval_path(sx_ + 8, sy_ - 6, 40, 30), skia.ClipOp.kIntersect, True)
+        self.draw_shawl(c, pose.t)
+        c.restore()
+
+
+CAST = {cls.id: cls() for cls in (Gigi, Shelly, Ruby, Benny, Cody, Brij, Clover, Bo, Applewood, Pip, Olive)}

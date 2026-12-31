@@ -149,7 +149,7 @@ def main():
     import series
     sid = series.ACTIVE
     NEXT_TITLE = next_title(a.script, num)
-    tag = f"ep{num:02d}" if sid == 1 else f"s{sid:02d}e{num:02d}"
+    tag = f"ep{num:02d}" if sid == 1 else f"season{sid - 10}_e{num:02d}" if sid >= 11 else f"s{sid:02d}e{num:02d}"
     build = os.path.join(ROOT, "build", tag)
     SEGDIR = os.path.join(build, "segments")
     os.makedirs(SEGDIR, exist_ok=True)
@@ -179,6 +179,9 @@ def main():
     if sid == 1:
         base = f"Virtue_Valley_Ep{num:02d}_{slug(title)}"
         long_title = f"Virtue Valley — Episode {num}: {title}"
+    elif sid >= 11:                      # the five-season plan
+        base = f"Virtue_Valley_S{sid - 10}E{num:02d}_{slug(title)}"
+        long_title = f"Virtue Valley — Season {sid - 10}, Episode {num}: {title}"
     else:
         base = f"Virtue_Valley_S{sid:02d}E{num:02d}_{slug(title)}"
         long_title = f"Virtue Valley — {series.cfg()['title']} {num}: {title}"

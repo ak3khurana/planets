@@ -23,6 +23,9 @@ import acting
 import characters
 
 V3 = False          # set per episode by Renderer (header ENGINE >= 3)
+V4 = False          # set per episode by Renderer (header ENGINE >= 4): the warm, natural, calm look
+                    # (docs/SEASONS_PLAN.md §3): warm grade, rolling-hill sets, no white flashes, a
+                    # gentle bump instead of a shake, longer-held shots without snap punch-ins
 
 SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear)
 YOFF = {"ground": 0, "mid": -150, "high": -240}
@@ -32,19 +35,44 @@ ACTION_DUR = {"jump": 0.9, "hop": 0.55, "bounce": 1.4, "shake": 0.7, "tremble": 
               "reach": 1.8, "pickup": 0.7, "gasp": 1.5, "hide": 2.4, "peek": 2.0, "think": 2.6, "hips": 2.2,
               "cover": 1.8, "shrug": 1.3, "tap": 1.7}
 NAME_RX = {cid: re.compile(rx) for cid, rx in {
-    "gigi": r"\bGigi\b", "shelly": r"\bShelly\b", "ruby": r"\bRuby\b", "benny": r"\bBenny\b",
-    "cody": r"\bCody\b", "brij": r"\bBrij\b", "clover": r"\b(?:Mama )?Clover\b",
-    "bo": r"\b(?:Grandpa )?Bo\b", "applewood": r"\b(?:Mother )?Applewood\b"}.items()}
+    "gigi": r"\b(?:Gigi|Gracie)\b", "shelly": r"\b(?:Shelly|Lily)\b", "ruby": r"\bRuby\b",
+    "benny": r"\b(?:Benny|Sunny)\b", "cody": r"\b(?:Cody|Dash)\b", "brij": r"\b(?:Brij|Ezra)\b",
+    "clover": r"\b(?:Mama )?(?:Clover|Maple)\b", "bo": r"\b(?:Grandpa )?(?:Bo|Barnaby)\b",
+    "applewood": r"\b(?:Mother )?Applewood\b", "pip": r"\bPip\b", "olive": r"\b(?:Miss )?Olive\b"}.items()}
 # half-width of each character as drawn, arms raised (measured from the art)
 HALF_EXTENT = {"gigi": 113, "shelly": 95, "ruby": 129, "benny": 110, "cody": 113, "brij": 121,
-               "clover": 133, "bo": 174}
+               "clover": 133, "bo": 174, "pip": 78, "olive": 150}
 STRONG = {"scared", "sad", "surprised", "guilty", "joyful", "angry", "hurt", "excited", "loving"}
 
 _scene_cache = {}
+_LOOK = [None]
+
+
+def set_look(v4):
+    """Switch every module to the ENGINE 4 look (or back to the older one). Called by Renderer;
+    tools that paint sets or cards outside a Renderer (thumbnails, covers) can call it too."""
+    global V4
+    v4 = bool(v4)
+    V4 = v4
+    import settings as _settings
+    import art as _art
+    _settings.V4 = v4
+    cards.V4 = v4
+    _art.set_grade(_art.warm_grade if v4 else None)
+    if _LOOK[0] is not None and _LOOK[0] != v4:
+        # cached sets / stills / puppet backdrops were painted in the other look
+        _scene_cache.clear()
+        cards._still_cache.clear()
+        try:
+            import shadow as _sh
+            _sh._BD_CACHE.clear()
+        except Exception:
+            pass
+    _LOOK[0] = v4
 
 
 def get_scene(setting, time, weather, bridge="whole"):
-    key = (setting, time, weather, bridge)
+    key = (setting, time, weather, bridge, V4)
     if key not in _scene_cache:
         if len(_scene_cache) > 5:
             _scene_cache.pop(next(iter(_scene_cache)))
@@ -256,7 +284,9 @@ class Stage:
         self.memory = 0.0
         self.memory_target = 0.0
         self.flash = 0.0
+        self.flash_t = None
         self.shake_until = -1
+        self.shake_t = None
         self.captions = []
         self.ripples = []
         self.lanterns_t = None
@@ -513,10 +543,12 @@ class Stage:
         P = self.particles
         if name == "flash":
             self.flash = 1.0
+            self.flash_t = t
         elif name == "lightning":
             self.lightning.append(t)
         elif name == "screen_shake":
             self.shake_until = t + 0.6
+            self.shake_t = t
         elif name == "sparkles":
             P.sparkle(cx, cy, t, "#fff1a6", 26)
         elif name == "hearts":
@@ -620,7 +652,7 @@ class Stage:
         k = 1 - math.exp(-dt / 0.5)
         self.dim += (self.dim_target - self.dim) * k
         self.memory += (self.memory_target - self.memory) * (1 - math.exp(-dt / 0.35))
-        self.flash *= math.exp(-dt / 0.12)
+        self.flash *= math.exp(-dt / (0.45 if V4 else 0.12))
         if self.stone and not self.stone.get("gone"):
             s = self.stone
             s["size"] += (s["target"] - s["size"]) * (1 - math.exp(-dt / 0.35))
@@ -675,6 +707,11 @@ class Renderer:
         except ValueError:
             V3 = False
         characters.FROWN_TALK = V3
+        try:
+            v4 = int(str(self.header.get("ENGINE", "0")).strip() or 0) >= 4
+        except ValueError:
+            v4 = False
+        set_look(v4)
         self.vignette = self._vignette()
         self.ono_font = font("title", 74)
         self.ono_spots = {}
@@ -948,6 +985,12 @@ class Renderer:
         if st.rain and not st.scene.interior:      # indoors we only hear the storm
             fxlib.draw_rain(c, t, heavy=st.weather == "storm")
         for lt in st.lightning:
+            if V4 and 0 <= t - lt < 0.9:
+                # one soft brightening of the sky that fades - no flicker, no strobe
+                u = (t - lt) / 0.9
+                a = 0.3 * math.sin(math.pi * min(1.0, u * 3.5)) if u < 0.143 else 0.3 * (1 - (u - 0.143) / 0.857) ** 2
+                c.drawPaint(fill("#f1ecf6", alpha=a * (0.45 if st.scene.interior else 1.0)))
+                continue
             if 0 <= t - lt < 0.5:
                 u = (t - lt) / 0.5
                 a = (1 - u) * (0.75 if u > 0.15 or int(t * 30) % 2 else 0.3)
@@ -960,14 +1003,16 @@ class Renderer:
         gr = list(sc.grade)
         if st.clear_t is not None and st.weather in ("rain", "storm") and not sc.interior:
             # after the storm: ease back to the clear grade for this time of day
-            from settings import GRADE
+            from settings import time_grade
             u = clamp((t - st.clear_t) / 3.0, 0, 1)
-            gr = [g + (c0 - g) * u for g, c0 in zip(gr, GRADE[st.time])]
+            gr = [g + (c0 - g) * u for g, c0 in zip(gr, time_grade(st.time))]
         if st.dim > 0.01:
             gr = [g * (1 - 0.35 * st.dim) for g in gr]
         if st.timelapse_t is not None and 0 <= t - st.timelapse_t <= 3.0:
             u = (t - st.timelapse_t) / 3.0
             k = 0.62 + 0.38 * math.cos(2 * math.pi * 2 * u)
+            if V4:          # days passing: a gentler dimming, no deep pulses
+                k = 0.8 + 0.2 * math.cos(2 * math.pi * 2 * u)
             gr = [g * k for g in gr]
         return gr
 
@@ -1197,7 +1242,8 @@ class Renderer:
         """Set camera target; returns (smoothing tau, cut?)."""
         acts = [a for a in st.actors.values() if a.visible]
         if st.seed_t is not None and 0 <= t - st.seed_t < 3.8:
-            fx_, fy_ = st.scene.fruits[min(self.ep, len(st.scene.fruits)) - 1]
+            slots = fxlib.fruit_slots(st.scene)
+            fx_, fy_ = slots[min(self.ep, len(slots)) - 1]
             cam.set(fx_, fy_ + 30, 1.45)
             return 0.8, False
         if st.vine_t is not None and 0 <= t - st.vine_t < 5.5:
@@ -1222,9 +1268,11 @@ class Renderer:
             if st.beat_seen != b0:
                 st.beat_seen = b0
                 if abs(cam.tz - cam.z) > 0.28 or abs(cam.tx - cam.cx) > 320 or abs(cam.ty - cam.cy) * cam.z > 260:
-                    st.last_cut = t
-                    return 0.3, True
-            return 0.3, False
+                    if not V4 or t - st.last_cut >= 2.5:
+                        st.last_cut = t
+                        st.held = None
+                        return (0.6 if V4 else 0.3), True
+            return (0.6 if V4 else 0.3), False
         on = [a for a in acts if -60 < a.x < 1980]
         xs = [a.x for a in on]
         if not xs:
@@ -1308,7 +1356,7 @@ class Renderer:
         if le is not None and le.mods is not None and le.actors and shot != "wide" and not moving:
             m = le.mods
             lt = t - le.start
-            if (m.emotion in ("surprised", "scared", "angry", "excited") or m.delivery == "shout") and lt >= 0:
+            if (m.emotion in ("surprised", "scared", "angry", "excited") or m.delivery == "shout") and lt >= 0 and not V4:
                 punch = 1 + 0.1 * clamp(lt / 0.16, 0, 1)
                 snappy = lt < 0.35
         z2 = tz_ * push * punch
@@ -1341,6 +1389,8 @@ class Renderer:
         if snappy:
             return 0.12, False
         cut = False
+        if V4:
+            return self.direct_v4(st, cam, t, le, moving)
         if le is not None and le is not st.cam_line and not moving:
             st.cam_line = le
             if abs(cam.tz - cam.z) > 0.08 or abs(cam.tx - cam.cx) > 220:
@@ -1348,6 +1398,32 @@ class Renderer:
                     cut = True
                     st.last_cut = t
         return (0.9 if moving else 0.6), cut
+
+    MIN_SHOT_V4 = 4.0         # seconds a framing is held at least (the plan: hold shots 4-8 s)
+
+    def direct_v4(self, st, cam, t, le, moving):
+        """V4 pacing: a new framing only when a line starts and the last one has been held for
+        MIN_SHOT_V4 seconds - unless the speaker would be out of frame, then the camera eases there.
+        Moves are slow and eased; nothing snaps."""
+        if le is not None and le is not st.cam_line and not moving:
+            st.cam_line = le
+            if abs(cam.tz - cam.z) > 0.08 or abs(cam.tx - cam.cx) > 220:
+                if t - st.last_cut >= self.MIN_SHOT_V4:
+                    st.last_cut = t
+                    st.held = None
+                    return 1.0, True
+                st.held = (cam.cx, cam.cy, cam.z)
+        held = getattr(st, "held", None)
+        if held is not None and not moving:
+            if t - st.last_cut >= self.MIN_SHOT_V4:
+                st.held = None          # held long enough: ease (no cut) to the line's framing
+            else:
+                spk = st.actors.get(le.actors[0]) if le is not None and le.actors else None
+                hw = 960 / held[2]
+                if spk is None or abs(spk.x - held[0]) + self.half_w(spk) * 0.5 < hw:
+                    cam.tx, cam.ty, cam.tz = held          # the speaker is in this shot: hold it
+                    return 1.2, False
+        return (1.4 if moving else 1.1), False
 
     # ------------------------------------------------ overlays
     def draw_subtitle(self, c, t, skip_text=None):
@@ -1374,6 +1450,10 @@ class Renderer:
         else:
             cam.update(dt, tau)
         shake = (8 * math.sin(t * 61), 6 * math.cos(t * 47)) if t < st.shake_until else (0, 0)
+        if V4:
+            # a gentle bump, not a shake: one soft dip that settles (about 2.5 cycles a second, ~5 px)
+            u = (t - st.shake_t) / 0.8 if st.shake_t is not None else 9
+            shake = (0.0, 5.0 * math.sin(math.pi * 2.5 * u) * (1 - u) ** 2) if 0 <= u < 1 else (0, 0)
         drift = (3 * math.sin(t * 0.7), 2 * math.cos(t * 0.53))
         cam2 = Camera()
         cam2.cx, cam2.cy, cam2.z = cam.cx + shake[0] + drift[0], cam.cy + shake[1] + drift[1], cam.z
@@ -1396,7 +1476,12 @@ class Renderer:
         c.restore()
         c.drawImage(self.vignette, 0, 0)
         if st.flash > 0.02:
-            c.drawPaint(fill("#ffffff", alpha=st.flash))
+            if V4:
+                # no white flash frames: a soft warm bloom that swells in and fades (peak ~30%)
+                u = clamp((t - st.flash_t) / 0.18, 0, 1) if st.flash_t is not None else 1.0
+                glow(c, 960, 500, 1250, "#ffe9c2", 0.32 * st.flash * ease(u))
+            else:
+                c.drawPaint(fill("#ffffff", alpha=st.flash))
         # overlays
         rel = t - plan.start
         if plan.type == "TEASER":
@@ -1467,7 +1552,7 @@ class Renderer:
         if out_path and preview_times is None:
             proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
                                      "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
-                                     "-crf", os.environ.get("VV_CRF", "17"), "-vf", "eq=saturation=1.13:contrast=1.035", "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
+                                     "-crf", os.environ.get("VV_CRF", "17"), "-vf", ("null" if V4 else "eq=saturation=1.13:contrast=1.035"), "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
                                      out_path], stdin=subprocess.PIPE)
         scene_types = ("COLD_OPEN", "STORY", "SEED", "TEASER")
         st = Stage(self, plan, self.ep) if plan.type in scene_types else None

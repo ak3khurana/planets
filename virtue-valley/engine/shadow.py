@@ -831,12 +831,16 @@ def _init(r, plan, state):
         state["mood"] = "day"
     state["mood_prev"] = state["mood"]
     state["audience"], state["asleep"] = audience_for(r, plan)
-    state["adults"] = sorted({le.speaker for le in plan.lines if le.speaker in ("clover", "applewood")})
+    from cards import five_season
+    grown = ("clover", "applewood", "olive") if five_season() else ("clover", "applewood")
+    state["adults"] = sorted({le.speaker for le in plan.lines if le.speaker in grown})
 
 
 def audience_for(r, plan):
-    """The friends present in the story scene just before the parable (all six if unknown)."""
-    from cards import KIDS
+    """The friends present in the story scene just before the parable (all six if unknown; Pip too in the
+    five-season episodes)."""
+    from cards import kids
+    KIDS = kids()
     segs = r.plan.segments
     idx = next((i for i, s in enumerate(segs) if s is plan), None)
     present, emo = None, {}
@@ -1208,7 +1212,8 @@ def _line_now(plan, t):
 def camera(state, plan, t, rel):
     """Push in on the screen while the story is told; pull back to the audience when a friend
     speaks, at scene changes (curtain swish) and at the start and end."""
-    from cards import KIDS
+    from cards import kids
+    KIDS = kids()
     le = _line_now(plan, t)
     if le is not None and le.speaker in KIDS:
         state["kid_t"] = t

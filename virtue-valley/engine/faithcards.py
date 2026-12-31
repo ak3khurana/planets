@@ -8,7 +8,7 @@ import fxlib
 import series
 from art import (clamp, draw_text, ease, ease_out, ease_out_back, fill, font, glow, lin, mix, poly, rad, rrect_path, shade,
                  smooth_closed, smooth_open, stroke, wrap)
-from cards import KIDS, bokeh, draw_char, mouth_for, panel, rays, ribbon, scene_still
+from cards import KIDS, bokeh, draw_char, five_season, mouth_for, panel, rays, ribbon, scene_still, side_scale, soft
 from characters import CAST
 from fxlib import heart, star_path
 
@@ -30,7 +30,7 @@ def icon(c, name, x, y, r, col="#ffffff", a=1.0):
     elif name == "question":
         draw_text(c, "?", 0, 22, font("title", 62), w, "center", alpha=a, outline_color=ink, outline_w=6)
     elif name == "heart":
-        heart(c, 0, 2, 26, "#ff4f7d", a)
+        heart(c, 0, 2, 26, soft("#ff4f7d"), a)
     elif name in ("sparkle", "star"):
         c.drawPath(star_path(0, 0, 26, 11, 5 if name == "star" else 4), fill("#fff1a6", alpha=a))
         c.drawPath(star_path(0, 0, 26, 11, 5 if name == "star" else 4), stroke("#b07800", 2.5, a))
@@ -115,7 +115,7 @@ def _presenter(c, plan, t, x=180, y=1060, h=460, default="bo"):
         if le.start - 0.3 <= t < le.end + 0.6 and le.speaker in CAST:
             cid = le.speaker
     m, le = mouth_for(plan, cid, t)
-    s = h / CAST[cid].height
+    s = side_scale(cid, h) if five_season() else h / CAST[cid].height
     emo = getattr(le.mods, "emotion", None) if le is not None and le.mods is not None else None
     draw_char(c, cid, x, y, s, t, emo or "happy", m, le is not None, 1 if x < 960 else -1, (0.4 if x < 960 else -0.4, -0.05),
               phase=0.7)
@@ -255,7 +255,7 @@ def verse_card(r, c, plan, t, rel, state):
     # pass label
     if phase and phase.startswith("p"):
         lab = {"p1": "SAY IT TOGETHER!", "p2": "SOME WORDS ARE HIDING!", "p3": "CAN YOU REMEMBER IT?"}[phase]
-        lc = {"p1": "#ff8a2b", "p2": "#3d7bff", "p3": "#9b6bff"}[phase]
+        lc = soft({"p1": "#ff8a2b", "p2": "#3d7bff", "p3": "#9b6bff"}[phase])
         u = t - passes[int(phase[1]) - 1][0] + 1.6
         kk = ease_out_back(clamp(u / 0.45, 0, 1))
         c.save(); c.translate(960, top - 92); c.scale(kk, kk)
@@ -265,7 +265,7 @@ def verse_card(r, c, plan, t, rel, state):
         u = t - read[0] + 0.2
         kk = ease_out_back(clamp(u / 0.45, 0, 1))
         c.save(); c.translate(960, top - 92); c.scale(kk, kk)
-        ribbon(c, 0, 0, "LISTEN TO GRANDPA BO", "#2fb7a8", 44)
+        ribbon(c, 0, 0, "LISTEN TO GRANDPA BARNABY" if five_season() else "LISTEN TO GRANDPA BO", soft("#2fb7a8"), 44)
         c.restore()
     # bible, storyteller, friends
     open_bible(c, 960, 905, 520, t, clamp(rel / 0.6, 0, 1))
@@ -276,7 +276,8 @@ def verse_card(r, c, plan, t, rel, state):
         m, le = mouth_for(plan, cid, t)
         draw_char(c, cid, x, 1070, 0.66, t, "joyful" if in_pass else "happy", m, le is not None, -1, (-0.3, -0.2),
                   bounce=0.9 if in_pass else 0.0, phase=i * 0.4)
-    for i, (cid, x) in enumerate((("cody", 470), ("brij", 610))):
+    left = (("cody", 470), ("brij", 610)) if not five_season() else (("pip", 362), ("cody", 488), ("brij", 612))
+    for i, (cid, x) in enumerate(left):
         m, le = mouth_for(plan, cid, t)
         draw_char(c, cid, x, 1070, 0.66, t, "joyful" if in_pass else "happy", m, le is not None, 1, (0.3, -0.2),
                   bounce=0.9 if in_pass else 0.0, phase=1.3 + i * 0.4)
@@ -286,9 +287,9 @@ def verse_card(r, c, plan, t, rel, state):
         u = t - done
         kk = ease_out_back(clamp(u / 0.5, 0, 1))
         c.save(); c.translate(1500, 230); c.rotate(-8); c.scale(kk, kk)
-        heart(c, -150, 0, 46 * (1 + 0.08 * math.sin(t * 6)), "#ff4f7d", 1.0)
-        panel(c, -110, -48, 330, 96, 48, "#ffffff", 0.96, border="#ff4f7d", bw=5)
-        draw_text(c, "IN MY HEART!", 55, 16, font("title", 44), "#ff4f7d", "center")
+        heart(c, -150, 0, 46 * (1 + 0.08 * math.sin(t * 6)), soft("#ff4f7d"), 1.0)
+        panel(c, -110, -48, 330, 96, 48, "#ffffff", 0.96, border=soft("#ff4f7d"), bw=5)
+        draw_text(c, "IN MY HEART!", 55, 16, font("title", 44), soft("#ff4f7d"), "center")
         c.restore()
         rnd = random.Random(7)
         for k in range(26):
@@ -317,7 +318,7 @@ def _step_card(c, x, y, text, ic, k, col, w=420, align="center", t=0.0):
     lines = wrap(text, f, w - 110)
     h = 34 + 46 * len(lines)
     panel(c, -w / 2, -h / 2, w, h, 28, "#ffffff", 0.97, border=col, bw=5)
-    icon(c, ic, -w / 2 + 2, 0, 38, ICON_COL.get(ic, col))
+    icon(c, ic, -w / 2 + 2, 0, 38, soft(ICON_COL.get(ic, col)))
     for i, ln in enumerate(lines):
         draw_text(c, ln, 30, -h / 2 + 52 + 46 * i, f, "#3a2350", "center")
     c.restore()
@@ -342,7 +343,7 @@ def diagram_card(r, c, plan, t, rel, state):
         _diagram_seeds(c, plan, t, steps, col, r)
     else:
         _diagram_chart(c, plan, t, steps, col)
-    _presenter(c, plan, t, 1790, 1075, 380, "bo")
+    _presenter(c, plan, t, 1790, 1075, 380, "olive" if five_season() else "bo")
 
 
 def _draw_road(c, pts, k, col, w=46):
@@ -369,7 +370,7 @@ def _diagram_path(c, plan, t, steps, col):
     c.drawCircle(start[0], start[1], 40, fill("#ffffff")); c.drawCircle(start[0], start[1], 40, stroke("#c9a46a", 6))
     draw_text(c, "?", start[0], start[1] + 20, font("title", 56), "#c9a46a", "center")
     for side, pts, slots, pcol in (("left", left, ["left", "l1", "l2", "l3"], "#8d93a8"),
-                                   ("right", right, ["right", "r1", "r2", "r3"], "#ffb21a")):
+                                   ("right", right, ["right", "r1", "r2", "r3"], soft("#ffb21a"))):
         used = [s for s in slots if s in steps]
         last_k = 0.0
         for i, s in enumerate(used):
@@ -449,8 +450,8 @@ def _diagram_chart(c, plan, t, steps, col):
     no = plan.params.get("no", "is not…")
     rel = t - plan.start
     a = clamp(rel / 0.5, 0, 1)
-    for i, (title, slots, cc, mark) in enumerate(((yes, ["is1", "is2", "is3"], "#2fb56a", "✓"),
-                                                  (no, ["not1", "not2", "not3"], "#e8504a", "✗"))):
+    for i, (title, slots, cc, mark) in enumerate(((yes, ["is1", "is2", "is3"], soft("#2fb56a"), "✓"),
+                                                  (no, ["not1", "not2", "not3"], soft("#e8504a"), "✗"))):
         x = 560 + i * 640
         panel(c, x - 290, 190, 580, 760, 40, "#ffffff", 0.9 * a, border=cc, bw=6)
         c.drawPath(rrect_path(x - 290, 190, 580, 96, 40), fill(cc, alpha=a))
@@ -477,9 +478,9 @@ def prayer_card(r, c, plan, t, rel, state):
     fxlib.draw_fireflies(c, t)
     k = ease_out_back(clamp(rel / 0.5, 0, 1))
     c.save(); c.translate(960, 84); c.scale(k, k)
-    ribbon(c, 0, 0, "LET'S PRAY", "#9b6bff", 58)
+    ribbon(c, 0, 0, "LET'S PRAY", soft("#9b6bff"), 58)
     c.restore()
-    icon(c, "pray", 960, 200, 52 * k, "#9b6bff")
+    icon(c, "pray", 960, 200, 52 * k, soft("#9b6bff"))
     # who is praying now
     cur = None
     for le in plan.lines:
@@ -488,6 +489,8 @@ def prayer_card(r, c, plan, t, rel, state):
     # friends in a half circle, heads bowed
     ring = [("gigi", 360, 1010), ("shelly", 600, 960), ("ruby", 840, 935), ("benny", 1080, 935), ("cody", 1320, 960),
             ("brij", 1560, 1010)]
+    if five_season():
+        ring.append(("pip", 960, 1040))          # the littlest, in front, in the middle
     amen = plan.card.get("amen")
     for i, (cid, x, y) in enumerate(ring):
         m, le = mouth_for(plan, cid, t)
@@ -511,6 +514,9 @@ def prayer_card(r, c, plan, t, rel, state):
             draw_text(c, ln, 960, y0 + i * 88, f, "#fffbea", "center", alpha=a, outline_color="#3a2a60", outline_w=8)
         if cur.speaker in CAST:
             nm = CAST[cur.speaker].name
+            if five_season():
+                from timeline import SPEAKER_LABEL
+                nm = SPEAKER_LABEL.get(cur.speaker) or nm
             draw_text(c, nm, 960, y0 - 80, font("fredoka", 38, 600), mix(CAST[cur.speaker].color, "#ffffff", 0.3), "center",
                       alpha=a * 0.9)
     if amen is not None and t >= amen:
@@ -518,5 +524,5 @@ def prayer_card(r, c, plan, t, rel, state):
         kk = ease_out_back(clamp(u / 0.4, 0, 1))
         c.save(); c.translate(960, 600); c.scale(kk, kk)
         glow(c, 0, -30, 300, "#ffd23f", 0.5)
-        draw_text(c, "AMEN!", 0, 0, font("title", 140), "#ffd34d", "center", outline_color="#5a2a00", outline_w=14)
+        draw_text(c, "AMEN!", 0, 0, font("title", 140), soft("#ffd34d"), "center", outline_color="#5a2a00", outline_w=14)
         c.restore()
