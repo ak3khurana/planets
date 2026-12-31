@@ -1,0 +1,494 @@
+SEASON: 1
+ENGINE: 4
+EPISODE: 20
+VIRTUE: Gratitude
+TITLE: Harvest Night
+MANTRA: Say thank you — nothing good grows all alone!
+LOGLINE: On Harvest Night, with nineteen Virtue Fruits glowing, the friends argue over who grew the most fruits and who should hang the Harvest Lantern, until little Pip, who only grew one, slips away to the pond, and Grandpa Barnaby's story of the blue-ribbon pumpkin he once said he grew "all by myself" shows them that no fruit ever grew alone. They thank everyone who helped them grow, the twentieth fruit glows, and the Golden Blossom blooms at last.
+THUMB_TEXT: HARVEST NIGHT!
+THUMB_CHAR: pip
+THUMB_EMOTION: excited
+THUMB_PROP: lantern
+THUMB_SETTING: virtue_tree
+
+# Season finale. Animal and fruit friends only, like every Virtue Valley episode.
+# Open loops: (1) who will hang the Harvest Lantern? (Ch1 -> cold open -> resolution: Pip, lifted by every hand)
+#             (2) where did Pip go? (cold open -> Ch2 Pip tells Mama Maple: the pond, safe -> resolution 1)
+#             (3) the Big Question: can anything good grow all by itself? (recap -> memory -> SEED)
+#             (4) the dark twentieth bud and the Golden Blossom (cold open -> SEED)
+# Shown, not told: the friends count on their fingers and leaves and never look up; Pip carries spoons for
+# Mama Maple and says thank you, and nobody notices; the twentieth bud stays dark while they argue.
+# Pip is in almost every fruit: his question (Ep 1), the echo (Ep 3), the one seed (Ep 5), waiting at Dash's
+# gate (Ep 6), going back for Lily's toy lamb (Ep 8), his big job (Ep 12), his instant stop (Ep 13), the empty
+# cup (Ep 14), "it doesn't have a home" (Ep 16), thank you for a crumb (Ep 17), counting (Ep 18), "Not now" (Ep 19).
+# Grandpa Barnaby's Story Stone: as a calf he grew the biggest pumpkin at the Harvest Fair and told the judge
+# "Me! All by myself!" His grandmother had saved the seed, a little lamb carried water the week he was sick,
+# and an old farmer lent the wheelbarrow. The ribbon felt heavier than the pumpkin. In the morning he cut it
+# into pieces, one for each helper. The Golden Blossom blooms because twenty good roots were lived together.
+
+# ---------------------------------------------------------------- HOOK: Harvest Night, nineteen and one
+=== COLD_OPEN | setting=virtue_tree | time=night | music=mystery
+@cast gracie 0.16 proud facing=right
+@cast dash 0.3 proud facing=right
+@cast ruby 0.42 proud facing=left
+@cast barnaby 0.62 happy facing=left
+@cast lily 0.78 worried facing=left
+@give story_stone barnaby
+@prop lantern 0.52
+@fx fireflies_on
+NARRATOR (whisper): It's Harvest Night at the Great Virtue Tree. Nineteen Virtue Fruits are glowing.
+DASH (proud, look=ruby): I grew the most fruits. So I should hang the Harvest Lantern!
+RUBY (proud, hips, look=dash): No, I should. Core-rect!
+GRACIE (proud, look=dash): Leaping lettuce, I grew more than both of you!
+@pause 0.6
+BARNABY (thinking, look=camera): Before anybody hangs anything... where is Pip?
+@music sad
+@pause 1.2
+LILY (worried, look=barnaby): I noticed something. Nobody has seen Pip since this afternoon.
+BARNABY (loving, point, look=camera): Nineteen fruits. And one little bud, still waiting.
+@pause 0.8
+NARRATOR (slow): Nineteen fruits glow. One is still waiting in the dark. Where did Pip go?
+NARRATOR: And what will make the twentieth fruit glow?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- THE VIRTUE TREE: nineteen of twenty, the Big Question
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast pip 0.36 excited facing=right
+@cast barnaby 0.6 happy facing=left
+@give story_stone barnaby
+@sfx birds
+BARNABY (happy, wave, look=camera): Good morning, little ones. Welcome back to the Great Virtue Tree.
+PIP (excited, bounce, look=barnaby): Peep! Can I count? It's the biggest count ever!
+BARNABY (happy, nod, look=pip): Go ahead, Pip.
+@fx sparkles
+PIP (excited, point, fast): One, two, three, all the way up to... nineteen! Nineteen of twenty!
+BARNABY (proud, look=camera): The newest one is lilac. For Ezra's ready hands.
+PIP (excited, hop, look=barnaby): And tonight is Harvest Night! Will the Golden Blossom bloom?
+BARNABY (loving, look=pip): When twenty good roots are truly lived, Pip. Not before.
+BARNABY (thinking, look=camera): Today's root is gratitude. That means noticing the good things others give us, and saying thank you.
+BARNABY (thinking, look=camera, shot=close): Here's my last question this season. Can anything good grow all by itself?
+BARNABY (happy, look=camera): Keep this question in your pocket.
+@action pip reach
+PIP (proud, look=camera): Wing up. Question in. Wing down. Number twenty!
+@pause 0.6
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 1: the Harvest Lantern, and the count begins
+=== STORY | setting=fair | time=day | music=playful | chapter="The Harvest Lantern"
+@caption Harvest Day, that morning...
+@cast gracie 0.14 excited facing=right
+@cast ruby 0.24 happy facing=right
+@cast dash 0.34 excited facing=right
+@cast olive 0.5 happy
+@cast sunny 0.64 happy facing=left
+@cast lily 0.74 happy facing=left
+@cast ezra 0.84 happy facing=left
+@cast pip 0.92 excited facing=left
+@give lantern olive
+@sfx birds
+NARRATOR: All over Virtue Valley, everyone was getting ready for Harvest Night.
+OLIVE (happy, look=camera): My little acorns, tonight we celebrate everything that grew this year.
+OLIVE (proud, look=gracie): And every Harvest Night, one friend hangs the Harvest Lantern at the very top of the Virtue Tree.
+GRACIE (excited, jump): Leaping lettuce! Who gets to do it?
+OLIVE (happy, look=gracie): That's for all of you to decide. Together.
+DASH (excited, bounce): Easy! Whoever grew the most Virtue Fruits. Compassion, punctuality, and listening. Three!
+RUBY (proud, hips, look=dash): Integrity, honoring parents, and teamwork. Three for me too. Core-rect!
+GRACIE (proud, look=ruby): Honesty, carefulness, sharing, and tidiness. Four! Beat that!
+SUNNY (thinking, look=camera): Hard work, carefulness, listening, fairness... Hey, I have four too!
+DASH (surprised, look=sunny): Wait. Listening was both of us. So you only get half of that one.
+SUNNY (thinking, look=dash): Then you only get half too. You have two and a half.
+DASH (embarrassed, look=camera): Two and a half is still a lot.
+@sfx boing
+EZRA (thinking, look=camera): I've been counting everybody's. It's very complicated. Some fruits have two growers.
+LILY (shy, look=olive): Kindness, courage, and perseverance. But I don't need to hang the lantern.
+OLIVE (thinking, look=dash): Let's think it through together. Did anyone grow a fruit all alone?
+DASH (proud, look=olive): Me! Every one of mine. All by myself!
+NARRATOR: And nobody heard Miss Olive's question. They were too busy counting.
+GRACIE (happy, look=pip): Pip, how many did you grow?
+PIP (happy, look=gracie): One. My big job, watering Mama Maple's seedlings.
+DASH (happy, shrug, look=pip): One? Then you're out of the running, Pip.
+@pause 1
+@emotion pip sad
+PIP (sad, look=camera): Oh. Okay. One is a little number.
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 2: the Fruit Count chart; Pip helps, and slips away
+=== STORY | setting=bakery | time=day | music=playful | chapter="The Official Fruit Count"
+@caption That afternoon, at the Milk and Honey Bakery...
+@cast ruby 0.2 proud facing=right
+@cast dash 0.32 excited facing=right
+@cast gracie 0.44 excited facing=right
+@cast maple 0.7 happy facing=left
+@cast pip 0.84 sad facing=left
+@prop chart 0.12
+@prop honey_cakes 0.6 y=table
+RUBY (proud, point): The Official Fruit Count. Made by me. A gold star for every fruit.
+DASH (excited, look=ruby): Give me an extra star. Mine were the fastest fruits!
+GRACIE (excited, look=ruby): Give me one for climbing! I grew mine the highest!
+GRACIE (thinking, look=maple): Mama Maple, are those all the honey cakes? Just one plate?
+MAPLE (tired, look=gracie): One plate here, sweet pea. I've been baking since before sunrise.
+GRACIE (happy, look=ruby): Oh. Okay. Ruby, give me another star!
+MAPLE (happy, look=gracie): Could someone carry these honey cakes up to the tree for tonight?
+NARRATOR: Nobody heard. Nobody except Pip.
+PIP (happy, look=maple): I'll help, Mama Maple.
+@give honey_cakes pip
+MAPLE (loving, look=pip): Thank you, Pip. You're a big help.
+PIP (happy, look=maple): Thank you for the honey cakes. They smell like Harvest Night.
+RUBY (proud, look=maple): Mama Maple, you be the judge. Who grew the most fruits?
+MAPLE (thinking, look=ruby): Oh, my stars and butter. I can't judge a tree, sweet pea.
+MAPLE (loving): But I can tell you this. Every one of those fruits had a lot of help.
+DASH (proud, look=maple): Not mine. I did mine by myself.
+RUBY (proud, look=dash): Mine too. Well... mostly.
+@pause 0.8
+@drop honey_cakes x=0.6 y=table
+@move pip 0.92
+MAPLE (thinking, look=pip): Pip, sweet pea? Where are you off to?
+PIP (sad, look=maple): Just a little walk. To the pond. I'll count the fireflies.
+MAPLE (loving, look=pip): Stay where the fireflies are, and come to the tree for the lanterns. All right?
+PIP (sad, nod): All right.
+@exit pip to=right
+@pause 0.8
+NARRATOR (slow): Behind them, the big kids kept on counting. Nobody saw the littlest one go.
+
+# ---------------------------------------------------------------- QUESTION 1 (choice)
+=== QUESTION | kind=choice | seconds=6
+Q: Your friends are arguing about who did the most. What would you do?
+A: Shout, "Me! I did the most!"
+B: Thank someone who helped you
+C: Make a bigger chart, with bigger stars
+NARRATOR: What would you do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Counting what we did is easy. Noticing who helped us takes a thankful heart.
+
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: before the lantern walk)
+=== STORY | setting=meadow | time=sunset | music=playful | chapter="Lantern-Walk Wiggles"
+@caption At sunset, before the lantern walk...
+@cast gracie 0.16 excited facing=right
+@cast dash 0.28 excited facing=right
+@cast ruby 0.4 happy facing=right
+@cast sunny 0.52 happy facing=right
+@cast lily 0.64 thinking facing=right
+@cast olive 0.82 happy facing=left
+OLIVE (happy, look=camera): Before our Harvest Night lantern walk, let's shake out our wiggles. You too, at home!
+OLIVE (happy, reach): Stand up, and stretch tall like the Virtue Tree.
+ALL (happy, reach): Tall like a tree!
+OLIVE (joyful, wiggle): Now wiggle out the wiggles. And wiggle out the grumbles, too!
+DASH (excited, wiggle, look=ruby): My wiggle is the biggest wiggle.
+RUBY (proud, wiggle, look=dash): Mine is bigger. Core-rect!
+OLIVE (loving, look=dash): It's not a contest, you two.
+@music warm
+OLIVE (loving, breathe, slow): Now one slow breath in... and out.
+@pause 2
+LILY (thinking, look=olive): Miss Olive? There's an empty spot in our line.
+OLIVE (loving, look=lily): Mama Maple says Pip is by the pond, counting fireflies. We'll see him at the tree.
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 3: Harvest Night (the cold open, caught up)
+=== STORY | setting=virtue_tree | time=night | music=warm | chapter="Nineteen and One"
+@cast gracie 0.16 proud facing=right
+@cast dash 0.28 proud facing=right
+@cast ruby 0.4 proud facing=left
+@cast barnaby 0.6 happy facing=left
+@cast sunny 0.72 happy facing=left
+@cast lily 0.82 worried facing=left
+@cast ezra 0.92 thinking facing=left
+@give story_stone barnaby
+@prop lantern 0.5
+@fx fireflies_on
+NARRATOR: Harvest Night. The friends gathered under the Great Virtue Tree, with the Harvest Lantern ready.
+DASH (proud, look=barnaby): Grandpa Barnaby, you choose. Who grew the most fruits?
+RUBY (proud, look=barnaby): It's me, right? I made a chart.
+GRACIE (proud, look=barnaby): I had four! Leaping lettuce, it has to be me!
+@pause 0.6
+BARNABY (thinking, look=camera): Before anybody hangs anything... where is Pip?
+@music sad
+@pause 1.2
+LILY (worried, look=barnaby): I noticed something. Nobody has seen Pip since this afternoon.
+@enter maple 0.08 from=left loving
+MAPLE (loving, look=barnaby): He's safe by the pond, with the fireflies. But I think his heart is sad.
+DASH (surprised, look=maple): Sad? Why would Pip be sad on Harvest Night?
+EZRA (thinking, look=dash): Dash... you told him he was out of the running.
+@pause 1
+@emotion dash guilty
+NARRATOR (slow): Nobody said anything. Up in the tree, the twentieth bud stayed dark.
+GRACIE (guilty, look=camera): We were so busy counting our fruits, we forgot to count Pip.
+RUBY (sad, look=camera): I made a whole chart of gold stars. And I gave Pip the littlest one.
+EZRA (sad, look=ruby): I helped you draw it.
+SUNNY (sad, look=barnaby): Grandpa, will the Golden Blossom still bloom?
+BARNABY (loving, look=sunny): Before anyone hangs that lantern, come sit with me. All of you.
+BARNABY (loving): Let me tell you about a pumpkin.
+
+# ---------------------------------------------------------------- QUESTION 2 (think)
+=== QUESTION | kind=think | seconds=6
+Q: Why do you think Pip walked away to the pond?
+A: He was too sleepy to stay up
+B: He felt like his one fruit didn't count
+C: He wanted to go swimming at night
+NARRATOR: Think about it. Why would Pip leave on Harvest Night?
+@countdown
+NARRATOR: When everybody counts their own fruits, the littlest one can feel like he doesn't count at all.
+
+# ---------------------------------------------------------------- STORY STONE MEMORY: the blue-ribbon pumpkin
+=== STORY | setting=virtue_tree | time=night | music=warm | chapter="The Blue-Ribbon Pumpkin"
+@cast gracie 0.16 thinking facing=right
+@cast dash 0.28 guilty facing=right
+@cast ruby 0.4 thinking facing=right
+@cast barnaby 0.6 loving facing=left
+@cast sunny 0.72 thinking facing=left
+@cast lily 0.82 thinking facing=left
+@cast ezra 0.92 thinking facing=left
+@give story_stone barnaby
+@fx fireflies_on
+NARRATOR: Grandpa Barnaby turned his smooth Story Stone in his big hooves, one last time this season.
+BARNABY (thinking, look=dash): When I was a young calf, I grew a pumpkin for the Harvest Fair. The biggest pumpkin in the valley.
+@memory on
+BARNABY (proud): It was so big, I could sit on it. So round, it could roll down a hill. And once, it did.
+@sfx boing
+SUNNY (surprised, look=barnaby): A runaway pumpkin? That's bananas!
+BARNABY (happy, look=sunny): On Fair Day, the judge asked, "Who grew this?"
+BARNABY (proud, look=camera): And I said, "Me! All by myself!"
+@emotion dash guilty
+DASH (guilty, whisper): That's what I said.
+BARNABY (proud): The judge gave me the blue ribbon. Everybody clapped.
+@pause 0.8
+BARNABY (sad, slow): Then I looked out at the crowd. And I saw my grandmother.
+BARNABY (sad): She had saved that seed from last year's pumpkin. She showed me where to plant it.
+BARNABY (sad, look=lily): I saw a little lamb who carried water to my pumpkin, every day of the week I was sick in bed.
+BARNABY (sad, look=ezra): And the old farmer who lent me his wheelbarrow, to bring it to the Fair.
+LILY (thinking, look=barnaby): Did you say thank you?
+BARNABY (sad, headshake, look=lily): Not that day. That night, the ribbon felt heavier than the pumpkin.
+@pause 0.8
+BARNABY (happy, look=lily): So in the morning, I cut my blue ribbon into little pieces.
+BARNABY (happy): One for my grandmother. One for the little lamb. One for the old farmer.
+BARNABY (happy, look=sunny): And one I tied on a pumpkin flower, for the bees. They did very important flower work.
+SUNNY (happy, look=camera): Thank you, bees!
+@memory off
+@pause 0.6
+BARNABY (loving, look=camera): Then I had the smallest ribbon in the valley. And the biggest smile.
+BARNABY (loving, look=dash): Nothing good grows all alone, Dash. Not a pumpkin. Not a Virtue Fruit.
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 4: who helped each fruit grow? (the kids find it themselves)
+=== STORY | setting=virtue_tree | time=night | music=warm | chapter="Pip Is in Every Fruit"
+@cast gracie 0.16 thinking facing=right
+@cast dash 0.28 thinking facing=right
+@cast ruby 0.4 thinking facing=right
+@cast barnaby 0.6 loving facing=left
+@cast sunny 0.72 thinking facing=left
+@cast lily 0.82 thinking facing=left
+@cast ezra 0.92 thinking facing=left
+@give story_stone barnaby
+@fx fireflies_on
+NARRATOR: The friends looked up at the nineteen glowing fruits. And, one by one, they began to remember.
+DASH (thinking, look=camera, shot=close): My compassion fruit. Lily showed me how to sit down beside someone.
+DASH (guilty, look=camera): And Pip said my joke back to me, so I could hear how it sounded.
+DASH (guilty, look=barnaby): And Pip waited at my gate, the day I was late.
+GRACIE (thinking, look=dash): Pip asked why my face was sad, when I hid the honey pot. And he said the Story Stone needed a home.
+LILY (loving, look=gracie): Pip is the reason I carried the storm lantern. And he counted every one of my kite tries.
+SUNNY (surprised, look=barnaby): I gave Pip only a crumb of cookie. And he still said thank you.
+EZRA (thinking, look=barnaby): Pip noticed your empty teacup, Grandpa. And Pip said "Not now" back to me.
+RUBY (surprised, look=camera): Pip is in almost every fruit on this tree!
+RUBY (sad, look=camera): And we gave him the littlest star.
+BARNABY (loving, look=ruby): So. What will you do?
+@pause 1
+@emotion dash determined
+DASH (determined, look=barnaby): We're going to the pond. All of us. And this time, I'm not running ahead.
+
+# ---------------------------------------------------------------- RESOLUTION 1: the pond; thank you, Pip
+=== STORY | setting=pond | time=night | music=warm | chapter="The Littlest Fruit"
+@cast pip 0.7 sad facing=left
+@fx fireflies_on
+@fx ripple
+PIP (sad, point, look=camera): Twenty-five, twenty-six, twenty-seven fireflies. That's a big number.
+PIP (sad, look=camera): And one fruit. That's a little number.
+@enter dash 0.14 from=left guilty
+@enter lily 0.24 from=left loving
+@enter gracie 0.34 from=left guilty
+@enter sunny 0.08 from=left loving
+@give lantern lily
+PIP (surprised, look=dash): Everybody? With a lantern?
+@move dash 0.52
+DASH (guilty, look=pip, shot=close): Pip, I said you were out of the running. I'm sorry. There's no running. There never was.
+DASH (loving, look=pip): And thank you. You helped grow my fruits. Every one of them.
+PIP (surprised, look=dash): Me? I only grew one.
+LILY (loving, look=pip): You helped me find my brave, Pip. Thank you.
+GRACIE (loving, look=pip): You helped me tell the truth. Thank you.
+SUNNY (loving, look=pip): You showed me how to keep going, one seed at a time. Thank you.
+@enter ruby 0.92 from=right loving
+@enter ezra 0.86 from=right loving
+RUBY (loving, look=pip): Pip, you're in almost every fruit on the Virtue Tree.
+EZRA (happy, look=pip): I counted. It's a lot of fruits.
+PIP (thinking, look=camera): And my one fruit... Mama Maple trusted me with her seedlings. That's how it grew.
+PIP (surprised, look=lily): So my fruit had a helper too!
+LILY (loving, nod, look=pip): Every fruit does, Pip.
+@pause 0.8
+@emotion pip joyful
+PIP (joyful, look=camera): I'm in the fruits? The little chick is in the big fruits?
+DASH (happy, nod, look=pip): The littlest helper in the whole valley.
+PIP (loving, look=dash): I forgive you, Dash. And thank you for coming to find me.
+@fx hearts pip
+PIP (excited, bounce): Is it lantern time now?
+LILY (happy, look=pip): It's lantern time. And we need you.
+DASH (happy, look=pip): Hop on, Pip. I'll carry you. And I'll walk. Slowly.
+PIP (joyful, look=camera): The fastest carrot in the valley, walking slowly! Peep!
+
+# ---------------------------------------------------------------- RESOLUTION 2: thank-you lanterns; everyone is celebrated; every hand lifts Pip
+=== STORY | setting=virtue_tree | time=night | music=wonder | chapter="Thank-You Lanterns"
+@cast maple 0.08 happy
+@cast gracie 0.16 happy
+@cast ruby 0.26 happy
+@cast sunny 0.36 happy
+@cast pip 0.48 excited
+@cast barnaby 0.6 happy facing=left
+@cast lily 0.7 happy facing=left
+@cast ezra 0.8 happy facing=left
+@cast dash 0.9 happy facing=left
+@give story_stone barnaby
+@fx fireflies_on
+NARRATOR: Back at the Virtue Tree, the friends had a new idea. Not one Harvest Lantern. A thank-you lantern, for everyone.
+@enter olive 0.94 from=right happy
+GRACIE (loving, look=maple): This lantern is for Mama Maple. For staying calm when I told the truth. And for every honey cake.
+MAPLE (loving, look=gracie): Oh, my stars and butter. Thank you, sweet pea.
+RUBY (loving, look=camera): This one is for Mama. Mother Applewood. So she can see it glowing from the orchard.
+LILY (shy, look=olive): This one is for Miss Olive. For all her questions.
+OLIVE (loving, look=lily): Who-who, me? Thank you, Lily.
+SUNNY (happy, look=ezra): Mine is for Ezra, and his ten-tiny-minutes chart.
+DASH (loving, look=lily): Mine is for Lily, who sat down beside Sunny and showed me how.
+EZRA (loving, look=barnaby): And this one is for Grandpa Barnaby. For every story.
+BARNABY (loving, look=ezra): Thank you, Ezra. And thank you, every one of you, for listening to an old buffalo.
+PIP (excited, bounce, look=maple): Mine is for Mama Maple, for trusting me with her seedlings.
+PIP (excited, look=camera): And for everybody who ever waited for a little chick!
+BARNABY (loving, look=maple): And one more, for the grown-ups who keep this valley warm. Thank you, Maple. Thank you, Olive.
+@fx lanterns
+@sfx chime
+NARRATOR: One by one, the thank-you lanterns floated up into the sky, over the whole valley.
+@pause 1
+@give lantern dash
+DASH (happy, look=pip): Nobody grew a fruit alone. So nobody hangs the Harvest Lantern alone.
+@give lantern pip
+ALL (joyful, reach): One, two, three, lift!
+@move pip 0.5 y=high
+@sfx sparkle
+@unprop lantern
+@prop lantern 0.5 y=high
+@fx sparkles pip
+NARRATOR: Every hand in the valley lifted the littlest chick. And Pip hung the Harvest Lantern at the very top.
+PIP (joyful, look=camera): Thank you for lifting me! Peep!
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Nothing good grows all alone. Let's say it together, one last time this season!
+
+# ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: three seeds of gratitude
+=== DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
+STEP: s1 | Notice: who helped me grow? | heart
+STEP: s2 | Say it: thank you! | smile
+STEP: s3 | Pass it on: help someone too | hands
+OLIVE (happy, look=camera): Welcome to my chalkboard, one last time this season! Who-who knows the seeds of gratitude?
+@reveal s1
+OLIVE (thinking): Seed one is Notice. Ask yourself, "Who helped me grow?"
+@reveal s2
+OLIVE (happy): Seed two is Say it. Tell them, "Thank you!" Out loud, or with a lantern.
+@reveal s3
+OLIVE (proud): Seed three is Pass it on. Help someone else grow, the way they helped you.
+GRACIE (happy, look=camera): I'm going to thank Mama Maple every single day. For every honey cake.
+PIP (excited): Notice, say it, pass it on! I'll start with Miss Olive. Thank you!
+OLIVE (loving): Thank you, Pip.
+
+# ---------------------------------------------------------------- REWARD: the twentieth fruit and the Golden Blossom (Virtue Fruits 20/20)
+=== SEED | time=night | music=wonder
+@cast maple 0.07 happy
+@cast gracie 0.16 happy
+@cast ruby 0.25 happy
+@cast sunny 0.34 happy
+@cast lily 0.43 happy
+@cast barnaby 0.52 happy
+@cast pip 0.61 excited
+@cast ezra 0.7 happy
+@cast dash 0.79 happy
+@cast olive 0.88 happy
+@give story_stone barnaby
+@fx fireflies_on
+BARNABY (happy, look=camera): Remember the question in your pocket? Can anything good grow all by itself?
+PIP (excited, look=camera): No! Nothing good grows all alone!
+BARNABY (proud, point): Now, everyone, look up.
+@fx seed_glow
+@sfx chime
+NARRATOR: The twentieth Virtue Fruit is glowing! Harvest orange, like the harvest moon.
+PIP (excited, bounce): Twenty! Twenty of twenty!
+@pause 0.8
+@fx golden_blossom
+@music triumph
+@fx lanterns
+@fx bloom
+NARRATOR (slow): And at last... the Golden Blossom blooms!
+ALL (joyful, cheer): Hooray!
+@fx confetti
+BARNABY (loving, look=camera): Twenty good roots, truly lived. Let's name them, one more time.
+GRACIE (joyful): Honesty, integrity, compassion, kindness, and hard work!
+RUBY (joyful): Punctuality, carefulness, courage, honoring parents, and respecting elders!
+DASH (joyful): Sharing, responsibility, listening, good manners, and teamwork!
+PIP (joyful, bounce): Tidiness, fairness, perseverance, helpfulness... and gratitude!
+SUNNY (happy, look=camera): Twenty fruits. And not one of them grew alone.
+MAPLE (joyful, look=barnaby): Oh, my stars and butter. It's beautiful.
+@pause 0.6
+BARNABY (loving, look=camera): The Golden Blossom didn't bloom by itself. Nothing good does.
+BARNABY (loving, look=camera): It bloomed because twenty good roots grew in all of you, together.
+BARNABY (happy, look=camera, shot=close): And in you too, little one at home. You were with us every step. Thank you.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What were the friends arguing about on Harvest Day?
+A: Who grew the most fruits, and who should hang the lantern
+B: Who ate the last honey cake
+C: Who could climb the highest
+ANSWER: A
+WHY: They were so busy counting their own fruits, they forgot to notice who helped them grow.
+Q: In Grandpa Barnaby's story, what did he do with his blue ribbon?
+A: He hung it on his wall
+B: He cut it into pieces, one for every helper
+C: He gave it back to the judge
+ANSWER: B
+WHY: His grandmother, a little lamb, an old farmer and the bees all helped. Nothing good grows all alone.
+Q: Who hung the Harvest Lantern at the top of the tree?
+A: Dash, all by himself
+B: Grandpa Barnaby
+C: Pip, lifted up by everybody's hands
+ANSWER: C
+WHY: Nobody grew a fruit alone, so nobody hung the lantern alone. And Pip was in almost every fruit.
+
+=== MISSION
+TEXT: Every night this week, I will name one person who helped me, and tell them thank you.
+NARRATOR: Here's your Gratitude Mission! Every night this week, think of one person who helped you grow.
+NARRATOR: Then tell them, "Thank you." You could even draw them a little thank-you lantern!
+
+=== GROWNUPS
+POINT: Gratitude has four parts: notice the gift, think about the giver, feel it, and do something to show it.
+POINT: Children who regularly name things they're thankful for report a brighter mood and more joy at school.
+POINT: Thank-you notes and drawings turn a feeling into a habit.
+TALK: Who helped you grow this year?
+TALK: Who could our family thank this week?
+HOST: Welcome to the Grown-Ups' Corner, for the last time this season. Thank you for growing with us.
+HOST: Researchers at the University of North Carolina describe gratitude in four steps: notice, think, feel, and do.
+HOST: You can practice all four at bedtime. "What did someone do for you today? Why do you think they did it?"
+HOST: "How did it feel? And how could we say thank you?"
+HOST: And tell your child what you are thankful for in them. That's a root that grows for a lifetime.
+
+# ---------------------------------------------------------------- SEASON GOODBYE (calm; more adventures promised, no cliffhanger)
+=== TEASER | setting=virtue_tree | time=night | music=warm
+@cast barnaby 0.5 happy facing=left
+@cast pip 0.32 happy facing=right
+@cast lily 0.68 happy facing=left
+@give story_stone barnaby
+@fx golden_blossom
+@fx fireflies_on
+NARRATOR: This season in Virtue Valley is ending. But new adventures are already growing.
+@give seed_bag barnaby
+BARNABY (happy, look=pip): Twenty good roots this year. And there are so many more good roots to grow.
+PIP (excited, bounce, look=barnaby): More? After twenty comes twenty-one! I know that one!
+BARNABY (happy, look=pip): So it does, Pip. So it does.
+PIP (thinking, look=barnaby): Grandpa Barnaby? Will you plant the new seeds with us?
+BARNABY (loving, nod, look=pip): Every single one, little friend. Side by side.
+LILY (shy, wave, look=camera): Thank you for growing with us.
+NARRATOR (slow): Until next time, keep growing good roots, little ones. Goodbye, friends.
+BARNABY (loving, wave, look=camera): Roots first, then fruits. Goodnight.
+
+=== OUTRO

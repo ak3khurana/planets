@@ -4,7 +4,7 @@ EPISODE: 17
 VIRTUE: Fairness
 TITLE: Two Halves of the Last Cookie
 MANTRA: Fair shares, fair turns, the same rules for everyone!
-LOGLINE: When Mama Maple's last honey cookie breaks into one big piece and one tiny piece, Sunny the banana keeps the big one and tells little Pip that "little chicks get little halves," until Pip starts going to the back of every line, Sunny hears himself shout "Not fair!", and Grandpa Barnaby's story of a summer watermelon teaches him the fairest rule in the valley: one cuts, the other chooses.
+LOGLINE: When Mama Maple's last honey cookie breaks into one big piece and one tiny piece, Sunny the banana keeps the big one and tells little Pip that "little chicks get little halves," until Pip starts going to the back of every line, Sunny hears himself shout "Not fair!", and Grandpa Barnaby's story of a warm peach pie teaches him the fairest rule in the valley: one cuts, the other chooses.
 THUMB_TEXT: WHICH HALF?
 THUMB_CHAR: sunny
 THUMB_EMOTION: sneaky
@@ -18,7 +18,7 @@ THUMB_SETTING: bakery
 # to the back of the line by himself; Sunny's pebble lands nowhere near the basket after "Not fair!".
 # Sunny knows the rule when it is about others ("One each. That's fair!", Ch2) and when it is against him
 # (Dash cuts in, Ch4). The test is seeing it when HE is the one with the bigger half.
-# Grandpa Barnaby's Story Stone: as a calf he cut a summer watermelon for himself and his little brother,
+# Grandpa Barnaby's Story Stone: as a calf he cut a warm peach pie for himself and his little brother,
 # kept the big piece, and heard his brother's tummy rumble that night. His mother's rule the next day:
 # "You cut. Your brother chooses first." He has never cut so carefully in his life.
 # The cookies ride in a basket (there is no single-cookie prop), so the count is told, not shown.
@@ -293,9 +293,9 @@ SUNNY (sad, shot=close): Now Pip takes the littlest of everything. He even goes 
 BARNABY (loving, nod, look=sunny): Thank you for telling me all of it, Sunny.
 BARNABY (thinking, look=sunny): Tell me. How did the big half taste?
 SUNNY (sad, look=barnaby): Small. It tasted small.
-BARNABY (loving, look=sunny): I know that taste. Come and sit, both of you. Let me tell you about a watermelon.
+BARNABY (loving, look=sunny): I know that taste. Come and sit, both of you. Let me tell you about a peach pie.
 
-# ---------------------------------------------------------------- STORY STONE MEMORY: the watermelon, and the fairest rule
+# ---------------------------------------------------------------- STORY STONE MEMORY: the peach pie, and the fairest rule
 === STORY | setting=virtue_tree | time=sunset | music=warm | chapter="One Cuts, One Chooses"
 @cast lily 0.28 thinking facing=right
 @cast sunny 0.42 sad facing=right
@@ -304,7 +304,7 @@ BARNABY (loving, look=sunny): I know that taste. Come and sit, both of you. Let 
 NARRATOR: Grandpa Barnaby turned his smooth Story Stone in his big hooves.
 BARNABY (thinking, look=sunny): When I was a young calf, I had a little brother. Much littler than me.
 @memory on
-BARNABY (happy): One hot summer day, our mother gave us one big green watermelon. "Share it," she said.
+BARNABY (happy): One summer evening, our mother baked one warm peach pie. "Share it," she said.
 BARNABY (sneaky, look=sunny): So I cut it. One great big piece... and one little piece.
 BARNABY (sneaky): And I said, "Big calves need big pieces." Then I took the big one.
 @emotion sunny guilty
@@ -315,8 +315,8 @@ BARNABY (sad, headshake, look=lily): Never. That was the hardest part.
 @pause 0.6
 BARNABY (sad, slow): That night, in the dark, I heard his tummy rumble. And I couldn't fall asleep.
 @pause 0.8
-BARNABY (thinking, look=sunny): The biggest piece of watermelon I ever ate. And I can't remember one bite of it.
-BARNABY (happy): The next day, our mother brought another watermelon. And a new rule.
+BARNABY (thinking, look=sunny): The biggest piece of pie I ever ate. And I can't remember one bite of it.
+BARNABY (happy): The next day, our mother baked another peach pie. And she made a new rule.
 BARNABY (happy, look=camera): "Barnaby, you cut. Your brother chooses first."
 @emotion sunny surprised
 SUNNY (surprised, look=barnaby): Oh! Then you'd have to cut it really even!
@@ -324,8 +324,8 @@ BARNABY (happy, nod, look=sunny): I measured with a blade of grass. I turned it 
 BARNABY (embarrassed, look=camera): I have never cut anything so carefully in my whole life.
 @sfx boing
 LILY (happy, look=barnaby): Were the halves the same?
-BARNABY (proud, look=lily): Exactly the same. Then we sat side by side, spitting seeds, to see whose went farthest.
-BARNABY (loving): And that watermelon? I remember every single bite.
+BARNABY (proud, look=lily): Exactly the same. Then we sat side by side, and licked up every last crumb.
+BARNABY (loving): And that pie? I remember every single bite.
 @memory off
 @pause 0.8
 BARNABY (loving, look=sunny): My mother called it the fairest rule in the valley. One cuts, the other chooses.
@@ -475,7 +475,7 @@ ANSWER: B
 WHY: Sunny made up a rule that was good for Sunny. Little chicks matter just as much as big bananas.
 Q: In Grandpa Barnaby's story, what new rule did his mother give him?
 A: The biggest calf gets the biggest piece
-B: Whoever is fastest gets the watermelon
+B: Whoever is fastest gets the pie
 C: You cut, and your brother chooses first
 ANSWER: C
 WHY: One cuts, the other chooses. So young Barnaby cut the halves exactly the same.

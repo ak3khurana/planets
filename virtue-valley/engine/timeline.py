@@ -285,7 +285,7 @@ def compile_episode(ep, onstage_lookup=None):
         auto["outro1"] = synth.add("Thank you for growing with us in Virtue Valley. Remember...", "NARRATOR", "loving")
         auto["outro2"] = synth.add("The valley is always here for you. Goodbye, little hearts!", "NARRATOR", "loving")
     auto["bye"] = [synth.add("Bye-bye!", k, "joyful") for k in CHOIR]
-    if SID > 1:
+    if 1 < SID < 11:      # memory-verse helper lines (Series 2 only; the seasons have no verses)
         auto["v_together"] = synth.add("Now let's say it together!", "NARRATOR", "excited")
         auto["v_hide1"] = synth.add("Uh-oh! Some words are hiding! Can you still say it?", "NARRATOR", "excited")
         auto["v_hide2"] = synth.add("Now most of the words are hiding! You can do it!", "NARRATOR", "excited")

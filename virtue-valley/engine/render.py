@@ -307,10 +307,10 @@ class Stage:
         after_seed = plan.index > seed_idx
         self.fruits_lit = series.lit_count(ep_num) if after_seed else series.lit_count(ep_num - 1)
         self.seed_t = None
-        s1_finale = series.ACTIVE == 1 and ep_num == 10
+        s1_finale = (series.ACTIVE == 1 or series.ACTIVE >= 11) and series.finale(ep_num)   # the Virtue Tree's Golden Blossom
         self.blossom_t = -100 if (s1_finale and after_seed) else None
         # later series' finale: the whole hub (Spirit Vine) glows after the reward scene
-        self.vine_t = -100 if (series.ACTIVE > 1 and series.finale(ep_num) and after_seed) else None
+        self.vine_t = -100 if (1 < series.ACTIVE < 11 and series.finale(ep_num) and after_seed) else None
         self.lines = plan.lines
         self.line_i = 0
         self.cam_line = None

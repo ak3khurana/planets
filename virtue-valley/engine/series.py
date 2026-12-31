@@ -69,7 +69,8 @@ def accent(ep, n=None):
 
 
 def finale(ep):
-    return ep == 10
+    """The last episode of the active series: 10 in Series 1-2, 20 in a five-season season."""
+    return ep == (20 if ACTIVE >= 11 else 10)
 
 
 def lit_count(ep, n=None):

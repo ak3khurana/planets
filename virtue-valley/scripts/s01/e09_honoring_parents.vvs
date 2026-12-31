@@ -1,0 +1,511 @@
+SEASON: 1
+ENGINE: 4
+EPISODE: 9
+VIRTUE: Honoring Parents
+TITLE: The Apple and the Old Tree
+MANTRA: Honor your roots — they help you grow.
+LOGLINE: When Ruby hosts her very first Apple Party, she is embarrassed by Mother Applewood's old song, old stories and old ways, until hurtful words make the leaves fall, and Grandpa Barnaby's story of his papa's booming song sends Ruby home to say sorry, listen all the way to the end, and learn the secret of the crooked branch.
+THUMB_TEXT: JUST AN OLD TREE?
+THUMB_CHAR: ruby
+THUMB_EMOTION: guilty
+THUMB_PROP: sweet_apple
+THUMB_SETTING: orchard
+
+# Open loops: (1) why would Ruby say "just an old tree"? (cold open -> Ch2 -> Ch3)
+#             (2) the secret of the crooked branch, a story Ruby never let her mama finish (Ch1 -> Ch3 -> Ch4 -> resolution)
+#             (3) the Big Question: is honoring parents just doing what they say? (recap -> Story Stone -> SEED)
+#             (4) Ruby's promise to tell Pip the crooked-branch story (Story Stone -> Roots Party)
+# Visible feeling: Mother Applewood's leaves falling with each unkind word and in the long silence; Ruby's hollow
+# chest-knock; the orchard with no song. The Apple Song's words turn out to be about the night of the hailstorm.
+# Mother Applewood is a tree and never moves: keep the friends clear of her (x ~0.74).
+
+# ---------------------------------------------------------------- HOOK: words that fall like leaves
+=== COLD_OPEN | setting=orchard | time=day | music=tension
+@cast applewood 0.74 loving
+@cast pip 0.16 surprised facing=right
+@cast gracie 0.27 surprised facing=right
+@cast ruby 0.44 angry facing=right
+@sfx birds
+NARRATOR (slow): Some words fall like leaves. And once they fall, you can't put them back.
+RUBY (angry, shout, look=applewood): Nobody wants your old stories! You're just an old tree!
+@fx leaves_fall
+@music none
+@emotion applewood hurt
+@pause 2
+NARRATOR (whisper): Even the birds stopped singing.
+APPLEWOOD (hurt, slow): Oh... my little blossom.
+@pause 0.8
+PIP (sad, whisper, look=gracie): Just an old tree?
+@emotion ruby guilty
+RUBY (guilty, look=camera, shot=close): Did I really just say that?
+NARRATOR: This is Ruby. And that old tree is her mama.
+NARRATOR: Just this morning, Ruby was planning the happiest party in the whole valley.
+NARRATOR: Why would Ruby say such a thing? And what is the secret of that crooked old branch?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- THE VIRTUE TREE: recap (8 of 20) + the Big Question
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast pip 0.38 excited facing=right
+@cast barnaby 0.6 happy facing=left
+@sfx birds
+BARNABY (happy, wave, look=camera): Good morning, little ones. Welcome back to the Great Virtue Tree.
+PIP (excited, bounce, look=barnaby): Can I count? I'll go slow, so I don't skip one.
+BARNABY (happy, nod, look=pip): Go ahead, Pip.
+@action pip point
+PIP (thinking, look=camera): Gold, blue, pink, green, orange, teal, purple... and red!
+@fx sparkles
+@sfx chime
+PIP (joyful, hop, look=camera): Eight of twenty!
+BARNABY (proud, point): Warm red is the newest. For the night Lily carried the storm lantern.
+PIP (proud, look=barnaby): And I stayed put!
+BARNABY (thinking, look=camera): Today's root is honoring your parents.
+PIP (thinking, look=barnaby): What does honoring mean?
+BARNABY (loving, look=pip): It means treating your mama and papa as very precious. With your words, your ears, and your heart.
+BARNABY (thinking, look=camera, shot=close): So here's my question. Is honoring your parents just doing what they say? Or is it something deeper... as deep as roots?
+PIP (thinking, look=camera): Roots are very deep. I dug for one once. I found a worm.
+BARNABY (happy, look=camera): Keep this question in your pocket.
+PIP (happy, look=camera): Next to the worm. Just kidding.
+
+# ---------------------------------------------------------------- CH 1: the want (a shiny, grown-up party); Ruby's rules; the crooked branch
+=== STORY | setting=orchard | time=day | music=playful | chapter="Ruby's Rules"
+@caption The morning of Ruby's Apple Party...
+@cast ruby 0.36 excited facing=right
+@cast applewood 0.74 happy
+@prop basket 0.24
+@sfx birds
+RUBY (excited, spin): My very first Apple Party! Everything has to be perfect. Shiny. Grown-up.
+APPLEWOOD (happy, look=ruby): And I'll greet your friends with the Apple Song, the way my mama did, and her mama before her.
+@emotion ruby worried
+RUBY (worried, look=applewood): Mama, about that. I made some rules.
+RUBY (determined, look=applewood): Rule one. No old songs.
+RUBY (determined): Rule two. Please don't call me little blossom. I'm eight.
+RUBY (determined): Rule three. No crooked-branch story. It's long, and it's old.
+RUBY (embarrassed): And rule four. Can we skip the "thank you, tree" part? Nobody does that anymore.
+APPLEWOOD (loving, slow, look=ruby): I'll try, my little blossom.
+RUBY (embarrassed, look=camera): Mama!
+@pause 0.6
+APPLEWOOD (loving, look=ruby): Ruby, the old ways aren't only old. Every one of them has a reason inside.
+RUBY (happy, shrug): I know, I know.
+NARRATOR (whisper): Ruby didn't know. Not yet.
+@enter pip 0.1 from=left excited
+@move pip 0.16
+PIP (proud, look=ruby): I came early! Dash taught me. With a cushion!
+RUBY (happy, look=pip): You're the first guest, Pip. Core-rect!
+@action pip point
+PIP (thinking, look=applewood): Mother Applewood, why is your big branch so crooked?
+APPLEWOOD (loving, look=pip): Ah. That's a story even Ruby has never heard all the way to the end.
+RUBY (embarrassed, look=pip): Because it's long, and it's old, and nobody wants to hear it.
+@emotion applewood sad
+@fx leaves_fall
+@pause 0.8
+NARRATOR: Did you see that? One little leaf. Keep your eye on that crooked branch.
+
+# ---------------------------------------------------------------- CH 2: the test (friends giggle at the old ways)
+=== STORY | setting=orchard | time=day | music=playful | chapter="Little Blossom"
+@cast pip 0.14 happy facing=right
+@cast lily 0.24 happy facing=right
+@cast ruby 0.36 happy facing=right
+@cast applewood 0.74 happy
+@prop basket 0.5
+@enter gracie 0.04 from=left excited
+@enter dash 0.06 from=left excited
+@enter sunny 0.08 from=left happy
+@enter ezra 0.02 from=left happy
+@move gracie 0.48
+@move ezra 0.06
+@move dash 0.58
+@move sunny 0.28
+@sfx birds
+NARRATOR: Then the friends arrived. And Mother Applewood just couldn't help herself.
+APPLEWOOD (loving, music, slow): Little apple, round and bright. Roots hold on through storm and night.
+@emotion ruby embarrassed
+@action ruby cover
+APPLEWOOD (happy, look=ruby): Welcome, friends! My little blossom has been waiting all morning.
+@emotion dash happy
+DASH (happy, cover, look=gracie): Little blossom?
+@action gracie wiggle
+GRACIE (happy, look=dash): Little apple, round and bright. Creak, creak, creak, all day and night!
+@action dash cover
+@action sunny cover
+NARRATOR: Gracie copied the song in a creaky old voice. And the friends began to giggle.
+APPLEWOOD (happy, look=sunny): Before we pick, we always say, "Thank you, tree." It's the old way.
+RUBY (embarrassed, look=applewood): Mama, nobody does that anymore.
+EZRA (happy, look=applewood): Measure twice, cut once! Mother Applewood, how old is your orchard?
+APPLEWOOD (happy, look=ezra): Older than your grandpa's grandpa, Ezra. These old roots go very deep.
+@give basket sunny
+SUNNY (joyful, look=applewood): Are these old-time apple rings? Mother Applewood, these are the best snack in the valley!
+LILY (shy, look=ruby): I noticed something. Your mama's song is pretty, Ruby.
+@pause 0.6
+NARRATOR: But Gracie and Dash were still giggling. And Ruby's cheeks turned redder than an apple.
+
+# ---------------------------------------------------------------- QUESTION 1 (choice)
+=== QUESTION | kind=choice | seconds=6
+Q: Ruby's friends are giggling at her mama's old song. What would you do?
+A: Say, "Please don't laugh. That's my mama's song."
+B: Giggle along with them
+C: Tell Mama to stop singing
+NARRATOR: Everybody's giggling. What would you do? Say A, B, or C out loud!
+@countdown
+NARRATOR: It's hard to stand up for your family when friends are laughing. Let's see what Ruby does.
+
+# ---------------------------------------------------------------- CH 3: the wrong turn and its first consequence (the cold open, caught up)
+=== STORY | setting=orchard | time=day | music=tension | chapter="Just an Old Tree"
+@cast pip 0.16 happy facing=right
+@cast gracie 0.27 happy facing=right
+@cast ruby 0.44 embarrassed facing=right
+@cast lily 0.56 happy facing=left
+@cast dash 0.88 happy facing=left
+@cast ezra 0.06 happy facing=right
+@cast applewood 0.74 happy
+RUBY (embarrassed, shrug, look=gracie): I know, right? So old-fashioned.
+@emotion applewood sad
+@fx leaves_fall
+NARRATOR (whisper): Another leaf.
+PIP (thinking, look=applewood): Mother Applewood, will you tell the crooked-branch story now?
+APPLEWOOD (loving, slow, look=pip): Well, it happened on a stormy night, long ago, when Ruby was just a tiny...
+@music tension
+RUBY (angry, shout, look=applewood): Nobody wants your old stories! You're just an old tree!
+@fx leaves_fall
+@music none
+@emotion applewood hurt
+@emotion gracie surprised
+@emotion dash surprised
+@pause 2
+NARRATOR (whisper): Even the birds stopped singing.
+PIP (sad, whisper, look=gracie): Just an old tree?
+@pause 0.8
+NARRATOR: When Pip said it, in his little voice, it sounded even worse.
+@emotion ruby guilty
+RUBY (guilty, look=camera, shot=close): Did I really just say that?
+@music sad
+EZRA (worried, whisper, look=ruby): Ruby, that wasn't kind. Not even a little bit.
+LILY (shy, look=gracie): Maybe we should go home now.
+GRACIE (guilty, nod, look=lily): Yeah. Maybe.
+@exit dash to=right
+@exit lily to=right
+@exit gracie to=left
+@exit pip to=left
+@exit ezra to=left
+@pause 1
+RUBY (guilty, whisper, look=applewood): Mama?
+APPLEWOOD (sad, slow, look=ruby): I'm just a little tired, little one.
+@fx leaves_fall
+@pause 1.2
+
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: shaking out a heavy afternoon)
+=== STORY | setting=meadow | time=day | music=playful | chapter="Shake It Out"
+@caption On the way home...
+@cast pip 0.18 sad
+@cast gracie 0.3 guilty
+@cast dash 0.42 guilty
+@cast lily 0.54 sad
+@cast sunny 0.66 sad
+@cast ezra 0.76 sad
+@enter olive 0.86 from=right happy
+OLIVE (surprised, look=gracie): My, my. Such droopy faces! When a day feels heavy, our bodies feel heavy too.
+OLIVE (happy, look=camera): Let's shake it out together. You too, at home. Stand up!
+OLIVE (happy, reach): Reach up high, like you're picking the very top apple.
+@action pip reach
+@action lily reach
+@pause 1.2
+OLIVE (joyful, wiggle): Now wiggle, wiggle, wiggle, from your stem to your toes!
+@action gracie wiggle
+@action sunny wiggle
+PIP (surprised, wiggle): I don't have a stem!
+SUNNY (happy, wiggle): My tummy feels heavy too. But that's from eleven apple rings.
+@music pastoral
+OLIVE (loving, breathe, slow): One slow breath in, like smelling a sweet apple...
+@pause 2
+OLIVE (loving, slow): ...and out. Now sit down, gently.
+@pause 1
+OLIVE (thinking, look=gracie): Now. Where's Ruby?
+GRACIE (guilty, look=olive): At the orchard. She said something unkind to her mama. And her mama's leaves fell.
+DASH (guilty, look=olive): But we giggled first. At the song.
+EZRA (thinking, look=olive): And nobody let Mother Applewood finish her story. Not even us.
+@pause 0.6
+OLIVE (thinking, look=dash): Let's think it through together. How do you think Ruby feels right now?
+LILY (sad, look=olive): I noticed she didn't look happy either. Not even a little.
+
+# ---------------------------------------------------------------- CH 4: the consequence grows; the heavy feeling made visible
+=== STORY | setting=orchard | time=sunset | music=sad | chapter="The Quiet Orchard"
+@cast ruby 0.4 sad facing=right
+@cast applewood 0.74 sad
+@sfx wind
+NARRATOR: That evening, the orchard was very quiet. No birds. No song.
+RUBY (sad, look=applewood): Mama? Aren't you going to sing the evening song?
+@pause 1.5
+@fx leaves_fall
+NARRATOR: Mother Applewood didn't sing. And another leaf drifted down.
+RUBY (angry, shrug, look=camera): Fine. I don't care. No more old songs. That's what I wanted.
+@pause 0.8
+@action ruby tap
+@sfx knock
+RUBY (sad, look=camera, shot=close): Then why do I feel so hollow inside?
+@give sweet_apple ruby
+RUBY (sad, whisper): I'm hungry. I'll just pick an apple.
+@pause 0.8
+RUBY (sad, whisper, look=applewood): Thank you, tree.
+@pause 0.6
+RUBY (surprised, look=camera): I said it. Without even trying.
+@enter pip 0.08 from=left shy
+@move pip 0.22
+PIP (shy, look=ruby): I came back. I still want to know about the crooked branch.
+RUBY (sad, look=pip): I don't know the story, Pip. I never let her finish. Not once.
+PIP (thinking, look=ruby): Why not?
+RUBY (sad, look=pip): Because it's old.
+PIP (thinking, look=ruby): Grandpa Barnaby is old. His stories are the best ones.
+@pause 1
+@emotion ruby thinking
+RUBY (thinking, look=pip): Pip... will you walk with me to Grandpa Barnaby's?
+PIP (proud, nod, look=ruby): I'm a very good walker. Very slow.
+
+# ---------------------------------------------------------------- QUESTION 2 (think)
+=== QUESTION | kind=think | seconds=6
+Q: Ruby feels hollow inside. Why do you think she feels that way?
+A: She's hungry for apples
+B: Her unkind words hurt someone she loves
+C: The party went on too long
+NARRATOR: Ruby got what she asked for. No more old songs. So why does she feel so hollow? Think...
+@countdown
+NARRATOR: When we hurt someone we love, we hurt inside too. That hollow feeling is our heart, asking us to make it right.
+
+# ---------------------------------------------------------------- CH 5: the mentor (leads into the Story Stone)
+=== STORY | setting=cottage | time=sunset | music=warm | chapter="Two Pairs of Spectacles"
+@cast barnaby 0.66 thinking facing=left
+@fx specs_up barnaby
+@enter ruby 0.22 from=left sad
+@enter pip 0.1 from=left happy
+@sfx knock
+BARNABY (thinking, look=camera): Come in! Now, where did I put my spectacles?
+PIP (happy, point, look=barnaby): Grandpa, they're on your head. Again.
+@action barnaby reach
+@fx specs_down barnaby
+BARNABY (happy, look=pip): So they are. I should tie them to my horns.
+@emotion barnaby loving
+BARNABY (loving, look=ruby): Ruby. You look like an apple with a bruise on the inside.
+RUBY (guilty, look=barnaby): I called my mama just an old tree. In front of everybody.
+@pause 0.8
+BARNABY (loving, nod, look=ruby): That's a heavy thing to carry. Thank you for telling me.
+RUBY (sad, look=barnaby): But her old songs are embarrassing. And her stories are so long. Why can't she be... new?
+BARNABY (thinking, look=ruby): New. You know, when I was a young calf, I wanted that too.
+@give story_stone barnaby
+BARNABY (loving, look=ruby): Come and sit, both of you. Let me tell you a story about my papa's old song.
+
+# ---------------------------------------------------------------- STORY STONE MEMORY: Papa's booming song and the floppy straw hat
+=== STORY | setting=cottage | time=sunset | music=warm | chapter="Papa's Booming Song"
+@cast pip 0.2 happy facing=right
+@cast ruby 0.34 sad facing=right
+@cast barnaby 0.62 loving facing=left
+@give story_stone barnaby
+@pause 0.6
+NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+BARNABY (happy, look=ruby): When I was a young calf, my papa was the biggest buffalo in the valley. And the loudest singer.
+BARNABY (happy): He wore a floppy old straw hat, with a hole in the top. And at every Valley Fair, he sang the Old Buffalo Song.
+BARNABY (happy, look=pip): Loud enough to shake the apples off the trees.
+PIP (surprised, look=barnaby): Louder than Lily's shout?
+BARNABY (happy, nod, look=pip): Much louder. And the other calves giggled. "Here comes Barnaby's papa, in his holey old hat!"
+RUBY (guilty, whisper, look=barnaby): That's like my friends.
+@music sad
+BARNABY (guilty, look=ruby): So one year, I said, "Papa, please don't come to the Fair. You embarrass me."
+@emotion ruby surprised
+BARNABY (sad, slow): Papa didn't say a word. He just took off his floppy hat, and stayed home.
+BARNABY (sad, look=ruby): The Fair was so quiet without him. And my heart felt like an empty bucket.
+@pause 1
+BARNABY (thinking): That night, I asked my mama, "Why does Papa sing that old song so loud?"
+BARNABY (loving): She said, "When you were a tiny calf, you were very sick."
+BARNABY (loving, slow): "For three whole nights, your papa held you and sang that song, so you would know he was there."
+@pause 0.8
+PIP (thinking, look=barnaby): So the song was for you?
+BARNABY (loving, nod, look=pip): It was for me, all along. And his hat? His own mama made it for him.
+BARNABY (loving, look=ruby): The old ways had love inside them, Ruby. I just never asked.
+@music warm
+BARNABY (happy): The next morning, I told Papa I was sorry. Then I asked, "Will you teach me the song?"
+BARNABY (proud, look=camera): At the next Fair, we sang it together. Loud enough to shake the apples. And do you know what the other calves did?
+PIP (excited, look=barnaby): They giggled?
+BARNABY (joyful, look=pip): They sang along!
+@pause 1
+@emotion ruby thinking
+RUBY (thinking, look=camera, shot=close): Mama's crooked branch. And her old song. Maybe they have love inside them too.
+BARNABY (loving, look=ruby): Maybe. There's only one way to find out.
+@emotion ruby determined
+RUBY (determined, look=barnaby): Say sorry. Then ask. And listen all the way to the end.
+BARNABY (proud, look=ruby): You found that out yourself.
+PIP (excited, bounce, look=ruby): Can I come? I want to hear the crooked-branch story too!
+RUBY (loving, look=pip): Not this time, Pip. This one is for me and Mama. But I'll tell you tomorrow. I promise.
+
+# ---------------------------------------------------------------- RESOLUTION 1: sorry; grace; the secret of the crooked branch
+=== STORY | setting=orchard | time=sunset | music=warm | chapter="The Crooked Branch"
+@cast applewood 0.74 sad
+@enter ruby 0.12 from=left guilty
+@move ruby 0.42
+RUBY (guilty, slow): Mama?
+@pause 1
+RUBY (guilty, look=applewood, shot=close): I'm sorry I called you just an old tree. And I'm sorry I never let you finish your story. That was unkind, and it wasn't true.
+@pause 1.5
+@emotion applewood loving
+APPLEWOOD (loving, slow, look=ruby): Oh, my little blossom. Your words hurt. But I forgave you before you even reached the gate.
+RUBY (shy, look=applewood): Will you tell me the story of the crooked branch? All the way to the end? I'm listening.
+APPLEWOOD (loving, slow): Long ago, you were a tiny green apple, up on my branch. Then came a hailstorm.
+@memory on
+@music storm
+@cast ruby 0.66 scared y=high
+@fx rain_on
+@sfx thunder
+APPLEWOOD (worried, slow): The sky threw little balls of ice. Tap, tap, tap.
+@sfx knock
+APPLEWOOD (determined, lean): So I bent my strongest branch over you, like an umbrella. And I held it there, all night long.
+APPLEWOOD (loving, slow): It ached. But I sang to you, so you wouldn't be scared.
+@fx rain_off
+@memory off
+@music warm
+@cast ruby 0.42 surprised
+RUBY (surprised, look=applewood): And the branch stayed crooked? Forever?
+APPLEWOOD (loving, look=ruby): Every time I see it, I remember the night I kept you safe. It's my favorite branch.
+RUBY (thinking, look=applewood): What did you sing to me, that night?
+APPLEWOOD (loving, music, slow): Little apple, round and bright. Roots hold on through storm and night.
+@pause 1
+RUBY (sad, look=camera): The Apple Song. It was about me, all along.
+RUBY (loving, look=applewood): Will you sing it again, Mama? I'll sing it with you.
+APPLEWOOD (loving, music, slow): Little apple, round and bright...
+RUBY (loving, music): Roots hold on through storm and night.
+@action ruby hug
+@fx hearts ruby
+@sfx birds
+NARRATOR: And in the orchard, the birds began to sing again.
+
+# ---------------------------------------------------------------- RESOLUTION 2: honoring out loud; the friends' repair; joy
+=== STORY | setting=orchard | time=day | music=playful | chapter="The Roots Party"
+@caption The next day...
+@cast pip 0.12 excited facing=right
+@cast gracie 0.22 guilty facing=right
+@cast dash 0.32 guilty facing=right
+@cast sunny 0.42 happy facing=right
+@cast ezra 0.04 happy facing=right
+@cast lily 0.9 happy facing=left
+@cast ruby 0.56 happy facing=left
+@cast applewood 0.76 happy
+@prop basket 0.5
+RUBY (happy, look=camera): Welcome to my Apple Party. Take two! This time, we do it the old way.
+RUBY (loving, music): Little apple, round and bright. Roots hold on through storm and night.
+GRACIE (guilty, look=applewood): Mother Applewood, I'm sorry I made fun of your song. It's a beautiful song.
+DASH (guilty, look=applewood): Me too. I'm sorry I giggled.
+APPLEWOOD (loving, look=gracie): Thank you, dears. All is forgiven.
+RUBY (proud, look=pip): Pip, I promised you a story. Mama, will you tell it? You tell it best.
+@pause 0.6
+APPLEWOOD (loving, look=pip): Once, in a hailstorm, I bent my branch over a tiny green apple. And I held it all night long.
+PIP (surprised, look=ruby): Over you?
+RUBY (proud, look=camera): Over me. That's my mama. She's old, and she's wise, and she bent her branch for me.
+EZRA (proud, look=applewood): I measured your crooked branch. Twice. It's the strongest branch in the whole orchard.
+APPLEWOOD (loving, look=ezra): Strong things often bend, Ezra. That's how they hold on.
+LILY (happy, look=ruby): I noticed something. The birds came back for the party too.
+@sfx birds
+SUNNY (happy, look=applewood): Can I have some more old-time apple rings? The old ways taste the best.
+APPLEWOOD (happy, look=sunny): Of course. But first...
+ALL (happy): Thank you, tree!
+@sfx chime
+APPLEWOOD (proud, look=ruby): My little blossom. Core-rect!
+RUBY (surprised, look=applewood): Hey! That's my line!
+APPLEWOOD (joyful, look=ruby): Well, the apple doesn't fall far from the tree.
+@fx hearts
+PIP (excited, bounce): Me too! Me too! I didn't fall far from my tree either!
+RUBY (loving, look=camera): Every apple remembers its tree. And I'm never going to forget mine.
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Ruby honors her roots now. Let's say it together, strong and kind!
+
+# ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: three seeds of honoring parents
+=== DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
+STEP: s1 | Listen: all the way to the end | book
+STEP: s2 | Thank: for the hidden root work | gift
+STEP: s3 | Speak kindly, even with friends | heart
+OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who knows the three seeds of honoring our parents?
+@reveal s1
+OLIVE (happy): Seed one is Listen. Hear their stories all the way to the end, like Ruby did at last.
+@reveal s2
+OLIVE (loving): Seed two is Thank. Parents do so much that nobody sees, like roots under the ground.
+@reveal s3
+OLIVE (thinking): Seed three is Speak kindly. Even when your friends are watching. Especially then.
+RUBY (proud, look=camera): Listen, thank, speak kindly. I'm planting all three.
+OLIVE (loving, look=camera): Which seed will you plant at home tonight?
+
+# ---------------------------------------------------------------- REWARD: the ninth Virtue Fruit (9 of 20)
+=== SEED | time=sunset | music=wonder
+@cast lily 0.15 happy
+@cast pip 0.26 excited
+@cast ruby 0.37 happy
+@cast barnaby 0.5 happy
+@cast gracie 0.63 happy
+@cast sunny 0.74 happy
+@cast dash 0.85 happy
+@cast ezra 0.94 happy
+BARNABY (happy, look=camera): Remember the question in your pocket?
+PIP (excited, look=barnaby): It's under my wing. The worm is not.
+BARNABY (thinking, look=camera): Is honoring your parents just doing what they say?
+@pause 1.2
+BARNABY (loving, look=camera): It's deeper than that. It's listening, thanking, and speaking kindly, with your whole heart. Deep, like roots.
+BARNABY (proud, point): Look up, everyone.
+@fx seed_glow
+@sfx chime
+NARRATOR: The ninth Virtue Fruit is glowing! Soft green, like a brand-new apple leaf.
+PIP (joyful, hop, look=camera): Nine! Nine of twenty!
+RUBY (loving, look=camera): It's the same green as Mama's leaves in spring.
+EZRA (proud, look=camera): I counted twice. Nine fruits. Measure twice, count once!
+@pause 0.6
+BARNABY (happy, look=camera): Nine fruits glow. Eleven more to grow. Roots first, then fruits.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What did Ruby say that made her mama's leaves fall?
+A: "Thank you, Mama."
+B: "You're just an old tree!"
+C: "Sing it again!"
+ANSWER: B
+WHY: Unkind words hurt, even when the one we hurt stays quiet.
+Q: In Grandpa Barnaby's story, why did his papa sing the old song so loud?
+A: He sang it all night when baby Barnaby was sick
+B: He wanted to be the loudest at the Fair
+C: He was scaring the crows away
+ANSWER: A
+WHY: The old song had love inside it. Young Barnaby just had to ask.
+Q: Why is Mother Applewood's big branch so crooked?
+A: She's just very old
+B: A goat climbed on it
+C: She bent it over baby Ruby in a hailstorm
+ANSWER: C
+WHY: Parents often protect us in ways we never see. That's why we listen all the way to the end.
+
+=== MISSION
+TEXT: When my mom or dad tells me a story, I will listen all the way to the end, then say thank you.
+NARRATOR: Here's your Roots Mission! Tonight, ask your grown-up, "What was it like when I was little?"
+NARRATOR: Listen all the way to the end. Then say, "Thank you for taking care of me."
+
+=== GROWNUPS
+POINT: Children who know more of their family's stories tend to show stronger self-esteem and resilience (Duke & Fivush, "Do You Know?" studies).
+POINT: Make the invisible visible: calmly tell children about the "root work" you do for them.
+POINT: Children copy what they see. Let them watch you honor your own parents and elders.
+TALK: What's one story about our family you'd like to hear?
+TALK: What's one thing we do for you that nobody sees?
+HOST: Welcome to the Grown-Ups' Corner. Being embarrassed by parents is a normal part of growing up. It doesn't mean love is missing.
+HOST: Tell your child the stories behind your family's old ways: the song, the recipe, the funny old saying.
+HOST: Researchers found that children who know their family's stories feel more rooted. So tonight, tell one.
+
+# ---------------------------------------------------------------- OPEN LOOP -> EP 10 (Respecting Elders)
+=== TEASER | setting=virtue_tree | time=sunset | music=mystery
+@cast dash 0.3 excited facing=right
+@cast gracie 0.42 excited facing=right
+@cast barnaby 0.66 happy facing=left
+NARRATOR: Next time on Virtue Valley... Grandpa Barnaby's Long Walk!
+BARNABY (happy, look=gracie): Once a year, I walk all the way around the valley, to the top of Lookout Hill. This year, I'd like some company.
+DASH (excited, bounce, look=barnaby): Race you to the top!
+BARNABY (happy, headshake, look=dash): Oh, it's not a race. It's a walk. A long, slow walk, with a story at every stop.
+GRACIE (worried, look=barnaby): How many stops?
+BARNABY (happy, look=gracie): Eleven.
+@sfx gulp
+NARRATOR: Can fast young friends walk at a slow buffalo's pace? And what will they hear along the way?
+@pause 1
+NARRATOR (slow): Until then, honor your roots. Goodbye, friends!
+
+=== OUTRO
