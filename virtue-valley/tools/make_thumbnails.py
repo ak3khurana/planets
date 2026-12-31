@@ -793,6 +793,24 @@ def season_scene(c, h, num, tm="day", zoom=1.12, hero_k=1.0, with_prop=True, her
     return accent
 
 
+def prop_fit(pid, s=3.2, box=430):
+    """Scale and centre offset that fit a story object inside its starburst (some props, like the
+    balloon or the wagon, are far bigger than a honey pot at the same scale)."""
+    import numpy as np
+    surf = skia.Surface(1600, 1600)
+    k = surf.getCanvas()
+    k.clear(skia.ColorTRANSPARENT)
+    prop(k, pid, 800, 800, 1.0)
+    a = surf.makeImageSnapshot().toarray()[:, :, 3]
+    ys, xs = np.nonzero(a > 8)
+    if len(xs) == 0:
+        return s, 0.0, 0.0
+    w, hh = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+    s = min(s, box / max(w, hh))
+    cx, cy = (xs.min() + xs.max()) / 2 - 800, (ys.min() + ys.max()) / 2 - 800
+    return s, cx * s, cy * s
+
+
 def season_front(c, h, num, accent, night, hero_k=1.0, with_prop=True, hero_x=600):
     """The classic thumbnail front (as Ep01-10): a comic sunburst and glow behind the hero, a vignette
     in the virtue colour, the story object on a yellow starburst sticker, big words."""
@@ -804,8 +822,9 @@ def season_front(c, h, num, accent, night, hero_k=1.0, with_prop=True, hero_x=60
                                                  hexc(shade(accent, -0.75), 0.75)], [0, 0.6, 1])))
     pid = h.get("THUMB_PROP", "none").strip()
     if with_prop and pid != "none":
+        ps, ox, oy = prop_fit(pid)
         sticker(c, lambda k: (burst(k, 1360, 820, 240, "#ffe066", n=13, rot=8),
-                              prop(k, pid, 1360, 880, 3.2, rot=-8)), outer=14, inner=8)
+                              prop(k, pid, 1360 - ox, 830 - oy, ps, rot=-8)), outer=14, inner=8)
     cid = h.get("THUMB_CHAR", "gigi").strip()
     cid = cid if cid in CAST else "gigi"
     emo = h.get("THUMB_EMOTION", "happy").strip()
