@@ -69,7 +69,7 @@ FX.vocab = (x, y, word, def, icon, p, o = {}) => {
   inner += `<g transform="translate(${-w / 2 + 92} ${-h / 2 + 92})">${icon}</g>`;
   inner += txt(-w / 2 + 178, -h / 2 + 76, o.kicker || 'NEW WORD', { size: 24, font: 'Nunito', anchor: 'start', fill: '#2a86b8', stroke: false, ls: 3 });
   inner += txt(-w / 2 + 176, -h / 2 + 128, word, { size: 60, anchor: 'start', fill: o.wordCol || '#6b3f12', stroke: false });
-  lines.forEach((ln, i) => inner += txt(-w / 2 + 44, -h / 2 + 192 + i * 40, ln, { size: 33, font: 'Nunito', weight: 800, anchor: 'start', fill: '#3b2719', stroke: false }));
+  lines.forEach((ln, i) => inner += txt(-w / 2 + 44, -h / 2 + 192 + i * 40, ln, { size: 34, font: 'Nunito', weight: 800, anchor: 'start', fill: '#3b2719', stroke: false }));
   return FX.parch(x, y, w, h, inner, p, o);
 };
 
