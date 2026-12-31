@@ -386,7 +386,7 @@ def compile_episode(ep, onstage_lookup=None):
                 chapters.append((plan.start, "The Virtue Tree"))
                 p["recap"] = True
             elif seg.type == "SEED":
-                chapters.append((plan.start, "The Virtue Fruit" if SID == 1 else "The Spirit Fruit"))
+                chapters.append((plan.start, "The Virtue Fruit" if SID == 1 or SID >= 11 else "The Spirit Fruit"))
             elif seg.type == "TEASER":
                 chapters.append((plan.start, "Next Time"))
             if seg.type == "STORY" and seen_title:

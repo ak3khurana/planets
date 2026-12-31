@@ -1,34 +1,35 @@
 # Virtue Valley — Season 1: *Good Roots*
 
-> "Blessed is the man who doesn't walk in the counsel of the wicked... He will be like a tree planted by the streams of water, that produces its fruit in its season, whose leaf also does not wither." — Psalm 1:1, 3 (WEB)
+> "Roots first, then fruits." — Grandpa Barnaby
+
+> **Content rule (from the client, binding):** Virtue Valley is a virtue and character-building cartoon with the **animal and fruit friends only**, exactly like the first ten Virtue Valley episodes. **No Bible characters, Bible stories, scripture, memory verses or prayer, and no mention of God, Jesus, the Bible, church, heaven or angels.** Those belong to separate videos. The validator rejects PARABLE, VERSE and PRAYER segments and faith words in SEASON scripts.
 
 **Twenty episodes, about 20 minutes each**, for children aged 4–10 and the grown-ups watching with them.
 
 - Read first:
   - `docs/SEASONS_PLAN.md` (the "why" and the healthy-engagement rules);
-  - `docs/series2/SERIES_2_BIBLE.md` §2 (the faith guardrails, which apply in full here).
-- Script syntax: `docs/SCRIPT_FORMAT.md`, including §10 for VERSE, PARABLE, DIAGRAM and PRAYER.
+- Script syntax: `docs/SCRIPT_FORMAT.md` (§10 for DIAGRAM; VERSE, PARABLE and PRAYER are not used in Virtue Valley seasons).
 - Header of every Season 1 script:
   ```
   SEASON: 1
   ENGINE: 4
   ```
-  `SEASON: 1` makes the validator expect the faith segments and a ~20-minute length. Do **not** add a `SERIES:` line.
+  `SEASON: 1` makes the validator expect the ~20-minute anatomy below and reject any Bible or faith material. Do **not** add a `SERIES:` line.
 
 ---
 
 ## 1. Premise & season loop
 
 - **The Great Virtue Tree** stands at the heart of Virtue Valley. Once it bloomed with a **Golden Blossom**; over the years the blossom faded.
-- Grandpa Barnaby keeps the tree and reads from his well-worn Bible ("the Good Book", "God's Word"). He explains:
+- Grandpa Barnaby keeps the tree and carries his smooth **Story Stone**. He explains:
 
-> **Barnaby:** "A tree is only as strong as its roots. God grows good roots in us — honesty, kindness, courage — when we listen to Him and live what we learn. When twenty good roots are truly *lived* in this valley, twenty Virtue Fruits will glow... and on Harvest Night the Golden Blossom will bloom again."
+> **Barnaby:** "A tree is only as strong as its roots. Good roots grow in us — honesty, kindness, courage — when we listen, learn, and live what we learn. When twenty good roots are truly *lived* in this valley, twenty Virtue Fruits will glow... and on Harvest Night the Golden Blossom will bloom again."
 
 - **Each episode:**
   - One friend meets a real, relatable test, usually makes a wrong turn, feels it, and is met by grace.
-  - Barnaby tells a Bible story in his shadow-puppet theatre.
+  - Barnaby turns his Story Stone and tells a short, true-to-life memory from when he was a young calf in the valley, which mirrors the virtue.
   - The friend makes a brave repair, and a new **Virtue Fruit** glows in the virtue's colour. The counter reads **"Virtue Fruits: N / 20."**
-- **The glow is a picture, not magic** (never say magic, luck, wish, spell or fairy). God grows the root; the fruit is what everyone can see.
+- **The glow is a picture, not magic** (never say magic, luck, wish, spell or fairy). The root grows inside; the fruit is what everyone can see.
 - **Barnaby's line**, used sparingly: *"Roots first, then fruits."*
 
 ---
@@ -76,7 +77,7 @@ Directive ids are the same names in lower case: `@cast gracie 0.4 happy`, `@move
   - appears in at least one story scene, where she asks a question that helps a friend think and does not lecture;
   - leads the movement break.
 - **Barnaby:**
-  - tells the PARABLE;
+  - tells the Story Stone memory (a short story from his own childhood that mirrors the virtue);
   - is the mentor in the story, but the **kids solve their own problem**.
 - **Mama Maple:** the warm parent figure, the one a friend confesses to or comes home to.
 
@@ -131,23 +132,21 @@ Each segment is listed with its length and spoken words.
 6. **Part 2: `STORY` chapters ×2** plus **`QUESTION` #2 (think or predict)** (4:00, ~480–540 words):
    - the consequence grows;
    - the heavy feeling (shown, not told);
-   - the mentor moment leads into the parable.
-7. **`PARABLE`** (1:30–2:00, ~180–220 words):
-   - Barnaby's shadow-puppet Bible story, told faithfully.
-   - Afterwards a friend names the link in a STORY line: "I'm like Zacchaeus up in that tree!"
+   - the mentor moment leads into the Story Stone memory.
+7. **`STORY` "Story Stone" memory** (1:45–2:30, ~200–280 words), usually in the cottage or at the tree:
+   - Barnaby turns his Story Stone and tells a short, true-to-life memory from when he was a young calf in Virtue Valley: a mistake, a heavy feeling, a brave choice, kindness received, a repair. It mirrors the virtue without preaching.
+   - The kids react and ask questions (Pip's questions are gold). The focus friend names the link in their own words and still chooses for themself.
 8. **`STORY` resolution** (2:00–2:30, ~250–300 words):
    - the brave choice and the repair;
    - grace from the one who was wronged;
    - joy, a laugh and a hug.
 9. **`MANTRA`** (0:20): the episode's 6–10-word mantra, said together.
-10. **`VERSE`** (1:10–1:25, auto): the memory-verse game. `TEXT:` must match the WEB exactly.
 11. **`DIAGRAM`** (0:45–0:60, ~70–100 words): **Miss Olive's Chalkboard**, one diagram (path, seeds or chart). Miss Olive speaks most of the lines.
 12. **`SEED`** at `virtue_tree` (0:35): `@fx seed_glow`; the new fruit glows; Pip counts "N of twenty!"
-13. **`QUIZ`** (1:15): 3 questions (one about the Bible story).
-14. **`PRAYER`** (0:25–0:35): a child's prayer in the focus friend's own words; everyone says "Amen."
+13. **`QUIZ`** (1:15): 3 questions about the episode (one about the Story Stone memory).
 15. **`MISSION`** (0:25): "When ___ happens, I will ___." One small, concrete action for this week.
 16. **`GROWNUPS`** (0:45):
-    - 2–3 POINTs grounded in research or Scripture;
+    - 2–3 POINTs grounded in child-development research;
     - 1–2 TALK questions;
     - HOST lines only.
 17. **`TEASER`** (0:30–0:40):
@@ -158,7 +157,8 @@ Each segment is listed with its length and spoken words.
 **Targets:**
 - 2,050–2,250 spoken words.
 - The validator estimate should land between 19:30 and 21:00 (`python3 tools/validate.py scripts/s01/eNN_*.vvs`); it must show no errors.
-- Exactly **two** `QUESTION` segments, one or two `DIAGRAM`s, and one each of VERSE, PARABLE, PRAYER, SEED, QUIZ, MISSION, GROWNUPS, TEASER, OUTRO and MANTRA.
+- Exactly **two** `QUESTION` segments, one or two `DIAGRAM`s, and one each of SEED, QUIZ, MISSION, GROWNUPS, TEASER, OUTRO and MANTRA. **No VERSE, PARABLE or PRAYER.**
+- Without the old faith segments the story carries the 20 minutes: give the Story Stone memory and the resolution their full length, and add one more purposeful story beat if needed (never pad).
 
 ### Pacing rules (healthy engagement)
 - **Pauses:**
@@ -176,6 +176,8 @@ Each segment is listed with its length and spoken words.
 
 ## 5. Episode outlines, Episodes 1–5
 
+> In every episode Barnaby's **Story Stone memory** (a short story from his own calfhood) takes the place the old Bible story had. No Bible material appears anywhere in Virtue Valley.
+
 These are the beats; the writer builds the scenes. Episodes 1–5 grow out of the earlier 10-minute scripts (`scripts/ep01_honesty.vvs` … `ep05_hard_work.vvs`). Keep the best moments from those, then deepen, add the new segments, and bring in Pip and Miss Olive.
 
 ### Ep 1 — Honesty — "The Cracked Honey Pot" — `scripts/s01/e01_honesty.vvs`
@@ -189,15 +191,10 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
   - A heavy grey stone (`@fx stone` / `stone_grow`) follows Gracie everywhere, a picture of the weight of a hidden wrong.
   - Pip, Gracie's shadow, asks, "Gracie, why is your face sad when the cakes are happy?"
   - Miss Olive's class plays "Two Truths and a Tumble", and Gracie can't laugh.
-- **Bible story:** **Zacchaeus** (Luke 19:1–10).
-  - A man who had cheated people climbed a sycamore tree to see Jesus. Jesus called him by name and came to his house.
-  - Zacchaeus told the truth and paid back four times what he took.
-  - Gracie, who climbs everything: "I'm like Zacchaeus up in that tree. I have to climb down and make it right."
 - **Resolution:**
   - Gracie tells Maple the truth and clears Sunny's name. The stone crumbles (`@fx stone_crumble`).
   - Maple: calm → curious → connected → repair.
   - They mend the pot together with golden honey-wax (`honeypot_golden`). "Mended things can be the most beautiful."
-- **Verse:** Ephesians 4:25: "Therefore putting away falsehood, speak truth each one with his neighbor."
 - **Chalkboard:** the **path** diagram. Left: hide the truth → heavy heart → trust breaks. Right: tell the truth → free heart → trust grows.
 - **Mission:** "When I make a mistake, I will tell a grown-up the truth the very same day."
 - **Grown-ups:**
@@ -217,15 +214,10 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
   - One secret peek; they win. Pip cheers "Ruby is the smartest in the whole world!", and Ruby feels hollow.
   - Lily, who noticed something, does not accuse. She asks a quiet question.
   - (Keep the strongest beats of `scripts/ep02_integrity.vvs`.)
-- **Bible story:** **Samuel anoints David** (1 Samuel 16:1–13).
-  - Samuel thought tall Eliab must be the one. God said He looks at the heart.
-  - The youngest, David, was out with the sheep.
-  - Ruby: "Everyone saw my shiny outside. God saw my inside."
 - **Resolution:**
   - Ruby owns up, though nobody saw, and gives back the bell-ringing.
   - The race is run again. Ruby and Lily come second, honestly, and it feels better than first.
   - Miss Olive lets Ruby and Lily ring the bell together "for the bravest answer of the day."
-- **Verse:** 1 Samuel 16:7 (excerpt): "For man looks at the outward appearance, but the LORD looks at the heart."
 - **Chalkboard:** the **is / is-not** chart. Integrity IS: the same when no one watches, keeping promises, owning up. It is NOT: looking good, winning at any cost, "nobody will know".
 - **Mission:** "When no one is watching, I will do what I would do if everyone were watching."
 - **Teaser:** Sunny wakes up... spotty?
@@ -241,14 +233,10 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
   - Lily sits quietly with Sunny without fixing anything.
   - Miss Olive explains kindly that brown spots mean a banana's starch is turning to sugar: "Your spots mean you're getting sweeter." It is true, and it is a gift.
   - Dash tries to make up for it with speed (bringing ten things at once) and learns that compassion slows down and **feels with**.
-- **Bible story:** **The Good Samaritan** (Luke 10:30–37).
-  - The priest and the Levite passed by. The Samaritan "had compassion", came near, bandaged his wounds and took care of him.
-  - Dash: "I was the one who ran past. I want to be the one who stops."
 - **Resolution:**
   - Dash sits down next to Sunny, says sorry with no excuses, and asks "What does it feel like?"
   - He teaches Pip the new words ("Sunny is sweet").
   - The friends make Sunny a "Sweetest in the Valley" ribbon.
-- **Verse:** Romans 12:15: "Rejoice with those who rejoice. Weep with those who weep."
 - **Chalkboard:** the **seeds** diagram, three seeds of compassion: **See** (notice), **Feel** (imagine), **Help** (come near).
 - **Mission:** "When I see someone sad, I will sit next to them and ask, 'Do you want to talk?'"
 - **Grown-ups:**
@@ -266,15 +254,9 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
   - Detective Gracie and Deputy Pip follow tiny white clues (`wool_thread`).
   - Meanwhile Dash hears a rumour of a "Kindness Badge" and starts doing loud kindnesses for credit. He narrates every good deed and checks if anyone saw.
   - The clues lead to shy Lily, who begs them not to tell.
-- **Bible story:** **Ruth and Boaz** (Ruth 2).
-  - Ruth gathers leftover grain to feed Naomi. Boaz quietly tells his workers to leave extra stalks for her to find.
-  - Ruth doesn't know who is being kind. Boaz doesn't need her to.
-  - Pip: "Boaz was a Secret Kindness Keeper!"
 - **Resolution:**
   - There is no badge. Dash is disappointed, then tries one secret kindness and discovers the quiet joy of it.
   - Gracie keeps Lily's secret, and the detectives become secret keepers too.
-  - Barnaby gently quotes Jesus: when you give, do it in secret, and your Father who sees in secret will reward you (Matthew 6:3–4, paraphrased).
-- **Verse:** Ephesians 4:32: "And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you."
 - **Chalkboard:** the **path** diagram, Ripples. One kind deed → someone smiles → they pass it on → the whole valley glows.
 - **Mission:** "This week I will do one secret kindness and tell no one."
 - **Teaser:** the Harvest Garden Contest... and Sunny has a plan to grow everything by tomorrow.
@@ -291,15 +273,10 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
   - Pip plants one seed and gives it a little water each morning, very seriously.
   - At the bakery, Mama Maple has Sunny churn butter. Cream only becomes butter if you keep going, and his arms ache, but it works.
   - Ezra helps Sunny make a chart of ten tiny minutes a day.
-- **Bible story:** **The wise and foolish builders** (Matthew 7:24–27).
-  - The wise man dug down deep and built on the rock, which was hard, slow work. The foolish man built fast on the sand.
-  - The rain and the wind came. The house on the rock stood.
-  - Sunny: "My garden was a sand house!"
 - **Resolution:**
   - Sunny replants properly and keeps his ten tiny minutes a day.
   - On contest day his garden is small but healthy. He doesn't win the blue ribbon (Ezra's tomatoes do) but wins the "Faithful Gardener" ribbon, and Pip's single sunflower is the tallest thing in the valley.
   - Sunny: "The sweetest thing I grew was... me."
-- **Verse:** Colossians 3:23: "And whatever you do, work heartily, as for the Lord, and not for men,"
 - **Chalkboard:** the **seeds** diagram, three seeds of hard work: **Start** (begin even when it's small), **Stick** (keep going when it's boring), **Finish** (do it all the way).
 - **Mission:** "Every day this week, I will finish one job all the way to the end, the first time I'm asked."
 - **Teaser:** a hot-air balloon that leaves at nine o'clock sharp... and Dash, who is always "just one more minute."
@@ -308,18 +285,18 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
 
 ## 6. Episodes 6–20 (loglines)
 
-6. **Punctuality — "The Balloon Leaves at Nine."** Dash is "just one more minute" late to everything, until the balloon ride he dreamed of lifts off without him. *Bible story:* the ten bridesmaids and their lamps.
-7. **Carefulness — "The Wobbly Bridge."** Ezra measures twice; Gracie and Sunny rush the bridge repair and it wobbles. *Bible story:* Nehemiah rebuilds the wall.
-8. **Courage — "Lily and the Storm Lantern."** Shy Lily must carry the lantern through the storm to find Pip. *Bible story:* David and Goliath.
-9. **Honoring Parents — "The Apple and the Old Tree."** Ruby is embarrassed by Mother Applewood's old ways. *Bible story:* Ruth stays with Naomi.
-10. **Respecting Elders — "Grandpa Barnaby's Long Walk."** The friends learn to listen to the slow stories of the old. *Bible story:* young Samuel serves old Eli.
-11. **Sharing — "One Basket of Berries."** Gracie finds the best berry bush and wants it all. *Bible story:* the boy's five loaves and two fish.
-12. **Responsibility — "Pip's Big Job."** Pip is trusted to water Mama Maple's seedlings every morning, and the big kids learn from the littlest. *Bible story:* Joseph in charge of Pharaoh's grain.
-13. **Listening & Obedience — "Stay on the Path."** Sunny and Dash ignore Barnaby's warning about the soft riverbank. *Bible story:* Jonah.
-14. **Good Manners — "The Fair Tea Party."** Please, thank you, and the gift of noticing others. *Bible story:* Jesus and the ten lepers (manners of the heart).
-15. **Teamwork — "The Great Wagon Race."** Ruby wants to steer, push and decide. *Bible story:* the body has many parts.
-16. **Tidiness & Order — "The Lost Story Stone."** Gracie's messy nook swallows Barnaby's Story Stone. *Bible story:* creation, God bringing order out of chaos.
-17. **Fairness — "Two Halves of the Last Cookie."** *Bible story:* Solomon's wise judgement.
-18. **Perseverance — "The Kite That Wouldn't Fly."** Lily tries twenty-seven times. *Bible story:* Noah builds the ark.
-19. **Helpfulness — "Hands for the Harvest."** *Bible story:* Dorcas (Tabitha) and her helping hands.
-20. **Gratitude — "Harvest Night" (finale).** The twentieth fruit glows; the Golden Blossom blooms. *Bible story:* the one leper who came back to say thank you.
+6. **Punctuality — "The Balloon Leaves at Nine."** Dash is "just one more minute" late to everything, until the balloon ride he dreamed of lifts off without him.
+7. **Carefulness — "The Wobbly Bridge."** Ezra measures twice; Gracie and Sunny rush the bridge repair and it wobbles.
+8. **Courage — "Lily and the Storm Lantern."** Shy Lily must carry the lantern through the storm to find Pip.
+9. **Honoring Parents — "The Apple and the Old Tree."** Ruby is embarrassed by Mother Applewood's old ways.
+10. **Respecting Elders — "Grandpa Barnaby's Long Walk."** The friends learn to listen to the slow stories of the old.
+11. **Sharing — "One Basket of Berries."** Gracie finds the best berry bush and wants it all.
+12. **Responsibility — "Pip's Big Job."** Pip is trusted to water Mama Maple's seedlings every morning, and the big kids learn from the littlest.
+13. **Listening & Obedience — "Stay on the Path."** Sunny and Dash ignore Barnaby's warning about the soft riverbank.
+14. **Good Manners — "The Fair Tea Party."** Please, thank you, and the gift of noticing others.
+15. **Teamwork — "The Great Wagon Race."** Ruby wants to steer, push and decide.
+16. **Tidiness & Order — "The Lost Story Stone."** Gracie's messy nook swallows Barnaby's Story Stone.
+17. **Fairness — "Two Halves of the Last Cookie."**
+18. **Perseverance — "The Kite That Wouldn't Fly."** Lily tries twenty-seven times.
+19. **Helpfulness — "Hands for the Harvest."**
+20. **Gratitude — "Harvest Night" (finale).** The twentieth fruit glows; the Golden Blossom blooms.

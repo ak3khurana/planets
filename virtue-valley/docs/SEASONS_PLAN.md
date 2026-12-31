@@ -1,5 +1,7 @@
 # Virtue Valley — The Five-Season Plan
 
+> **Content rule (client decision, binding; supersedes anything below):** Virtue Valley is a virtue and character-building cartoon with the **animal and fruit friends only**, like the first ten Virtue Valley episodes. No Bible characters, Bible stories, scripture, memory verses or prayer, and no mention of God, Jesus, the Bible, church, heaven or angels: those are separate videos. The storybook art style stays (backgrounds and characters), at the bright, vivid level of the earlier episodes. Season themes after Season 1 will be re-planned as virtue themes in the same spirit. The Bible picture-book engine (engine/picturebook.py) is not used by Virtue Valley.
+
 *Supersedes `docs/SERIES_PLAN.md` (the old 25 × 10 plan) and the 10-minute Series 1.*
 
 **5 seasons × 20 virtues = 100 episodes, about 20 minutes each.**

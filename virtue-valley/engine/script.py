@@ -66,6 +66,11 @@ DELIVERY = "whisper shout slow fast".split()
 SHOTS = "close medium wide".split()
 HEADER_KEYS = ["EPISODE", "VIRTUE", "TITLE", "MANTRA", "LOGLINE", "THUMB_TEXT", "THUMB_CHAR",
                "THUMB_EMOTION", "THUMB_PROP", "THUMB_SETTING"]
+# Words that keep Bible and faith material out of the five-season Virtue Valley episodes (validator)
+FAITH_WORDS = re.compile(r"\b(God|God's|Jesus|Christ|Lord|Bible|Bibles|scripture|scriptures|pray|prays|prayed|praying|"
+                         r"prayer|prayers|Amen|heaven|church|Holy|Spirit|psalm|psalms|verse|Good Book|Zacchaeus|"
+                         r"Samaritan|David|Goliath|Ruth|Naomi|Moses|Noah|Samuel|Jonah|Daniel|Joseph|Abraham|Esther|"
+                         r"angel|angels|blessed|bless|blesses|blessing)\b", re.I)
 OPTIONAL_HEADER = ["SERIES", "ENGINE", "SEASON"]   # ENGINE: 3 = expressive voices, silent like/subscribe;
 # SEASON: n = the five-season plan (20 virtues a season, ~20-minute episodes); it sets SERIES to 10 + n
 
@@ -435,6 +440,30 @@ def check(ep):
         for nt in ("VERSE", "PARABLE", "DIAGRAM", "PRAYER"):
             if nt in types:
                 errors.append(f"structure: {nt} is only for Series 2 and later (add SERIES: 2 to the header)")
+    elif series >= 11:
+        # The five-season Virtue Valley: a virtue and character cartoon with the animal and fruit friends only,
+        # like the first ten episodes. No Bible characters, Bible stories, scripture or prayer segments (those
+        # belong to separate videos). Miss Olive's chalkboard (DIAGRAM) is allowed.
+        required = ["COLD_OPEN", "TITLE", "MANTRA", "SEED", "QUIZ", "MISSION", "GROWNUPS", "TEASER", "OUTRO"]
+        for nt in ("VERSE", "PARABLE", "PRAYER"):
+            if nt in types:
+                errors.append(f"structure: {nt} is not used in Virtue Valley seasons (no Bible segments)")
+        if types.count("DIAGRAM") > 2:
+            errors.append(f"structure: at most two DIAGRAM segments (found {types.count('DIAGRAM')})")
+        for seg in ep.segments:
+            for it in seg.items:
+                txt = getattr(it, "text", None) or ""
+                m = FAITH_WORDS.search(txt)
+                if m:
+                    errors.append(f"{it.lineno}: '{m.group(0)}' — Virtue Valley seasons keep to virtues and "
+                                  "character, with no Bible or faith references")
+            extra = [str(v) for v in seg.fields.values()] + [str(p) for p in seg.points] + [str(t) for t in seg.talk]
+            extra += [str(v) for q in seg.quiz for v in (q.values() if isinstance(q, dict) else [q])]
+            extra += [str(v) for v in seg.steps.values()] + [str(v) for v in seg.params.values()]
+            for v in extra:
+                m = FAITH_WORDS.search(v)
+                if m:
+                    errors.append(f"{seg.type} (line {seg.lineno}): '{m.group(0)}' — no Bible or faith references")
     else:
         required = ["COLD_OPEN", "TITLE", "VERSE", "PARABLE", "PRAYER", "SEED", "QUIZ", "MISSION", "GROWNUPS",
                     "TEASER", "OUTRO"]

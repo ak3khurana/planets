@@ -38,9 +38,9 @@ CHAR_TAG_V4 = {"barnaby": "Grandpa Barnaby the water buffalo", "maple": "Mama Ma
                "applewood": "Mother Applewood"}
 CAST_V4 = ("Grandpa Barnaby the water buffalo, Mama Maple the cow, Miss Olive the owl, Gracie the goat, Lily the lamb, "
            "Ruby the apple, Sunny the banana, Dash the carrot, Ezra the eggplant and little Pip the chick")
-S_TAGS = ["Bible stories for kids", "Christian cartoons", "Christian kids videos", "memory verse for kids",
-          "Sunday school", "kids prayer", "faith for kids", "Bible lessons for kids", "homeschool Bible",
-          "character building for kids", "calm cartoons for kids", "slow TV for kids"]
+S_TAGS = ["character building for kids", "virtues for kids", "good habits for kids", "kindergarten stories",
+          "preschool cartoon", "calm cartoons for kids", "slow TV for kids", "animal cartoon", "fruit cartoon",
+          "homeschool", "life lessons for kids", "emotional intelligence for kids"]
 
 
 def describe(ep, plan):
@@ -243,12 +243,10 @@ def describe_season(ep, plan):
     points = next((s.points for s in ep.segments if s.type == "GROWNUPS"), [])
     questions = [s.fields for s in ep.segments if s.type == "QUESTION"]
     quiz = next((s.quiz for s in ep.segments if s.type == "QUIZ"), [])
-    v_text, v_ref, p_title, p_ref, pray, talk = _bible_parts(ep)
+    talk = next((s.talk for s in ep.segments if s.type == "GROWNUPS"), [])
     em = EMOJI.get(v, "🌳")
     code = f"S{sn}E{num}"
-    yt_title = f"{title} {em} | {v} for Kids | Bible Story & Song of the Heart | Virtue Valley {code}"
-    if len(yt_title) > 100:
-        yt_title = f"{title} {em} | {v} for Kids | Bible Story | Virtue Valley {code}"
+    yt_title = f"{title} {em} | {v} for Kids | Virtue Valley Cartoon {code}"
     if len(yt_title) > 100:
         yt_title = f"{title} {em} | {v} for Kids | Virtue Valley {code}"
     ch = chapters(plan)
@@ -258,15 +256,11 @@ def describe_season(ep, plan):
     lines.append(f"{h['LOGLINE']}\n")
     lines.append(f"A gentle {mins}-minute animated story about {v.upper()} for children aged 4–10 (and the grown-ups who "
                  f"watch with them), with {CAST_V4}.\n")
-    if p_title:
-        lines.append(f"📖 Bible story: {p_title} ({p_ref})")
-    if v_text:
-        lines.append(f"💛 Memory verse: \"{v_text}\" ({v_ref}, WEB)")
     lines.append(f"✨ Today's chant: \"{h['MANTRA']}\"")
     lines.append(f"🎯 Mission: {mission}")
-    lines.append("🧠 Pause-and-think questions, a wiggle break, Miss Olive's chalkboard, a quiz, a family prayer "
+    lines.append("🧠 Pause-and-think questions, a wiggle break, Miss Olive's chalkboard, a quiz "
                  "and a Grown-Ups' Corner.\n")
-    lines.append("Made to be calm and wholesome: warm colours, an unhurried pace and a clear ending, so it is easy to "
+    lines.append("Made to be calm and wholesome: warm colors, an unhurried pace and a clear ending, so it is easy to "
                  "watch one episode and then go and live it.\n")
     lines.append("CHAPTERS")
     for t, name in ch:
@@ -283,13 +277,10 @@ def describe_season(ep, plan):
     lines.append("")
     lines.append(f"Season {sn}: {stitle}. Twenty virtues, twenty Virtue Fruits on the Great Virtue Tree. "
                  f"This is episode {num} of 20; watch in order to see the Golden Blossom bloom on Harvest Night.")
-    lines.append("Scripture quotations are from the World English Bible (public domain).")
-    lines.append(f"#VirtueValley #{v.replace(' ', '').replace('-', '')} #BibleStoriesForKids #ChristianKids #KidsStories")
+    lines.append(f"#VirtueValley #{v.replace(' ', '').replace('-', '')} #KidsStories #MoralStories #CharacterEducation")
     lines.append("```\n")
     star = CHAR_TAG_V4.get(h.get("THUMB_CHAR", "").split(",")[0].strip().lower(), "Gracie the goat")
     tags = BASE_TAGS[:8] + S_TAGS + [v.lower(), f"{v.lower()} for kids", f"{v.lower()} story", "Grandpa Barnaby", star]
-    if p_title:
-        tags.append(p_title)
     lines.append("## Tags\n")
     lines.append(", ".join(tags) + "\n")
     lines.append("## Upload settings\n")
@@ -300,10 +291,6 @@ def describe_season(ep, plan):
                  "- Note: YouTube turns off comments, end screens, cards and the notification bell on *Made for kids* videos. "
                  "Point to the next episode in the description and the playlist instead.\n")
     guide = [f"## Episode {num} · {v} — *{title}*\n", f"**Story:** {h['LOGLINE']}\n"]
-    if p_title:
-        guide.append(f"**Bible story:** {p_title} ({p_ref})\n")
-    if v_text:
-        guide.append(f"**Memory verse:** \"{v_text}\" — {v_ref} (WEB)\n")
     guide.append(f"**Chant:** \"{h['MANTRA']}\"\n")
     guide.append("**Pause-and-discuss questions (from the episode):**\n")
     for q in questions:
@@ -316,8 +303,6 @@ def describe_season(ep, plan):
             guide.append(f"{i}. {q['Q']} — **{q['ANSWER']}: {q[q['ANSWER']]}**. {q['WHY']}")
         guide.append("")
     guide.append(f"**Mission:** {mission}\n")
-    if pray:
-        guide.append("**Family prayer (from the episode):** " + " ".join(pray) + "\n")
     guide.append("**Grown-ups' notes:**\n")
     for p in points:
         guide.append(f"- {p}")

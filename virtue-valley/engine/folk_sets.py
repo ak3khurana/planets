@@ -1078,6 +1078,9 @@ def _window_view(c, clip, rect, time, weather, seed):
 def bakery(sky, far, near, fg, time, weather, sc):
     PAD_X, PAD_Y = _pads()
     X0, X1, BOT = -PAD_X, W + PAD_X, H + PAD_Y
+    # The walls live in the slow 'sky' layer and the floor in 'near': when the camera pushes in, the floor
+    # slides down faster than the walls. Back the whole wall layer with floor colour so no gap shows.
+    tex_fill(sky, poly([(X0, 860), (X1, 860), (X1, BOT), (X0, BOT)]), "#cc9868", tex=0.3, seed=11)
     wall = poly([(X0, -PAD_Y), (X1, -PAD_Y), (X1, 640), (X0, 640)])
     tex_fill(sky, wall, "#f3d6a2", tex=0.26, seed=1)
     wallpaper(sky, X0, -PAD_Y, X1, 600, "#e6bc74", "flower", seed=2)
@@ -1193,6 +1196,7 @@ def bakery(sky, far, near, fg, time, weather, sc):
 def cottage(sky, far, near, fg, time, weather, sc):
     PAD_X, PAD_Y = _pads()
     X0, X1, BOT = -PAD_X, W + PAD_X, H + PAD_Y
+    tex_fill(sky, poly([(X0, 860), (X1, 860), (X1, BOT), (X0, BOT)]), "#ad7b4f", tex=0.3, seed=11)   # see bakery()
     wall = poly([(X0, -PAD_Y), (X1, -PAD_Y), (X1, 900), (X0, 900)])
     tex_fill(sky, wall, "#e6c194", tex=0.28, seed=1)
     for i in range(-4, 30):              # striped folk wallpaper with little stars

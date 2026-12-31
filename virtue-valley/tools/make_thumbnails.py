@@ -801,7 +801,7 @@ def thumbnail_season(h, out_dir, num):
     sc = small.getCanvas()
     sc.scale(1280 / W, 720 / H)
     sc.drawImage(img, 0, 0, skia.SamplingOptions(skia.CubicResampler.Mitchell()))
-    base = os.path.join(out_dir, f"Virtue_Valley_Season{int(h['SEASON'])}_E{num:02d}_thumbnail")
+    base = os.path.join(out_dir, f"Virtue_Valley_S{int(h['SEASON'])}E{num:02d}_thumbnail")
     simg = small.makeImageSnapshot()
     simg.save(base + ".png")
     simg.save(base + ".jpg", skia.kJPEG, 92)
