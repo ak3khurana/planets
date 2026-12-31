@@ -315,6 +315,8 @@ def main_season(path):
         c = surf.getCanvas()
         accent = mt.season_scene(c, h, num, **kw)
         chrome(c, num, h["VIRTUE"], accent)
+        import texture
+        texture.draw_paper_grain(c, texture.PAPER_STRENGTH)          # the storybook paper
         small = skia.Surface(1280, 720)
         sc = small.getCanvas()
         sc.scale(1280 / W, 720 / H)

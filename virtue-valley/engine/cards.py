@@ -262,7 +262,11 @@ def draw_char(c, cid, x, y, s, t, emotion="happy", mouth=0.0, speaking=False, fa
     c.translate(x, y + dy * s)
     c.rotate(rot)
     c.scale(s * wsx * facing, s * wsy)
-    ch.draw(c, p)
+    if V4:      # storybook print texture inside the character's fills (eyes and ink stay clean)
+        import texture
+        texture.print_char(c, ch, p, seed=sum(map(ord, cid)) % 97)
+    else:
+        ch.draw(c, p)
     c.restore()
 
 

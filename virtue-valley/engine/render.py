@@ -21,6 +21,7 @@ import series
 import fxlib
 import acting
 import characters
+import texture
 
 V3 = False          # set per episode by Renderer (header ENGINE >= 3)
 V4 = False          # set per episode by Renderer (header ENGINE >= 4): the warm, natural, calm look
@@ -58,7 +59,9 @@ def set_look(v4):
     import art as _art
     _settings.V4 = v4
     cards.V4 = v4
-    _art.set_grade(_art.warm_grade if v4 else None)
+    # the storybook sets (settings.STORYBOOK) keep the full, bright colours of the earlier episodes:
+    # no warm grade / desaturation; the older V4 'natural' look keeps its warm grade
+    _art.set_grade(_art.warm_grade if (v4 and not _settings.STORYBOOK) else None)
     if _LOOK[0] is not None and _LOOK[0] != v4:
         # cached sets / stills / puppet backdrops were painted in the other look
         _scene_cache.clear()
@@ -110,7 +113,7 @@ class Actor:
         self.exit_after = None
         self.hop = None
         self.specs = None             # Bo's spectacles: (t0, from, to)
-        rnd = random.Random(hash(cid) % 9999)
+        rnd = random.Random((zlib.crc32(cid.encode()) if V4 else hash(cid)) % 9999)   # V4: reproducible
         self.phase = rnd.uniform(0, 6.28)
         self.next_blink = rnd.uniform(0.5, 3.0)
         self.blink_t = -9
@@ -739,8 +742,9 @@ class Renderer:
         c = s.getCanvas()
         c.clear(skia.ColorTRANSPARENT)
         p = skia.Paint()
-        p.setShader(skia.GradientShader.MakeRadial(skia.Point(960, 560), 1250, [hexc("#000000", 0), hexc("#000000", 0), hexc("#120818", 0.42)], [0, 0.55, 1]))
-        c.drawPaint(p)
+        if not V4:      # (ENGINE 4 storybook: a clean, bright page with no dark edge)
+            p.setShader(skia.GradientShader.MakeRadial(skia.Point(960, 560), 1250, [hexc("#000000", 0), hexc("#000000", 0), hexc("#120818", 0.42)], [0, 0.55, 1]))
+            c.drawPaint(p)
         return s.makeImageSnapshot()
 
     # ------------------------------------------------ helpers
@@ -1077,7 +1081,10 @@ class Renderer:
         c.scale(wsx, wsy)
         if a.facing < 0:
             c.scale(-1, 1)
-        ch.draw(c, pose)
+        if V4:      # storybook print texture inside the character's fills (eyes and ink stay clean)
+            texture.print_char(c, ch, pose, seed=zlib.crc32(a.id.encode()) % 97)
+        else:
+            ch.draw(c, pose)
         hx, hy = ch.hand(pose)
         a.hand_world = (x + (hx if a.facing > 0 else -hx) * wsx, y + (hy + 34) * wsy)
         if a.holding and t >= a.hold_t:
@@ -1506,6 +1513,8 @@ class Renderer:
                 continue                      # the script asked for this sound without a word
             if name == "slide" and any(n2 in fxlib.ONO and n2 != name and 0 < t2 - ts < 0.9 for t2, n2 in sfx_sorted):
                 continue                      # slip then crash: the crash word tells the story
+            if V4 and name == "thunder":
+                continue                      # ENGINE 4: thunder is the soft rumble only, no "KA-BOOM!" word
             if name in fxlib.ONO and 0 <= t - ts < 1.25 and ts < plan.end - 1.2:
                 word, col = fxlib.ONO[name]
                 hx = zlib.crc32(f"{ts:.2f}{name}".encode()) / 0xFFFFFFFF
@@ -1574,6 +1583,8 @@ class Renderer:
                         cards.reminder_pop(self.surf.getCanvas(), t - rt)
             prev_t = t
             if fi in targets:
+                if V4:      # the storybook paper: a very light, warm grain over the whole frame
+                    texture.draw_paper_grain(self.surf.getCanvas(), texture.PAPER_STRENGTH)
                 if proc:
                     proc.stdin.write(self.surf.makeImageSnapshot().tobytes())
                 else:

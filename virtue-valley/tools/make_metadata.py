@@ -17,7 +17,9 @@ from build_episode import chapters, fmt_chapter  # noqa: E402
 EMOJI = {"Honesty": "🍯", "Integrity": "💎", "Compassion": "💗", "Kindness": "🌿", "Hard Work": "🌻",
          "Punctuality": "⏰", "Meticulousness": "🔍", "Courage": "🦁", "Honoring Parents": "🍎", "Respecting Elders": "🌳",
          "Love": "❤️", "Joy": "😊", "Peace": "🕊️", "Patience": "🌱", "Goodness": "🍎", "Faithfulness": "🤝",
-         "Gentleness": "🐣", "Self-Control": "🎨", "Abide in the Vine": "🍇"}
+         "Gentleness": "🐣", "Self-Control": "🎨", "Abide in the Vine": "🍇",
+         "Gratitude": "🙏", "Humility": "🌾", "Forgiveness": "🕊️", "Responsibility": "🧺", "Generosity": "🎁",
+         "Obedience": "👂", "Self-Discipline": "🎯", "Contentment": "☀️", "Diligence": "🐜", "Perseverance": "⛰️"}
 S2_TAGS = ["Fruit of the Spirit", "Fruit of the Spirit for kids", "Galatians 5:22-23", "Bible stories for kids",
            "Christian cartoons", "Christian kids videos", "memory verse for kids", "Sunday school", "kids prayer",
            "faith for kids", "Bible lessons for kids", "homeschool Bible"]
@@ -29,10 +31,22 @@ BASE_TAGS = ["Virtue Valley", "kids cartoon", "moral stories for kids", "charact
 CHAR_TAG = {"bo": "Grandpa Bo the buffalo", "clover": "Mama Clover the cow", "gigi": "Gigi the goat", "shelly": "Shelly the sheep",
             "ruby": "Ruby the apple", "benny": "Benny the banana", "cody": "Cody the carrot", "brij": "Brij the brinjal",
             "applewood": "Mother Applewood"}
+# The five-season cast (SEASON: header); script ids are the new names, which the engine maps onto the drawings.
+CHAR_TAG_V4 = {"barnaby": "Grandpa Barnaby the water buffalo", "maple": "Mama Maple the cow", "gracie": "Gracie the goat",
+               "lily": "Lily the lamb", "ruby": "Ruby the apple", "sunny": "Sunny the banana", "dash": "Dash the carrot",
+               "ezra": "Ezra the eggplant", "pip": "Pip the chick", "olive": "Miss Olive the owl",
+               "applewood": "Mother Applewood"}
+CAST_V4 = ("Grandpa Barnaby the water buffalo, Mama Maple the cow, Miss Olive the owl, Gracie the goat, Lily the lamb, "
+           "Ruby the apple, Sunny the banana, Dash the carrot, Ezra the eggplant and little Pip the chick")
+S_TAGS = ["Bible stories for kids", "Christian cartoons", "Christian kids videos", "memory verse for kids",
+          "Sunday school", "kids prayer", "faith for kids", "Bible lessons for kids", "homeschool Bible",
+          "character building for kids", "calm cartoons for kids", "slow TV for kids"]
 
 
 def describe(ep, plan):
     h = ep.header
+    if h.get("SEASON"):
+        return describe_season(ep, plan)
     if int(h.get("SERIES", 1) or 1) > 1:
         return describe_s2(ep, plan)
     num = int(h["EPISODE"])
@@ -213,6 +227,108 @@ def describe_s2(ep, plan):
     return "\n".join(lines), "\n".join(guide), yt_title, ch
 
 
+SEASON_TITLES = {1: "Good Roots", 2: "The Fruit of the Spirit", 3: "Walking with God", 4: "Love One Another",
+                 5: "Strong & Steadfast"}
+
+
+def describe_season(ep, plan):
+    """Five-season plan (SEASON: n). Calm, honest packaging: the title says what the story is about, no clickbait."""
+    h = ep.header
+    sn = int(h["SEASON"])
+    num = int(h["EPISODE"])
+    v = h["VIRTUE"]
+    title = h["TITLE"]
+    stitle = SEASON_TITLES.get(sn, "")
+    mission = next((s.fields.get("TEXT", "") for s in ep.segments if s.type == "MISSION"), "")
+    points = next((s.points for s in ep.segments if s.type == "GROWNUPS"), [])
+    questions = [s.fields for s in ep.segments if s.type == "QUESTION"]
+    quiz = next((s.quiz for s in ep.segments if s.type == "QUIZ"), [])
+    v_text, v_ref, p_title, p_ref, pray, talk = _bible_parts(ep)
+    em = EMOJI.get(v, "🌳")
+    code = f"S{sn}E{num}"
+    yt_title = f"{title} {em} | {v} for Kids | Bible Story & Song of the Heart | Virtue Valley {code}"
+    if len(yt_title) > 100:
+        yt_title = f"{title} {em} | {v} for Kids | Bible Story | Virtue Valley {code}"
+    if len(yt_title) > 100:
+        yt_title = f"{title} {em} | {v} for Kids | Virtue Valley {code}"
+    ch = chapters(plan)
+    mins = int(round(plan.duration / 60))
+    lines = [f"# Virtue Valley — Season {sn}: {stitle} — Episode {num}: {title}\n",
+             "## YouTube title\n", f"{yt_title}\n", "## Description\n", "```"]
+    lines.append(f"{h['LOGLINE']}\n")
+    lines.append(f"A gentle {mins}-minute animated story about {v.upper()} for children aged 4–10 (and the grown-ups who "
+                 f"watch with them), with {CAST_V4}.\n")
+    if p_title:
+        lines.append(f"📖 Bible story: {p_title} ({p_ref})")
+    if v_text:
+        lines.append(f"💛 Memory verse: \"{v_text}\" ({v_ref}, WEB)")
+    lines.append(f"✨ Today's chant: \"{h['MANTRA']}\"")
+    lines.append(f"🎯 Mission: {mission}")
+    lines.append("🧠 Pause-and-think questions, a wiggle break, Miss Olive's chalkboard, a quiz, a family prayer "
+                 "and a Grown-Ups' Corner.\n")
+    lines.append("Made to be calm and wholesome: warm colours, an unhurried pace and a clear ending, so it is easy to "
+                 "watch one episode and then go and live it.\n")
+    lines.append("CHAPTERS")
+    for t, name in ch:
+        lines.append(f"{fmt_chapter(t)} {name}")
+    lines.append("")
+    lines.append("FOR PARENTS & TEACHERS")
+    for p in points:
+        lines.append(f"• {p}")
+    if talk:
+        lines.append("")
+        lines.append("TALK ABOUT IT AT DINNER")
+        for q in talk:
+            lines.append(f"• {q}")
+    lines.append("")
+    lines.append(f"Season {sn}: {stitle}. Twenty virtues, twenty Virtue Fruits on the Great Virtue Tree. "
+                 f"This is episode {num} of 20; watch in order to see the Golden Blossom bloom on Harvest Night.")
+    lines.append("Scripture quotations are from the World English Bible (public domain).")
+    lines.append(f"#VirtueValley #{v.replace(' ', '').replace('-', '')} #BibleStoriesForKids #ChristianKids #KidsStories")
+    lines.append("```\n")
+    star = CHAR_TAG_V4.get(h.get("THUMB_CHAR", "").split(",")[0].strip().lower(), "Gracie the goat")
+    tags = BASE_TAGS[:8] + S_TAGS + [v.lower(), f"{v.lower()} for kids", f"{v.lower()} story", "Grandpa Barnaby", star]
+    if p_title:
+        tags.append(p_title)
+    lines.append("## Tags\n")
+    lines.append(", ".join(tags) + "\n")
+    lines.append("## Upload settings\n")
+    lines.append("- Audience: **Made for kids** (COPPA).\n- Category: Education.\n"
+                 "- Language: English; upload the `.en.srt` file as English subtitles (also burned into the video).\n"
+                 f"- Thumbnail: `Virtue_Valley_S{sn}E{num:02d}_thumbnail.jpg` (1280×720).\n"
+                 f"- Add to playlist \"Virtue Valley — Season {sn}: {stitle}\" in episode order.\n"
+                 "- Note: YouTube turns off comments, end screens, cards and the notification bell on *Made for kids* videos. "
+                 "Point to the next episode in the description and the playlist instead.\n")
+    guide = [f"## Episode {num} · {v} — *{title}*\n", f"**Story:** {h['LOGLINE']}\n"]
+    if p_title:
+        guide.append(f"**Bible story:** {p_title} ({p_ref})\n")
+    if v_text:
+        guide.append(f"**Memory verse:** \"{v_text}\" — {v_ref} (WEB)\n")
+    guide.append(f"**Chant:** \"{h['MANTRA']}\"\n")
+    guide.append("**Pause-and-discuss questions (from the episode):**\n")
+    for q in questions:
+        opts = " / ".join(q[k] for k in ("A", "B", "C") if k in q)
+        guide.append(f"- {q['Q']}" + (f" *({opts})*" if opts else ""))
+    guide.append("")
+    if quiz:
+        guide.append("**Quiz answers:**\n")
+        for i, q in enumerate(quiz, 1):
+            guide.append(f"{i}. {q['Q']} — **{q['ANSWER']}: {q[q['ANSWER']]}**. {q['WHY']}")
+        guide.append("")
+    guide.append(f"**Mission:** {mission}\n")
+    if pray:
+        guide.append("**Family prayer (from the episode):** " + " ".join(pray) + "\n")
+    guide.append("**Grown-ups' notes:**\n")
+    for p in points:
+        guide.append(f"- {p}")
+    if talk:
+        guide.append("\n**Talk about it:**\n")
+        for q in talk:
+            guide.append(f"- {q}")
+    guide.append("")
+    return "\n".join(lines), "\n".join(guide), yt_title, ch
+
+
 GUIDE_HEAD = """# Virtue Valley — Parent & Teacher Guide
 
 *Little Hearts, Big Values* · 10 animated episodes (≈10–11 minutes each) for ages 3–8 and the grown-ups who watch with them.
@@ -282,10 +398,18 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--series", type=int, default=1)
+    ap.add_argument("--season", type=int, default=None, help="five-season plan: scripts/sNN, output/seasonN")
     ap.add_argument("--only", type=int, default=None, help="regenerate just this episode's youtube.md")
     a = ap.parse_args()
     sid = a.series
-    if sid == 1:
+    if a.season:
+        sid = a.season
+        sdir, out = os.path.join(ROOT, "scripts", f"s{sid:02d}"), os.path.join(ROOT, "output", f"season{sid}")
+        guide_path = os.path.join(ROOT, "docs", f"season{sid}", "PARENT_TEACHER_GUIDE.md")
+        head = (f"# Virtue Valley — Season {sid}: {SEASON_TITLES.get(sid, '')} — Parent & Teacher Guide\n\n"
+                "See `docs/SEASONS_PLAN.md` for how each 20-minute episode is built and why.\n\n")
+        paths = sorted(glob.glob(os.path.join(sdir, "e*.vvs")))
+    elif sid == 1:
         sdir, out, guide_path, head = os.path.join(ROOT, "scripts"), os.path.join(ROOT, "output"), \
             os.path.join(ROOT, "docs", "PARENT_TEACHER_GUIDE.md"), GUIDE_HEAD
         paths = sorted(glob.glob(os.path.join(sdir, "ep*.vvs")))
@@ -295,7 +419,7 @@ if __name__ == "__main__":
         paths = sorted(glob.glob(os.path.join(sdir, "e*.vvs")))
     os.makedirs(out, exist_ok=True)
     guide_parts = [head, "## Episodes\n"]
-    index = [f"# Virtue Valley — Series {sid} Episode Index\n", "| # | Virtue | Title | Length | Chant |", "|---|---|---|---|---|"]
+    index = [f"# Virtue Valley — {'Season' if a.season else 'Series'} {sid} Episode Index\n", "| # | Virtue | Title | Length | Chant |", "|---|---|---|---|---|"]
     for p in paths:
         ep, errs = parse(p)
         if a.only is not None and int(ep.header["EPISODE"]) != a.only:
@@ -303,7 +427,8 @@ if __name__ == "__main__":
         plan = compile_episode(ep)
         md, guide, yt_title, ch = describe(ep, plan)
         num = int(ep.header["EPISODE"])
-        name = f"Virtue_Valley_Ep{num:02d}_youtube.md" if sid == 1 else f"Virtue_Valley_S{sid:02d}E{num:02d}_youtube.md"
+        name = (f"Virtue_Valley_S{sid}E{num:02d}_youtube.md" if a.season else
+                f"Virtue_Valley_Ep{num:02d}_youtube.md" if sid == 1 else f"Virtue_Valley_S{sid:02d}E{num:02d}_youtube.md")
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
             f.write(md)
         guide_parts.append(guide)

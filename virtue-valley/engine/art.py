@@ -98,7 +98,7 @@ WARM_WHITE = (251 / 255, 248 / 255, 240 / 255)   # whites roll off to a soft war
 
 def warm_grade(r, g, b):
     """The ENGINE 4 grade (docs/SEASONS_PLAN.md §3). Saturation drives arousal and brightness drives
-    pleasantness (Valdez & Mehrabian 1994), so: a 'vibrance-down' that takes up to ~24% of the chroma
+    pleasantness (Valdez & Mehrabian 1994), so: a 'vibrance-down' that takes up to ~13% of the chroma
     out of vivid colours (neon blues, greens and magentas most; skin-like warm oranges and honey
     least; pale and dark colours hardly at all), then a slightly warm white balance, blacks lifted a
     touch, and no pure white. 0..255 ints in and out."""
@@ -107,7 +107,7 @@ def warm_grade(r, g, b):
     if s > 0.0:
         d = min(abs(h - 28.0), 360.0 - abs(h - 28.0))      # hue distance from skin / honey orange
         protect = 1.0 - _smooth(18.0, 62.0, d)
-        amt = 0.24 * (1.0 - 0.6 * protect) * _smooth(0.22, 0.92, s) * (0.45 + 0.55 * _smooth(0.2, 0.75, v))
+        amt = 0.13 * (1.0 - 0.6 * protect) * _smooth(0.22, 0.92, s) * (0.45 + 0.55 * _smooth(0.2, 0.75, v))
         y = 0.2126 * r + 0.7152 * g + 0.0722 * b
         k = 1.0 - amt
         r, g, b = y + (r - y) * k, y + (g - y) * k, y + (b - y) * k

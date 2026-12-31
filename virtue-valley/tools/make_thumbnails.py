@@ -13,9 +13,10 @@ Built for kids' attention on a phone-sized tile:
   * a LIKE / SUBSCRIBE / SHARE button column on the right edge, the way kids see the
     buttons beside a phone video.
 
-Five-season episodes (header SEASON: n) are drawn from their THUMB_* header in the ENGINE 4 look
-(natural sets, warm grade, saturation <= 1.08, honey/cream light instead of white bursts and a dark
-vignette); older episodes keep their saturated look unchanged.
+Five-season episodes (header SEASON: n) are drawn from their THUMB_* header in the ENGINE 4
+storybook look: the printed folk-art sets, a big mottled sun disc behind the hero instead of a
+sunburst, a folk starburst flower behind the story object, printed characters and a light paper
+grain, at the earlier episodes' brightness. Older episodes keep their saturated look unchanged.
 """
 import glob
 import math
@@ -96,7 +97,11 @@ def char(c, cid, x, y, s, emotion, mouth=0.0, mround=0.0, arms=(20, 20), legs=(0
     c.translate(x, y)
     c.rotate(rot)
     c.scale(s * facing, s)
-    ch.draw(c, p)
+    if cards.V4:        # storybook: the printed texture inside the fills (eyes stay clean)
+        import texture
+        texture.print_char(c, ch, p, seed=sum(map(ord, cid)) % 97)
+    else:
+        ch.draw(c, p)
     if holding:
         hx, hy = ch.hand(p)
         c.save()
@@ -708,10 +713,10 @@ def thumbnail_s2(path, out_dir, h, num):
 
 
 # ------------------------------------------------------------------ five seasons (SEASON: n)
-# Natural, warm, bright and inviting (docs/SEASONS_PLAN.md §2-3): the scene keeps its own colour
-# (saturation <= 1.08, a little lift), light is honey/cream, not white, and the edge falls off to
-# a soft warm brown instead of a dark virtue-colour vignette.
-SEASON_SAT, SEASON_BRIGHT = 1.08, 1.05
+# The storybook look (docs/SEASONS_PLAN.md §3): the printed folk-art set, a big mottled sun disc and
+# soft halo behind the hero (no comic sunburst), a folk starburst flower behind the story object,
+# printed characters and a light paper grain; no darkened page edge (kept as bright as Ep01-05).
+SEASON_SAT, SEASON_BRIGHT = 1.03, 1.05
 SEASON_NIGHT = (1.0, 1.2)
 SEASON_LIGHT = "#fff1d6"
 SEASON_TEXT = ("#fffaf0", "#f3c867")
@@ -745,7 +750,7 @@ def season_scene(c, h, num, tm="day", zoom=1.12, hero_k=1.0, with_prop=True, her
     accent = series.accent(num, sid)
     setting = h.get("THUMB_SETTING", series.cfg(sid)["hub"]).strip() or series.cfg(sid)["hub"]
     night = tm == "night"
-    bg = cards.scene_still(setting, tm, "clear", "whole", blur=2.5)
+    bg = cards.scene_still(setting, tm, "clear", "whole", blur=1.2)
     p = skia.Paint()
     p.setColorFilter(saturate(*(SEASON_NIGHT if night else (SEASON_SAT, SEASON_BRIGHT))))
     c.save()
@@ -754,17 +759,21 @@ def season_scene(c, h, num, tm="day", zoom=1.12, hero_k=1.0, with_prop=True, her
     c.translate(-960, -540)
     c.drawImage(bg, 0, 0, SAMPLING, p)
     c.restore()
+    import texture
     hx, hy = hero_x, 420
     warm = mix(accent, SEASON_LIGHT, 0.6)
-    sunburst(c, hx, hy, SEASON_LIGHT, warm, n=20, alpha=0.16 if not night else 0.12, rot=4)
-    glow(c, hx, hy, 640, SEASON_LIGHT, 0.42 if not night else 0.3)
-    edge = mix(shade(accent, -0.55), "#4a2e1f", 0.5)
-    c.drawPaint(fill(shader=rad(960, 520, 1300, [hexc("#000000", 0), hexc(edge, 0.08), hexc(edge, 0.45)],
-                                [0, 0.62, 1])))
+    # a big printed sun (or moon) disc with a soft halo behind the hero, in the storybook way
+    # (a clean, bright disc like the sets' sun; no darkened page edge: the client wants the Ep02 brightness)
+    glow(c, hx, hy - 40, 700, SEASON_LIGHT, 0.4 if not night else 0.28)
+    texture.sun_disc(c, hx, hy - 40, 330, "#ffd34a" if not night else "#f3ead0",
+                     "#f7a531" if not night else "#cfc3a0", "#fff6d2", seed=num, tex=0.24)
     pid = h.get("THUMB_PROP", "none").strip()
     if with_prop and pid != "none":
-        sticker(c, lambda k: (burst(k, 1330, 840, 215, mix(accent, SEASON_LIGHT, 0.45), n=13, rot=10, edge="#5a3a2a"),
-                              prop(k, pid, 1330, 900, 3.2, rot=-8)), outer=12, inner=7, shadow=0.3)
+        def _flower(k):         # a folk starburst flower behind the story object
+            texture.star_flower(k, 1330, 840, 225, mix("#ffcf45", accent, 0.3), center=mix(accent, "#5a3a2a", 0.2),
+                                n=14, inner=0.62, ring="#fff4c8")
+            prop(k, pid, 1330, 900, 3.2, rot=-8)
+        sticker(c, _flower, outer=12, inner=7, shadow=0.3)
     cid = h.get("THUMB_CHAR", "gigi").strip()
     cid = cid if cid in CAST else "gigi"
     emo = h.get("THUMB_EMOTION", "happy").strip()
@@ -785,6 +794,8 @@ def thumbnail_season(h, out_dir, num):
     badge(c, num, h["VIRTUE"].upper(), accent)
     cards.logo(c, 205, 955, 0.48, 9.0, 0.0, tagline=False)
     action_rail(c)
+    import texture
+    texture.draw_paper_grain(c, texture.PAPER_STRENGTH)
     img = surf.makeImageSnapshot()
     small = skia.Surface(1280, 720)
     sc = small.getCanvas()

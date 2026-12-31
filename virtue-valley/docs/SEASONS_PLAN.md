@@ -39,52 +39,61 @@ For children aged 4–10 **and** the grown-ups watching with them, across the En
 
 ## 3. The look (all seasons, `ENGINE: 4`)
 
-- **The palette is warm and natural:**
-  - honey, butter, peach, terracotta, sage, moss, wheat, cream, cornflower, soft sky;
-  - greens lean yellow-sage, not neon lime;
-  - skies are soft and warm (a warm haze near the horizon);
-  - shadows are warm brown-violet, never black.
-- **A global grade:**
-  - saturation down about 20% on anything that would read as neon;
-  - a slightly warm white balance;
-  - blacks lifted a touch;
-  - no pure white flashes.
-- **Natural landscapes:** rolling hills, tree lines and soft atmospheric depth. No jagged triangle peaks or snow caps behind summer meadows.
+The seasons are drawn like a printed children's picture-book: flat cut-paper shapes with a fine printed speckle, folk motifs and patterned buildings. They stay at **the brightness and colour of the earlier episodes** (the client's note: "Keep brightness as per previous level").
+
+- **Brightness target.** Measured as the mean HSV over a 640-px frame with the cast in it, an outdoor day scene sits at V ≥ 0.80 and S 0.42–0.46. That is Ep02's level (V 0.82–0.83, S 0.43–0.44) and no higher. Sunset, night and the interiors keep the same relation to their V3 versions. Check new sets the same way before they ship.
+- **Sky:** a clean bright blue fading to near-white at the horizon. The sun is a big mottled disc with a soft halo, never spiky rays. Clouds are flat cut-paper shapes. Sunsets are saffron and rose; nights are deep blue with warm stars and a crescent moon.
+- **Land:** stacked flat bands in distinct fresh tones (sage-green, clear green, honey, terracotta). Each band has a soft darker mottle and a row of little spikes along its top only. Folk trees stand along the crests (striped cones, firs, round lollipop trees with radial motifs), and little villages sit on the far bands. The actors' strip in the middle stays calm.
+- **Texture:** a fine "riso" speckle inside each shape, never a dirty overlay. There is no warm grade, no desaturation, no vignette and no haze.
+- **Buildings and rooms** carry folk patterns: scallops, triangle and key trim, arched windows, flower friezes and folk curtains.
+- **Characters** keep exactly their original bright colours and clean eyes. A very faint printed mottle (overlay) sits on their fills only.
+- **A very light paper grain** over the finished frame.
 - **Motion:**
   - slow and readable;
   - a held pose after every action;
   - effects are soft (glows, sparkles that drift);
   - no screen shake stronger than a gentle bump, and no strobing.
 - **Thumbnails:**
-  - bright and warm;
-  - no saturation boost beyond natural;
+  - as bright as the Ep01–05 thumbnails;
   - one face showing one honest emotion;
   - 2–3 words of text.
 
 ### How the engine does it (`ENGINE: 4`; scripts with `ENGINE: 3` or no header render exactly as before)
 
-- **One switch.** `render.set_look(v4)` turns the look on for every module. It sets `render.V4`, `settings.V4` and `cards.V4`, installs the grade, and clears the cached sets and stills. `Renderer` calls it from the script's `ENGINE` header, and the look is part of the scene-cache key. Tools that paint outside a `Renderer` can call it too (the thumbnails do).
-- **The grade costs about 0.05–0.07 ms a frame.** It works on each colour where the colour is made, not on every pixel. Every colour goes through `art.hexc()` / `art.rgb()`, and in V4 each distinct colour passes through `art.warm_grade` once and is then cached. For comparison, a full-frame skia colour-matrix pass costs 12.6 ms a frame, and an SkSL or numpy pass costs 66–139 ms.
-  - `warm_grade` lowers saturation by up to 24% on strong colours and leaves skin and honey hues (around 28°) mostly alone.
-  - It also warms the white point (white becomes `#fbf8f0`) and lifts black to `#090708`.
-  - The final encode no longer adds `eq=saturation=1.13`. Shorts drop it too.
-- **The sets** (`engine/settings.py`) are painted through an extra palette step, `settings.natural`. Greens lean toward sage, reds toward brick, and each hue has a soft saturation cap. Each set then uses:
-  - `SKY_V4`: five-stop skies with a cream or peach horizon haze;
-  - `ridges_v4` and `far_valley_v4`: rolling ridges with domed woods and hedgerows in place of the snow-capped peaks, fading into `HAZE_V4` (atmospheric perspective);
-  - mottled meadows with a warm top light;
-  - `CLOUD_V4`: soft clouds;
-  - `GRADE_V4` and `FAR_LIGHT_V4`: gentler time-of-day grades;
-  - a quiet night with warm stars and an ivory moon.
-- **Cards.** `cards.soft()` maps the old neon UI colours to warm, moderate ones. It covers the quiz, verse game, diagrams, prayer, CTA, logo and teaser. The title card fades in on a cream glow instead of a white flash, and reminder glints are dimmer.
+- **One switch.** `render.set_look(v4)` turns the look on for every module. It sets `render.V4`, `settings.V4` and `cards.V4` and clears the cached sets and stills. `Renderer` calls it from the script's `ENGINE` header, and the look is part of the scene-cache key. Tools that paint outside a `Renderer` can call it too (the thumbnails do).
+  - With the storybook sets (`settings.STORYBOOK`, on by default) no colour grade is installed. The older `art.warm_grade` is only used with `VV_STORYBOOK=0`.
+  - The V4 vignette is empty.
+  - The final encode adds no `eq=saturation` in V4. The frames are already at the earlier episodes' encoded level.
+- **The sets** come from `engine/folk_sets.py` (`settings.build` hands V4 over to `folk_sets.build`). It covers all 12 settings (meadow, virtue_tree, bakery, garden, river, fair, forest, orchard, cottage, pond, hilltop, vine_arbor) × dawn/day/sunset/night × the weathers. Every anchor the stage uses is kept: fruit slots, blossom, vine, beam, tables, shelves, surfaces and lights.
+  - `PAL` holds the per-time sky, sun, cloud and band colours, and the near colours are module constants.
+  - Weather mixes the sky toward grey and dims through `WEATHER_GRADE_V4`.
+  - The low hedge band in the foreground replaces the old corner mounds.
+  - With `VV_STORYBOOK=0`, the earlier V4 "natural hills" sets in `settings.py` come back.
+- **Shared helpers** live in `engine/texture.py`, which the PARABLE picture-book module (`engine/picturebook.py`) uses too:
+  - noise tiles (`noise`: kinds `riso`, `sponge`, `grain`, `cloud`, `paper`);
+  - `tex_fill`, `band`, `spray`, `spray_band`;
+  - torn-paper edges (`torn_band`, `paper_edge`);
+  - motifs (`tri_tree`, `striped_cone`, `lollipop_tree`, `fern`, `star_flower`, `circle_flower`, `tulip`, `scallops`, `tri_border`, `key_border`, `arch_path`, `dome`, `sun_disc`, `folk_cloud`, `folk_star` …);
+  - `print_image` (layer print);
+  - `print_char` (character print);
+  - `draw_paper_grain`.
+  - All seeds are stable (`zlib.crc32`), never `hash()`.
+- **Character print.** `texture.print_char` draws a cached 512-px mottle tile in overlay mode. It is clipped to the character's own pixels, and overlay leaves whites (the eyes) and blacks (the outlines) untouched.
+  - Strength is `CAST_STRENGTH` = 0.18.
+  - It costs +0.9 to +3.8 ms per character per frame, from Ruby to Bo.
+  - `render.draw_actor` and `cards.draw_char` use it in V4.
+- **Paper grain.** `texture.draw_paper_grain` at `PAPER_STRENGTH` = 0.22 costs about 0.8–0.9 ms a frame. It is drawn once over the finished frame.
+- **Cards.** `cards.soft()` maps the old neon UI colours to moderate ones. It covers the quiz, verse game, diagrams, prayer, CTA, logo and teaser. The title card fades in on a cream glow instead of a white flash, and reminder glints are dimmer.
 - **Calm motion.**
   - `@fx flash` becomes a warm glow (peak alpha 0.32, slow 0.45 s decay).
   - `@fx screen_shake` becomes a single gentle vertical bump (5 px, eased out over 0.8 s).
   - Lightning is one soft brightening with no flicker.
-  - There are no punch-ins.
+  - There are no punch-ins and no comic KA-BOOM.
   - A cut to a new framing happens only when a line starts and the current shot has been held for `MIN_SHOT_V4` (4 s); otherwise the framing is kept while the speaker is in it. Moves ease with time constants of 1.0–1.4 s, and action-beat cuts are at least 2.5 s apart.
   - Time-lapse light breathes less.
 - **Thumbnails.**
-  - `tools/make_thumbnails.py` builds five-season episodes (`SEASON:`) from their `THUMB_*` header. They get the V4 sets and grade, saturation ≤ 1.08 (`SEASON_SAT`), honey and cream light, and a soft warm edge.
+  - `tools/make_thumbnails.py` builds five-season episodes (`SEASON:`) from their `THUMB_*` header. Each gets the storybook set, a clean bright sun disc with a halo behind the hero, a saffron folk starburst flower behind the story object, printed characters and the paper grain.
+  - There is no darkened edge, and saturation is ≤ 1.03 (`SEASON_SAT`). Measured: V 0.80–0.83 and S 0.38–0.47, against the Ep02 thumbnail's 0.77/0.46.
   - `tools/make_thumb_options.py --script FILE` makes three header-driven options for a five-season episode: as written, golden hour and close-up.
   - Older episodes keep their saturated look, pixel for pixel.
 

@@ -6,6 +6,7 @@ Each layer is rendered on a padded canvas (LW x LH) with world origin at (PAD_X,
 import math
 import os
 import random
+import zlib
 from dataclasses import dataclass, field
 
 import skia
@@ -15,9 +16,11 @@ from art import (blob, ellipse, fill, glow, hexc, lin, mix, oval_path, poly, rad
                  smooth_closed, smooth_open, soft_shadow, stroke, draw_text, font)
 
 # ENGINE 4 (the five-season look, docs/SEASONS_PLAN.md §3): set per episode by render.Renderer.
-# Natural rolling hills with atmospheric depth instead of snow-capped triangle peaks, a soft warm
-# sky with a cream haze at the horizon, sage greens, warm shadows. False = the older look, unchanged.
+# False = the older look, unchanged. With STORYBOOK (default) the V4 sets come from folk_sets.py:
+# the folk-art picture-book print look (textured flat shapes, torn-paper land bands, folk motifs).
+# VV_STORYBOOK=0 falls back to the earlier V4 'natural hills' sets below.
 V4 = False
+STORYBOOK = os.environ.get("VV_STORYBOOK", "1") != "0"
 
 W, H = 1920, 1080
 PAD_X, PAD_Y = 240, 140
@@ -44,24 +47,24 @@ INTERIOR_NIGHT = (0.86, 0.74, 0.64)
 # ---- ENGINE 4 palettes: soft warm skies (a cream / peach haze at the horizon), gentler night and
 # weather grades (moonlit blue-violet, not cold navy; rain is a warm grey, not steel blue)
 SKY_V4 = {
-    "dawn": (["#8d8fc0", "#b7a4c8", "#e2bcbc", "#f3ccb4", "#f9dcbb"], [0, 0.3, 0.58, 0.8, 1.0]),
-    "day": (["#80acd6", "#9fc1de", "#c6dae4", "#e8e2d2", "#f4e4ca"], [0, 0.3, 0.58, 0.8, 1.0]),
-    "sunset": (["#5f5592", "#946c9f", "#d3908e", "#edb388", "#f6d09c"], [0, 0.3, 0.58, 0.8, 1.0]),
-    "night": (["#181e42", "#212953", "#2f3765", "#43426e", "#5a4c72"], [0, 0.3, 0.58, 0.82, 1.0]),
+    "dawn": (["#8f97cc", "#b9a9d2", "#eac2bf", "#f8d2b4", "#fbe1bc"], [0, 0.3, 0.55, 0.74, 0.9]),
+    "day": (["#5c9fdc", "#78b2e4", "#a2caea", "#d6e5e1", "#f8e6c4"], [0, 0.28, 0.5, 0.66, 0.8]),
+    "sunset": (["#6a62a2", "#9b74a8", "#dc9a90", "#f2bb8a", "#f8d6a0"], [0, 0.3, 0.55, 0.74, 0.9]),
+    "night": (["#22305f", "#2c3a6e", "#3c4880", "#544f88", "#6c5a8a"], [0, 0.3, 0.58, 0.82, 1.0]),
 }
 SKY_WEATHER_V4 = {"cloudy": ("#b9b4b0", 0.42), "rain": ("#9e9b9e", 0.6), "storm": ("#4d4a56", 0.72)}
-GRADE_V4 = {"dawn": (1.0, 0.94, 0.94), "day": (1.0, 1.0, 1.0), "sunset": (1.0, 0.88, 0.79), "night": (0.45, 0.48, 0.7)}
+GRADE_V4 = {"dawn": (1.0, 0.94, 0.94), "day": (1.0, 1.0, 1.0), "sunset": (1.0, 0.88, 0.79), "night": (0.56, 0.6, 0.84)}
 WEATHER_GRADE_V4 = {"clear": (1, 1, 1), "cloudy": (0.93, 0.93, 0.94), "rain": (0.8, 0.8, 0.84), "storm": (0.64, 0.64, 0.72)}
 INTERIOR_NIGHT_V4 = (0.88, 0.77, 0.67)
 # far sets: the haze distant hills fade into (atmospheric perspective: farther = lighter, warmer,
 # softer), and the light the whole far layer is tinted by (it sits outside the near layer's grade)
-HAZE_V4 = {"dawn": "#e4cbd3", "day": "#ece2cd", "sunset": "#d6a7a6", "night": "#8f88b2"}
-HAZE_DEPTH_V4 = {"dawn": 1.4, "day": 1.0, "sunset": 1.45, "night": 1.1}     # low sun: distant hills melt into the glow
-HAZE_WEATHER_V4 = {"cloudy": ("#d3cfca", 0.5, 1.25), "rain": ("#bdbabb", 0.7, 1.5), "storm": ("#8a8790", 0.8, 1.6)}
-FAR_LIGHT_V4 = {"dawn": (0.98, 0.92, 0.93), "day": (1.0, 1.0, 1.0), "sunset": (1.0, 0.86, 0.78), "night": (0.4, 0.43, 0.62)}
-CLOUD_V4 = {"dawn": ("#fdeae3", "#e2bcc2"), "day": ("#fffbf3", "#e3d9d5"), "sunset": ("#fbd6ba", "#d89e98"),
-            "night": ("#4f5585", "#3b3f69"), "cloudy": ("#d9d4cf", "#aaa5a5"), "rain": ("#c0bbb9", "#908c91"),
-            "storm": ("#78747f", "#4f4c59")}
+HAZE_V4 = {"dawn": "#f3dccb", "day": "#f6e8c4", "sunset": "#f0c4a0", "night": "#8d90c6"}     # warm cream, not grey
+HAZE_DEPTH_V4 = {"dawn": 0.7, "day": 0.5, "sunset": 0.72, "night": 0.55}     # light: sunlit hills keep their colour
+HAZE_WEATHER_V4 = {"cloudy": ("#e2dccf", 0.45, 0.8), "rain": ("#cbc6c0", 0.6, 1.0), "storm": ("#8f8b94", 0.75, 1.2)}
+FAR_LIGHT_V4 = {"dawn": (0.99, 0.94, 0.93), "day": (1.0, 1.0, 1.0), "sunset": (1.0, 0.89, 0.8), "night": (0.52, 0.56, 0.8)}
+CLOUD_V4 = {"dawn": ("#fff0e6", "#efc9c6"), "day": ("#fffdf7", "#f1e4d2"), "sunset": ("#fde0c4", "#e6ac9c"),
+            "night": ("#5a6196", "#444a7a"), "cloudy": ("#e8e3dc", "#bfb8b1"), "rain": ("#cdc8c3", "#9c979a"),
+            "storm": ("#7e7a85", "#54515e")}
 _TIME, _WEATHER = "day", "clear"          # the set being painted (for the far-layer haze)
 
 
@@ -75,7 +78,7 @@ def sky_cols(time):
 
 
 # a hue -> saturation ceiling for the set palette (degrees, max HSV saturation)
-_SAT_CAP = [(0, 0.64), (20, 0.68), (45, 0.68), (62, 0.62), (78, 0.5), (150, 0.46), (180, 0.44), (250, 0.44),
+_SAT_CAP = [(0, 0.64), (20, 0.68), (45, 0.68), (62, 0.66), (78, 0.6), (150, 0.52), (180, 0.52), (200, 0.56), (250, 0.56),
             (275, 0.34), (330, 0.36), (350, 0.58), (360, 0.64)]
 
 
@@ -93,10 +96,10 @@ def natural(r, g, b):
     h, s, v = art.to_hsv(r / 255.0, g / 255.0, b / 255.0)
     if s < 0.05:
         return r, g, b
-    if 82.0 < h < 178.0:                       # greens: toward yellow-sage, and a touch less bright
+    if 80.0 < h < 178.0:                       # greens: toward a sunlit yellow-green / sage-gold, a touch lighter
         w = 1.0 - art._smooth(150.0, 178.0, h)
-        h -= (h - 82.0) * 0.5 * w
-        v *= 1.0 - 0.07 * w * art._smooth(0.55, 0.95, v) * art._smooth(0.25, 0.5, s)
+        h -= (h - 80.0) * 0.4 * w
+        v = min(1.0, v * (1.0 + 0.05 * w * art._smooth(0.25, 0.5, s)))
     if h < 22.0 or h > 340.0:                  # reds lean brick / terracotta rather than pink
         d = h if h < 22.0 else h - 360.0
         h = (h + 6.0 * (1.0 - abs(d) / 22.0 if d > -20.0 else 0.0)) % 360.0
@@ -213,7 +216,7 @@ def sky_layer_v4(c, time, weather):
     elif weather == "clear":
         sx, sy = {"dawn": (520, 640), "day": (360, 150), "sunset": (1380, 610)}[time]
         col = {"dawn": "#ffd9b0", "day": "#fff3d6", "sunset": "#ffc48a"}[time]
-        glow(c, sx, sy, 600, col, 0.3, blend=None)
+        glow(c, sx, sy, 560, col, 0.24, blend=None)
         glow(c, sx, sy, 220, mix(col, "#fffaf0", 0.6), 0.38, blend=None)
         c.drawCircle(sx, sy, 60, fill(mix(col, "#fffaf0", 0.7), alpha=0.6, blur=10))
         c.drawCircle(sx, sy, 52, fill(shader=rad(sx - 10, sy - 10, 64, ["#fffaf0", mix(col, "#fffaf0", 0.45)])))
@@ -352,10 +355,10 @@ def far_light(c, time):
 
 def ridges_v4(c, y, height, seed, n=2):
     """V4 stand-in for the snowy peaks: a distant blue-green forested ridge or two, no snow."""
-    ridge(c, y - height * 0.45, height * 0.42, "#7d9e95", 0.42, seed, trees=0.7, tree_r=(9, 15))
+    ridge(c, y - height * 0.45, height * 0.42, "#8cb06e", 0.42, seed, trees=0.7, tree_r=(9, 15))
     if n > 1:
-        haze_band(c, y - height * 0.6, y + 10, 0.18)
-        ridge(c, y - height * 0.2, height * 0.3, "#88a67f", 0.27, seed + 1, trees=0.85, tree_r=(12, 20))
+        haze_band(c, y - height * 0.6, y + 10, 0.08)
+        ridge(c, y - height * 0.2, height * 0.3, "#a0bb62", 0.27, seed + 1, trees=0.85, tree_r=(12, 20))
 
 
 def mountains(c, y, palette, seed=1, height=300, snow=True):
@@ -567,13 +570,13 @@ def far_valley_v4(c, time, seed=4):
     """Soft layered country: a distant blue-green forested ridge, a nearer sage ridge, rolling
     patchwork fields with hedgerows, a front hill with tree clumps and a few cottages; every layer
     a little lighter and warmer (hazier) the farther away it is."""
-    ridge(c, 505, 60, "#7d9e95", 0.42, seed, trees=0.7, tree_r=(9, 15))
-    haze_band(c, 440, 590, 0.18)
-    ridge(c, 580, 46, "#88a67f", 0.27, seed + 1, trees=0.85, tree_r=(12, 20))
-    haze_band(c, 530, 650, 0.1)
-    f1 = ridge(c, 640, 40, "#a8bf7c", 0.14, seed + 2, light=0.08)
+    ridge(c, 505, 60, "#8cb06e", 0.42, seed, trees=0.7, tree_r=(9, 15))
+    haze_band(c, 440, 590, 0.08)
+    ridge(c, 580, 46, "#a0bb62", 0.27, seed + 1, trees=0.85, tree_r=(12, 20))
+    haze_band(c, 530, 650, 0.05)
+    f1 = ridge(c, 640, 40, "#b0c672", 0.14, seed + 2, light=0.08)
     fields(c, f1, 0.14, seed)
-    f2 = ridge(c, 702, 30, "#a0ba73", 0.05, seed + 3, light=0.06)
+    f2 = ridge(c, 702, 30, "#a6c068", 0.05, seed + 3, light=0.06)
     rnd = random.Random(seed)
     greens = ("#7e9a5a", "#6f8c50", "#93ad6a")
     for i in range(12):
@@ -704,7 +707,11 @@ def vine_arbor(c, x, y, s=1.0):
 def build(setting, time="day", weather="clear", bridge="whole"):
     if not V4:
         return _build(setting, time, weather, bridge)
-    # V4: every colour painted into the set goes through the natural palette (then the global grade)
+    if STORYBOOK:
+        # V4: the storybook print look (engine/folk_sets.py, docs/SEASONS_PLAN.md §3)
+        import folk_sets
+        return folk_sets.build(setting, time, weather, bridge)
+    # the earlier V4 'natural hills' look: every colour goes through the natural palette
     global _TIME, _WEATHER
     _TIME, _WEATHER = time, weather
     prev = art.set_pre(natural)
@@ -738,7 +745,8 @@ def _build(setting, time="day", weather="clear", bridge="whole"):
         if V4:
             ccol = CLOUD_V4[weather if weather in CLOUD_V4 else time]
         n = 5 if weather == "clear" else 9
-        rnd = random.Random(hash((setting, time)) % 1000)
+        # V4: a stable seed (hash() of a str changes between runs), so renders are reproducible
+        rnd = random.Random((zlib.crc32(f"{setting}/{time}".encode()) if V4 else hash((setting, time))) % 1000)
         for i in range(n):
             sc.clouds.append((cloud_image(i + 3, rnd.uniform(0.6, 1.3), *ccol, alpha=0.9 if time != "night" else 0.6),
                               rnd.uniform(-200, 1900), rnd.uniform(40, 360), rnd.uniform(4, 12)))

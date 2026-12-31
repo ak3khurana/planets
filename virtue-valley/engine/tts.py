@@ -595,7 +595,7 @@ LEVEL_V4 = -23.5                  # active RMS (dBFS) of a line, matched to the 
 def cbx_text(text):
     t = text.replace("—", ", ").replace("–", ", ").replace("…", "...")
     t = re.sub(r"\.{3,}", "...", t)
-    t = re.sub(r"\b([A-Z][A-Z'\-]+)\b", lambda m: m.group(1) if m.group(1) in SMALL_CAPS | {"LORD"}
+    t = re.sub(r"\b([A-Z][A-Z][A-Z'\-]*)\b", lambda m: m.group(1) if m.group(1) in SMALL_CAPS | {"LORD"}
                else m.group(1).lower(), t)
     for a, b in CBX_RULES:
         t = re.sub(a, b, t)
