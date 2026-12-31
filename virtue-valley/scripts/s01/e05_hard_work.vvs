@@ -4,7 +4,7 @@ EPISODE: 5
 VIRTUE: Hard Work
 TITLE: Sunny's Shortcut Garden
 MANTRA: Little by little, day by day — hard work grows the sweetest fruit.
-LOGLINE: Two weeks before the Harvest Garden Contest, sleepy Sunny the banana tries every shortcut and turns his garden into mud soup, until a jug of cream, Jesus' story of two builders and little Pip's one faithful seed teach him that the sweetest things grow little by little, day by day.
+LOGLINE: Two weeks before the Harvest Garden Contest, sleepy Sunny the banana tries every shortcut and turns his garden into mud soup, until a jug of cream, Grandpa Barnaby's story of the pond he dug as a young calf and little Pip's one patient seed teach him that the sweetest things grow little by little, day by day.
 THUMB_TEXT: TOO MUCH WATER?
 THUMB_CHAR: sunny
 THUMB_EMOTION: surprised
@@ -18,6 +18,8 @@ THUMB_SETTING: garden
 # Garden layout: Sunny's plot about x 0.38, Pip's seed (pebble) about x 0.5, the shed on the far right.
 # Timeline: Day 1 announcement and flood; Day 2 wiggle break; Day 4 sprouts, the bakery and the story;
 #           Day 5 the repair and the new start; ten mornings of ten tiny minutes; Contest Day.
+# Grandpa Barnaby's story: as a young calf he tried to dig a pond in one giant day (a teacup of mud),
+# then dug ten scoops every morning, all summer. That hole is Lily Pond. It sets up Ezra's ten tiny minutes.
 
 # ---------------------------------------------------------------- HOOK: the flood
 === COLD_OPEN | setting=garden | time=day | music=tension
@@ -326,58 +328,48 @@ GRACIE (excited, look=maple): Ooh! Is that fresh butter?
 DASH (proud, look=sunny): I smelled it from the meadow. I only ran past the bakery twice.
 @emotion sunny sad
 SUNNY (sad, look=barnaby): Grandpa Barnaby, I can make butter. But my garden is ruined.
-BARNABY (loving, look=sunny): Then come and sit, all of you. Let me tell you a story from the Good Book.
-@sfx page
+BARNABY (loving, look=sunny): Then come and sit, all of you. Let me tell you a story from long ago.
 
-# ---------------------------------------------------------------- BIBLE STORY: the wise and foolish builders
-=== PARABLE | title="The Wise and Foolish Builders" | ref="Matthew 7:24-27" | mood=day
-@music parable
-@scene mountain
-@puppet jesus jesus 0.3 facing=right
-@puppet lis1 woman 0.62 facing=left
-@puppet lis2 boy 0.74 facing=left
-@pact lis1 sit
-@pact lis2 sit
-BARNABY (loving): One day, Jesus sat on a hillside and taught a big crowd about God.
-BARNABY (loving): At the end, He told them a story about two builders.
-@scene field
-@puppet wise man 0.08 facing=right
-@puppet rock1 rock 0.3 scale=1.7
-@pmove wise 0.18
-BARNABY (thinking): The first man was wise. He built his house on the rock, slow and solid.
-@pact wise help
-@sfx knock
-NARRATOR: Dig, dig, dig. It was slow, hard work.
-@pact wise stand
-@puppet house1 house 0.3 scale=0.85
-BARNABY (happy): Then he built his house right on the rock.
-@puppet fool man 0.92 facing=left
-@pmove fool 0.84
-@puppet house2 house 0.68
-BARNABY (thinking): The second man was foolish. He built his house on the sand. Quick and easy!
-NARRATOR: No digging. No strong base underneath. Just sand.
-GRACIE (worried, whisper): On sand? Sand is wiggly.
-@pfx storm_on
-@sfx wind
-BARNABY (slow): Then the rain came down. The floods came up. Strong gusts blew and beat on both houses.
-@pause 1
-BARNABY (loving): The house on the rock did not fall. It stood strong, because it was built on the rock.
-@pfx shake
-@pexit house2 right
-@sfx splash
-BARNABY (sad, slow): But the house on the sand... fell down. And what a big fall it was.
-@pause 1
-DASH (surprised, whisper): Whoa. Built fast... and gone fast.
-@pfx storm_off
-@scene mountain mood=sunset
-@puppet jesus jesus 0.3 facing=right
-@puppet lis1 woman 0.62 facing=left
-@puppet lis2 boy 0.74 facing=left
-@pact lis1 sit
-@pact lis2 sit
-BARNABY (loving): Jesus said that everyone who hears His words and does them is like the wise builder.
-BARNABY (thinking): And everyone who hears them but doesn't do them is like the foolish one.
-BARNABY (loving, look=camera): Hearing is easy. Doing takes work, day after day. But what you build that way stands strong.
+# ---------------------------------------------------------------- GRANDPA BARNABY'S STORY STONE: the pond he dug as a young calf
+=== STORY | setting=bakery | time=sunset | music=warm | chapter="Ten Scoops Before Breakfast"
+@cast barnaby 0.14 loving
+@cast dash 0.26 happy
+@cast sunny 0.42 sad
+@cast maple 0.6 happy
+@cast gracie 0.86 happy
+@prop honey_cakes 0.62 y=table
+@give story_stone barnaby
+BARNABY (thinking, look=camera): I turn my smooth Story Stone... and I remember.
+BARNABY (happy, look=camera): When I was a young calf, there was no pond in Virtue Valley.
+BARNABY (happy, look=sunny): And a water buffalo loves water more than honey cakes.
+SUNNY (surprised, look=barnaby): More than honey cakes? That's bananas!
+BARNABY (proud): So I decided to dig a pond. All of it, in one day.
+BARNABY (sneaky, look=camera): That was my shortcut. One giant day, then no more digging. Ever.
+DASH (excited, bounce): One day? Root-tastic! My kind of plan.
+@action barnaby shake
+@sfx rustle
+BARNABY (excited): I dug and dug. Mud flew on the bushes, on the birds, on my own nose!
+@pause 0.6
+BARNABY (embarrassed): By sunset, my hole was as big as a teacup. And my legs were wobbly noodles.
+SUNNY (surprised, look=barnaby): Noodle legs? I had noodle arms today!
+BARNABY (sad, slow): So I sat down in my teacup hole, and I said, "I quit."
+@pause 0.8
+GRACIE (worried, whisper): You quit?
+BARNABY (loving): My mother sat down in the mud beside me. She didn't scold. She asked a question.
+BARNABY (loving, look=sunny): "How many scoops can you dig each morning, before breakfast?"
+BARNABY (happy): I said, "Ten?" She said, "Then dig ten. Tomorrow, and the next day, and the next."
+DASH (thinking, look=barnaby): Only ten? That's so slow.
+BARNABY (happy, nod): Very slow. And some mornings were very boring.
+BARNABY (proud): But every morning, ten scoops. Then breakfast. All summer long.
+@pause 0.6
+SUNNY (thinking, look=barnaby): And then? Did you get your pond?
+BARNABY (happy, point): The autumn rains filled it right up. You all know it. Lily Pond.
+@sfx ding
+GRACIE (excited, jump): Leaping lettuce! You dug Lily Pond?
+MAPLE (joyful, look=barnaby): I learned to swim there, when I was a little calf!
+BARNABY (proud, look=camera): Ten scoops at a time. And it's still there.
+@emotion sunny thinking
+@pause 0.8
 
 # ---------------------------------------------------------------- RESOLUTION 1: the link, the Big Question answered
 === STORY | setting=bakery | time=sunset | music=warm | chapter="Roots First"
@@ -387,21 +379,21 @@ BARNABY (loving, look=camera): Hearing is easy. Doing takes work, day after day.
 @cast maple 0.6 happy
 @cast gracie 0.86 happy
 @prop honey_cakes 0.62 y=table
-SUNNY (surprised, look=barnaby): My garden was a sand house! Fast and easy... and it all washed away.
+SUNNY (surprised, look=barnaby): My garden was a one-day pond! Fast and easy... and all I got was mud.
 BARNABY (loving, nod): Now you know. Knowing is the start. Doing is the building.
 BARNABY (thinking, look=camera): Remember the question in your pocket? Is there a shortcut to sweet fruit?
-SUNNY (thinking): No shortcut. Build on the rock. A little bit, every day.
-BARNABY (loving, look=sunny): Roots first, then fruits. And Sunny? God loves you just as much on mud soup days.
+SUNNY (thinking): No shortcut. Not one giant splash. A little bit, every day.
+BARNABY (loving, look=sunny): Roots first, then fruits. And Sunny? We love you just as much on mud soup days.
 @emotion sunny determined
 SUNNY (determined): Tomorrow, I start again. The slow way. But first... I have to help Pip.
-GRACIE (excited, look=sunny): A rock-house banana!
-DASH (excited, bounce): I can build things super fast too!
+GRACIE (excited, look=sunny): A ten-scoop banana!
+DASH (excited, bounce): I can dig a pond in one day!
 @pause 0.8
-DASH (embarrassed, look=camera): On the rock. Slowly. Got it.
+DASH (embarrassed, look=camera): Ten scoops a day. Slowly. Got it.
 @sfx boing
 MAPLE (joyful, look=sunny): Take your butter, sweet pea. You earned every lump.
 
-# ---------------------------------------------------------------- RESOLUTION 2: the repair, grace, the plan, the boring middle
+# ---------------------------------------------------------------- RESOLUTION 2: the repair, forgiveness, the plan, the boring middle
 === STORY | setting=garden | time=dawn | music=pastoral | chapter="Ten Tiny Minutes"
 @caption The next morning, very early...
 @cast pip 0.62 happy facing=left
@@ -475,10 +467,10 @@ RUBY (surprised, look=sunny): You're cheering? Even though you didn't win?
 SUNNY (proud): Look at my garden. It's small. But every little plant is healthy.
 SUNNY (proud, look=camera): I grew them ten tiny minutes at a time.
 OLIVE (loving, look=sunny): I noticed. Ten suns on your chart. Ten mornings, one after another.
-OLIVE (proud): So I made one more ribbon. The Faithful Gardener ribbon... for Sunny!
+OLIVE (proud): So I made one more ribbon. The Steady Gardener ribbon... for Sunny!
 @fx sparkles sunny
 @sfx ding
-SUNNY (surprised, shot=close): For me? A faithful gardener?
+SUNNY (surprised, shot=close): For me? A steady gardener?
 RUBY (happy, look=sunny): Core-rect! You earned that one, Sunny.
 PIP (excited, point): Look up! Way up! My sunflower!
 GRACIE (excited, look=pip): Leaping lettuce! I'll climb the shed and see.
@@ -500,11 +492,6 @@ PIP (excited, bounce): Me too! Me too!
 # ---------------------------------------------------------------- CHANT
 === MANTRA
 NARRATOR: Sunny grew a garden, and a hard-working heart. Let's say it together!
-
-# ---------------------------------------------------------------- MEMORY VERSE
-=== VERSE | ref="Colossians 3:23"
-TEXT: And whatever you do, work heartily, as for the Lord, and not for men,
-BARNABY (loving): God's Word has a treasure for us. Heartily means with all your heart.
 
 # ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD (three seeds of hard work)
 === DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
@@ -542,7 +529,7 @@ ALL (joyful, cheer): Wow!
 PIP (excited, hop): Five! Five of twenty!
 LILY (happy, look=sunny): I noticed something... it's the color of the sky at sunrise.
 PIP (excited, look=sunny): Sunrise means morning. Watering time!
-BARNABY (loving, look=camera): That glow is a picture of what God grew in Sunny, little by little.
+BARNABY (loving, look=camera): That glow is a picture of what Sunny grew inside, little by little.
 BARNABY (happy, look=camera): Five fruits glow. Fifteen more to grow!
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
@@ -553,25 +540,18 @@ B: His garden turned into mud soup
 C: He grew a banana tree
 ANSWER: B
 WHY: Too much at once makes a mess. Good things grow little by little.
-Q: In Jesus' story, which house stood strong in the storm?
-A: The house built fast on the sand
-B: The house made of honey cakes
-C: The house built on the rock
+Q: How did young Grandpa Barnaby dig his pond?
+A: All at once, in one giant day
+B: The birds dug it for him
+C: Ten scoops every morning, all summer
 ANSWER: C
-WHY: The wise builder built on the rock. Hearing Jesus' words and doing them is like building on the rock.
+WHY: One giant day made only a teacup of mud. Ten scoops every morning made Lily Pond, and it's still there.
 Q: What did Pip do every single morning?
 A: Gave his seed a little water
 B: Dug up his seed to check it
 C: Took a long nap
 ANSWER: A
 WHY: Pip kept going, even when he couldn't see his seed. One seed, watered every morning, grew the tallest sunflower.
-
-# ---------------------------------------------------------------- PRAYER (in Sunny's own words)
-=== PRAYER
-SUNNY (loving): Dear God, thank you for loving me, even on mud soup days.
-SUNNY (loving): Please help me keep going when my work feels slow and boring.
-PIP (loving): And help all the little ones learning to work hard. Like me.
-ALL (loving): Amen!
 
 === MISSION
 TEXT: Every day this week, I will finish one job all the way to the end, the first time I'm asked.
@@ -581,7 +561,7 @@ NARRATOR: Stick with it, even if it's boring. Then finish it, all the way to the
 === GROWNUPS
 POINT: Praise effort and strategy, not talent: "You stuck with it, even when it was boring!"
 POINT: Break big goals into small daily steps. Children given near, bite-sized goals learned faster and grew more confident (Bandura & Schunk, 1981).
-POINT: Work is worship: "Whatever you do, work heartily, as for the Lord" (Colossians 3:23).
+POINT: Share your own "I almost quit" story. When children hear that grown-ups struggled too, hard work feels normal, not shameful.
 TALK: What job is hardest for you to finish?
 TALK: What could our family do for ten tiny minutes a day?
 HOST: Welcome to the Grown-Ups' Corner.

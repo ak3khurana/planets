@@ -4,7 +4,7 @@ EPISODE: 1
 VIRTUE: Honesty
 TITLE: The Cracked Honey Pot
 MANTRA: Tell the truth, set your heart free!
-LOGLINE: Gracie the goat wants to prove she is big enough to help Mama Maple get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Sunny takes the blame and a heavy gray stone follows her everywhere, until a Bible story about a man in a sycamore tree helps her climb down and tell the truth.
+LOGLINE: Gracie the goat wants to prove she is big enough to help Mama Maple get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Sunny takes the blame and a heavy gray stone follows her everywhere, until Grandpa Barnaby's story of a little calf hiding in a hayloft helps her climb down and tell the truth.
 THUMB_TEXT: WHO CRACKED IT?
 THUMB_CHAR: gracie
 THUMB_EMOTION: scared
@@ -80,7 +80,7 @@ BARNABY (happy, wave, look=camera): Good morning, little ones! I'm Grandpa Barna
 PIP (excited, bounce, look=camera): And I'm Pip! Peep!
 BARNABY (thinking, point): Long ago, a Golden Blossom glowed up there. Then it faded.
 BARNABY (loving, look=camera): But a tree is only as strong as its roots.
-BARNABY (loving): God grows good roots in us, like honesty and kindness.
+BARNABY (loving): Good roots grow in us, like honesty and kindness, when we listen, learn, and do what we learn.
 BARNABY (happy, look=camera): When twenty good roots grow strong in this valley, twenty Virtue Fruits will glow.
 BARNABY (joyful): And on Harvest Night, the Golden Blossom will bloom again!
 PIP (thinking, point): Let me count the fruits. Zero... of twenty!
@@ -412,78 +412,64 @@ BARNABY (loving): The next morning, I told the truth. And that heavy feeling? Go
 GRACIE (scared, tremble): But if I tell, Mama Maple won't trust me. She'll say I'm too little forever.
 BARNABY (loving, headshake): Hiding the truth breaks trust. Telling the truth mends it.
 BARNABY (loving, look=gracie): And a mistake is something you did. It's not who you are.
-@give bible barnaby
-BARNABY (happy): Come and sit. Let me tell you a story from the Good Book.
-BARNABY (happy, look=gracie): It's about a man who climbed a tree.
+@give story_stone barnaby
+BARNABY (happy): Come and sit. There's more to my squirrel story.
+BARNABY (happy, look=gracie): It's about a little calf who climbed up into a hayloft.
 GRACIE (surprised, look=barnaby): A climber? Like me?
-@sfx page
 
-# ---------------------------------------------------------------- BIBLE STORY: Zacchaeus (Luke 19:1-10)
-=== PARABLE | title="Zacchaeus Climbs Down" | ref="Luke 19:1-10" | mood=day
-@music parable
-@scene city
-@puppet tree olive 0.8 scale=1.5
-@puppet c1 man 0.36 facing=left
-@puppet c2 woman 0.44 facing=left
-@puppet c3 man 0.52 facing=left
-BARNABY (thinking): One day, Jesus was passing through a city called Jericho. Crowds came to see Him.
-@puppet zac man 0.08 facing=right scale=0.8
-@pmove zac 0.26
-BARNABY (thinking): There was a man there named Zacchaeus. He was a chief tax collector, and he was rich.
-NARRATOR: He collected money for the rulers. And he had cheated people, taking more than was fair.
-@pact zac jump
-BARNABY (thinking): Zacchaeus wanted to see who Jesus was. But he was short, and the crowd was in the way.
-PIP (surprised, whisper): He's little, like me!
-@pmove zac 0.8 speed=run
-BARNABY (happy): So he ran on ahead, and climbed up into a sycamore tree.
-@pact zac jump
-@puppet zac man 0.8 y=high scale=0.8 facing=left
-@pause 0.6
-@puppet jesus jesus 0.0 facing=right
-@pmove jesus 0.66
-BARNABY (loving): When Jesus came to that place, He looked up.
-@pact jesus lookup
-@pfx glow jesus
-BARNABY (loving, slow): He said, "Zacchaeus, hurry and come down, for today I must stay at your house."
-@pause 0.8
-GRACIE (surprised, whisper): Jesus knew his name.
-@puppet zac man 0.76 scale=0.8 facing=left
-@pact zac jump
-BARNABY (joyful): Zacchaeus hurried down, and welcomed Jesus with joy.
-@pact c1 point
-@pact c3 shake
-BARNABY (sad): But the people grumbled. They said Jesus had gone to stay with a sinner, a man who did wrong.
-@scene village mood=sunset
-@puppet house house 0.84
-@puppet jesus jesus 0.66 facing=left
-@puppet zac man 0.44 facing=left scale=0.8
-@puppet poor man 0.14 facing=right
-@pfx glow jesus
-BARNABY (loving): Then Zacchaeus stood up and told the truth.
-BARNABY (loving): He said he would give half of all he had to the poor.
-@pface zac left
-@pmove poor 0.3
-@pact zac give
-BARNABY (happy): And anyone he had cheated, he would pay back four times as much.
-@pact poor jump
-@pfx hearts
-BARNABY (loving, slow): Jesus said, "Today, salvation has come to this house." That means God's rescue came to his home.
-BARNABY (loving): Jesus called Himself the Son of Man.
-BARNABY (loving, slow): He said, "The Son of Man came to seek and to save that which was lost."
-
-# ---------------------------------------------------------------- the link, named by the friend
+# ---------------------------------------------------------------- Barnaby's memory: the calf in the hayloft (mistake, heavy feeling,
+#                                                                  grace first, brave words, repair); then the link, named by the friend
 === STORY | setting=cottage | time=sunset | music=warm
 @cast pip 0.28 happy facing=right
 @cast gracie 0.4 thinking facing=right
 @cast barnaby 0.62 loving facing=left
 @prop story_stone 0.5 y=table
 @fx stone gracie
-GRACIE (thinking, look=camera, shot=close): I'm like Zacchaeus up in that tree.
+@give story_stone barnaby
+BARNABY (happy, look=gracie): Not as fast as you, Gracie.
+@emotion pip surprised
+PIP (surprised, look=barnaby): Buffaloes can climb?
+BARNABY (happy, shrug): Very slowly. One hoof, one wobble, then another hoof.
+@sfx boing
+@music wonder
+@memory on
+BARNABY (thinking, look=camera): It was the night of my squirrel fib. I hid up there in the hay.
+BARNABY (sad): Nobody could ask me questions. But the heavy feeling climbed right up with me.
+@emotion gracie guilty
+@pause 0.6
+GRACIE (guilty, look=camera): Like my stone. It follows me everywhere.
+BARNABY (sad, look=gracie): My brother sat up all night with a broom, waiting for that squirrel.
+@emote pip question
+PIP (thinking, look=barnaby): Did he catch the squirrel?
+BARNABY (loving, headshake, look=pip): No, Pip. The squirrel was up in the hayloft. And the squirrel was me.
+@pause 0.6
+PIP (surprised, point): Oh! The squirrel was like the breeze. Not real at all.
+GRACIE (worried, look=barnaby): Were you scared to come down?
+BARNABY (sad, nod): So scared. I thought, if I tell, Mama will never trust me again.
+@pause 0.8
+BARNABY (loving): In the morning, the ladder creaked. Up came my mama, one slow step at a time.
+@sfx rustle
+BARNABY (loving): She didn't scold. She lay down in the hay beside me and said, "I missed you."
+BARNABY (loving, look=gracie): Then she put this smooth stone in my hoof.
+BARNABY (loving, slow): She said, "This is for brave words. Hold it tight, and let them out."
+@emotion gracie surprised
+GRACIE (surprised, look=barnaby): Your Story Stone!
+BARNABY (happy, nod): So I held it tight and told her everything. Even the buffalo teeth.
+BARNABY (loving): Mama said, "Thank you for telling me." Then I said sorry to my brother.
+BARNABY (happy, look=pip): Mama and I baked him a new honey cake. And I let him lick the spoon. Twice.
+@sfx boing
+@memory off
+@music warm
+PIP (thinking, look=barnaby): And the heavy feeling?
+BARNABY (joyful, look=pip): I left it up in the hayloft. I never went back for it.
+@pause 0.8
+@emotion gracie thinking
+GRACIE (thinking, look=camera, shot=close): I'm like that little calf, hiding up in the hayloft.
 @emotion gracie determined
 GRACIE (determined, look=barnaby): I have to climb down and make it right.
 PIP (thinking, look=gracie): Do we need a ladder?
 GRACIE (happy, look=pip): No ladder, Pip. Just true words.
-BARNABY (loving, look=gracie): Jesus called Zacchaeus by name, before he made anything right. God loves you first, too.
+BARNABY (loving, look=gracie): My mama loved me before I made anything right. Mama Maple loves you that way, too.
 @give story_stone barnaby
 @pause 0.5
 @give story_stone gracie
@@ -572,11 +558,6 @@ GRACIE (happy, nod): I'll ask first. Every time.
 === MANTRA
 NARRATOR: Gracie found the bravest words. Let's say them together!
 
-# ---------------------------------------------------------------- MEMORY VERSE
-=== VERSE | ref="Ephesians 4:25"
-TEXT: Therefore putting away falsehood, speak truth each one with his neighbor.
-BARNABY (loving): God's Word has a treasure for us today. Falsehood means anything that isn't true.
-
 # ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD (path)
 === DIAGRAM | kind=path | title="Miss Olive's Chalkboard"
 STEP: left | Hide the truth | cloud
@@ -618,7 +599,7 @@ BARNABY (proud, point): And then making it right, just like Gracie. Now, everyon
 NARRATOR: The very first Virtue Fruit is glowing! Honey gold, like a mended pot.
 ALL (joyful, cheer): It's glowing!
 PIP (excited, point): One... of twenty! I counted it!
-BARNABY (loving, look=camera): That glow is a picture of what God grew in Gracie's heart. Roots first, then fruits.
+BARNABY (loving, look=camera): That glow is a picture of what grew in Gracie's heart. Roots first, then fruits.
 @action gracie bounce
 LILY (happy, point): I noticed something. Gracie is bouncing again!
 EZRA (happy, look=gracie): Measure twice, cut once... and tell the truth the first time!
@@ -631,26 +612,18 @@ B: A heavy gray stone
 C: A friendly butterfly
 ANSWER: B
 WHY: Hiding the truth feels heavy, and it gets heavier the longer we carry it.
-Q: In the Bible story, what did Zacchaeus do after Jesus came to his house?
-A: He climbed back up the tree
-B: He told the truth and paid people back four times as much
-C: He ran away and hid
+Q: In Grandpa Barnaby's story, how did the little calf make things right?
+A: He stayed up in the hayloft
+B: He told the truth, said sorry, and baked a new honey cake
+C: He blamed the squirrel again
 ANSWER: B
-WHY: Jesus loved him first. Then Zacchaeus made things right, and more than right.
+WHY: His mama loved him first. Then he told the truth and made things right.
 Q: How did Gracie and Mama Maple fix the cracked pot?
 A: They hid it behind the flour
 B: They threw it away
 C: They filled the cracks with golden honey-wax
 ANSWER: C
 WHY: The truth let them mend it together. Mended things can be the most beautiful.
-
-# ---------------------------------------------------------------- PRAYER
-=== PRAYER
-GRACIE (loving): Dear God, thank you for loving me, even when I make mistakes.
-GRACIE (loving): Please help me tell the truth, even when I feel scared.
-SUNNY (loving): And thank you for friends who say sorry.
-PIP (loving): And thank you for Mama Maple's golden pot.
-ALL (loving): Amen!
 
 === MISSION
 TEXT: When I make a mistake, I will tell a grown-up the truth the very same day.

@@ -4,7 +4,7 @@ EPISODE: 2
 VIRTUE: Integrity
 TITLE: Shiny on the Outside
 MANTRA: Same inside, same outside — true all the way to the core!
-LOGLINE: Ruby the apple keeps her promise to partner with slow, careful Lily in Miss Olive's Riddle Race, but when Grandpa Barnaby dozes off and the answer scroll rolls to her feet, one secret peek leaves her shiny on the outside and hollow on the inside, until the story of young David helps her own up, even though nobody saw.
+LOGLINE: Ruby the apple keeps her promise to partner with slow, careful Lily in Miss Olive's Riddle Race, but when Grandpa Barnaby dozes off and the answer scroll rolls to her feet, one secret peek leaves her shiny on the outside and hollow on the inside, until Grandpa Barnaby's Story Stone, and the rainy night he went back to shut a gate nobody would have checked, helps her own up, even though nobody saw.
 THUMB_TEXT: WOULD YOU PEEK?
 THUMB_CHAR: ruby
 THUMB_EMOTION: sneaky
@@ -15,6 +15,7 @@ THUMB_SETTING: fair
 #             (2) Grandpa Barnaby's riddle: what can you break without touching it? (recap -> Ch2 -> Ch3 -> SEED)
 #             (3) Lily's quiet question: why is a promise the answer? (Ch4 -> SEED)
 #             (4) who rings the Big Bell at sunset? (Ch3 -> resolution)
+#             (5) Grandpa Barnaby's Story Stone: the gate he went back to shut (Ch5 -> Ch6 -> resolution, chalkboard)
 # Visible feeling: a hollow "knock, knock" on Ruby's chest that becomes a clear chime once she has
 # made it right; the untouched bell cake; the shiny-but-hollow wax apple.
 # Pip's thread: he copies Ruby ("Cross my beak!", the Ruby pose, "just like Ruby"), so Ruby asks him
@@ -361,7 +362,7 @@ NARRATOR: Ruby has the win, the cake and the cheers. So why is she feeling so em
 @countdown
 NARRATOR: On the outside, she's a winner. But her inside knows she peeked.
 
-# ---------------------------------------------------------------- CH 5: the mentor and the two apples (leads into the parable)
+# ---------------------------------------------------------------- CH 5: the mentor and the two apples (leads into the Story Stone)
 === STORY | setting=orchard | time=day | music=warm | chapter="Two Apples"
 @caption A little later, in the orchard...
 @cast barnaby 0.64 happy facing=left
@@ -394,66 +395,77 @@ RUBY (guilty, tear, shot=close): I'm the shiny apple. The scroll rolled to my fe
 @move barnaby 0.6
 BARNABY (loving, look=ruby): Thank you for telling me. That took courage.
 BARNABY (loving, look=ruby): You're not a wax apple, Ruby. Peeking is something you did. It's not who you are.
-BARNABY (loving, nod): God loves you, inside and out. And He will help you choose again.
+BARNABY (loving, nod): I love you, inside and out. And you can always choose again.
 @emotion ruby worried
 RUBY (worried, look=barnaby): But nobody saw me. If I tell, we lose the bell. And Lily will be so sad.
 RUBY (sad): And Pip wants to be just like me.
 @pause 0.6
 BARNABY (thinking, look=ruby): Anyone can shine up an outside. So who sees the inside?
 @pause 0.8
-BARNABY (happy, look=ruby): Come, little apple. It's time for my puppet show at the Fair.
-BARNABY (loving, look=camera): Let me tell you a story from the Good Book. About a king nobody expected.
-@sfx page
+BARNABY (happy, look=ruby): Come, little apple. Walk up the hill with me. I have a true story for you.
+@exit ruby to=right
+@exit barnaby to=right
 
-# ---------------------------------------------------------------- PARABLE: Samuel anoints David (1 Samuel 16:1-13)
-=== PARABLE | title="God Looks at the Heart" | ref="1 Samuel 16:1-13" | mood=day
-@music parable
-@scene village mood=day
-@puppet samuel elder 0.12 facing=right
-BARNABY (thinking): Long ago, God sent His prophet Samuel to a town called Bethlehem.
-@pmove samuel 0.3
-BARNABY: God told him to bring a horn filled with oil.
-BARNABY: One of Jesse's sons would be the next king.
-@puppet jesse man 0.9 facing=left y=back
-@puppet eliab man 0.78 facing=left scale=1.25
-@pmove eliab 0.52
-BARNABY (happy): First came Eliab, the oldest son. He was tall and fine-looking.
-@pact samuel point
-NARRATOR: Samuel thought, surely this must be the one God has chosen.
+# ---------------------------------------------------------------- CH 6: Grandpa Barnaby's Story Stone (a true memory from the valley)
+# Mirrors the episode: young Barnaby, alone on a rainy night, skips a promised job because "nobody will
+# ever know", feels the same hollow knock as Ruby, and goes back anyway. He asks; Ruby chooses for herself.
+=== STORY | setting=hilltop | time=day | music=warm | chapter="The Story Stone"
+@caption Up on the hilltop...
+@cast ezra 0.62 thinking facing=left
+@cast pip 0.74 tired facing=left
+@give notebook ezra
+EZRA (thinking, look=pip): This hill is fifty-two chick hops tall. Now we measure twice.
+PIP (tired, sweat, look=ezra): Peep... my legs are all hopped out.
+@enter barnaby 0.44 from=left happy
+@enter ruby 0.28 from=left sad
+@face barnaby right
+BARNABY (happy, look=ezra): Room up here for a slow old buffalo and a little apple?
+@give story_stone barnaby
+@pause 0.4
+BARNABY (loving, look=ruby): This is my Story Stone. I found it long ago, when I was a young calf.
+PIP (surprised, look=barnaby): You were little? Like me?
+BARNABY (happy, look=pip): Little-ish. With very big ears.
+@memory on
+@music night
+@fx rain_on
+@prop lantern 0.53
+BARNABY (thinking, slow): Every evening, I promised to shut the meadow gate, so the little lambs stayed safe.
+BARNABY (sad): One rainy night, I was cold and tired. And nobody was there to check.
+BARNABY (sneaky, whisper): So I thought, just this once, I'll skip it. Nobody will ever know.
+@emotion ruby guilty
+@sfx gulp
+RUBY (guilty, whisper, look=camera): Nobody will ever know...
+@pause 0.5
+BARNABY (sad): So I trotted home to bed. But I couldn't sleep.
+@action barnaby tap
+@pause 0.45
+@sfx knock
 @pause 0.6
-BARNABY (loving, slow): But God told Samuel not to look at his face, or at how tall he was.
-BARNABY (loving, slow): God said, "Man looks at the outward appearance, but the Lord looks at the heart."
-@pexit eliab right
-@puppet son2 man 0.82 facing=left
-@pmove son2 0.52
-BARNABY: Then came the next son. Not this one.
-@pexit son2 right
-@puppet son3 man 0.82 facing=left
-@pmove son3 0.52
-BARNABY: And the next. Not this one, either.
-@pexit son3 right
-NARRATOR: Seven sons passed by Samuel. God had not chosen any of them.
-BARNABY (thinking): So Samuel asked, "Are all your children here?"
-BARNABY: Jesse said there was still the youngest. He was out keeping the sheep.
-PIP (surprised, whisper): The littlest one? Like me?
-@scene pasture mood=day
-@puppet david boy 0.4 facing=right
-@puppet sheep1 sheep 0.62 facing=left
-@puppet lamb1 lamb 0.74 facing=left
-BARNABY (happy): Samuel told Jesse to send for him. Nobody would sit down until he came.
-@pmove david 0.95
-@pexit david right
-@scene village mood=sunset
-@puppet samuel elder 0.62 facing=left
-@puppet david boy 0.2 facing=right
-@pmove david 0.42
-BARNABY (loving): So young David came in from the fields. And God said, "Arise! Anoint him, for this is he."
-@pact david kneel
-@pact samuel raise
-BARNABY (loving): Anoint means to pour oil on his head. It was God's sign that David was the one.
-@pfx glow david
-BARNABY (loving, slow): And from that day on, the Spirit of the Lord came mightily on David.
-@pause 0.8
+BARNABY (sad, slow): I felt hollow inside.
+PIP (thinking, look=barnaby): Did you have a tummy ache?
+BARNABY (loving, look=pip): Not a tummy ache, Pip. An inside ache.
+BARNABY (determined): So I got up, took my lantern, and splashed all the way back through the mud.
+EZRA (surprised, look=barnaby): All the way back? In the rain?
+BARNABY (proud, look=ezra): I shut that gate, tight and safe. And there in the mud, I found this smooth stone.
+@fx rain_off
+@unprop lantern
+@memory off
+@music warm
+@pause 0.6
+BARNABY (loving, look=ruby): Nobody saw me go back. Nobody ever said thank you.
+PIP (thinking, look=barnaby): Then why did you go back, Grandpa?
+BARNABY (loving, look=pip): Because I wanted to be the same buffalo in the dark as in the daylight.
+EZRA (thinking, nod): The same in the dark as in the daylight. I'm writing that down.
+@pause 1
+@emotion ruby thinking
+RUBY (thinking, look=camera, shot=close): Grandpa went back... even though nobody saw him.
+BARNABY (loving, look=ruby): And you, little apple? What will you do?
+@pause 1.2
+@emotion ruby determined
+RUBY (determined, look=barnaby): I left a gate open today, too. I'm going back to shut it.
+PIP (excited, bounce, look=ruby): Me too! Me too! Which gate?
+RUBY (loving, look=pip): Not a real gate, Pip. An inside one. You'll see.
+@exit ruby to=right
 
 # ---------------------------------------------------------------- RESOLUTION: the brave choice, the repair, grace, joy
 === STORY | setting=fair | time=sunset | music=tension | chapter="I Saw Me"
@@ -468,7 +480,7 @@ BARNABY (loving, slow): And from that day on, the Spirit of the Lord came mighti
 @cast ezra 0.87 happy facing=left
 @prop bell 0.415 y=table
 @prop scroll 0.585 y=table
-RUBY (thinking, look=camera, shot=close): Everyone saw my shiny outside. But God saw my inside.
+RUBY (thinking, look=camera, shot=close): Everyone saw my shiny outside. But I know my inside. Time to shut my gate.
 @pause 0.6
 OLIVE (happy, look=camera): The sun is setting! Ruby and Lily, come and ring the Big Bell!
 NARRATOR: Ruby took a Brave Breath, just like Gracie did. Breathe in with her...
@@ -537,12 +549,6 @@ PIP (joyful, hop): Me too! Me too!
 === MANTRA
 NARRATOR: Ruby is crisp and whole again. Let's say it together!
 
-# ---------------------------------------------------------------- MEMORY VERSE (WEB, excerpt)
-=== VERSE | ref="1 Samuel 16:7"
-TEXT: For man looks at the outward appearance, but the LORD looks at the heart.
-BARNABY (loving): God's Word has a treasure for us today. It's what God told Samuel.
-BARNABY (happy): People see our outside. God sees our heart.
-
 # ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: integrity is / is not
 === DIAGRAM | kind=chart | title="Miss Olive's Chalkboard" | yes="Integrity is…" | no="Integrity is not…"
 STEP: is1 | The same when no one is watching | star
@@ -563,7 +569,7 @@ DASH (embarrassed): It's not winning at any cost. Not even after forty laps.
 @reveal is3
 OLIVE (loving): Integrity owns up when we get it wrong, even when nobody saw.
 @reveal not3
-RUBY (happy): And it never says, "Nobody will know." I will know. And God sees my heart.
+RUBY (happy): And it never says, "Nobody will know." I will know, in the dark and in the daylight.
 
 # ---------------------------------------------------------------- SEED at the Virtue Tree: the riddle pays off, the second fruit glows
 === SEED | time=sunset | music=wonder
@@ -586,7 +592,7 @@ NARRATOR: The second Virtue Fruit is glowing! Cornflower blue, like a clear even
 PIP (excited, hop, point): One... two! Two of twenty!
 SUNNY (happy, look=ruby): Blueberry blue, like your bell cake. I saved you a slice, Ruby!
 RUBY (joyful, look=sunny): Thank you, Sunny. Now I'm hungry!
-BARNABY (loving, look=camera): That glow is a picture of what God grew in Ruby's heart. Roots first, then fruits.
+BARNABY (loving, look=camera): That glow is a picture of what grew inside Ruby today. Roots first, then fruits.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
@@ -596,25 +602,18 @@ B: To give her the Big Bell
 C: To run forty laps
 ANSWER: A
 WHY: Ruby kept her word, even when Dash's fast team looked shinier.
-Q: When Samuel met Jesse's sons, what did God look at?
-A: How tall they were
-B: Their faces
-C: Their hearts
+Q: Why did young Grandpa Barnaby go back out in the rain?
+A: To find a smooth stone
+B: Somebody was watching him
+C: To keep his promise and shut the gate
 ANSWER: C
-WHY: God looks at the heart. He chose young David, the shepherd boy.
+WHY: Nobody was watching. He wanted to be the same in the dark as in the daylight.
 Q: Dash said, "Nobody even saw you!" What did Ruby say?
 A: "I saw me"
 B: "I won"
 C: "Nobody will ever know"
 ANSWER: A
-WHY: Integrity means doing right when nobody is watching. You always see you, and God sees your heart.
-
-# ---------------------------------------------------------------- PRAYER (Ruby's own words)
-=== PRAYER
-RUBY (loving): Dear God, thank you for loving me, inside and out.
-RUBY (loving): I'm sorry I peeked. Thank you for helping me tell the truth.
-RUBY (loving): Please help me be the same inside and outside. And help Pip grow up brave and true.
-ALL (loving): Amen!
+WHY: Integrity means doing right when nobody is watching. You always see you.
 
 === MISSION
 TEXT: When no one is watching, I will do what I would do if everyone were watching.
@@ -624,7 +623,7 @@ NARRATOR: Then knock on your chest, like Ruby, and whisper, "I saw me." Feel how
 === GROWNUPS
 POINT: Integrity is being the same in private as in public. Children learn it by watching us.
 POINT: Invite an identity: "You're a promise-keeper." Children helped more when invited to be "helpers" (Bryan, Master & Walton, 2014).
-POINT: "The LORD looks at the heart" (1 Samuel 16:7). Praise honesty more than winning.
+POINT: Praise honesty more than winning. Share your own "when I was little" stories of choosing right when no one saw.
 TALK: What would you do if nobody was watching?
 TALK: When is it hard to keep a promise?
 HOST: Welcome to the Grown-Ups' Corner.

@@ -4,7 +4,7 @@ EPISODE: 3
 VIRTUE: Compassion
 TITLE: Sunny's Brown Spots
 MANTRA: I see you, I feel with you, I'm here for you.
-LOGLINE: When Sunny the banana wakes up covered in brown spots, one quick joke from Dash sends him hiding in the river reeds, and Dash learns from quiet Lily, little Pip and a story Jesus told that compassion doesn't rush past: it stops, comes near and feels with.
+LOGLINE: When Sunny the banana wakes up covered in brown spots, one quick joke from Dash sends him hiding in the river reeds, and Dash learns from quiet Lily, little Pip and a story from Grandpa Barnaby's own calf days that compassion doesn't rush past: it stops, comes near and feels with.
 THUMB_TEXT: WHY THE SPOTS?
 THUMB_CHAR: sunny
 THUMB_EMOTION: worried
@@ -12,7 +12,7 @@ THUMB_PROP: none
 THUMB_SETTING: river
 
 # Open loops: (1) who said the two little words? (cold open -> Ch2/Ch3)
-#             (2) will anyone stop for Sunny? (cold open -> Ch3 -> parable -> resolution)
+#             (2) will anyone stop for Sunny? (cold open -> Ch3 -> Barnaby's story -> resolution)
 #             (3) what do brown spots really mean? (cold open -> Ch5 -> quiz)
 #             (4) the Big Question in Pip's "pocket" (recap -> SEED)
 # Visible feeling: Sunny's scarf; the music dropping out after the joke; Pip's happy echo;
@@ -335,7 +335,7 @@ NARRATOR: Ten things, or nothing at all. Who helped Sunny more? Think...
 @countdown
 NARRATOR: Lily didn't bring things. She brought herself, and she stayed.
 
-# ---------------------------------------------------------------- CH6: the mentor, the spectacles, the Good Book
+# ---------------------------------------------------------------- CH6: the mentor, the spectacles, the Story Stone
 === STORY | setting=virtue_tree | time=sunset | music=warm | chapter="The Slowest Walk"
 @cast barnaby 0.64 thinking facing=left
 @fx specs_up barnaby
@@ -356,72 +356,56 @@ DASH (guilty, look=barnaby): I tried to fix it fast, with ten things. It didn't 
 @pause 0.8
 BARNABY (loving, nod, look=dash): Thank you for telling me, Dash. You have a good heart. Sometimes it needs your feet to slow down.
 DASH (sad, look=barnaby): But I don't know how to fix it slowly.
-@give bible barnaby
-BARNABY (loving, look=dash): Come and sit by me. Let me tell you a story from the Good Book.
-@sfx page
+@give story_stone barnaby
+BARNABY (loving, look=dash): Come and sit by me. Let me tell you a story from when I was a young calf.
 
-# ---------------------------------------------------------------- PARABLE: The Good Samaritan (Luke 10:30-37)
-=== PARABLE | title="The Good Samaritan" | ref="Luke 10:30-37" | mood=day
-@music parable
-@scene road
-@puppet trav man 0.15 facing=right
-BARNABY (thinking): One day, someone asked Jesus, "Who is my neighbor?" So Jesus told a story.
-@pmove trav 0.45
-BARNABY (thinking): A man was walking down a lonely road, from Jerusalem to Jericho.
-@puppet rob1 man 0.9 facing=left
-@puppet rob2 man 0.97 facing=left
-@pmove rob1 0.58 speed=run
-@pmove rob2 0.68 speed=run
-@sfx whoosh
-BARNABY (worried): Suddenly, robbers came. They hurt him and took his things, and they ran away.
-@pexit rob1 right
-@pexit rob2 right
-@pact trav lie
+# ---------------------------------------------------------------- CH7: Barnaby's Story Stone (the calf who ran past, then went back)
+=== STORY | setting=virtue_tree | time=sunset | music=warm | chapter="The Calf Who Went Back"
+@cast barnaby 0.64 loving facing=left
+@cast dash 0.46 sad facing=right
+@give story_stone barnaby
+@sfx birds
+NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+BARNABY (thinking, look=dash): When I was a young calf, I was always in a hurry. Just like you.
+DASH (surprised, look=barnaby): You? But you're the slowest walker in the valley!
+BARNABY (happy, nod, look=dash): Now I am. Back then, stopping was the hard part.
+BARNABY (thinking): One Harvest Fair day, I was racing to the Big Mud Slide.
+@music sad
+BARNABY (sad, look=dash): On the way, I passed a little tortoise. Her berries had spilled everywhere.
+BARNABY (guilty, look=dash): She was sniffling. I saw her. I heard her. And I kept on running.
+@emotion dash guilty
+@pause 0.6
+DASH (guilty, whisper, look=barnaby): That's what I did.
+BARNABY (loving, nod, look=dash): I know. That's why I'm telling you.
+@pause 0.6
+BARNABY (thinking): My feet kept running. But my heart kept looking back.
+@music warm
+BARNABY (happy, look=camera): So I tried to stop. And I slid all the way down the Big Mud Slide. Backwards!
+@sfx slide
+DASH (surprised, look=barnaby): You got the first slide!
+BARNABY (embarrassed, look=dash): I climbed out, all muddy, and went back. I scooped up her berries in a big rush.
+BARNABY (embarrassed): I said, "All better!" and turned to go. But she was still sniffling.
+@pause 0.6
+BARNABY (loving, look=dash): So I sat down beside her, and asked, "Are you hurt?"
+BARNABY (sad): She held up one little foot. It had a thorn in it.
+DASH (surprised, look=barnaby): You didn't know about the thorn?
+BARNABY (loving, headshake, look=dash): I didn't know, Dash. Because I never asked.
+@emotion dash thinking
 @pause 0.8
-BARNABY (sad): The man lay by the road. He could not get up.
-@puppet priest priest 0.05 facing=right
-@pmove priest 0.38 speed=slow
-BARNABY (thinking): Soon, a priest came by. He saw the hurt man...
-@pmove priest 0.95
-BARNABY (sad): ...and he passed by on the other side.
-@pexit priest right
-@puppet lev man 0.05 facing=right
-@pmove lev 0.38
-BARNABY (thinking): Then came a Levite, a helper at the temple. He looked... and he passed by too.
-@pmove lev 0.95
-@pexit lev right
-PIP (worried, whisper): Why didn't they stop?
-@pause 0.8
-@puppet sam man 0.05 facing=right
-@puppet donk donkey 0.0 facing=right
-@pmove sam 0.32
-@pmove donk 0.2
-BARNABY (thinking): Then a Samaritan came. His people and the hurt man's people were not friends at all.
-@pact sam kneel
-@pfx glow sam
-BARNABY (loving): But when he saw the man, his heart was moved with compassion. He came near.
-@pact sam help
-@pact trav sit
-BARNABY (loving): He poured oil and wine on his hurts, and bandaged them. He set him on his own donkey...
-@scene village mood=sunset
-@puppet donk donkey 0.2 facing=right
-@puppet trav man 0.28 facing=right
-@pact trav sit
-@puppet sam man 0.4 facing=right
-@puppet keeper man 0.84 facing=left
-@pmove sam 0.66
-BARNABY (loving): ...brought him to an inn, and took care of him.
-@pact sam give
-BARNABY (happy): The next day, he gave the innkeeper two silver coins.
-BARNABY (loving): He said, "Take care of him. Whatever you spend beyond that, I will repay you when I return."
-@pfx hearts
-BARNABY (thinking, look=camera): Then Jesus asked which of the three had been a neighbor to the hurt man.
-@pause 1.2
-NARRATOR: Which one? Say it out loud!
-@pause 1.5
-BARNABY (loving): The answer was, "He who showed mercy on him." And Jesus said, "Go and do likewise."
-NARRATOR: That means, go and do the same.
-@pfx glow sam
+BARNABY (loving): I took the thorn out, very gently, and carried her to the Fair.
+BARNABY (thinking, look=dash): So, Dash. How do you fix something slowly?
+@pause 1
+DASH (thinking, look=barnaby): You go back. You sit down. And you ask what hurts, instead of guessing.
+BARNABY (proud, nod, look=dash): You found that out all by yourself.
+@emotion dash determined
+DASH (determined, look=barnaby): I'm going back to Sunny. Right now!
+@run dash 0.8
+BARNABY (happy, look=dash): Dash?
+@face dash left
+DASH (embarrassed, look=barnaby): Oops. Walking. I'm walking.
+@exit dash to=right
+@pause 0.6
+BARNABY (happy, look=camera): Some things are worth doing slowly.
 
 # ---------------------------------------------------------------- RESOLUTION: the one who stops
 === STORY | setting=river | time=sunset | bridge=whole | music=warm | chapter="Sweetest in the Valley"
@@ -431,7 +415,7 @@ NARRATOR: That means, go and do the same.
 @fx spots sunny
 @enter dash 0.86 from=right determined
 NARRATOR: This time, Dash didn't run. He walked... and he stopped.
-DASH (determined, look=camera, shot=close): In Jesus' story, the priest walked past. I was the one who ran past.
+DASH (determined, look=camera, shot=close): I was the one who ran past. So was Grandpa Barnaby, once. Then he went back.
 DASH (determined, look=camera): Now I want to be the one who stops.
 DASH (shy, look=sunny): Sunny? Can I sit with you?
 SUNNY (shy, nod, look=dash): Okay.
@@ -483,11 +467,6 @@ NARRATOR: And Sunny's sunshine came back, spots and all.
 === MANTRA
 NARRATOR: Put your hand on your heart. Let's say it together, slow and kind.
 
-# ---------------------------------------------------------------- MEMORY VERSE
-=== VERSE | ref="Romans 12:15"
-TEXT: Rejoice with those who rejoice. Weep with those who weep.
-BARNABY (loving): God's Word shows us how to feel with each other. To weep means to cry.
-
 # ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: three seeds of compassion
 === DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
 STEP: s1 | See: notice who is hurting | tear
@@ -516,13 +495,13 @@ OLIVE (proud): Yes, Pip. Even the littlest helper can plant all three seeds.
 BARNABY (happy, look=camera): Remember the question in your pocket?
 PIP (excited, look=camera): I kept it under my wing!
 BARNABY (loving, look=camera): Is compassion just feeling sorry for someone? No. Compassion stops. It comes near, and it feels with you.
-BARNABY (loving, look=camera): Jesus came near to us first. That's where our compassion starts.
+BARNABY (loving, look=camera): When we feel with someone, we help carry their sadness, so they don't carry it alone.
 BARNABY (proud, point): Now, everyone, look up.
 @fx seed_glow
 @sfx chime
 NARRATOR: The third Virtue Fruit is glowing! Rose, like a tender heart.
 PIP (excited, bounce): One, two, three! Three of twenty!
-BARNABY (loving, look=dash): That glow is a picture of what God is growing in your heart, Dash.
+BARNABY (loving, look=dash): That glow is a picture of the compassion growing in your heart, Dash.
 DASH (happy, look=lily): Lily showed me how.
 LILY (shy, look=dash): I just sat down. That's all.
 DASH (loving, look=lily): That's everything.
@@ -536,25 +515,18 @@ B: He is getting sweeter
 C: He needs a bath
 ANSWER: B
 WHY: As a banana gets ripe, its starch slowly turns into sugar.
-Q: In Jesus' story, who stopped to help the hurt man?
-A: The priest
-B: The temple helper
-C: The Samaritan
-ANSWER: C
-WHY: His heart was moved with compassion. He came near and took care of him.
+Q: In Grandpa Barnaby's story, what did he do when he climbed out of the mud?
+A: He went back to help the little tortoise
+B: He slid down the Mud Slide again
+C: He ran home for a nap
+ANSWER: A
+WHY: His heart kept looking back. So he went back, sat down, and asked what was wrong.
 Q: What did Dash do that really helped Sunny?
 A: He brought ten more things
 B: He ran to the picnic
 C: He sat beside him and asked how he felt
 ANSWER: C
 WHY: Compassion slows down, comes near, and feels with.
-
-# ---------------------------------------------------------------- PRAYER (Dash's own words)
-=== PRAYER
-DASH (loving): Dear God, thank you for loving us, spots and all.
-DASH (loving): Please help me slow down and see when someone is sad.
-DASH (loving): Help me be the one who stops.
-ALL (loving): Amen!
 
 === MISSION
 TEXT: When I see someone sad, I will sit next to them and ask, "Do you want to talk?"
@@ -564,7 +536,7 @@ NARRATOR: When you see someone sad, don't run past. Sit down next to them, and a
 === GROWNUPS
 POINT: Empathy grows when children have words for feelings. Name them together: "Sunny looks embarrassed."
 POINT: Narrate other people's feelings out loud, at home, at the store, on the playground.
-POINT: Be with before fixing. "Weep with those who weep" (Romans 12:15), then help.
+POINT: Be with before fixing. Name the feeling and stay a while, then help.
 TALK: When did someone feel with you?
 TALK: What could we do when someone is being laughed at?
 HOST: Welcome to the Grown-Ups' Corner. Children learn empathy when the feelings around them are given names.

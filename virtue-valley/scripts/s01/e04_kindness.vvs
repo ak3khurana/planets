@@ -4,7 +4,7 @@ EPISODE: 4
 VIRTUE: Kindness
 TITLE: The Secret Kindness Keeper
 MANTRA: One kind deed makes ripples that travel far.
-LOGLINE: When secret kindnesses start appearing all over Virtue Valley, Detective Gracie and her Deputy Pip follow a trail of tiny white threads, while Dash chases a Kindness Badge that doesn't exist, until a shy friend and the story of Ruth and Boaz show them why the quietest kindness travels the farthest.
+LOGLINE: When secret kindnesses start appearing all over Virtue Valley, Detective Gracie and her Deputy Pip follow a trail of tiny white threads, while Dash chases a Kindness Badge that doesn't exist, until a shy friend and Grandpa Barnaby's story of one long, cold winter show them why the quietest kindness travels the farthest.
 THUMB_TEXT: WHO DID THIS?
 THUMB_CHAR: gracie
 THUMB_EMOTION: surprised
@@ -372,7 +372,7 @@ DASH (sad, sigh): Thirty kindnesses. Thirty! And still no badge.
 @drop checklist
 @pause 0.8
 @enter barnaby 0.15 from=left happy
-@give bible barnaby
+@give story_stone barnaby
 BARNABY (happy, look=gracie): My, my. Why such sad faces, in such a happy garden?
 DASH (sad, look=barnaby): Grandpa Barnaby, when do I get my Kindness Badge?
 BARNABY (loving, look=dash): Dash... there is no Kindness Badge.
@@ -380,84 +380,82 @@ BARNABY (loving, look=dash): Dash... there is no Kindness Badge.
 DASH (surprised, exclaim, shot=close): No badge? Then why would the Keeper do it? What do they get?
 @pause 0.8
 @music warm
-BARNABY (loving, look=dash): Come and sit, all of you. Let me tell you a story from the Good Book.
-@sfx page
+BARNABY (loving, look=dash): Come down to the pond, all of you. Let me tell you a story from when I was a young calf.
 
-# ---------------------------------------------------------------- PARABLE: Ruth and Boaz (Ruth 2)
-=== PARABLE | title="Ruth and the Extra Stalks" | ref="Ruth 2:1-20" | mood=dawn
-@music parable
-@scene village mood=dawn
-@puppet house1 house 0.8
-@puppet naomi woman 0.64 facing=left
-@puppet ruth woman 0.42 facing=right
-BARNABY (thinking): Long ago, in the town of Bethlehem, there was a young woman named Ruth.
-BARNABY (loving): Ruth cared for Naomi, her husband's mother. They were poor and hungry.
-@pact naomi sit
-BARNABY (thinking): At harvest time, Ruth asked Naomi if she could go to the fields and gather grain.
-@pexit ruth right
-@scene field mood=day
-@puppet wheat1 wheat 0.28
-@puppet wheat2 wheat 0.72
-@puppet reaper man 0.58 facing=left
-@puppet ruth woman 0.1 facing=right
-@pact reaper help
-@pmove ruth 0.34
-@pact ruth help
-BARNABY (thinking): The workers cut the barley, a kind of grain. Ruth followed behind, picking up the stalks they dropped.
-NARRATOR: That's called gleaning.
-@puppet boaz elder 0.95 facing=left
-@pmove boaz 0.74
-BARNABY (happy): The field belonged to a man named Boaz. He noticed Ruth, and asked who she was.
-NARRATOR: His helper said she came with Naomi, and had worked hard since morning.
-@pmove boaz 0.52
-@pact ruth stand
-BARNABY (loving): Boaz told Ruth to stay in his field, and drink from his water jars.
-@pact ruth kneel
-BARNABY (thinking): Ruth bowed low. She asked why he was so kind to her, a stranger from far away.
-BARNABY (loving): Boaz said he had heard about all she had done for Naomi.
-@pact ruth help
-@pface boaz right
-@pact boaz point
-BARNABY (whisper): Later, Boaz quietly told his workers, "Pull out some for her from the bundles, and leave it."
-@pact reaper give
-DASH (surprised, whisper): On purpose?
-BARNABY (happy): On purpose. And he told them not to scold her.
-@sfx rustle
-NARRATOR: Ruth gathered until evening. What a big load of barley!
-@scene village mood=sunset
-@puppet house1 house 0.8
-@puppet naomi woman 0.64 facing=left
-@puppet ruth woman 0.12 facing=right
-@pmove ruth 0.44
-@pact ruth give
-BARNABY (happy): Naomi was amazed. She said, "Where have you gleaned today? Blessed be he who noticed you."
-@pact ruth stand
-NARRATOR: Ruth told her the man's name was Boaz.
-@pact naomi pray
-@pfx hearts
-BARNABY (loving): Naomi asked the Lord to bless him. The Lord had not stopped being kind to them.
-BARNABY (thinking, look=camera): Did Ruth ever find out about those extra stalks? The Good Book doesn't say.
-BARNABY (loving, look=camera): Boaz didn't need her to know.
+# ---------------------------------------------------------------- STORY STONE MEMORY: Barnaby's winter sticks (answers "what do they get?")
+=== STORY | setting=pond | time=sunset | music=warm | chapter="The Bundle by the Door"
+@cast barnaby 0.22 loving facing=right
+@cast pip 0.38 thinking
+@cast gracie 0.52 thinking
+@cast dash 0.66 sad facing=left
+@give story_stone barnaby
+@fx fireflies_on
+@pause 0.6
+NARRATOR: Grandpa Barnaby turns his smooth Story Stone. A story is coming.
+BARNABY (thinking, look=camera): Long ago, there came one very cold winter.
+BARNABY (sad, look=pip): Snow up to my knees. My mother was sick in bed, and our woodpile was empty.
+PIP (worried, look=barnaby): No wood? Then no fire?
+BARNABY (sad, nod, look=pip): No fire. I was too little to chop wood. That night, we went to sleep shivering.
+@pause 1
+BARNABY (surprised, look=gracie): But in the morning, I opened the door... and there sat a bundle of sticks, tied with green vine.
+@emote gracie exclaim
+GRACIE (excited, look=barnaby): A clue! Who left it?
+BARNABY (happy, look=gracie): That's what I wanted to know! The next morning, another bundle. And the next.
+BARNABY (loving, look=camera): All winter long. Every single morning. Our little fire never went out.
+GRACIE (sneaky, look=barnaby): Did you do a stakeout?
+BARNABY (happy, nod, look=gracie): I did! I left a thank-you honey cake on the step. Then I hid and watched.
+BARNABY (embarrassed, look=camera): I fell fast asleep. In the morning, there was a new bundle. And the honey cake was still there.
+PIP (thinking, look=barnaby): Did you eat it?
+@pause 0.6
+BARNABY (embarrassed, look=pip): Well... it was a very long winter.
+@emotion gracie happy
+@pause 0.6
+BARNABY (loving, look=camera): When spring came, my mother was well again. But I never found out who helped us.
+GRACIE (surprised, look=barnaby): Never? Not even now?
+BARNABY (happy, look=gracie): I'm eighty years old. And I still don't know.
+@emotion pip surprised
+PIP (surprised, look=camera): Eighty! That's a lot of not knowing.
+@pause 0.6
+BARNABY (loving, look=dash): But Dash, every winter by my fire, I remember those sticks. I still feel that kindness.
+BARNABY (thinking, look=dash): So I passed it on. I did something quiet for somebody else.
+DASH (excited, look=barnaby): What? What did you do?
+@pause 0.6
+BARNABY (sneaky, whisper, look=dash): That part... is still a secret.
+@emote pip exclaim
+PIP (surprised, look=gracie): Grandpa has a secret!
+GRACIE (thinking, look=camera): A kindness so quiet, nobody ever found out. Not even a detective.
+@pause 0.6
+BARNABY (happy, point, look=pip): Pip, will you find a little pebble and drop it in the pond?
+@move pip 0.46
+@give pebble pip
+PIP (proud, look=barnaby): A very little one.
+@action pip lean
+@unprop pebble
+@sfx splash
+@fx ripple
+@pause 1.2
+BARNABY (loving, point, look=camera): One tiny pebble. And look how far the ripples travel.
+DASH (thinking, slow, look=barnaby): One bundle of sticks... and the ripples are still going. After eighty winters.
+@move pip 0.38
 
-# ---------------------------------------------------------------- LINK: the friends map the story onto the valley; Jesus' words
-=== STORY | setting=garden | time=sunset | music=warm | chapter="Left Wing, Right Wing"
+# ---------------------------------------------------------------- LINK: the friends map the memory onto the valley; no badge needed
+=== STORY | setting=pond | time=sunset | music=warm | chapter="Left Wing, Right Wing"
 @cast barnaby 0.22 loving facing=right
 @cast pip 0.38 excited
 @cast gracie 0.52 thinking
 @cast dash 0.66 thinking facing=left
-@prop sunflowers 0.82
-@give bible barnaby
-PIP (excited, jump, look=barnaby): Boaz was a Secret Kindness Keeper!
-DASH (thinking, look=barnaby): He didn't need a thank-you. He just wanted Ruth and Naomi to have enough.
-BARNABY (loving, nod, look=dash): Jesus taught the same thing. He said, "Don't let your left hand know what your right hand does."
+@give story_stone barnaby
+PIP (excited, jump, look=barnaby): The stick-giver was a Secret Kindness Keeper!
+DASH (thinking, look=barnaby): They didn't need a thank-you. Not even a honey cake. They just wanted you to be warm.
+BARNABY (loving, nod, look=dash): My mother had a saying for that. The best kindness tiptoes. It never peeks back to see who noticed.
 @action pip hide
 @pause 0.6
-PIP (sneaky, whisper, look=camera): Left wing, don't look.
+PIP (sneaky, whisper, look=camera): Tiptoe kindness. Shh.
 @pause 0.8
 BARNABY (happy, look=pip): It means, do your kindness quietly.
-BARNABY (loving, look=dash): And Jesus said your Father in heaven, who sees in secret, will reward you.
-DASH (surprised, look=barnaby): God sees? Even when nobody else does?
-BARNABY (loving, look=dash): Every single time. And Dash, God loved you before you did one kind thing. No badge needed.
+BARNABY (loving, look=dash): And the kind one gets something too. A warm, quiet glow, right here inside.
+DASH (surprised, look=barnaby): Even with no badge? Even when nobody sees?
+BARNABY (loving, look=dash): Every single time. And Dash, we loved you before you did one kind thing. No badge needed.
 @pause 1
 @emotion dash determined
 DASH (determined, look=camera): Then I'll try one. A secret one. Just one.
@@ -470,7 +468,7 @@ GRACIE (determined, nod, look=camera): And I know what my secret kindness will b
 @prop plank 0.66
 @prop plank 0.88
 @enter dash 0.34 from=left sneaky
-DASH (sneaky, whisper, look=camera): Not one word, okay? Not even to my left hand.
+DASH (sneaky, whisper, look=camera): Not one word, okay? Tiptoe kindness.
 @move dash 0.64
 @action dash lean
 @unprop plank
@@ -543,11 +541,6 @@ OLIVE (loving, look=camera): One quiet kindness, and look how far it traveled.
 === MANTRA
 NARRATOR: Ready? Let's say it together, nice and clear!
 
-# ---------------------------------------------------------------- MEMORY VERSE
-=== VERSE | ref="Ephesians 4:32"
-TEXT: And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.
-BARNABY (loving): God was kind to us first. Here is a treasure from His Word about being kind.
-
 # ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: the ripples path
 === DIAGRAM | kind=path | title="Miss Olive's Chalkboard"
 STEP: left | Kind, so people see me | star
@@ -591,7 +584,7 @@ BARNABY (happy, look=camera): Remember the question in your pocket?
 PIP (excited, look=barnaby): Under my wing!
 BARNABY (thinking, look=camera): If nobody ever finds out, does a kindness still count?
 @pause 1.5
-BARNABY (loving, look=camera): Yes, it does. God sees every single one.
+BARNABY (loving, look=camera): Yes, it does. The pond never asks who dropped the pebble.
 BARNABY (proud, point): This week, kindness grew quietly all over the valley. Look up, everyone.
 @fx seed_glow
 @sfx chime
@@ -601,7 +594,7 @@ PIP (joyful, hop, look=camera): Four of twenty!
 @emote lily heart
 @pause 0.4
 @emote dash heart
-BARNABY (loving, look=camera): That glow is a picture of what God grew in quiet, kind hearts. Roots first, then fruits.
+BARNABY (loving, look=camera): That glow is a picture of what grew in quiet, kind hearts. Roots first, then fruits.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
@@ -611,37 +604,29 @@ B: A tiny white thread of wool
 C: A banana peel
 ANSWER: B
 WHY: It was Lily's wool! Good detectives notice small things.
-Q: In the Bible story, what did Boaz tell his workers to do?
-A: Leave extra stalks for Ruth to find
-B: Send Ruth away from the field
-C: Give Ruth a shiny badge
-ANSWER: A
-WHY: Boaz was kind in secret. He just wanted Ruth and Naomi to have enough.
+Q: In Grandpa Barnaby's story, what did he find by his door each winter morning?
+A: A shiny gold badge
+B: A bundle of sticks for the fire
+C: A note with a name on it
+ANSWER: B
+WHY: Someone kept his family warm all winter, and never said who. He still remembers it.
 Q: What did Dash find out about secret kindness?
 A: It only counts if people cheer
-B: It feels warm inside, and God sees it
+B: It still counts, and it feels warm inside
 C: It wins a Kindness Badge
 ANSWER: B
-WHY: There was no badge. But God sees, and quiet kindness feels warm inside.
-
-# ---------------------------------------------------------------- PRAYER (Gracie's own words)
-=== PRAYER
-GRACIE (loving): Dear God, thank you for being kind to us first.
-GRACIE (loving): Thank you for friends who help in secret.
-DASH (loving): Please help us be kind, even when nobody sees.
-PIP (loving): And help me be a good deputy.
-ALL (loving): Amen!
+WHY: There was no badge. But a quiet kindness still counts, and it feels warm inside.
 
 === MISSION
 TEXT: This week, I will do one secret kindness and tell no one.
 NARRATOR: Here's your Kindness Mission! This week, notice someone who needs a little help.
 NARRATOR: Do one kind thing, quietly, like Lily. Your grown-up can be your deputy and help you plan it.
-NARRATOR: Then keep it between you and God. He sees, and that is enough.
+NARRATOR: Then keep it a happy secret, and notice how warm it feels inside.
 
 === GROWNUPS
 POINT: Toddlers given a toy for helping later helped less than toddlers who were praised (Warneken & Tomasello, 2008).
 POINT: Toddlers were happier giving treats away than getting them (Aknin, Hamlin & Dunn, 2012).
-POINT: Jesus taught giving in secret (Matthew 6:3-4). Heavy or scary secrets always go to a trusted grown-up.
+POINT: Quiet giving keeps the focus on the one who was helped. Heavy or scary secrets always go to a trusted grown-up.
 TALK: When did someone do something kind for you that you never expected?
 TALK: What secret kindness could our family do this week?
 HOST: Welcome to the Grown-Ups' Corner. Outside prizes can crowd out a child's own reasons to help.
