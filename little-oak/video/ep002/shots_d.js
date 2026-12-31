@@ -26,7 +26,7 @@
     if (p <= 0) return '';
     return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(Math.min(1, p)))})"${o.op !== undefined ? ` opacity="${f2(o.op)}"` : ''}><circle cy="6" r="${r}" fill="${OUT}" opacity=".22"/><circle r="${r}" fill="${o.bg || CREAM}" stroke="${OUT}" stroke-width="5"/><circle r="${r - 9}" fill="none" stroke="#e6cf9e" stroke-width="3"/>${inner}</g>`;
   }
-  // gold-rimmed medallion whose contents are clipped to the circle (portraits)
+  // gold-rimmed medallion whose contents are clipped to the circle (the animal characters' faces)
   function medal(x, y, r, inner, p = 1, o = {}) {
     if (p <= 0) return '';
     const id = uid('md');
@@ -686,17 +686,23 @@
   const BX = 1330;
   function board(y0 = 70, h = 830, w = 1100) { return `<rect x="${BX - w / 2}" y="${y0}" width="${w}" height="${h}" rx="30" fill="#fbf1d6" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/><rect x="${BX - w / 2 + 20}" y="${y0 + 20}" width="${w - 40}" height="${h - 40}" rx="20" fill="none" stroke="#c9961e" stroke-width="3"/>`; }
   const kicker = (y, s) => txt(BX, y, s, { size: 30, font: 'Nunito', weight: 900, fill: TEAL, stroke: false, ls: 5 });
-  // a portrait card for a historical figure: a bust silhouette in a gold medallion (as Episode 1 did for Kuyper)
-  function bust(x, y, r, p, who) {
-    const skin = '#e9c39b', hair = who === 'smith' ? '#ebe5d8' : '#5a3d2a', coat = who === 'smith' ? '#7a4a3a' : '#4a5a6a';
-    let g = `<g transform="scale(${f2(r / 100)})"><path d="M-74 104 C-74 52 -42 32 0 32 C42 32 74 52 74 104Z" fill="${coat}"/><path d="M-18 32 L0 62 L18 32Z" fill="#fbf6ea"/><rect x="-12" y="8" width="24" height="28" fill="${skin}"/><ellipse cy="-14" rx="31" ry="37" fill="${skin}"/>`;
-    if (who === 'smith') g += `<path d="M-33 -16 C-36 -56 36 -56 33 -16 C27 -38 -27 -38 -33 -16Z" fill="${hair}"/>${[-34, 34].map(cx => `<circle cx="${cx}" cy="-8" r="11" fill="${hair}"/><circle cx="${cx}" cy="13" r="10" fill="${hair}"/>`).join('')}`;
-    else g += `<path d="M-32 -18 C-34 -54 34 -54 32 -18 C25 -34 -25 -34 -32 -18Z" fill="${hair}"/><path d="M-31 -10 C-33 30 -12 34 0 34 C12 34 33 30 31 -10 C27 10 14 17 0 17 C-14 17 -27 10 -31 -10Z" fill="${hair}"/>`;
-    g += `<circle cx="-11" cy="-14" r="3.5" fill="${INK}"/><circle cx="11" cy="-14" r="3.5" fill="${INK}"/><path d="M-8 4 Q0 9 8 4" stroke="#8a5a3a" stroke-width="3" fill="none"/></g>`;
-    return medal(x, y, r, g, p, { bg: '#f4e6c4' });
+  // a source shown as its book: a closed cloth-bound volume with the title and year on the cover (no portraits of people)
+  function bookCover(x, y, w, h, lines, year, col, p, rot = 0) {
+    if (p <= 0) return '';
+    const F = 'Fraunces', iw = w - 64;
+    let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${f2(popScale(Math.min(1, p)))})">`;
+    g += `<rect x="${f1(-w / 2 + 8)}" y="${f1(-h / 2 + 12)}" width="${w}" height="${h}" rx="12" fill="${OUT}" opacity=".22"/>`;
+    g += `<rect x="${f1(w / 2 - 14)}" y="${f1(-h / 2 + 8)}" width="22" height="${h - 14}" rx="4" fill="#fbf1d6" stroke="${OUT}" stroke-width="4"/>${[0, 1, 2, 3].map(i => `<path d="M${f1(w / 2 - 10 + i * 4.5)} ${f1(-h / 2 + 16)} V${f1(h / 2 - 12)}" stroke="#d9c49a" stroke-width="1.6"/>`).join('')}`;
+    g += `<rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="${w}" height="${h}" rx="12" fill="${col}" stroke="${OUT}" stroke-width="5"/><rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="26" height="${h}" rx="10" fill="${OUT}" opacity=".18"/>`;
+    g += `<rect x="${f1(-w / 2 + 38)}" y="${f1(-h / 2 + 18)}" width="${w - 56}" height="${h - 36}" rx="6" fill="none" stroke="#e0b858" stroke-width="3"/>`;
+    const lh = 38, top = -h / 2 + 34 + (h - 140 - lines.length * lh) / 2;
+    lines.forEach((ln, i) => { const fs = Math.max(28, fitSize(ln, iw, 32, F, 900)); g += txt(13, top + (i + 1) * lh - 8, ln, { size: fs, font: F, weight: 900, fill: CREAM, stroke: false }); });
+    g += `<path d="M${f1(13 - 40)} ${f1(h / 2 - 82)} H${f1(13 + 40)}" stroke="#e0b858" stroke-width="3"/><circle cx="13" cy="${f1(h / 2 - 82)}" r="5" fill="#e0b858"/>`;
+    g += txt(13, h / 2 - 38, year, { size: 32, font: 'Nunito', weight: 900, fill: '#f2d48a', stroke: false, ls: 2 });
+    return g + `</g>`;
   }
+  const BOOK_SMITH = [['The Wealth', 'of Nations'], '1776', '#2f5f73'], BOOK_JEVONS = [['Money', 'and the', 'Mechanism', 'of Exchange'], '1875', '#7a4232'];
 
-  trans(S('o00'), 'leaf', 1.2, { seed: 10 });
   // (the camera sits high so the Owl lands below the segment card, not behind it)
   cut(S('o00'), t => libScene(t, camKF(t, [[S('o00'), [960, 470, 1.0]], [S('o01'), [950, 480, 1.02]]], Ease.sine), deskProps(t) + owlAt(t)) + FX.segCard("Owl's Deep Dive", 'The Three Jobs of Money', prog(t, S('o00') - .1, S('o01') + 1.6, Ease.lin)));
   // o01: "Sources at the ready! Big kids and grown-ups, this one's for you. Sprouts, stay close, because at the end there's a sea creature with a very funny name."
@@ -772,18 +778,18 @@
     s += jobsBoard(t);
     return s;
   });
-  // o07: Jevons names barter's headache: the "double coincidence"
+  // o07: Jevons names barter's headache: the "double coincidence" (shown by his book, not a portrait)
   cut(S('o07'), t => {
     let s = libScene(t, camKF(t, [[S('o07'), [860, 610, 1.3]], [En('o07'), [880, 600, 1.33]]], Ease.sine), deskProps(t) + owlAt(t, { pose: t > W('o07', 'double') - .3 ? 'present' : 'gesture', look: [1, -.1] }));
     s += board(70, 800);
     s += kicker(134, "BARTER'S HEADACHE");
     const p = pop(t, W('o07', 'william') - .3, .5);
     if (p > 0) {
-      s += bust(BX - 300, 330, 112, p, 'jevons');
+      s += bookCover(BX - 335, 326, 262, 300, BOOK_JEVONS[0], BOOK_JEVONS[1], BOOK_JEVONS[2], p, -3);
       s += `<g opacity="${f2(p)}">${txt(BX - 140, 300, 'William Stanley Jevons', { size: 48, anchor: 'start', fill: BROWN, stroke: false, max: 600 })}${txt(BX - 138, 356, 'British economist · 1835–1882', { size: 32, font: 'Nunito', weight: 800, anchor: 'start', fill: TEAL, stroke: false, max: 600 })}</g>`;
     }
     const hd = pop(t, W('o07', 'headache') - .2, .5);
-    if (hd > 0) s += `<g transform="translate(${BX} 600) scale(${f2(popScale(hd))})">${PROP.arrowsTriangle(-330, 0, 70, 1, { together: true, q: 1, t, qs: .5 })}${txt(-180, 14, 'barter gets stuck', { size: 38, font: 'Nunito', weight: 800, anchor: 'start', fill: INK, stroke: false })}</g>`;
+    if (hd > 0) s += `<g transform="translate(${BX} 628) scale(${f2(popScale(hd))})">${PROP.arrowsTriangle(-330, 0, 70, 1, { together: true, q: 1, t, qs: .5 })}${txt(-180, 14, 'barter gets stuck', { size: 38, font: 'Nunito', weight: 800, anchor: 'start', fill: INK, stroke: false })}</g>`;
     const dc = pop(t, W('o07', 'double') - .15, .5);
     if (dc > 0) s += pill(BX, 740, 'every trade needs a “double coincidence”', { size: 40, k: popScale(dc), max: 940 });
     s += FX.source(['W. Stanley Jevons (1875)', 'Money and the Mechanism of Exchange'], clamp((t - S('o07') - 1.0) / 11.5));
@@ -824,9 +830,9 @@
     s += kicker(174, 'THE SAME TANGLE');
     const a = pop(t, W('o09', 'adam') - .3, .5), b = pop(t, S('o09') - .2, .5), cen = ramp(t, W('o09', 'century') - .3, .8, Ease.io);
     const L = BX - 290, Rr = BX + 290;
-    s += bust(L, 380, 100, a, 'smith') + bust(Rr, 380, 100, b, 'jevons');
-    if (a > 0) s += `<g opacity="${f2(a)}">${txt(L, 530, 'Adam Smith', { size: 44, fill: BROWN, stroke: false })}${txt(L, 572, 'Scottish · 1723–1790', { size: 30, font: 'Nunito', weight: 800, fill: TEAL, stroke: false })}</g>`;
-    if (b > 0) s += `<g opacity="${f2(b)}">${txt(Rr, 530, 'W. S. Jevons', { size: 44, fill: BROWN, stroke: false })}${txt(Rr, 572, 'British · 1835–1882', { size: 30, font: 'Nunito', weight: 800, fill: TEAL, stroke: false })}</g>`;
+    s += bookCover(L, 362, 262, 270, BOOK_SMITH[0], BOOK_SMITH[1], BOOK_SMITH[2], a, -3) + bookCover(Rr, 362, 262, 270, BOOK_JEVONS[0], BOOK_JEVONS[1], BOOK_JEVONS[2], b, 3);
+    if (a > 0) s += `<g opacity="${f2(a)}">${txt(L, 550, 'Adam Smith', { size: 44, fill: BROWN, stroke: false })}${txt(L, 590, 'Scottish · 1723–1790', { size: 30, font: 'Nunito', weight: 800, fill: TEAL, stroke: false })}</g>`;
+    if (b > 0) s += `<g opacity="${f2(b)}">${txt(Rr, 550, 'W. S. Jevons', { size: 44, fill: BROWN, stroke: false })}${txt(Rr, 590, 'British · 1835–1882', { size: 30, font: 'Nunito', weight: 800, fill: TEAL, stroke: false })}</g>`;
     if (cen > 0) {
       s += `<path d="M${L} 660 H${f1(lerp(L, Rr, cen))}" stroke="#b8863a" stroke-width="8"/><circle cx="${L}" cy="660" r="12" fill="${TEAL}" stroke="${OUT}" stroke-width="3"/>${cen > .98 ? `<circle cx="${Rr}" cy="660" r="12" fill="${TEAL}" stroke="${OUT}" stroke-width="3"/>` : ''}`;
       s += `<g opacity="${f2(cen)}">${txt(L, 720, '1776', { size: 40, fill: BROWN, stroke: false })}${txt(Rr, 720, '1875', { size: 40, fill: BROWN, stroke: false })}${txt(BX, 640, 'a century', { size: 36, font: 'Caveat', weight: 700, fill: TEAL, stroke: false })}</g>`;
