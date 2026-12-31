@@ -24,7 +24,7 @@ s10-faithful-stewards      s11-called-to-serve-1     s12-called-to-serve-2
 ## 3. Line formatting inside the SCRIPT (strict, because the validator counts spoken words)
 - **Dialogue:** `**CHARACTER NAME:** spoken words`
   - Parenthetical delivery notes go in italics in parentheses and are **not** counted: `**SAMMY:** *(gasping)* Wait... WHAT?!`
-  - Names in ALL CAPS: `**SAMMY:**`, `**HAZEL:**`, `**BENNY:**`, `**GRANDPA MOSS:**`, `**PROFESSOR HOOT:**`, `**FELIX:**`, `**BEA:**`, `**ADA:**`, `**BARNABY:**`, `**MRS. TURNIP:**`, `**MAYOR RUTABAGA:**`, `**GLITZ:**`, `**GLAM:**`, `**DR. HARE:**`, `**SHERIFF GOOSE:**`, `**PASTOR HERON:**`, `**WEXLEY:**`, `**NARRATOR:**` (rarely), `**ALL:**`, and Bible/history figures in the Ring Window (e.g., `**JOSEPH:**`, `**PACIOLI:**`).
+  - Names in ALL CAPS: `**SAMMY:**`, `**HAZEL:**`, `**BENNY:**`, `**GRANDPA MOSS:**`, `**PROFESSOR HOOT:**`, `**FELIX:**`, `**BEA:**`, `**ADA:**`, `**BARNABY:**`, `**MRS. TURNIP:**`, `**MAYOR RUTABAGA:**`, `**GLITZ:**`, `**GLAM:**`, `**DR. HARE:**`, `**SHERIFF GOOSE:**`, `**PASTOR HERON:**`, `**WEXLEY:**`, `**NARRATOR:**` (rarely), `**ALL:**`. Bible and history figures never speak as characters and are never shown: in the Ring Window, Grandpa Moss tells the story and Scripture is read (the cast is only animals, birds, fruits and vegetables).
   - Sung lines use the same format with *(singing)*: `**ALL:** *(singing)* Small seeds! Faithful hands!`
 - **Directions** (not counted), each on its own line in square brackets:
   - `[VISUAL: ...]` describes the shot and action

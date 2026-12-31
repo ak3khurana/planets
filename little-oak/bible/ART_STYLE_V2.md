@@ -9,6 +9,10 @@ Code: `engine/style.js` (`STYLE` palette, defs, eyes, coins, lunes; `GEO` geomet
 
 ---
 
+
+## Cast rule (the creator's, non-negotiable)
+The characters are only animals, birds, fruits and vegetables, as in Episode 1. No human beings appear or speak anywhere: no Biblical people and no historical people. The Ring Window tells the Bible story through places, objects, animals and light, with the Scripture on screen and Grandpa Moss telling it; historical thinkers appear only as books, quills, dates and quotations. See `little-oak/bible/00_SERIES_BIBLE.md`, the Reverence Rule.
+
 ## 1. The ten principles
 
 1. **Flat colour planes, no outlines.** Shapes are separated by value and hue, never by a dark line. Ink (`#2e2420`) is only for pupils, tiny details and text.

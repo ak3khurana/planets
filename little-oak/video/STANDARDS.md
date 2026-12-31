@@ -3,6 +3,10 @@
 Every episode meets these before it ships. Each rule has a reason (mostly research on how children watch and
 learn) and, where possible, a measurement in `tools/` that checks it.
 
+
+## Cast rule (the creator's, non-negotiable)
+The characters are only animals, birds, fruits and vegetables, as in Episode 1. No human beings appear or speak anywhere: no Biblical people and no historical people. The Ring Window tells the Bible story through places, objects, animals and light, with the Scripture on screen and Grandpa Moss telling it; historical thinkers appear only as books, quills, dates and quotations. See `little-oak/bible/00_SERIES_BIBLE.md`, the Reverence Rule.
+
 ## 1. Pacing: calm and followable
 - **Average shot length at least 4 s** over the episode (Episode 1: 6.9 s). No shot under 1.0 s except a deliberate
   gag; montages may cut every 1.5–2 s. No whip pans or snap zooms; cameras drift and ease.
