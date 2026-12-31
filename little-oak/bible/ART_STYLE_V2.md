@@ -11,7 +11,7 @@ Code: `engine/style.js` (`STYLE` palette, defs, eyes, coins, lunes; `GEO` geomet
 
 
 ## Cast rule (the creator's, non-negotiable)
-The characters are only animals, birds, fruits and vegetables, as in Episode 1. No human beings appear or speak anywhere: no Biblical people and no historical people. The Ring Window tells the Bible story through places, objects, animals and light, with the Scripture on screen and Grandpa Moss telling it; historical thinkers appear only as books, quills, dates and quotations. See `little-oak/bible/00_SERIES_BIBLE.md`, the Reverence Rule.
+The characters are only animals, birds, fruits and vegetables, as in Episode 1, and every story plot belongs to them. Biblical people may appear briefly in the Ring Window to make a point (as Adam does in Episode 1), never as the focus of the plot and never as speaking characters; most of the Ring Window is told through places, objects, animals and light, with Scripture on screen and Grandpa Moss telling it. Historical thinkers appear only as books, quills, dates and quotations. See `little-oak/bible/00_SERIES_BIBLE.md`, the Reverence Rule.
 
 ## 1. The ten principles
 
