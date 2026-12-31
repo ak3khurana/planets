@@ -5,6 +5,7 @@ const SCR_W = 1920, SCR_H = 1080;
 // gouache-textured; see little-oak/bible/ART_STYLE_V2.md). Pages choose with ?style=1|2; the default is set here.
 const STYLE_DEFAULT = 1;
 const STYLE_V2 = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('style') || String(STYLE_DEFAULT)) === '2';
+const V2_LATE = [];   // style-2 files push functions here; they run after the episode's shot files load (to restyle set pieces an episode defines on SETS/RW)
 const EXTRA_DEFS = []; // art files push ()=>'<linearGradient .../><pattern .../>' here; added to every plate's and the stage's <defs>
 const OUT = '#3b2719';            // storybook outline
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -17,7 +18,7 @@ const Ease = {
   out: t => 1 - Math.pow(1 - t, 3),
   in: t => t * t * t,
   out5: t => 1 - Math.pow(1 - t, 5),
-  back: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  back: t => { if (t <= 0) return 0; if (t >= 1) return 1; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
   elastic: t => t === 0 || t === 1 ? t : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (2 * Math.PI) / 3) + 1,
   bounce: t => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; },
 };
