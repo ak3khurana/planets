@@ -111,7 +111,7 @@
     const sigh = t > S('c08') + 1.15;
     if (!o.noExtras) {
       if (sigh) front += CH.mouse({ x: CO.mouse, y: CT, s: 1.3, t, pose: 'sigh' });
-      else front += oatSackS(CO.mouse + 58 * .82 * 1.3, CT, .9 * .82 * 1.3) + CH.mouse({ x: CO.mouse, y: CT, s: 1.3, t: ft, look: t > S('c05') ? [1, -.3] : [.6, 0], blink: frozen(t) ? 0 : blinkOf('mouse', t) });
+      else front += (STYLE_V2 && CH.mouse.sack ? CH.mouse.sack : oatSackS)(CO.mouse + 58 * .82 * 1.3, CT, .9 * .82 * 1.3) + CH.mouse({ x: CO.mouse, y: CT, s: 1.3, t: ft, look: t > S('c05') ? [1, -.3] : [.6, 0], blink: frozen(t) ? 0 : blinkOf('mouse', t) });
       const drop = prog(t, S('c08') + .02, S('c08') + 1.0, Ease.lin);
       front += CH.ladybug({ x: CO.lady, y: CT, s: 1.45, t: ft, drop, look: t > S('c05') ? [1, -.2] : [.5, 0], blink: frozen(t) ? 0 : blinkOf('lady', t) });
     }
