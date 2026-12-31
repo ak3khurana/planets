@@ -19,7 +19,7 @@ const T0 = +opt('from', 0), T1 = +opt('to', TL.total);
 const OUT = path.resolve(ROOT, opt('out', `out/${ep}.mp4`));
 const BENCH = +opt('bench', 0);
 const CRF = opt('crf', '19');
-const URL_ = `http://127.0.0.1:8765/engine/index.html?tl=../build/${ep}/timeline.json&ep=../${ep}/shots.js`;
+const URL_ = `http://127.0.0.1:8765/engine/index.html?tl=../build/${ep}/timeline.json&ep=../${ep}/shots.js${process.env.STYLE ? '&style=' + process.env.STYLE : ''}`;
 const CH_DIR = path.resolve(ROOT, opt('chunks', path.join(BD, 'chunks'))); fs.mkdirSync(CH_DIR, { recursive: true }); fs.mkdirSync(path.dirname(OUT), { recursive: true });
 // the Virtue Valley watermark (node watermark.cjs), bottom-right, burned in while each chunk is encoded
 const WM = path.join(ROOT, 'build', 'brand', 'wm_episode.png'), WM_ON = !args.includes('--no-watermark');

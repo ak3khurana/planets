@@ -20,16 +20,36 @@ import numpy as np, soundfile as sf, pyloudnorm as pyln
 sys.path.insert(0, os.path.dirname(__file__))
 from mix import true_peaks, limit_gain  # noqa: E402
 
+TAG0, HL_EXTRA = 0.0, {}
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 SR, FPS = 48000, 24
 VIDEO_Y, CAP_X, CAP_Y = 360, 505, 1462
 WM = os.path.join(ROOT, 'build', 'brand', 'wm_short.png')   # Virtue Valley watermark (node watermark.cjs): top-right of the picture
 END_DUR = 4.0
-TAG = (64.6, 68.6)       # episode-mix span of the sung "...in LITTLE OAK!" (title song), used under the end card
+TAG_LEAD = 0.34          # the end-card tag starts this long before the sung "...in LITTLE OAK!" (title song)
 LUFS, CEIL = -14.0, 10 ** (-1.5 / 20)
 # caption highlight per speaker (ASS colors are &HBBGGRR)
 HL = {'SAMMY': '4DD8FF', 'FELIX': '3C9AFF', 'GRANDPA': '7AE08E', 'HAZEL': '6B8BFF', 'BENNY': '6AF0B7',
-      'GLITZ': 'C08AFF', 'GLAM': 'C08AFF', 'TURNIP': 'F0C8FF', 'OWL': 'FFE0A0', 'ALL': '4DE1FF'}
+      'GLITZ': 'C08AFF', 'GLAM': 'C08AFF', 'TURNIP': 'F0C8FF', 'OWL': 'FFE0A0', 'ALL': '4DE1FF',
+      'BARNABY': '70B0FF', 'ADA': '7A8FFF', 'GOOSE': 'FFE0B8', 'BEA': '47B3FF'}
+# warm, readable highlights for characters not listed above (stable per name); a shorts.json "hl" map overrides
+HL_SPARE = ['8FD3FF', 'A0E6C8', 'B9A8FF', 'FFC8A0', '9AE0FF', 'C8F0A0']
+
+
+def hl(who, extra):
+    k = who.split('+')[0]
+    if k in extra: return extra[k]
+    if k in HL: return HL[k]
+    return HL_SPARE[sum(map(ord, k)) % len(HL_SPARE)]
+
+
+def tag_start(ep, spec):
+    """episode time where the end-card tag starts: shorts.json "tag", else the last line of the title chant."""
+    if 'tag' in spec: return float(spec['tag'])
+    tl = json.load(open(os.path.join(ROOT, 'build', ep, 'timeline.json')))
+    lyr = json.load(open(os.path.join(ROOT, 'build', ep, 'lyrics.json')))
+    last = max(x[1] for x in lyr if x[0] == 't00')
+    return tl['beats']['t00']['start'] + last - TAG_LEAD
 
 
 def ensure_fonts():
@@ -149,7 +169,7 @@ def build_ass(sh, tl, words, lyrics, path):
         who = b['who']
         asr = next(iter(words.get(bid, {}).values()), [])
         tw = timed_words(b, asr)
-        col = HL.get(who.split('+')[0], 'FFFFFF')
+        col = hl(who, HL_EXTRA)
         cs = chunks(tw)
         for ci, c in enumerate(cs):
             nxt = cs[ci + 1][0][1] if ci + 1 < len(cs) else None
@@ -194,7 +214,7 @@ def build_audio(sh, mix, path, dur):
             out = np.concatenate([out[:-xf], out[-xf:] * np.cos(r) + p[:xf] * np.sin(r), p[xf:]])
     fi = int(.04 * SR); out[:fi] *= np.linspace(0, 1, fi)[:, None]
     fo = int(.35 * SR); out[-fo:] *= np.linspace(1, .25, fo)[:, None]
-    tag = mix[int(TAG[0] * SR):int(TAG[0] * SR) + int(END_DUR * SR)].copy()
+    tag = mix[int(TAG0 * SR):int(TAG0 * SR) + int(END_DUR * SR)].copy()
     tf = int(.15 * SR); tag[:tf] *= np.linspace(0, 1, tf)[:, None]
     tf = int(.9 * SR); tag[-tf:] *= np.linspace(1, 0, tf)[:, None] ** 1.5
     out = np.concatenate([out, tag * .9])
@@ -239,7 +259,10 @@ def compose(ep, sh, fonts):
 
 
 def main(ep, ids):
+    global TAG0, HL_EXTRA
     spec = json.load(open(os.path.join(ROOT, ep, 'shorts.json')))
+    TAG0, HL_EXTRA = tag_start(ep, spec), spec.get('hl', {})
+    print(f'{ep}: end-card tag from {TAG0:.2f} s')
     fonts = ensure_fonts()
     rep = [compose(ep, sh, fonts) for sh in spec['shorts'] if not ids or sh['id'] in ids]
     with open(os.path.join(ROOT, 'out', f'{ep}-shorts', 'shorts_report.json'), 'w') as f:

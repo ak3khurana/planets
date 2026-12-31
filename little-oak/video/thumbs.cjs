@@ -32,7 +32,7 @@ const OUT = MODE.out, TMP = fs.mkdtempSync(path.join(os.tmpdir(), `thumbs-${ep}-
 fs.mkdirSync(OUT, { recursive: true });
 const BASE = 'http://127.0.0.1:8765';
 const tl = fs.existsSync(path.join(ROOT, 'build', ep, 'timeline.json')) ? `../build/${ep}/timeline.json` : '../build/ep001/timeline.json';
-const URL_ = `${BASE}/engine/index.html?tl=${tl}&ep=../${ep}/shots.js`;
+const URL_ = `${BASE}/engine/index.html?tl=${tl}&ep=../${ep}/shots.js${process.env.STYLE ? '&style=' + process.env.STYLE : ''}`;
 const MAX_BYTES = 2 * 1000 * 1000;   // YouTube's limit is 2 MB; stay under it in both readings of "MB"
 
 // encode a JPEG at the best quality that stays under the size limit

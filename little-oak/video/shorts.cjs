@@ -18,7 +18,7 @@ fs.mkdirSync(SD, { recursive: true });
 const SPEC = JSON.parse(fs.readFileSync(path.join(ROOT, ep, 'shorts.json')));
 const TL = JSON.parse(fs.readFileSync(path.join(BD, 'timeline.json')));
 const FPS = TL.fps, VW = 1080, VH = 1440;
-const URL_ = `http://127.0.0.1:8765/engine/index.html?tl=../build/${ep}/timeline.json&ep=../${ep}/shots.js`;
+const URL_ = `http://127.0.0.1:8765/engine/index.html?tl=../build/${ep}/timeline.json&ep=../${ep}/shots.js${process.env.STYLE ? '&style=' + process.env.STYLE : ''}`;
 const only = opt('only', '') ? opt('only').split(',') : null;
 const shorts = SPEC.shorts.filter(s => !only || only.includes(s.id));
 
@@ -238,7 +238,7 @@ async function overlays() {
   });
   for (const sh of shorts) {
     for (const kind of ['head', 'end']) {
-      await pg.evaluate(([sh, kind, thumb, ep]) => {
+      await pg.evaluate(([sh, kind, thumb, ep, epTitle]) => {
         _uid = 0;
         const bw = textW('LITTLE OAK', 40, 'Fraunces', 900, 2) + 120 + textW('EP ' + ep, 36, 'Nunito', 1000, 1) + 36 + 18;
         const badge = `<g transform="translate(${540 - bw * .4} 34) scale(.8)">${TB.badge(ep)}</g>`;
@@ -260,14 +260,14 @@ async function overlays() {
           s += `<text x="${540 + 30}" y="356" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="54" letter-spacing="3" fill="#2a1608">FULL EPISODE</text>`;
           s += `<defs><clipPath id="tc"><rect x="60" y="430" width="960" height="540" rx="30"/></clipPath></defs>`;
           s += `<rect x="52" y="422" width="976" height="556" rx="36" fill="#fff7e2"/><image href="${thumb}" x="60" y="430" width="960" height="540" clip-path="url(#tc)" preserveAspectRatio="xMidYMid slice"/>`;
-          s += txt(540, 1066, 'Who Owns the Garden?', { size: 62, max: 960, fill: '#fff7e6' });
+          s += txt(540, 1066, epTitle, { size: 62, max: 960, fill: '#fff7e6' });
           s += TB.word(540, 1200, sh.end[0], { size: 88, max: 960, fill: '#fff4c2' });
           s += TB.word(540, 1312, sh.end[1], { size: 104, max: 960 });
           s += `<text x="540" y="1410" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="42" letter-spacing="2" fill="#f3e2bb">LITTLE OAK · EPISODE ${ep}</text>`;
         }
         document.getElementById('stage').innerHTML = s;
         return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      }, [sh, kind, thumb, SPEC.episode || 1]);
+      }, [sh, kind, thumb, SPEC.episode || 1, SPEC.episodeTitle || 'Who Owns the Garden?']);
       await pg.waitForTimeout(150);
       const f = path.join(SD, `${sh.id}.${kind}.png`);
       await pg.locator('#wrap').screenshot({ path: f, omitBackground: true });
