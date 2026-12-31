@@ -3,15 +3,16 @@
 // Ep2 (engine/ringwindow2.js): RW.canaan(+Live), RW.granary(+Live), RW.joseph(+Live). RW.PLATES2 calls RW.canaan() etc. at draw
 // time, so replacing the RW entries is enough. Same plate names, signatures, plate boxes and plate scales as style 1.
 //
-// CAST RULE: Little Oak's characters are only animals, birds, fruits and vegetables. NO HUMAN BEINGS appear in the Ring Window
-// (no Adam, David, Joseph, his brothers, Jacob or Egyptians): the Bible story is told through PLACES, OBJECTS, ANIMALS and LIGHT,
-// with the Scripture text on screen. The focal points the shots aim at now land on objects:
+// CAST RULE: Little Oak's characters are animals, birds, fruits and vegetables. Bible people appear only for brief moments
+// that make a point, and only in Episode 1's Ring Window: Adam kneeling to tend a young tree in Eden (r03/r05, under the
+// "STEWARD Adam" parchment) and King David with the people's gifts in the Jerusalem window (r08/r10, "David's hands").
+// Episode 2's Ring Window has NO people: the story is told through PLACES, OBJECTS, ANIMALS and LIGHT, with the Scripture
+// text on screen. Its focal points land on objects:
 //   RW.FOCUS2.josephFace [1234,473] → the golden cup on the table in Joseph's hall (the 1.6x push-in target)
 //   RW.FOCUS2.josephTear [1259,488] → the glint on the cup's bowl (it sparkles in RW.josephLive)
 //   Ep2 r08 name-tag points: [590,455] → the ten grain sacks in the shaft of light; [1345,430] → the seal ring on its cushion
 //   Ep2 r05 tag points: 'silver' [905,676] → silver in the left pan; 'weighed on a scale' [1150,516] → the balance beam (unchanged)
-//   Ep1 Eden: Adam's place (1040..1360 × 590..870) → a young tree in fresh soil, a watering can and a spade, a robin on a twig
-//   Ep1 Jerusalem: David's place (960,1000) → the gathered gifts (gold, silver, cedar, stones) heaped on a stone dais for the temple
+// The figure helpers (head, hand, limb, figure, ...) are local to this file for the two Ep1 scenes; RW.FK exports no people.
 //
 // ═════════════ SHARED RING WINDOW KIT (RW.FK) — style-2 Bible-scene objects and animals (v2/ringwindow_b.js may use it) ═════════════
 // Folk-modern rules: flat planes (no outlines), light from the upper left (shade planes on the lower right), tone-on-tone patterns,
@@ -42,13 +43,296 @@ if (STYLE_V2) (() => {
 
   // ───────── palette ─────────
   const RP = {
+    skin: {
+      canaan: { l: '#e2b993', b: '#c99671', d: '#a5714f', c: '#d6826a', lip: '#a65c4a' },
+      old: { l: '#e8c7a8', b: '#d0a586', d: '#a97d61', c: '#d88e78', lip: '#a76b5a' },
+      joseph: { l: '#e7c19b', b: '#cf9b74', d: '#a46c4c', c: '#da8a6e', lip: '#a65848' },
+      egypt: { l: '#cf956b', b: '#b2764d', d: '#8a5536', c: '#c26e52', lip: '#8c4a37' },
+      adam: { l: '#dfb08a', b: '#c48c66', d: '#9c6646', c: '#d27e64', lip: '#9e5646' },
+    },
+    hair: ['#3b2820', '#2f231d', '#4a3124', '#35271f', '#45301f'],
     grey: '#e2dbcf', greyDk: '#bdb3a4',
     linen: '#f3ecde', linenDk: '#dcd0ba',
     silver: '#c7cac6', silverLit: '#eff0ea', silverDk: '#8e9493',
     lapis: '#4f6a86', carnelian: '#bf5f48', faience: '#5f9a90',
+    // the ten brothers' wool robes: madder, ochre, undyed, brown, indigo, olive, rust, cream, dark brown, red
+    robes: [
+      { c1: '#b65c46', pat: 'zig', pc: ['#efe3c8', '#4b6270'] },
+      { c1: '#d4a456', pat: 'stripes', pc: ['#9a5a3a', '#efe3c8'] },
+      { c1: '#e6d9bd', pat: 'band', pc: ['#b65c46', '#4b6270'] },
+      { c1: '#9a6a46', pat: 'stripes', pc: ['#d9a64d', '#7a5034'] },
+      { c1: '#5c7484', pat: 'band', pc: ['#efe3c8', '#bf5f48'] },
+      { c1: '#8e9a6c', pat: 'zig', pc: ['#efe3c8', '#b65c46'] },
+      { c1: '#c27450', pat: null },
+      { c1: '#e2d2ae', pat: 'stripes', pc: ['#a0603e', '#e2d2ae'] },
+      { c1: '#7a5440', pat: 'band', pc: ['#d9a64d'] },
+      { c1: '#a85444', pat: 'stripes', pc: ['#ecdcbc', '#a85444'] },
+    ],
     covers: [{ c1: '#eadfc6', c2: '#9a7656', band: '#5a3a28' }, { c1: '#d2bc92', band: '#7a4630' }, { c1: '#e2d6ba', c2: '#b65c46', band: '#45301f' }, { c1: '#c2aa82', band: '#45301f' }],
     sashes: ['#4b6270', '#b65c46', '#d9a64d', '#6f4a33'],
   };
+  const SKIN = RP.skin;
+  const RPK = (({ skin, hair, robes, ...o }) => o)(RP); // the shared kit's palette carries no skin/hair/robe colours
+
+  // ───────── a human head, 3/4 view, facing left ─────────
+  const FACE = 'M10 -104C52 -104 88 -76 90 -30C92 6 80 34 62 52C46 76 24 96 2 102C-16 106 -36 104 -46 96C-54 90 -58 80 -58 72C-60 68 -62 64 -60 60C-62 58 -63 56 -61 53L-58 50L-75 45C-79 43 -80 39 -77 35L-62 -2C-64 -8 -66 -14 -64 -22C-66 -52 -54 -84 -32 -96C-20 -102 -6 -104 10 -104Z';
+  const HAIR_SHORT = 'M-62 -38C-68 -86 -32 -118 10 -118C62 -118 100 -86 98 -34C98 2 90 28 76 50C70 42 66 30 64 18C62 4 58 -8 50 -12C44 -12 40 -8 38 -2L30 -4C28 -20 22 -34 14 -42C0 -54 -20 -58 -40 -56C-50 -54 -58 -48 -62 -38Z';
+  const HAIR_CURLY = 'M-64 -36C-74 -64 -62 -98 -40 -110C-28 -126 2 -130 22 -124C44 -132 74 -118 84 -100C102 -90 108 -60 102 -34C106 -8 94 24 78 48C72 42 66 30 64 16C62 4 58 -8 50 -12C44 -12 40 -8 38 -2L30 -4C28 -20 22 -34 14 -42C0 -54 -20 -60 -38 -58C-50 -56 -60 -46 -64 -36Z';
+  const WIG = 'M-66 -54C-64 -110 30 -130 82 -104C106 -86 110 -30 106 20L104 86C82 92 56 92 34 86C38 54 38 24 34 4C30 -24 22 -48 4 -58L-40 -62C-52 -62 -62 -60 -66 -54Z';
+  const COVER_BACK = 'M-72 -86C-58 -134 70 -138 106 -70C120 -30 116 40 122 100C126 150 134 186 142 224C102 240 30 242 -22 228C-54 206 -72 162 -82 122C-90 60 -86 -30 -72 -86Z';
+  const COVER_FRONT = 'M-70 -60C-64 -108 36 -126 88 -90C110 -64 114 0 110 60C110 110 118 160 126 212C108 226 78 228 60 218C58 174 54 130 52 94C50 52 50 12 44 -22C36 -50 -20 -66 -70 -60Z';
+  const EAR = 'M40 -10C54 -20 66 -6 64 12C62 30 54 42 44 42C40 30 42 8 40 -10Z';
+  // hair texture: dark hair is lifted to a warm dark brown; curls and strands are tone-on-tone at low contrast (never a mesh)
+  const lumOf = c => { const [r, g, b] = STYLE.rgb(c); return .2126 * r + .7152 * g + .0722 * b; };
+  const warmHair = c => lumOf(c) < 80 ? mx(c, '#6e4c36', .3) : c;
+  const hairTex = c => lumOf(c) < 140 ? lit(c, .16) : dk(c, .12);
+  const strands = (d, x0, x1, y0, y1, col, n) => { let p = ''; for (let i = 0; i < n; i++) { const x = x0 + (i + .5) * (x1 - x0) / n, h = y1 - y0, sw = (i % 2 ? 1 : -1) * 7; p += `M${f1(x)} ${f1(y0 + (i % 3) * 8)}C${f1(x + sw)} ${f1(y0 + h * .3)} ${f1(x - sw)} ${f1(y0 + h * .62)} ${f1(x + sw * .4)} ${f1(y1 - (i % 2) * 14)}`; } return clip(d, `<path d="${p}" stroke="${col}" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".55"/>`); };
+  const waves = (d, x0, x1, y0, y1, col) => { let p = ''; let row = 0; for (let y = y0 + 14; y < y1; y += 22, row++) for (let x = x0 + (row % 2) * 13; x < x1; x += 30) p += `M${f1(x)} ${f1(y)}q6 -7 12 0q4 5 9 1`; return clip(d, `<path d="${p}" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>`); };
+  function head(o) {
+    const sk = o.skin || SKIN.canaan, age = o.age || 0;
+    const e = Object.assign({ look: [0, 0], browIn: 0, browUp: 0, lid: 0, mouth: 0, smile: 0, tear: 0 }, o.ex || {});
+    const hairC = warmHair(o.hair || RP.hair[0]), beardC = warmHair(o.beardCol || o.hair || RP.hair[0]), browC = o.browCol || (age > .5 ? dk(beardC, .25) : dk(hairC, .1));
+    const curly = o.hairStyle === 'curly';
+    let s = '';
+    if (o.cover) s += fill(COVER_BACK, dk(o.cover.c1, .2));
+    if (o.hairStyle === 'wig') s += fill('M-60 -70C-56 -120 68 -132 100 -64C114 -28 112 40 106 86L30 92C40 52 40 22 34 -6C12 -40 -28 -54 -60 -70Z', dk(hairC, .1));
+    if (o.neck !== false) s += fill('M-20 70C-22 100 -24 130 -28 164L58 168C54 132 54 96 56 50Z', sk.b) + fill('M18 84C30 110 40 140 44 168L58 168C54 132 54 96 56 50Z', sk.d);
+    // face: base, the back plane in shade, the lit forehead plane
+    s += fill(FACE, sk.b);
+    s += split(FACE, 'M36 -120C60 -60 64 10 40 70C26 90 10 104 -6 112L120 120L120 -120Z', sk.d);
+    s += split(FACE, 'M-90 -120L10 -120C-14 -96 -40 -70 -52 -30L-90 -20Z', sk.l);
+    // nose: near-side shade plane and a nostril
+    s += fill('M-36 -6L-64 38L-58 49L-44 51L-38 45L-30 6Z', mx(sk.b, sk.d, .55));
+    s += ell(-50, 46, 4, 2.4, dk(sk.d, .3), 'opacity=".7"');
+    // cheek (flat rosy plane) and age lines (short planes, never outlines)
+    s += ell(-18, 34, 15, 10, sk.c, `opacity="${f2(.42 + e.tear * .15)}"`);
+    if (age > .3) s += `<g opacity="${f2(.45 * age)}" fill="${sk.d}">${fill('M-46 -46C-24 -52 0 -52 20 -46L20 -42C0 -47 -24 -47 -46 -42Z', sk.d)}${fill('M18 4L32 0L32 3L19 7Z', sk.d)}${fill('M18 12L32 13L31 16L18 15Z', sk.d)}</g>`;
+    if (!o.cover && o.hairStyle !== 'wig') s += fill(EAR, sk.b) + fill('M46 -2C54 -4 58 8 56 18C54 26 50 32 46 34C48 22 48 10 46 -2Z', sk.d);
+    // eyes: light almond, dark iris that looks around, lash wedge, lids
+    const eye = (cx, cy, w, h, near) => {
+      const lk = e.look, lid = clamp(e.lid), id = uid('rwe');
+      const hu = h * (1 - lid * .55), hl = h * .62;
+      const ax = cx - w / 2, bx = cx + w / 2;
+      const alm = `M${f1(ax)} ${f1(cy + 1)}C${f1(ax + w * .22)} ${f1(cy - hu)} ${f1(ax + w * .72)} ${f1(cy - hu * 1.05)} ${f1(bx)} ${f1(cy - 1)}C${f1(ax + w * .7)} ${f1(cy + hl)} ${f1(ax + w * .3)} ${f1(cy + hl)} ${f1(ax)} ${f1(cy + 1)}Z`;
+      const ir = w * (near ? .25 : .27), ix = cx + clamp(lk[0], -1, 1) * w * .2 - 1, iy = cy + clamp(lk[1], -1, 1) * h * .28;
+      let g = `<clipPath id="${id}"><path d="${alm}"/></clipPath><path d="${alm}" fill="#f6eee0"/><g clip-path="url(#${id})">`;
+      g += circ(ix, iy, ir, '#5a3622') + circ(ix, iy, ir * .55, PAL.ink) + circ(ix - ir * .35, iy - ir * .4, ir * .3, '#fffaf0');
+      g += fill(`M${f1(ax - 3)} ${f1(cy - h * 1.4)}H${f1(bx + 3)}V${f1(cy - hu * .35)}Q${f1(cx)} ${f1(cy - hu * .75)} ${f1(ax - 3)} ${f1(cy - hu * .35)}Z`, sk.b, `opacity="${f2(.25 + lid * .5)}"`);
+      g += `</g>`;
+      // upper lid lash: a tapered dark wedge along the top of the eye
+      const lw = near ? 3.6 : 2.6;
+      g += `<path d="M${f1(ax - 2)} ${f1(cy + 1.5)}C${f1(ax + w * .22)} ${f1(cy - hu - lw)} ${f1(ax + w * .72)} ${f1(cy - hu * 1.05 - lw)} ${f1(bx + 2)} ${f1(cy - 1)}C${f1(ax + w * .72)} ${f1(cy - hu * 1.05 + lw * .3)} ${f1(ax + w * .22)} ${f1(cy - hu + lw * .3)} ${f1(ax - 2)} ${f1(cy + 1.5)}Z" fill="${dk(hairC, .25)}"/>`;
+      if (e.tear > 0) g += `<path d="M${f1(ax + w * .1)} ${f1(cy + hl * .7)}C${f1(ax + w * .4)} ${f1(cy + hl * 1.25)} ${f1(ax + w * .8)} ${f1(cy + hl * 1.1)} ${f1(bx)} ${f1(cy + 1)}C${f1(ax + w * .8)} ${f1(cy + hl * 1.5)} ${f1(ax + w * .4)} ${f1(cy + hl * 1.6)} ${f1(ax + w * .1)} ${f1(cy + hl * .7)}Z" fill="#eef6f4" opacity="${f2(.85 * e.tear)}"/>`;
+      return g;
+    };
+    s += eye(-6, 0, 30, 12, true) + eye(-50, 1, 15, 10, false);
+    // brows: tapered wedges (sorrow lifts the inner ends)
+    const bi = e.browIn * 7, bu = e.browUp * 7;
+    s += wedge(-24, -18 - bi - bu, 13, -17 + bi * .25 - bu, 8, 3, browC) + wedge(-41, -18 - bi - bu, -58, -15 - bu, 6, 2.5, browC);
+    // beard (before the mouth, so the lips sit on it)
+    if (o.beard) {
+      const bl = o.beard === 'long' ? 1 : o.beard === 'full' ? .45 : 0;
+      const by = 108 + bl * 118, wx = bl * 16;
+      let bd = `M38 -2C46 18 54 40 54 ${f1(62 + bl * 20)}C${f1(54 + wx)} ${f1(by - 60)} ${f1(30 + wx * .5)} ${f1(by - 12)} 0 ${f1(by)}`;
+      if (bl > .5) bd += `C-10 ${f1(by - 4)} -14 ${f1(by - 16)} -22 ${f1(by - 14)}C-32 ${f1(by - 10)} -42 ${f1(by - 18)} -46 ${f1(by - 32)}C-56 ${f1(by - 32)} ${f1(-64 - wx)} ${f1(by - 48)} ${f1(-64 - wx)} ${f1(by - 66)}`;
+      else bd += `C-24 ${f1(by - 2)} ${f1(-52 - wx)} ${f1(by - 24)} ${f1(-62 - wx)} ${f1(by - 52)}`;
+      bd += `C${f1(-66 - wx)} ${f1(by - 80)} -64 74 -60 64C-50 70 -40 70 -34 66C-22 60 -10 46 2 34C16 22 28 10 38 -2Z`;
+      s += fill(bd, beardC) + split(bd, `M14 20C30 60 26 ${f1(by - 20)} -2 ${f1(by + 10)}L120 ${f1(by + 10)}L120 0Z`, dk(beardC, .14)) + split(bd, `M-120 40L-20 40C-34 ${f1(60 + bl * 40)} -46 ${f1(by - 40)} -60 ${f1(by)}L-120 ${f1(by)}Z`, lit(beardC, .1));
+      s += strands(bd, -60 - wx, 46 + wx * .5, 44, by - 8, hairTex(beardC), bl > .5 ? 6 : 5);
+      // moustache over the upper lip
+      s += fill('M-64 56C-62 48 -50 46 -40 50C-30 46 -16 46 -6 54C-14 58 -26 55 -34 56C-44 56 -54 58 -60 62C-62 62 -64 60 -64 56Z', beardC);
+    }
+    // mouth: closed lips; e.mouth opens it; e.smile curves it (-1 sad .. 1 smile)
+    const sm = e.smile * 4, mo = e.mouth;
+    if (mo > .05) {
+      const oh = 3 + mo * 12;
+      s += `<path d="M-60 ${f1(61 - sm)}C-52 ${f1(59)} -40 ${f1(59)} -34 ${f1(61 - sm)}C-38 ${f1(62 + oh)} -56 ${f1(62 + oh)} -60 ${f1(61 - sm)}Z" fill="#5a2620"/>`;
+      s += fill(`M-58 ${f1(61 - sm)}C-52 59 -40 59 -36 ${f1(61 - sm)}C-42 60.5 -52 60.5 -58 ${f1(61 - sm)}Z`, sk.lip);
+    } else {
+      s += `<path d="M-61 ${f1(62 - sm)}C-54 ${f1(60 + sm * .3)} -42 ${f1(60 + sm * .3)} -34 ${f1(62 - sm)}C-42 ${f1(63.6 + sm * .2)} -54 ${f1(63.6 + sm * .2)} -61 ${f1(62 - sm)}Z" fill="${dk(sk.lip, .2)}"/>`;
+      if (!o.beard) s += fill('M-56 65C-50 70 -42 70 -37 65C-44 66.5 -50 66.5 -56 65Z', sk.lip);
+    }
+    // hair
+    if (o.hairStyle !== 'none' && !o.cover) {
+      if (o.hairStyle === 'wig') {
+        s += fill(WIG, hairC) + split(WIG, 'M-80 -140L40 -140C10 -110 -20 -80 -40 -56L-80 -50Z', lit(hairC, .14)) + pat(WIG, 'hstripes', 'l', .1);
+        s += fill('M-66 -56C-50 -64 -20 -66 4 -58L4 -52C-20 -60 -50 -58 -66 -50Z', dk(hairC, .2));
+      } else {
+        const hd = curly ? HAIR_CURLY : HAIR_SHORT;
+        s += fill(hd, hairC) + split(hd, 'M-80 -140L60 -140C30 -116 0 -96 -30 -60L-80 -40Z', lit(hairC, .12)) + split(hd, 'M60 -120C90 -60 92 0 76 60L140 60L140 -120Z', dk(hairC, .2));
+        if (curly) s += waves(hd, -64, 100, -118, 30, hairTex(hairC));
+      }
+    }
+    if (o.circlet) s += `<path d="M-64 -56C-30 -74 20 -80 58 -66C72 -60 84 -50 92 -40" stroke="${PAL.goldDk}" stroke-width="8" fill="none"/><path d="M-63 -59C-30 -77 20 -83 57 -69" stroke="${PAL.goldLit}" stroke-width="3" fill="none"/>`;
+    // headcloth, front layer: framing the face, band at the brow, stripes down the fall
+    if (o.cover) {
+      const cv = o.cover;
+      s += fill(COVER_FRONT, cv.c1);
+      let inner = `<path d="M40 -40C54 20 56 120 66 230L140 230L140 -40Z" fill="${dk(cv.c1, .16)}"/><path d="M-80 -140L40 -140C0 -110 -30 -90 -60 -64L-80 -60Z" fill="${lit(cv.c1, .14)}"/>`;
+      if (cv.c2) for (let i = 0; i < 4; i++) inner += `<path d="M${-40 + i * 34} -140C${-10 + i * 30} -60 ${44 + i * 14} 40 ${70 + i * 12} 240" stroke="${cv.c2}" stroke-width="${i % 2 ? 4 : 9}" fill="none"/>`;
+      s += clip(COVER_FRONT, inner);
+      if (cv.band) s += `<path d="M-71 -60C-40 -72 0 -77 42 -64C56 -60 66 -54 74 -48" stroke="${cv.band}" stroke-width="10" fill="none"/>`;
+    }
+    // tear: a glistening drop on the near cheek
+    if (e.tear > .5) s += `<path d="M-2 10C-1 20 0 28 1 36" stroke="#f4faf8" stroke-width="2.6" opacity=".6" fill="none"/><path d="M1 34C-3 40 -2.5 46 1.5 47C5.5 46 6 40 1 34Z" fill="#f4faf8" opacity=".9"/>`;
+    const k = o.s || 1, m = o.dir === 1 ? -1 : 1;
+    return `<g transform="translate(${f1(o.x || 0)} ${f1(o.y || 0)}) scale(${f2(m * k)} ${f2(k)})${o.tilt ? ` rotate(${f2(o.tilt)} 10 110)` : ''}">${s}</g>`;
+  }
+  // the back of a head (figures seen from behind)
+  function backHead(o) {
+    let s;
+    if (o.cover) { const d = 'M-92 -50C-92 -132 92 -132 94 -50C98 30 112 120 132 200L-132 200C-112 120 -96 30 -92 -50Z'; s = fill(d, o.cover.c1) + split(d, 'M20 -140L160 -140L160 220L40 220Z', dk(o.cover.c1, .16)) + `<path d="M-64 -96C-20 -76 20 -76 64 -96" stroke="${o.cover.band || PAL.barkDk}" stroke-width="12" fill="none"/>`; }
+    else { const d = 'M-76 -40C-82 -112 72 -122 82 -40C88 10 72 70 42 100L-42 100C-72 70 -80 10 -76 -40Z'; const hc = warmHair(o.hair || RP.hair[0]); s = fill(d, hc) + split(d, 'M10 -140L140 -140L140 120L20 120Z', dk(hc, .16)) + split(d, 'M-100 -140L-10 -140L-60 0L-100 20Z', lit(hc, .1)) + waves(d, -80, 86, -100, 90, hairTex(hc)); }
+    return `<g transform="translate(${f1(o.x || 0)} ${f1(o.y || 0)}) scale(${f2(o.s || 1)})">${s}</g>`;
+  }
+
+  // ───────── hands: mittens with a shade plane and two finger divisions (wrist at 0,0, pointing +x) ─────────
+  function hand(type, sk, o = {}) {
+    let s = '';
+    const fd = (x0, y0, x1, y1) => fill(`M${x0} ${y0 - 1.8}L${x1} ${y1}L${x0} ${y0 + 1.8}Z`, sk.d);
+    const thumbTop = 'M8 -18C20 -32 40 -36 50 -30C52 -24 44 -20 34 -19Z';
+    if (type === 'fist') { // gripping something vertical at x≈44
+      const d = 'M-4 -24C16 -30 50 -32 66 -24C80 -16 82 16 70 26C54 34 18 32 -4 24Z';
+      s += fill(d, sk.b) + split(d, 'M-10 10C20 16 50 18 90 8L90 40L-10 40Z', sk.d);
+      s += fd(56, -20, 72, -2) + fd(68, -10, 78, 8);
+      s += fill('M4 -22C22 -36 46 -40 56 -32C58 -26 50 -22 42 -22C30 -20 18 -16 8 -12Z', sk.l);
+    } else if (type === 'cup') { // palm up, fingers together, a slight cup (side view)
+      const d = 'M-4 -14C26 -16 60 -17 90 -15C106 -14 114 -7 110 2C100 14 64 22 30 22C10 22 -4 16 -4 10Z';
+      s += fill(d, sk.b) + split(d, 'M-10 6C40 14 80 8 120 -2L120 30L-10 30Z', sk.d);
+      s += fd(66, -10, 100, -9) + fill('M18 -14C34 -28 54 -32 64 -28C66 -23 60 -19 52 -18C42 -16 32 -12 24 -8Z', sk.l);
+    } else if (type === 'bless' || type === 'open' || type === 'flat') { // fingers together (+x is up the fingers)
+      const k = type === 'flat' ? .8 : 1, cu = type === 'open' ? 6 : 0;
+      const d = `M0 ${f1(-20 * k)}C22 ${f1(-26 * k)} 50 ${f1(-27 * k)} 70 ${f1(-24 * k)}C90 ${f1(-22 * k + cu)} 110 ${f1(-19 * k + cu)} 117 ${f1(-9 * k + cu)}C121 ${f1(cu)} 119 ${f1(10 * k + cu)} 112 ${f1(14 * k + cu)}C98 ${f1(19 * k + cu)} 80 ${f1(21 * k + cu * .5)} 66 ${f1(22 * k)}C44 ${f1(26 * k)} 18 ${f1(25 * k)} 0 ${f1(20 * k)}Z`;
+      s += fill(d, sk.b) + split(d, `M-10 ${f1(7 * k)}C40 ${f1(12 * k)} 80 ${f1(12 * k + cu)} 130 ${f1(4 * k + cu)}L130 40L-10 40Z`, sk.d);
+      s += fd(70, -8 * k + cu * .4, 106, -6 * k + cu) + fd(70, 4 * k + cu * .4, 108, 5 * k + cu);
+      if (type !== 'flat') s += fill('M16 16C24 34 42 46 56 44C62 42 60 34 52 28C42 22 32 18 24 14Z', sk.l);
+    } else { // 'rest': hanging, fingers curled
+      const d = 'M-2 -18C18 -24 44 -26 62 -20C80 -14 88 0 84 14C80 26 66 30 52 28C34 26 14 24 -2 18Z';
+      s += fill(d, sk.b) + split(d, 'M-10 8C20 14 50 16 92 6L92 40L-10 40Z', sk.d);
+      s += fd(58, -8, 80, -2) + fd(56, 4, 78, 8);
+      s += fill(thumbTop, sk.l);
+    }
+    return `<g transform="translate(${f1(o.x || 0)} ${f1(o.y || 0)}) rotate(${f2(o.a || 0)}) scale(${f2(o.s || 1)} ${f2((o.s || 1) * (o.flip ? -1 : 1))})">${s}</g>`;
+  }
+  // a tapered limb through shoulder A, elbow B, wrist C; o.shade paints the lower-right half (o.m: -1 when mirrored)
+  function limb(A, B, C, wa, wb, wc, col, o = {}) {
+    const nrm = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+    const n1 = nrm(A, B), n2 = nrm(B, C), nb = [(n1[0] + n2[0]) / 2, (n1[1] + n2[1]) / 2];
+    const off = (p, n, w, sg) => [p[0] + sg * n[0] * w / 2, p[1] + sg * n[1] * w / 2];
+    const a1 = off(A, n1, wa, 1), b1 = off(B, nb, wb, 1), c1 = off(C, n2, wc, 1), a2 = off(A, n1, wa, -1), b2 = off(B, nb, wb, -1), c2 = off(C, n2, wc, -1);
+    const q = (p, c, e) => `M${f1(p[0])} ${f1(p[1])}Q${f1(c[0])} ${f1(c[1])} ${f1(e[0])} ${f1(e[1])}`;
+    const d = `${q(a1, b1, c1)}L${f1(c2[0])} ${f1(c2[1])}Q${f1(b2[0])} ${f1(b2[1])} ${f1(a2[0])} ${f1(a2[1])}Z`;
+    let s = fill(d, col);
+    if (o.shade) {
+      const m = o.m || 1, side = (m * nb[0] + nb[1]) > 0 ? 1 : -1; // which edge faces the plate's lower right
+      const e1 = side > 0 ? [a1, b1, c1] : [a2, b2, c2];
+      const mid = [[A[0] * .55 + e1[0][0] * .45, A[1] * .55 + e1[0][1] * .45], [B[0] * .55 + e1[1][0] * .45, B[1] * .55 + e1[1][1] * .45], [C[0] * .55 + e1[2][0] * .45, C[1] * .55 + e1[2][1] * .45]];
+      s += fill(`${q(mid[0], mid[1], mid[2])}L${f1(e1[2][0])} ${f1(e1[2][1])}Q${f1(e1[1][0])} ${f1(e1[1][1])} ${f1(e1[0][0])} ${f1(e1[0][1])}Z`, o.shade);
+    }
+    if (o.cuff) { const L = Math.hypot(C[0] - B[0], C[1] - B[1]) || 1, u = Math.min(.3, wc * .16 / L), p1 = [c1[0] + (b1[0] - c1[0]) * u, c1[1] + (b1[1] - c1[1]) * u], p2 = [c2[0] + (b2[0] - c2[0]) * u, c2[1] + (b2[1] - c2[1]) * u]; s += fill(poly([c1, p1, p2, c2]), o.cuff); }
+    return s;
+  }
+  // Egyptian broad collar (wesekh): flat rows of gold, lapis, carnelian and faience, a fringe of drops
+  function collar(x, y, k, o = {}) {
+    const G = PAL.ochre, rows = o.rows || [G, RP.lapis, G, RP.carnelian, G, RP.faience, G];
+    let s = '';
+    rows.forEach((c, i) => {
+      const r = 44 + i * 11, d = `M${f1(-r * 1.25)} ${f1(-8 + i * 1.5)}C${f1(-r)} ${f1(r * .9)} ${f1(r)} ${f1(r * .9)} ${f1(r * 1.25)} ${f1(-8 + i * 1.5)}`;
+      s += `<path d="${d}" stroke="${c}" stroke-width="10.5" fill="none"/>`;
+      if (c === G) s += `<path d="${d}" stroke="${PAL.goldLit}" stroke-width="3" fill="none" stroke-dasharray="3 7" opacity=".8"/>`;
+    });
+    const r = 44 + rows.length * 11;
+    for (let i = 0; i < 19; i++) { const u = i / 18, a = Math.PI * (.08 + .84 * u), px = -Math.cos(a) * r * 1.2, py = Math.sin(a) * r * .82 - 6; s += fill(`M${f1(px - 4)} ${f1(py)}L${f1(px + 4)} ${f1(py)}L${f1(px)} ${f1(py + 15)}Z`, i % 2 ? PAL.ochreDk : RP.carnelian); }
+    s += `<path d="M${f1(r * .3)} 0C${f1(r * .5)} ${f1(r * .6)} ${f1(r * .9)} ${f1(r * .5)} ${f1(r * 1.25)} -6L${f1(r * 1.3)} 30C${f1(r)} ${f1(r * .9)} ${f1(r * .4)} ${f1(r)} ${f1(r * .2)} ${f1(r * .7)}Z" fill="${PAL.ink}" opacity=".12"/>`;
+    return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(k)})">${s}</g>`;
+  }
+
+  // ───────── a standing robed figure, 3/4 view, facing left (style-1 units) ─────────
+  function figure(o) {
+    const dir = o.dir || -1, m = dir === 1 ? -1 : 1, SH = m; // SH: +1 → the shade side is local +x
+    const sk = (o.head && o.head.skin) || SKIN.canaan, rb = o.robe || { c1: '#b9946a' };
+    const hem = rb.hem === undefined ? -40 : rb.hem, st = o.stride || 0, c1 = rb.c1, sc = o.s || .3;
+    const kilt = !!o.kilt, legs = hem < -200 || o.legs;
+    const shC = dk(c1, .17), litC = lit(c1, .1);
+    let s = '';
+    const robeD = `M-40 -1214Q-118 -1198 -134 -1140L-130 -800L${f1(-198 - st * 46)} ${f1(hem + 4)}Q10 ${f1(hem + 32)} ${f1(220 + st * 30)} ${f1(hem + 14)}L150 -800L172 -1080Q170 -1180 60 -1216Z`;
+    const shadeP = SH > 0 ? `M54 -1230L64 -800L${f1(104 + st * 20)} ${f1(hem + 60)}L420 ${f1(hem + 60)}L420 -1300Z` : `M-50 -1230L-58 -800L${f1(-96 - st * 30)} ${f1(hem + 60)}L-420 ${f1(hem + 60)}L-420 -1300Z`;
+    const litP = SH > 0 ? `M-160 -1240L-104 -1200L-98 -800L${f1(-150 - st * 36)} ${f1(hem + 60)}L-420 ${f1(hem + 60)}L-420 -1240Z` : `M170 -1240L132 -1180L120 -800L${f1(168 + st * 22)} ${f1(hem + 60)}L420 ${f1(hem + 60)}L420 -1240Z`;
+    // legs and sandalled feet
+    const foot = (x, y, a, near) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(a)})">${fill('M30 -30C10 -36 -40 -28 -78 -12C-90 -6 -88 6 -74 8L38 8C46 0 42 -24 30 -30Z', near ? sk.b : sk.d)}${fill('M-84 4L42 4L42 12L-82 12Z', PAL.barkDk)}${fill('M-30 -26L-22 -26L-10 6L-18 6Z', PAL.barkDk)}</g>`;
+    const calf = (x0, x1, near) => {
+      const y0 = hem + 20, L = Math.hypot(x1 - x0, -40 - y0), ang = Math.atan2(-40 - y0, x1 - x0) * 180 / Math.PI - 90;
+      const d = `M-34 0C-40 ${f1(L * .3)} -30 ${f1(L * .72)} -20 ${f1(L)}L22 ${f1(L)}C30 ${f1(L * .74)} 52 ${f1(L * .36)} 40 0Z`;
+      return `<g transform="translate(${f1(x0)} ${f1(y0)}) rotate(${f2(ang)})">${fill(d, near ? sk.b : sk.d)}${near ? split(d, SH > 0 ? 'M8 -10L80 -10L80 2000L4 2000Z' : 'M-8 -10L-80 -10L-80 2000L-4 2000Z', sk.d) : ''}</g>`;
+    };
+    const fx = -86 - st * 120, nx = 50 + st * 100;
+    if (legs) s += calf(-70 - st * 40, fx + 10, false) + calf(60 + st * 30, nx - 6, true);
+    s += foot(fx, -6, -st * 8, false) + foot(nx, 4, st * 6, true);
+    // arms
+    const arm = (a, near) => {
+      if (!a) return '';
+      const A = near ? [124, -1128] : [-100, -1120];
+      const bare = a.bare || (kilt && !a.sleeve);
+      const col = bare ? (near ? sk.b : sk.d) : (a.sleeve || (near ? c1 : dk(c1, .1)));
+      let g = ell(A[0] + (near ? 6 : -4), A[1] + 18, bare ? 50 : 64, bare ? 58 : 72, col);
+      g += bare ? limb(A, a.e, a.w, 88, 66, 46, col, { shade: near ? sk.d : dk(sk.d, .1), m }) : limb(A, a.e, a.w, 120, 104, a.wide || 104, col, { shade: dk(col, .17), m, cuff: rb.trim || (rb.pc && rb.pc[0]) || dk(col, .3) });
+      if (a.band) g += `<path d="M${f1(a.w[0] - 22)} ${f1(a.w[1] - 30)}L${f1(a.w[0] + 22)} ${f1(a.w[1] + 30)}" stroke="${a.band}" stroke-width="14"/>`;
+      if (a.hand) g += hand(a.hand, near ? sk : Object.assign({}, sk, { b: sk.d, l: sk.b, d: dk(sk.d, .15) }), { x: a.w[0], y: a.w[1], a: a.ha || 0, s: a.hs || 1, flip: a.flip });
+      return g;
+    };
+    s += arm(o.arms && o.arms.far, false);
+    if (kilt) {
+      const torsoD = 'M-30 -1214C-76 -1206 -114 -1188 -132 -1150C-146 -1110 -140 -1040 -128 -980C-118 -920 -112 -860 -110 -790L136 -790C140 -860 150 -940 160 -1000C172 -1060 168 -1130 140 -1170C110 -1200 50 -1218 -30 -1214Z';
+      s += fill(torsoD, sk.b) + split(torsoD, shadeP, sk.d) + split(torsoD, 'M-150 -1200L-20 -1210L-60 -1060L-150 -1000Z', sk.l);
+      s += fill('M-126 -1000C-60 -972 60 -970 150 -1000L148 -986C60 -958 -60 -960 -124 -986Z', sk.d) + ell(4, -860, 6, 9, sk.d);
+      const kiltD = `M-128 -800C-40 -780 60 -780 150 -800C${f1(170 + st * 20)} -620 ${f1(196 + st * 30)} -480 ${f1(206 + st * 30)} ${f1(hem + 10)}C100 ${f1(hem + 30)} -80 ${f1(hem + 24)} ${f1(-180 - st * 40)} ${f1(hem + 4)}C${f1(-160 - st * 30)} -500 -140 -640 -128 -800Z`;
+      const kc = c1 === '#b9946a' ? RP.linen : c1;
+      s += fill(kiltD, kc) + split(kiltD, shadeP, dk(kc, .13));
+      if (rb.pleats) s += pat(kiltD, 'stripes', 'd', .08);
+      s += fill(`M60 -784L-6 ${f1(hem + 28)}L124 ${f1(hem + 26)}Z`, lit(kc, .3)) + split(kiltD, `M60 -784L-6 ${f1(hem + 28)}L20 ${f1(hem + 28)}Z`, dk(kc, .08));
+      s += `<path d="M-130 -806C-40 -784 60 -784 152 -806" stroke="${o.sash || RP.linenDk}" stroke-width="20" fill="none"/>`;
+    } else {
+      s += fill(robeD, c1);
+      let inner = '';
+      const pc = rb.pc || [dk(c1, .3), lit(c1, .3)];
+      if (rb.pat === 'stripes') for (let i = -6; i < 8; i++) { const w = i % 3 === 0 ? 22 : 9, x0 = i * 54; inner += fill(poly([[x0 - w / 2, -1260], [x0 + w / 2, -1260], [x0 * 1.36 + w * .7, 60], [x0 * 1.36 - w * .7, 60]]), pc[(i + 12) % pc.length], 'opacity=".85"'); }
+      if (rb.pat === 'zig') for (let j = 0; j < 10; j++) { const y = -1150 + j * 118; let d = `M-280 ${y}`; for (let x = -280; x <= 300; x += 36) d += `L${x + 18} ${y + (Math.round(x / 36) % 2 ? 16 : -16)}`; inner += `<path d="${d}" stroke="${pc[j % pc.length]}" stroke-width="11" fill="none" opacity=".85"/>` + fill(rect(-300, y + 34, 620, 7), pc[(j + 1) % pc.length], 'opacity=".6"'); }
+      if (rb.pat === 'band') { const y = hem - 110; inner += fill(rect(-320, y, 640, 34), pc[0]) + fill(rect(-320, y + 44, 640, 10), pc[1] || pc[0]); for (let x = -300; x < 320; x += 40) inner += fill(`M${x} ${y + 17}l12 -11l12 11l-12 11Z`, lit(c1, .35)); }
+      if (rb.pleats) inner += pat(robeD, 'stripes', 'd', .07);
+      inner += fill(shadeP, shC, 'opacity=".9"') + fill(litP, litC, 'opacity=".9"');
+      inner += pat(robeD, 'weave', 'd', .06);
+      inner += fill(rect(-320, hem - 26, 640, 60), dk(c1, .26), 'opacity=".55"');
+      s += clip(robeD, inner);
+      // neckline
+      s += `<path d="M-62 -1208C-30 -1184 30 -1180 84 -1206" stroke="${rb.trim || dk(c1, .28)}" stroke-width="12" fill="none"/>`;
+      if (o.sash) s += fill('M-130 -802C-40 -780 60 -780 150 -804L148 -740C60 -720 -40 -720 -126 -742Z', o.sash) + fill('M-130 -802C-40 -780 60 -780 150 -804L150 -786C60 -764 -40 -764 -129 -786Z', lit(o.sash, .18)) + fill(SH > 0 ? 'M92 -746L112 -748L122 -580L100 -578Z M118 -748L138 -750L150 -610L130 -606Z' : 'M-92 -742L-112 -744L-118 -580L-98 -578Z', dk(o.sash, .1));
+    }
+    if (o.mantle) {
+      const mt = o.mantle, md = 'M150 -1150C176 -1100 186 -900 194 -700C200 -560 206 -400 210 -280L124 -250C64 -420 4 -640 -116 -900C-90 -1000 -40 -1100 20 -1176C60 -1192 120 -1184 150 -1150Z';
+      s += fill(md, mt.c1) + split(md, SH > 0 ? 'M90 -1200L240 -1200L240 -200L130 -200C140 -500 120 -900 90 -1200Z' : 'M-140 -1000L60 -1180L20 -900L-40 -700Z', dk(mt.c1, .18)) + pat(md, 'weave', 'd', .07);
+      if (mt.edge) s += `<path d="M-116 -900C4 -640 64 -420 124 -250" stroke="${mt.edge}" stroke-width="14" fill="none"/>`;
+    }
+    // neck, collar, head
+    if (!o.back) s += fill('M-36 -1290C-38 -1250 -40 -1226 -44 -1196L54 -1190C50 -1222 50 -1250 52 -1300Z', sk.b) + fill('M10 -1290C14 -1250 22 -1220 54 -1190L52 -1300Z', sk.d);
+    if (o.collar) s += collar(10, -1196, 1);
+    if (o.behind) s += o.behind;
+    if (o.back) s += backHead(Object.assign({ x: -4, y: -1350, s: 1 }, o.head || {}));
+    else s += head(Object.assign({ x: -10, y: -1350, s: 1, neck: false }, o.head || {}, { dir: -1 }));
+    if (o.hold) s += o.hold;
+    s += arm(o.arms && o.arms.near, true);
+    if (o.front) s += o.front;
+    return `<g transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${f2(m * sc)} ${f2(sc)})">${s}</g>`;
+  }
+  // a walking brother (far or mid-distance), facing left toward Egypt (as style 1's walker)
+  function walker(x, y, sc, i, o = {}) {
+    const rb = Object.assign({ hem: -330 }, RP.robes[i % 10]);
+    const hd = { skin: SKIN.canaan, beard: i % 3 === 2 ? 'short' : 'full', hair: RP.hair[i % 5], hairStyle: 'curly', ex: { look: [-.4, 0] } };
+    if (i % 2 === 0) hd.cover = RP.covers[(i / 2) % 4];
+    const staff = o.staff !== false && i % 2 === 1;
+    return figure(Object.assign({ x, y, s: sc, dir: -1, robe: rb, stride: o.stride === undefined ? .35 : o.stride, sash: RP.sashes[i % 4], head: hd,
+      arms: { near: { e: [160, -870], w: [100, -680], hand: staff ? 'fist' : 'rest', ha: staff ? -96 : 96 }, far: { e: [-210, -880], w: [-300, -720], hand: 'rest', ha: 120 } },
+      hold: staff ? staffD(120, -1380, 80, 0) : '', front: pouch({ x: 40, y: -700, s: 1.1, a: 6 }) }, o));
+  }
   const staffD = (x0, y0, x1, y1, crook) => wedge(x0, y0, x1, y1, 24, 26, PAL.wood) + wedge(x0 - 6, y0 + 10, x1 - 6, y1, 7, 7, PAL.woodLit) + (crook ? `<path d="M${x0} ${y0}C${x0 - 20} ${y0 - 34} ${x0 - 54} ${y0 - 24} ${x0 - 56} ${y0 + 8}" stroke="${PAL.wood}" stroke-width="24" fill="none"/>` : '');
   // ───────── animals and objects (no people) ─────────
   function camel(x, y, k, o = {}) { // facing right, feet at y=0
@@ -302,14 +586,13 @@ if (STYLE_V2) (() => {
   const paperOver = (k = 1) => `<rect width="1920" height="1080" fill="url(#rwaVig)" opacity="${f2(k)}"/>`;
   const vigDef = (col = '#5a3a26', a = .32) => `<radialGradient id="rwaVig" cx=".5" cy=".5" r=".72"><stop offset=".62" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}" stop-opacity="${a}"/></radialGradient>`;
 
-  RW.FK = { RP, staffD, donkey, donkeyEar, DK, camel, sheep, bird, cat, goldenCup, sealRing, cushion, basket, wateringCan, spade, pouch, silverBits, sack, shadow, cracks, deadVine, deadTree, tent, column, heap, paperOver, vigDef, clip, ell, circ, wedge, ellD, rnd };
+  RW.FK = { RP: RPK, staffD, donkey, donkeyEar, DK, camel, sheep, bird, cat, goldenCup, sealRing, cushion, basket, wateringCan, spade, pouch, silverBits, sack, shadow, cracks, deadVine, deadTree, tent, column, heap, paperOver, vigDef, clip, ell, circ, wedge, ellD, rnd };
 
   // ═════════════ (scenes follow) ═════════════
   // ═════════════ EP1 · JERUSALEM (plate 0,0,1920,1080 at k2.0) ═════════════
   // The great arched window becomes a cut-paper mosaic: slate and teal sky panes with cream gaps (no black leads),
-  // honey glory rays from a light at the top (abstract light only), David's city walls and gate, and the gifts the people
-  // gave for the temple (gold, silver, cedar, precious stones) heaped on a stone dais; a laden camel and donkey bring more.
-  // No people (cast rule): the gifts themselves stand where David stood (960,1000).
+  // honey glory rays from a light at the top (abstract light only), David's city walls and gate, the people bringing
+  // gold, silver, wood and stones, and King David (old, grey-bearded, crowned) with his arms raised in prayer.
   const ARCH = 'M200 1080V420C200 120 560 -20 960 -20C1360 -20 1720 120 1720 420V1080Z';
   const shrink = (pts, g) => { const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length; return pts.map(([x, y]) => { const dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy) || 1; return [x - dx / l * g, y - dy / l * g]; }); };
   function archPts() { // points along the arch from bottom-left round to bottom-right, with outward normals
@@ -320,28 +603,22 @@ if (STYLE_V2) (() => {
     for (let y = 480; y <= 1080; y += 60) P.push([1720, y, 1, 0]);
     return P;
   }
-  // the gathered offering on its dais: gold vessels and bars, silver, cedar beams, a chest of precious stones
-  function giftDais() {
-    let g = '';
-    const st = (x0, x1, y, h, c) => fill(rect(x0, y - h, x1 - x0, h), c) + fill(rect(x0, y - h, x1 - x0, 8), lit(c, .2)) + fill(rect(x1 - 40, y - h, 40, h), dk(c, .16)) + pat(rect(x0, y - h, x1 - x0, h), 'brick', 'd', .12);
-    g += ell(960, 1012, 380, 26, '#6a4a30', 'opacity=".25"') + st(600, 1320, 1010, 50, '#cdb083') + st(680, 1240, 962, 44, '#d9bd91');
-    // cedar beams (left)
-    g += `<g transform="translate(770 918) rotate(-4)">${[0, 1, 2].map(k => { const y = -k * 26, x = k * 12; return fill(rect(x - 80, y - 24, 160, 26), k % 2 ? PAL.woodLit : PAL.wood) + fill(rect(x - 80, y - 8, 160, 9), PAL.woodDk) + ell(x - 80, y - 11, 8, 13, PAL.woodLit) + ell(x - 80, y - 11, 4, 7, PAL.wood); }).join('')}</g>`;
-    // silver: bars and a bowl (right)
-    for (let i = 0; i < 6; i++) { const row = i < 3 ? 0 : i < 5 ? 1 : 2, px = 1100 + (i - [1, 3.5, 5][row]) * 44, py = 918 - row * 20; g += fill(`M${px - 22} ${py}L${px - 16} ${py - 18}L${px + 16} ${py - 18}L${px + 22} ${py}Z`, RP.silver) + fill(`M${px + 6} ${py - 18}L${px + 16} ${py - 18}L${px + 22} ${py}L${px + 10} ${py}Z`, RP.silverDk) + fill(rect(px - 14, py - 18, 22, 4), RP.silverLit); }
-    const sb = 'M1150 880C1154 914 1226 914 1230 880Z'; g += fill(sb, RP.silver) + split(sb, rect(1196, 870, 40, 50), RP.silverDk) + ell(1190, 880, 40, 9, RP.silverLit) + ell(1190, 880, 32, 6, RP.silver);
-    // gold in the middle: a tall ewer, cups and bars
-    for (let i = 0; i < 7; i++) { const row = i < 4 ? 0 : i < 6 ? 1 : 2, px = 960 + (i - [1.5, 4.5, 6][row]) * 46, py = 918 - row * 22; g += fill(`M${px - 22} ${py}L${px - 16} ${py - 20}L${px + 16} ${py - 20}L${px + 22} ${py}Z`, PAL.gold) + fill(`M${px + 6} ${py - 20}L${px + 16} ${py - 20}L${px + 22} ${py}L${px + 10} ${py}Z`, PAL.goldDk) + fill(rect(px - 14, py - 20, 22, 5), PAL.goldLit); }
-    const ew = 'M940 852C918 820 920 770 944 744L942 712C930 706 932 696 944 694L976 694C988 696 990 706 978 712L976 744C1000 770 1002 820 980 852Z';
-    g += fill(ew, PAL.gold) + split(ew, rect(966, 680, 60, 180), PAL.goldDk) + split(ew, rect(900, 680, 46, 180), PAL.goldLit) + fill(rect(926, 784, 68, 8), PAL.goldDk) + circ(948, 788, 3.4, RP.carnelian) + circ(972, 788, 3.4, RP.lapis);
-    g += `<path d="M978 750C1010 746 1014 800 984 812" stroke="${PAL.goldDk}" stroke-width="8" fill="none"/>` + fill('M940 712L912 690L918 684L944 700Z', PAL.gold);
-    g += goldenCup(876, 868, .62) + goldenCup(1044, 868, .62);
-    // the chest of precious stones in front
-    const ch = 'M900 1000L1020 1000L1012 952L908 952Z';
-    g += fill(ch, PAL.woodDk) + split(ch, rect(980, 940, 60, 70), dk(PAL.woodDk, .2)) + fill(rect(900, 990, 120, 10), PAL.gold) + fill(rect(906, 952, 108, 8), PAL.gold);
-    [[924, 946, RP.carnelian], [948, 940, RP.faience], [972, 944, RP.lapis], [996, 946, PAL.ochre], [960, 932, PAL.plumLit], [936, 930, RP.faience]].forEach(([x, y, c]) => { g += fill(`M${x - 13} ${y}L${x} ${y - 14}L${x + 13} ${y}L${x} ${y + 12}Z`, c) + fill(`M${x - 13} ${y}L${x} ${y - 14}L${x} ${y}Z`, lit(c, .3)) + fill(`M${x} ${y}L${x + 13} ${y}L${x} ${y + 12}Z`, dk(c, .2)); });
-    return g;
+  // a gift bearer: folk figure facing David, holding the gift up in cupped hands (style-1 positions/scales)
+  function giftHeld(kind) {
+    if (kind === 'gold') { const d = 'M-60 -40L60 -40L44 0L-44 0Z'; return fill(d, PAL.gold) + split(d, rect(10, -50, 70, 60), PAL.goldDk) + fill(rect(-50, -40, 100, 10), PAL.goldLit) + fill('M-36 -80L36 -80L28 -40L-28 -40Z', PAL.gold) + fill('M-36 -80L36 -80L34 -70L-34 -70Z', PAL.goldLit); }
+    if (kind === 'silver') { const d = 'M-70 -50C-66 0 66 0 70 -50Z'; return fill(d, RP.silver) + split(d, rect(10, -60, 80, 70), RP.silverDk) + ell(0, -50, 70, 14, RP.silverLit) + ell(0, -50, 56, 9, RP.silver); }
+    if (kind === 'wood') { const d = 'M-150 -20L150 -60L156 -24L-144 16Z'; return fill(d, PAL.wood) + split(d, 'M-160 0L160 -40L160 40L-160 40Z', PAL.woodDk) + ell(-147, -2, 10, 18, PAL.woodLit) + `<path d="M-100 -12L100 -40" stroke="${PAL.woodDk}" stroke-width="3" opacity=".5"/>`; }
+    const d = 'M0 -80L44 -40L0 0L-44 -40Z'; return fill(d, RP.faience) + fill('M0 -80L-44 -40L0 -40Z', lit(RP.faience, .3)) + fill('M0 -40L44 -40L0 0Z', dk(RP.faience, .2));
   }
+  function bearer(x, y, k, dir, i, gift) {
+    const rb = [{ c1: '#7d9466', pat: 'zig', pc: ['#efe3c8', '#4b6270'] }, { c1: '#b65c46', pat: 'band', pc: ['#efe3c8', '#d9a64d'] }, { c1: '#d4a456', pat: 'stripes', pc: ['#9a5a3a', '#efe3c8'] }, { c1: '#5f908e', pat: 'band', pc: ['#efe3c8', '#bf5f48'] }, { c1: '#e2d2ae', pat: 'stripes', pc: ['#a0603e', '#e2d2ae'] }, { c1: '#5c7484', pat: 'zig', pc: ['#efe3c8', '#d9a64d'] }][i];
+    const hd = { skin: i % 2 ? SKIN.canaan : SKIN.joseph, hair: RP.hair[i % 5], hairStyle: 'curly', beard: i === 2 || i === 4 ? null : (i % 2 ? 'full' : 'short'), ex: { look: [-.6, -.35], smile: .35 }, tilt: 4 };
+    if (i === 1 || i === 3) hd.cover = RP.covers[i === 1 ? 0 : 2];
+    return figure({ x, y, s: k * .152, dir, robe: Object.assign({ hem: -40 }, rb), sash: RP.sashes[i % 4], head: hd,
+      arms: { near: { e: [70, -900], w: [-110, -968], hand: 'cup', ha: 186, flip: true }, far: { e: [-150, -910], w: [-250, -990], hand: 'cup', ha: 184, flip: true } },
+      front: `<g transform="translate(-180 -984)">${giftHeld(gift)}</g>` });
+  }
+  function davidCrown() { const d = 'M-70 -70L-80 -150L-44 -108L-14 -168L16 -110L52 -160L84 -66C40 -84 -20 -86 -70 -70Z'; return fill(d, PAL.gold) + split(d, 'M14 -200L120 -200L120 -40L14 -60Z', PAL.goldDk) + fill('M-70 -70C-20 -86 40 -84 84 -66L82 -54C40 -72 -20 -74 -72 -58Z', PAL.goldLit) + circ(-14, -168, 9, RP.carnelian) + circ(2, -84, 8, RP.lapis); }
   RW.jerusalem = () => {
     let s = '';
     // the warm stone wall around the window
@@ -380,11 +657,15 @@ if (STYLE_V2) (() => {
     const gr1 = 'M200 1080V640H1720V1080Z', gr2 = 'M200 820C600 770 1300 770 1720 820V1080H200Z';
     g += fill(gr1, '#b58f5e') + pat(gr1, 'hstripes', 'd', .06) + fill(gr2, '#c6a170') + pat(gr2, 'grid', 'd', .08);
     g += fill('M200 640H1720V660C1300 680 600 680 200 660Z', '#9d7a50');
-    // the gifts gathered for the temple; a laden camel (left) and a laden donkey (right) bring more; swallows by the walls
-    g += shadow(420, 984, 230) + camel(420, 984, .78, {});
-    g += shadow(1500, 984, 200) + donkey({ x: 1500, y: 984, s: .34, dir: -1, pack: { c1: '#d6c09a', c2: PAL.coralDk, full: true } });
-    g += giftDais();
-    g += bird(640, 300, .9, { fly: true, col: PAL.slate, breast: PAL.milk }) + bird(1290, 250, .8, { fly: true, dir: 1, col: PAL.slate, breast: PAL.milk }) + bird(1420, 330, .7, { fly: true, dir: 1, col: PAL.slate, breast: PAL.milk });
+    // the people bringing their gifts (left group faces right, right group faces left)
+    g += bearer(470, 930, 1, 1, 1, 'silver') + bearer(340, 960, 1.15, 1, 0, 'gold') + bearer(590, 980, 1.2, 1, 2, 'wood');
+    g += bearer(1450, 930, 1, -1, 4, 'gold') + bearer(1580, 960, 1.15, -1, 3, 'stone') + bearer(1330, 980, 1.2, -1, 5, 'silver');
+    // KING DAVID: old, grey-bearded, crowned, arms raised in prayer
+    const stole = fill('M-40 -1200L30 -1204L44 -40L-30 -40Z', PAL.ochre) + fill('M-40 -1200L-6 -1202L-4 -40L-30 -40Z', PAL.ochreLit) + pat('M-40 -1200L30 -1204L44 -40L-30 -40Z', 'chev', 'd', .16) + [-1000, -760, -520, -280].map(y => fill(rect(-34, y, 74, 12), RP.carnelian)).join('');
+    const dvHead = { skin: SKIN.old, hair: RP.grey, beardCol: RP.grey, hairStyle: 'short', beard: 'long', age: .9, tilt: 10, ex: { look: [-.3, -.9], smile: .4, lid: .15 } };
+    g += figure({ x: 960, y: 1004, s: .345, dir: -1, robe: { c1: '#a14f40', pat: 'band', pc: [PAL.ochre, PAL.ochreLit], hem: -40, trim: PAL.ochre }, sash: PAL.plum, head: dvHead,
+      arms: { near: { e: [250, -1390], w: [300, -1640], hand: 'open', ha: -82 }, far: { e: [-220, -1380], w: [-280, -1630], hand: 'open', ha: -100 } },
+      behind: stole, hold: `<g transform="translate(-10 -1350) rotate(10 10 110)">${davidCrown()}</g>` });
     // the gathered offering: gold bars and cups, silver, cedar beams, precious stones
     const bars = (x, y, c, cl, cd, n, seed) => { const rr = rnd(seed); let b = ''; for (let i = 0; i < n; i++) { const row = i < 5 ? 0 : i < 8 ? 1 : 2, px = x + (i - [2, 6, 8.5][row]) * 40 + rr() * 6, py = y - row * 22; const d = `M${f1(px - 22)} ${f1(py)}L${f1(px - 16)} ${f1(py - 20)}L${f1(px + 16)} ${f1(py - 20)}L${f1(px + 22)} ${f1(py)}Z`; b += fill(d, c) + fill(`M${f1(px + 6)} ${f1(py - 20)}L${f1(px + 16)} ${f1(py - 20)}L${f1(px + 22)} ${f1(py)}L${f1(px + 10)} ${f1(py)}Z`, cd) + fill(rect(px - 14, py - 20, 22, 5), cl); } return b; };
     g += bars(700, 1046, PAL.gold, PAL.goldLit, PAL.goldDk, 9, 3) + bars(1220, 1046, RP.silver, RP.silverLit, RP.silverDk, 9, 5);
@@ -424,8 +705,7 @@ if (STYLE_V2) (() => {
 
   // ═════════════ EP1 · EDEN (plate 0,0,1920,1080 at k2.0) ═════════════
   // A stacked folk landscape: teal-to-cream sky, folk sun rising behind hazed peaks (1240,380), hill bands with tree rows,
-  // the river leaving Eden from a spring (990,652) in four heads, fruit trees, peaceable animals, and (where style 1 had Adam)
-  // a young tree just planted in fresh soil, a watering can and a spade beside it, a robin on its twig. No people (cast rule).
+  // the river leaving Eden from a spring (990,652) in four heads, fruit trees, peaceable animals, Adam kneeling to plant.
   const EH = '#eee0c4', eh = (c, k) => mx(c, EH, k);
   const crSpline = (P, n = 8) => { const out = []; for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)]; for (let j = 0; j < n; j++) { const t = j / n, t2 = t * t, t3 = t2 * t; out.push(p1.map((_, k) => .5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3))); } } out.push(P[P.length - 1]); return out; };
   // a band along a centre line; P = [[x, y, width], ...]; returns {d, top, bot} (top/bot edges as point lists)
@@ -493,21 +773,36 @@ if (STYLE_V2) (() => {
     return `<g transform="translate(${x} ${y}) scale(${k})">${g}</g>`;
   }
   const rabbit = (x, y, k) => { const C = '#b19d86'; let g = ell(0, -13, 19, 13, C) + lune(0, -13, 19, 13, 330, 140, dk(C, .18)) + circ(15, -25, 9, C) + wedge(12, -30, 8, -50, 6, 4, C) + wedge(18, -30, 22, -48, 6, 4, dk(C, .12)) + circ(18, -26, 1.8, PAL.ink) + circ(-18, -12, 5, PAL.milk); return `<g transform="translate(${x} ${y}) scale(${k})">${g}</g>`; };
-  // the young tree in fresh soil, with the gardener's tools laid beside it (the r03/r05 cameras frame it: 1040..1360 × 600..880)
-  function youngTree() {
-    let g = ell(1200, 872, 170, 16, '#4e5a36', 'opacity=".22"');
-    const soil = 'M1086 870C1100 834 1230 826 1306 858C1290 880 1130 886 1086 870Z';
-    g += fill(soil, '#7a5536') + split(soil, 'M1080 800L1310 800L1110 876Z', '#94704c') + [[1120, 862], [1160, 854], [1250, 864], [1210, 850]].map(([px, py]) => ell(px, py, 7, 4, '#5e3f28')).join('');
-    g += wedge(1192, 858, 1196, 640, 13, 7, PAL.woodDk) + wedge(1190, 858, 1194, 640, 5, 3, PAL.wood);
-    g += wedge(1194, 720, 1150, 676, 5, 3, PAL.woodDk) + wedge(1195, 690, 1236, 650, 5, 3, PAL.woodDk);
-    const lv = [[1150, 676, .95, -60, PAL.sage], [1140, 700, .8, -100, PAL.sageDk], [1236, 650, .9, 50, PAL.sage], [1246, 676, .8, 96, PAL.sageDk], [1196, 636, .85, -6, PAL.sageLit], [1176, 618, .7, -30, PAL.sage], [1216, 620, .7, 30, PAL.sage], [1170, 744, .75, -80, PAL.sageDk], [1222, 730, .75, 80, PAL.sage]];
-    lv.forEach(([x, y, k, r, c]) => g += GEO.leaf(x, y, k, r, c));
-    g += GEO.acorn(1226, 700, .22);
-    // a robin on the twig, two sprouts in the soil
-    g += bird(1150, 672, .7, { col: '#8a6a50', breast: PAL.coral });
-    g += wedge(1130, 862, 1128, 846, 3, 2, PAL.mossDk) + GEO.leaf(1124, 846, .3, -40, PAL.sage) + GEO.leaf(1134, 846, .3, 40, PAL.sage);
-    // the tools
-    g += wateringCan(1330, 872, .9) + spade(1046, 900, 1, -4);
+  // ADAM — kneeling, tending a young tree; modest knee-length tunic; facing left (style-1 placement 1040..1360 × 588..870)
+  function adam() {
+    const sk = SKIN.adam, T = '#c99c64', TD = dk(T, .18), TL = lit(T, .14);
+    let g = '';
+    // fresh soil and the sapling
+    const soil = 'M1036 866C1050 830 1170 822 1246 852C1230 874 1080 880 1036 866Z';
+    g += fill(soil, '#7a5536') + split(soil, 'M1030 800L1260 800L1060 870Z', '#94704c') + [[1070, 858], [1110, 850], [1200, 860], [1160, 846]].map(([px, py]) => ell(px, py, 7, 4, '#5e3f28')).join('');
+    g += wedge(1122, 850, 1124, 650, 9, 5, PAL.woodDk);
+    g += GEO.leaf(1104, 712, .9, -58, PAL.sage) + GEO.leaf(1146, 694, .85, 54, PAL.sageDk) + GEO.leaf(1112, 672, .7, -30, PAL.sage) + GEO.leaf(1132, 652, .7, 22, PAL.sage) + GEO.leaf(1124, 640, .55, 0, PAL.sageLit);
+    // far (back) leg: knee down, shin along the ground, toes to the right
+    g += wedge(1316, 774, 1296, 840, 46, 34, sk.d) + circ(1294, 842, 15, sk.d) + wedge(1292, 846, 1358, 849, 28, 18, sk.d);
+    g += fill('M1352 836C1360 832 1372 836 1376 852L1350 855Z', dk(sk.d, .12)) + wedge(1292, 852, 1356, 853, 6, 4, dk(sk.d, .16));
+    // tunic: body and the skirt laid over the forward thigh
+    const tun = 'M1226 652C1252 640 1286 642 1304 656C1324 690 1334 740 1338 790C1310 806 1270 806 1246 798C1232 790 1214 784 1204 772C1206 756 1222 748 1240 746C1236 720 1226 690 1226 652Z';
+    g += fill(tun, T) + split(tun, 'M1290 630L1360 630L1360 820L1300 820C1306 760 1300 700 1290 630Z', TD) + split(tun, 'M1200 630L1250 630C1236 660 1232 700 1236 744L1200 760Z', TL) + pat(tun, 'weave', 'd', .05);
+    g += `<path d="M1206 776C1224 790 1246 800 1270 804C1300 808 1322 802 1338 792" stroke="${PAL.coralDk}" stroke-width="6" fill="none"/><path d="M1206 776C1224 790 1246 800 1270 804C1300 808 1322 802 1338 792" stroke="${PAL.milk}" stroke-width="2" fill="none" stroke-dasharray="4 8" opacity=".8"/>`;
+    g += `<path d="M1240 740C1270 748 1306 746 1330 736" stroke="${PAL.woodDk}" stroke-width="7" fill="none"/>` + wedge(1300, 744, 1296, 774, 5, 4, PAL.woodDk);
+    // forward leg: knee up at 1200,762, shin down, foot pointing left
+    g += limb([1222, 770], [1200, 764], [1206, 846], 30, 32, 22, sk.b, { shade: sk.d });
+    g += fill('M1222 840C1222 852 1214 856 1176 856C1168 856 1166 848 1176 844C1190 840 1208 836 1222 840Z', sk.b) + fill('M1176 852H1222V857H1176Z', sk.d);
+    // far arm: holding the sapling stem
+    g += limb([1236, 672], [1196, 706], [1140, 712], 26, 22, 18, sk.d, {});
+    g += hand('fist', Object.assign({}, sk, { b: sk.d, l: sk.b, d: dk(sk.d, .15) }), { x: 1144, y: 712, a: 182, s: .26, flip: true });
+    // neck and head
+    g += fill('M1244 640L1240 660L1268 662L1266 640Z', sk.b) + fill('M1258 640L1266 640L1268 662L1258 660Z', sk.d);
+    g += head({ x: 1262, y: 616, s: .3, skin: sk, hair: '#3b2820', hairStyle: 'curly', beard: 'short', tilt: -12, ex: { look: [-.7, .6], lid: .3, smile: .45 } });
+    // shoulder cap and near arm patting the soil
+    g += ell(1266, 670, 18, 16, T) + lune(1266, 670, 18, 16, 300, 120, TD);
+    g += limb([1262, 676], [1226, 762], [1172, 822], 26, 22, 18, sk.b, { shade: sk.d });
+    g += hand('flat', sk, { x: 1174, y: 820, a: 140, s: .3 });
     return g;
   }
   RW.eden = () => {
@@ -570,13 +865,13 @@ if (STYLE_V2) (() => {
     const fg = waveTop(1000, 10, 5.1, 1.2);
     land += fill(fg, '#87a06e') + pat(fg, 'leaves', 'd', .08);
     s += STYLE.paint(land, 'paint');
-    // the animals and the newly planted tree
+    // the animals and Adam
     let fig = '';
     fig += shadowE(600, 770, 90) + deer(560, 770, .9);
     fig += shadowE(1500, 872, 150) + lion(1500, 870, 1);
     fig += shadowE(1404, 902, 60) + lamb(1404, 900, 1.05);
     fig += rabbit(380, 968, 1) + rabbit(432, 982, .9);
-    fig += youngTree();
+    fig += ell(1240, 862, 140, 14, '#4e5a36', 'opacity=".22"') + adam();
     s += STYLE.paint(fig, 'soft');
     // foreground flowers and tufts
     const rf = rnd(77); let fl = '';
