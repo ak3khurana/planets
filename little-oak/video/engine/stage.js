@@ -62,7 +62,9 @@ async function boot(tlUrl, only) {
 //  - WARM_GRADE: a gentle warm grade that trims saturation a little (calmer, warmer picture);
 //  - EPISODE.style = { grade, cta, ctaDur }: an episode may replace the grade, and sets `cta` (seconds) for the
 //    grown-ups' Like/Subscribe/Share reminder (FX.cta). Shorts and stills set NO_CTA = true.
-const WARM_GRADE = 'saturate(0.95) sepia(0.035)';
+// Style 2's flat gouache plates read a little misty on screen, so its grade adds a touch of contrast and colour
+// (measured on Ep1 stills: colourfulness about +5, still inside the 35-60 target and the saturation limit).
+const WARM_GRADE = STYLE_V2 ? 'saturate(1.05) contrast(1.06) sepia(0.03)' : 'saturate(0.95) sepia(0.035)';
 let NO_CTA = false;
 let GRADE = '';
 function renderFrame(t) {

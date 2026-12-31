@@ -3,7 +3,7 @@
 const SCR_W = 1920, SCR_H = 1080;
 // art style: 1 = the storybook look of Episodes 1-2 (outlined); 2 = the folk-modern look (flat geometric planes, patterned,
 // gouache-textured; see little-oak/bible/ART_STYLE_V2.md). Pages choose with ?style=1|2; the default is set here.
-const STYLE_DEFAULT = 1;
+const STYLE_DEFAULT = 2;  // style 2 (folk-modern) is the series look; ?style=1 renders the original style
 const STYLE_V2 = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('style') || String(STYLE_DEFAULT)) === '2';
 const V2_LATE = [];   // style-2 files push functions here; they run after the episode's shot files load (to restyle set pieces an episode defines on SETS/RW)
 const EXTRA_DEFS = []; // art files push ()=>'<linearGradient .../><pattern .../>' here; added to every plate's and the stage's <defs>

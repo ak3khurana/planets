@@ -19,7 +19,9 @@ The characters are only animals, birds, fruits and vegetables, as in Episode 1, 
 
 ## 2. Colour: warm and calm, never neon
 - Warm, medium-saturation palette on light, warm grounds. Saturated reds and magentas are small accents only.
-- Every frame gets the series grade (`WARM_GRADE` in `engine/stage.js`: saturation trimmed 5 %, a touch of warmth).
+- Every frame gets the series grade (`WARM_GRADE` in `engine/stage.js`). Style 2, the default since Season 1's
+  restyle, uses saturation +5 %, contrast +6 % and a touch of warmth, which lifts the misty gouache plates while
+  staying inside the colour limits below; style 1 (`?style=1`) keeps saturation trimmed 5 % and a touch of warmth.
 - Limits per content frame: Hasler–Süsstrunk colourfulness M ≤ 70 (target 35–60), mean saturation ≤ .55, "neon"
   pixels (S > .85 and V > .75) under 1 %; the episode is warm on average (R − B > 0). Episode 1 measures M ≈ 51,
   saturation .41, neon .03 %.
