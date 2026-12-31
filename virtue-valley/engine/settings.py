@@ -20,6 +20,8 @@ from art import (blob, ellipse, fill, glow, hexc, lin, mix, oval_path, poly, rad
 # the folk-art picture-book print look (textured flat shapes, torn-paper land bands, folk motifs).
 # VV_STORYBOOK=0 falls back to the earlier V4 'natural hills' sets below.
 V4 = False
+# V4 here is the picture look only (render.set_look): False unless VV_ART=storybook, so every episode
+# paints the classic sets of the first episodes.
 STORYBOOK = os.environ.get("VV_STORYBOOK", "1") != "0"
 
 W, H = 1920, 1080

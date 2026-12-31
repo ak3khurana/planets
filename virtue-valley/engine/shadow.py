@@ -1238,7 +1238,7 @@ def camera(state, plan, t, rel):
 
 def parable_card(r, c, plan, t, rel, state):
     import cards
-    if cards.V4:     # five-season episodes (ENGINE 4): the story is told in a living picture book
+    if cards.ART4:   # five-season episodes in the storybook look (ENGINE 4): the story is told in a living picture book
         import picturebook
         return picturebook.parable_card(r, c, plan, t, rel, state)
     if not state.get("_shadow"):

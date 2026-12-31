@@ -20,6 +20,7 @@ OPT_COLS = {"A": "#ff5c6c", "B": "#3d8bff", "C": "#2fbf71"}
 # (terracotta, cornflower, sage, honey, plum) and the title card opens on a soft warm glow, not a white
 # flash. Everything is also warm-graded (art.warm_grade). False = the older cards, unchanged.
 V4 = False
+ART4 = False        # the storybook picture look (VV_ART=storybook); False = the classic card colours
 _SOFT = {"#ff5c6c": "#e0796c", "#3d8bff": "#6b8fd0", "#2fbf71": "#5aa97a", "#ff2a2a": "#d65a4e", "#3ea6ff": "#6a9fd4",
          "#ffd23f": "#f0c45c", "#7dffb0": "#b5e0bd", "#7fd0ff": "#a9d0ea", "#ff5c8a": "#df7b8f", "#ff8a2b": "#e89350",
          "#9b6bff": "#9884c8", "#b6f06a": "#d3e39a", "#45b649": "#86b062", "#ffe066": "#ffe08c", "#ffb703": "#eeb04a",
@@ -31,7 +32,7 @@ _SOFT = {"#ff5c6c": "#e0796c", "#3d8bff": "#6b8fd0", "#2fbf71": "#5aa97a", "#ff2
 
 def soft(col):
     """A card colour in the current look (ENGINE 4: its warm, moderate stand-in)."""
-    return _SOFT.get(col, col) if V4 else col
+    return _SOFT.get(col, col) if ART4 else col
 KIDS = ["gigi", "shelly", "ruby", "benny", "cody", "brij"]
 
 
@@ -262,7 +263,7 @@ def draw_char(c, cid, x, y, s, t, emotion="happy", mouth=0.0, speaking=False, fa
     c.translate(x, y + dy * s)
     c.rotate(rot)
     c.scale(s * wsx * facing, s * wsy)
-    if V4:      # storybook print texture inside the character's fills (eyes and ink stay clean)
+    if ART4:    # storybook print texture inside the character's fills (eyes and ink stay clean)
         import texture
         texture.print_char(c, ch, p, seed=sum(map(ord, cid)) % 97)
     else:

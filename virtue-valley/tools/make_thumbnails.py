@@ -97,7 +97,7 @@ def char(c, cid, x, y, s, emotion, mouth=0.0, mround=0.0, arms=(20, 20), legs=(0
     c.translate(x, y)
     c.rotate(rot)
     c.scale(s * facing, s)
-    if cards.V4:        # storybook: the printed texture inside the fills (eyes stay clean)
+    if cards.ART4:      # storybook: the printed texture inside the fills (eyes stay clean)
         import texture
         texture.print_char(c, ch, p, seed=sum(map(ord, cid)) % 97)
     else:
@@ -750,15 +750,21 @@ def season_scene(c, h, num, tm="day", zoom=1.12, hero_k=1.0, with_prop=True, her
     accent = series.accent(num, sid)
     setting = h.get("THUMB_SETTING", series.cfg(sid)["hub"]).strip() or series.cfg(sid)["hub"]
     night = tm == "night"
-    bg = cards.scene_still(setting, tm, "clear", "whole", blur=1.2)
+    classic = not cards.ART4
+    bg = cards.scene_still(setting, tm, "clear", "whole", blur=2.5 if classic else 1.2)
     p = skia.Paint()
-    p.setColorFilter(saturate(*(SEASON_NIGHT if night else (SEASON_SAT, SEASON_BRIGHT))))
+    if classic:         # the first episodes' thumbnails: a bright, saturated scene
+        p.setColorFilter(saturate(1.45 if not night else 1.25, 1.06 if not night else 1.45))
+    else:
+        p.setColorFilter(saturate(*(SEASON_NIGHT if night else (SEASON_SAT, SEASON_BRIGHT))))
     c.save()
     c.translate(960, 540)
     c.scale(zoom, zoom)
     c.translate(-960, -540)
     c.drawImage(bg, 0, 0, SAMPLING, p)
     c.restore()
+    if classic:
+        return season_front(c, h, num, accent, night, hero_k, with_prop, hero_x)
     import texture
     hx, hy = hero_x, 420
     warm = mix(accent, SEASON_LIGHT, 0.6)
@@ -787,6 +793,32 @@ def season_scene(c, h, num, tm="day", zoom=1.12, hero_k=1.0, with_prop=True, her
     return accent
 
 
+def season_front(c, h, num, accent, night, hero_k=1.0, with_prop=True, hero_x=600):
+    """The classic thumbnail front (as Ep01-10): a comic sunburst and glow behind the hero, a vignette
+    in the virtue colour, the story object on a yellow starburst sticker, big words."""
+    hx, hy = hero_x, 420
+    light = mix(accent, "#ffffff", 0.55)
+    sunburst(c, hx, hy, light, accent, n=20, alpha=0.30 if not night else 0.22, rot=4)
+    glow(c, hx, hy, 620, "#ffffff", 0.45 if not night else 0.3)
+    c.drawPaint(fill(shader=rad(960, 520, 1250, [hexc("#000000", 0), hexc(shade(accent, -0.6), 0.15),
+                                                 hexc(shade(accent, -0.75), 0.75)], [0, 0.6, 1])))
+    pid = h.get("THUMB_PROP", "none").strip()
+    if with_prop and pid != "none":
+        sticker(c, lambda k: (burst(k, 1360, 820, 240, "#ffe066", n=13, rot=8),
+                              prop(k, pid, 1360, 880, 3.2, rot=-8)), outer=14, inner=8)
+    cid = h.get("THUMB_CHAR", "gigi").strip()
+    cid = cid if cid in CAST else "gigi"
+    emo = h.get("THUMB_EMOTION", "happy").strip()
+    hero_s = SEASON_HERO_S.get(cid, 3.3) * hero_k
+    mo, mr = SEASON_OPEN.get(emo, (0.3, 0.2))
+    sticker(c, lambda k: char(k, cid, hx, 1160, hero_s, emo, mouth=mo, mround=mr, arms=(40, 40),
+                              look=(0.8, -0.15), shock=0.6 if emo in ("scared", "surprised") else 0.0))
+    emote(c, SEASON_EMOTE.get(emo, "sparkle"), hx + 230, 240)
+    big_text(c, two_lines(h.get("THUMB_TEXT", h.get("TITLE", "")).upper()), 1235, 290, accent, maxw=690,
+             max_size=235)
+    return accent
+
+
 def thumbnail_season(h, out_dir, num):
     surf = skia.Surface(W, H)
     c = surf.getCanvas()
@@ -794,8 +826,9 @@ def thumbnail_season(h, out_dir, num):
     badge(c, num, h["VIRTUE"].upper(), accent)
     cards.logo(c, 205, 955, 0.48, 9.0, 0.0, tagline=False)
     action_rail(c)
-    import texture
-    texture.draw_paper_grain(c, texture.PAPER_STRENGTH)
+    if cards.ART4:
+        import texture
+        texture.draw_paper_grain(c, texture.PAPER_STRENGTH)
     img = surf.makeImageSnapshot()
     small = skia.Surface(1280, 720)
     sc = small.getCanvas()

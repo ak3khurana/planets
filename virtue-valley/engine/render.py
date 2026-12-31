@@ -24,6 +24,11 @@ import characters
 import texture
 
 V3 = False          # set per episode by Renderer (header ENGINE >= 3)
+# The picture look of the whole project: "classic" (default) = the sets, character colours, cards and
+# grade of the first Virtue Valley episodes, for every episode and season. VV_ART=storybook brings back
+# the folk-art look (engine/folk_sets.py, texture.py), kept only as an unused option.
+CLASSIC = os.environ.get("VV_ART", "classic") != "storybook"
+ART4 = False        # True only for ENGINE 4 episodes with VV_ART=storybook (the folk-art picture look)
 V4 = False          # set per episode by Renderer (header ENGINE >= 4): the warm, natural, calm look
                     # (docs/SEASONS_PLAN.md §3): warm grade, rolling-hill sets, no white flashes, a
                     # gentle bump instead of a shake, longer-held shots without snap punch-ins
@@ -52,16 +57,18 @@ _LOOK = [None]
 def set_look(v4):
     """Switch every module to the ENGINE 4 look (or back to the older one). Called by Renderer;
     tools that paint sets or cards outside a Renderer (thumbnails, covers) can call it too."""
-    global V4
+    global V4, ART4
     v4 = bool(v4)
     V4 = v4
+    ART4 = v4 and not CLASSIC
     import settings as _settings
     import art as _art
-    _settings.V4 = v4
+    # ENGINE 4 keeps its calm pacing (held shots, no white flashes, a bump instead of a shake), but the
+    # pictures are the classic ones unless VV_ART=storybook: the first episodes' sets and full colours
+    _settings.V4 = ART4
     cards.V4 = v4
-    # the storybook sets (settings.STORYBOOK) keep the full, bright colours of the earlier episodes:
-    # no warm grade / desaturation; the older V4 'natural' look keeps its warm grade
-    _art.set_grade(_art.warm_grade if (v4 and not _settings.STORYBOOK) else None)
+    cards.ART4 = ART4
+    _art.set_grade(_art.warm_grade if (ART4 and not _settings.STORYBOOK) else None)
     if _LOOK[0] is not None and _LOOK[0] != v4:
         # cached sets / stills / puppet backdrops were painted in the other look
         _scene_cache.clear()
@@ -742,7 +749,7 @@ class Renderer:
         c = s.getCanvas()
         c.clear(skia.ColorTRANSPARENT)
         p = skia.Paint()
-        if not V4:      # (ENGINE 4 storybook: a clean, bright page with no dark edge)
+        if not ART4:    # the classic soft dark edge (the storybook look: a clean page with no edge)
             p.setShader(skia.GradientShader.MakeRadial(skia.Point(960, 560), 1250, [hexc("#000000", 0), hexc("#000000", 0), hexc("#120818", 0.42)], [0, 0.55, 1]))
             c.drawPaint(p)
         return s.makeImageSnapshot()
@@ -1081,7 +1088,7 @@ class Renderer:
         c.scale(wsx, wsy)
         if a.facing < 0:
             c.scale(-1, 1)
-        if V4:      # storybook print texture inside the character's fills (eyes and ink stay clean)
+        if ART4:    # storybook print texture inside the character's fills (eyes and ink stay clean)
             texture.print_char(c, ch, pose, seed=zlib.crc32(a.id.encode()) % 97)
         else:
             ch.draw(c, pose)
@@ -1561,7 +1568,7 @@ class Renderer:
         if out_path and preview_times is None:
             proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
                                      "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-tune", "animation",
-                                     "-crf", os.environ.get("VV_CRF", "17"), "-vf", ("null" if V4 else "eq=saturation=1.13:contrast=1.035"), "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
+                                     "-crf", os.environ.get("VV_CRF", "17"), "-vf", ("null" if ART4 else "eq=saturation=1.13:contrast=1.035"), "-pix_fmt", "yuv420p", "-threads", "2", "-x264-params", "keyint=48:min-keyint=24",
                                      out_path], stdin=subprocess.PIPE)
         scene_types = ("COLD_OPEN", "STORY", "SEED", "TEASER")
         st = Stage(self, plan, self.ep) if plan.type in scene_types else None
@@ -1583,7 +1590,7 @@ class Renderer:
                         cards.reminder_pop(self.surf.getCanvas(), t - rt)
             prev_t = t
             if fi in targets:
-                if V4:      # the storybook paper: a very light, warm grain over the whole frame
+                if ART4:    # the storybook paper: a very light, warm grain over the whole frame
                     texture.draw_paper_grain(self.surf.getCanvas(), texture.PAPER_STRENGTH)
                 if proc:
                     proc.stdin.write(self.surf.makeImageSnapshot().tobytes())
