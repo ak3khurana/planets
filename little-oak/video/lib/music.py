@@ -572,6 +572,31 @@ def cue_nexttime(sec):
     return s
 
 
+def cue_teaser(sec, title_at):
+    """NEXT TIME teaser bed (bright): a banner sting, a bouncy pizzicato-and-bassoon walk with a light glock
+    tick, a little lift over the last line, then a warm C major chord with a harp sweep and glockenspiel when the
+    next episode's title appears (title_at = seconds into the cue)."""
+    bpm = 112; b2s = 60 / bpm
+    s = Song(bpm); n = int(math.ceil(sec / b2s)) + 2; T = round(title_at / b2s * 2) / 2
+    pz = s.track(P['pizz'], vol=86, rev=45, pan=50); bn = s.track(P['bassoon'], vol=78, rev=60, pan=70)
+    gl = s.track(P['glock'], vol=60, rev=70, pan=84); st = s.track(P['slowstr'], vol=68, rev=90)
+    hp = s.track(P['harp'], vol=80, rev=85, pan=40); dr = s.track(0, drum=True, vol=54, rev=40)
+    for i, nm in enumerate(('C5', 'E5', 'G5', 'C6')): gl.n(i * .5, 1.5, nm, 70)
+    b = 2
+    while b < T - 2:
+        for k, nm in enumerate(('C3', 'G3', 'E3', 'G3')): pz.n(b + k, .4, nm, 70 + (8 if k == 0 else 0))
+        gl.n(b + 1.5, .2, 'G6', 28); gl.n(b + 3.5, .2, 'G6', 28)
+        b += 4
+    bn.mel(2, 'C3:1 D3:1 E3:1 F3:1 | G3:2 E3:1 C3:1 | F3:1 E3:1 D3:1 B2:1 | G2:3', 64)
+    for x in range(2, max(3, int(T) - 1), 4): st.n(x, 4, 'C3', 38); st.n(x, 4, 'G3', 34)
+    for j, p in enumerate(['C3', 'G3', 'C4', 'E4', 'G4', 'C5', 'E5', 'G5']): hp.n(T + j * .08, 4, p, 72 - j * 2)
+    for i, nm in enumerate(('G5', 'C6', 'E6', 'G6')): gl.n(T + .25 + i * .25, 2, nm, 64)
+    for p in chord('C', 3) + chord('C', 4): st.n(T, 4.5, p, 62)
+    dr.n(T, 2, DR['tri'], 54)
+    s.length = n
+    return s
+
+
 def cue_grownups(sec):
     s = Song(76); n = bars_for(sec, 76) * 4
     gt = s.track(P['nylon'], vol=82, rev=70, pan=44); st = s.track(P['slowstr'], vol=62, rev=90)
@@ -627,8 +652,8 @@ def plan(tl):
         ('recap', cue_recap, S('q00'), S('m00') - .2, -21, .3, 1.2, True),
         ('song', cue_song, S('m00'), E('m00') + 1.5, -11, 0, 1.0, False),
         ('shop', cue_shop, S('e00'), S('e04') + .2, -22, .4, .6, True),
-        ('question', cue_question, S('e04') + 2.3, S('e04') + 5.0, -14, 0, .5, False),
-        ('nexttime', cue_nexttime, S('e05'), S('e05') + 3.2, -14, 0, .8, False),
+        ('question', cue_question, S('e04') + 2.3, S('e05') + .3, -14, 0, .4, False),
+        ('teaser', lambda sec: cue_teaser(sec, S('n03') - S('e05') - .1), S('e05') + .1, E('n03') + .2, -14, .2, .8, True),
         ('grownups', cue_grownups, S('e06') - .6, S('z00') + .2, -22, 1.8, 1.0, True),
         ('outro', cue_outro, S('z00') - .1, tl['total'], -15, .5, 1.2, False),
     ]

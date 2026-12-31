@@ -385,7 +385,13 @@ L("e04", "BENNY", "Shhh. Counting. They're so shiny. Somebody has to keep them c
   say="Shhh. {beat:0.35} Counting. {beat:0.55} They're so shiny. {beat:0.55} {r:-6 p:-2}Somebody has to keep them company.", fx="whisper", gap=0.4)
 H("e05", 1.6)  # Sammy turns slowly to the camera
 L("e06", "SAMMY", "Is Benny... okay?", say="Is Benny, okay?", r=-8, gap=0.4)
-H("e07", 3.0, sfx=[("pop", 0.1)])  # NEXT TIME: Money Is a Tool... or a Terrible Boss?
+# NEXT TIME teaser (about 12 s): glimpses of Episode 3, "Good Servant, Terrible Master"
+H("e07", 1.3, sfx=[("pop", 0.1)])  # the NEXT TIME on LITTLE OAK banner swoops in
+L("n01", "SAMMY", "Next time on Little Oak... Benny's coins start bossing HIM around!",
+  say="{r:-8 p:-2}Next time on Little Oak... {beat:0.35} {=}Benny's coins start {r:+6 p:+8}bossing HIM around!", gap=0.25)  # glimpse: Benny polishing coin 48, a moat around his coin "vault"
+L("n02", "BENNY", "DON'T TOUCH THEM!", say="DON'T, touch them!", r=6, p=-4, v=2, gap=0.35)  # glimpse: Benny shields the coins from Sammy's wing
+L("n03", "SAMMY", "Can a tool... turn into a boss?", say="{r:-6}Can a tool... {beat:0.3} {r:-10 p:-4}turn into a boss?", gap=0.3)  # glimpse: a hammer and a birdhouse; Sammy to camera
+H("n04", 2.4, sfx=[("sparkle", 0.2)])  # TITLE: Money... Good Servant or Terrible Master?
 H("e08", 1.6, sfx=[("clack", 0.6)])  # the library at dusk; Professor Hoot closes a book
 L("e09", "OWL", "Grown-ups, a confession from an old professor: I didn't properly learn what money is until university. Your children just learned it before lunch.",
   say="Grown-ups, {beat:0.15} a confession from an old professor: {beat:0.25} I didn't properly learn what money is until university. {beat:0.4} {r:+2 p:+4}Your children just learned it before lunch.")

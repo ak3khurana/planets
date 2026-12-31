@@ -3,7 +3,7 @@
 Writes build/sfx/<name>.wav (48 kHz mono). Every effect is built from noise, sines,
 inharmonic bell partials and Karplus-Strong plucks so the library is original and license-free.
 """
-import os, sys
+import re, os, sys
 import numpy as np
 import soundfile as sf
 from scipy import signal
@@ -236,9 +236,24 @@ def crickets_fx():
 S['crickets'] = crickets_fx
 
 
+def episode_sfx(ep):
+    """An episode may add its own sounds in <ep>/sfxdefs.py: a dict SFX = {name: function() -> mono array at SR},
+    written with the helpers here (import them with `from sfx import *`). Names must not clash with S."""
+    import importlib.util
+    f = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', ep, 'sfxdefs.py'))
+    if not os.path.exists(f): return {}
+    spec = importlib.util.spec_from_file_location(ep + '_sfxdefs', f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    clash = set(m.SFX) & set(S)
+    if clash: raise SystemExit(f'{ep}/sfxdefs.py redefines {sorted(clash)}')
+    return m.SFX
+
+
 def main():
+    """usage: python3 lib/sfx.py [epNNN ...] [name ...]   (episode ids add that episode's sfxdefs.py sounds)"""
     os.makedirs(OUT, exist_ok=True)
-    names = sys.argv[1:] or list(S)
+    args = sys.argv[1:]
+    for a in [a for a in args if re.fullmatch(r'ep\d{3}', a)]: S.update(episode_sfx(a))
+    names = [a for a in args if not re.fullmatch(r'ep\d{3}', a)] or list(S)
     for n in names:
         y = np.asarray(S[n](), dtype=float)
         y = fade(att(hp(y, 30), .002), .03)

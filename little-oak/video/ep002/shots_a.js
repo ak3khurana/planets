@@ -30,6 +30,8 @@ definePlate('recap', BOX_IN, () => SETS.recapStage(), 1.2);
 
 // Episode 2 sets (engine/sets2.js registers its own plates: see SETS.ep2.platesFor)
 SETS.ep2.plates();
+// Episode 2 Ring Window scenes (engine/ringwindow2.js): rw_canaan, rw_granary, rw_joseph, rw_sack, rw_jacob2, rw_lydia, rw_illum, rw_illumH
+RW.definePlates2();
 // PLATES-END
 
 // ───────── helpers ─────────
@@ -103,6 +105,9 @@ const EPISODE = {
   },
 };
 
+
+// ───────── series style: the grown-ups' Like/Subscribe/Share reminder at the calm start of the Seed Lab ─────────
+EPISODE.style = { cta: S('s00') + 1.2, ctaDur: 7 };
 
 // ───────── EP001 set pieces defined in its shot list (panorama, meadow, recap stage), copied as-is ─────────
 function antHill(x, y, s = 1) {

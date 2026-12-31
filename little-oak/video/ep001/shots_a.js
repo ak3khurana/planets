@@ -26,7 +26,7 @@ definePlate('meadow', BOX_SQ, () => SETS.meadow(), 1.2);
 definePlate('recap', BOX_IN, () => SETS.recapStage(), 1.2);
 
 // ───────── helpers ─────────
-const KEY = { sammy: 'SAMMY', grandpa: 'GRANDPA', hazel: 'HAZEL', benny: 'BENNY', felix: 'FELIX', owl: 'OWL', turnip: 'TURNIP', glitz: 'GLITZ', glam: 'GLAM' };
+const KEY = { sammy: 'SAMMY', grandpa: 'GRANDPA', hazel: 'HAZEL', benny: 'BENNY', felix: 'FELIX', owl: 'OWL', turnip: 'TURNIP', glitz: 'GLITZ', glam: 'GLAM', goose: 'GOOSE' };
 function A(name, t, o = {}) {
   const key = KEY[name];
   const base = { t, talk: mouth(key, t), blink: blinkOf(key, t) };
@@ -92,6 +92,9 @@ const EPISODE = {
     return res;
   },
 };
+
+// ───────── series style: grown-ups' Like/Subscribe/Share reminder at the calm opening of the Seed Lab ─────────
+EPISODE.style = { cta: S('s00') + 1.2, ctaDur: 7 };
 
 // ───────── extra sets used by this episode ─────────
 function antHill(x, y, s = 1) {

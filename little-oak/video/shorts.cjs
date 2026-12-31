@@ -69,7 +69,7 @@ async function openPage(w, h, bg) {
   const pg = await br.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   const errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.goto(URL_, { waitUntil: 'load' });
-  await pg.evaluate(() => boot());
+  await pg.evaluate(() => { NO_CTA = true; return boot(); });   // no grown-ups' reminder inside a Short
   await pg.evaluate(([w, h, bg]) => {
     const wr = document.getElementById('wrap'); wr.style.width = w + 'px'; wr.style.height = h + 'px'; if (bg) wr.style.background = bg;
     const st = document.getElementById('stage'); st.setAttribute('width', w); st.setAttribute('height', h); st.setAttribute('preserveAspectRatio', 'xMidYMid meet');

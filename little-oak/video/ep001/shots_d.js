@@ -389,11 +389,63 @@ cut(S('e00'), t => { const [a, b] = shopCast(t); const nm = pin(t, S('e00') - .2
 cut(S('e02'), t => { const [a, b] = shopCast(t); return shopScene(t, camKF(t, [[S('e02'), [1080, 600, 1.4]], [En('e02'), [1100, 600, 1.5]]]), a, b); });
 cut(S('e03'), t => { const [a, b] = shopCast(t); return shopScene(t, camKF(t, [[S('e03'), [880, 640, 1.6]], [En('e03'), [870, 640, 1.7]]]), a, b); });
 cut(S('e04'), t => { const [a, b] = shopCast(t); return shopScene(t, camKF(t, [[S('e04'), [830, 620, 2.4]], [En('e04'), [830, 625, 2.55]]]), a, b); });
+// ═════════════ NEXT TIME teaser: glimpses of Episode 2, "What Is Money, Anyway?" ═════════════
+// the banner swoops in big, then tucks into the top-left corner while three glimpses play under a filmic letterbox
+function nextBanner(t) {
+  const t0 = S('e05'), k = popScale(clamp((t - t0) / .5));
+  if (k <= 0) return '';
+  const sh = Ease.io(clamp((t - (t0 + .95)) / .45));
+  const x = lerp(960, 300, sh), y = lerp(520, 168, sh), sc = lerp(1, .46, sh) * k;
+  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(sc)}) rotate(${f2(-2 * (1 - sh))})"><path d="M-480 -74 H480 L440 0 L480 74 H-480 L-440 0Z" fill="#8a4a34" stroke="${OUT}" stroke-width="6"/>` +
+    `<rect x="-440" y="-60" width="880" height="120" rx="12" fill="#fff4dc" stroke="${OUT}" stroke-width="5"/>` +
+    txt(0, -10, 'NEXT TIME on', { size: 40, font: 'Nunito', weight: 900, fill: '#8a5a2a', stroke: false, ls: 6 }) + txt(0, 44, 'LITTLE OAK', { size: 58, fill: '#3b2719', stroke: false, ls: 4 }) + `</g>`;
+}
+const teaseFrame = (t, svg, t0) => { const k = Ease.out(clamp((t - t0) / .35)); return svg + FX.letterbox(1) + `<rect width="1920" height="1080" fill="#2a1a10" opacity="${f2(.35 * (1 - k))}"/>`; };
+const TZ = { g2: () => Wq('n01', 'fox', .42), g3: () => Wq('n01', 'and', .68) };
 cut(S('e05'), t => {
   const [a, b] = shopCast(t);
-  let s = `<g style="filter:blur(4px)">${shopScene(t, [900, 600, 1.4], a, b)}</g><rect width="1920" height="1080" fill="#2a1a10" opacity=".35"/>`;
-  const p = pop(t, S('e05'), .5);
-  s += FX.parch(960, 520, 1100, 320, txt(0, -70, 'NEXT TIME', { size: 44, font: 'Nunito', fill: '#2a86b8', stroke: false, ls: 8 }) + txt(0, 30, 'What Is Money, Anyway?', { size: 80, fill: '#6b3f12', stroke: false }) + `<g transform="translate(-380 100)">${ICON.pebble(1)}</g><g transform="translate(380 100)">${coin(0, 0, 26)}</g>`, p);
+  return `<g style="filter:blur(4px)">${shopScene(t, [900, 600, 1.4], a, b)}</g><rect width="1920" height="1080" fill="#2a1a10" opacity=".35"/>` + nextBanner(t);
+});
+// 1) "Back Scratchers!": Benny bursts into the Trading Post, arms full
+cut(S('n01'), t => {
+  const lt = t - S('n01');
+  const inner = A('turnip', t, { x: 1200, y: 760, s: 1.15, look: [-.7, .1], mood: 'surprised' });
+  const bx = lerp(520, 800, Ease.out(clamp(lt / .8)));
+  const front = A('benny', t, { x: bx, y: 1150, s: 1.6, carry: 'scratchers', mood: 'excited', tilt: Math.sin(lt * 9) * 2 * (1 - clamp(lt / .8)) });
+  return teaseFrame(t, shopScene(t, camKF(t, [[S('n01'), [960, 700, 1.1]], [TZ.g2(), [980, 690, 1.16]]], Ease.sine), inner, front), S('n01')) + nextBanner(t);
+});
+// 2) "Fox Bucks!": Felix cranks his printing press on the square, bills fluttering out
+cut(Wq('n01', 'fox', .42) - .15, t => {
+  const st = { state: 'run', t, placard: true };
+  let inner = PROP.press(SQ.cartX, SQ.cartY, SQ.cartS, st);
+  inner += A('felix', t, { x: SQ.cartX - 360, y: 1010, s: 1.05, pose: 'present', mood: 'sly', toothGlint: .6, look: [.5, -.2] });
+  const c = camKF(t, [[TZ.g2() - .15, [1360, 720, 1.18]], [TZ.g3(), [1380, 700, 1.27]]], Ease.sine);
+  return teaseFrame(t, squareScene(t, c, inner, { noCart: true }), TZ.g2() - .15) + nextBanner(t);
+});
+// 3) "...and a very serious goose!" then the HONK
+function gooseShot(t, honk) {
+  const inner = A('goose', t, { x: 900, y: 1010, s: 1.0, pose: honk ? 'honk' : 'idle', mood: honk ? 'alarm' : 'stern', look: honk ? [0, -.4] : [.2, 0] });
+  return inner;
+}
+cut(Wq('n01', 'and', .68) - .1, t => {
+  const c = camKF(t, [[TZ.g3() - .1, [910, 790, 1.4]], [En('n01'), [905, 770, 1.52]]], Ease.sine);
+  return teaseFrame(t, squareScene(t, c, gooseShot(t, false), { noCart: true }), TZ.g3() - .1) + nextBanner(t);
+});
+cut(S('n02'), t => {
+  const lt = t - S('n02'), honk = lt < .9;
+  const sk = shake(t, S('n02'), 7, .45);
+  const c = camKF(t, [[S('n02'), [910, 740, 1.55]], [En('n02'), [910, 750, 1.66]]], Ease.sine);
+  return teaseFrame(t, `<g transform="translate(${f1(sk[0])} ${f1(sk[1])})">${squareScene(t, c, gooseShot(t, honk), { noCart: true })}</g>`, S('n02') - 1) + nextBanner(t);
+});
+// 4) the title: What Is Money, Anyway?  (Episode 2)
+trans(S('n03'), 'dip', .5, { col: '#fff4d6' });
+cut(S('n03'), t => {
+  const [a, b] = shopCast(t);
+  let s = `<g style="filter:blur(5px)">${shopScene(t, [900, 600, 1.3], a, b)}</g><rect width="1920" height="1080" fill="#2a1a10" opacity=".4"/>`;
+  const p = pop(t, S('n03'), .5);
+  s += FX.parch(960, 540, 1140, 400, txt(0, -112, 'NEXT TIME  ·  EPISODE 2', { size: 40, font: 'Nunito', fill: '#3f7f86', stroke: false, ls: 6 }) +
+    txt(0, -6, 'What Is Money,', { size: 84, fill: '#6b3f12', stroke: false }) + txt(0, 88, 'Anyway?', { size: 84, fill: '#6b3f12', stroke: false }) +
+    `<g transform="translate(-430 110)">${ICON.pebble(1)}</g><g transform="translate(-300 130)">${coin(0, 0, 26)}</g><g transform="translate(380 116)">${foxBuck(0, 0, .8, -8)}</g>`, p);
   return s;
 });
 

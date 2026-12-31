@@ -125,7 +125,7 @@ def voice_fx(x, fx):
 CUE_LUFS = dict(chase=-27, fenton1=-28, tiptoe=-31, sting=-23, title=-25.5, morning=-31, fenton2=-30, lab=-32,
                 wonder=-30, jerusalem=-29, verses=-31, fenton3=-29, magpies=-29, torn=-32, resolve=-30, exit=-28,
                 heart=-32, prayer=-34, pipsong=-29, owl=-33, sprouts=-32, challenge=-29, recap=-31, song=-25,
-                shop=-31, question=-26, nexttime=-25, grownups=-33, outro=-24)
+                shop=-31, question=-26, nexttime=-25, teaser=-25, grownups=-33, outro=-24)
 DUCK_DB = 7.0
 # sfx are peak-normalized (.8); relative level in dB
 SFX_DB = dict(default=-13, crack=-6, thud=-9, splat=-8, tumble=-9, skid=-10, hay=-10, cart_squeal=-12, catch=-11,

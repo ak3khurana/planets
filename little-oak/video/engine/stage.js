@@ -25,7 +25,7 @@ async function loadFontsInline() {
 async function rasterize(name) {
   const d = PLATE_DEFS[name], b = d.box, k = d.k;
   _uid = 0;
-  const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(b.w * k)}" height="${Math.round(b.h * k)}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}"><style>${FONTCSS} *{stroke-linejoin:round;stroke-linecap:round}</style><defs>${CH.defs()}${CH.defs2 ? CH.defs2() : ""}${FX.defs()}${typeof PROP !== "undefined" ? PROP.defs() : ""}</defs>${d.draw()}</svg>`;
+  const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(b.w * k)}" height="${Math.round(b.h * k)}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}"><style>${FONTCSS} *{stroke-linejoin:round;stroke-linecap:round}</style><defs>${CH.defs()}${CH.defs2 ? CH.defs2() : ""}${FX.defs()}${typeof PROP !== "undefined" ? PROP.defs() : ""}${EXTRA_DEFS.map(f => f()).join("")}</defs>${d.draw()}</svg>`;
   const url = URL.createObjectURL(new Blob([doc], { type: 'image/svg+xml' }));
   const img = new Image(); img.src = url; await img.decode();
   const c = document.createElement('canvas'); c.width = Math.round(b.w * k); c.height = Math.round(b.h * k);
@@ -48,7 +48,7 @@ async function boot(tlUrl, only) {
   await preloadFonts();
   await loadFontsInline();
   if (tlUrl) TL = await (await fetch(tlUrl)).json();
-  document.getElementById('defs').innerHTML = CH.defs() + (CH.defs2 ? CH.defs2() : "") + FX.defs() + (typeof PROP !== "undefined" ? PROP.defs() : "");
+  document.getElementById('defs').innerHTML = CH.defs() + (CH.defs2 ? CH.defs2() : "") + FX.defs() + (typeof PROP !== "undefined" ? PROP.defs() : "") + EXTRA_DEFS.map(f => f()).join("");
   const names = only ? only.filter(n => PLATE_DEFS[n]) : Object.keys(PLATE_DEFS);
   for (const n of names) await rasterize(n);
   // warm the compositor with every plate once so first use doesn't hitch
@@ -58,12 +58,20 @@ async function boot(tlUrl, only) {
   return { plates: names.length, total: TL ? TL.total : 0 };
 }
 
+// Series style, applied to every frame of every episode (see STANDARDS.md):
+//  - WARM_GRADE: a gentle warm grade that trims saturation a little (calmer, warmer picture);
+//  - EPISODE.style = { grade, cta, ctaDur }: an episode may replace the grade, and sets `cta` (seconds) for the
+//    grown-ups' Like/Subscribe/Share reminder (FX.cta). Shorts and stills set NO_CTA = true.
+const WARM_GRADE = 'saturate(0.95) sepia(0.035)';
+let NO_CTA = false;
 let GRADE = '';
 function renderFrame(t) {
   _uid = 0;
-  const out = EPISODE.frame(t);
-  document.getElementById('stage').innerHTML = out.svg;
-  const g = out.grade || '';
+  const out = EPISODE.frame(t), st = EPISODE.style || {};
+  let svg = out.svg;
+  if (!NO_CTA && typeof st.cta === 'number') svg += FX.cta(t, st.cta, st.ctaDur || 7);
+  document.getElementById('stage').innerHTML = svg;
+  const g = [st.grade === undefined ? WARM_GRADE : st.grade, out.grade || ''].join(' ').trim();
   if (g !== GRADE) { document.getElementById('stage').style.filter = g; GRADE = g; }
   document.getElementById('grain').style.opacity = out.grain === undefined ? .32 : out.grain;
   return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))));

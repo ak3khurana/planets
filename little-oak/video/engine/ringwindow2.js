@@ -1,4 +1,29 @@
-// ringwindow2.js: added for Episode 2 (see the header of each section).
+// ringwindow2.js: Episode 2 Ring Window scenes ("Silver in the Sacks"). Additive: it adds keys to the global RW and defines no globals.
+// Reverence Rule: Bible people are real humans, painted with dignity. No coins in Joseph's era (silver is weighed as lumps and rings); coins only in Lydia.
+//
+// API (all coordinates are plate coordinates, 1920x1080; Live layers go INSIDE the same world() camera as their plate):
+//   RW.definePlates2(only?, k = 2.0)  registers the plates below with definePlate (box 0,0,1920,1080). Call it in the Ep2 shot list before boot().
+//   plate name    static painter             Live layer (light, no filters)            notes
+//   rw_canaan     RW.canaan()                RW.canaanLive(t)                          famine; Jacob blesses his sons; Live: heat shimmer, dust, donkey ear flick
+//   rw_granary    RW.granary()               RW.granaryLive(t, {t0})                   Egyptian granary; Live draws the balance beam (plate has none; o.beam:true adds a static one),
+//                                                                                       the grain stream and motes; the beam swings and settles after t0 (set t0 = when the silver lands)
+//   rw_joseph     RW.joseph()                RW.josephLive(t)                          Joseph's hidden tears; Live: breathing light and a tear that slides (6 s cycle)
+//   rw_sack       RW.sackMouth()             RW.sackMouthLive(t)                       dusk at the inn; silver spills from the pouch in a sack; Live: lamp flame and glow, silver glints
+//   rw_jacob2     RW.jacobDouble()           RW.jacobDoubleLive(t)                     Jacob presses double silver into Judah's hands, Benjamin behind; Live: headcloth end stirs, light, glints
+//   rw_lydia      RW.lydia()                 RW.lydiaLive(t, {strike})                 ENGRAVING style (sepia hatching), Sardis market, moneyer with a lion's-head punch; the plate has no
+//                                                                                       hammer arm: Live draws it. strike 0 = hammer raised, 1 = impact (spark); omit it for a 1.3 s cycle (RW.lydiaStrike(t))
+//   rw_illum      RW.illuminated()           RW.illuminatedLive(t)                     illuminated page, oak-sprig initial; Live: sheen sliding over the gold leaf, twinkles
+//   rw_illumH     RW.illuminated({initial:'H'})   (same Live)                          lettered initial: start the text "ow much better…"
+//   RW.illuminatedText({text, ref, p, hl, size})   optional: sets the verse (IM Fell English) centered in the text rectangle; p = word reveal 0..1, hl = highlight as FX.verse.
+//
+// Composing (as Ep1 does with Eden): world([960, 560, 1.05], [[1, P('rw_joseph') + RW.josephLive(t)]]) + FX.letterbox(1).
+//   Important content sits inside y 110..970 and survives zooms 1.05..1.6. Window opening: use the Ep1 r02 recipe with P('rw_canaan') inside the ellipse clip.
+//   For the illuminated page prefer world([960, 540, 1.0], ...): the page (RW.ILLUM.page = x130 y126 w1660 h828) then sits fully inside the letterbox.
+// Focal points: RW.FOCUS2.josephFace = [1234, 473] (between the eyes; a 1.6x push-in centered there stays inside the plate), RW.FOCUS2.josephTear = [1259, 488].
+// Verse text rectangle: RW.ILLUM.text = {x: 520, y: 280, w: 1120, h: 460} (KJV text goes here); reference line centered at RW.ILLUM.ref = [1080, 806];
+//   initial box RW.ILLUM.initial = {x: 270, y: 270, w: 200, h: 200}.
+// Shared kit for other Ep2 code: RW.kit2 = {head, hand, limb, figure, broadCollar, backHead, donkey, donkeyEar, pouchS, silverBits, engrave, lionHead, electrum, SKIN, ESKIN, DEFS2, INK, ENG}.
+// Colour: warm, medium saturation, no neon; no Live layer flashes the full screen.
 'use strict';
 (() => {
   // ───────── shared painting kit (private; exposed read-only as RW.kit2 for other Ep2 code) ─────────
@@ -308,14 +333,14 @@
   }
   // Egyptian broad collar (wesekh): rows of gold, carnelian, lapis and faience beads
   function broadCollar(x, y, k, o = {}) {
-    const rows = o.rows || ['#d8a428', '#2e4a7a', '#d8a428', '#9a3a2a', '#d8a428', '#3a7a72', '#d8a428'];
+    const G = '#c89a3a', rows = o.rows || [G, '#45587a', G, '#8e4a3c', G, '#4f776c', G]; // muted gold, lapis, carnelian, faience (series colour standard)
     let s = '';
     rows.forEach((c, i) => {
       const r = 44 + i * 11, d = `M${-r * 1.25} ${-8 + i * 1.5} C${-r} ${f1(r * .9)} ${r} ${f1(r * .9)} ${r * 1.25} ${-8 + i * 1.5}`;
       s += `<path d="${d}" stroke="${c}" stroke-width="10" fill="none"/>`;
-      s += `<path d="${d}" stroke="${c === '#d8a428' ? '#fff2b0' : '#000'}" stroke-width="3" fill="none" opacity="${c === '#d8a428' ? .55 : .25}" stroke-dasharray="3 6"/>`;
+      s += `<path d="${d}" stroke="${c === G ? '#f6e4b0' : '#000'}" stroke-width="3" fill="none" opacity="${c === G ? .5 : .22}" stroke-dasharray="3 6"/>`;
     });
-    const r = 44 + rows.length * 11; for (let i = 0; i < 19; i++) { const u = i / 18, a = Math.PI * (.08 + .84 * u); s += `<path d="M${f1(-Math.cos(a) * r * 1.2)} ${f1(Math.sin(a) * r * .82 - 6)} l0 13" stroke="#c8961e" stroke-width="6" stroke-linecap="round"/>`; }
+    const r = 44 + rows.length * 11; for (let i = 0; i < 19; i++) { const u = i / 18, a = Math.PI * (.08 + .84 * u); s += `<path d="M${f1(-Math.cos(a) * r * 1.2)} ${f1(Math.sin(a) * r * .82 - 6)} l0 13" stroke="#b88a34" stroke-width="6" stroke-linecap="round"/>`; }
     s += `<path d="M-56 -6 C-42 40 42 40 56 -6" stroke="${INK}" stroke-width="2" opacity=".25" fill="none"/><path d="M${-r * 1.24} -4 C${-r} ${f1(r * .98)} ${r} ${f1(r * .98)} ${r * 1.24} -4" stroke="${INK}" stroke-width="2" opacity=".3" fill="none"/>`;
     return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(k)})">${s}</g>`;
   }
@@ -592,7 +617,7 @@
     s += `<path d="M-210 -250 L170 -262 L196 -196 L-196 -178Z" fill="#efe2bc" stroke="#a88a5a" stroke-width="3"/>`;
     for (let i = 0; i < 5; i++) s += `<path d="M${-170 + i * 4} ${-238 + i * 12} L${140 + i * 6} ${-248 + i * 12}" stroke="#4a3a2a" stroke-width="2.6" stroke-dasharray="${12 + (i * 7) % 9} 9 ${6 + (i * 5) % 7} 12" opacity=".55"/>`; // tally marks, not words
     s += `<path d="M-226 -262 C-246 -250 -246 -180 -224 -170 L-200 -176 C-218 -190 -218 -246 -202 -256Z" fill="#e2d2a6" stroke="#a88a5a" stroke-width="3"/>`;
-    s += broadCollar(4, -714, .95, { rows: ['#e8dcc0', '#3a6aa0', '#e8dcc0', '#b84a32'] });
+    s += broadCollar(4, -714, .95, { rows: ['#e2d6bc', '#4a6890', '#e2d6bc', '#a0503c'] });
     // far arm holds the roll
     s += `<ellipse cx="-128" cy="-680" rx="50" ry="58" fill="${sk.d}"/>` + limb([-130, -680], [-210, -470], [-236, -270], 86, 66, 46, sk.d) + hand('rest', sk, { x: -236, y: -270, a: 100, s: .95 });
     s += head({ x: -6, y: -870, s: 1, neck: true, skin: sk, hairStyle: 'wig', hair: '#1a1410', tilt: -14, ex: { look: [-.4, 1], lid: .6 } });
@@ -666,7 +691,7 @@
     // the balance post and its plinth (beam and pans are drawn level here; the Live layer redraws them)
     const b = GR_SCALE;
     s += `<g filter="url(#rw2wc)"><path d="M${b.x - 70} ${b.y} L${b.x - 54} ${b.y - 40} L${b.x + 54} ${b.y - 40} L${b.x + 70} ${b.y}Z" fill="#8a6a44"/><path d="M${b.x - 9} ${b.y - 40} L${b.x - 7} ${b.py} L${b.x + 7} ${b.py} L${b.x + 9} ${b.y - 40}Z" fill="#6a4a2e"/><path d="M${b.x - 22} ${b.py + 4} L${b.x} ${b.py - 30} L${b.x + 22} ${b.py + 4}Z" fill="#6a4a2e"/>`;
-    s += (o.noBeam ? '' : balanceBeam(0)) + `</g>`;
+    s += (o.beam ? balanceBeam(0) : '') + `</g>`; // the beam and pans live in RW.granaryLive (o.beam:true adds a static level beam for use without it)
     // the scribe records each payment
     s += `<g filter="url(#rw2wc)">${scribe({ x: 1500, y: 945, s: .45, dir: -1 })}</g>`;
     // a big column in the foreground frames the right edge
@@ -1041,27 +1066,122 @@
     return s;
   };
 
+  // ───────── ILLUMINATED PAGE (plate): gold-leaf border, ivy vines, a decorated initial, parchment for the memory verse ─────────
+  // Safe text rectangle (plate coords): RW.ILLUM.text = {x:520, y:280, w:1120, h:460}; reference line centered at RW.ILLUM.ref = [1080, 806].
+  // The initial box (RW.ILLUM.initial) holds an oak sprig by default; pass o.initial:'H' for a lettered initial (then begin the text "ow much…").
+  RW.ILLUM = { page: { x: 130, y: 126, w: 1660, h: 828 }, text: { x: 520, y: 280, w: 1120, h: 460 }, ref: [1080, 806], initial: { x: 270, y: 270, w: 200, h: 200 } };
+  const IL_GOLD = [[0, '#8a5a10'], [.22, '#e8b840'], [.4, '#fff0b0'], [.55, '#d8a52c'], [.8, '#a8741a'], [1, '#f0c858']];
+  const ivyLeaf = (x, y, k, a, fill) => `<path transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(a)}) scale(${f2(k)})" d="M0 0 C-7 -4 -12 -13 -9 -20 C-5 -18 -2 -16 0 -23 C2 -16 5 -18 9 -20 C12 -13 7 -4 0 0Z" fill="${fill}" stroke="#5a3a10" stroke-width="${f2(1.4 / k)}"/>`;
+  function ivyVine(x, y, dir, len, seed, o = {}) { // a curling ink stem sprouting gold ivy leaves and berries
+    const r = rnd(seed); let d = `M${f1(x)} ${f1(y)}`, s = '', px = x, py = y, a = dir;
+    const leaves = [];
+    for (let i = 0; i < len; i++) {
+      a += (r() - .5) * .9; const L = 34 + r() * 18, nx = px + Math.cos(a) * L, ny = py + Math.sin(a) * L, cx = (px + nx) / 2 + Math.cos(a + 1.57) * (r() - .5) * 26, cy = (py + ny) / 2 + Math.sin(a + 1.57) * (r() - .5) * 26;
+      d += ` Q${f1(cx)} ${f1(cy)} ${f1(nx)} ${f1(ny)}`;
+      const side = i % 2 ? 1 : -1, la = a + side * 1.1;
+      leaves.push([nx + Math.cos(la) * 4, ny + Math.sin(la) * 4, .9 + r() * .4, la * 57.3 + 90, i]);
+      if (r() > .55) { const ta = a - side * .9, tx = nx + Math.cos(ta) * 22, ty = ny + Math.sin(ta) * 22; s += `<path d="M${f1(nx)} ${f1(ny)} q${f1(Math.cos(ta) * 14 + Math.cos(ta + 1.57) * 8)} ${f1(Math.sin(ta) * 14 + Math.sin(ta + 1.57) * 8)} ${f1(tx - nx)} ${f1(ty - ny)} q${f1(Math.cos(ta + 2) * 8)} ${f1(Math.sin(ta + 2) * 8)} ${f1(Math.cos(ta + 3) * 6)} ${f1(Math.sin(ta + 3) * 6)}" stroke="#3a2410" stroke-width="1.6" fill="none"/>`; }
+      px = nx; py = ny;
+    }
+    s = `<path d="${d}" stroke="#3a2410" stroke-width="2.4" fill="none"/>` + s;
+    leaves.forEach(([lx, ly, k, la, i]) => { s += i % 3 === 2 ? `<circle cx="${f1(lx)}" cy="${f1(ly)}" r="5.5" fill="${i % 2 ? '#3a5590' : '#a84438'}" stroke="#3a1e0e" stroke-width="1.2"/><circle cx="${f1(lx - 1.6)}" cy="${f1(ly - 1.6)}" r="1.6" fill="#fff" opacity=".8"/>` : ivyLeaf(lx, ly, k, la, `url(#rw2ilGold)`); });
+    return s;
+  }
+  function oakSprig(cx, cy, k) { // emblem for the initial box: two oak leaves and an acorn
+    const leaf = (a, fl) => `<g transform="rotate(${a}) scale(${fl} 1)"><path d="M0 0 C-10 -14 -22 -18 -18 -30 C-26 -36 -28 -50 -16 -52 C-22 -64 -16 -78 -4 -74 C-4 -88 4 -96 8 -100 C14 -92 18 -86 16 -74 C28 -78 34 -64 26 -52 C38 -50 36 -36 28 -30 C32 -18 20 -12 0 0Z" fill="#4e7a3a" stroke="#1e3a14" stroke-width="2.4"/><path d="M0 0 C2 -30 4 -60 8 -96" stroke="#c8e0a0" stroke-width="2.4" fill="none" opacity=".8"/><path d="M2 -28 L-14 -36 M3 -48 L-10 -60 M5 -66 L18 -72 M3 -40 L20 -48" stroke="#c8e0a0" stroke-width="1.6" opacity=".6"/></g>`;
+    return `<g transform="translate(${cx} ${cy}) scale(${k})">${leaf(-38, 1)}${leaf(30, -1)}<path d="M0 0 L0 30" stroke="#5a3a1a" stroke-width="5"/><g transform="translate(0 46)"><path d="M-17 -6 C-18 12 -8 28 0 30 C8 28 18 12 17 -6Z" fill="#b07a3a" stroke="#4a2a10" stroke-width="2.4"/><path d="M-8 2 C-8 14 -4 22 0 24" stroke="#f0d0a0" stroke-width="3" opacity=".7" fill="none"/><path d="M-20 -8 C-20 -20 20 -20 20 -8 C12 -2 -12 -2 -20 -8Z" fill="#7a5a30" stroke="#4a2a10" stroke-width="2.4"/><path d="M-14 -12 l4 4 M-6 -14 l4 4 M2 -14 l4 4 M10 -12 l4 4" stroke="#3a2410" stroke-width="1.4"/><path d="M0 -16 L2 -26" stroke="#4a2a10" stroke-width="3"/></g></g>`;
+  }
+  RW.illuminated = (o = {}) => {
+    const PG = RW.ILLUM.page, IN = RW.ILLUM.initial, X0 = PG.x, Y0 = PG.y, X1 = PG.x + PG.w, Y1 = PG.y + PG.h;
+    let s = defs2(lin('rw2ilGold', IL_GOLD, 1, 1) + `<linearGradient id="rw2ilGoldU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="160" spreadMethod="reflect">${IL_GOLD.map(([a, c]) => `<stop offset="${a}" stop-color="${c}"/>`).join('')}</linearGradient>` +
+      rad('rw2ilParch', [[0, '#fbf2dc'], [.6, '#f3e3bc'], [1, '#e0c48e']], .5, .5, .72) + rad('rw2ilBg', [[0, '#3a3456'], [1, '#1c1828']], .5, .5, .8) +
+      `<pattern id="rw2ilDots" patternUnits="userSpaceOnUse" width="34" height="34"><circle cx="8" cy="8" r="1.8" fill="#d8a52c" opacity=".55"/><circle cx="25" cy="25" r="1.2" fill="#d8a52c" opacity=".4"/></pattern>`);
+    // the dark lapis ground behind the page (seen in the Ring Window's edges)
+    s += `<rect width="1920" height="1080" fill="url(#rw2ilBg)"/><rect width="1920" height="1080" fill="url(#rw2ilDots)"/>`;
+    s += `<rect x="${X0 + 14}" y="${Y0 + 18}" width="${PG.w}" height="${PG.h}" fill="#000" opacity=".45" filter="url(#rw2b12)"/>`;
+    // the parchment page, its edges a little darker and worn
+    s += `<g filter="url(#rw2wc)"><rect x="${X0}" y="${Y0}" width="${PG.w}" height="${PG.h}" fill="url(#rw2ilParch)"/></g>`;
+    s += `<rect x="${X0}" y="${Y0}" width="${PG.w}" height="${PG.h}" filter="url(#blotch)" style="mix-blend-mode:multiply" opacity=".35"/>`;
+    // border: outer gold bar, panels of lapis and vermilion with white filigree, inner gold bar
+    const band = (ins, w, col) => `<rect x="${X0 + ins}" y="${Y0 + ins}" width="${PG.w - ins * 2}" height="${PG.h - ins * 2}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+    s += band(56, 54, '#3a5590');
+    const bx0 = X0 + 56, by0 = Y0 + 56, bx1 = X1 - 56, by1 = Y1 - 56;
+    // vermilion panels alternating along the band
+    const panels = [];
+    for (let x = bx0 + 60; x < bx1 - 100; x += 240) { panels.push([x, by0 - 27, 120, 54], [x, by1 - 27, 120, 54]); }
+    for (let y = by0 + 60; y < by1 - 100; y += 240) { panels.push([bx0 - 27, y, 54, 120], [bx1 - 27, y, 54, 120]); }
+    s += panels.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#a84438"/>`).join('');
+    // white filigree: a running wave along the band, with dots
+    const wave = (ax, ay, bx, by, n) => { const dx = (bx - ax) / n, dy = (by - ay) / n, nx = -dy, ny = dx, l = Math.hypot(nx, ny) || 1; let d = `M${f1(ax)} ${f1(ay)}`; for (let i = 0; i < n; i++) { const sg = i % 2 ? 1 : -1; d += ` Q${f1(ax + dx * (i + .5) + nx / l * 12 * sg)} ${f1(ay + dy * (i + .5) + ny / l * 12 * sg)} ${f1(ax + dx * (i + 1))} ${f1(ay + dy * (i + 1))}`; } return d; };
+    s += `<path d="${wave(bx0, by0, bx1, by0, 64)} ${wave(bx1, by0, bx1, by1, 32)} ${wave(bx1, by1, bx0, by1, 64)} ${wave(bx0, by1, bx0, by0, 32)}" stroke="#fff8e8" stroke-width="2.2" fill="none" opacity=".85"/>`;
+    s += `<g fill="#fff8e8" opacity=".8">${[...Array(64)].map((_, i) => `<circle cx="${f1(bx0 + (i + .5) * (bx1 - bx0) / 64)}" cy="${by0 + (i % 2 ? 14 : -14)}" r="2"/><circle cx="${f1(bx0 + (i + .5) * (bx1 - bx0) / 64)}" cy="${by1 + (i % 2 ? 14 : -14)}" r="2"/>`).join('')}${[...Array(32)].map((_, i) => `<circle cx="${bx0 + (i % 2 ? 14 : -14)}" cy="${f1(by0 + (i + .5) * (by1 - by0) / 32)}" r="2"/><circle cx="${bx1 + (i % 2 ? 14 : -14)}" cy="${f1(by0 + (i + .5) * (by1 - by0) / 32)}" r="2"/>`).join('')}</g>`;
+    s += band(22, 18, 'url(#rw2ilGoldU)') + band(22, 18, 'none') + `<rect x="${X0 + 13}" y="${Y0 + 13}" width="${PG.w - 26}" height="${PG.h - 26}" fill="none" stroke="#5a3a10" stroke-width="2"/><rect x="${X0 + 31}" y="${Y0 + 31}" width="${PG.w - 62}" height="${PG.h - 62}" fill="none" stroke="#5a3a10" stroke-width="2"/>`;
+    s += band(88, 9, 'url(#rw2ilGoldU)') + `<rect x="${X0 + 83}" y="${Y0 + 83}" width="${PG.w - 166}" height="${PG.h - 166}" fill="none" stroke="#5a3a10" stroke-width="1.6"/><rect x="${X0 + 93}" y="${Y0 + 93}" width="${PG.w - 186}" height="${PG.h - 186}" fill="none" stroke="#5a3a10" stroke-width="1.6"/>`;
+    // medallions at the corners and the middles of the sides: raised gold with a quatrefoil
+    const medal = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r + 6}" fill="#5a3a10"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#rw2ilGold)"/><circle cx="${x}" cy="${y}" r="${r * .62}" fill="#3a5590" stroke="#5a3a10" stroke-width="2"/>` +
+      [0, 90, 180, 270].map(a => `<ellipse cx="${f1(x + Math.cos(a * Math.PI / 180) * r * .3)}" cy="${f1(y + Math.sin(a * Math.PI / 180) * r * .3)}" rx="${f1(r * .26)}" ry="${f1(r * .26)}" fill="#a84438" stroke="#fff8e8" stroke-width="1.6"/>`).join('') + `<circle cx="${x}" cy="${y}" r="${f1(r * .16)}" fill="url(#rw2ilGold)" stroke="#5a3a10" stroke-width="1.4"/><circle cx="${f1(x - r * .35)}" cy="${f1(y - r * .55)}" r="${f1(r * .12)}" fill="#fff" opacity=".7"/>`;
+    const MED = [[bx0, by0, 44], [bx1, by0, 44], [bx0, by1, 44], [bx1, by1, 44], [960, by0, 32], [960, by1, 32], [bx0, (by0 + by1) / 2, 32], [bx1, (by0 + by1) / 2, 32]];
+    s += MED.map(m => medal(...m)).join('');
+    // ivy vines spray from the corners into the margins
+    s += `<defs><clipPath id="rw2ilIn"><rect x="${X0 + 94}" y="${Y0 + 94}" width="${PG.w - 188}" height="${PG.h - 188}"/></clipPath></defs><g clip-path="url(#rw2ilIn)">`;
+    s += ivyVine(bx0 + 40, by0 + 50, .55, 6, 3) + ivyVine(bx1 - 40, by0 + 50, 2.6, 6, 5) + ivyVine(bx0 + 40, by1 - 50, -.5, 5, 7) + ivyVine(bx1 - 40, by1 - 50, -2.6, 6, 9);
+    s += ivyVine(1000, by0 + 44, .45, 4, 11) + ivyVine(920, by0 + 44, 2.94, 4, 13);
+    s += `</g>`;
+    // the initial: a gold square with a quartered lapis/vermilion field, a white filigree, and the oak sprig (or a letter)
+    s += `<rect x="${IN.x - 6}" y="${IN.y - 6}" width="${IN.w + 12}" height="${IN.h + 12}" fill="#5a3a10"/><rect x="${IN.x}" y="${IN.y}" width="${IN.w}" height="${IN.h}" fill="url(#rw2ilGold)"/>`;
+    s += `<rect x="${IN.x + 16}" y="${IN.y + 16}" width="${IN.w - 32}" height="${IN.h - 32}" fill="#3a5590" stroke="#5a3a10" stroke-width="2"/><path d="M${IN.x + 16} ${IN.y + 16} L${IN.x + IN.w / 2} ${IN.y + 16} L${IN.x + IN.w / 2} ${IN.y + IN.h / 2} L${IN.x + 16} ${IN.y + IN.h / 2}Z M${IN.x + IN.w / 2} ${IN.y + IN.h / 2} L${IN.x + IN.w - 16} ${IN.y + IN.h / 2} L${IN.x + IN.w - 16} ${IN.y + IN.h - 16} L${IN.x + IN.w / 2} ${IN.y + IN.h - 16}Z" fill="#94403a"/>`;
+    s += `<g stroke="#fff8e8" stroke-width="1.6" fill="none" opacity=".55">${[...Array(6)].map((_, i) => `<path d="M${IN.x + 24 + i * 28} ${IN.y + 24} q10 14 0 28 q-10 14 0 28 q10 14 0 28 q-10 14 0 28 q10 14 0 28 q-10 14 0 14"/>`).join('')}</g>`;
+    if (o.initial) s += `<text x="${IN.x + IN.w / 2}" y="${IN.y + IN.h * .78}" text-anchor="middle" font-family="IM Fell English" font-size="${IN.h * .82}" fill="#fff8e8" stroke="#3a1e0e" stroke-width="10" paint-order="stroke">${esc(o.initial)}</text><text x="${IN.x + IN.w / 2}" y="${IN.y + IN.h * .78}" text-anchor="middle" font-family="IM Fell English" font-size="${IN.h * .82}" fill="url(#rw2ilGold)">${esc(o.initial)}</text>`;
+    else s += `<circle cx="${IN.x + IN.w / 2}" cy="${IN.y + IN.h / 2}" r="${IN.w * .36}" fill="#f6ecd2" stroke="#5a3a10" stroke-width="3"/>` + oakSprig(IN.x + IN.w / 2, IN.y + IN.h / 2 + 18, .9);
+    // the initial's tail: a gold-and-ink bar of vine running down the margin
+    s += `<path d="M${IN.x + IN.w / 2} ${IN.y + IN.h + 6} L${IN.x + IN.w / 2} ${Y1 - 110}" stroke="#5a3a10" stroke-width="12"/><path d="M${IN.x + IN.w / 2} ${IN.y + IN.h + 6} L${IN.x + IN.w / 2} ${Y1 - 110}" stroke="url(#rw2ilGoldU)" stroke-width="8"/>`;
+    s += ivyVine(IN.x + IN.w / 2, IN.y + IN.h + 60, 1.2, 3, 21) + ivyVine(IN.x + IN.w / 2, IN.y + IN.h + 150, 1.9, 3, 23) + ivyVine(IN.x + IN.w / 2, IN.y + IN.h + 250, 1.1, 3, 25) + ivyVine(IN.x + IN.w / 2, IN.y + IN.h + 330, 2.2, 2, 27);
+    // faint ruling lines for the scribe, inside the text area
+    const T = RW.ILLUM.text;
+    s += `<g stroke="#c89a6a" stroke-width="1" opacity=".22">${[...Array(7)].map((_, i) => `<path d="M${T.x} ${T.y + 40 + i * 72} H${T.x + T.w}"/>`).join('')}</g>`;
+    s += `<rect width="1920" height="1080" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".25"/>`;
+    return s;
+  };
+  // Live: light slides across the gold leaf (clipped to the gold), and a few points of gold twinkle
+  RW.illuminatedLive = (t, o = {}) => {
+    const PG = RW.ILLUM.page, IN = RW.ILLUM.initial, X0 = PG.x, Y0 = PG.y, X1 = PG.x + PG.w, Y1 = PG.y + PG.h;
+    const fr = (ins, w) => `<path d="M${X0 + ins - w / 2} ${Y0 + ins - w / 2} H${X1 - ins + w / 2} V${Y1 - ins + w / 2} H${X0 + ins - w / 2}Z M${X0 + ins + w / 2} ${Y0 + ins + w / 2} V${Y1 - ins - w / 2} H${X1 - ins - w / 2} V${Y0 + ins + w / 2}Z" fill-rule="evenodd"/>`;
+    const bx0 = X0 + 56, by0 = Y0 + 56, bx1 = X1 - 56, by1 = Y1 - 56;
+    const meds = [[bx0, by0, 44], [bx1, by0, 44], [bx0, by1, 44], [bx1, by1, 44], [960, by0, 32], [960, by1, 32], [bx0, (by0 + by1) / 2, 32], [bx1, (by0 + by1) / 2, 32]];
+    const ph = ((t * .16) % 1.4) - .2, sx = lerp(-400, 2300, ph);
+    let s = `<defs><clipPath id="rw2ilClip">${fr(22, 18)}${fr(88, 9)}${meds.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}<rect x="${IN.x}" y="${IN.y}" width="${IN.w}" height="${IN.h}"/></clipPath>` +
+      `<linearGradient id="rw2ilSheen" gradientUnits="userSpaceOnUse" x1="${f1(sx - 160)}" y1="0" x2="${f1(sx + 160)}" y2="200"><stop offset="0" stop-color="#fff6d0" stop-opacity="0"/><stop offset=".5" stop-color="#fffbea" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></linearGradient></defs>`;
+    s += `<rect x="${X0}" y="${Y0}" width="${PG.w}" height="${PG.h}" fill="url(#rw2ilSheen)" clip-path="url(#rw2ilClip)"/>`;
+    meds.forEach(([x, y, r], i) => { const k = Math.max(0, Math.sin(t * 1.3 + i * 1.7)); if (k > .2) s += FX.star(x - r * .35, y - r * .5, 4 + 9 * k, .9 * k, '#fffbe8'); });
+    [[IN.x + 30, IN.y + 24], [X0 + 400, Y0 + 22], [X1 - 520, Y1 - 22], [X0 + 22, Y0 + 520], [X1 - 22, Y0 + 300]].forEach(([x, y], i) => { const k = Math.max(0, Math.sin(t * 1.1 + i * 2.3 + 1)); if (k > .3) s += FX.star(x, y, 3 + 7 * k, .8 * k, '#fffbe8'); });
+    return s;
+  };
+  // optional: the verse set on the page in the manuscript hand (p = reveal 0..1, hl = word highlight 0..1 as in FX.verse)
+  RW.illuminatedText = (o = {}) => {
+    const T = RW.ILLUM.text, text = smartQ(o.text || 'How much better is it to get wisdom than gold! and to get understanding rather to be chosen than silver!');
+    const size = o.size || 64, lines = wrap(text, o.wrap || Math.floor(T.w / (size * .44))), lh = size * 1.3, p = o.p === undefined ? 1 : o.p;
+    const total = text.split(' ').length; let wi = 0, s = '';
+    const y0 = T.y + T.h / 2 - (lines.length - 1) * lh / 2 + size * .32;
+    lines.forEach((ln, i) => {
+      let l = `<text x="${T.x + T.w / 2}" y="${f1(y0 + i * lh)}" text-anchor="middle" font-family="IM Fell English" font-size="${size}">`;
+      ln.split(' ').forEach((wd, j, ws) => { const vis = clamp((p * total - wi) * 1.5), lit = o.hl === undefined ? 1 : clamp((o.hl * total - wi) * 1.5); wi++; l += `<tspan fill="${lit > .5 ? '#3a1e0e' : '#a8845a'}" opacity="${f2(vis)}">${esc(wd)}${j < ws.length - 1 ? ' ' : ''}</tspan>`; });
+      s += l + `</text>`;
+    });
+    s += `<text x="${RW.ILLUM.ref[0]}" y="${RW.ILLUM.ref[1]}" text-anchor="middle" font-family="IM Fell English" font-style="italic" font-size="40" fill="#94403a" opacity="${f2(clamp(p * 2 - 1))}">${esc(o.ref || 'Proverbs 16:16')}</text>`;
+    return s;
+  };
+
   // focal points in plate coordinates (for cameras and Live layers)
   RW.FOCUS2 = {
     josephFace: [Math.round(JO.x + (-10 - 20) * JO.s), Math.round(JO.y + (-1336 + 30) * JO.s)],
     josephTear: [Math.round(JO.x + (-10 + 1.2) * JO.s), Math.round(JO.y + (-1336 + 43) * JO.s)],
   };
   RW.kit2 = { head, hand, limb, figure, broadCollar, backHead, donkey, donkeyEar, pouchS, silverBits, engrave, lionHead, electrum, SKIN, ESKIN, DEFS2, INK, ENG };
-  RW._t2 = () => {
-    let s = `<defs>${DEFS2}</defs><rect width="1920" height="1080" fill="#e8dcc4"/>`;
-    s += donkey({ x: 1560, y: 1000, s: .85, pack: { c1: '#c8b48a', c2: '#8a5a3a' }, lead: [-700, -700] });
-    s += figure({ x: 300, y: 1000, s: .6, robe: { c1: '#e6dcc6', c2: '#6a5a44', pat: 'stripes', pc: ['#8a4a32', '#e6dcc6', '#5a6a8a'] }, mantle: { c1: '#7a4a2e', c2: '#000', edge: '#c8a050' }, sash: '#a8442e',
-      head: { skin: SKIN.canaanOld, age: 1, beard: 'long', beardCol: '#d6d2ca', beardLo: '#6a6660', hair: '#cfcac0', browCol: '#bdb6aa', cover: { c1: '#e9dfcc', c2: '#8a6a4a', band: '#5a3a2a' }, ex: { browIn: .5 } },
-      arms: { near: { e: [200, -880], w: [130, -760], hand: 'fist', ha: -90 }, far: { e: [-250, -1000], w: [-330, -1240], hand: 'bless', ha: -80 } },
-      hold: `<path d="M150 -1500 L120 0" stroke="#6a4a2a" stroke-width="26"/>` });
-    s += figure({ x: 800, y: 1000, s: .6, dir: 1, robe: { c1: '#b8402e', c2: '#3a1a10', pat: 'zig', pc: ['#efe6d0', '#2e4f8a', '#b8402e'], hem: -360 }, legs: true, stride: .4, sash: '#2e4f8a',
-      head: { skin: SKIN.canaan, beard: 'full', hair: '#3a2418', hairStyle: 'curly', ex: { look: [.5, 0] } },
-      arms: { near: { e: [170, -860], w: [60, -700], hand: 'rest', ha: 100 }, far: { e: [-200, -880], w: [-250, -700], hand: 'cup', ha: 90 } },
-      front: pouchS({ x: 120, y: -560, s: 1.2 }) });
-    s += figure({ x: 1100, y: 1000, s: .6, kilt: true, robe: { c1: "#efe9dc", c2: "#8a7a60", hem: -330 }, sash: '#d8b050',
-      head: { skin: SKIN.egypt, hairStyle: 'wig', hair: '#1a1410' },
-      arms: { near: { e: [180, -880], w: [80, -680], hand: 'open', ha: 60, bare: true }, far: { e: [-200, -900], w: [-300, -780], hand: 'open', ha: 160, bare: true } } });
-    s += silverBits(600, 200, 8, 1.4, 5);
-    return s;
+  // plate registry: call RW.definePlates2() from the Ep2 shot list (stage.js loads after this file, so nothing is registered at load time)
+  RW.PLATES2 = {
+    rw_canaan: () => RW.canaan(), rw_granary: () => RW.granary(), rw_joseph: () => RW.joseph(), rw_sack: () => RW.sackMouth(),
+    rw_jacob2: () => RW.jacobDouble(), rw_lydia: () => RW.lydia(), rw_illum: () => RW.illuminated(), rw_illumH: () => RW.illuminated({ initial: 'H' }),
   };
+  RW.definePlates2 = (only, k = 2.0) => Object.keys(RW.PLATES2).filter(n => !only || only.includes(n)).forEach(n => definePlate(n, { x: 0, y: 0, w: 1920, h: 1080 }, RW.PLATES2[n], k));
+
 })();

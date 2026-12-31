@@ -1,6 +1,11 @@
 // Little Oak animation engine — core helpers (pure functions of time t).
 'use strict';
 const SCR_W = 1920, SCR_H = 1080;
+// art style: 1 = the storybook look of Episodes 1-2 (outlined); 2 = the folk-modern look (flat geometric planes, patterned,
+// gouache-textured; see little-oak/bible/ART_STYLE_V2.md). Pages choose with ?style=1|2; the default is set here.
+const STYLE_DEFAULT = 1;
+const STYLE_V2 = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('style') || String(STYLE_DEFAULT)) === '2';
+const EXTRA_DEFS = []; // art files push ()=>'<linearGradient .../><pattern .../>' here; added to every plate's and the stage's <defs>
 const OUT = '#3b2719';            // storybook outline
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;

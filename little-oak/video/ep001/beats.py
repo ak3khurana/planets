@@ -30,8 +30,10 @@ CAST = {
     "GLAM": ("en-US-JennyNeural", 12, 30),
     "OWL": ("en-GB-HollieNeural", -4, -4),
     "TURNIP": ("en-IE-EmilyNeural", -6, -6),
+    "GOOSE": ("en-US-ChristopherNeural", -8, -12),   # Sheriff Gideon Goose (Episode 2), heard in the NEXT TIME teaser
 }
 ALL = ["SAMMY", "HAZEL", "BENNY", "GRANDPA"]
+LABELS = {"GOOSE": "SHERIFF GOOSE"}   # caption label (timeline.py)
 
 BEATS = []
 
@@ -254,7 +256,13 @@ L("e01", "SAMMY", "One seed cake, please!", gap=0.5)
 L("e02", "TURNIP", "Oh, Sammy dear... that's a rock.", say="Oh, Sammy dear... {beat:0.4} that's a rock.", gap=0.4)
 L("e03", "SAMMY", "But it's my FAVORITE rock!", r=4, gap=0.9)
 L("e04", "SAMMY", "Okay... so what IS money, anyway?!", say="Okay... {beat:0.3} so what is money, anyway?!", gap=0.3)
-H("e05", 2.6, sfx=[("pop", 0.1)])  # NEXT TIME card
+# NEXT TIME teaser (about 11 s): glimpses of Episode 2, "What Is Money, Anyway?"
+H("e05", 1.3, sfx=[("pop", 0.1)])  # the NEXT TIME on LITTLE OAK banner swoops in
+L("n01", "SAMMY", "Next time on Little Oak: Back Scratchers! Fox Bucks! And a very serious goose!",
+  say="{r:-8 p:-2}Next time on Little Oak: {beat:0.3} {=}Back Scratchers! {beat:0.2} Fox Bucks! {beat:0.3} {r:-4 p:-4}And a very serious goose!", gap=0.2)  # glimpses: Benny's armful of scratchers; Felix cranking the press
+L("n02", "GOOSE", "HONK! If it smells like a scam, it IS a scam!",
+  say="{beat:0.35} If it smells like a scam, {beat:0.25} {r:-6 p:-2}it IS a scam!", sfx=[("honk", 0.0)], gap=0.4)  # glimpse: the Sheriff, a Fox Buck stuck on his beak
+H("n03", 2.6, sfx=[("sparkle", 0.2)])  # TITLE: What Is Money, Anyway?  (Episode 2)
 H("e06", 1.4)  # golden evening
 L("e07", "GRANDPA", "Grown-ups, welcome to Little Oak. Over the episodes ahead, we hope to help your children learn to work, give, save, spend, invest, and build, all as faithful stewards of what belongs to God. If this has been a blessing to your family, subscribing and sharing it with a family from your church or school is a wonderful way to plant a seed. Little by little, faithful and true...",
   say="Grown-ups, welcome to Little Oak. {beat:0.4} Over the episodes ahead, we hope to help your children learn to work, give, save, spend, invest, and build, {beat:0.2} all as faithful stewards of what belongs to God. {beat:0.5} If this has been a blessing to your family, subscribing and sharing it with a family from your church or school is a wonderful way to plant a seed. {beat:0.6} Little by little, {beat:0.2} faithful and true...", gap=0.15)

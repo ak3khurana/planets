@@ -430,6 +430,35 @@ def cue_night(sec):
     return s
 
 
+# ───────── NEXT TIME teaser bed (about 12 s): comic suspense (the coins take charge), then a warm sting on the title ─────────
+def cue_teaser(sec, title_at):
+    """Bassoon and pizzicato tiptoe in D minor while a clock-like glock ticks (Benny's coins are bossing him),
+    clarinet asks a question over the last line, then everything lands on a bright D major chord with a harp
+    sweep and glockenspiel when the next episode's title appears."""
+    bpm = 104; b2s = 60 / bpm
+    s = Song(bpm); n = int(math.ceil(sec / b2s)) + 2; T = round(title_at / b2s * 2) / 2
+    pz = s.track(P['pizz'], vol=86, rev=45, pan=50); bn = s.track(P['bassoon'], vol=80, rev=60, pan=70)
+    gl = s.track(P['glock'], vol=60, rev=70, pan=84); cl = s.track(P['clarinet'], vol=66, rev=70, pan=34)
+    st = s.track(P['slowstr'], vol=70, rev=90); hp = s.track(P['harp'], vol=80, rev=85, pan=40)
+    tm = s.track(P['timp'], vol=78, rev=50); dr = s.track(0, drum=True, vol=56, rev=40)
+    for i, nm in enumerate(('D5', 'F5', 'A5', 'D6')): gl.n(i * .5, 1.5, nm, 70)        # the NEXT TIME banner
+    b = 2
+    while b < T - 2:
+        for k, nm in enumerate(('D3', 'A3', 'F3', 'A3')): pz.n(b + k, .4, nm, 70 + (8 if k == 0 else 0))
+        gl.n(b + 1, .2, 'A6', 30); gl.n(b + 3, .2, 'A6', 30)                              # tick... tick...
+        b += 4
+    bn.mel(2, 'D3:1 E3:1 F3:1 G3:1 | A3:2 G3:1 F3:1 | E3:1 F3:1 G3:1 A3:1 | Bb3:3', 66)
+    for x in range(2, max(3, int(T) - 1), 4): st.n(x, 4, 'D3', 40); st.n(x, 4, 'A3', 36)
+    cl.mel(max(2, T - 4), 'A4:1 Bb4:1 C#5:2', 58)                                             # "turn into a boss?"
+    tm.n(max(2, T - 1), .5, 'A1', 60); tm.n(max(2, T - .5), .5, 'A1', 72)
+    for j, p in enumerate(['D3', 'A3', 'D4', 'F#4', 'A4', 'D5', 'F#5', 'A5']): hp.n(T + j * .08, 4, p, 72 - j * 2)
+    for i, nm in enumerate(('A5', 'D6', 'F#6', 'A6')): gl.n(T + .25 + i * .25, 2, nm, 64)
+    for p in chord('D', 3) + chord('D', 4): st.n(T, 4.5, p, 62)
+    dr.n(T, 2, DR['tri'], 56)
+    s.length = n
+    return s
+
+
 # ───────── placement on the episode timeline ─────────
 def plan(tl):
     b = tl['beats']; S = lambda k: b[k]['start']; E = lambda k: b[k]['end']
@@ -474,7 +503,7 @@ def plan(tl):
         ('waltz', cue_waltz, S('m00'), E('m00') + 1.5, -11, 0, 1.4, False),
         ('night', cue_night, S('e00'), E('e06'), -23, .8, .6, True),
         ('question', cue_question, E('e06') - .2, E('e06') + 1.6, -14, 0, .4, False),
-        ('nexttime', cue_nexttime, S('e07') + 1.0, S('e07') + 4.2, -14, 0, .8, False),
+        ('teaser', lambda sec: cue_teaser(sec, S('n04') - S('e07') - .1), S('e07') + .1, E('n04') + .2, -14, .2, .8, True),
         ('grownups', cue_grownups, S('e08') - .4, S('z00') + .2, -22, 1.8, 1.0, True),
         ('outro', cue_outro, S('z00') - .1, tl['total'], -15, .5, 1.2, False),
     ]
@@ -486,7 +515,7 @@ CUE_LUFS = dict(curious=-30, notes=-29, shop=-31, deflate=-26, sting=-23, title=
                 tangle=-31, payoff=-25, lab2=-33, wonder=-30, egypt=-30, tears=-29, sack=-31, tender=-30,
                 lydia=-31, verses=-31, virtue=-26, press=-29, chaos=-26, sheriff=-30, journey=-29, heart=-32,
                 prayer=-34, seed=-31, owl=-33, sprouts=-32, challenge=-29, recap=-31, waltz=-25, night=-32,
-                question=-26, nexttime=-25, grownups=-33, outro=-24)
+                question=-26, nexttime=-25, teaser=-25, grownups=-33, outro=-24)
 SONG_AT = dict(notes='c07', title='t00', la='s27', song='m00')
 SONG_LUFS = dict(notes=-20.0, title=-19.5, la=-20.5, song=-19.5)
 SONG_WET = dict(notes=.24, title=.16, la=.14, song=.22)

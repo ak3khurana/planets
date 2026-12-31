@@ -230,3 +230,37 @@ ICON.fist = (s = 1) => `<g transform="scale(${s})"><path d="M-30 40 V0 Q-30 -30 
 ICON.openHands = (s = 1) => `<g transform="scale(${s})"><path d="M-60 0 Q-50 30 -10 34 L-4 20 Q-30 16 -40 -4Z M60 0 Q50 30 10 34 L4 20 Q30 16 40 -4Z" fill="#e8b890" stroke="${OUT}" stroke-width="5"/></g>`;
 ICON.seedcake = (s = 1) => `<g transform="scale(${s})"><ellipse rx="40" ry="16" cy="10" fill="#d9a060" stroke="${OUT}" stroke-width="4"/><path d="M-40 10 V-10 Q0 -32 40 -10 V10" fill="#e8b878" stroke="${OUT}" stroke-width="4"/>${[-20, -6, 8, 22].map(k => `<circle cx="${k}" cy="${-12 + Math.abs(k) * .2}" r="4" fill="#7a4a2a"/>`).join('')}</g>`;
 ICON.pebble = (s = 1) => `<g transform="scale(${s})"><path d="M-34 10 C-38 -14 -10 -26 14 -22 C38 -18 44 6 30 18 C14 30 -28 32 -34 10Z" fill="#a6a9a8" stroke="${OUT}" stroke-width="5"/><path d="M-18 -10 q12 -8 26 -4" stroke="#d6d8d6" stroke-width="5" fill="none"/></g>`;
+
+// ───────── grown-ups' reminder: Like · Subscribe · Share (drawn by stage.js when EPISODE.style.cta is set) ─────────
+// A cream pill slides down from the top at a calm scene change, the three chips pop in one by one, the thumb
+// gives one small wiggle, and the pill slides away. Addressed to grown-ups (made-for-kids content should not push
+// children to subscribe). Warm, low-saturation colors; nothing flashes.
+FX.cta = (t, t0, dur = 7) => {
+  const a = t - t0; if (a < 0 || a > dur) return '';
+  const inP = Ease.out(clamp(a / .7)), outP = Ease.in(clamp((a - (dur - .6)) / .6));
+  const y = -190 + 190 * inP - 190 * outP;
+  const W = 1010, H = 140, x0 = 960 - W / 2;
+  let s = `<g transform="translate(0 ${f1(y)})">`;
+  s += `<rect x="${x0 + 6}" y="34" width="${W}" height="${H}" rx="${H / 2}" fill="${OUT}" opacity=".22"/>`;
+  s += `<rect x="${x0}" y="26" width="${W}" height="${H}" rx="${H / 2}" fill="#fff4dc" stroke="${OUT}" stroke-width="5"/>`;
+  s += `<rect x="${x0 + 14}" y="38" width="${W - 28}" height="${H - 24}" rx="${(H - 24) / 2}" fill="none" stroke="#e6cf9e" stroke-width="3"/>`;
+  s += txt(960, 70, 'Grown-ups: if Little Oak is blessing your family, please...', { size: 27, font: 'Nunito', weight: 800, fill: '#7a4a1e', stroke: false, max: W - 120 });
+  // chips laid out from measured label widths: [icon 52][gap 14][LABEL], separated by dots, centred on 960
+  const items = [['LIKE', thumb => thumb, '#e0a43a', .55], ['SUBSCRIBE', null, '#c4553d', .85], ['SHARE', null, '#3f8f86', 1.15]];
+  const thumbI = c => `<path d="M-20 -4 h10 v26 h-10z" fill="${c}" stroke="${OUT}" stroke-width="3.5"/><path d="M-8 -4 L2 -20 C5 -27 14 -25 13 -17 L11 -8 H22 C29 -8 31 -1 27 3 C31 6 30 11 26 13 C28 17 25 21 21 22 H-8Z" fill="${c}" stroke="${OUT}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  const subI = c => `<rect x="-22" y="-16" width="44" height="32" rx="10" fill="${c}" stroke="${OUT}" stroke-width="3.5"/><path d="M-6 -8 L10 0 L-6 8Z" fill="#fff4dc"/>`;
+  const shareI = c => `<path d="M-20 14 C-18 -4 -4 -10 6 -10 V-20 L22 -4 L6 12 V2 C-4 2 -14 6 -20 14Z" fill="${c}" stroke="${OUT}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  const icons = [thumbI, subI, shareI];
+  const LS = 38, ICON = 52, GAP = 14, SEP = 64;
+  const widths = items.map(([l]) => ICON + GAP + textW(l, LS, 'Fraunces', 900));
+  let x = 960 - (widths.reduce((a, b) => a + b, 0) + SEP * (items.length - 1)) / 2;
+  const pk = d => popScale(clamp((a - d) / .45));
+  const wig = a > 1.7 && a < 2.5 ? Math.sin((a - 1.7) * Math.PI * 2.5) * 12 * (1 - (a - 1.7) / .8) : 0;
+  items.forEach(([label, , col, d], i) => {
+    const k = pk(d), cx = x + widths[i] / 2;
+    if (k > 0) s += `<g transform="translate(${f1(cx)} 126) scale(${f2(k)})"><g transform="translate(${f1(-widths[i] / 2 + ICON / 2)} 0) rotate(${f2(i === 0 ? wig : 0)})">${icons[i](col)}</g>${txt(-widths[i] / 2 + ICON + GAP, 14, label, { size: LS, fill: '#3b2719', stroke: false, anchor: 'start' })}</g>`;
+    x += widths[i];
+    if (i < items.length - 1) { s += `<circle cx="${f1(x + SEP / 2)}" cy="114" r="5" fill="#c8a46a" opacity="${f2(pk(d + .25))}"/>`; x += SEP; }
+  });
+  return s + `</g>`;
+};
