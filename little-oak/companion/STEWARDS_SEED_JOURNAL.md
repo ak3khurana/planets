@@ -176,7 +176,7 @@ Each page has the memory verse, the big idea, the week's Steward Challenge, ques
 
 ---
 
-## EP 008 — Esau's Stew: The Power of Waiting
+## EP 008 — Worth the Wait: The Power of Patience
 
 **Memory verse:** "And let us not be weary in well doing: for in due season we shall reap, if we faint not." — Galatians 6:9
 

@@ -86,7 +86,7 @@ Every memory verse is unique across the series. Writers may enrich these plans b
 - Owl: Soman & Cheema (2011): physically separating money increased saving. Thaler's mental accounting. Wesley's "Gain all you can, save all you can, give all you can." Tithing as a starting place (Alcorn's "training wheels").
 - Arc: Sammy now has 1 (seed money) + 3 (earned), and starts his jars. Downloadable jar labels.
 
-**EP 008 — Esau's Stew: The Power of Waiting**
+**EP 008 — Worth the Wait: The Power of Patience**
 - Big Idea: Waiting for something better (delayed gratification) is a skill, and it grows when we trust.
 - Story: Grandpa Moss's "Seed Cake Challenge": one seed cake now, or two if you wait while he walks (very slowly!) to the bakery and back. Sammy struggles and uses strategies (sing, look away, think of something else). Benny is impatient with his slow berry-ade sales.
 - Ring: Esau sells his birthright for "bread and pottage of lentiles" (Genesis 25:29–34).

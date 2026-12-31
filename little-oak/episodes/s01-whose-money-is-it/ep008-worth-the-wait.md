@@ -1,4 +1,4 @@
-# EP 008 — Esau's Stew: The Power of Waiting
+# EP 008 — Worth the Wait: The Power of Patience
 **Season 1: Whose Money Is It?** · Episode 8 of 120 · Target runtime 10:45
 
 ## EPISODE CARD
@@ -277,7 +277,7 @@
   - *The real-time wait* is the episode's spine. Hazel's stopwatch appears at 0:40, 1:12, 11:30, 18:02, and 19:40; keep these readable on screen. Grandpa's slow walk across the square is a visual clock for the whole episode.
   - *The whispering seed cake* is clearly imaginary: soft glow, tiny sparkle, and only Sammy reacts. It never appears to move.
   - *Seed Lab on wheels:* Hazel's portable cart is a fresh variation on the lab set; reuse it in later "field lab" episodes.
-  - *Ring Window:* Esau and Jacob as real humans in warm, earthy watercolor. Keep Esau sympathetic (truly exhausted), and let Jacob's calculating look register so Hazel's comment lands.
+  - *Ring Window:* Told mostly through the steaming bowl of red lentil stew, the hunter's bow set down, the tent, and the double share of flocks and grain the birthright meant. Esau and Jacob may be seen only briefly, as Adam is in Episode 1, and never speak as characters: Grandpa Moss reads their words as Scripture. The plot stays with Sammy and Benny (cast rule, series bible).
   - *Sammy's near-slip* (lifting the cup a crack) is important modeling: struggle is normal. Hold the moment.
   - *Running ledger:* the till jar goes from TILL: 5 to TILL: 7 when Ada and Barnaby buy. Five cups remain (3 of Benny's, 2 of Sammy's); Benny's berries are now preserved as honey syrup.
 - **Music & Sound:** The memory-verse song is a folk round in E-flat major, about 88 BPM, adding voices line by line, a musical picture of patience paying off. Sammy's market-day melody from Ep 7 returns and draws customers.

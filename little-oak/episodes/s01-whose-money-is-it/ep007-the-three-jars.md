@@ -243,7 +243,7 @@
 [VISUAL: Grandpa takes one step. It takes four seconds. Benny and Hazel exchange a look.]
 
 **BENNY:** Oh, Sammy.
-[ON-SCREEN TEXT: NEXT TIME: Esau's Stew: The Power of Waiting]
+[ON-SCREEN TEXT: NEXT TIME: Worth the Wait: The Power of Patience]
 
 [VISUAL: Grandpa Moss settles onto his bench and looks warmly into the camera.]
 

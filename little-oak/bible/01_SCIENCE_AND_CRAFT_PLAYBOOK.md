@@ -39,7 +39,7 @@ These concepts are taught in the Owl's Deep Dive for Oaks, and *shown* through s
 
 | Concept | Source | Where it fits |
 |---|---|---|
-| **Delay of gratification** | Mischel, Shoda & Rodriguez (1989), *Science*; **with nuance:** Watts, Duncan & Quan (2018), *Psychological Science*, found smaller effects once family background was controlled | Ep 8 (Esau's Stew). Be honest: waiting is a *skill* you can build, not a fixed destiny. |
+| **Delay of gratification** | Mischel, Shoda & Rodriguez (1989), *Science*; **with nuance:** Watts, Duncan & Quan (2018), *Psychological Science*, found smaller effects once family background was controlled | Ep 8 (Worth the Wait). Be honest: waiting is a *skill* you can build, not a fixed destiny. |
 | **Trust and waiting** | Kidd, Palmeri & Aslin (2013), *Cognition* ("rational snacking"): children waited far longer when the adult had proven reliable | Faith link: we can wait on God because He is trustworthy (Lamentations 3:25). |
 | **Mental accounting** | Thaler (1985; 1999) | The Three Jars (Ep 7) put mental accounting to *good* use. |
 | **Earmarking & partitioning** | Soman & Cheema (2011), *Journal of Marketing Research*: physically separated money was saved more | Physical jars and envelopes really work. |
