@@ -1,0 +1,522 @@
+SEASON: 1
+ENGINE: 4
+EPISODE: 17
+VIRTUE: Fairness
+TITLE: Two Halves of the Last Cookie
+MANTRA: Fair shares, fair turns, the same rules for everyone!
+LOGLINE: When Mama Maple's last honey cookie breaks into one big piece and one tiny piece, Sunny the banana keeps the big one and tells little Pip that "little chicks get little halves," until Pip starts going to the back of every line, Sunny hears himself shout "Not fair!", and Grandpa Barnaby's story of a summer watermelon teaches him the fairest rule in the valley: one cuts, the other chooses.
+THUMB_TEXT: WHICH HALF?
+THUMB_CHAR: sunny
+THUMB_EMOTION: sneaky
+THUMB_PROP: basket
+THUMB_SETTING: bakery
+
+# Open loops: (1) which half will Sunny keep? (cold open -> Ch3 -> resolution)
+#             (2) the Big Question: how can you tell if something is fair? (recap -> memory -> SEED)
+#             (3) Pip's rumbling tummy and his place at the back of every line (Ch3 -> Ch4 -> resolution)
+# Shown, not told: the big half "tastes smaller than it looked"; Pip says thank you for the crumb; Pip walks
+# to the back of the line by himself; Sunny's pebble lands nowhere near the basket after "Not fair!".
+# Sunny knows the rule when it is about others ("One each. That's fair!", Ch2) and when it is against him
+# (Dash cuts in, Ch4). The test is seeing it when HE is the one with the bigger half.
+# Grandpa Barnaby's Story Stone: as a calf he cut a summer watermelon for himself and his little brother,
+# kept the big piece, and heard his brother's tummy rumble that night. His mother's rule the next day:
+# "You cut. Your brother chooses first." He has never cut so carefully in his life.
+# The cookies ride in a basket (there is no single-cookie prop), so the count is told, not shown.
+
+# ---------------------------------------------------------------- HOOK: one cookie, two halves
+=== COLD_OPEN | setting=bakery | time=day | music=tension
+@cast sunny 0.38 excited facing=right
+@cast pip 0.62 happy facing=left
+@prop basket 0.5 y=table
+NARRATOR (whisper): This is Sunny. And in that basket is the very last honey cookie in the whole bakery.
+SUNNY (excited, look=camera): Mama Maple said Pip and I can share it. Half and half!
+PIP (excited, bounce, look=sunny): Half for you, and half for me!
+@action sunny reach
+@sfx crack
+@pause 0.8
+NARRATOR: Oh dear. The cookie broke into one big piece... and one very little piece.
+PIP (surprised, look=sunny): That half is big. And that half is tiny.
+@emotion sunny thinking
+SUNNY (thinking, look=camera, shot=close): Big banana. Little chick. Big half. Little half.
+PIP (happy, look=sunny): Which half is mine, Sunny?
+@pause 1.2
+NARRATOR (slow): One last cookie. Two halves that are not the same at all. Which half will Sunny keep?
+NARRATOR: And how can anybody tell what's fair?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- THE VIRTUE TREE: sixteen of twenty, the Big Question
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast pip 0.36 excited facing=right
+@cast barnaby 0.6 happy facing=left
+@give story_stone barnaby
+@sfx birds
+BARNABY (happy, wave, look=camera): Good morning, little ones. Welcome back to the Great Virtue Tree.
+PIP (excited, bounce, look=barnaby): Peep! Can I count? I'll say the middle ones out loud this time.
+BARNABY (happy, nod, look=pip): Go ahead, Pip.
+@fx sparkles
+PIP (excited, point, fast): One, two, three, four, five, all the way up to... sixteen! Sixteen of twenty!
+BARNABY (proud, look=camera): The newest one is sky blue. For Gracie's tidy nook.
+PIP (happy, point, look=barnaby): And your Story Stone is back!
+BARNABY (happy, look=pip): Safe on its very own shelf.
+BARNABY (thinking, look=camera): Today's root is fairness.
+BARNABY (thinking, look=camera, shot=close): Here's my question. How can you tell if something is fair?
+BARNABY (happy, look=camera): Keep this question in your pocket.
+@action pip reach
+PIP (proud, look=camera): Wing up. Question in. Wing down. Fair and square!
+@pause 0.6
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 1: Cookie Day, the want
+=== STORY | setting=bakery | time=dawn | music=playful | chapter="Cookie Day"
+@caption Earlier that morning, at the Milk and Honey Bakery...
+@cast sunny 0.28 sleepy facing=right
+@cast pip 0.4 excited facing=right
+@cast maple 0.66 happy facing=left
+@prop basket 0.52 y=table
+@emote sunny zzz
+MAPLE (happy, look=pip): Good morning, my two helpers! Today is Cookie Day.
+MAPLE (proud): I baked honey cookies for everybody in the valley. One each.
+@emotion sunny excited
+@emote sunny exclaim
+SUNNY (excited, jump): Cookies? I'm awake! I'm very awake!
+PIP (thinking, look=sunny): You were asleep standing up.
+SUNNY (proud, look=pip): That's my special skill.
+MAPLE (happy, look=sunny): You two can carry the basket, and give every friend their cookie.
+PIP (excited, bounce): One for everybody!
+MAPLE (loving, look=pip): And if there's one left over when you come back, you two may share it. Half and half.
+SUNNY (determined, nod): Half and half. Got it.
+MAPLE (thinking, look=sunny): And Sunny? No nibbling on the way.
+SUNNY (embarrassed, look=maple): Me? Nibble? Maybe just one teeny sniff.
+MAPLE (happy, headshake): Not even a sniff, sweet pea.
+@give basket sunny
+PIP (excited, reach, look=sunny): Can I carry the basket too?
+SUNNY (proud, look=pip): Big bananas carry big baskets, Pip. You can carry the... cheering.
+PIP (happy, cheer): Hooray for cookies!
+@exit sunny to=left
+@exit pip to=left
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 2: one each (Sunny knows the rule when it's about others)
+=== STORY | setting=garden | time=day | music=playful | chapter="One for Everybody"
+@cast ruby 0.5 happy facing=left
+@cast ezra 0.62 happy facing=left
+@cast lily 0.74 happy facing=left
+@cast gracie 0.86 excited facing=left
+@sfx birds
+@enter sunny 0.2 from=left happy
+@enter pip 0.32 from=left excited
+@give basket sunny
+PIP (excited, bounce): Cookie delivery! Peep, peep!
+NARRATOR: One cookie for Ruby. One for Ezra. One for Lily. One for Gracie.
+RUBY (happy, look=sunny): Thank you, Sunny! Thank you, Pip!
+EZRA (thinking, look=sunny): Perfectly round. I'd measure it, but I'd rather eat it.
+GRACIE (excited, hop): Leaping lettuce, it's still warm!
+LILY (shy, look=pip): Thank you, Pip. You're a very good cheerer.
+LILY (thinking, look=pip): Pip, where's your cookie?
+PIP (happy, look=lily): Sunny and I share the last one. Half and half. That's the deal!
+@sfx whoosh
+@enter dash 0.1 from=left excited
+DASH (excited, look=sunny): Cookies? I'll take two! Fastest carrot gets two!
+SUNNY (determined, look=dash): No way, Dash. One each. That's fair!
+RUBY (proud, nod): Core-rect. One each.
+DASH (embarrassed, look=camera): Worth a try. Root-tastic cookie, though!
+@sfx rustle
+@emote sunny sweat
+NARRATOR: Now, carrying a basket of warm cookies is very hard work for a hungry banana.
+SUNNY (tired, look=camera): My tummy is talking to me. It says, "Just one bite."
+PIP (thinking, look=sunny): My tummy says that too. But Mama Maple said not even a sniff.
+SUNNY (determined, look=pip): You're right. No nibbling. We wait.
+NARRATOR: And they did wait. All the way home. Good job, Sunny.
+@exit sunny to=left
+@exit pip to=left
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 3: two halves (the cold open, caught up), the wrong turn
+=== STORY | setting=bakery | time=day | music=playful | chapter="Two Halves"
+@cast sunny 0.38 excited facing=right
+@cast pip 0.62 happy facing=left
+@prop basket 0.5 y=table
+NARRATOR: Back at the bakery, Mama Maple had stepped out to the garden. There was one cookie left.
+PIP (excited, bounce, look=sunny): Half for you, and half for me!
+@action sunny reach
+@sfx crack
+@pause 0.8
+PIP (surprised, look=sunny): That half is big. And that half is tiny.
+@emotion sunny thinking
+SUNNY (thinking, shot=close): Big banana. Little chick.
+@pause 0.6
+@emotion sunny sneaky
+SUNNY (sneaky, look=pip): Here's the rule, Pip. Big bananas get big halves. Little chicks get little halves.
+SUNNY (happy, look=pip): That's fair. Right?
+@pause 0.8
+PIP (thinking, look=sunny): Oh. Okay. I'm a little chick.
+@action pip nod
+PIP (happy, look=sunny): Thank you for my half, Sunny.
+@music sad
+NARRATOR (slow): Pip said thank you. For a crumb.
+@action sunny wiggle
+NARRATOR: Sunny gobbled his big half in one bite. Then he stopped chewing.
+SUNNY (thinking, look=camera): Funny. It tasted smaller than it looked.
+@sfx gulp
+@pause 0.6
+NARRATOR: Pip nibbled his little half very slowly, to make it last. It did not last.
+@sfx pop
+PIP (surprised, look=camera): My tummy just peeped. It's still asking for cookie.
+SUNNY (embarrassed, look=pip): That's just... a happy tummy noise.
+@enter maple 0.86 from=right happy
+MAPLE (happy, look=sunny): All done? Did you two share it fairly?
+SUNNY (guilty, look=maple): We... shared it!
+MAPLE (happy, look=pip): Good. Now off you go to school. Miss Olive has a game today.
+@exit pip to=left
+@pause 0.6
+@emotion sunny guilty
+NARRATOR (slow): Sunny walked out last. Very slowly, for a banana who just had the big half.
+
+# ---------------------------------------------------------------- QUESTION 1 (choice)
+=== QUESTION | kind=choice | seconds=6
+Q: The last cookie broke into a big piece and a little piece. What would you do?
+A: Keep the big piece for yourself
+B: Give the big piece to your friend
+C: Break it again, so the halves are the same
+NARRATOR: What would you do? Say A, B, or C out loud!
+@countdown
+NARRATOR: There's more than one fair way. Keeping the big piece just isn't one of them.
+
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: before the Pebble Toss)
+=== STORY | setting=forest | time=day | music=playful | chapter="Pebble Toss Wiggles"
+@caption At the Little Acorn School, under the Old Oak...
+@cast gracie 0.16 excited facing=right
+@cast ruby 0.28 happy facing=right
+@cast sunny 0.4 guilty facing=right
+@cast pip 0.52 excited facing=right
+@cast dash 0.64 excited facing=right
+@cast olive 0.8 happy facing=left
+OLIVE (happy, look=camera): Today's game is Pebble Toss! But first, tossing arms need loose wiggles. You too, at home!
+OLIVE (happy, reach): Stand up, and stretch tall like a tree.
+ALL (happy, reach): Tall like a tree!
+OLIVE (joyful, wiggle): Now wiggle your branches, like leaves in a breeze!
+ALL (joyful, wiggle): Wiggle, wiggle!
+DASH (excited, wiggle): I'm the fastest wiggler!
+PIP (happy, wiggle): I'm the smallest wiggler. Peep!
+SUNNY (guilty, wiggle): My wiggles feel heavy today.
+@music warm
+OLIVE (loving, breathe, slow): Now one slow breath in... and out.
+@pause 2
+OLIVE (loving, look=camera): And sit down softly. Ready, steady, toss!
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 4: little chicks go last; "Not fair!"
+=== STORY | setting=meadow | time=day | music=playful | chapter="Not Fair!"
+@cast ezra 0.18 happy facing=right
+@cast lily 0.27 happy facing=right
+@cast ruby 0.36 excited facing=right
+@cast dash 0.45 excited facing=right
+@cast gracie 0.54 happy facing=right
+@cast pip 0.62 happy facing=right
+@cast sunny 0.7 thinking facing=left
+@cast olive 0.86 happy facing=left
+@prop bread_loaf 0.66
+NARRATOR: First, it was snack time under the Old Oak. Miss Olive passed around her famous acorn bread.
+OLIVE (happy, look=pip): One slice each. Some came out big, and some came out small.
+PIP (happy, look=sunny): Sunny, you take the big slice. Big bananas get big ones. That's the rule!
+SUNNY (embarrassed, look=pip): Pip, you don't have to...
+PIP (proud, look=sunny): I'm a little chick. I know the rule now.
+@emotion sunny guilty
+@unprop bread_loaf
+NARRATOR: Sunny held the biggest slice of bread. But he didn't take one bite.
+GRACIE (surprised, look=sunny): Sunny's not eating? Is he sick?
+@prop basket 0.95
+@prop rope 0.79
+OLIVE (happy): Now, Pebble Toss! Stand behind the rope, and toss your pebble into the basket. Who goes first?
+RUBY (excited, hips): Oldest goes first! That's me. Core-rect!
+EZRA (thinking, look=ruby): I'm nine. You're eight.
+RUBY (embarrassed, look=ezra): Then... tallest goes first!
+DASH (proud, look=ruby): I'm the tallest. I have leaves.
+@sfx boing
+OLIVE (loving, look=ruby): Let's think it through together. A fair rule is one you'd still like if you were the other one.
+OLIVE (happy): So, we toss in the order we're standing. And next game, the back of the line goes first.
+@give pebble pip
+NARRATOR: Then Pip picked the tiniest pebble in the whole meadow, and walked to the very back of the line.
+@move pip 0.1
+GRACIE (happy, look=pip): Pip, come stand with me!
+PIP (happy, look=gracie): No, thank you. Little chicks go last. And little chicks get little pebbles.
+@pause 1
+@emotion sunny guilty
+NARRATOR (slow): Nobody had told Pip that rule. Well... almost nobody.
+@sfx whoosh
+@run dash 0.76
+DASH (excited, look=sunny): Fastest goes first! Out of my way, Sunny!
+@emotion sunny angry
+SUNNY (angry, shout, look=dash): Hey! Not fair! You can't make up a rule just because it's good for you!
+@pause 1.2
+@music sad
+NARRATOR: The meadow went very quiet.
+LILY (thinking, look=sunny): I noticed something. Pip didn't say "not fair." Not even once today.
+PIP (thinking, look=sunny): Is "fastest goes first" like "big bananas get big halves"?
+RUBY (surprised, look=sunny): Big halves? Halves are the same size, Pip. That's what half means.
+@emotion sunny embarrassed
+@emote sunny sweat
+NARRATOR: Sunny tossed his pebble. It didn't go anywhere near the basket.
+SUNNY (sad, whisper): I don't feel like tossing.
+@exit sunny to=right
+@pause 1
+
+# ---------------------------------------------------------------- QUESTION 2 (think)
+=== QUESTION | kind=think | seconds=6
+Q: Why did Pip go to the very back of the line, all by himself?
+A: He likes the view from the back
+B: Sunny's rule made him think little chicks get less
+C: He was looking for worms
+NARRATOR: Think about it. Why would Pip put himself last?
+@countdown
+NARRATOR: When we hear an unfair rule, sometimes we start to believe it about ourselves.
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 5: the mentor (the big half tasted small)
+=== STORY | setting=virtue_tree | time=sunset | music=warm | chapter="The Biggest Half"
+@cast barnaby 0.64 thinking facing=left
+@fx specs_up barnaby
+@give story_stone barnaby
+@sfx birds
+@enter sunny 0.2 from=left sad
+@enter lily 0.08 from=left worried
+NARRATOR: Sunny walked to the Virtue Tree. And Lily walked quietly behind him.
+SUNNY (sad, look=lily): Lily, you don't have to fix anything.
+LILY (shy, look=sunny): I know. I just came along.
+BARNABY (thinking, look=camera): Now, where did I put my spectacles?
+SUNNY (sad, point, look=barnaby): On your head, Grandpa.
+@action barnaby reach
+@fx specs_down barnaby
+BARNABY (happy, look=sunny): Ah. Thank you. Now I can see a very sad banana. What happened?
+@move sunny 0.42
+SUNNY (guilty, look=barnaby): Pip and I had one cookie to share. It broke big and little. I kept the big one.
+SUNNY (guilty): And I told him little chicks get little halves. I made that rule up, Grandpa.
+SUNNY (sad, shot=close): Now Pip takes the littlest of everything. He even goes to the back of the line.
+@pause 0.8
+BARNABY (loving, nod, look=sunny): Thank you for telling me all of it, Sunny.
+BARNABY (thinking, look=sunny): Tell me. How did the big half taste?
+SUNNY (sad, look=barnaby): Small. It tasted small.
+BARNABY (loving, look=sunny): I know that taste. Come and sit, both of you. Let me tell you about a watermelon.
+
+# ---------------------------------------------------------------- STORY STONE MEMORY: the watermelon, and the fairest rule
+=== STORY | setting=virtue_tree | time=sunset | music=warm | chapter="One Cuts, One Chooses"
+@cast lily 0.28 thinking facing=right
+@cast sunny 0.42 sad facing=right
+@cast barnaby 0.64 loving facing=left
+@give story_stone barnaby
+NARRATOR: Grandpa Barnaby turned his smooth Story Stone in his big hooves.
+BARNABY (thinking, look=sunny): When I was a young calf, I had a little brother. Much littler than me.
+@memory on
+BARNABY (happy): One hot summer day, our mother gave us one big green watermelon. "Share it," she said.
+BARNABY (sneaky, look=sunny): So I cut it. One great big piece... and one little piece.
+BARNABY (sneaky): And I said, "Big calves need big pieces." Then I took the big one.
+@emotion sunny guilty
+SUNNY (guilty, whisper): That's what I did.
+BARNABY (sad, look=sunny): My little brother just said, "Okay." And he said thank you.
+LILY (thinking, look=barnaby): Did he ever say "not fair"?
+BARNABY (sad, headshake, look=lily): Never. That was the hardest part.
+@pause 0.6
+BARNABY (sad, slow): That night, in the dark, I heard his tummy rumble. And I couldn't fall asleep.
+@pause 0.8
+BARNABY (thinking, look=sunny): The biggest piece of watermelon I ever ate. And I can't remember one bite of it.
+BARNABY (happy): The next day, our mother brought another watermelon. And a new rule.
+BARNABY (happy, look=camera): "Barnaby, you cut. Your brother chooses first."
+@emotion sunny surprised
+SUNNY (surprised, look=barnaby): Oh! Then you'd have to cut it really even!
+BARNABY (happy, nod, look=sunny): I measured with a blade of grass. I turned it this way and that way. I squinted.
+BARNABY (embarrassed, look=camera): I have never cut anything so carefully in my whole life.
+@sfx boing
+LILY (happy, look=barnaby): Were the halves the same?
+BARNABY (proud, look=lily): Exactly the same. Then we sat side by side, spitting seeds, to see whose went farthest.
+BARNABY (loving): And that watermelon? I remember every single bite.
+@memory off
+@pause 0.8
+BARNABY (loving, look=sunny): My mother called it the fairest rule in the valley. One cuts, the other chooses.
+SUNNY (thinking, look=camera, shot=close): If I cut, and Pip chooses first, I'd be happy with either half.
+BARNABY (proud, nod, look=sunny): And that's how you can tell. If you'd be glad to get either half, it's fair.
+SUNNY (sad, look=barnaby): But the cookie is gone, Grandpa. I already ate the big half.
+BARNABY (loving, look=sunny): Then what could you do?
+@pause 1.2
+@emotion sunny determined
+SUNNY (determined, look=barnaby): I could bake a brand-new cookie. All by myself. And then Pip chooses first.
+LILY (happy, look=sunny): I can come too. I'm a good noticer of even halves.
+
+# ---------------------------------------------------------------- RESOLUTION 1: measure, stir and wait (the repair has a cost)
+=== STORY | setting=bakery | time=dawn | music=pastoral | chapter="Measure, Stir and Wait"
+@caption Very early the next morning...
+@cast maple 0.7 surprised facing=left
+@prop basket 0.56 y=table
+@enter sunny 0.3 from=left determined
+MAPLE (surprised, look=sunny): Oh, my stars and butter! Sunny, awake before the sun?
+SUNNY (guilty, look=maple): Mama Maple, yesterday I didn't share fairly. I kept the big half. I'm sorry.
+SUNNY (determined, look=maple): Could you teach me to bake one honey cookie? I want to make it right with Pip.
+MAPLE (thinking, look=sunny): What made you want to make it right?
+SUNNY (sad, look=maple): Pip said thank you. For a crumb.
+MAPLE (loving, nod, look=sunny): Then yes, sweet pea. But you'll have to measure, stir, and wait.
+SUNNY (determined, look=maple): Waiting is my hardest thing. But I'll do it.
+@action sunny shake
+@sfx rustle
+@fx timelapse
+NARRATOR: Sunny measured the flour. He stirred the honey. And then, he waited. And waited.
+SUNNY (tired, look=camera): The waiting part smells so good. It's the hardest part.
+SUNNY (sneaky, look=maple): Can I have just one teeny sniff?
+MAPLE (happy, look=sunny): One sniff. You've earned it.
+@action sunny lean
+SUNNY (joyful, look=camera): Best sniff ever.
+@sfx ding
+MAPLE (proud, look=sunny): One honey cookie, baked by Sunny. Making it right takes work, and you did it.
+
+# ---------------------------------------------------------------- RESOLUTION 2: the apology, one cuts, one chooses, back of the line goes first
+=== STORY | setting=meadow | time=day | music=warm | chapter="The Fairest Rule"
+@cast pip 0.1 happy facing=right
+@cast ruby 0.3 happy facing=right
+@cast lily 0.4 happy facing=right
+@cast dash 0.5 happy facing=right
+@cast gracie 0.6 happy facing=right
+@cast ezra 0.7 happy facing=left
+@prop basket 0.95
+@prop rope 0.8
+@give notebook ezra
+@enter sunny 0.2 from=left determined
+@face sunny left
+NARRATOR: Pip was at the back of the line again. So Sunny walked straight to the back, too.
+SUNNY (guilty, look=pip, shot=close): Pip, I took the big half, and said little chicks get little halves. That wasn't true. It wasn't fair.
+SUNNY (loving, look=pip): I'm sorry. Little chicks matter just as much as big bananas.
+PIP (surprised, look=sunny): Just as much? Even tiny ones?
+SUNNY (loving, nod, look=pip): Especially tiny ones.
+@pause 0.6
+PIP (happy, look=sunny): I forgive you, Sunny.
+SUNNY (happy, look=pip): I baked a new cookie. I'll cut it, and you choose first.
+@action sunny lean
+EZRA (thinking, look=sunny): Wait. Left a little. Right a little. Measure twice, cut once!
+@sfx crack
+EZRA (proud, look=pip): Two halves, exactly the same. I measured twice.
+GRACIE (excited, look=pip): Leaping lettuce! They look like twins!
+PIP (thinking, look=sunny): Let me see... this one!
+SUNNY (happy, look=pip): Then this one is mine. And I'm glad.
+NARRATOR: They ate their halves side by side, in tiny bites, to make them last.
+SUNNY (surprised, look=camera): Funny. This half tastes bigger than the big one did.
+PIP (happy, look=sunny): Do you want a crumb of mine, Sunny?
+SUNNY (loving, headshake, look=pip): No, thanks, Pip. Your half is all yours.
+LILY (happy, look=sunny): I noticed something. You're smiling with your whole peel.
+DASH (guilty, look=sunny): Sunny, sorry I cut in front of you. "Fastest first" was a Dash rule, not a fair rule.
+SUNNY (happy, look=dash): I know about made-up rules. I forgive you.
+DASH (happy, look=pip): And today, the back of the line goes first. That's you, Pip!
+@move pip 0.74
+@give pebble pip
+PIP (determined, look=camera): Tiny pebble. Big toss!
+@action pip jump
+@sfx boing
+@pause 0.6
+@sfx ding
+@fx confetti
+ALL (joyful, cheer): It went in!
+@fx sparkles pip
+RUBY (happy, look=pip): Core-rect toss, Pip!
+PIP (joyful, hop): Peep! Me first! Fair and square!
+NARRATOR: Then Ruby tossed, and Lily, and Gracie. And last of all, the fastest carrot in the valley.
+DASH (happy, look=camera): Last isn't so bad. I got to cheer for everybody!
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Sunny found the fairest rule in the valley. Let's say it together!
+
+# ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: fair is / fair is not
+=== DIAGRAM | kind=chart | title="Miss Olive's Chalkboard" | yes="Fair is..." | no="Fair is not..."
+STEP: is1 | Same-size halves when we share | heart
+STEP: is2 | Taking turns | clock
+STEP: is3 | Same rules for everyone | star
+STEP: not1 | The big half for me | frown
+STEP: not2 | Cutting in line | exclaim
+STEP: not3 | Making up rules to win | storm
+OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who can tell fair from not fair?
+@reveal is1
+OLIVE (happy): Fair is same-size halves when we share. One cuts, the other chooses.
+@reveal not1
+OLIVE (thinking): Fair is not keeping the big half for me.
+@reveal is2
+OLIVE (happy): Fair is taking turns. The back of the line gets to go first, too.
+@reveal not2
+OLIVE (thinking): Fair is not cutting in line.
+@reveal is3
+OLIVE (proud): Fair is the same rules for everyone. Big or small, fast or slow.
+@reveal not3
+OLIVE (thinking): And fair is not making up a rule because it's good for you.
+PIP (proud, look=camera): I'm small. And I still count!
+
+# ---------------------------------------------------------------- REWARD: the seventeenth fruit (Virtue Fruits 17/20)
+=== SEED | time=sunset | music=wonder
+@cast gracie 0.14 happy
+@cast ruby 0.24 happy
+@cast lily 0.34 happy
+@cast sunny 0.44 proud
+@cast barnaby 0.56 happy
+@cast pip 0.66 excited
+@cast dash 0.76 happy
+@cast ezra 0.86 happy
+@give story_stone barnaby
+BARNABY (happy, look=camera): Remember the question in your pocket? How can you tell if something is fair?
+SUNNY (thinking, look=camera): Ask yourself, "Would I be glad to get the other half?"
+BARNABY (proud, nod, look=sunny): If you'd be happy with either half, it's fair.
+BARNABY (proud, point): Now, everyone, look up.
+@fx seed_glow
+@sfx chime
+NARRATOR: The seventeenth Virtue Fruit is glowing! Golden brown, just like a fresh honey cookie.
+PIP (excited, bounce): Seventeen! Seventeen of twenty!
+SUNNY (happy, look=pip): Should we split it? You choose first.
+PIP (happy, look=sunny): We can't eat that one, Sunny. It's a glowing one.
+BARNABY (loving, look=sunny): That glow is a picture of the fairness growing in you, Sunny.
+BARNABY (happy, look=camera): Seventeen fruits glow. Three more to grow.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What did Sunny tell Pip when the cookie broke?
+A: Let's break it again, so it's even
+B: Little chicks get little halves
+C: You can have the whole thing
+ANSWER: B
+WHY: Sunny made up a rule that was good for Sunny. Little chicks matter just as much as big bananas.
+Q: In Grandpa Barnaby's story, what new rule did his mother give him?
+A: The biggest calf gets the biggest piece
+B: Whoever is fastest gets the watermelon
+C: You cut, and your brother chooses first
+ANSWER: C
+WHY: One cuts, the other chooses. So young Barnaby cut the halves exactly the same.
+Q: How did Pip get the first turn at Pebble Toss?
+A: The back of the line went first, because that was the fair rule
+B: He was the biggest one there
+C: He ran in front of everybody
+ANSWER: A
+WHY: A fair rule is one you'd still like if you were the other one. Taking turns is fair.
+
+=== MISSION
+TEXT: When I share a snack this week, one of us will cut, and the other will choose first.
+NARRATOR: Here's your Fairness Mission! Next time you share a snack, try the fairest rule in the valley.
+NARRATOR: One of you cuts. The other one chooses first. Then you'll both be glad, either way!
+
+=== GROWNUPS
+POINT: Young children notice quickly when THEY get less. Noticing when a friend gets less grows more slowly.
+POINT: Try "one cuts, the other chooses" for snacks and toys. Fairness without a referee.
+POINT: Build perspective with one question: "Would you be happy with the other half?"
+TALK: When did something feel not fair to you?
+TALK: How could we take turns fairly in our family?
+HOST: Welcome to the Grown-Ups' Corner.
+HOST: Studies with children in many countries find that even young children protest when they get less than a friend.
+HOST: Turning down the bigger share for themselves comes later, around age eight. It grows with practice.
+HOST: So when your child says, "Not fair!", take it seriously. Then gently ask, "And how would your sister's half feel?"
+
+# ---------------------------------------------------------------- NEXT TIME: Perseverance (Ep 18)
+=== TEASER | setting=hilltop | time=day | music=mystery
+@cast lily 0.4 determined facing=right
+@cast pip 0.64 excited facing=left
+@prop kite 0.28
+NARRATOR: Next time on Virtue Valley... it's Kite Day on the hilltop, and Lily has made her very first kite.
+PIP (excited, bounce, look=lily): I'll count your tries, Lily! I can count really high!
+LILY (shy, look=pip): I made it all by myself. I hope it wants to fly.
+@give kite lily
+@run lily 0.2
+@sfx whoosh
+@sfx boing
+@swap kite kite_broken
+NARRATOR: Try one. Try two. Try twenty-six. Will Lily's kite ever fly?
+@pause 1
+NARRATOR (slow): Until then, share it fair and square. Goodbye, friends!
+
+=== OUTRO

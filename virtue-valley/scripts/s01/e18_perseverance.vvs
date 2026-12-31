@@ -1,0 +1,535 @@
+SEASON: 1
+ENGINE: 4
+EPISODE: 18
+VIRTUE: Perseverance
+TITLE: The Kite That Wouldn't Fly
+MANTRA: Don't give up — try again, a brand-new way!
+LOGLINE: Shy Lily builds her very first kite for Kite Day on the hilltop, but it crashes twenty-six times while everyone else's flies, so she leaves it in the grass and says she's "just not a kite kind of lamb," until little Pip, who keeps getting stuck at twenty-six when he counts, and Grandpa Barnaby's story of the heavy bell he couldn't ring as a young calf help her rest, notice, and try again a brand-new way.
+THUMB_TEXT: ONE MORE TRY?
+THUMB_CHAR: lily
+THUMB_EMOTION: determined
+THUMB_PROP: kite_broken
+THUMB_SETTING: hilltop
+
+# Open loops: (1) what comes after twenty-six? (cold open -> Ch3 -> Ch4 -> resolution: "Twenty-seven!")
+#             (2) will Lily ever try again? (cold open -> Ch3 -> memory -> resolution)
+#             (3) the Big Question: what do you do when you've tried and tried, and it still doesn't work? (recap -> SEED)
+#             (4) why does the kite spin? (Ch2 "it spins" -> Ch4 Miss Olive's question -> resolution: short tail, wrong way)
+# Shown, not told: Lily won't look at the sky; she flinches when anyone says "kite"; she snaps at Pip once,
+# which is not like her; she leaves her kite in the grass. At the end she lets Pip hold the string.
+# Pip's own perseverance runs alongside: he learns to count past twenty, gets stuck at twenty-six, and keeps
+# starting over, cheerfully. His "twenty-seven" and Lily's twenty-seventh try arrive together.
+# Grandpa Barnaby's Story Stone: as a young calf he could not ring the hilltop bell; he pulled harder and
+# harder, and quit. The old bell-keeper said, "Rest tonight. Tomorrow, watch the bell first." Little pulls at
+# the right moment. He didn't get stronger; he rested, noticed, and tried a new way.
+# Lily's tail is made from her spring wool (her Treasure Day treasure, Ep 16). Never "wind": it is a breeze.
+
+# ---------------------------------------------------------------- HOOK: try twenty-four, twenty-five, twenty-six
+=== COLD_OPEN | setting=hilltop | time=sunset | music=tension
+@cast lily 0.28 determined facing=right
+@cast pip 0.66 excited facing=left
+@give kite lily
+NARRATOR (whisper): This is Lily, the quietest lamb in Virtue Valley. And this is Lily's very first kite.
+NARRATOR: She has tried to fly it... a lot.
+LILY (determined, whisper): One more. Just one more.
+PIP (excited, bounce): Try twenty-four! Go, Lily!
+@run lily 0.5
+@sfx whoosh
+@sfx boing
+NARRATOR: Up, and around... and down.
+PIP (excited, look=lily): Try twenty-five!
+LILY (tired, look=pip): Around and around again. Why does it always spin?
+@run lily 0.34
+@sfx whoosh
+@sfx boing
+PIP (determined, look=lily): Try twenty-six! You can do it!
+@run lily 0.5
+@sfx whoosh
+@sfx crack
+@swap kite kite_broken
+@drop kite_broken
+@music sad
+@pause 1
+LILY (sad, whisper, shot=close): Maybe I'm just not a kite kind of lamb.
+@move lily 0.2
+PIP (thinking, look=lily): Lily? What comes after twenty-six?
+@pause 1
+NARRATOR (slow): Twenty-six tries. Twenty-six crashes. What comes after twenty-six? Will Lily ever find out?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- THE VIRTUE TREE: seventeen of twenty, the Big Question
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast pip 0.36 excited facing=right
+@cast barnaby 0.6 happy facing=left
+@give story_stone barnaby
+@sfx birds
+BARNABY (happy, wave, look=camera): Good morning, little ones. Welcome back to the Great Virtue Tree.
+PIP (excited, bounce, look=barnaby): Peep! Can I count? I'm practicing big numbers.
+BARNABY (happy, nod, look=pip): Go ahead, Pip.
+@fx sparkles
+PIP (excited, point, fast): One, two, three, all the way up to... seventeen! Seventeen of twenty!
+BARNABY (proud, look=camera): The newest one is golden brown. For Sunny's two fair halves.
+BARNABY (thinking, look=camera): Today's root has a big name. Perseverance. It means you keep going, even when something is hard.
+BARNABY (thinking, look=camera, shot=close): Here's my question. What do you do when you've tried and tried, and it still doesn't work?
+BARNABY (happy, look=camera): Keep this question in your pocket.
+@action pip reach
+PIP (proud, look=camera): Wing up. Question in. Wing down. Peep!
+@pause 0.6
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 1: the want (Lily's first kite; Pip's big numbers)
+=== STORY | setting=bakery | time=day | music=pastoral | chapter="Lily's First Kite"
+@caption The day before Kite Day...
+@cast lily 0.4 happy facing=right
+@cast pip 0.26 excited facing=right
+@cast maple 0.68 happy facing=left
+@prop kite 0.52 y=table
+NARRATOR: Lily was making something at Mama Maple's big bakery table. Very carefully.
+MAPLE (happy, look=lily): A kite! Did you make that all by yourself, Lily?
+LILY (shy, nod, look=maple): Sticks from the Old Oak. Paper from Ezra. And a tail made from my spring wool.
+MAPLE (happy): And a little of my flour paste, to hold it all together.
+LILY (shy, look=maple): Every Kite Day, I just watch everyone else's kites. This year, I want mine up there too.
+LILY (shy, look=camera): Way up high. Over the whole valley.
+MAPLE (loving, look=lily): Oh, my stars and butter. That's a big, brave dream for a quiet lamb.
+MAPLE (happy, look=lily): And you know, my first honey cake was flat as a pancake. So was my second.
+LILY (surprised, look=maple): Your honey cakes were flat?
+MAPLE (happy, nod): Flat as a lily pad. Good things take practice.
+PIP (excited, bounce, look=lily): And I'll count your kite! I can count to twenty!
+PIP (proud, look=maple): One, two, three, four... nineteen, twenty!
+MAPLE (happy, look=pip): Wonderful, Pip! What comes after twenty?
+PIP (thinking, look=maple): After twenty comes... the end? There's more?
+LILY (happy, look=pip): Twenty-one. Then twenty-two. Lots more.
+PIP (surprised, look=camera): Lots more? Then I'd better start practicing.
+@enter gracie 0.88 from=right excited
+GRACIE (excited, look=lily): Ooh, a kite! Can I test it? I'll climb the bakery roof and throw it!
+LILY (shy, headshake, look=gracie): No, thank you, Gracie. I want to fly it myself.
+GRACIE (happy, look=lily): Then I'll cheer from the roof!
+@give kite lily
+LILY (happy, look=camera): Tomorrow, my kite flies.
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 2: Kite Day; everyone's kite flies but Lily's
+=== STORY | setting=hilltop | time=day | music=playful | chapter="Kite Day"
+@caption Kite Day, on the hilltop...
+@cast dash 0.16 excited facing=right
+@cast ruby 0.3 happy facing=right
+@cast lily 0.44 happy facing=right
+@cast pip 0.56 excited facing=left
+@cast ezra 0.7 happy facing=left
+@cast sunny 0.84 happy facing=left
+@give kite lily
+@sfx birds
+NARRATOR: On Kite Day, kites filled the sky over the hilltop. Red ones, striped ones, long-tailed ones.
+DASH (excited, jump): Mine went up on the very first try! Root-tastic!
+RUBY (proud, point): Mine is the highest. Core-rect!
+EZRA (happy, look=ruby): Mine is exactly in the middle. I measured.
+@enter gracie 0.92 from=right excited
+GRACIE (excited, look=camera): Mine got stuck in a tree! So I climbed up and launched it from there!
+PIP (excited, bounce, look=lily): Your turn, Lily! I'll count. Try one!
+@run lily 0.6
+@sfx whoosh
+@sfx boing
+NARRATOR: Up, around and around... and down.
+PIP (happy, look=lily): Try two!
+@run lily 0.4
+@sfx boing
+DASH (excited, look=lily): Run faster, Lily! Like me!
+NARRATOR: So Lily ran faster. Tries three, four, five and six. Around and around, and down.
+SUNNY (happy, look=lily): Throw it higher!
+NARRATOR: So she threw it higher. Tries seven, eight and nine. Around and around... and right onto Sunny's sandwich.
+@sfx splash
+SUNNY (surprised, look=camera): My sandwich! Oh, it's fine. Kites are crunchy.
+@sfx boing
+LILY (thinking, look=pip): It keeps spinning, Pip. Around and around, every time.
+LILY (determined, whisper): One more. Just one more.
+PIP (determined, look=lily): Then try ten! Ten is my favorite.
+@fx timelapse
+NARRATOR: Try ten. Try fifteen. Try twenty.
+PIP (thinking, look=camera): Twenty... twenty-what? Twenty-one! Lily said there's more.
+EZRA (happy, look=lily): Lily, do you want me to measure your kite? Maybe something is off.
+LILY (shy, headshake, look=ezra): Not yet, thank you. I want to try a little more.
+NARRATOR: One by one, all the other kites came down for lunch. But Lily kept trying.
+
+# ---------------------------------------------------------------- QUESTION 1 (choice)
+=== QUESTION | kind=choice | seconds=6
+Q: Lily's kite has crashed twenty times. What would you do?
+A: Quit, and go home
+B: Take a rest, then try again
+C: Stomp on the kite
+NARRATOR: What would you do? Say A, B, or C out loud!
+@countdown
+NARRATOR: Twenty crashes is a lot. Let's see what Lily does.
+
+# ---------------------------------------------------------------- PART 1, CHAPTER 3: twenty-six (the cold open, caught up); the wrong turn
+=== STORY | setting=hilltop | time=sunset | music=tension | chapter="Twenty-Six"
+@caption That evening...
+@cast lily 0.34 tired facing=right
+@cast pip 0.66 determined facing=left
+@give kite lily
+NARRATOR: The sun was going down. Everyone else had gone home for supper. Everyone but Lily and Pip.
+PIP (determined, look=lily): Try twenty-four!
+@run lily 0.5
+@sfx boing
+PIP (determined, look=lily): Twenty-five!
+@run lily 0.38
+@sfx boing
+PIP (determined, look=lily): Twenty-six! You can do it!
+@run lily 0.5
+@sfx whoosh
+@sfx crack
+@swap kite kite_broken
+@drop kite_broken
+@music sad
+@pause 1
+NARRATOR: This time, the kite came down so hard, its paper ripped.
+@action lily lean
+NARRATOR: Lily tried to smooth the paper flat. But her hooves were shaking.
+LILY (sad, whisper, shot=close): Maybe I'm just not a kite kind of lamb.
+PIP (thinking, look=lily): Lily? What comes after twenty-six?
+LILY (sad, look=pip): Nothing comes after twenty-six, Pip. I'm done.
+@pause 0.8
+LILY (hurt, look=camera): Kites are silly anyway. I don't even like kites.
+PIP (sad, look=lily): But I learned all those numbers for you.
+@emotion lily angry
+LILY (angry, look=pip): Then go count something else, Pip!
+@emotion pip hurt
+@action pip shrink
+@pause 1.2
+NARRATOR (slow): Lily had never said anything sharp before. Not ever.
+@emotion lily guilty
+LILY (guilty, whisper): I... I have to go home.
+@exit lily to=left
+@pause 0.6
+NARRATOR: She left her kite lying in the grass.
+PIP (sad, look=camera): Peep. I'll count something else.
+@exit pip to=right
+
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: before practicing hard things)
+=== STORY | setting=meadow | time=day | music=playful | chapter="Hard-Thing Wiggles"
+@caption The next morning, at the Little Acorn School...
+@cast gracie 0.16 excited facing=right
+@cast lily 0.28 sad facing=right
+@cast sunny 0.4 happy facing=right
+@cast pip 0.52 excited facing=right
+@cast dash 0.64 excited facing=right
+@cast olive 0.8 happy facing=left
+OLIVE (happy, look=camera): Today, everybody practices their hardest thing. Hard things go better with loose wiggles. You too, at home!
+OLIVE (happy, reach): Stand up, and stretch tall like a tree.
+ALL (happy, reach): Tall like a tree!
+OLIVE (joyful, wiggle): Now wiggle like a kite tail in the breeze!
+@action lily shrink
+PIP (excited, wiggle): Wiggle, wiggle, wiggle!
+OLIVE (loving, look=lily): A tiny wiggle is still a wiggle, Lily.
+@music warm
+OLIVE (loving, breathe, slow): Now one slow breath in... and out.
+@pause 2
+OLIVE (loving, look=camera): And sit down softly. Hard things, here we come!
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 4: everyone's hardest thing; Pip stuck at twenty-six
+=== STORY | setting=forest | time=day | music=playful | chapter="Everybody's Hardest Thing"
+@cast gracie 0.14 excited facing=right
+@cast ezra 0.26 thinking facing=right
+@cast dash 0.38 excited facing=right
+@cast ruby 0.5 happy facing=left
+@cast lily 0.62 sad facing=left
+@cast pip 0.72 determined facing=left
+@cast olive 0.86 happy facing=left
+@cast sunny 0.94 sleepy facing=left
+@sfx birds
+NARRATOR: Under the Old Oak, everybody practiced their hardest thing.
+SUNNY (sleepy, look=camera): My hardest thing is waking up early. I'm practicing right now.
+@emote sunny zzz
+@sfx snore
+EZRA (determined, look=camera): My hardest thing is whistling. Here goes.
+@sfx whoosh
+EZRA (embarrassed, look=camera): That was just air. Again!
+GRACIE (determined, look=camera): My hardest thing is sitting still. One, two...
+@action gracie bounce
+GRACIE (embarrassed, look=camera): Leaping lettuce. Again!
+DASH (determined, look=camera): My hardest thing is walking slowly.
+@move dash 0.42
+DASH (tired, look=camera): This is the longest walk of my life.
+RUBY (determined, look=ezra): And my hardest thing is saying... you were right.
+@pause 0.6
+RUBY (embarrassed, look=ezra): Practice, practice.
+PIP (determined, look=olive): Twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty...
+@pause 0.8
+PIP (thinking, look=olive): I'm stuck at twenty-six again. Start over! One, two, three...
+OLIVE (happy, look=lily): And Lily? What's your hardest thing?
+LILY (sad, look=olive): I don't have one anymore. I quit it.
+@emotion lily sad
+NARRATOR: All morning, Lily didn't look at the sky. Not once. And when Dash said "kite," she flinched.
+OLIVE (thinking, look=lily): Lily, may I ask you something? What did your kite do, each time before it fell?
+LILY (sad, look=olive): It spun. Around and around. Then down.
+OLIVE (loving, look=lily): Every fall tells us something. Let's think it through together.
+LILY (hurt, look=olive): I don't want to think about kites, Miss Olive.
+@pause 0.8
+PIP (happy, look=lily): Twenty-five, twenty-six... stuck again! Start over!
+LILY (thinking, look=pip): Pip, why don't you just quit?
+PIP (determined, look=lily): Because the next number is right after twenty-six. I can almost feel it.
+@pause 1
+@emotion lily thinking
+NARRATOR: Lily said nothing. But she looked toward the hilltop. Just for a moment.
+
+# ---------------------------------------------------------------- QUESTION 2 (think)
+=== QUESTION | kind=think | seconds=6
+Q: Pip keeps getting stuck at twenty-six. Why does he keep starting over?
+A: He forgot how to stop
+B: He believes the next try could be the one
+C: He likes the number one best
+NARRATOR: Pip gets stuck, again and again. Why doesn't he quit? Think...
+@countdown
+NARRATOR: Pip believes the next try could be the one. That's a very strong little chick.
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 5: the pond (Pip almost copies the quitting words)
+=== STORY | setting=pond | time=day | music=sad | chapter="Twenty-Six Lily Pads"
+@caption That afternoon, by the pond...
+@cast pip 0.56 determined facing=right
+@sfx birds
+@fx ripple
+NARRATOR: Down by the pond, Pip was practicing all by himself. He was counting lily pads.
+PIP (happy, point, look=camera): Lily pads! Like Lily. Twenty-four, twenty-five, twenty-six, twenty...
+@pause 0.8
+PIP (sad, look=camera): Stuck again.
+@enter lily 0.16 from=left shy
+@action lily hide
+NARRATOR: Lily came down the path. She wanted to say sorry. But she hid behind the tall reeds instead.
+PIP (sad, whisper): Lily isn't a kite kind of lamb. Maybe I'm not a big-number kind of chick.
+@emotion lily worried
+@pause 1.2
+LILY (worried, whisper, look=camera): Oh no. He's saying my words.
+@pause 0.8
+@emotion pip determined
+PIP (determined, look=camera): No. I'm a try-again kind of chick. One, two, three...
+@fx ripple
+@pause 0.6
+NARRATOR (slow): Lily watched the littlest chick in the valley start all over again. Then she turned, and walked up the hill.
+@exit lily to=left
+
+# ---------------------------------------------------------------- PART 2, CHAPTER 6: the mentor, the kite in the grass
+=== STORY | setting=hilltop | time=sunset | music=warm | chapter="The Kite in the Grass"
+@cast barnaby 0.62 happy facing=left
+@give story_stone barnaby
+@prop kite_broken 0.5
+@sfx birds
+@enter lily 0.18 from=left shy
+NARRATOR: That evening, Lily climbed back up the hilltop, all by herself.
+BARNABY (happy, look=lily): Ah, Lily. I found this kite lying in the grass. I thought someone might come back for it.
+BARNABY (embarrassed, look=lily): I even tried to fly it myself. It landed on my head. Right on my spectacles.
+LILY (shy, look=barnaby): It's mine, Grandpa. It's broken. It never flew.
+@move lily 0.38
+LILY (sad, look=barnaby): I tried twenty-six times. Everybody else's flew on the first try.
+LILY (sad, shot=close): And yesterday, I said something sharp to Pip. That's not like me at all.
+@pause 0.8
+LILY (worried, look=barnaby): And today, Pip almost quit too, because of my words. But he didn't.
+BARNABY (loving, nod, look=lily): The littlest ones are always listening. Thank you for telling me, Lily.
+BARNABY (loving, look=lily): Trying and trying can wear a heart out.
+BARNABY (happy, point): Do you see that bell, up in the tower?
+LILY (thinking, look=barnaby): The big bell? That rings on Harvest Night?
+BARNABY (loving, look=lily): When I was a young calf, that bell and I were not friends. Come and sit. I'll tell you why.
+
+# ---------------------------------------------------------------- STORY STONE MEMORY: the bell that wouldn't ring
+=== STORY | setting=hilltop | time=sunset | music=warm | chapter="The Bell That Wouldn't Ring"
+@cast lily 0.38 thinking facing=right
+@cast barnaby 0.62 loving facing=left
+@give story_stone barnaby
+@prop kite_broken 0.24
+NARRATOR: Grandpa Barnaby turned his smooth Story Stone in his big hooves.
+BARNABY (thinking, look=lily): When I was a young calf, I was given a very big job. Ringing that bell every evening, to call everyone home.
+@memory on
+BARNABY (proud): I was so proud. I grabbed the rope, and I pulled with all my might.
+@sfx knock
+BARNABY (embarrassed, look=lily): And the bell went... thunk. Just thunk. Not one ring.
+LILY (surprised, look=barnaby): Not even a little ring?
+BARNABY (happy, headshake, look=lily): Not even a little one. So I pulled harder. I jumped on the rope. I hung from it with my teeth.
+@sfx boing
+LILY (happy, look=barnaby): With your teeth?
+BARNABY (embarrassed, look=lily): I was a very determined calf. And a very silly one.
+@pause 0.6
+BARNABY (sad): Day after day, thunk, thunk, thunk. The big calves giggled.
+BARNABY (sad, slow): One evening, I sat down and said, "I'm just not a bell kind of calf."
+@emotion lily surprised
+LILY (surprised, whisper): That's what I said. About kites.
+BARNABY (loving, nod, look=lily): I thought so.
+BARNABY (loving): The old gray ram who kept the bell came and sat by me. For a long time, he said nothing.
+BARNABY (thinking): Then he said, "Rest tonight. Tomorrow, before you pull, watch the bell first."
+@pause 0.6
+BARNABY (thinking, look=lily): So the next day, I watched. Each little pull made the bell swing, just a bit, and come back.
+BARNABY (happy): If I pulled again, right when it swung back, it went a little higher. Then higher.
+BARNABY (happy, look=camera): Little pulls, at just the right moment. Pull, and wait. Pull, and wait...
+@sfx bell
+@fx sparkles barnaby
+BARNABY (joyful, look=lily): And the whole valley heard it ring!
+@memory off
+@pause 0.8
+BARNABY (loving, look=lily): I didn't get any stronger that night, Lily. I rested. I noticed. And I tried a new way.
+LILY (thinking, look=camera, shot=close): Rest. Notice. Try a new way.
+LILY (thinking, look=barnaby): My kite spun around and around, every single time. Maybe it was trying to tell me something.
+BARNABY (loving, look=lily): Maybe it was. What will you do?
+@pause 1.2
+@emotion lily determined
+LILY (determined, look=barnaby): Tonight, I'll rest. Tomorrow, I'll notice. And then I'll try again, a brand-new way.
+LILY (shy, look=barnaby): But first, I need to say sorry to a little chick.
+
+# ---------------------------------------------------------------- RESOLUTION: sorry to Pip; notice; try twenty-seven
+=== STORY | setting=hilltop | time=day | music=pastoral | chapter="Try Twenty-Seven"
+@caption The next morning...
+@cast pip 0.66 sad facing=left
+@cast ezra 0.82 happy facing=left
+@cast dash 0.12 happy facing=right
+@cast gracie 0.22 happy facing=right
+@prop kite_broken 0.5
+@enter lily 0.34 from=left determined
+LILY (guilty, look=pip): Pip, I'm sorry I said, "Go count something else." You were helping me, and I was sharp.
+PIP (happy, look=lily): I forgive you, Lily. I counted clouds instead. There were nine.
+LILY (shy, look=pip): Will you count my tries again? Starting at twenty-seven?
+PIP (determined, nod): I'm still stuck at twenty-six. But I'll keep trying too.
+@move lily 0.48
+@action lily lean
+NARRATOR: This time, Lily didn't run. First, she noticed.
+LILY (thinking, look=ezra): I noticed something. The tail is shorter than the kite. Is that why it spins?
+EZRA (thinking, look=lily): Let me measure. Yes! A spinning kite needs a longer tail. About twice as long.
+@give wool_thread lily
+LILY (determined, look=camera): Then I'll add the rest of my spring wool. My treasure.
+@sfx rustle
+NARRATOR: She tied on more wool. She patched the rip with Mama Maple's flour paste.
+@swap kite_broken kite
+@fx sparkles lily
+@sfx sparkle
+LILY (thinking, look=gracie): And I noticed something else. Look at the grass. It all bends this way.
+GRACIE (surprised, look=lily): Leaping lettuce! The breeze is coming from over there.
+LILY (thinking, look=camera): All twenty-six times, I ran with the breeze behind me. This time, I'll face into it.
+DASH (excited, look=lily): Want me to run it for you? Super fast?
+LILY (loving, look=dash): Thank you, Dash. But this one, I want to do myself.
+@give kite lily
+@pause 0.6
+PIP (determined, look=lily): Ready? Twenty-six was the last one. So this one is twenty...
+@run lily 0.3
+@sfx whoosh
+@unprop kite
+@prop kite 0.36 y=high scale=1.2
+@pause 0.8
+@music triumph
+NARRATOR: Up, and steady, and up... and up!
+@fx sparkles
+PIP (joyful, jump): Twenty-seven! Twenty-seven! It comes after twenty-six!
+LILY (joyful, look=camera, shot=close): It's flying! My kite is flying!
+@fx confetti
+@sfx applause
+GRACIE (joyful, cheer, look=lily): Way up high, over the whole valley!
+EZRA (proud, look=lily): Twenty-seven tries. I wrote every one down.
+@enter ruby 0.92 from=right happy
+@enter sunny 0.08 from=left happy
+RUBY (surprised, look=lily): It's higher than mine! Lily, you were right to keep going.
+RUBY (proud, look=camera): See? I'm practicing.
+SUNNY (happy, look=camera): And this time, no sandwiches were harmed!
+LILY (loving, look=pip): Pip, hold the string with me. We found twenty-seven together.
+@move pip 0.36
+@action pip hug
+@fx hearts
+PIP (proud, look=camera): I counted all the way. Peep!
+LILY (happy, look=camera): Twenty-six crashes. And every single one was teaching me something.
+@enter barnaby 0.66 from=right happy
+@give story_stone barnaby
+BARNABY (happy, look=lily): Well, look at that. A kite, way up high over the valley.
+LILY (happy, look=barnaby): It's just like your bell, Grandpa. Little pulls, at just the right moment.
+BARNABY (proud, look=lily): Pull, and wait. Pull, and wait. You found it all by yourself.
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Lily rested, noticed, and tried again. Let's say it together!
+
+# ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: three seeds of perseverance
+=== DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
+STEP: s1 | Rest: take a breath, then return | sun
+STEP: s2 | Notice: what is it telling you? | idea
+STEP: s3 | Try again, a brand-new way | star
+OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who knows what to do when something is hard?
+PIP (excited): Count to twenty-seven!
+OLIVE (happy, look=pip): That helps, Pip! And perseverance has three seeds.
+@reveal s1
+OLIVE (loving): Seed one is Rest. Take a breath, and come back. Resting isn't quitting.
+@reveal s2
+OLIVE (thinking): Seed two is Notice. What is the problem telling you? Lily's kite kept spinning.
+@reveal s3
+OLIVE (proud): Seed three is Try again, a brand-new way. Like a longer tail, and facing the breeze.
+LILY (shy, look=camera): Rest, notice, try. I'll keep all three.
+
+# ---------------------------------------------------------------- REWARD: the eighteenth fruit (Virtue Fruits 18/20)
+=== SEED | time=sunset | music=wonder
+@cast gracie 0.14 happy
+@cast ruby 0.24 happy
+@cast lily 0.34 proud
+@cast barnaby 0.46 happy
+@cast pip 0.58 excited
+@cast sunny 0.68 happy
+@cast ezra 0.78 happy
+@cast dash 0.88 happy
+@give story_stone barnaby
+@prop kite 0.4
+BARNABY (happy, look=camera): Remember the question in your pocket? What do you do when you've tried and tried?
+LILY (determined, look=camera): You rest. You notice. And you try again, a new way.
+BARNABY (proud, point): Now, everyone, look up.
+@fx seed_glow
+@sfx chime
+NARRATOR: The eighteenth Virtue Fruit is glowing! Clay red, warm as a flowerpot in the sun.
+PIP (excited, bounce): One, two... I'll skip to the end. Eighteen! Eighteen of twenty!
+PIP (proud, look=camera): Eighteen is easy. It comes way before twenty-six.
+BARNABY (loving, look=lily): That glow is a picture of the perseverance growing in you, Lily. Twenty-seven tries deep.
+LILY (shy, look=pip): And in Pip. He never stopped counting.
+BARNABY (happy, look=camera): Eighteen fruits glow. Just two more to grow.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: Why did Lily's kite keep spinning and falling?
+A: Its tail was too short, and she ran the wrong way
+B: Kites can't fly on hilltops
+C: Dash was running too fast
+ANSWER: A
+WHY: Lily noticed the short tail and the bending grass. Then she tried a brand-new way.
+Q: In Grandpa Barnaby's story, how did young Barnaby finally ring the big bell?
+A: He pulled harder and harder
+B: He rested, watched, and pulled at just the right moment
+C: The old ram rang it for him
+ANSWER: B
+WHY: He didn't get stronger. He rested, noticed, and tried a new way.
+Q: What number did Pip finally find after twenty-six?
+A: Twenty
+B: One hundred
+C: Twenty-seven
+ANSWER: C
+WHY: Pip got stuck again and again. He kept starting over, until twenty-seven came, right along with Lily's kite.
+
+=== MISSION
+TEXT: When something is hard, I will rest, notice, and try again a new way.
+NARRATOR: Here's your Perseverance Mission! When something feels too hard this week, don't quit.
+NARRATOR: Take a rest. Notice what happened. Then try again, a brand-new way.
+NARRATOR: And if you get stuck at twenty-six, start over. Twenty-seven is coming!
+
+=== GROWNUPS
+POINT: Praise the process: "You tried a new way!" Process praise builds persistence more than "You're so smart."
+POINT: Persistence is more than repeating. Teach rest, notice, and change the strategy.
+POINT: Add one small word: "I can't do it... yet."
+TALK: What's something you couldn't do last year, but can do now?
+HOST: Welcome to the Grown-Ups' Corner.
+HOST: In studies by Carol Dweck and colleagues, children praised for effort kept going longer on hard puzzles.
+HOST: Longer than children who were praised for being smart.
+HOST: But persistence isn't only trying harder. Help your child pause, look at what went wrong, and try one new thing.
+HOST: And tell them about something you had to try many times. Your stories of struggle are a gift.
+
+# ---------------------------------------------------------------- NEXT TIME: Helpfulness (Ep 19)
+=== TEASER | setting=orchard | time=day | weather=cloudy | music=mystery
+@cast ezra 0.36 excited facing=right
+@cast pip 0.64 happy facing=left
+@prop basket 0.56
+@prop wagon 0.2
+NARRATOR: Next time on Virtue Valley... it's Harvest Day in Mother Applewood's orchard, with rain clouds on the way!
+EZRA (excited, look=camera): I'm inventing a machine that picks a hundred apples an hour!
+PIP (happy, look=ezra): Ezra, can you lift me up? I can't reach the apples.
+EZRA (thinking, look=camera): Not now, Pip. I'm busy helping.
+@pause 0.8
+NARRATOR: Busy helping... but helping who? Find out next time.
+@pause 0.6
+NARRATOR (slow): Until then, rest, notice, and try again. Goodbye, friends!
+
+=== OUTRO

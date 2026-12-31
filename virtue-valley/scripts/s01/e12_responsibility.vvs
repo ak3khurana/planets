@@ -1,0 +1,553 @@
+SEASON: 1
+ENGINE: 4
+EPISODE: 12
+VIRTUE: Responsibility
+TITLE: Pip's Big Job
+MANTRA: You can count on me — I'll do my part, every time!
+LOGLINE: While Mama Maple is away, little Pip is trusted to water her twelve seedlings every morning and the big kids are trusted to latch the garden gate every night, but when each big kid thinks somebody else did it, the rabbits get in, and it takes the littlest friend standing guard with a lantern, and Grandpa Barnaby's story of Granny Goose's morning milk, for the big kids to make the job their own.
+THUMB_TEXT: WHO LEFT IT OPEN?
+THUMB_CHAR: pip
+THUMB_EMOTION: worried
+THUMB_PROP: watering_can
+THUMB_SETTING: garden
+
+# Open loops: (1) who left the gate open, and what will Pip tell Mama Maple? (cold open -> Ch3 -> resolution)
+#             (2) can nibbled seedlings grow back? (Ch3 "your roots are still here" -> resolution)
+#             (3) the Big Question: if nobody is checking, is it still your job? (recap -> Ch5 -> SEED)
+#             (4) "There are no baby jobs" (Ch1, Maple -> resolution, the big kids say it themselves)
+# Visible feeling: three bare stems; Pip asleep on his feet at the gate with a lantern; Gracie's "rock in my
+# tummy"; Pip's checklist suns (one for every morning, even the hard one).
+# Responsibility here is shared-job drift: "everybody's job" became "nobody's job". The repair is to make it yours.
+# Barnaby's Story Stone: as a young calf he skipped carrying the morning milk to Granny Goose to go fishing,
+# found her waiting at noon with cold porridge and his honey biscuit, told her the true reason, and carried
+# the milk every morning after. She called him her reliable boy: someone you can count on.
+
+# ---------------------------------------------------------------- HOOK: three bare stems at dawn
+=== COLD_OPEN | setting=garden | time=dawn | music=tension
+@cast pip 0.36 happy facing=right
+@prop seedling 0.5
+@prop seedling 0.62
+@prop watering_can 0.3
+@give watering_can pip
+@sfx birds
+PIP (happy, look=camera): Good morning, seedlings! Time for your little drink.
+@move pip 0.44
+@pause 0.6
+@emotion pip surprised
+@emote pip exclaim
+PIP (surprised, gasp): Oh! Where did your leaves go?
+NARRATOR (whisper): Three little seedlings. Yesterday, they had leaves. This morning, only bare stems.
+NARRATOR: Pip had a checklist from Ezra, with two little suns on it. Two mornings. Two little drinks.
+@sfx knock
+NARRATOR: Behind Pip, the garden gate swung open in the breeze. Creak... creak.
+@music sad
+PIP (worried, look=camera, shot=close): Did I do it wrong? Was I too little for a big job?
+@pause 1
+NARRATOR (slow): Pip was trusted with a big job. So was somebody else.
+NARRATOR: Whose job went wrong? And what will Pip tell Mama Maple?
+@sfx whoosh
+
+=== TITLE
+
+# ---------------------------------------------------------------- RECAP at the Virtue Tree: eleven of twenty + the Big Question
+=== STORY | setting=virtue_tree | time=dawn | music=wonder
+@cast barnaby 0.6 happy facing=left
+@cast pip 0.38 excited facing=right
+@sfx birds
+BARNABY (happy, wave, look=camera): Good morning, little ones. Welcome back to the Great Virtue Tree.
+PIP (excited, bounce, look=barnaby): Peep! I'll count fast. I have a big job today!
+BARNABY (happy, nod, look=pip): Go ahead, Pip.
+PIP (excited, point): Nine, ten... eleven! Eleven of twenty!
+@fx sparkles
+@sfx chime
+BARNABY (proud, look=camera): Peach, for the day Gracie opened her hooves and shared the best bush in the valley.
+PIP (happy, look=camera): I got the biggest berry. It was big and cute.
+BARNABY (thinking, look=camera): Today's root is responsibility. That means doing the job you're trusted with.
+BARNABY (thinking, look=camera, shot=close): Here's my question. If nobody is checking... is it still your job?
+BARNABY (happy, look=camera): Keep this question in your pocket.
+PIP (determined, look=camera): Wing up. Question in. I'm responsible for it now.
+
+# ---------------------------------------------------------------- CH1: the jobs are given; the littlest job
+=== STORY | setting=bakery | time=day | music=playful | chapter="The Littlest Job"
+@cast gracie 0.14 happy facing=right
+@cast dash 0.25 excited facing=right
+@cast ruby 0.36 happy facing=right
+@cast sunny 0.47 sleepy facing=right
+@cast pip 0.58 excited facing=right
+@cast maple 0.76 happy facing=left
+@prop sack 0.86
+@prop seedling 0.66 y=table
+NARRATOR: Mama Maple was packing her bag. Her sister, over the hills, had a brand-new baby calf.
+MAPLE (happy, look=gracie): I'll be gone four days. I'll be home on Saturday, for Planting Day.
+MAPLE (thinking): And while I'm gone, I need some helpers I can trust.
+DASH (excited, bounce): Me! Pick me! I'm the fastest helper in the valley!
+MAPLE (happy, point): My twelve little tomato seedlings are waiting by the garden. On Saturday, the whole valley plants them.
+MAPLE (thinking, look=gracie): The rabbits from Bramble Hill love tomato leaves. So the garden gate must be latched every night.
+MAPLE (proud, look=gracie): Gracie, Ruby, Sunny and Dash. You four big kids are in charge of the gate.
+RUBY (proud, nod): Core-rect. We've got it.
+@emotion pip worried
+PIP (worried, look=maple): Mama Maple? Do I get a job?
+MAPLE (loving, look=pip): You, Pip, get a very important job. Water my seedlings, every single morning.
+MAPLE (loving, look=pip): A little drink. Not a flood.
+SUNNY (embarrassed, look=camera): She's looking at me. Nobody floods a garden twice.
+@give watering_can pip
+@emotion pip joyful
+PIP (joyful, hop): A big job! For me!
+@pause 0.4
+DASH (happy, shrug, look=gracie): Watering? That's a baby job.
+GRACIE (happy, look=dash): A teeny job, for a teeny chick.
+SUNNY (sleepy, look=pip): I could do that job asleep. I've done lots of jobs asleep.
+@emotion pip sad
+@action pip shrink
+@pause 0.8
+MAPLE (loving, headshake, look=dash): Dash, there are no baby jobs in my garden. Only trusted ones.
+@enter ezra 0.9 from=right happy
+EZRA (happy, look=pip): Pip, I made you something. A checklist. Four mornings, four boxes.
+EZRA (proud, look=pip): Every morning you water, you draw a little sun.
+@emotion pip determined
+PIP (determined, look=maple): I'll do it every morning. I will be very, very serious.
+MAPLE (loving, look=pip): I know you will. That's why I picked you.
+
+# ---------------------------------------------------------------- CH2: twelve good mornings, and the night nobody latched the gate
+=== STORY | setting=garden | time=dawn | music=pastoral | chapter="Twelve Good Mornings"
+@caption The first morning...
+@cast pip 0.3 excited facing=right
+@cast lily 0.18 happy facing=right
+@prop seedling 0.5
+@prop seedling 0.62
+@prop seedling 0.74
+@give watering_can pip
+@sfx birds
+NARRATOR: The sun wasn't even up. But Pip was.
+PIP (happy, look=camera): Good morning, Tom. Good morning, Tomasina. Good morning, Tiny Tim.
+LILY (happy, look=pip): You named them all?
+PIP (proud, look=lily): Twelve names. I only know ten numbers, so you help me count.
+LILY (loving, nod): One, two, three... all the way to twelve.
+@sfx splash
+NARRATOR: A little drink for each one. Not a flood.
+@give checklist pip
+PIP (proud, look=camera): And one sun, on my checklist!
+@sfx ding
+@exit pip to=left
+@exit lily to=left
+@fx timelapse
+@caption That evening...
+@enter dash 0.9 from=right excited
+@enter gracie 0.86 from=right happy
+@enter ruby 0.8 from=right happy
+@enter sunny 0.72 from=right sleepy
+@sfx knock
+NARRATOR: That first night, all four big kids latched the gate together. Click!
+DASH (proud, look=gracie): Fastest latch in the valley! Root-tastic!
+@exit dash to=right
+@exit gracie to=right
+@exit ruby to=right
+@exit sunny to=right
+@fx timelapse
+@caption The second morning...
+@enter pip 0.3 from=left happy
+@give watering_can pip
+@enter gracie 0.9 from=right excited
+GRACIE (excited, bounce, look=pip): Pip! We're playing leapfrog in the meadow. Come on!
+PIP (determined, look=gracie): After my job. Tom is very thirsty.
+GRACIE (happy, shrug, look=pip): They're just plants, Pip. They can wait.
+PIP (thinking, look=gracie): Mama Maple didn't say, "When you feel like it." She said every morning.
+@exit gracie to=right
+@sfx splash
+@sfx ding
+NARRATOR: Two mornings. Two suns.
+@exit pip to=left
+@fx timelapse
+@caption That evening...
+@sfx whoosh
+@enter dash 0.92 from=right excited
+@run dash 0.05
+DASH (excited, look=camera): Race practice! Somebody's got the gate!
+@exit dash to=left
+@enter gracie 0.92 from=right happy
+@action gracie jump
+@sfx boing
+GRACIE (happy, look=camera): Gates are slow. I'll hop the fence. Somebody else will latch it.
+@exit gracie to=left
+@enter sunny 0.9 from=right sleepy
+SUNNY (sleepy, zzz, look=camera): Ruby always does it. Ruby is very responsible.
+@exit sunny to=left
+@enter ruby 0.9 from=right thinking
+RUBY (thinking, look=camera): Sunny was right there. He'll do it.
+@exit ruby to=left
+@pause 0.8
+NARRATOR (slow): Four big kids. One little gate. So who latched it?
+@pause 1.2
+NARRATOR (whisper): Nobody.
+
+# ---------------------------------------------------------------- QUESTION 1 (choice)
+=== QUESTION | kind=choice | seconds=6
+Q: Everybody thinks somebody else latched the gate. What would you do?
+A: Go and check it myself
+B: Hope somebody did it
+C: Go home to bed
+NARRATOR: Everybody thinks somebody else did it. What would you do? Say A, B, or C!
+@countdown
+NARRATOR: When a job belongs to everybody, it's easy to think somebody else will do it. Let's see what happens.
+
+# ---------------------------------------------------------------- CH3: nibbled (the cold open, caught up); "I thought YOU did it"
+=== STORY | setting=garden | time=dawn | music=sad | chapter="Bare Stems"
+@caption The next morning...
+@cast pip 0.44 worried facing=right
+@prop seedling 0.5
+@prop seedling 0.62
+@prop seedling 0.74
+@give watering_can pip
+NARRATOR: So that's how it happened. Three little seedlings, nibbled down to the stems.
+PIP (worried, look=camera): Did I give too little water? Or did I say good morning too loud?
+@enter lily 0.12 from=left happy
+LILY (surprised, look=pip): Pip? What's wrong?
+PIP (sad, look=lily): Tom, Tomasina and Tiny Tim lost all their leaves. It was on my job.
+@pause 0.6
+LILY (thinking, look=camera): I noticed something. The gate is wide open. And there are little rabbit tracks.
+@enter ruby 0.88 from=right happy
+@enter dash 0.8 from=right excited
+@enter gracie 0.72 from=right happy
+@enter sunny 0.94 from=right sleepy
+GRACIE (surprised, look=lily): The gate's open? Who left the gate open?
+DASH (surprised, look=gracie): Not me! I thought you latched it.
+GRACIE (surprised, look=ruby): I thought Ruby latched it.
+RUBY (embarrassed, look=sunny): I thought Sunny latched it.
+SUNNY (sleepy, shrug): I thought the gate latched itself.
+@pause 0.8
+NARRATOR: Four big kids looked at each other. Then they all looked at their feet.
+DASH (embarrassed, shrug): Well, rabbits are sneaky. It's just three little seedlings.
+RUBY (thinking, look=dash): And Mama Maple won't be back until Saturday.
+GRACIE (excited, point): Come on, let's go to the meadow! Last one there is a soggy carrot!
+@exit gracie to=right
+@exit dash to=right
+@exit ruby to=right
+@exit sunny to=right
+@pause 1
+PIP (sad, whisper, look=lily): But Mama Maple trusted us.
+LILY (loving, look=pip): She did, Pip. She trusted you most of all.
+PIP (sad, look=lily): Maybe I'm too little for a big job.
+LILY (loving, headshake, look=pip): You never missed one morning, Pip. That's not little.
+@move pip 0.5
+@sfx splash
+PIP (loving, whisper): You still get your drink, Tom. Your roots are still here.
+NARRATOR (slow): And Pip drew his sun on the checklist. Even on the hardest morning.
+
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: practice for Planting Day)
+=== STORY | setting=meadow | time=day | music=playful | chapter="Shake Out the Wiggles"
+@caption Later, at the Little Acorn School...
+@cast gracie 0.14 happy facing=right
+@cast ruby 0.26 happy facing=right
+@cast pip 0.38 tired facing=right
+@cast sunny 0.5 sleepy facing=right
+@cast dash 0.62 excited facing=right
+@cast olive 0.8 happy facing=left
+@sfx birds
+OLIVE (happy, look=camera): Good morning, little acorns! Today we practice digging for Planting Day. A big job!
+OLIVE (happy, look=camera): So first, let's shake out our wiggles. You too, at home! Stand up.
+OLIVE (happy, reach): Stretch up tall, like a tomato plant reaching for the sun.
+ALL (happy, reach): Tall like a tomato!
+OLIVE (joyful, wiggle): Now wiggle your leaves. Wiggle, wiggle!
+ALL (joyful, wiggle): Wiggle, wiggle, wiggle!
+@music warm
+OLIVE (loving, breathe, slow): Now one slow breath in, like smelling a fresh tomato...
+@pause 2
+OLIVE (loving, slow): ...and out. Now sit down softly.
+@pause 0.6
+PIP (tired, sigh): I'm sitting. And yawning. I got up before the sun.
+@pause 0.6
+OLIVE (thinking, look=ruby): Ruby, I heard about the garden gate. Whose job was it?
+RUBY (shy, look=olive): Everybody's. All four of us.
+OLIVE (thinking, look=ruby): And when a job belongs to everybody... who does it?
+@pause 1
+RUBY (embarrassed, look=camera): Nobody.
+OLIVE (loving, nod): Let's think about that.
+
+# ---------------------------------------------------------------- CH4: the littlest guard (the heavy feeling)
+=== STORY | setting=garden | time=sunset | music=sad | chapter="The Littlest Guard"
+@caption That evening...
+@cast pip 0.82 tired facing=left
+@prop seedling 0.62
+@prop seedling 0.7
+@give lantern pip
+@sfx birds
+@enter gracie 0.1 from=left happy
+@enter dash 0.2 from=left happy
+@enter ruby 0.3 from=left happy
+@enter sunny 0.4 from=left sleepy
+NARRATOR: As the sun went down, the big kids came walking home past the garden.
+@emotion gracie surprised
+GRACIE (surprised, look=pip): Pip? What are you doing out here with a lantern?
+PIP (determined, look=gracie): Guarding the gate. The rabbits come at night.
+DASH (surprised, look=pip): But the gate is our job.
+PIP (tired, look=dash): I know. But you're busy.
+@pause 1.2
+@emotion dash embarrassed
+@emote dash sweat
+NARRATOR: Dash felt hot, all the way up to his leafy top.
+@action pip sigh
+@emote pip zzz
+@sfx snore
+NARRATOR: Then the littlest guard fell asleep, standing up, still holding his lantern.
+RUBY (sad, whisper, look=gracie): The littlest one is doing our job.
+SUNNY (sad, whisper, look=ruby): And his own job too. Every morning.
+GRACIE (sad, whisper): I feel like my tummy swallowed a rock.
+@move dash 0.74
+@sfx knock
+NARRATOR: Dash latched the gate, very quietly. Click.
+@move gracie 0.7
+@give lantern gracie
+DASH (loving, whisper, look=pip): Come on, Pip. We'll carry you home.
+@exit pip to=right
+@exit dash to=right
+@pause 0.8
+NARRATOR (slow): The gate was latched tonight. But three seedlings were still bare.
+NARRATOR: And on Saturday, Mama Maple was coming home.
+
+# ---------------------------------------------------------------- QUESTION 2 (think)
+=== QUESTION | kind=think | seconds=5
+Q: The gate wasn't Pip's job. Why did he stand guard anyway?
+A: He loves staying up late
+B: He cared about the seedlings, and Mama Maple trusted them
+C: He wanted to hold a lantern
+NARRATOR: It wasn't even his job. So why did Pip stand guard? Think...
+@countdown
+NARRATOR: Pip cared. He knew somebody was counting on them. Now, what will the big kids do?
+
+# ---------------------------------------------------------------- CH5: the mentor at the cottage; spectacles; "we could just not say anything"
+=== STORY | setting=cottage | time=day | music=warm | chapter="Four Knocks on the Door"
+@caption The next morning, at Grandpa Barnaby's cottage...
+@cast barnaby 0.68 thinking facing=left
+@fx specs_up barnaby
+@sfx knock
+@enter ruby 0.12 from=left sad
+@enter gracie 0.22 from=left sad
+@enter sunny 0.32 from=left sad
+@enter dash 0.42 from=left sad
+BARNABY (thinking): Come in, come in. I'd see who it is, if I could find my spectacles.
+SUNNY (sad, point, look=barnaby): Grandpa Barnaby... they're on your head.
+@action barnaby reach
+@fx specs_down barnaby
+BARNABY (happy, look=sunny): So they are! They wanted to get up early too.
+@emotion barnaby loving
+BARNABY (loving, look=ruby): Four big kids, and four long faces. What happened?
+RUBY (guilty, look=barnaby): Mama Maple gave us one job. Latch the gate every night.
+GRACIE (guilty, look=barnaby): We each thought somebody else did it. So nobody did. And the rabbits got in.
+DASH (guilty, look=barnaby): Then we walked away. And last night, Pip guarded the gate for us.
+@pause 0.8
+SUNNY (worried, look=barnaby): Mama Maple comes home tomorrow. We could just... not say anything. It's only three seedlings.
+BARNABY (loving, nod, look=sunny): Thank you for telling me the whole thing, Sunny. Even that last part.
+BARNABY (loving, look=ruby): Sit down, all of you. Let me tell you a story from when I was a young calf.
+@give story_stone barnaby
+
+# ---------------------------------------------------------------- CH6: Barnaby's Story Stone (Granny Goose's morning milk)
+=== STORY | setting=cottage | time=day | music=warm | chapter="Granny Goose's Milk"
+@cast ruby 0.14 thinking facing=right
+@cast gracie 0.25 thinking facing=right
+@cast sunny 0.36 thinking facing=right
+@cast dash 0.47 thinking facing=right
+@cast barnaby 0.68 loving facing=left
+@give story_stone barnaby
+@pause 0.6
+NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+BARNABY (thinking, look=dash): When I was a young calf, I had one job. Every morning, I carried a pail of milk to Granny Goose.
+BARNABY (thinking): She was very old. Her legs were too tired to walk to the farm.
+DASH (thinking, look=barnaby): That sounds like a little job.
+BARNABY (happy, nod, look=dash): That's just what I thought. A little job. A baby job.
+@memory on
+BARNABY (sneaky, look=camera): One morning, the big calves were going fishing at the river. They asked me to come.
+BARNABY (sneaky): I thought, Granny Goose won't mind. Just this once. So off I went, fishing all morning.
+BARNABY (sad, look=gracie): At noon, I walked home past her cottage. And there she was, sitting by her door. Waiting.
+BARNABY (sad): Her porridge was cold. Because she had no milk to put on it.
+@pause 0.8
+BARNABY (sad, look=sunny): And on the step beside her was a honey biscuit. She saved one for me every single day.
+@emotion sunny sad
+SUNNY (sad, whisper, look=barnaby): Oh no. She waited all morning.
+BARNABY (loving, nod, look=sunny): She did. My little job wasn't little to her at all.
+GRACIE (worried, look=barnaby): Did you run away?
+BARNABY (thinking, look=gracie): I wanted to. My hooves wanted to tiptoe right past.
+BARNABY (determined): But I ran home, filled the pail, and carried it back, as fast as a calf can carry milk.
+BARNABY (guilty): I said, "I'm sorry, Granny Goose. I didn't forget. I went fishing instead."
+@pause 0.8
+RUBY (thinking, look=barnaby): What did she say?
+BARNABY (loving, look=ruby): She said, "Thank you for telling me the true reason." Then she gave me the honey biscuit anyway.
+@memory off
+BARNABY (happy, look=camera): After that, I carried her milk every morning, rain or shine. She called me her reliable boy.
+BARNABY (loving, look=dash): Reliable means someone you can count on.
+@pause 1
+DASH (thinking, look=barnaby): Mama Maple was counting on us. And we each thought somebody else would do it.
+GRACIE (thinking): Pip didn't think somebody else would water. He just did it.
+RUBY (determined, look=barnaby): Tomorrow, when Mama Maple comes home, we're going to tell her. All four of us.
+SUNNY (determined, nod): Even if it's only three seedlings. They were our three seedlings.
+BARNABY (proud, look=camera): Roots first, then fruits.
+
+# ---------------------------------------------------------------- RESOLUTION 1: Mama Maple comes home (calm, curious, connected, repair)
+=== STORY | setting=garden | time=dawn | music=warm | chapter="Mama Maple Comes Home"
+@caption Saturday morning, Planting Day...
+@cast pip 0.52 happy facing=right
+@cast lily 0.4 happy facing=right
+@prop seedling 0.62
+@prop seedling 0.7
+@prop seedling 0.78
+@give checklist pip
+@sfx birds
+@enter maple 0.92 from=right happy
+MAPLE (joyful, look=pip): Pip! Lily! Oh, I missed you all. How are my seedlings?
+@emotion pip worried
+PIP (worried, look=maple): Mama Maple, I have to tell you something. Three seedlings got nibbled. It happened on my job.
+@enter ruby 0.08 from=left determined
+@enter gracie 0.16 from=left determined
+@enter sunny 0.24 from=left determined
+@enter dash 0.32 from=left determined
+RUBY (determined, look=maple): No, Pip. It was our job, Mama Maple. Not his.
+DASH (guilty, look=maple): We each thought somebody else latched the gate. So nobody did, and the rabbits got in.
+GRACIE (guilty, look=maple): Then we walked away. And Pip guarded the gate for us, with a lantern.
+SUNNY (guilty, look=maple): We're sorry, Mama Maple. We didn't do our part.
+@pause 1
+MAPLE (loving, look=ruby): Thank you for telling me. All of you, together. That took courage.
+MAPLE (thinking, look=dash): Now, what do you think would make it right?
+RUBY (proud, look=maple): We made a gate chart. One name for every night. No more somebody else.
+@enter ezra 0.86 from=right happy
+@give hammer ezra
+EZRA (proud, look=maple): And I built a new latch. It goes click so loudly, you can hear it from the meadow.
+@sfx knock
+DASH (determined, look=maple): And we'll check it every night. Even after Planting Day.
+@pause 0.6
+MAPLE (thinking, look=pip): Pip, what about your job?
+PIP (shy, look=maple): Four mornings. Four suns. Even the hard one.
+@move maple 0.66
+MAPLE (surprised, look=pip): Pip! Look at the nibbled ones!
+@fx sparkles
+@sfx sparkle
+NARRATOR: On three bare stems, there were tiny new leaves. Because somebody kept watering them.
+PIP (joyful, hop): Tom! Tomasina! Tiny Tim! Your roots were still there!
+MAPLE (loving, look=pip): You did your job every single morning, Pip. That's what trusted looks like.
+MAPLE (loving, look=dash): And you four told the truth and made it right. That's what trusted looks like, too.
+@action maple hug
+@fx hearts maple
+
+# ---------------------------------------------------------------- RESOLUTION 2: Planting Day; the big kids say it themselves
+=== STORY | setting=garden | time=day | music=triumph | chapter="Planting Day"
+@cast gracie 0.12 happy
+@cast dash 0.22 happy
+@cast ruby 0.32 happy
+@cast pip 0.44 excited
+@cast maple 0.56 happy
+@cast sunny 0.68 happy
+@cast ezra 0.8 happy
+@prop seedling 0.5
+@prop seedling 0.62
+@prop flowerpot 0.74
+@sfx birds
+NARRATOR: That afternoon, the whole valley planted all twelve seedlings. Nibbled ones too.
+GRACIE (shy, look=pip): Pip, I'm sorry I called it a teeny job.
+DASH (shy, look=pip): Me too. There are no baby jobs. Only trusted ones.
+SUNNY (embarrassed, look=pip): And I'm sorry I said I could do it asleep. I really couldn't.
+PIP (happy, look=sunny): I forgive you. You can water with me tomorrow. But gently!
+SUNNY (happy, nod): A little drink. Not a flood.
+@enter lily 0.92 from=right happy
+LILY (happy, look=maple): I noticed something. The nibbled ones are the greenest of all.
+EZRA (proud, nod): I measured. Tiny Tim grew a whole new leaf since breakfast.
+@give medal pip
+@sfx tada
+MAPLE (proud, look=pip): Pip, this ribbon is for the most reliable helper in Virtue Valley.
+PIP (surprised, look=maple): What's reliable?
+RUBY (happy, look=pip): Someone you can count on. Core-rect!
+PIP (joyful, jump): I'm reliable! Me too! Me too! Wait... just me!
+@fx confetti
+ALL (joyful, cheer): Hooray for Pip!
+
+# ---------------------------------------------------------------- CHANT
+=== MANTRA
+NARRATOR: Pip did his part, every time. Let's say it together, nice and strong!
+
+# ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: three seeds of responsibility
+=== DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
+STEP: s1 | Take it: say yes to the job | hands
+STEP: s2 | Do it: even when no one checks | clock
+STEP: s3 | Own it: tell, and make it right | heart
+OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who knows the three seeds of responsibility?
+@reveal s1
+OLIVE (happy): Seed one is Take it. Say yes to the job, and make it yours. Not somebody else's.
+@reveal s2
+OLIVE (thinking): Seed two is Do it. Every time, even when nobody checks. Like Pip, four mornings, one after another.
+@reveal s3
+OLIVE (loving): Seed three is Own it. If it goes wrong, tell the truth, and make it right. Like the big kids did.
+PIP (excited): Take it, do it, own it! I did two seeds!
+OLIVE (proud): And you watered all three, Pip.
+
+# ---------------------------------------------------------------- REWARD: the twelfth Virtue Fruit
+=== SEED | time=sunset | music=wonder
+@cast gracie 0.14 happy
+@cast ruby 0.26 happy
+@cast pip 0.38 excited
+@cast barnaby 0.52 happy
+@cast dash 0.66 happy
+@cast sunny 0.78 happy
+@give medal pip
+BARNABY (happy, look=camera): Remember the question in your pocket? If nobody is checking, is it still your job?
+PIP (proud, look=camera): Yes! I checked under my wing. Responsibly.
+DASH (determined, look=camera): Yes. Even if nobody checks. Especially if it's everybody's.
+BARNABY (loving, look=camera): A job you're trusted with is a promise. Somebody is counting on you.
+BARNABY (proud, point): Now, everyone, look up.
+@fx seed_glow
+@sfx chime
+NARRATOR: The twelfth Virtue Fruit is glowing! Deep blue, like the sky just before morning. Pip's watering time.
+PIP (excited, bounce): Ten, eleven... twelve! Twelve of twenty!
+BARNABY (loving, look=pip): That glow is a picture of the responsibility growing in all of you.
+SUNNY (happy, look=pip): Even the big kids. We learned it from the littlest.
+BARNABY (happy, look=camera): Twelve fruits glow. Eight to go.
+
+# ---------------------------------------------------------------- RETRIEVAL PRACTICE
+=== QUIZ
+Q: What was Pip's big job?
+A: Water the seedlings every morning
+B: Bake the bread
+C: Latch the garden gate
+ANSWER: A
+WHY: Pip watered every morning, even the nibbled seedlings, until they grew new leaves.
+Q: In Grandpa Barnaby's story, what did he do after Granny Goose waited all morning?
+A: He went fishing again
+B: He told her the true reason, and brought her milk every morning
+C: He hid behind the barn
+ANSWER: B
+WHY: She called him her reliable boy. Reliable means someone you can count on.
+Q: Why did the rabbits get into the garden?
+A: Pip let them in
+B: The gate was broken
+C: Each big kid thought somebody else latched the gate
+ANSWER: C
+WHY: When a job belongs to everybody, make it yours. Check it yourself.
+
+=== MISSION
+TEXT: When I'm given a job at home, I will do it every time, even when nobody checks.
+NARRATOR: Here's your Responsibility Mission for this week.
+NARRATOR: Find one job that's all yours, like feeding a pet or setting the spoons. Then do it every time, even when nobody checks.
+
+=== GROWNUPS
+POINT: Real, regular jobs help children feel capable. Start small: a plant to water, napkins to set out.
+POINT: Invite with helper words: "Will you be a helper?" Children asked this way helped more (Bryan, Master & Walton, 2014).
+POINT: After a slip, focus on the fix, not the label: "You forgot. Let's make it right together" (Foster-Hanson et al., 2020).
+TALK: What job at home is all yours?
+TALK: How does it feel when someone counts on you?
+HOST: Welcome to the Grown-Ups' Corner. Did you notice how the gate became nobody's job?
+HOST: Children, like grown-ups, are less likely to act when a job belongs to everyone. So give each child a job with their name on it.
+HOST: And when they forget, stay calm, and plan the repair together. A mistake can be the start of becoming reliable.
+HOST: Tonight, ask your child: what job would you like to be all yours this week?
+
+# ---------------------------------------------------------------- NEXT TIME: Listening (Ep 13, "Stay on the Path")
+=== TEASER | setting=river | time=day | bridge=whole | music=mystery
+@cast barnaby 0.3 thinking facing=right
+@cast dash 0.6 excited facing=left
+@cast sunny 0.72 happy facing=left
+@prop rope 0.46
+@prop sign 0.52
+@sfx birds
+NARRATOR: Next time on Virtue Valley... Grandpa Barnaby puts up a rope beside the river path.
+BARNABY (thinking, look=dash): After the rain, the riverbank is soft. Stay on the path, behind the rope.
+DASH (excited, look=camera): Soft? That's okay. I'm fast!
+SUNNY (sneaky, look=dash): And look down there. A shortcut!
+NARRATOR: They heard every word. But did they really listen? Find out next time, in Stay on the Path.
+NARRATOR (slow): Until then, be someone your family can count on. Goodbye, friends.
+
+=== OUTRO
