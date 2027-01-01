@@ -124,6 +124,37 @@ async def phrase_tts(who, text, sem):
     return tts.decode_mp3(open(mp3, 'rb').read()), json.load(open(js))
 
 
+def qwen_phrases(keys):
+    """The sung phrases in the characters' own series voices: each phrase spoken by the voice engine from the
+    character's reference take, then force-aligned word by word (wav2vec2), in the (audio, [[word, start, dur]]) form
+    the edge voices give. Characters without a designed voice are left out (they keep their edge voice)."""
+    import subprocess
+    cast = tts.voice_cast()
+    cache = os.path.join(tts.ROOT, 'build', 'qtts_cache'); os.makedirs(cache, exist_ok=True)
+    todo, al_items, out = [], [], {}
+    for who, text in keys:
+        v = tts.voice_of(who, cast)
+        if v is None: continue
+        k = 'song_' + tts.qkey(v, text)
+        wav, js = os.path.join(cache, k + '.wav'), os.path.join(cache, k + '.words.json')
+        if not os.path.exists(wav):
+            todo.append(dict(text=text, ref_wav=os.path.join(tts.VOICE_DIR, v['ref']), ref_text=v['text'], seed=1, out=wav))
+        if not os.path.exists(js):
+            al_items.append(dict(wav=wav, words=text.split(), out=js))
+        out[(who, text)] = (wav, js)
+    if todo:
+        tts.run_worker(todo, cache)
+    if al_items:
+        job = os.path.join(cache, f'align_{os.getpid()}.json')
+        json.dump(dict(model=os.environ.get('LO_ALIGN_MODEL', '/home/user/tts-models/wav2vec2-base-960h'), items=al_items), open(job, 'w'))
+        subprocess.run([tts.QWEN_PY, os.path.join(tts.HERE, 'align_worker.py'), job], check=True); os.remove(job)
+    res = {}
+    for k, (wav, js) in out.items():
+        x, sr = sf.read(wav, dtype='float32')
+        res[k] = (signal.resample_poly(x, SR // 1000, sr // 1000).astype(np.float32), json.load(open(js)))
+    return res
+
+
 def tts_text(notes):
     return ' '.join(u for u, _ in units_of(notes))
 
@@ -479,7 +510,10 @@ async def main(ep):
             for who in GROUPS[line[0]]:
                 if who in PARTS[name]: jobs[(who, tts_text(line[2]))] = None
     keys = list(jobs)
-    res = await asyncio.gather(*(phrase_tts(w, txt, sem) for w, txt in keys))
+    qres = qwen_phrases(keys) if tts.ENGINE == 'qwen' else {}
+    rest = [k for k in keys if k not in qres]
+    eres = dict(zip(rest, await asyncio.gather(*(phrase_tts(w, txt, sem) for w, txt in rest))))
+    res = [qres.get(k) or eres[k] for k in keys]
     sources = {}
     for k, (x, b) in zip(keys, res):
         notes = next(l[2] for _, _, ls, _, _ in pieces for l in ls if tts_text(l[2]) == k[1])

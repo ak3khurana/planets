@@ -382,7 +382,38 @@ def qplan(say):
     return out
 
 
-_norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")).split()
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _say_num(n):
+    """Whole numbers as words, the way the scripts write them (years as two pairs: 1880 -> eighteen eighty)."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+    if 1100 <= n < 2000 and n % 100:
+        return _say_num(n // 100) + " " + _say_num(n % 100)
+    if n < 1000:
+        return _ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + _say_num(n % 100))
+    if n < 1000000:
+        return _say_num(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + _say_num(n % 1000))
+    return str(n)
+
+
+_ALIKE = {"mr": "mister", "mrs": "missus", "dr": "doctor", "st": "saint", "whos": "whose", "ok": "okay", "gonna": "going to"}
+
+
+def _norm(s):
+    """Words for the take check: numbers spelled out, common abbreviations and sound-alikes merged, punctuation gone."""
+    s = re.sub(r"(\d),(\d)", r"\1\2", s.lower().replace("-", " "))
+    s = re.sub(r"\d+", lambda m: " " + _say_num(int(m.group(0))) + " ", s)
+    words = re.sub(r"[^a-z0-9 ]", "", s).split()
+    out = []
+    for w in words:
+        w = re.sub(r"(.)\1+", r"\1", w)                  # sooo / whooooo's -> so / whos (applied to both sides)
+        out += _ALIKE.get(w, w).split()
+    return out
 
 
 def qkey(v, text):
