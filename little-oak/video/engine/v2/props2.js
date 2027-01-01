@@ -113,21 +113,18 @@ if (STYLE_V2) {
       return s;
     },
     accepted() {
-      const SK1 = '#ebbd98', SK2 = PAL.woodLit, SL1 = PAL.teal, SL2 = PAL.coral;
-      const sl1 = 'M-62 34 L-50 6 L-28 17 L-38 44Z', sl2 = 'M62 34 L50 6 L28 17 L38 44Z';
-      let s = fill(sl1, SL1) + fill('M-62 34 L-56 20 L-35 31 L-38 44Z', dk(SL1, .18)) + fill(sl2, SL2) + fill('M62 34 L56 20 L35 31 L38 44Z', dk(SL2, .18));
-      s += ln('M-51 9 L-60 31', lit(SL1, .4), 3) + ln('M51 9 L60 31', lit(SL2, .4), 3);
-      const LH = 'M-46 12 C-40 0 -28 -10 -12 -14 L8 -17 C17 -18 20 -9 13 -6 L0 2 C-8 12 -22 22 -34 30Z';
-      s += fill(LH, SK1) + split(LH, 'M-60 18 L10 -4 L10 40 L-60 40Z', dk(SK1, .14));
-      const RH = 'M46 12 C40 0 28 -8 14 -10 L-6 -10 C-14 -8 -14 2 -8 4 L6 10 C16 18 26 24 36 30Z';
-      s += drop(RH, 1.5, 2.5, .22) + fill(RH, SK2) + split(RH, 'M-20 6 L60 6 L60 40 L-20 40Z', dk(SK2, .16));
-      for (let i = 0; i < 4; i++) {
-        const cx = -15 + i * 9, cy = 4 + i, fr = `<rect x="${cx - 5}" y="${cy - 12}" width="10" height="24" rx="5"`;
-        s += `${fr} transform="translate(1.6 1.8) rotate(28 ${cx} ${cy})" fill="${dk(SK2, .34)}" opacity=".7"/>${fr} transform="rotate(28 ${cx} ${cy})" fill="${lit(SK2, .08)}"/>`;
-      }
-      const TH = 'M-8 -14 C-2 -27 16 -29 25 -21 C21 -13 8 -11 -2 -9Z';
-      s += drop(TH, 1.5, 2.2, .25) + fill(TH, SK1) + ln('M2 -23 Q12 -27 20 -23', lit(SK1, .5), 2.2);
-      s += ln('M-38 8 C-30 0 -20 -6 -10 -10', lit(SK1, .45), 2.4);
+      // a squirrel's paw passes a coin to a bean's hand: money everyone takes in trade (cast rule: animal and
+      // vegetable hands only, no human hands)
+      const FUR = PAL.coral, FURL = PAL.coralLit, BEAN = mx(PAL.moss, PAL.sageLit, .3);
+      let s = '';
+      const bArm = 'M62 40 C54 28 42 20 30 14';
+      s += ln(bArm, dk(BEAN, .22), 11, 'stroke-linecap="round"') + ln(bArm, BEAN, 7.5, 'stroke-linecap="round"') + ln('M58 32 C51 24 43 19 36 16', lit(BEAN, .35), 2, 'stroke-linecap="round"');
+      s += rnd(22, 11, 13, 10.5, BEAN, .2, .14) + rnd(13, 3, 5, 4.5, BEAN, .18, 0);
+      const arm = 'M-66 32 C-58 20 -46 10 -34 3 L-24 19 C-36 25 -47 35 -53 44Z';
+      s += drop(arm, 1.5, 2.5, .2) + fill(arm, FUR) + below(arm, 26, dk(FUR, .16));
+      s += ln('M-58 22 l4 3 M-52 16 l4 3 M-46 11 l4 3', FURL, 2.4, 'stroke-linecap="round"');
+      s += `<g transform="rotate(-26 -20 7)">${rnd(-20, 7, 17, 12.5, FURL, .2, .12)}${c1(-5, -1, 4.6, lit(FURL, .06))}${c1(-3, 6.5, 4.6, lit(FURL, .06))}${c1(-6, 13, 4.2, FURL)}</g>`;
+      s += c1(4.5, -2.5, 15.5, SHC, 'opacity=".2"') + STYLE.coin(2, -6, 15.5);
       return s;
     },
   };
@@ -145,7 +142,7 @@ if (STYLE_V2) {
     g += o.badge === false ? `<g transform="scale(1.3)">${fn()}</g>` : fn();
     if (o.label) {
       const word = typeof o.label === 'string' ? o.label : name.toUpperCase();
-      g += txt(0, 120, word, { size: 36, font: 'Nunito', weight: 900, fill: o.labelFill || '#fff7e6', max: 230 });
+      g += txt(0, 120, word, { size: 36, font: 'Nunito', weight: 900, fill: o.labelFill || '#4e2f22', stroke: false, max: 230 });
     }
     return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2((o.rot || 0) - (1 - pop) * 25)}) scale(${(Math.round(s * k * 1e4) / 1e4)})"${pop < .3 ? ` opacity="${f2(pop / .3)}"` : ''}>${g}</g>`;
   };
