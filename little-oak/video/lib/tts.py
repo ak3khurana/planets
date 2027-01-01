@@ -4,7 +4,7 @@ Usage: python3 tts.py ep001
 Writes build/<ep>/vo/<beat>[_<who>].wav (48 kHz mono, trimmed) and vo/index.json.
 Cached by content hash, so re-runs only synthesize changed lines.
 """
-import asyncio, hashlib, importlib.util, json, os, re, subprocess, sys, io
+import asyncio, hashlib, importlib.util, json, os, random, re, subprocess, sys, io
 import numpy as np
 import soundfile as sf
 
@@ -159,7 +159,7 @@ async def synth_words(text, voice, rate, pitch, cache_dir, sem):
     path, jpath = os.path.join(cache_dir, key + ".mp3"), os.path.join(cache_dir, key + ".words.json")
     if not (os.path.exists(path) and os.path.exists(jpath)):
         async with sem:
-            for attempt in range(9):
+            for attempt in range(14):
                 try:
                     c = edge_tts.Communicate(text, voice, rate=fmt_rate(rate), pitch=fmt_pitch(pitch), boundary="WordBoundary")
                     buf, words = io.BytesIO(), []
@@ -175,10 +175,10 @@ async def synth_words(text, voice, rate, pitch, cache_dir, sem):
                     with open(jpath, "w") as f:
                         json.dump(words, f)
                     break
-                except Exception:
-                    if attempt == 8:
+                except Exception:   # network hiccup or the service's rate limit (several episodes at once): back off
+                    if attempt == 13:
                         raise
-                    await asyncio.sleep(min(30, 2 ** attempt))
+                    await asyncio.sleep(min(90, 2 ** attempt) * (1 + .5 * random.random()))
     with open(path, "rb") as f:
         x = decode_mp3(f.read())
     with open(jpath) as f:
