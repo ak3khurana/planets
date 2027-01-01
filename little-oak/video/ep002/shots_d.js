@@ -7,7 +7,27 @@
   'use strict';
 
   // ═════════════ shared bits for this part ═════════════
-  const CREAM = '#fff7e2', INK = '#3b2719', BROWN = '#6b3f12', TEAL = '#2f6b8f', TERRA = '#a8482a', SAGE = '#4f7a3a';
+  // Style 2 ("folk-modern", the default): flat planes, no outlines, the STYLE palette. Every style-2 change below sits
+  // behind V2, so style 1 draws exactly as before. STYLE exists only in style 2 pages' scripts, so it is read lazily.
+  const V2 = STYLE_V2, PAL2 = V2 ? STYLE.PAL : null;
+  const CREAM = V2 ? PAL2.milk : '#fff7e2', INK = V2 ? PAL2.ink : '#3b2719', BROWN = V2 ? '#4e2f22' : '#6b3f12', TEAL = V2 ? '#38636b' : '#2f6b8f', TERRA = V2 ? PAL2.vermDk : '#a8482a', SAGE = V2 ? PAL2.mossDk : '#4f7a3a';
+  // outline of a filled shape (none in style 2), colour of an open ink line, flat shadow colour, glows
+  const ol = w => V2 ? '' : `stroke="${OUT}" stroke-width="${w}"`;
+  const LN = V2 ? '#5a3420' : OUT, SHD = V2 ? '#3a2117' : OUT, HALO = V2 ? 'stGlow' : 'gHalo', GLW = V2 ? 'stGlow' : 'gGlow';
+  const GOLDF = V2 ? PAL2.ochre : 'url(#gGold)', FSH = V2 ? '' : ' filter="url(#fShadow)"';
+  // style-1 colours of this part's own drawing, mapped to the style-2 palette
+  const MAP2 = V2 ? {
+    '#fbf1d6': PAL2.milk, '#fff4dc': PAL2.milk, '#f4ecd6': PAL2.milk, '#fbfbf6': PAL2.milk, '#fffaf0': PAL2.paper, '#fff6dc': PAL2.paper2,
+    '#f4e6c4': PAL2.paper2, '#e7dcc0': PAL2.paper2, '#d9c49a': PAL2.paper3, '#e6cf9e': PAL2.ochreLit, '#c9a46a': PAL2.ochre, '#c9961e': PAL2.ochreDk,
+    '#b8863a': PAL2.ochreDk, '#c9953e': PAL2.ochreDk, '#d9a54a': PAL2.ochre, '#f0cc7a': PAL2.honeyLit, '#f4dc8a': PAL2.honeyLit, '#ffe9a0': PAL2.honeyLit,
+    '#e8c878': PAL2.ochreLit, '#e0b858': PAL2.ochreLit, '#f2d48a': PAL2.honeyLit, '#e8b84a': PAL2.ochre, '#ffc83a': PAL2.honey, '#f2a83a': PAL2.ochre,
+    '#e3efcf': PAL2.sageLit, '#dbe8cc': PAL2.sageLit, '#e8f0d8': STYLE.mix(PAL2.sageLit, PAL2.milk, .45), '#f3d6c8': PAL2.roseLit,
+    '#dcefee': STYLE.mix(PAL2.sky, PAL2.milk, .35), '#9cc7c4': PAL2.tealLit, '#7fb3b0': PAL2.tealLit, '#e8f1f4': STYLE.mix(PAL2.sky, PAL2.milk, .5),
+    '#b8582e': PAL2.coralDk, '#8e3e1e': PAL2.vermDk, '#c8955a': PAL2.wood, '#7a3d22': PAL2.bark, '#6a93b8': PAL2.slateLit, '#7fa6c6': STYLE.lit(PAL2.slateLit, .18),
+    '#6a5a3a': PAL2.bark, '#8a7a5a': PAL2.greyD, '#9a8a66': PAL2.grey, '#b89a70': PAL2.paper3, '#a87048': PAL2.woodLit, '#5f9a3c': PAL2.moss, '#7ab85a': PAL2.sage,
+    '#c99a3a': PAL2.ochreDk, '#e0a830': PAL2.ochre, '#d9a53a': PAL2.ochre, '#2f6b8f': '#38636b', '#a8482a': PAL2.vermDk, '#4f7a3a': PAL2.mossDk,
+  } : null;
+  const K2 = h => V2 ? (MAP2[h] || h) : h;
   const ramp = (t, a, d = .5, e = Ease.io) => prog(t, a, a + d, e);
   const scr = (c, x, y) => [960 + (x - c[0]) * c[2], 540 + (y - c[1]) * c[2]];
   const arcPt = (p, a, b, h) => [lerp(a[0], b[0], p), lerp(a[1], b[1], p) - h * 4 * p * (1 - p)];
@@ -19,18 +39,35 @@
     const fs = o.max ? fitSize(text, o.max, size, font, wt, o.ls || 0, o.italic) : size;
     const w = textW(text, fs, font, wt, o.ls || 0, o.italic) + (o.pad || 60), h = fs * 1.6;
     const k = o.k === undefined ? 1 : o.k;
-    return `<g opacity="${f2(op)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f2(k)}) rotate(${o.rot || 0})"><rect x="${f1(-w / 2 + 5)}" y="${f1(-h / 2 + 7)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h / 2)}" fill="${OUT}" opacity=".25"/><rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h / 2)}" fill="${o.bg || CREAM}" stroke="${OUT}" stroke-width="5"/>${txt(0, fs * .34, text, { size: fs, font, weight: wt, fill: o.col || BROWN, stroke: false, ls: o.ls, italic: o.italic })}</g>`;
+    if (V2) return `<g opacity="${f2(op)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f2(k)}) rotate(${o.rot || 0})">${capsule(w, h, o.bg)}${txt(0, fs * .34, text, { size: fs, font, weight: wt, fill: o.col || BROWN, stroke: false, ls: o.ls, italic: o.italic })}</g>`;
+    return `<g opacity="${f2(op)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f2(k)}) rotate(${o.rot || 0})"><rect x="${f1(-w / 2 + 5)}" y="${f1(-h / 2 + 7)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h / 2)}" fill="${SHD}" opacity=".25"/><rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h / 2)}" fill="${o.bg || CREAM}" ${ol('5')}/>${txt(0, fs * .34, text, { size: fs, font, weight: wt, fill: o.col || BROWN, stroke: false, ls: o.ls, italic: o.italic })}</g>`;
+  }
+  // style 2: a capsule (or rounded box) of w x h centred on 0,0: flat offset shadow, teal band with a lit top hairline, cream face, ochre rule
+  function capsule(w, h, bg, r) {
+    const R = r === undefined ? h / 2 : r, b = 5, F = PAL2.tealDk;
+    return `<rect x="${f1(-w / 2 + 6)}" y="${f1(-h / 2 + 8)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(R)}" fill="${SHD}" opacity=".22"/><rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(R)}" fill="${F}"/><rect x="${f1(-w / 2 + R * .6)}" y="${f1(-h / 2)}" width="${f1(Math.max(0, w - R * 1.2))}" height="2.5" fill="${STYLE.lit(F, .2)}"/><rect x="${f1(-w / 2 + b)}" y="${f1(-h / 2 + b)}" width="${f1(w - 2 * b)}" height="${f1(h - 2 * b)}" rx="${f1(Math.max(2, R - b))}" fill="${bg || PAL2.milk}"/><rect x="${f1(-w / 2 + b + 4)}" y="${f1(-h / 2 + b + 4)}" width="${f1(w - 2 * b - 8)}" height="${f1(h - 2 * b - 8)}" rx="${f1(Math.max(2, R - b - 4))}" fill="none" stroke="${PAL2.ochreLit}" stroke-width="2"/>`;
+  }
+  // style 2: a scalloped thought cloud of about rx x ry centred on 0,0, with its trail of small puffs ([x, y, r] each):
+  // a flat offset shadow, a paper2 shade plane on the lower right and a milk face lit from the upper left
+  function cloud2(rx, ry, puffs = []) {
+    const B = [[-.72, -.42, .36], [-.26, -.7, .4], [.26, -.7, .4], [.72, -.42, .36], [.8, .3, .32], [.3, .66, .36], [-.3, .66, .36], [-.8, .3, .32]];
+    const body = (dx, dy, k, a) => `<g transform="translate(${dx} ${dy}) scale(${k})" ${a}><ellipse rx="${f1(rx * .86)}" ry="${f1(ry * .74)}"/>${B.map(([x, y, r]) => `<circle cx="${f1(x * rx)}" cy="${f1(y * ry)}" r="${f1(r * ry)}"/>`).join('')}</g>`;
+    const puff = (x, y, r, dx, dy, k, a) => `<circle cx="${f1(x + dx)}" cy="${f1(y + dy)}" r="${f1(r * k)}" ${a}/>`;
+    const sh = `fill="${SHD}" opacity=".2"`, dk = `fill="${PAL2.paper2}"`, lt = `fill="${PAL2.milk}"`;
+    return puffs.map(([x, y, r]) => puff(x, y, r, 4, 6, 1, sh) + puff(x, y, r, 0, 0, 1, dk) + puff(x, y, r, -1.5, -2, .8, lt)).join('') + body(7, 9, 1, sh) + body(0, 0, 1, dk) + body(-4, -5, .95, lt);
   }
   // round cream chip holding an icon, popping in with p
   function chip(x, y, r, inner, p, o = {}) {
     if (p <= 0) return '';
-    return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(Math.min(1, p)))})"${o.op !== undefined ? ` opacity="${f2(o.op)}"` : ''}><circle cy="6" r="${r}" fill="${OUT}" opacity=".22"/><circle r="${r}" fill="${o.bg || CREAM}" stroke="${OUT}" stroke-width="5"/><circle r="${r - 9}" fill="none" stroke="#e6cf9e" stroke-width="3"/>${inner}</g>`;
+    if (V2) return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(Math.min(1, p)))})"${o.op !== undefined ? ` opacity="${f2(o.op)}"` : ''}><circle cx="5" cy="7" r="${r}" fill="${SHD}" opacity=".22"/><circle r="${r}" fill="${PAL2.tealDk}"/>${STYLE.lune(0, 0, r, r, 200, 340, STYLE.lit(PAL2.tealDk, .15))}<circle r="${r - 6}" fill="${o.bg ? K2(o.bg) : PAL2.milk}"/><circle r="${r - 11}" fill="none" stroke="${PAL2.ochreLit}" stroke-width="2.5"/>${inner}</g>`;
+    return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(Math.min(1, p)))})"${o.op !== undefined ? ` opacity="${f2(o.op)}"` : ''}><circle cy="6" r="${r}" fill="${SHD}" opacity=".22"/><circle r="${r}" fill="${o.bg || CREAM}" ${ol('5')}/><circle r="${r - 9}" fill="none" stroke="${K2('#e6cf9e')}" stroke-width="3"/>${inner}</g>`;
   }
   // gold-rimmed medallion whose contents are clipped to the circle (the animal characters' faces)
   function medal(x, y, r, inner, p = 1, o = {}) {
     if (p <= 0) return '';
     const id = uid('md');
-    return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(Math.min(1, p)))})"><circle cy="7" r="${r + 8}" fill="${OUT}" opacity=".22"/><circle r="${r + 8}" fill="url(#gGold)" stroke="${OUT}" stroke-width="5"/><clipPath id="${id}"><circle r="${r}"/></clipPath><circle r="${r}" fill="${o.bg || '#f4e6c4'}"/><g clip-path="url(#${id})">${inner}</g><circle r="${r}" fill="none" stroke="#c9961e" stroke-width="4"/></g>`;
+    if (V2) return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(Math.min(1, p)))})"><circle cx="5" cy="8" r="${r + 8}" fill="${SHD}" opacity=".22"/><circle r="${r + 8}" fill="${PAL2.ochre}"/>${STYLE.lune(0, 0, r + 8, r + 8, 330, 150, PAL2.ochreDk)}${STYLE.lune(0, 0, r + 8, r + 8, 170, 290, PAL2.ochreLit)}<clipPath id="${id}"><circle r="${r}"/></clipPath><circle r="${r}" fill="${o.bg ? K2(o.bg) : PAL2.paper2}"/><g clip-path="url(#${id})">${inner}</g></g>`;
+    return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(Math.min(1, p)))})"><circle cy="7" r="${r + 8}" fill="${SHD}" opacity=".22"/><circle r="${r + 8}" fill="${GOLDF}" ${ol('5')}/><clipPath id="${id}"><circle r="${r}"/></clipPath><circle r="${r}" fill="${o.bg || '#f4e6c4'}"/><g clip-path="url(#${id})">${inner}</g><circle r="${r}" fill="none" stroke="${K2('#c9961e')}" stroke-width="4"/></g>`;
   }
   // a rig's face centred at 0,0 (for medallions): name, rig options, head point at s=1, scale
   function face(name, t, o, hx, hy, s) { return CH[name](Object.assign({ t, blink: blinkOf((KEY[name] || name).toUpperCase(), t) }, o, { x: -hx * s, y: -hy * s, s })); }
@@ -46,7 +83,7 @@
     const a = clamp(p * 2), b = clamp(p * 2 - 1);
     return `<g transform="translate(${f1(x)} ${f1(y)})" opacity=".9"><path d="M${-r} ${-r} L${f1(-r + 2 * r * a)} ${f1(-r + 2 * r * a)}" stroke="${CREAM}" stroke-width="22"/><path d="M${-r} ${-r} L${f1(-r + 2 * r * a)} ${f1(-r + 2 * r * a)}" stroke="${TERRA}" stroke-width="12"/>${b > 0 ? `<path d="M${r} ${-r} L${f1(r - 2 * r * b)} ${f1(-r + 2 * r * b)}" stroke="${CREAM}" stroke-width="22"/><path d="M${r} ${-r} L${f1(r - 2 * r * b)} ${f1(-r + 2 * r * b)}" stroke="${TERRA}" stroke-width="12"/>` : ''}</g>`;
   }
-  const check = (x, y, s = 1, p = 1) => p <= 0 ? '' : `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(s * popScale(Math.min(1, p)))})"><circle r="26" fill="#e3efcf" stroke="${OUT}" stroke-width="4"/><path d="M-12 1 L-3 10 L13 -9" stroke="${SAGE}" stroke-width="7" fill="none"/></g>`;
+  const check = (x, y, s = 1, p = 1) => p <= 0 ? '' : `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(s * popScale(Math.min(1, p)))})"><circle r="26" fill="${K2('#e3efcf')}" ${ol('4')}/><path d="M-12 1 L-3 10 L13 -9" stroke="${SAGE}" stroke-width="7" fill="none"/></g>`;
   // generic dashed curved arrow with a head (p 0..1 draws it)
   function curveArrow(a, b, bow, p, col = '#b8863a', w = 6) {
     if (p <= 0) return '';
@@ -64,16 +101,16 @@
   // Sammy's coin pouch on its strap (drawn over the rig; wings reaching in tuck behind its flap)
   function sammyPouch(x, y, s, f = 1, o = {}) {
     const px = x + f * 20 * s, py = y - 22 * s;
-    let g = `<path d="M${f1(x - f * 16 * s)} ${f1(y - 84 * s)} Q${f1(x + f * 6 * s)} ${f1(y - 60 * s)} ${f1(px)} ${f1(py - 14 * s)}" stroke="#7a3d22" stroke-width="${f1(4 * s)}" fill="none"/>`;
+    let g = `<path d="M${f1(x - f * 16 * s)} ${f1(y - 84 * s)} Q${f1(x + f * 6 * s)} ${f1(y - 60 * s)} ${f1(px)} ${f1(py - 14 * s)}" stroke="${K2('#7a3d22')}" stroke-width="${f1(4 * s)}" fill="none"/>`;
     g += pouch(px, py, .62 * s, '#c7a46a', f * 8);
     if (o.coin) g += coin(px + f * 2 * s, py - 18 * s - o.coin * 16 * s, 11 * s, { glow: o.coin * .7 });
     return g;
   }
   // a stylised (fictional) banknote for the Oaks question
   function banknote(x, y, s, rot = 0) {
-    let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${f2(s)})"><rect x="-150" y="-70" width="300" height="140" rx="10" fill="#e7dcc0" stroke="${OUT}" stroke-width="5"/><rect x="-136" y="-56" width="272" height="112" rx="6" fill="none" stroke="#8a7a5a" stroke-width="2.5" stroke-dasharray="6 4"/>`;
-    g += `<ellipse cx="-58" cy="0" rx="40" ry="44" fill="#f4ecd6" stroke="#6a5a3a" stroke-width="3"/>${txt(-58, 20, '?', { size: 60, fill: '#6a5a3a', stroke: false })}`;
-    g += `<path d="M10 -26 H120 M10 -8 H104 M10 10 H116" stroke="#9a8a66" stroke-width="5"/><circle cx="108" cy="38" r="16" fill="none" stroke="#6a5a3a" stroke-width="3"/>`;
+    let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${f2(s)})"><rect x="-150" y="-70" width="300" height="140" rx="10" fill="${K2('#e7dcc0')}" ${ol('5')}/><rect x="-136" y="-56" width="272" height="112" rx="6" fill="none" stroke="${K2('#8a7a5a')}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+    g += `<ellipse cx="-58" cy="0" rx="40" ry="44" fill="${K2('#f4ecd6')}" stroke="${K2('#6a5a3a')}" stroke-width="3"/>${txt(-58, 20, '?', { size: 60, fill: '#6a5a3a', stroke: false })}`;
+    g += `<path d="M10 -26 H120 M10 -8 H104 M10 10 H116" stroke="${K2('#9a8a66')}" stroke-width="5"/><circle cx="108" cy="38" r="16" fill="none" stroke="${K2('#6a5a3a')}" stroke-width="3"/>`;
     return g + `</g>`;
   }
 
@@ -135,7 +172,8 @@
   // verdict card: a trait icon with its label and a NO stamp
   function traitVerdict(x, y, nm, label, p, st, o = {}) {
     if (p <= 0) return '';
-    let inner = PROP.trait(nm, 0, -40, 1.05, { label, t: o.t || 0 });
+    // style 2: the label is plain brown lettering on the card (the trait prop's own label is a white sticker word)
+    let inner = V2 ? PROP.trait(nm, 0, -40, 1.05, { t: o.t || 0 }) + txt(0, 86, label, { size: 38, font: 'Nunito', weight: 900, fill: BROWN, stroke: false, max: 240 }) : PROP.trait(nm, 0, -40, 1.05, { label, t: o.t || 0 });
     return FX.parch(x, y, 330, 380, inner, p) + noStamp(x + 92, y - 116, st);
   }
 
@@ -175,7 +213,7 @@
     if (each > 0) {
       ui += `<g transform="translate(560 300) scale(${f2(popScale(each))}) rotate(-4)">${PROP.bill(0, 0, 2.3, -6)}</g>`;
       ui += pill(560, 470, '= 100 coins!*', { size: 52, k: popScale(each) });
-      ui += `<g opacity="${f2(ramp(t, W('b01', 'coins') + .1, .4))}">${txt(560, 560, '*according to Felix', { size: 30, font: 'Nunito', weight: 800, fill: CREAM, sw: 7 })}</g>`;
+      ui += `<g opacity="${f2(ramp(t, W('b01', 'coins') + .1, .4))}">${V2 ? pill(560, 562, '*according to Felix', { size: 30, font: 'Nunito', weight: 800, col: INK, pad: 40 }) : txt(560, 560, '*according to Felix', { size: 30, font: 'Nunito', weight: 800, fill: CREAM, sw: 7 })}</g>`;
     }
     return { svg: dealsScene(t, c, inner) + ui };
   });
@@ -261,7 +299,7 @@
     inner += sammyPouch(x, y, s, -1);
     // a call: little sound arcs toward the far side of the square
     const call = env(t, S('b09') + .1, En('b09'), .2, .3);
-    if (call > 0) { const k = (t * 2.2) % 1; for (let i = 0; i < 3; i++) { const r = 20 + i * 18 + k * 14; inner += `<path d="M${f1(x - 70 * s - r * .5)} ${f1(y - 120 * s - r)} Q${f1(x - 70 * s - r * 1.1)} ${f1(y - 120 * s)} ${f1(x - 70 * s - r * .5)} ${f1(y - 120 * s + r)}" stroke="${OUT}" stroke-width="4" fill="none" opacity="${f2(call * (.8 - i * .2))}"/>`; } }
+    if (call > 0) { const k = (t * 2.2) % 1; for (let i = 0; i < 3; i++) { const r = 20 + i * 18 + k * 14; inner += `<path d="M${f1(x - 70 * s - r * .5)} ${f1(y - 120 * s - r)} Q${f1(x - 70 * s - r * 1.1)} ${f1(y - 120 * s)} ${f1(x - 70 * s - r * .5)} ${f1(y - 120 * s + r)}" stroke="${LN}" stroke-width="4" fill="none" opacity="${f2(call * (.8 - i * .2))}"/>`; } }
     return { svg: dealsScene(t, c, inner) };
   });
 
@@ -291,7 +329,7 @@
     let inner = groundBills(5, 2, 1500, 2200, DL.g) + pressAt(t, 'run', { crank: runAng(S('b02')) });
     // a golden sunburst behind Felix on "ME!"
     const burst = ramp(t, W('b12', 'me') - .12, .35, Ease.back);
-    if (burst > 0) { let rays = ''; for (let i = 0; i < 14; i++) rays += `<path transform="rotate(${f2(i * 360 / 14 + t * 8)})" d="M0 -40 L28 -330 L-28 -330Z" fill="#ffe9a0" opacity=".55"/>`; inner += `<g transform="translate(1330 ${DL.g - 190}) scale(${f2(burst)})">${rays}<circle r="120" fill="url(#gHalo)"/></g>`; }
+    if (burst > 0) { let rays = ''; for (let i = 0; i < 14; i++) rays += `<path transform="rotate(${f2(i * 360 / 14 + t * 8)})" d="M0 -40 L28 -330 L-28 -330Z" fill="${K2('#ffe9a0')}" opacity="${V2 ? '.34' : '.55'}"/>`; inner += `<g transform="translate(1330 ${DL.g - 190}) scale(${f2(burst)})">${rays}<circle r="120" fill="url(#${HALO})"/></g>`; }
     inner += A('felix', t, { x: 1330, y: DL.g, s: DL.fs, f: -1, pose: me ? 'shrug' : rub ? 'rub' : 'idle', mood: me ? 'smug' : t > S('b12') ? 'smug' : 'oops', look: me ? [0, -.3] : [.9, .1], tilt: me ? 6 : 0, hatTip: me ? -10 : 0, toothGlint: env(t, W('b12', 'me'), W('b12', 'me') + .8, .1, .3) });
     if (me) inner += FX.sparkles(t, 1330, DL.g - 230, 170, 9, 14);
     inner += sammyDeals(t, { rig: { mood: t < S('b12') ? 'determined' : 'worried', look: [1, -.2] } });
@@ -373,9 +411,9 @@
     if (peek > .3) inner += godTag(DL.sx + 52 * DL.ss, DL.g - 30 * DL.ss - peek * 18, .42, Math.sin(t * 3) * 6, { op: clamp(peek * 2 - .6) });
     let ui = '';
     const sw = pop(t, W('b17', 'steward') - .1, .5) * (1 - ramp(t, W('b17', 'this') + .2, .5));
-    if (sw > 0) ui += pill(1340, 320, "I'm a steward.", { size: 54, k: popScale(sw) });
+    if (sw > 0) ui += pill(1340, V2 ? 222 : 320, "I'm a steward.", { size: 54, k: popScale(sw) });
     const pr = pop(t, W('b17', 'paper') - .1, .5);
-    if (pr > 0) ui += `<g opacity="${f2(pr)}">${pill(1340, 300, 'Not for paper anybody can print!', { size: 40, font: 'Nunito', max: 760 })}</g>`;
+    if (pr > 0) ui += `<g opacity="${f2(pr)}">${pill(1340, V2 ? 222 : 300, 'Not for paper anybody can print!', { size: 40, font: 'Nunito', max: 760 })}</g>`;
     return { svg: dealsScene(t, c, inner) + ui };
   });
 
@@ -389,7 +427,7 @@
     let inner = A('benny', t, { x: SP.benny, y: PS.s1, s: SP.bs, f: -1, carry: 'scratchers', mood: spot ? 'surprised' : 'worried', look: spot ? [.6, -.2] : [-.2, .4] });
     const gx = lerp(80, SP.goose, Ease.out(walk));
     inner += A('goose', t, { x: gx, y: PS.st + wd.dy, s: SP.gs, f: 1, rot: wd.rot, pose: spot ? 'idle' : 'peel', peel: .15 + Math.abs(Math.sin(t * 7)) * .2, mood: spot ? 'alarm' : 'squint', look: spot ? [.9, .3] : [.5, .6], neck: spot ? .15 : 0 });
-    if (!spot) inner += `<g opacity=".7"><path d="M${f1(gx + 120)} ${f1(PS.st - 250)} q8 -6 14 0 M${f1(gx + 126)} ${f1(PS.st - 236)} q8 -6 14 0" stroke="${OUT}" stroke-width="3" fill="none"/></g>`;
+    if (!spot) inner += `<g opacity=".7"><path d="M${f1(gx + 120)} ${f1(PS.st - 250)} q8 -6 14 0 M${f1(gx + 126)} ${f1(PS.st - 236)} q8 -6 14 0" stroke="${LN}" stroke-width="3" fill="none"/></g>`;
     return { svg: stepsScene(t, c, inner) };
   });
   // b19b: "Do you know how far a goose's neck goes? I'll pay you two coins!"
@@ -403,8 +441,8 @@
     const m = nk * (1 - ramp(t, pay - .3, .3));
     if (m > .02) {
       const x = SP.goose - 40, y0 = PS.st - 150 * SP.gs, y1 = y0 - (230 + 117 * 1.5 * m) * SP.gs;
-      let tape = `<rect x="${x - 14}" y="${f1(y1)}" width="28" height="${f1(y0 - y1)}" rx="5" fill="#f4dc8a" stroke="${OUT}" stroke-width="3.5"/>`;
-      for (let y = y0 - 20; y > y1 + 8; y -= 22) tape += `<path d="M${x - 14} ${f1(y)} h${(Math.round((y0 - y) / 22) % 3 === 0) ? 16 : 9}" stroke="${OUT}" stroke-width="2.5"/>`;
+      let tape = `<rect x="${x - 14}" y="${f1(y1)}" width="28" height="${f1(y0 - y1)}" rx="5" fill="${K2('#f4dc8a')}" ${ol('3.5')}/>`;
+      for (let y = y0 - 20; y > y1 + 8; y -= 22) tape += `<path d="M${x - 14} ${f1(y)} h${(Math.round((y0 - y) / 22) % 3 === 0) ? 16 : 9}" stroke="${LN}" stroke-width="2.5"/>`;
       inner += `<g opacity="${f2(clamp(m * 3))}">${tape}</g>`;
     }
     let ui = '';
@@ -420,7 +458,7 @@
     const ex = [SP.benny + 6 * SP.bs, SP.benny - 20 * SP.bs], ey = PS.s1 - 198 * SP.bs;
     if (t < W('b20', 'needed')) inner += FX.star(ex[0] - 3, ey - 4, 3.5, .5 + .5 * Math.abs(Math.sin(t * 5))) + FX.star(ex[1] - 3, ey - 4, 4, .5 + .5 * Math.abs(Math.sin(t * 5 + 1)));
     const tear = ramp(t, W('b20', 'hear') - .4, .5);
-    if (tear > 0) inner += `<path transform="translate(${f1(ex[1] - 8)} ${f1(ey + 14 + tear * 16)})" d="M0 -7 C3 -2 5 1 5 3 A5 5 0 0 1 -5 3 C-5 1 -3 -2 0 -7Z" fill="#bfe6ff" stroke="#5a8fc0" stroke-width="1.6" opacity="${f2(tear)}"/>`;
+    if (tear > 0) inner += `<path transform="translate(${f1(ex[1] - 8)} ${f1(ey + 14 + tear * 16)})" d="M0 -7 C3 -2 5 1 5 3 A5 5 0 0 1 -5 3 C-5 1 -3 -2 0 -7Z" fill="${K2('#bfe6ff')}" stroke="${K2('#5a8fc0')}" stroke-width="1.6" opacity="${f2(tear)}"/>`;
     inner += A('goose', t, { x: SP.goose, y: PS.st, s: SP.gs, f: 1, pose: 'pay', mood: 'stern', look: [.8, .2], coinGlow: .5 });
     return { svg: stepsScene(t, c, inner) };
   });
@@ -483,7 +521,7 @@
       inner += coin(cp[0], cp[1], 14, { glow: .9, spin: t * 6 });
       inner += FX.sparkles(t, cp[0], cp[1], 34, 4, 21);
       // a golden trail behind the moving coin
-      if ((t > T1 - .45 && t < T1) || (t > T2 - .45 && t < T2)) inner += `<circle cx="${f1(cp[0])}" cy="${f1(cp[1])}" r="26" fill="url(#gGlow)" opacity=".8"/>`;
+      if ((t > T1 - .45 && t < T1) || (t > T2 - .45 && t < T2)) inner += `<circle cx="${f1(cp[0])}" cy="${f1(cp[1])}" r="26" fill="url(#${GLW})" opacity=".8"/>`;
     }
     // where the coin came from: a dotted gold arc from the Sheriff's wing to Benny's paw, fading
     const from = env(t, t0, T1, .25, .4);
@@ -493,7 +531,7 @@
     const far = clamp((t - T3 - .45) / .5);
     if (far > 0 && far < 1) back += CH.bea({ x: lerp(560, BANK[0] + 30, Ease.out(far)), y: lerp(560, BANK[1] + 20, far), s: .45, f: -1, t, pose: 'hover' });
     const ding = env(t, T4 - .05, En('b24') + .2, .15, .6);
-    if (ding > 0) back += `<circle cx="${BANK[0]}" cy="${BANK[1] - 20}" r="${f1(60 + 30 * ding)}" fill="url(#gHalo)" opacity="${f2(ding)}"/>` + FX.sparkles(t, BANK[0], BANK[1] - 40, 90, 7, 23);
+    if (ding > 0) back += `<circle cx="${BANK[0]}" cy="${BANK[1] - 20}" r="${f1(60 + 30 * ding)}" fill="url(#${HALO})" opacity="${f2(ding)}"/>` + FX.sparkles(t, BANK[0], BANK[1] - 40, 90, 7, 23);
     return { svg: stepsScene(t, c, inner, { open: 1, back }) };
   });
   // b25: "Back Scratcher to coins! Coins to honey! No broom! No nails! No STRING!"
@@ -505,7 +543,7 @@
     inner += A('goose', t, { x: SP.goose, y: PS.st, s: SP.gs, f: 1, pose: 'scratch', mood: 'bliss' });
     let ui = '';
     // the chain that worked
-    const strip = (x0, x1, p) => p <= 0 ? '' : `<rect x="${x0}" y="118" width="${x1 - x0}" height="104" rx="52" fill="${CREAM}" opacity="${f2(.8 * clamp(p * 2))}" stroke="${OUT}" stroke-width="4"/>`;
+    const strip = (x0, x1, p) => p <= 0 ? '' : `<rect x="${x0}" y="118" width="${x1 - x0}" height="104" rx="52" fill="${CREAM}" opacity="${f2(.8 * clamp(p * 2))}" ${ol('4')}/>`;
     ui += strip(100, 660, pop(t, Wq('b25', 'backscratcher', .05) - .2, .45));
     ui += strip(1300, 1820, pop(t, W('b25', 'broom') - .45, .4));
     const ch = [['backscratcher', backScratcher(4, 50, .6, 20)], ['coins', coin(0, 0, 30)], ['honey', honeyJar(0, 28, 1.05)]];
@@ -578,7 +616,7 @@
     let inner = turnipDoor(t, { look: [-.6, .2] }) + A('sammy', t, { x: 1490, y: PS.s2, s: .95, f: -1, mood: 'happy', look: [-.9, .1] });
     inner += A('benny', t, { x: 880, y: PS.porch, s: SP.bs, f: -1, pose: 'hold', mood: 'happy', look: [-.7, .2] }) + honeyJar(880 - 70 * SP.bs, PS.porch - 100 * SP.bs, .9);
     inner += A('grandpa', t, { x: gx, y: PS.st, s: GP.s, f: 1, pose: moving ? 'walk' : 'idle', walkPhase: (t - t0) * 2.2, look: [.6, -.2], happy: t > W('b27', 'honest') });
-    inner += A('hazel', t, { x: gx + 300, y: PS.st - (moving ? Math.abs(Math.sin(t * 9)) * 8 : 0), s: .95, f: 1, pose: 'clip', mood: 'happy', look: [.6, -.3] });
+    inner += A('hazel', t, { x: gx + (V2 ? 390 : 300), y: PS.st - (moving ? Math.abs(Math.sin(t * 9)) * 8 : 0), s: .95, f: 1, pose: 'clip', mood: 'happy', look: [.6, -.3] });
     const hh = env(t, W('b27', 'honest') - .1, En('b27') + .4, .2, .3);
     if (hh > 0) inner += `<g opacity="${f2(hh)}">${FX.sparkles(t, 880 - 70 * SP.bs, PS.porch - 130, 50, 5, 25)}</g>`;
     return { svg: stepsScene(t, c, inner, { open: 1 }) };
@@ -621,7 +659,7 @@
     const p = pop(t, W('b31', 'seat') - .5, .5);
     if (p > 0) {
       const [hx, hy] = scr(c, FR.sammy, PS.s2 - 150);
-      ui += `<g transform="translate(${f1(hx + 300)} ${f1(hy - 200)}) scale(${f2(popScale(p))})"><circle cx="-230" cy="150" r="12" fill="${CREAM}" stroke="${OUT}" stroke-width="4"/><circle cx="-190" cy="118" r="18" fill="${CREAM}" stroke="${OUT}" stroke-width="4"/><ellipse rx="140" ry="96" fill="${CREAM}" stroke="${OUT}" stroke-width="5"/><g transform="scale(1.7)">${ICON.seedcake(1)}</g>${txt(92, -46, '?', { size: 60, fill: TEAL, stroke: false })}</g>`;
+      ui += `<g transform="translate(${f1(hx + 300)} ${f1(hy - 200)}) scale(${f2(popScale(p))})">${V2 ? cloud2(140, 96, [[-230, 150, 12], [-190, 118, 18]]) : `<circle cx="-230" cy="150" r="12" fill="${CREAM}" ${ol('4')}/><circle cx="-190" cy="118" r="18" fill="${CREAM}" ${ol('4')}/><ellipse rx="140" ry="96" fill="${CREAM}" ${ol('5')}/>`}<g transform="scale(1.7)">${ICON.seedcake(1)}</g>${txt(92, -46, '?', { size: 60, fill: TEAL, stroke: false })}</g>`;
     }
     return { svg: stepsScene(t, c, inner, { open: 1 }) + ui };
   });
@@ -667,8 +705,8 @@
   }
   // desk: candle, the three books that flew to her wing, an open book
   function deskProps(t, o = {}) {
-    let s = `<g transform="translate(1320 846)"><rect x="-14" y="-90" width="28" height="90" rx="6" fill="#fff4dc" stroke="${OUT}" stroke-width="4"/><path d="M0 -92 q-12 -22 0 -40 q12 18 0 40z" fill="#ffc83a" stroke="${OUT}" stroke-width="3" transform="rotate(${f2(Math.sin(t * 7) * 4)} 0 -92)"/><circle cx="0" cy="-110" r="${f1(46 + Math.sin(t * 5) * 4)}" fill="url(#gHalo)" opacity=".7"/></g>`;
-    s += `<g transform="translate(850 846) scale(.9)"><path d="M-120 0 L-110 -26 Q-60 -40 0 -24 Q60 -40 110 -26 L120 0 Q60 -14 0 0 Q-60 -14 -120 0Z" fill="#fbf1d6" stroke="${OUT}" stroke-width="4"/><path d="M0 -24 V0" stroke="${OUT}" stroke-width="3"/>${[0, 1, 2].map(i => `<path d="M${-96 + i * 8} ${-22 + i * 6} q40 -10 80 0 M${16 + i * 6} ${-22 + i * 6} q40 -10 80 0" stroke="#b89a70" stroke-width="2" fill="none"/>`).join('')}</g>`;
+    let s = `<g transform="translate(1320 846)"><rect x="-14" y="-90" width="28" height="90" rx="6" fill="${K2('#fff4dc')}" ${ol('4')}/><path d="M0 -92 q-12 -22 0 -40 q12 18 0 40z" fill="${K2('#ffc83a')}" ${ol('3')} transform="rotate(${f2(Math.sin(t * 7) * 4)} 0 -92)"/><circle cx="0" cy="-110" r="${f1(46 + Math.sin(t * 5) * 4)}" fill="url(#${HALO})" opacity=".7"/></g>`;
+    s += `<g transform="translate(850 846) scale(.9)"><path d="M-120 0 L-110 -26 Q-60 -40 0 -24 Q60 -40 110 -26 L120 0 Q60 -14 0 0 Q-60 -14 -120 0Z" fill="${K2('#fbf1d6')}" ${ol('4')}/><path d="M0 -24 V0" stroke="${LN}" stroke-width="3"/>${[0, 1, 2].map(i => `<path d="M${-96 + i * 8} ${-22 + i * 6} q40 -10 80 0 M${16 + i * 6} ${-22 + i * 6} q40 -10 80 0" stroke="${K2('#b89a70')}" stroke-width="2" fill="none"/>`).join('')}</g>`;
     // three books flutter off the shelves into a stack by her wing
     const cols = ['#2f6b8f', '#a8482a', '#4f7a3a'];
     for (let i = 0; i < 3; i++) {
@@ -677,31 +715,31 @@
       const q = p <= 0 ? null : arcPt(Ease.io(p), start, end, 120);
       if (!q) continue;
       const flap = p < 1 ? Math.sin(t * 22 + i) * 14 : 0, rot = p < 1 ? lerp(-30, 0, p) : 0;
-      s += `<g transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${f2(rot)})"><rect x="-58" y="-13" width="116" height="26" rx="4" fill="${cols[i]}" stroke="${OUT}" stroke-width="4"/><rect x="-50" y="-7" width="100" height="14" rx="2" fill="#fbf1d6" opacity=".9"/>${p < 1 ? `<path d="M-58 -13 l${f1(-20)} ${f1(-16 - flap)} M58 -13 l20 ${f1(-16 + flap)}" stroke="${OUT}" stroke-width="4"/>` : ''}</g>`;
+      s += `<g transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${f2(rot)})"><rect x="-58" y="-13" width="116" height="26" rx="4" fill="${cols[i]}" ${ol('4')}/><rect x="-50" y="-7" width="100" height="14" rx="2" fill="${K2('#fbf1d6')}" opacity=".9"/>${p < 1 ? `<path d="M-58 -13 l${f1(-20)} ${f1(-16 - flap)} M58 -13 l20 ${f1(-16 + flap)}" stroke="${LN}" stroke-width="4"/>` : ''}</g>`;
     }
     if (!o.noGift) s += giftBox(t, 0);
     return s;
   }
   // a screen-space board (parchment) on the right of the frame
   const BX = 1330;
-  function board(y0 = 70, h = 830, w = 1100) { return `<rect x="${BX - w / 2}" y="${y0}" width="${w}" height="${h}" rx="30" fill="#fbf1d6" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/><rect x="${BX - w / 2 + 20}" y="${y0 + 20}" width="${w - 40}" height="${h - 40}" rx="20" fill="none" stroke="#c9961e" stroke-width="3"/>`; }
+  function board(y0 = 70, h = 830, w = 1100) { if (V2) return FX.parch(BX, y0 + h / 2, w, h, '', 1); return `<rect x="${BX - w / 2}" y="${y0}" width="${w}" height="${h}" rx="30" fill="${K2('#fbf1d6')}" ${ol('6')}${FSH}/><rect x="${BX - w / 2 + 20}" y="${y0 + 20}" width="${w - 40}" height="${h - 40}" rx="20" fill="none" stroke="${K2('#c9961e')}" stroke-width="3"/>`; }
   const kicker = (y, s) => txt(BX, y, s, { size: 30, font: 'Nunito', weight: 900, fill: TEAL, stroke: false, ls: 5 });
   // a source shown as its book: a closed cloth-bound volume with the title and year on the cover (no portraits of people)
   function bookCover(x, y, w, h, lines, year, col, p, rot = 0) {
     if (p <= 0) return '';
     const F = 'Fraunces', iw = w - 64;
     let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${f2(popScale(Math.min(1, p)))})">`;
-    g += `<rect x="${f1(-w / 2 + 8)}" y="${f1(-h / 2 + 12)}" width="${w}" height="${h}" rx="12" fill="${OUT}" opacity=".22"/>`;
-    g += `<rect x="${f1(w / 2 - 14)}" y="${f1(-h / 2 + 8)}" width="22" height="${h - 14}" rx="4" fill="#fbf1d6" stroke="${OUT}" stroke-width="4"/>${[0, 1, 2, 3].map(i => `<path d="M${f1(w / 2 - 10 + i * 4.5)} ${f1(-h / 2 + 16)} V${f1(h / 2 - 12)}" stroke="#d9c49a" stroke-width="1.6"/>`).join('')}`;
-    g += `<rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="${w}" height="${h}" rx="12" fill="${col}" stroke="${OUT}" stroke-width="5"/><rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="26" height="${h}" rx="10" fill="${OUT}" opacity=".18"/>`;
-    g += `<rect x="${f1(-w / 2 + 38)}" y="${f1(-h / 2 + 18)}" width="${w - 56}" height="${h - 36}" rx="6" fill="none" stroke="#e0b858" stroke-width="3"/>`;
+    g += `<rect x="${f1(-w / 2 + 8)}" y="${f1(-h / 2 + 12)}" width="${w}" height="${h}" rx="12" fill="${SHD}" opacity=".22"/>`;
+    g += `<rect x="${f1(w / 2 - 14)}" y="${f1(-h / 2 + 8)}" width="22" height="${h - 14}" rx="4" fill="${K2('#fbf1d6')}" ${ol('4')}/>${[0, 1, 2, 3].map(i => `<path d="M${f1(w / 2 - 10 + i * 4.5)} ${f1(-h / 2 + 16)} V${f1(h / 2 - 12)}" stroke="${K2('#d9c49a')}" stroke-width="1.6"/>`).join('')}`;
+    g += `<rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="${w}" height="${h}" rx="12" fill="${col}" ${ol('5')}/><rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="26" height="${h}" rx="10" fill="${SHD}" opacity=".18"/>`;
+    g += `<rect x="${f1(-w / 2 + 38)}" y="${f1(-h / 2 + 18)}" width="${w - 56}" height="${h - 36}" rx="6" fill="none" stroke="${K2('#e0b858')}" stroke-width="3"/>`;
     const lh = 38, top = -h / 2 + 34 + (h - 140 - lines.length * lh) / 2;
     lines.forEach((ln, i) => { const fs = Math.max(28, fitSize(ln, iw, 32, F, 900)); g += txt(13, top + (i + 1) * lh - 8, ln, { size: fs, font: F, weight: 900, fill: CREAM, stroke: false }); });
-    g += `<path d="M${f1(13 - 40)} ${f1(h / 2 - 82)} H${f1(13 + 40)}" stroke="#e0b858" stroke-width="3"/><circle cx="13" cy="${f1(h / 2 - 82)}" r="5" fill="#e0b858"/>`;
+    g += `<path d="M${f1(13 - 40)} ${f1(h / 2 - 82)} H${f1(13 + 40)}" stroke="${K2('#e0b858')}" stroke-width="3"/><circle cx="13" cy="${f1(h / 2 - 82)}" r="5" fill="${K2('#e0b858')}"/>`;
     g += txt(13, h / 2 - 38, year, { size: 32, font: 'Nunito', weight: 900, fill: '#f2d48a', stroke: false, ls: 2 });
     return g + `</g>`;
   }
-  const BOOK_SMITH = [['The Wealth', 'of Nations'], '1776', '#2f5f73'], BOOK_JEVONS = [['Money', 'and the', 'Mechanism', 'of Exchange'], '1875', '#7a4232'];
+  const BOOK_SMITH = [['The Wealth', 'of Nations'], '1776', V2 ? PAL2.tealDk : '#2f5f73'], BOOK_JEVONS = [['Money', 'and the', 'Mechanism', 'of Exchange'], '1875', V2 ? PAL2.plumDk : '#7a4232'];
 
   // (the camera sits high so the Owl lands below the segment card, not behind it)
   cut(S('o00'), t => libScene(t, camKF(t, [[S('o00'), [960, 470, 1.0]], [S('o01'), [950, 480, 1.02]]], Ease.sine), deskProps(t) + owlAt(t)) + FX.segCard("Owl's Deep Dive", 'The Three Jobs of Money', prog(t, S('o00') - .1, S('o01') + 1.6, Ease.lin)));
@@ -709,12 +747,12 @@
   cut(S('o01'), t => {
     let s = libScene(t, camKF(t, [[S('o01'), [950, 480, 1.02]], [S('o01') + 1.6, [930, 520, 1.07]], [En('o01'), [770, 640, 1.3]]], Ease.sine), deskProps(t) + owlAt(t, { pose: t < W('o01', 'sprouts') ? 'gesture' : 'present', look: [.6, -.1] }));
     const a = pin(t, W('o01', 'big') - .1, W('o01', 'sprouts') + .8);
-    if (a > 0) s += `<g opacity="${f2(a)}">${tile(1380, 300, 660, 200, `<g transform="translate(-232 0)"><circle r="58" fill="#e8f0d8" stroke="${OUT}" stroke-width="4"/><path d="M0 40 V-10" stroke="#5f9a3c" stroke-width="8"/><path d="M0 -6 q-36 -8 -40 -40 q30 2 40 40z M0 -16 q34 -14 38 -44 q-30 4 -38 44z" fill="#7ab85a" stroke="${OUT}" stroke-width="3"/></g>` + txt(52, -16, 'For Saplings & Oaks', { size: 42, fill: BROWN, stroke: false, max: 420 }) + txt(52, 40, '(and curious grown-ups)', { size: 32, font: 'Nunito', weight: 800, fill: TEAL, stroke: false, max: 420 }), 1)}</g>`;
+    if (a > 0) s += `<g opacity="${f2(a)}">${tile(1380, 300, 660, 200, `<g transform="translate(-232 0)"><circle r="58" fill="${K2('#e8f0d8')}" ${ol('4')}/><path d="M0 40 V-10" stroke="${K2('#5f9a3c')}" stroke-width="8"/><path d="M0 -6 q-36 -8 -40 -40 q30 2 40 40z M0 -16 q34 -14 38 -44 q-30 4 -38 44z" fill="${K2('#7ab85a')}" ${ol('3')}/></g>` + txt(52, -16, 'For Saplings & Oaks', { size: 42, fill: BROWN, stroke: false, max: 420 }) + txt(52, 40, '(and curious grown-ups)', { size: 32, font: 'Nunito', weight: 800, fill: TEAL, stroke: false, max: 420 }), 1)}</g>`;
     const g = pop(t, W('o01', 'sea') - .4, .6);
     if (g > 0) {
-      s += `<g transform="translate(1380 400) scale(${f2(popScale(g))})"><circle r="150" fill="#dcefee" stroke="${OUT}" stroke-width="6"/><circle r="132" fill="none" stroke="#9cc7c4" stroke-width="3"/>`;
-      for (let i = 0; i < 4; i++) { const k = ((t * .5 + i * .25) % 1); s += `<circle cx="${f1(-60 + i * 40)}" cy="${f1(70 - k * 160)}" r="${f1(6 + i * 2)}" fill="none" stroke="#7fb3b0" stroke-width="3" opacity="${f2(1 - k)}"/>`; }
-      s += `<g transform="translate(0 40) scale(1.5) rotate(${f2(Math.sin(t * 2) * 4)})">${CH.cowrie({ t, peek: 0 })}</g>${txt(84, -40, '?', { size: 96, fill: '#f2a83a', sw: 12 })}</g>`;
+      s += `<g transform="translate(1380 400) scale(${f2(popScale(g))})"><circle r="150" fill="${K2('#dcefee')}" ${ol('6')}/><circle r="132" fill="none" stroke="${K2('#9cc7c4')}" stroke-width="3"/>`;
+      for (let i = 0; i < 4; i++) { const k = ((t * .5 + i * .25) % 1); s += `<circle cx="${f1(-60 + i * 40)}" cy="${f1(70 - k * 160)}" r="${f1(6 + i * 2)}" fill="none" stroke="${K2('#7fb3b0')}" stroke-width="3" opacity="${f2(1 - k)}"/>`; }
+      s += `<g transform="translate(0 40) scale(1.5) rotate(${f2(Math.sin(t * 2) * 4)})">${CH.cowrie({ t, peek: 0 })}</g>${V2 ? txt(84, -40, '?', { size: 96, fill: PAL2.ochreDk, stroke: false }) : txt(84, -40, '?', { size: 96, fill: '#f2a83a', sw: 12 })}</g>`;
       s += pill(1380, 612, 'Sprouts: a surprise at the end!', { size: 38, font: 'Nunito', op: g });
     }
     return s;
@@ -727,9 +765,9 @@
   ];
   // job icons (drawn ~120 px)
   const jobIcon = [
-    t => `<path d="M-52 22 Q-40 4 -10 8 L14 10 Q22 12 20 18 Q18 24 8 24 L-6 24" fill="#f6d4b0" stroke="${OUT}" stroke-width="4"/><path d="M52 -14 Q40 -32 12 -28 L-12 -26 Q-20 -24 -18 -18 Q-16 -12 -8 -12 L6 -12" fill="#e8b890" stroke="${OUT}" stroke-width="4"/>${coin(0, -46 + Math.sin(t * 3) * 4, 17)}<path d="M-40 -40 q-14 18 0 34 M40 4 q14 -18 0 -34" stroke="#b8863a" stroke-width="4" fill="none"/>`,
-    t => `<rect x="-58" y="-16" width="116" height="34" rx="6" fill="#f4dc8a" stroke="${OUT}" stroke-width="4"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${-48 + i * 13.7} -16 v${i % 2 ? 10 : 18}" stroke="${OUT}" stroke-width="2.5"/>`).join('')}${coin(-30, -44, 13)}${coin(0, -44, 13)}${coin(30, -44, 13)}`,
-    t => `<path d="M-40 -34 H40 L34 40 Q0 50 -34 40Z" fill="#e8f1f4" fill-opacity=".85" stroke="${OUT}" stroke-width="4"/><path d="M-44 -40 H44 V-30 H-44Z" fill="#c8955a" stroke="${OUT}" stroke-width="4"/>${coin(-14, 26, 13)}${coin(12, 24, 13)}${coin(-2, 6, 13)}${coin(-16, -10, 13)}${coin(12, -12, 13)}`,
+    t => V2 ? `<path d="M-46 -8 A48 40 0 0 1 40 -22" stroke="${PAL2.ochreDk}" stroke-width="7" fill="none"/><path d="M46 -30 L44 -8 L24 -20Z" fill="${PAL2.ochreDk}"/><path d="M46 16 A48 40 0 0 1 -40 30" stroke="${PAL2.tealDk}" stroke-width="7" fill="none"/><path d="M-46 38 L-44 16 L-24 28Z" fill="${PAL2.tealDk}"/>${coin(0, 4 + Math.sin(t * 3) * 3, 19)}` : `<path d="M-52 22 Q-40 4 -10 8 L14 10 Q22 12 20 18 Q18 24 8 24 L-6 24" fill="${K2('#f6d4b0')}" ${ol('4')}/><path d="M52 -14 Q40 -32 12 -28 L-12 -26 Q-20 -24 -18 -18 Q-16 -12 -8 -12 L6 -12" fill="${K2('#e8b890')}" ${ol('4')}/>${coin(0, -46 + Math.sin(t * 3) * 4, 17)}<path d="M-40 -40 q-14 18 0 34 M40 4 q14 -18 0 -34" stroke="${K2('#b8863a')}" stroke-width="4" fill="none"/>`,
+    t => `<rect x="-58" y="-16" width="116" height="34" rx="6" fill="${K2('#f4dc8a')}" ${ol('4')}/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${-48 + i * 13.7} -16 v${i % 2 ? 10 : 18}" stroke="${LN}" stroke-width="2.5"/>`).join('')}${coin(-30, -44, 13)}${coin(0, -44, 13)}${coin(30, -44, 13)}`,
+    t => `<path d="M-40 -34 H40 L34 40 Q0 50 -34 40Z" fill="${K2('#e8f1f4')}" fill-opacity=".85" ${ol('4')}/><path d="M-44 -40 H44 V-30 H-44Z" fill="${K2('#c8955a')}" ${ol('4')}/>${coin(-14, 26, 13)}${coin(12, 24, 13)}${coin(-2, 6, 13)}${coin(-16, -10, 13)}${coin(12, -12, 13)}`,
   ];
   function jobsBoard(t) {
     let s = board(60, 850);
@@ -740,12 +778,13 @@
       const nb = pop(t, W('o02', 'three') - .1 + i * .15, .4);
       const at = W(j.key, j.w) - .2, p = pop(t, at, .5);
       // numbered slot (waiting), then the filled row
-      if (nb > 0 && p <= 0) s += `<g opacity="${f2(nb * .6)}"><rect x="${x0}" y="${y - 90}" width="1040" height="190" rx="22" fill="none" stroke="#c9a46a" stroke-width="4" stroke-dasharray="14 10"/></g>`;
-      const badge = nb > 0 ? `<g transform="translate(${x0 + 4} ${y - 86}) scale(${f2(popScale(nb))})"><circle r="30" fill="${TEAL}" stroke="${OUT}" stroke-width="4"/>${txt(0, 14, String(i + 1), { size: 40, fill: CREAM, stroke: false })}</g>` : '';
+      if (nb > 0 && p <= 0) s += `<g opacity="${f2(nb * .6)}"><rect x="${x0}" y="${y - 90}" width="1040" height="190" rx="22" fill="none" stroke="${K2('#c9a46a')}" stroke-width="4" stroke-dasharray="14 10"/></g>`;
+      const badge = nb > 0 ? `<g transform="translate(${x0 + 4} ${y - 86}) scale(${f2(popScale(nb))})"><circle r="30" fill="${TEAL}" ${ol('4')}/>${txt(0, 14, String(i + 1), { size: 40, fill: CREAM, stroke: false })}</g>` : '';
       if (p <= 0) { s += badge; return; }
       const focus = env(t, at, En(j.key) + .1, .4, .5) * (i < 2 || t < S('o06') ? 1 : 1);
       s += `<g transform="translate(${BX} ${y}) scale(${f2(popScale(p) * (1 + .03 * focus))}) translate(${-BX} ${-y})">`;
-      s += `<rect x="${x0}" y="${y - 90}" width="1040" height="190" rx="22" fill="${focus > .05 ? '#fff6dc' : '#fffaf0'}" stroke="${OUT}" stroke-width="4"/>`;
+      s += V2 ? `<rect x="${x0}" y="${y - 90}" width="1040" height="190" rx="22" fill="${focus > .05 ? STYLE.mix(PAL2.paper, PAL2.honeyLit, .3) : PAL2.paper}"/><rect x="${x0 + 6}" y="${y - 84}" width="1028" height="178" rx="17" fill="none" stroke="${PAL2.ochreLit}" stroke-width="2.5"/>`
+        : `<rect x="${x0}" y="${y - 90}" width="1040" height="190" rx="22" fill="${focus > .05 ? '#fff6dc' : '#fffaf0'}" ${ol('4')}/>`;
       s += chip(x0 + 112, y, 70, jobIcon[i](t), 1, { bg: '#fff0c8' });
       s += txt(x0 + 210, y - 14, j.title, { size: 50, anchor: 'start', fill: BROWN, stroke: false, max: 480 });
       const sp = ramp(t, W(j.key, j.w2) - .2, .4);
@@ -811,7 +850,8 @@
       s += chip(L[0], L[1] + 220, 56, backScratcher(4, 54, .48, 20), tp) + chip(Rr[0], Rr[1] + 220, 56, honeyJar(0, 28, .95), tp);
     }
     // thought bubbles: what each one wants
-    const bub = (x, y, inner, p, side) => p <= 0 ? '' : `<g transform="translate(${x} ${y}) scale(${f2(popScale(p))})"><circle cx="${side * -70}" cy="78" r="10" fill="${CREAM}" stroke="${OUT}" stroke-width="3.5"/><circle cx="${side * -48}" cy="56" r="15" fill="${CREAM}" stroke="${OUT}" stroke-width="3.5"/><ellipse rx="78" ry="56" fill="${CREAM}" stroke="${OUT}" stroke-width="4.5"/>${inner}</g>`;
+    const BF = V2 ? PAL2.paper2 : CREAM;   // in style 2 the thought bubbles are a deeper paper so they read on the cream card
+    const bub = (x, y, inner, p, side) => p <= 0 ? '' : `<g transform="translate(${x} ${y}) scale(${f2(popScale(p))})"><circle cx="${side * -70}" cy="78" r="10" fill="${BF}" ${ol('3.5')}/><circle cx="${side * -48}" cy="56" r="15" fill="${BF}" ${ol('3.5')}/><ellipse rx="78" ry="56" fill="${BF}" ${ol('4.5')}/>${inner}</g>`;
     const w1 = W('o08', 'i') - .2, w2 = W('o08', 'and') - .1, w3 = W('o08', 'same') - .3;
     s += bub(L[0] + 170, L[1] - 150, honeyJar(0, 26, .85), pop(t, w1, .45), 1);
     s += bub(Rr[0] - 170, Rr[1] - 150, backScratcher(6, 44, .42, 24), pop(t, w2, .45), -1);
@@ -834,7 +874,7 @@
     if (a > 0) s += `<g opacity="${f2(a)}">${txt(L, 550, 'Adam Smith', { size: 44, fill: BROWN, stroke: false })}${txt(L, 590, 'Scottish · 1723–1790', { size: 30, font: 'Nunito', weight: 800, fill: TEAL, stroke: false })}</g>`;
     if (b > 0) s += `<g opacity="${f2(b)}">${txt(Rr, 550, 'W. S. Jevons', { size: 44, fill: BROWN, stroke: false })}${txt(Rr, 590, 'British · 1835–1882', { size: 30, font: 'Nunito', weight: 800, fill: TEAL, stroke: false })}</g>`;
     if (cen > 0) {
-      s += `<path d="M${L} 660 H${f1(lerp(L, Rr, cen))}" stroke="#b8863a" stroke-width="8"/><circle cx="${L}" cy="660" r="12" fill="${TEAL}" stroke="${OUT}" stroke-width="3"/>${cen > .98 ? `<circle cx="${Rr}" cy="660" r="12" fill="${TEAL}" stroke="${OUT}" stroke-width="3"/>` : ''}`;
+      s += `<path d="M${L} 660 H${f1(lerp(L, Rr, cen))}" stroke="${K2('#b8863a')}" stroke-width="8"/><circle cx="${L}" cy="660" r="12" fill="${TEAL}" ${ol('3')}/>${cen > .98 ? `<circle cx="${Rr}" cy="660" r="12" fill="${TEAL}" ${ol('3')}/>` : ''}`;
       s += `<g opacity="${f2(cen)}">${txt(L, 720, '1776', { size: 40, fill: BROWN, stroke: false })}${txt(Rr, 720, '1875', { size: 40, fill: BROWN, stroke: false })}${txt(BX, 640, 'a century', { size: 36, font: 'Caveat', weight: 700, fill: TEAL, stroke: false })}</g>`;
     }
     s += FX.source(['Adam Smith (1776)', 'The Wealth of Nations, Book I, Chapter 4'], clamp((t - S('o09') - .4) / (En('o09') - S('o09') + 1.8)));
@@ -842,10 +882,10 @@
   });
   // o10: the story of money, an illustrated timeline (barter, weighed silver, cowries, Lydian coins, Song jiaozi)
   cut(S('o10'), t => {
-    let s = libScene(t, [880, 610, 1.3], deskProps(t) + owlAt(t, { pose: 'gesture' })) + `<rect width="1920" height="1080" fill="#2a1a10" opacity="${f2(.42 * ramp(t, S('o10') - .2, .5))}"/>`;
+    let s = libScene(t, [880, 610, 1.3], deskProps(t) + owlAt(t, { pose: 'gesture' })) + `<rect width="1920" height="1080" fill="${K2('#2a1a10')}" opacity="${f2(.42 * ramp(t, S('o10') - .2, .5))}"/>`;
     s += pill(960, 120, 'THE STORY OF MONEY', { size: 38, font: 'Nunito', ls: 5, col: TEAL, op: ramp(t, S('o10') - .2, .5) });
     const ST = [
-      { at: S('o10') + .25, title: 'Barter', sub: ['things for things'], icon: () => `<g transform="translate(-58 30) scale(.5)">${PROP.acornPile(0, 0, 1, 5)}</g><g transform="translate(62 34) scale(.42)">${PROP.berryBasket(0, 0, 1)}</g><path d="M-24 -48 h48 M24 -48 l-10 -8 M24 -48 l-10 8 M24 -30 h-48 M-24 -30 l10 -8 M-24 -30 l10 8" stroke="#b8863a" stroke-width="5" fill="none"/>` },
+      { at: S('o10') + .25, title: 'Barter', sub: ['things for things'], icon: () => `<g transform="translate(-58 30) scale(.5)">${PROP.acornPile(0, 0, 1, 5)}</g><g transform="translate(62 34) scale(.42)">${PROP.berryBasket(0, 0, 1)}</g><path d="M-24 -48 h48 M24 -48 l-10 -8 M24 -48 l-10 8 M24 -30 h-48 M-24 -30 l10 -8 M-24 -30 l10 8" stroke="${K2('#b8863a')}" stroke-width="5" fill="none"/>` },
       { at: W('o10', 'remarkable') - .1, title: 'Silver by weight', sub: ['weighed on', 'a scale'], icon: () => `<g transform="translate(0 70) scale(.42)">${PROP.ancientScale(0, 0, 1, .35, { left: PROP.hacksilver(0, 0, .8, 5, 3) })}</g>` },
       { at: Wq('o10', 'cowery', .2) - .15, title: 'Cowrie shells', sub: ['Africa, South Asia', 'and China'], icon: () => `${PROP.cowrieShell(-50, 10, .62, -20)}${PROP.cowrieShell(48, 0, .62, 16, { under: true })}${PROP.cowrieShell(0, 46, .62, 80)}` },
       { at: Wq('o10', 'china', .37) + .25, title: 'First coins', sub: ['Lydia, about', '2,600 years ago'], icon: () => `${PROP.electrum(-34, 6, .82, { stamped: 1, rot: -10 })}${PROP.electrum(40, 30, .7, { stamped: 1, rot: 14 })}` },
@@ -853,13 +893,13 @@
     ];
     // the line through time
     const lp = ramp(t, S('o10') - .1, 1.0, Ease.io);
-    s += `<path d="M120 860 H${f1(lerp(120, 1820, lp))}" stroke="#e8c878" stroke-width="10"/>`;
-    if (lp > .98) s += `<path d="M1840 860 l-26 -16 v32Z" fill="#e8c878"/>`;
+    s += `<path d="M120 860 H${f1(lerp(120, 1820, lp))}" stroke="${K2('#e8c878')}" stroke-width="10"/>`;
+    if (lp > .98) s += `<path d="M1840 860 l-26 -16 v32Z" fill="${K2('#e8c878')}"/>`;
     s += `<g opacity="${f2(lp)}">${txt(130, 910, 'long ago', { size: 30, font: 'Caveat', weight: 700, fill: '#f4e6c4', stroke: false, anchor: 'start' })}${txt(1790, 910, 'today', { size: 30, font: 'Caveat', weight: 700, fill: '#f4e6c4', stroke: false, anchor: 'end' })}</g>`;
     ST.forEach((st, i) => {
       const p = pop(t, st.at, .5); if (p <= 0) return;
       const x = 230 + i * 365, y = 510;
-      s += `<g opacity="${f2(clamp(p * 2))}"><path d="M${x} ${y + 245} V860" stroke="#e8c878" stroke-width="5"/><circle cx="${x}" cy="860" r="14" fill="${TEAL}" stroke="${OUT}" stroke-width="4"/></g>`;
+      s += `<g opacity="${f2(clamp(p * 2))}"><path d="M${x} ${y + 245} V860" stroke="${K2('#e8c878')}" stroke-width="5"/><circle cx="${x}" cy="860" r="14" fill="${TEAL}" ${ol('4')}/></g>`;
       let inner = `<g transform="translate(0 -92)">${st.icon()}</g>`;
       inner += txt(0, 88, st.title, { size: 40, fill: BROWN, stroke: false, max: 290 });
       st.sub.forEach((ln, k) => inner += txt(0, 134 + k * 36, ln, { size: 30, font: 'Nunito', weight: 800, fill: INK, stroke: false, max: 300 }));
@@ -867,17 +907,17 @@
     });
     // "jiaozi" (said "jyow-zuh")
     const jz = pop(t, Wq('o10', 'jiaozu', .97) - .2, .5);
-    if (jz > 0) s += `<g transform="translate(1690 198) scale(${f2(popScale(jz))})"><rect x="-150" y="-52" width="300" height="104" rx="52" fill="${CREAM}" stroke="${OUT}" stroke-width="5"/>${txt(0, 0, 'jiaozi', { size: 50, font: 'IM Fell English', weight: 400, italic: true, fill: BROWN, stroke: false })}${txt(0, 36, '(jyow-zuh)', { size: 28, font: 'Nunito', weight: 800, fill: TEAL, stroke: false })}</g>`;
+    if (jz > 0) s += `<g transform="translate(1690 198) scale(${f2(popScale(jz))})">${V2 ? capsule(300, 104) : `<rect x="-150" y="-52" width="300" height="104" rx="52" fill="${CREAM}" ${ol('5')}/>`}${txt(0, 0, 'jiaozi', { size: 50, font: 'IM Fell English', weight: 400, italic: true, fill: BROWN, stroke: false })}${txt(0, 36, '(jyow-zuh)', { size: 28, font: 'Nunito', weight: 800, fill: TEAL, stroke: false })}</g>`;
     return s;
   });
   // o11: Myth or Fact? "Roman soldiers were paid in salt, which is where we get the word 'salary.'"
   function mythCard(t, o = {}) {
     let s = board(70, 830);
-    s += `<g transform="translate(${BX} 160)"><rect x="-300" y="-48" width="250" height="96" rx="20" fill="#f3d6c8" stroke="${OUT}" stroke-width="5"/>${txt(-175, 18, 'MYTH', { size: 50, fill: TERRA, stroke: false })}${txt(0, 14, 'or', { size: 44, font: 'Caveat', weight: 700, fill: INK, stroke: false })}<rect x="50" y="-48" width="250" height="96" rx="20" fill="#dbe8cc" stroke="${OUT}" stroke-width="5"/>${txt(175, 18, 'FACT', { size: 50, fill: SAGE, stroke: false })}</g>`;
+    s += `<g transform="translate(${BX} 160)"><rect x="-300" y="-48" width="250" height="96" rx="20" fill="${K2('#f3d6c8')}" ${ol('5')}/>${txt(-175, 18, 'MYTH', { size: 50, fill: TERRA, stroke: false })}${txt(0, 14, 'or', { size: 44, font: 'Caveat', weight: 700, fill: INK, stroke: false })}<rect x="50" y="-48" width="250" height="96" rx="20" fill="${K2('#dbe8cc')}" ${ol('5')}/>${txt(175, 18, 'FACT', { size: 50, fill: SAGE, stroke: false })}</g>`;
     s += `<g transform="translate(${BX - 340} 420)">${PROP.saltBowl(0, 70, 1.15)}</g>`;
     // a Roman soldier's crested helmet (simple icon)
     const hk = o.helm === undefined ? 1 : o.helm;
-    if (hk > 0) s += `<g transform="translate(${BX - 340} 292) scale(${f2(popScale(Math.min(1, hk)))})"><path d="M-54 -40 C-44 -100 44 -100 54 -40 L38 -40 C30 -78 -30 -78 -38 -40Z" fill="#b8582e"/>${[-36, -20, -4, 12, 28].map(k => `<path d="M${k} ${-78 + Math.abs(k) * .3} l3 22" stroke="#8e3e1e" stroke-width="3"/>`).join('')}<path d="M-46 18 C-48 -30 -26 -50 0 -50 C26 -50 48 -30 46 18Z" fill="#d9a54a"/><path d="M-12 -48 C-28 -40 -38 -20 -40 10" stroke="#f0cc7a" stroke-width="6" fill="none"/><rect x="-52" y="8" width="104" height="14" rx="5" fill="#b8863a"/><path d="M-42 22 L-36 62 L-18 58 L-22 22Z M42 22 L36 62 L18 58 L22 22Z" fill="#c9953e"/></g>`;
+    if (hk > 0) s += `<g transform="translate(${BX - 340} 292) scale(${f2(popScale(Math.min(1, hk)))})"><path d="M-54 -40 C-44 -100 44 -100 54 -40 L38 -40 C30 -78 -30 -78 -38 -40Z" fill="${K2('#b8582e')}"/>${[-36, -20, -4, 12, 28].map(k => `<path d="M${k} ${-78 + Math.abs(k) * .3} l3 22" stroke="${K2('#8e3e1e')}" stroke-width="3"/>`).join('')}<path d="M-46 18 C-48 -30 -26 -50 0 -50 C26 -50 48 -30 46 18Z" fill="${K2('#d9a54a')}"/><path d="M-12 -48 C-28 -40 -38 -20 -40 10" stroke="${K2('#f0cc7a')}" stroke-width="6" fill="none"/><rect x="-52" y="8" width="104" height="14" rx="5" fill="${K2('#b8863a')}"/><path d="M-42 22 L-36 62 L-18 58 L-22 22Z M42 22 L36 62 L18 58 L22 22Z" fill="${K2('#c9953e')}"/></g>`;
     return s;
   }
   cut(S('o11'), t => {
@@ -903,8 +943,8 @@
     if (rel > 0) s += check(BX + 400, 470, 1.1, rel) + `<g opacity="${f2(rel)}">${txt(BX + 400, 535, 'related!', { size: 30, font: 'Nunito', weight: 900, fill: SAGE, stroke: false })}</g>`;
     const ev = pop(t, W('o12', 'historians') - .2, .5), none = pop(t, W('o12', 'no') - .1, .5);
     if (ev > 0) {
-      s += `<g transform="translate(${BX + 150} 700) scale(${f2(popScale(ev))})"><rect x="-300" y="-80" width="600" height="160" rx="18" fill="#fffaf0" stroke="${OUT}" stroke-width="4"/>${txt(0, -26, 'Soldiers paid in salt?', { size: 40, fill: BROWN, stroke: false, max: 540 })}`;
-      if (none > 0) s += `<g opacity="${f2(none)}"><g transform="translate(-180 34) rotate(-20)"><circle r="26" fill="#e8f1f4" stroke="${OUT}" stroke-width="5"/><path d="M18 18 L40 40" stroke="${OUT}" stroke-width="9"/></g>${txt(40, 46, 'no solid evidence', { size: 36, font: 'Nunito', weight: 900, fill: TERRA, stroke: false })}</g>`;
+      s += `<g transform="translate(${BX + 150} 700) scale(${f2(popScale(ev))})"><rect x="-300" y="-80" width="600" height="160" rx="18" fill="${K2('#fffaf0')}" ${ol('4')}/>${txt(0, -26, 'Soldiers paid in salt?', { size: 40, fill: BROWN, stroke: false, max: 540 })}`;
+      if (none > 0) s += `<g opacity="${f2(none)}"><g transform="translate(-180 34) rotate(-20)"><circle r="26" fill="${K2('#e8f1f4')}" ${ol('5')}/><path d="M18 18 L40 40" stroke="${LN}" stroke-width="9"/></g>${txt(40, 46, 'no solid evidence', { size: 36, font: 'Nunito', weight: 900, fill: TERRA, stroke: false })}</g>`;
       s += `</g>`;
     }
     return s;
@@ -924,7 +964,7 @@
     }
     // a single grain of salt tumbles out of the bowl
     const gr = ramp(t, W('o13', 'grain') - .2, 1.4, Ease.in);
-    if (gr > 0 && gr < 1) { const x = BX - 300 + gr * 40, y = 470 + gr * 260; s += `<rect x="${f1(x - 6)}" y="${f1(y - 6)}" width="12" height="12" rx="2" fill="#fbfbf6" stroke="${OUT}" stroke-width="2.5" transform="rotate(${f2(gr * 500)} ${f1(x)} ${f1(y)})"/>`; }
+    if (gr > 0 && gr < 1) { const x = BX - 300 + gr * 40, y = 470 + gr * 260; s += `<rect x="${f1(x - 6)}" y="${f1(y - 6)}" width="12" height="12" rx="2" fill="${K2('#fbfbf6')}" ${ol('2.5')} transform="rotate(${f2(gr * 500)} ${f1(x)} ${f1(y)})"/>`; }
     const gp = pop(t, W('o13', 'grain') - .1, .5);
     if (gp > 0) s += pill(BX - 300, 760, 'a grain of salt!', { size: 34, font: 'Caveat', weight: 700, k: popScale(gp) });
     return s;
@@ -935,14 +975,15 @@
     let s = libScene(t, camKF(t, [[S('o14'), [860, 610, 1.3]], [En('o14'), [870, 600, 1.33]]], Ease.sine), deskProps(t) + owlAt(t, { pose: q ? 'present' : 'gesture', look: [1, -.1] }));
     s += board(70, 830);
     const oak = pop(t, S('o14') - .1, .45);
-    if (oak > 0) s += `<g transform="translate(${BX - 420} 150) scale(${f2(popScale(oak))})"><circle r="44" fill="#e8f0d8" stroke="${OUT}" stroke-width="4"/><g transform="scale(.5)">${acorn(0, 0, 1)}</g></g><g opacity="${f2(oak)}">${txt(BX - 360, 164, 'FOR OAKS', { size: 32, font: 'Nunito', weight: 900, fill: TEAL, stroke: false, ls: 4, anchor: 'start' })}</g>`;
+    if (oak > 0) s += `<g transform="translate(${BX - 420} 150) scale(${f2(popScale(oak))})"><circle r="44" fill="${K2('#e8f0d8')}" ${ol('4')}/><g transform="scale(.5)">${acorn(0, 0, 1)}</g></g><g opacity="${f2(oak)}">${txt(BX - 360, 164, 'FOR OAKS', { size: 32, font: 'Nunito', weight: 900, fill: TEAL, stroke: false, ls: 4, anchor: 'start' })}</g>`;
     if (!q) {
       // Fox Bucks, printed without limit, blow away...
       const fb = pop(t, W('o14', 'felix') - .2, .5);
       if (fb > 0) { s += `<g opacity="${f2(fb)}">`; for (let i = 0; i < 6; i++) { const a = (t - W('o14', 'felix')) * .9 + i * .5, k = a % 2.4; s += PROP.bill(BX - 320 + k * 260 + i * 12, 330 - k * 60 + Math.sin(a * 3 + i) * 24 + (i % 3) * 40, .7, Math.sin(a * 2 + i) * 40, { flip: .35 + .65 * Math.abs(Math.cos(a * 3 + i)), op: clamp((2.4 - k) * 1.5) * clamp(k * 3) }); } s += `</g>${txt(BX - 200, 470, 'Fox Bucks: printed without limit', { size: 30, font: 'Nunito', weight: 800, fill: INK, stroke: false, max: 420 })}`; }
       // ...a coin keeps its value when it is limited + trusted
       const l = pop(t, W('o14', 'limited') - .3, .45), tr = pop(t, W('o14', 'trusted') - .3, .45), eq = pop(t, W('o14', 'keeps') - .2, .5), sg = ramp(t, W('o14', 'limited') - .3, .4);
-      s += PROP.trait('limited', BX - 360, 640, .82, { label: 'LIMITED', pop: l, t }) + PROP.trait('accepted', BX - 80, 640, .82, { label: 'TRUSTED', pop: tr, t });
+      if (V2) s += PROP.trait('limited', BX - 360, 640, .82, { pop: l, t }) + PROP.trait('accepted', BX - 80, 640, .82, { pop: tr, t }) + (l > 0 ? `<g opacity="${f2(clamp(l))}">${txt(BX - 360, 740, 'LIMITED', { size: 30, font: 'Nunito', weight: 900, fill: BROWN, stroke: false, ls: 2 })}</g>` : '') + (tr > 0 ? `<g opacity="${f2(clamp(tr))}">${txt(BX - 80, 740, 'TRUSTED', { size: 30, font: 'Nunito', weight: 900, fill: BROWN, stroke: false, ls: 2 })}</g>` : '');
+      else s += PROP.trait('limited', BX - 360, 640, .82, { label: 'LIMITED', pop: l, t }) + PROP.trait('accepted', BX - 80, 640, .82, { label: 'TRUSTED', pop: tr, t });
       if (tr > 0) s += `<g opacity="${f2(tr)}">${txt(BX - 220, 660, '+', { size: 70, fill: BROWN, stroke: false })}</g>`;
       if (sg > 0) s += `<g opacity="${f2(sg)}">${txt(BX + 70, 660, '=', { size: 70, fill: BROWN, stroke: false })}</g>`;
       if (eq > 0) s += `<g transform="translate(${BX + 250} 630) scale(${f2(popScale(eq))})">${coin(0, 0, 70, { glow: .8 })}</g><g opacity="${f2(eq)}">${txt(BX + 250, 760, 'keeps its value', { size: 34, font: 'Nunito', weight: 900, fill: SAGE, stroke: false })}</g>`;
@@ -958,8 +999,15 @@
   function giftBox(t, open) {
     // the lid hops off and comes to rest leaning against the side of the box
     const u = Ease.io(clamp(open)), k = 1.7, lc = arcPt(u, [0, -60], [55, -42], 70);
-    let g = `<g transform="translate(${GIFT[0]} ${GIFT[1]}) scale(${k})"><rect x="-36" y="-54" width="72" height="54" fill="#6a93b8" stroke="${OUT}" stroke-width="5"/><path d="M0 -54 V0" stroke="#e8b84a" stroke-width="12"/>`;
-    g += `<g transform="translate(${f1(lc[0])} ${f1(lc[1])}) rotate(${f2(u * 90)})"><rect x="-42" y="-10" width="84" height="20" fill="#7fa6c6" stroke="${OUT}" stroke-width="5"/><path d="M0 -10 V10" stroke="#e8b84a" stroke-width="12"/>${u < .5 ? `<path d="M0 -10 C-30 -40 -40 -10 0 -10 C40 -10 30 -40 0 -10" fill="none" stroke="#e8b84a" stroke-width="8"/>` : ''}</g></g>`;
+    if (V2) {
+      // style 2: a cream box (it reads against the many-coloured shelves) with a vermilion ribbon, lit from the upper left
+      const R = PAL2.verm, Rd = PAL2.vermDk;
+      let g = `<g transform="translate(${GIFT[0]} ${GIFT[1]}) scale(${k})"><rect x="-30" y="-50" width="72" height="52" fill="${SHD}" opacity=".2"/><rect x="-36" y="-54" width="72" height="54" fill="${PAL2.milk}"/><rect x="12" y="-54" width="24" height="54" fill="${PAL2.paper3}"/><rect x="-6" y="-54" width="12" height="54" fill="${R}"/><rect x="2" y="-54" width="4" height="54" fill="${Rd}"/>`;
+      g += `<g transform="translate(${f1(lc[0])} ${f1(lc[1])}) rotate(${f2(u * 90)})"><rect x="-42" y="-10" width="84" height="20" fill="${PAL2.milk}"/><rect x="-42" y="3" width="84" height="7" fill="${PAL2.paper2}"/><rect x="18" y="-10" width="24" height="20" fill="${PAL2.paper3}" opacity=".7"/><rect x="-6" y="-10" width="12" height="20" fill="${R}"/>${u < .5 ? `<path d="M0 -10 C-30 -40 -40 -10 0 -10 C40 -10 30 -40 0 -10" fill="none" stroke="${R}" stroke-width="8"/><path d="M4 -12 C22 -30 30 -16 6 -11" fill="none" stroke="${Rd}" stroke-width="3"/>` : ''}</g></g>`;
+      return g;
+    }
+    let g = `<g transform="translate(${GIFT[0]} ${GIFT[1]}) scale(${k})"><rect x="-36" y="-54" width="72" height="54" fill="${K2('#6a93b8')}" ${ol('5')}/><path d="M0 -54 V0" stroke="${K2('#e8b84a')}" stroke-width="12"/>`;
+    g += `<g transform="translate(${f1(lc[0])} ${f1(lc[1])}) rotate(${f2(u * 90)})"><rect x="-42" y="-10" width="84" height="20" fill="${K2('#7fa6c6')}" ${ol('5')}/><path d="M0 -10 V10" stroke="${K2('#e8b84a')}" stroke-width="12"/>${u < .5 ? `<path d="M0 -10 C-30 -40 -40 -10 0 -10 C40 -10 30 -40 0 -10" fill="none" stroke="${K2('#e8b84a')}" stroke-width="8"/>` : ''}</g></g>`;
     return g;
   }
   cut(S('o15'), t => {
@@ -970,7 +1018,7 @@
     let front = giftBox(t, open);
     if (rise > 0) {
       const y = GIFT[1] - 60 - rise * 190;
-      front = `<circle cx="${GIFT[0]}" cy="${f1(y - 40)}" r="${f1(120 * rise)}" fill="url(#gHalo)" opacity=".85"/>` + CH.cowrie({ x: GIFT[0], y, s: 1.5, t, peek: 0 }) + FX.sparkles(t, GIFT[0], y - 50, 120, 7, 31) + front;
+      front = `<circle cx="${GIFT[0]}" cy="${f1(y - 40)}" r="${f1(120 * rise)}" fill="url(#${HALO})" opacity=".85"/>` + CH.cowrie({ x: GIFT[0], y, s: 1.5, t, peek: 0 }) + FX.sparkles(t, GIFT[0], y - 50, 120, 7, 31) + front;
     }
     let s = libScene(t, c, inner + front);
     const cap = pop(t, W('o15', 'money') - .3, .5);
@@ -985,19 +1033,19 @@
     const peek = ramp(t, S('o18') + .1, .7, Ease.out), wink = env(t, S('o18') + 1.1, S('o18') + 1.75, .12, .15);
     const cy = GIFT[1] - 60 - 190;
     let inner = deskProps(t, { noGift: true }) + owlAt(t, { pose: t > W('o16', 'say') - .2 ? 'present' : 'gesture', look: [1, .1] });
-    let front = `<circle cx="${GIFT[0]}" cy="${cy - 40}" r="120" fill="url(#gHalo)" opacity=".7"/>` + CH.cowrie({ x: GIFT[0], y: cy, s: 1.5, t, peek, wink }) + giftBox(t, 1);
+    let front = `<circle cx="${GIFT[0]}" cy="${cy - 40}" r="120" fill="url(#${HALO})" opacity=".7"/>` + CH.cowrie({ x: GIFT[0], y: cy, s: 1.5, t, peek, wink }) + giftBox(t, 1);
     if (t > S('o18')) front += FX.sparkles(t, GIFT[0] + 60, cy - 60, 110, 6, 33);
     let s = libScene(t, c, inner + front);
     // the name, in italics, on the words
     const n1 = pop(t, Wq('o16', 'monetaria', .5) - .25, .5), n2 = pop(t, Wq('o16', 'monetar', .66) - .2, .5);
     const ny = 200;
     if (n1 > 0 || n2 > 0) {
-      s += `<g opacity="${f2(Math.max(n1, n2))}"><rect x="560" y="${ny - 86}" width="1260" height="172" rx="40" fill="${CREAM}" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/>${txt(1190, ny - 46, 'its scientific name', { size: 28, font: 'Nunito', weight: 900, fill: TEAL, stroke: false, ls: 3 })}</g>`;
+      s += `<g opacity="${f2(Math.max(n1, n2))}">${V2 ? FX.parch(1190, ny, 1260, 172, '', 1) : `<rect x="560" y="${ny - 86}" width="1260" height="172" rx="40" fill="${CREAM}" ${ol('6')}${FSH}/>`}${txt(1190, ny - 46, 'its scientific name', { size: 28, font: 'Nunito', weight: 900, fill: TEAL, stroke: false, ls: 3 })}</g>`;
       const F = { size: 84, font: 'IM Fell English', weight: 400, italic: true, fill: BROWN, stroke: false };
       const w1 = textW('Monetaria', 84, F.font, 400, 0, true), w2 = textW('moneta', 84, F.font, 400, 0, true), wm = textW('Mone', 84, F.font, 400, 0, true), gap = 34;
       const x1 = 1190 - (w1 + gap + w2) / 2, x2 = x1 + w1 + gap;
       // "mone-" (money) underlined in gold in both words
-      const ul = (x, p) => p <= 0 ? '' : `<path d="M${f1(x)} ${ny + 62} h${f1(wm * clamp(p))}" stroke="#d9a53a" stroke-width="8"/>`;
+      const ul = (x, p) => p <= 0 ? '' : `<path d="M${f1(x)} ${ny + 62} h${f1(wm * clamp(p))}" stroke="${K2('#d9a53a')}" stroke-width="8"/>`;
       if (n1 > 0) s += `<g opacity="${f2(clamp(n1 * 2))}">${ul(x1, ramp(t, Wq('o16', 'monetaria', .5) + .4, .5))}${txt(x1, ny + 44, 'Monetaria', Object.assign({ anchor: 'start' }, F))}</g>`;
       if (n2 > 0) s += `<g opacity="${f2(clamp(n2 * 2))}">${ul(x2, ramp(t, Wq('o16', 'monetar', .66) + .4, .5))}${txt(x2, ny + 44, 'moneta', Object.assign({ anchor: 'start' }, F))}</g>`;
     }
@@ -1010,7 +1058,7 @@
       // the viewer's turn: a still, friendly prompt with a three-acorn countdown, which then floats away
       const pa = B('o17'), fr = clamp((t - pa.start) / (pa.end - pa.start)), q = pop(t, pa.start - .15, .4) * (1 - ramp(t, S('o18') + .2, .45));
       if (q > 0) {
-        s += `<g transform="translate(1500 590) scale(${f2(popScale(q))})" opacity="${f2(clamp(q * 1.5))}"><rect x="-350" y="-120" width="700" height="250" rx="60" fill="${CREAM}" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/>${txt(0, -52, 'Say it with me!', { size: 38, font: 'Nunito', weight: 900, fill: TEAL, stroke: false })}${txt(0, 26, 'MONEY, MONEY!', { size: fitSize('MONEY, MONEY!', 620, 72, 'Fraunces', 900), fill: BROWN, stroke: false })}`;
+        s += `<g transform="translate(1500 590) scale(${f2(popScale(q))})" opacity="${f2(clamp(q * 1.5))}">${V2 ? capsule(700, 250, null, 60) : `<rect x="-350" y="-120" width="700" height="250" rx="60" fill="${CREAM}" ${ol('6')}${FSH}/>`}${txt(0, -52, 'Say it with me!', { size: 38, font: 'Nunito', weight: 900, fill: TEAL, stroke: false })}${txt(0, 26, 'MONEY, MONEY!', { size: fitSize('MONEY, MONEY!', 620, 72, 'Fraunces', 900), fill: BROWN, stroke: false })}`;
         for (let i = 0; i < 3; i++) { const on = fr < (3 - i) / 3; s += `<g transform="translate(${(i - 1) * 64} 92) scale(.42)" opacity="${on ? 1 : .25}">${acorn(0, 0, 1, 0)}</g>`; }
         s += `</g>`;
       }
