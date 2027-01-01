@@ -706,25 +706,27 @@ if (STYLE_V2) {
   // the lyrics pill sits at the bottom centre (y 926..1044), the verse pill at the top (960,110); the Old Oak small on
   // its hill at (1250,700); the camera leans in to (940,790) x1.3.
   function meadow() {
-    let sky = skyRect('se1SkyMd', -400, -200, 3200, 1500, [[0, '#ecc591'], [.28, '#f2d29e'], [.48, '#f6e0b4'], [.62, '#f7e6c4'], [1, '#f4e0bb']], 71, 9);
+    // (a clear blue zenith over a gold horizon: golden hour that stays bright and clean, never a beige haze)
+    let sky = skyRect('se1SkyMd', -400, -200, 3200, 1500, [[0, '#9ccbe0'], [.22, '#bfdde6'], [.4, '#e6e9d6'], [.52, '#f8e3b6'], [.64, '#f8d79f'], [1, '#f5d49e']], 71, 9);
     sky += `<circle cx="1500" cy="420" r="380" fill="url(#stGlow)" opacity=".7"/>` + sun(1500, 420, 62, { col: '#f7d996' });
     const cc = { col: '#fbf0dc', shade: '#efd7b0' };
     sky += cloud(200, 150, 1.1, cc) + cloud(900, 90, .9, cc) + cloud(2050, 170, 1.2, cc) + cloud(2600, 300, .7, cc);
     let land = '';
-    const H = c => mx(c, DUSK, .55);
+    const H = c => mx(c, DUSK, .3);
     const h1 = 'M-400 640C200 520 800 560 1200 580C1700 540 2200 520 2800 600V1300H-400Z';
-    land += fill(h1, H(PAL.sage)) + pat(h1, 'dots', 'd', .05);
+    land += fill(h1, H('#8fb465')) + pat(h1, 'dots', 'd', .05);
     const rr = GEO.R(23);
-    for (let i = 0; i < 14; i++) { const x = -360 + i * 230 + rr() * 80; if (x > 1000 && x < 1520) continue; const y = 600 - Math.sin((x + 400) / 3200 * Math.PI) * 40 + rr() * 8; land += tree(x, y + 6, .3 + rr() * .1, { kind: rr() < .5 ? 'lolly' : 'pair', col: H(rr() < .5 ? PAL.slateLit : PAL.sageDk), trunk: H(PAL.barkDk), seed: i + 3 }); }
-    const ec = OAKCOL.eve, fc = c => mx(c, DUSK, .28);
+    for (let i = 0; i < 14; i++) { const x = -360 + i * 230 + rr() * 80; if (x > 1000 && x < 1520) continue; const y = 600 - Math.sin((x + 400) / 3200 * Math.PI) * 40 + rr() * 8; land += tree(x, y + 6, .3 + rr() * .1, { kind: rr() < .5 ? 'lolly' : 'pair', col: H(rr() < .5 ? '#86a95e' : '#6f9550'), trunk: H(PAL.barkDk), seed: i + 3 }); }
+    // the oak in sunlit summer greens, warmed at the top where the low sun catches it
+    const ec = { tiers: ['#5d8744', '#739c4d', '#8fb45a', mx('#a9c46a', PAL.ochreLit, .25)], under: dk(PAL.mossDk, .4), bark: mx(PAL.wood, PAL.bark, .5), dapple: PAL.honeyLit, leaf: '#6f9550', litTint: '#ffe6b0', acorn: PAL.ochre, cap: PAL.woodDk }, fc = c => mx(c, DUSK, .08);
     land += `<g transform="translate(1250 700) scale(.27)">${oakHero({ C: { tiers: ec.tiers.map(fc), under: fc(ec.under), bark: fc(ec.bark), dapple: ec.dapple, leaf: fc(ec.leaf), litTint: ec.litTint, acorn: fc(ec.acorn), cap: fc(ec.cap) }, simple: true, nofilter: true })}</g>`;
     const h2 = 'M-400 760C300 680 900 720 1300 730C1800 710 2300 690 2800 740V1300H-400Z';
-    land += fill(h2, mx(mx(PAL.sage, PAL.ochreLit, .3), DUSK, .2)) + pat(h2, 'seeds', 'd', .06);
-    [[-200, 724, .8, 'cluster'], [120, 712, .62, 'lolly'], [2050, 704, .7, 'pair'], [2350, 716, .86, 'cluster'], [2620, 726, .6, 'lolly']].forEach(([x, y, k, kind], i) => land += tree(x, y, k, { kind, col: mx(i % 2 ? PAL.sageDk : PAL.moss, DUSK, .2), trunk: PAL.barkDk, seed: i + 31 }));
-    const g0 = mx(PAL.sageLit, PAL.ochreLit, .3), gd = 'M-400 860C400 830 1400 840 2800 860V1300H-400Z';
+    land += fill(h2, mx(mx('#94b766', PAL.ochreLit, .16), DUSK, .08)) + pat(h2, 'seeds', 'd', .06);
+    [[-200, 724, .8, 'cluster'], [120, 712, .62, 'lolly'], [2050, 704, .7, 'pair'], [2350, 716, .86, 'cluster'], [2620, 726, .6, 'lolly']].forEach(([x, y, k, kind], i) => land += tree(x, y, k, { kind, col: mx(i % 2 ? '#6f9550' : '#7fa257', DUSK, .1), trunk: PAL.barkDk, seed: i + 31 }));
+    const g0 = mx('#9dc26b', PAL.ochreLit, .2), gd = 'M-400 860C400 830 1400 840 2800 860V1300H-400Z';
     land += fill(gd, g0) + pat(gd, 'seeds', 'd', .08) + clip(gd, fill(rect(-400, 830, 3200, 36), dk(g0, .07)));
     const r = GEO.R(55), fcols = [PAL.coralLit, PAL.ochreLit, PAL.milk, PAL.plumLit, PAL.tealLit];
-    for (let i = 0; i < 30; i++) land += tuft(-350 + i * 110, 900 + (i % 4) * 60, 1.3, { col: [PAL.moss, mx(PAL.sage, PAL.ochre, .3), PAL.sageDk][i % 3], seed: i + 11 });
+    for (let i = 0; i < 30; i++) land += tuft(-350 + i * 110, 900 + (i % 4) * 60, 1.3, { col: ['#6f9550', mx('#8fb465', PAL.ochre, .3), '#5f8446'][i % 3], seed: i + 11 });
     for (let i = 0; i < 60; i++) { const x = -350 + r() * 3100, y = 880 + r() * 360, k = 1 + r() * .5; land += stemFlower(x, y, 26 * k, 6 * k, fcols[i % 5]); }
     return STYLE.paint(sky + land, 'paint');
   }
