@@ -62,9 +62,10 @@ async function boot(tlUrl, only) {
 //  - WARM_GRADE: a gentle warm grade that trims saturation a little (calmer, warmer picture);
 //  - EPISODE.style = { grade, cta, ctaDur }: an episode may replace the grade, and sets `cta` (seconds) for the
 //    grown-ups' Like/Subscribe/Share reminder (FX.cta). Shorts and stills set NO_CTA = true.
-// Style 2's flat gouache plates read a little misty on screen, so its grade adds a touch of contrast and colour
-// (measured on Ep1 stills: colourfulness about +5, still inside the 35-60 target and the saturation limit).
-const WARM_GRADE = STYLE_V2 ? 'saturate(1.05) contrast(1.06) sepia(0.03)' : 'saturate(0.95) sepia(0.035)';
+// Style 2 is matched to the brightness and clarity of the original style-1 Episode 1 (the user's bar): its grade
+// deepens the darks a little and adds colour, and its paper grain is lighter (measured on Ep1/Ep2 stills, style 1
+// vs style 2: mean brightness, shadow depth, contrast and colourfulness).
+const WARM_GRADE = STYLE_V2 ? 'saturate(1.08) contrast(1.12) brightness(0.99) sepia(0.02)' : 'saturate(0.95) sepia(0.035)';
 let NO_CTA = false;
 let GRADE = '';
 function renderFrame(t) {
@@ -75,6 +76,6 @@ function renderFrame(t) {
   document.getElementById('stage').innerHTML = svg;
   const g = [st.grade === undefined ? WARM_GRADE : st.grade, out.grade || ''].join(' ').trim();
   if (g !== GRADE) { document.getElementById('stage').style.filter = g; GRADE = g; }
-  document.getElementById('grain').style.opacity = out.grain === undefined ? .32 : out.grain;
+  document.getElementById('grain').style.opacity = out.grain === undefined ? (STYLE_V2 ? .2 : .32) : out.grain;
   return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))));
 }

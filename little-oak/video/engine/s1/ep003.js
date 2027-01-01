@@ -724,7 +724,7 @@ if (STYLE_V2) (function () {
     // a low sun (warm disc, soft halo), peeking between the far canopy masses
     s += circ(1560, 330, 300, '#fbe3c4', 'opacity=".4"') + circ(1560, 330, 170, '#fdeed6', 'opacity=".55"') + circ(1560, 330, 74, '#fff7e8');
     // far canopy masses (hazed)
-    const far = c => mx(c, fr ? '#cfd8da' : '#d9e2d6', .55);
+    const far = c => mx(c, fr ? '#cfd8da' : '#d3e6ea', .55);
     [[-100, 360, 260], [300, 300, 300], [760, 340, 240], [1180, 330, 260], [1880, 400, 300], [2160, 420, 240]].forEach(([x, y, r2], i) => { s += circ(x, y, r2, far(i % 2 ? PAL.sage : PAL.sageDk)); if (fr) s += lune(x, y, r2, r2, 190, 340, FROST2, 'opacity=".55"'); });
     s += fill(rect(-200, 380, 2320, 900), far(PAL.sageDk));
     // the trunk side rising at the left, bark planes, rime along its lit edge

@@ -124,7 +124,7 @@ const STYLE = (() => {
       `<feComposite in="src" in2="g1" operator="arithmetic" k1="0" k2="1" k3="${a1}" k4="${-a1 / 2}" result="m1"/>` +
       `<feComposite in="m1" in2="g2" operator="arithmetic" k1="0" k2="1" k3="${a2}" k4="${-a2 / 2}" result="m2"/>` +
       `<feComposite in="m2" in2="src" operator="in"/></filter>`;
-    let s = mott('stPaint', 2.2, .13, .06, 3) + mott('stBloom', 1.6, .24, .08, 21) + mott('stSoft', 0, .1, .045, 11);
+    let s = mott('stPaint', 2.2, .075, .04, 3) + mott('stBloom', 1.6, .14, .05, 21) + mott('stSoft', 0, .06, .03, 11);
     // trees: fuzzy, grainy edge and a sprinkle of light specks inside
     s += `<filter id="stTree" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">` +
       `<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="5" result="w"/>` +

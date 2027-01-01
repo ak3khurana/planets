@@ -10,7 +10,7 @@ if (STYLE_V2) (function () {
   const PAL = STYLE.PAL, dk = STYLE.dk, lit = STYLE.lit, mx = STYLE.mix, pat = STYLE.pat, lune = STYLE.lune;
   const { rect, poly, fill, split, box, roof, windows, arch, tree, leaf, acorn, flame, meander, bunting, sun, cloud, tuft, flower } = GEO;
   const RR = GEO.R;
-  const HAZE = '#d9e2d6';
+  const HAZE = '#d3e6ea';
   const far = (c, k) => mx(c, HAZE, k);
   const ink = PAL.ink;
 
@@ -31,7 +31,7 @@ if (STYLE_V2) (function () {
     return s;
   }
   const GRASS = mx(mx(PAL.sageLit, PAL.sage, .55), PAL.ochreLit, .15);
-  const MORNING = [[0, '#b9d3cf'], [.3, '#cfe0d8'], [.52, '#ece6d0'], [.7, '#f5e3c2'], [1, '#f2ddb8']];
+  const MORNING = [[0, '#98c8df'], [.3, '#b9dcea'], [.52, '#e0ebe0'], [.7, '#f2e7ca'], [1, '#f1dfba']];
   // a hill band: flat colour, a faint dot texture and a lighter crest
   const hillBand = (d, col, o = {}) => fill(d, col) + pat(d, o.pat || 'dots', 'd', o.op || .05) + `<path d="${d}" fill="none" stroke="${lit(col, .16)}" stroke-width="7" opacity=".55"/>`;
   // a little hazed house of the hill town (for far hills): gable, tower, dome or long house
@@ -1115,9 +1115,10 @@ if (STYLE_V2) (function () {
     s += circ(LAMP.x, LAMP.y, 120, 'url(#stGlow)', 'opacity=".6"');
     s += `<g transform="translate(${LAMP.x} ${LAMP.y})">` + fill('M-34 -60H34L24 -44H-24Z', PAL.ochre) + fill('M0 -60H34L24 -44H0Z', PAL.ochreDk) + fill('M-22 -44Q-34 0 -16 30H16Q34 0 22 -44Z', lit(PAL.honeyLit, .45)) + fill('M4 -44Q20 0 14 30H16Q34 0 22 -44Z', PAL.honeyLit);
     s += flame(0, 18, .32, { cols: [PAL.ochre, PAL.honeyLit, PAL.milk] }) + fill('M-30 30H30L22 52H-22Z', PAL.ochre) + fill('M0 30H30L22 52H0Z', PAL.ochreDk) + ball(0, 58, 7, PAL.ochre) + `</g>`;
-    return s;
+    // the dusk grade pushes the warm channels apart; pull the saturation back under the series limit
+    return `<defs><filter id="stE2DuskSat" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".84"/></filter></defs><g filter="url(#stE2DuskSat)">${s}</g>`;
   };
-  SETS.libDuskDesk = () => `<defs>${gradeF('stE2DuskDF', [.86, .72, .64, .03, .01, .02])}</defs><g filter="url(#stE2DuskDF)">${SETS.libDesk()}</g>` + fill(rect(440, 844, 1040, 4), PAL.honeyLit, 'opacity=".5"');
+  SETS.libDuskDesk = () => `<defs>${gradeF('stE2DuskDF', [.86, .72, .64, .03, .01, .02])}<filter id="stE2DuskSatD" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".84"/></filter></defs><g filter="url(#stE2DuskSatD)"><g filter="url(#stE2DuskDF)">${SETS.libDesk()}</g></g>` + fill(rect(440, 844, 1040, 4), PAL.honeyLit, 'opacity=".5"');
   SETS.libDuskLive = (t) => { const k = noiseF(t, 9); return circ(LAMP.x, LAMP.y + 4, 110 + k * 14, 'url(#stGlow)', `opacity="${f2(.42 + .16 * k)}"`); };
 
 })();

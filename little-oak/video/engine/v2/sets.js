@@ -15,7 +15,7 @@ if (STYLE_V2) {
   // from (1180,900) to (1520,716), so x 1120..1700 below y 650 stays open meadow.
 
   // aerial perspective: blend toward the morning haze with distance (0 near .. 1 lost in haze)
-  const HAZE = '#d9e2d6';
+  const HAZE = '#d3e6ea';
   const far = (c, k) => mx(c, HAZE, k);
 
   // one little hill-town house, drawn at base (x,y), scale s, faded by f
@@ -85,11 +85,11 @@ if (STYLE_V2) {
   }
 
   SETS.squareBack = (o = {}) => {
-    let s = `<defs><linearGradient id="stSkySq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d3cf"/><stop offset=".3" stop-color="#cfe0d8"/><stop offset=".52" stop-color="#ece6d0"/><stop offset=".7" stop-color="#f5e3c2"/><stop offset="1" stop-color="#f2ddb8"/></linearGradient></defs>`;
+    let s = `<defs><linearGradient id="stSkySq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98c8df"/><stop offset=".3" stop-color="#b9dcea"/><stop offset=".52" stop-color="#e0ebe0"/><stop offset=".7" stop-color="#f2e7ca"/><stop offset="1" stop-color="#f1dfba"/></linearGradient></defs>`;
     let sky = `<rect x="-400" y="-200" width="3200" height="1500" fill="url(#stSkySq)"/>`;
     // faint horizontal washes, like gouache dragged across the sky
     const rw = GEO.R(31);
-    for (let i = 0; i < 9; i++) { const y = -150 + i * 85 + rw() * 30; sky += `<rect x="-400" y="${f1(y)}" width="3200" height="${f1(26 + rw() * 30)}" fill="${i % 2 ? '#ffffff' : '#a9c7c2'}" opacity="${f2(.05 + rw() * .05)}"/>`; }
+    for (let i = 0; i < 9; i++) { const y = -150 + i * 85 + rw() * 30; sky += `<rect x="-400" y="${f1(y)}" width="3200" height="${f1(26 + rw() * 30)}" fill="${i % 2 ? '#ffffff' : '#a3cadb'}" opacity="${f2(.05 + rw() * .05)}"/>`; }
     sky += sun(380, 190, 56);
     sky += cloud(980, 120, 1.0) + cloud(1760, 70, .8, { caps: [[-80, 0, 150, 28], [-20, -24, 100, 28], [40, 2, 120, 26]] }) + cloud(2380, 210, 1.1) + cloud(-120, 330, .7, { caps: [[-60, 0, 140, 26], [0, -22, 90, 26]] });
     s += STYLE.paint(sky, 'soft');

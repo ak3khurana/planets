@@ -5,7 +5,7 @@
 if (STYLE_V2) {
   const PAL = STYLE.PAL, dk = STYLE.dk, lit = STYLE.lit, mx = STYLE.mix, pat = STYLE.pat, lune = STYLE.lune;
   const { rect, poly, fill, box, roof, windows, arch, tree, acorn, meander, sun, cloud, tuft, flower } = GEO;
-  const HAZE = '#d9e2d6', DUSK = '#efd3a6', SHADE = '#3a2117', CREAM = '#fff6dc';
+  const HAZE = '#d3e6ea', DUSK = '#efd3a6', SHADE = '#3a2117', CREAM = '#fff6dc';
   const far = (c, k, h = HAZE) => mx(c, h, k);
   const P2 = (x, y) => f1(x) + ' ' + f1(y);
   const circ = (x, y, r, c, ex = '') => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${c}"${ex ? ' ' + ex : ''}/>`;
@@ -263,7 +263,7 @@ if (STYLE_V2) {
   // 560-600, the kids x 1110..1430) on a clearing of warm earth; everything above the meadow is the tree.
   SETS.oakBack = (o = {}) => {
     const ev = o.evening ? 1 : 0, H = ev ? DUSK : HAZE, F = k => c => mx(c, H, k);
-    let sky = skyRect('se1SkyOak' + ev, -600, -400, 3200, 1700, ev ? [[0, '#d4ad9c'], [.3, '#e6bd98'], [.56, '#f2cf9c'], [.66, '#f6d9a8'], [1, '#f2d6aa']] : [[0, '#b2ccc9'], [.3, '#c9ddd6'], [.55, '#e8e4cf'], [.66, '#f4e2c2'], [1, '#f2ddb8']], 41 + ev, 9);
+    let sky = skyRect('se1SkyOak' + ev, -600, -400, 3200, 1700, ev ? [[0, '#d4ad9c'], [.3, '#e6bd98'], [.56, '#f2cf9c'], [.66, '#f6d9a8'], [1, '#f2d6aa']] : [[0, '#98c8df'], [.3, '#b9dcea'], [.55, '#e1ecdf'], [.66, '#f2e8cb'], [1, '#f1e0bb']], 41 + ev, 9);
     if (ev) sky += `<circle cx="1640" cy="560" r="420" fill="url(#stGlow)" opacity=".7"/>` + sun(1640, 560, 74, { col: '#f6d48c' });
     else sky += sun(250, 250, 46);
     const cc = ev ? { col: '#f9e4c4', shade: '#ecc196' } : {};
@@ -280,22 +280,22 @@ if (STYLE_V2) {
     for (let i = 0; i < 9; i++) { const x = 760 + i * 140 + rr() * 60; land += tree(x, 664 + rr() * 6 - (x > 1100 ? 20 : 0), .3 + rr() * .1, { kind: rr() < .5 ? 'lolly' : 'pair', col: mx(rr() < .5 ? PAL.slateLit : PAL.sageDk, H, .55), trunk: mx(PAL.barkDk, H, .55), seed: i + 5 }); }
     // the middle meadow with a few lollipop trees
     const mid = 'M-600 764C0 734 500 744 960 750C1400 754 2000 730 2600 752V1300H-600Z';
-    land += fill(mid, mx(PAL.sage, H, .36)) + pat(mid, 'seeds', 'd', .06);
+    land += fill(mid, mx('#8fb465', H, .3)) + pat(mid, 'seeds', 'd', .06);
     [[60, 756, .8, 'cluster', PAL.sageDk], [250, 748, .66, 'lolly', PAL.slateLit], [1640, 746, .74, 'pair', PAL.sageDk], [1820, 752, .9, 'cluster', PAL.slateLit], [1990, 748, .62, 'lolly', PAL.sageDk]].forEach(([x, y, k, kind, c], i) => land += tree(x, y, k, { kind, col: mx(c, H, .3), trunk: mx(PAL.barkDk, H, .3), seed: i + 21 }));
     // the near meadow (mostly under the oak plate's ground)
     const near = 'M-600 824C0 804 600 816 960 820C1400 816 2000 804 2600 822V1300H-600Z';
-    land += fill(near, mx(PAL.sageLit, H, .2)) + pat(near, 'seeds', 'd', .07);
+    land += fill(near, mx('#9abd6c', H, .14)) + pat(near, 'seeds', 'd', .07);
     return STYLE.paint(sky + land, 'paint');
   };
   SETS.oakTree = (o = {}) => {
     const ev = o.evening ? 1 : 0, C = ev ? OAKCOL.eve : OAKCOL.day;
     // the meadow and the clearing of warm earth under the oak
-    const g0 = ev ? mx(PAL.sageLit, PAL.ochre, .38) : mx(PAL.sageLit, PAL.ochreLit, .18);
+    const g0 = ev ? mx('#8fb465', PAL.ochre, .3) : '#8fb465';
     const topD = 'M-600 1300V880C0 862 800 872 960 880C1300 872 2000 862 2600 880V1300Z';
     let gr = fill(topD, g0) + pat(topD, 'seeds', 'd', .08) + clip(topD, fill(rect(-600, 850, 3200, 40), dk(g0, .08)));
     const cl = ev ? mx(PAL.paper3, PAL.ochre, .38) : mx(PAL.paper3, PAL.ochreLit, .22);
     // the clearing: a soft-edged patch of trodden earth, a few pebbles at its rim
-    gr += fill(blob(1010, 1000, 1010, 118, 3, .05), mx(cl, g0, .45)) + fill(blob(1000, 1006, 900, 98, 4, .06), cl) + fill(blob(980, 1012, 620, 64, 5, .08), lit(cl, .08));
+    gr += fill(blob(1010, 990, 520, 80, 3, .05), mx(cl, g0, .55)) + fill(blob(1000, 996, 430, 64, 4, .06), mx(cl, g0, .22)) + fill(blob(980, 1000, 270, 40, 5, .08), cl);
     const rp = GEO.R(5);
     [[260, 1000], [330, 1046], [1690, 990], [1780, 1030], [1860, 1006], [520, 1070], [1500, 1078]].forEach(([x, y]) => { const a2 = 8 + rp() * 6, b2 = 5 + rp() * 2.5; gr += fill(ellD(x, y, a2, b2), mx(PAL.greyL, cl, .3)) + lune(x, y, a2, b2, 330, 150, mx(PAL.grey, cl, .3)); });
     const nb = 'M-600 1300V1150C200 1130 800 1140 1200 1136C1700 1132 2200 1144 2600 1140V1300Z';
@@ -674,7 +674,7 @@ if (STYLE_V2) {
   // (900), the Honeycomb Bank (1500), a cottage (2120), Ant Hill Works (2800), then climbs the Old Oak at (4700,1000)
   // x1.55 to the logo over its crown (camera (4700,-620) z .78: the crown fills the frame, calm behind the letters).
   function pano() {
-    let sky = skyRect('se1SkyPano', -400, -1800, 6600, 3100, [[0, '#a7c6c4'], [.4, '#c2d9d3'], [.66, '#e6e3cf'], [.82, '#f4e2c2'], [1, '#f2ddb8']], 61, 16);
+    let sky = skyRect('se1SkyPano', -400, -1800, 6600, 3100, [[0, '#8fc2db'], [.4, '#aed6e6'], [.6, '#cce4e8'], [.74, '#eaebd8'], [.86, '#f3e4c4'], [1, '#f1dfba']], 61, 16);
     sky += sun(420, 250, 56);
     [[200, -900, 1.4], [1400, -1300, 1.1], [2600, -1000, 1.5], [3600, -1500, 1.2], [900, -300, 1], [2000, -500, 1.2], [3200, -200, 1], [5400, -1400, 1.3], [6000, -600, 1.0]].forEach(([x, y, k]) => sky += cloud(x, y, k));
     let land = '';
