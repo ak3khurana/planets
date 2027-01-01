@@ -1,755 +1,826 @@
 1
-00:00:00,630 --> 00:00:03,855
-This is Ruby. And sleepy Grandpa Bo is
+00:00:00,630 --> 00:00:02,813
+Ruby: What can you break... without ever
 
 2
-00:00:03,895 --> 00:00:06,872
-guarding the answers to
-the Great Riddle Race.
+00:00:02,853 --> 00:00:04,829
+Ruby: touching it? Think, Ruby, think!
 
 3
-00:00:07,302 --> 00:00:09,350
-Uh-oh. The wind just rolled the
+00:00:07,059 --> 00:00:10,016
+Ruby: The answer scroll!
+It rolled right to my feet.
 
 4
-00:00:09,390 --> 00:00:11,847
-answer scroll... right to Ruby's feet.
+00:00:11,166 --> 00:00:14,167
+Ruby: Nobody's watching.
+Nobody would ever know...
 
 5
-00:00:12,237 --> 00:00:12,946
-Ruby: Whoa.
+00:00:14,637 --> 00:00:17,349
+Ruby promised to play fair. Will she keep
 
 6
-00:00:12,986 --> 00:00:16,385
-Ruby: Grandpa Bo is asleep.
-Nobody's watching.
+00:00:17,389 --> 00:00:20,176
+her promise... when nobody is watching?
 
 7
-00:00:16,425 --> 00:00:17,837
-Ruby: Nobody would ever know...
-
-8
-00:00:18,307 --> 00:00:20,892
-This morning, Ruby promised to play fair.
-
-9
-00:00:20,932 --> 00:00:23,647
-Will she keep that promise
-now? Would YOU peek?
-
-10
-00:00:25,525 --> 00:00:27,996
-Ruby: Hi friends!
-If you love Virtue Valley,
-
-11
-00:00:28,036 --> 00:00:31,044
-Ruby: ask a grown-up to
-tap LIKE... and SUBSCRIBE!
-
-12
-00:00:31,084 --> 00:00:32,894
-Ruby: Then you'll never
-miss a Virtue Fruit!
-
-13
-00:00:33,078 --> 00:00:35,252
-Shelly: Yay! Tap, tap, hooray!
-
-14
-00:00:42,742 --> 00:00:46,072
+00:00:27,367 --> 00:00:30,697
 Virtue Valley! Episode Two:
 Shiny on the Outside.
 
+8
+00:00:35,713 --> 00:00:39,183
+Grandpa Bo: Welcome back to the
+Great Virtue Tree, little ones!
+
+9
+00:00:39,753 --> 00:00:43,203
+Grandpa Bo: Look! The first
+Virtue Fruit is glowing,
+
+10
+00:00:43,243 --> 00:00:46,112
+Grandpa Bo: golden like
+Gigi's mended honey pot.
+
+11
+00:00:47,102 --> 00:00:50,835
+Do you remember Gigi's bravest
+words? Say them out loud!
+
+12
+00:00:53,105 --> 00:00:56,092
+It was me. I'm sorry. How can I help?
+
+13
+00:00:57,082 --> 00:01:01,895
+Grandpa Bo: Wonderful! Today's
+virtue is a big word: integrity.
+
+14
+00:01:02,165 --> 00:01:05,188
+Grandpa Bo: And I have a
+riddle for you. What can
+
 15
-00:00:51,008 --> 00:00:52,571
-Grandpa Bo: Hmm-hmm. Welcome back to the
+00:01:05,228 --> 00:01:08,499
+Grandpa Bo: you break...
+without ever touching it?
 
 16
-00:00:52,611 --> 00:00:55,703
-Grandpa Bo: Great Virtue
-Tree, little ones!
+00:01:08,769 --> 00:01:11,222
+Grandpa Bo: Keep my riddle in your pocket.
 
 17
-00:00:56,653 --> 00:01:01,443
-Grandpa Bo: Look! The first
-Virtue Fruit is glowing. Golden,
+00:01:11,262 --> 00:01:13,264
+Grandpa Bo: You'll find the answer today.
 
 18
-00:01:01,483 --> 00:01:04,780
-Grandpa Bo: like Gigi's honey
-pot, mended with the truth.
+00:01:16,897 --> 00:01:18,248
+Ruby: It's Riddle Race day!
 
 19
-00:01:05,170 --> 00:01:07,510
-One fruit glows. Nine to go,
+00:01:18,288 --> 00:01:20,756
+Ruby: And I ALWAYS know
+the answer. Core-rect!
 
 20
-00:01:07,550 --> 00:01:09,243
-until the Golden Blossom blooms!
+00:01:21,146 --> 00:01:25,436
+Shelly: Ruby? Are we still
+partners? I'm a bit slow.
 
 21
-00:01:09,633 --> 00:01:14,999
-Grandpa Bo: Today's virtue is a big
-word. Say it with me: Integrity!
+00:01:25,826 --> 00:01:29,380
+Ruby: Slow and careful is good!
+We're partners. I promise.
 
 22
-00:01:16,269 --> 00:01:20,519
-Grandpa Bo: Here's my question.
-Is integrity just honesty
+00:01:29,770 --> 00:01:31,126
+Shelly: A real promise?
 
 23
-00:01:20,559 --> 00:01:24,812
-Grandpa Bo: with a fancy name?
-Or is it something deeper?
+00:01:31,516 --> 00:01:33,813
+Ruby: An apple promise. Cross my core!
 
 24
-00:01:24,852 --> 00:01:27,565
-Grandpa Bo: Keep that
-question in your pocket.
+00:01:34,983 --> 00:01:38,019
+Cody: Ruby! Join my FAST team! You plus
 
 25
-00:01:31,088 --> 00:01:36,047
-Shelly: Ruby? Are we still Riddle
-Race partners? I'm a bit slow.
+00:01:38,059 --> 00:01:40,731
+Cody: me equals first place. Root-tastic!
 
 26
-00:01:36,437 --> 00:01:39,948
-Ruby: Slow and careful is good!
-I promised. We're partners.
+00:01:41,001 --> 00:01:42,651
+Cody: And the winners ring the Big Bell!
 
 27
-00:01:41,118 --> 00:01:43,520
-Cody: Ruby! I'm making a FAST team.
+00:01:43,041 --> 00:01:44,799
+Ruby: Ring the Big Bell? Ooh!
 
 28
-00:01:43,560 --> 00:01:46,527
-Cody: You plus me equals
-first place! Root-tastic!
-
-29
-00:01:46,917 --> 00:01:47,917
-Ruby: First place?
-
-30
-00:01:48,117 --> 00:01:51,994
+00:01:45,189 --> 00:01:49,585
 Cody: Sorry, Shelly. Fast
 teams only. You're sooo slow.
 
+29
+00:01:49,975 --> 00:01:51,998
+Shelly: Oh... bother.
+
+30
+00:01:52,788 --> 00:01:54,782
+Ruby LOVES winning. But she just
+
 31
-00:01:52,384 --> 00:01:54,552
-Shelly: Oh. B-a-a-ah-bother.
+00:01:54,822 --> 00:01:56,787
+made a promise. What should she do?
 
 32
-00:01:54,942 --> 00:01:56,860
-Uh-oh. Ruby LOVES winning.
-
-33
-00:01:57,130 --> 00:01:58,802
-What would YOU do? Keep your
-
-34
-00:01:58,842 --> 00:02:01,096
-promise... or chase first place?
-
-35
-00:02:02,486 --> 00:02:04,983
+00:01:58,677 --> 00:02:01,255
 Ruby: Thanks, Cody. But I promised Shelly.
 
-36
-00:02:05,023 --> 00:02:07,725
-Ruby: A promise is a promise,
-and Shelly's a great partner!
+33
+00:02:01,295 --> 00:02:02,638
+Ruby: A promise is a promise.
 
-37
-00:02:08,115 --> 00:02:10,256
+34
+00:02:03,028 --> 00:02:07,187
 Cody: Slow over FAST? Okay...
+but that bell is MINE!
 
-38
-00:02:10,996 --> 00:02:12,348
+35
+00:02:08,327 --> 00:02:09,684
 Shelly: You kept your promise!
 
+36
+00:02:10,074 --> 00:02:12,002
+Ruby: Of course. Cross my core!
+
+37
+00:02:15,547 --> 00:02:18,950
+Grandpa Bo: Welcome to the
+Great Riddle Race! First team
+
+38
+00:02:18,990 --> 00:02:21,970
+Grandpa Bo: with all three
+answers rings the Big Bell.
+
 39
-00:02:12,738 --> 00:02:16,230
-Did you notice? Ruby kept
-her word, even when it cost
+00:02:22,240 --> 00:02:24,775
+Grandpa Bo: Every answer
+is on this scroll.
 
 40
-00:02:16,270 --> 00:02:19,090
-her something. That's a clue
-to Grandpa Bo's question!
+00:02:24,815 --> 00:02:26,875
+Grandpa Bo: Do you all
+promise to play fair?
 
 41
-00:02:22,630 --> 00:02:26,317
-Grandpa Bo: Hmm-hmm! Welcome
-to the Great Riddle Race!
-
-42
-00:02:26,357 --> 00:02:28,714
-Grandpa Bo: Teams,
-do you promise to play fair?
-
-43
-00:02:29,104 --> 00:02:30,104
+00:02:27,265 --> 00:02:28,294
 Everyone: We promise!
 
+42
+00:02:28,684 --> 00:02:33,211
+Grandpa Bo: Riddle one! What
+has hands... but can't clap?
+
+43
+00:02:33,601 --> 00:02:34,601
+Can YOU guess?
+
 44
-00:02:30,489 --> 00:02:33,922
-Grandpa Bo: Good! Every
-answer is on this scroll.
+00:02:36,301 --> 00:02:39,831
+Benny: Ooh! Bananas! A bunch
+of bananas is called a hand!
 
 45
-00:02:33,962 --> 00:02:39,598
-Grandpa Bo: I'll guard it...
-with my eyes... wide... open...
+00:02:40,221 --> 00:02:44,770
+Shelly: That's true! But I
+think the answer is... a clock!
 
 46
-00:02:40,068 --> 00:02:43,089
-Round one! Riddle one: What has hands...
+00:02:45,160 --> 00:02:46,195
+Ruby: Shelly, you got it!
 
 47
-00:02:43,129 --> 00:02:45,233
-but can't clap? Can YOU guess?
+00:02:46,585 --> 00:02:51,378
+Grandpa Bo: Riddle two! What
+gets wetter... the more it dries?
 
 48
-00:02:47,123 --> 00:02:48,123
-Shelly: A clock!
-
-49
-00:02:48,411 --> 00:02:51,563
-Riddle two: What gets wetter...
-the more it dries?
-
-50
-00:02:52,953 --> 00:02:54,469
+00:02:52,968 --> 00:02:54,623
 Ruby: A towel! Core-rect!
 
+49
+00:02:55,013 --> 00:02:57,659
+Grandpa Bo: And riddle
+three, the trickiest.
+
+50
+00:02:57,699 --> 00:03:01,650
+Grandpa Bo: What can you break...
+without ever touching it?
+
 51
-00:02:54,859 --> 00:02:56,996
-Riddle three: What can you break...
+00:03:02,040 --> 00:03:05,539
+Hey! That's Grandpa Bo's
+riddle. Do YOU know it yet?
 
 52
-00:02:57,036 --> 00:02:59,609
-without ever touching it? Keep thinking!
+00:03:07,429 --> 00:03:10,462
+Grandpa Bo: Bring me all three
+answers when you're ready.
 
 53
-00:02:59,999 --> 00:03:03,195
-Shelly: Ooh, tricky.
-I think better when I walk.
+00:03:10,502 --> 00:03:16,867
+Grandpa Bo: I'll guard the scroll...
+with my eyes... wide... open...
 
 54
-00:03:03,935 --> 00:03:07,785
-Cody: Gigi! Running laps
-helps me think! Go, go, GO!
+00:03:17,937 --> 00:03:22,489
+Shelly: I think better when
+I walk. Slowly. Very slowly.
 
 55
-00:03:09,035 --> 00:03:10,566
-Then the wind rolled the answer
+00:03:23,229 --> 00:03:26,178
+Cody: Running helps ME
+think! Come on, Gigi!
 
 56
-00:03:10,606 --> 00:03:12,806
-scroll... right to Ruby's feet.
+00:03:27,268 --> 00:03:28,600
+Benny: And snacks help me think!
 
 57
-00:03:13,196 --> 00:03:15,349
-Ruby: Nobody's... watching.
+00:03:29,340 --> 00:03:32,327
+Ruby: I always know the answer!
+Why can't I think of this one?
 
 58
-00:03:17,750 --> 00:03:19,779
-Nobody would ever know. What would
+00:03:34,557 --> 00:03:37,341
+Ruby: The answer scroll...
+right at my feet.
 
 59
-00:03:19,819 --> 00:03:22,371
-YOU do? Say A, B, or C out loud!
+00:03:39,250 --> 00:03:41,279
+Nobody would ever know. What would
 
 60
-00:03:35,167 --> 00:03:38,121
-Hmm. Tricky! Let's see what Ruby does.
+00:03:41,319 --> 00:03:43,871
+YOU do? Say A, B, or C out loud!
 
 61
-00:03:41,755 --> 00:03:44,445
-Ruby looked left. Ruby looked right.
+00:03:57,667 --> 00:04:00,339
+Hard, isn't it? Let's see what Ruby does.
 
 62
-00:03:46,034 --> 00:03:48,995
+00:04:03,963 --> 00:04:06,653
+Ruby looked left. Ruby looked right.
+
+63
+00:04:08,443 --> 00:04:11,460
 Ruby: Just one teeny peek.
 Only riddle three.
 
-63
-00:03:49,345 --> 00:03:51,640
+64
+00:04:12,810 --> 00:04:15,154
 Ruby: Answer three... a promise.
 
-64
-00:03:52,110 --> 00:03:54,405
-A promise! You can break one without
-
 65
-00:03:54,445 --> 00:03:56,695
-touching it. And Ruby just broke hers.
+00:04:15,624 --> 00:04:19,551
+A promise. You can break one
+without ever touching it.
 
 66
-00:03:57,125 --> 00:03:59,056
-Ruby hid the scroll behind her back.
+00:04:19,591 --> 00:04:22,174
+And Ruby just broke her
+promise to play fair.
 
 67
-00:04:00,146 --> 00:04:03,277
-Shelly: I walked and
-walked. Still no answer!
+00:04:24,164 --> 00:04:27,807
+Ruby: There. Back where it
+was. Nobody will ever know.
 
 68
-00:04:03,667 --> 00:04:05,676
-Ruby: Um... it's a promise!
+00:04:28,977 --> 00:04:32,153
+Shelly: Twice around the
+pond, and still no answer!
 
 69
-00:04:07,466 --> 00:04:11,834
-Grandpa Bo: Hmm-hmm! Answers,
-please... Ruby and Shelly:
+00:04:32,543 --> 00:04:35,928
+Ruby: Um... I think it's... a promise?
 
 70
-00:04:11,874 --> 00:04:14,916
-Grandpa Bo: three out of
-three! Round one is yours!
+00:04:36,318 --> 00:04:38,949
+Shelly: A promise! Ruby, you're so clever!
 
 71
-00:04:16,286 --> 00:04:19,425
-Cody: Forty laps...
-and we only solved ONE riddle.
+00:04:40,739 --> 00:04:45,574
+Grandpa Bo: Oh dear!
+Did I nod off? Silly old Bo!
 
 72
-00:04:19,815 --> 00:04:22,891
-Shelly: My partner is the cleverest, most
+00:04:45,844 --> 00:04:47,863
+Grandpa Bo: Now, answers, please!
 
 73
-00:04:22,931 --> 00:04:24,971
-Shelly: honest apple in the whole valley.
+00:04:48,253 --> 00:04:50,442
+Shelly: A clock, a towel, and a promise!
 
 74
-00:04:25,861 --> 00:04:27,807
-Everyone cheered. But listen...
+00:04:50,832 --> 00:04:55,439
+Grandpa Bo: Three out of three!
+Ruby and Shelly win the Riddle Race!
 
 75
-00:04:28,277 --> 00:04:32,045
-Ruby: Tap, tap. I won...
-but I feel hollow.
+00:04:56,809 --> 00:05:00,614
+Cody: Forty laps... and we STILL
+couldn't solve riddle three!
 
 76
-00:04:32,085 --> 00:04:33,601
-Ruby: Like there's nothing inside.
+00:05:01,004 --> 00:05:03,884
+Gigi: Leaping lettuce.
+My legs are noodles.
 
 77
-00:04:33,991 --> 00:04:37,109
+00:05:04,274 --> 00:05:07,506
+Grandpa Bo: Go on,
+Ruby. Ring the Big Bell!
+
+78
+00:05:08,296 --> 00:05:09,368
+Ruby: You ring it, Shelly.
+
+79
+00:05:10,538 --> 00:05:13,572
+Shelly: My partner is the cleverest, most
+
+80
+00:05:13,612 --> 00:05:15,520
+Shelly: honest apple in the whole valley!
+
+81
+00:05:16,710 --> 00:05:18,929
+Everyone cheered. But listen...
+
+82
+00:05:20,949 --> 00:05:23,963
+Ruby: We came first... but I feel hollow.
+
+83
+00:05:24,003 --> 00:05:25,582
+Ruby: Like there's nothing inside.
+
+84
+00:05:25,972 --> 00:05:29,397
 Shiny on the outside...
 empty on the inside.
 
-78
-00:04:39,000 --> 00:04:42,603
-Ruby won. So why does she
-feel so empty? Think...
-
-79
-00:04:54,226 --> 00:04:57,335
-Her outside says winner.
-Her inside knows she peeked.
-
-80
-00:05:01,683 --> 00:05:05,182
-Grandpa Bo: Hmm-hmm.
-Why the long stem, little apple?
-
-81
-00:05:05,572 --> 00:05:08,798
-Ruby: Grandpa Bo...
-I won, but I feel hollow.
-
-82
-00:05:08,838 --> 00:05:10,148
-Ruby: Is something wrong with me?
-
-83
-00:05:10,538 --> 00:05:14,584
-Grandpa Bo: Look. Two apples.
-Which would you choose?
-
-84
-00:05:15,054 --> 00:05:16,967
-Ruby: The shiny one! It sparkles!
-
 85
-00:05:17,357 --> 00:05:21,415
-Grandpa Bo: One is polished with
-wax. One grew slowly in the sun.
+00:05:31,292 --> 00:05:34,138
+So why does Ruby feel so empty? Think...
 
 86
-00:05:21,805 --> 00:05:24,516
-Which is better on the
-inside? Point to it!
+00:05:45,761 --> 00:05:47,580
+On the outside, she's a winner.
 
 87
-00:05:26,446 --> 00:05:29,445
-Crack! Grandpa Bo split the shiny apple.
+00:05:47,620 --> 00:05:49,283
+But her inside knows she peeked.
 
 88
-00:05:29,485 --> 00:05:32,061
-Mushy, mealy... and hollow in the middle.
+00:05:53,642 --> 00:05:56,092
+Grandpa Bo: Why the
+long stem, little apple?
 
 89
-00:05:32,411 --> 00:05:35,724
-The plain one? Crisp and sweet,
-all the way to the core.
+00:05:56,482 --> 00:06:00,287
+Ruby: Grandpa Bo, we came first.
+So why do I feel so hollow?
 
 90
-00:05:36,114 --> 00:05:38,782
-Ruby: I'm the shiny apple.
-I peeked at your scroll.
+00:06:00,677 --> 00:06:05,235
+Grandpa Bo: Look. Two apples.
+Which one would you choose?
 
 91
-00:05:39,172 --> 00:05:42,686
-Grandpa Bo: Thank you for
-telling me. Peeking is something
+00:06:05,705 --> 00:06:07,618
+Ruby: The shiny one! It sparkles!
 
 92
-00:05:42,726 --> 00:05:46,892
-Grandpa Bo: you DID, not who
-you ARE. You can choose again.
+00:06:08,008 --> 00:06:11,509
+Grandpa Bo: That one was polished
+with wax, just to LOOK good.
 
 93
-00:05:47,282 --> 00:05:50,026
-Remember the question in
-your pocket? Listen...
+00:06:11,549 --> 00:06:14,046
+Grandpa Bo: This one
+grew slowly, in the sun.
 
 94
-00:05:50,416 --> 00:05:53,857
-Grandpa Bo: Honesty is telling
-the truth with your words.
+00:06:14,436 --> 00:06:17,352
+Which one is better on
+the inside? Point to it!
 
 95
-00:05:53,897 --> 00:05:58,224
-Grandpa Bo: Integrity is living it
-with your whole self: the same inside
+00:06:20,002 --> 00:06:22,788
+Listen... hollow! The shiny apple
 
 96
-00:05:58,264 --> 00:06:02,109
-Grandpa Bo: and out, when everyone's
-watching, and when no one is.
+00:06:22,828 --> 00:06:24,645
+is mushy and empty in the middle.
 
 97
-00:06:02,499 --> 00:06:04,143
-Ruby: Like keeping my promise to Shelly?
+00:06:25,295 --> 00:06:27,167
+And the plain one? Crisp and
 
 98
-00:06:04,533 --> 00:06:09,170
-Grandpa Bo: Hmm-hmm, exactly!
-Anyone can polish an outside.
+00:06:27,207 --> 00:06:28,788
+sweet, all the way to the core.
 
 99
-00:06:09,210 --> 00:06:12,925
-Grandpa Bo: Only you can
-grow an inside. Same inside,
+00:06:29,778 --> 00:06:31,866
+Ruby: I'm the shiny apple. The scroll
 
 100
-00:06:12,965 --> 00:06:16,678
-Grandpa Bo: same outside...
-true all the way to the core!
+00:06:31,906 --> 00:06:33,995
+Ruby: rolled to me... and I peeked.
 
 101
-00:06:17,068 --> 00:06:18,827
-Ruby: I want to be an apple of integrity!
+00:06:34,985 --> 00:06:40,001
+Grandpa Bo: Thank you for telling
+me. You're not a wax apple, Ruby.
 
 102
-00:06:19,217 --> 00:06:22,913
-Grandpa Bo: Then go, little one.
-Roots first, then fruits.
+00:06:40,041 --> 00:06:44,585
+Grandpa Bo: Peeking is something
+you DID. It's not who you ARE.
 
 103
-00:06:27,083 --> 00:06:31,575
-Ruby took a Brave Breath,
-just like Gigi. In... and out.
+00:06:44,855 --> 00:06:46,724
+Grandpa Bo: You can choose again.
 
 104
-00:06:33,465 --> 00:06:36,444
-Ruby: Everyone... I need
-to tell you something.
+00:06:46,994 --> 00:06:51,009
+Grandpa Bo: Integrity means being
+the same inside and outside.
 
 105
-00:06:36,714 --> 00:06:39,459
-Ruby: I didn't solve riddle
-three. The scroll rolled
+00:06:51,279 --> 00:06:55,199
+Grandpa Bo: When everyone is
+watching... and when no one is.
 
 106
-00:06:39,499 --> 00:06:42,508
-Ruby: to me... and I peeked.
-I'm sorry, Shelly.
+00:06:55,469 --> 00:07:00,683
+Grandpa Bo: Anyone can polish an
+outside. Only you can grow an inside.
 
 107
-00:06:42,898 --> 00:06:44,517
-What do you think Shelly will say?
+00:07:01,073 --> 00:07:03,093
+Ruby: But if I tell everyone, we'll lose.
 
 108
-00:06:45,845 --> 00:06:51,109
-Shelly: You peeked? Oh...
-b-a-a-ah-bother. That hurts a little.
+00:07:03,133 --> 00:07:04,486
+Ruby: And Shelly will be so sad.
 
 109
-00:06:51,379 --> 00:06:53,063
-Shelly: But I noticed something.
+00:07:04,876 --> 00:07:09,749
+Grandpa Bo: Maybe. But you'll feel
+whole again, all filled up inside.
 
 110
-00:06:53,103 --> 00:06:55,862
-Shelly: You kept your
-promise to me this morning...
+00:07:10,139 --> 00:07:11,282
+Ruby: Then I'll make it right.
 
 111
-00:06:55,902 --> 00:06:59,584
-Shelly: and you came back to
-make this right. Still partners?
+00:07:11,652 --> 00:07:15,986
+Grandpa Bo: Then go, little apple.
+Roots first, then fruits.
 
 112
-00:06:59,974 --> 00:07:00,974
-Ruby: Still partners!
+00:07:20,500 --> 00:07:22,648
+Ruby took a Brave Breath, just like
 
 113
-00:07:01,307 --> 00:07:04,168
-Cody: You gave back a WIN?
-Nobody even saw you!
+00:07:22,688 --> 00:07:24,521
+Gigi did. Breathe in with her...
 
 114
-00:07:04,558 --> 00:07:05,558
-Ruby: I saw me.
+00:07:26,791 --> 00:07:27,791
+...and out.
 
 115
-00:07:06,477 --> 00:07:12,403
-Grandpa Bo: Hmm-hmm. Round one goes
-to nobody. Round two begins now!
+00:07:28,667 --> 00:07:31,153
+Ruby: Everyone? I need
+to tell you something.
 
 116
-00:07:12,973 --> 00:07:16,165
-Ruby and Shelly finished slowly,
-carefully, and honestly.
+00:07:31,423 --> 00:07:33,160
+Ruby: I didn't solve riddle three.
 
 117
-00:07:16,555 --> 00:07:20,151
+00:07:33,200 --> 00:07:36,198
+Ruby: The scroll rolled to
+my feet... and I peeked.
+
+118
+00:07:36,468 --> 00:07:39,328
+Ruby: I'm sorry, Shelly.
+I'm sorry, everyone.
+
+119
+00:07:39,368 --> 00:07:41,225
+Ruby: I broke my promise to play fair.
+
+120
+00:07:43,495 --> 00:07:46,715
+Ruby: Our win doesn't count.
+Can we race again, fair and square?
+
+121
+00:07:47,405 --> 00:07:49,024
+What do you think Shelly will say?
+
+122
+00:07:50,851 --> 00:07:54,866
+Shelly: You peeked? Oh...
+That hurts a little.
+
+123
+00:07:55,936 --> 00:07:58,987
+Shelly: But I noticed something.
+You kept your promise
+
+124
+00:07:59,027 --> 00:08:01,859
+Shelly: to me. And you came
+back to tell the truth.
+
+125
+00:08:02,129 --> 00:08:03,375
+Shelly: Still partners?
+
+126
+00:08:04,065 --> 00:08:06,233
+Ruby: Still partners. Cross my core!
+
+127
+00:08:06,623 --> 00:08:09,855
+Cody: You gave back a WIN?
+But nobody even saw you!
+
+128
+00:08:10,645 --> 00:08:11,645
+Ruby: I saw me.
+
+129
+00:08:13,051 --> 00:08:16,008
+Grandpa Bo: That,
+my friends, is integrity.
+
+130
+00:08:16,048 --> 00:08:18,842
+Grandpa Bo: Let's race again,
+with three NEW riddles!
+
+131
+00:08:19,412 --> 00:08:21,603
+This time, Ruby waited for Shelly.
+
+132
+00:08:21,643 --> 00:08:23,928
+Slow, careful... and honest.
+
+133
+00:08:24,318 --> 00:08:28,195
 Grandpa Bo: And the winners
 are... Cody and Gigi!
 
-118
-00:07:20,621 --> 00:07:21,621
+134
+00:08:28,665 --> 00:08:29,762
 Cody: Root-tastic!
 
-119
-00:07:22,006 --> 00:07:24,491
-Ruby: We didn't win. But I feel crisp...
+135
+00:08:30,932 --> 00:08:32,570
+Ruby: Hooray for Cody and Gigi!
 
-120
-00:07:24,531 --> 00:07:26,849
-Ruby: and whole. Sweet
-all the way to the core!
+136
+00:08:34,170 --> 00:08:36,958
+Ruby: We didn't win. But I
+don't feel hollow anymore.
 
-121
-00:07:28,925 --> 00:07:30,171
+137
+00:08:36,998 --> 00:08:39,684
+Ruby: I feel crisp...
+and whole, all filled up!
+
+138
+00:08:41,154 --> 00:08:43,864
+Benny: Did I miss it?
+Is the next round a snack round?
+
+139
+00:08:45,550 --> 00:08:48,754
+Ruby is crisp and true again.
 Let's chant it together!
 
-122
-00:07:30,571 --> 00:07:31,571
+140
+00:08:49,154 --> 00:08:50,154
 Say it with me!
 
-123
-00:07:31,681 --> 00:07:35,004
+141
+00:08:50,264 --> 00:08:53,587
 Same inside, same outside —
 true all the way to the core!
 
-124
-00:07:35,404 --> 00:07:36,404
+142
+00:08:53,987 --> 00:08:54,987
 Now YOU say it!
 
-125
-00:07:41,022 --> 00:07:42,603
+143
+00:08:59,606 --> 00:09:01,187
 One more time, all together!
 
-126
-00:07:42,903 --> 00:07:46,945
+144
+00:09:01,487 --> 00:09:05,498
 Everyone: Same inside, same outside
 — true all the way to the core!
 
-127
-00:07:47,245 --> 00:07:48,245
+145
+00:09:05,798 --> 00:09:06,798
 Wonderful!
 
-128
-00:07:49,717 --> 00:07:52,690
-Grandpa Bo: Hmm-hmm. Ruby kept her word.
+146
+00:09:08,258 --> 00:09:11,004
+Grandpa Bo: Remember
+my riddle? What can you
 
-129
-00:07:52,730 --> 00:07:55,130
+147
+00:09:11,044 --> 00:09:13,953
+Grandpa Bo: break...
+without ever touching it?
+
+148
+00:09:15,543 --> 00:09:16,543
+Everyone: A promise!
+
+149
+00:09:16,891 --> 00:09:21,957
+Grandpa Bo: Yes! Core-rect!
+Ruby kept her promise to Shelly.
+
+150
+00:09:21,997 --> 00:09:24,723
 Grandpa Bo: And when she
-slipped, she made it right.
+broke one, she made it right.
 
-130
-00:07:55,400 --> 00:07:56,926
-Grandpa Bo: Look up, everyone.
+151
+00:09:24,993 --> 00:09:27,133
+Grandpa Bo: Now, everyone, look up!
 
-131
-00:08:00,796 --> 00:08:02,778
+152
+00:09:31,003 --> 00:09:32,985
 The second Virtue Fruit is glowing!
 
-132
-00:08:02,818 --> 00:08:05,663
-Sapphire blue, deep and clear,
-like a promise kept.
+153
+00:09:33,025 --> 00:09:35,141
+Sapphire blue, like a promise kept.
 
-133
-00:08:06,053 --> 00:08:07,053
-Everyone: Wooooow!
-
-134
-00:08:07,203 --> 00:08:10,812
+154
+00:09:36,131 --> 00:09:39,793
 Ruby: Same inside, same outside...
 true all the way to the core!
 
-135
-00:08:11,202 --> 00:08:15,107
-Grandpa Bo: The Fruit of
-Integrity. Two fruits glow...
+155
+00:09:40,183 --> 00:09:43,139
+Grandpa Bo: Two fruits glow. Eight to go!
 
-136
-00:08:15,147 --> 00:08:18,620
-Grandpa Bo: eight to go.
-Which virtue will light up next?
-
-137
-00:08:20,100 --> 00:08:22,281
+156
+00:09:44,642 --> 00:09:46,803
 Quiz time! Let's see what you remember!
 
-138
-00:08:41,199 --> 00:08:43,299
-Integrity means keeping your word,
+157
+00:10:04,319 --> 00:10:06,957
+Ruby kept her word, even when Cody's fast
 
-139
-00:08:43,339 --> 00:08:45,334
-even when something shinier comes along.
+158
+00:10:06,997 --> 00:10:09,262
+team looked shinier. That's integrity.
 
-140
-00:09:01,078 --> 00:09:04,537
-Shiny outsides can fool us.
+159
+00:10:25,000 --> 00:10:28,476
+A shiny outside can fool us.
 What's inside matters most.
 
-141
-00:09:23,542 --> 00:09:25,357
-A person of integrity is the
+160
+00:10:45,436 --> 00:10:47,729
+Integrity means doing right when nobody's
 
-142
-00:09:25,397 --> 00:09:27,780
-same inside and out. "I saw me!"
+161
+00:10:47,769 --> 00:10:50,239
+watching, because you
+are always watching you.
 
-143
-00:09:28,380 --> 00:09:31,538
+162
+00:10:50,839 --> 00:10:53,997
 Amazing remembering! You're
 a Virtue Valley superstar!
 
-144
-00:09:34,150 --> 00:09:37,157
-Your Integrity Mission!
-When nobody is watching,
+163
+00:10:56,608 --> 00:10:58,964
+Here's your Integrity Mission! This week,
 
-145
-00:09:37,197 --> 00:09:39,738
-do the right thing anyway,
-and keep your promises.
+164
+00:10:59,004 --> 00:11:01,080
+when you want to peek or sneak and nobody
 
-146
-00:09:40,238 --> 00:09:42,539
-Whisper, "I saw me," and feel crisp
+165
+00:11:01,120 --> 00:11:03,233
+is watching, do the right thing anyway.
 
-147
-00:09:42,579 --> 00:09:44,675
-and whole. Be a person of integrity!
+166
+00:11:03,733 --> 00:11:06,508
+Then knock on your chest,
+like Ruby, and whisper,
 
-148
-00:09:47,692 --> 00:09:50,250
-Welcome to the Grown-Ups'
-Corner. A classic
+167
+00:11:06,548 --> 00:11:08,942
+"I saw me." Feel how
+crisp and full you are!
 
-149
-00:09:50,290 --> 00:09:53,007
-study by Hartshorne and
-May found children's
+168
+00:11:11,942 --> 00:11:13,887
+Welcome to the Grown-Ups' Corner.
 
-150
-00:09:53,047 --> 00:09:56,863
-honesty shifted from situation
-to situation. Integrity
+169
+00:11:13,927 --> 00:11:16,898
+In classic "don't peek"
+studies, most children
 
-151
-00:09:56,903 --> 00:09:59,111
-grows through practice and our example.
+170
+00:11:16,938 --> 00:11:19,505
+peek once the grown-up
+leaves. That's normal.
 
-152
-00:09:59,611 --> 00:10:02,912
-Tonight, ask: what would you
-do if nobody was watching?
+171
+00:11:20,005 --> 00:11:22,602
+What matters is what comes next. Tonight,
 
-153
-00:10:02,952 --> 00:10:05,737
-Then share a time you chose
-right when no one would know.
+172
+00:11:22,642 --> 00:11:25,450
+ask: what would you do
+if nobody was watching?
 
-154
-00:10:07,963 --> 00:10:09,925
+173
+00:11:25,490 --> 00:11:28,296
+Then share a time you felt
+tempted, and what you did.
+
+174
+00:11:30,505 --> 00:11:32,467
 Next time on Virtue Valley...
 
-155
-00:10:09,965 --> 00:10:12,667
+175
+00:11:32,507 --> 00:11:35,209
 Benny wakes up feeling
 a little... different.
 
-156
-00:10:13,637 --> 00:10:16,318
-Benny: Wait. Brown SPOTS? All over me?!
+176
+00:11:36,179 --> 00:11:39,149
+Benny: What?! Brown spots? All over me?!
 
-157
-00:10:16,588 --> 00:10:19,526
+177
+00:11:39,419 --> 00:11:42,637
 Benny: Am I... going bad? That's bananas!
 
-158
-00:10:20,616 --> 00:10:22,335
-Cody: Ha! Spotty Benny!
+178
+00:11:43,727 --> 00:11:46,163
+Cody: Look at Benny! He's got SPOTS!
 
-159
-00:10:22,725 --> 00:10:25,585
+179
+00:11:46,553 --> 00:11:49,413
 Will Benny's friends laugh... or help?
 
-160
-00:10:25,625 --> 00:10:28,389
+180
+00:11:49,453 --> 00:11:52,216
 Find out in... Benny's Brown Spots!
 
-161
-00:10:30,192 --> 00:10:33,581
-Shelly: Did you love today's
-story? Ask a grown-up to tap
-
-162
-00:10:33,621 --> 00:10:36,841
-Shelly: LIKE... and SUBSCRIBE,
-so we can grow together!
-
-163
-00:10:37,191 --> 00:10:38,352
-Ruby: See you soon, friends!
-
-164
-00:10:40,867 --> 00:10:43,776
+181
+00:11:59,742 --> 00:12:02,651
 That's all for today in
 Virtue Valley. Remember...
 
-165
-00:10:44,076 --> 00:10:47,399
+182
+00:12:02,951 --> 00:12:06,274
 Same inside, same outside —
 true all the way to the core!
 
-166
-00:10:47,799 --> 00:10:49,370
+183
+00:12:06,674 --> 00:12:08,245
 See you next time, little hearts!
 
-167
-00:10:49,619 --> 00:10:50,619
+184
+00:12:08,494 --> 00:12:09,494
 Everyone: Bye-bye!
 

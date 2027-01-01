@@ -5,3 +5,4 @@ output/*.mp4
 output/**/*.mp4
 output/**/*.wav
 output/**/*.m4a
+output/**/*.zip
