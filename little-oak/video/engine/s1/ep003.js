@@ -1467,7 +1467,7 @@ if (STYLE_V2) (function () {
       if (p > .9) g += txt(200, -60, 'GOD & NEIGHBORS', 28, C, { font: 'Patrick Hand', weight: 400 }) + txt(0, 92, 'SERVANT', 40, C, { font: 'Patrick Hand', weight: 400, ls: 3 });
     } else {
       g += G(-210, 0, 1, 0, ch('M-36 0a36 36 0 1 0 72 0a36 36 0 1 0 -72 0Z', seg(0), 5, C2) + ch('M0 -16C10 -10 10 10 0 16C-10 10 -10 -10 0 -16Z', seg(.4), 3.5, C2) + ch('M-30 -40L-34 -70L-16 -54L0 -78L16 -54L34 -70L30 -40Z', seg(.7), 4.5, C2));
-      g += arrowC(-150, -10, seg(1.6)) + bean(80, 20, seg(2.4), .55, true) + ch('M40 74H120', seg(2.9), 3);
+      g += arrowC(-150, -10, seg(1.6)) + bean(80, 20, seg(2.4), .55, true) + ch('M40 56H120', seg(2.9), 3);
       if (p > .9) g += txt(0, 92, 'MASTER', 40, C, { font: 'Patrick Hand', weight: 400, ls: 3 });
     }
     return G(x, y, s, 0, g);
