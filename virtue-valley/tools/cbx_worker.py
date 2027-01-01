@@ -23,6 +23,14 @@ MAX_TRIES = 4
 GOOD = 0.93
 
 
+NEG = {"not", "no", "never", "nothing", "nobody", "none", "nowhere", "neither", "nor", "cannot"}
+
+
+def negations(ws):
+    """How many negative words a line holds: a dropped "n't" or "not" flips what a character means."""
+    return sum(1 for w in ws if w in NEG or w.endswith("n't"))
+
+
 def norm(s):
     s = re.sub(r"\[[a-z ]+\]", " ", s.lower())
     s = s.replace("-", " ")
@@ -75,6 +83,9 @@ def main():
             # a runaway take (far too long for its words) is never accepted
             if exp and dur > 1.2 + 0.75 * len(exp):
                 score = min(score, 0.5)
+            # a take that loses a "not" / "n't" says the opposite, so it never beats one that keeps it
+            if exp and negations(norm(hyp)) < negations(exp):
+                score = min(score, 0.6)
             if best is None or score > best[0]:
                 best = (score, a, words, hyp, attempt)
             if score >= GOOD:
