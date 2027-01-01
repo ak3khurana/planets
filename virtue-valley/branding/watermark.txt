@@ -1,3 +1,3 @@
 1
-# Channel watermark design (1-5) stamped on every new episode by tools/build_episode.py.
+# Channel watermark design (1-5) stamped on every new episode by tools/build_episode.py. Design 1 approved for launch, January 1.
 # Previews: branding/watermarks/watermark_options.jpg. Write "none" to turn it off.
