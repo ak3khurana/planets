@@ -260,7 +260,7 @@ def describe_season(ep, plan):
     lines.append(f"🎯 Mission: {mission}")
     lines.append("🧠 Pause-and-think questions, a wiggle break, Miss Olive's chalkboard, a quiz "
                  "and a Grown-Ups' Corner.\n")
-    lines.append("Made to be calm and wholesome: warm colors, an unhurried pace and a clear ending, so it is easy to "
+    lines.append("Made to be calm and wholesome: bright, friendly colors, an unhurried pace and a clear ending, so it is easy to "
                  "watch one episode and then go and live it.\n")
     lines.append("CHAPTERS")
     for t, name in ch:
