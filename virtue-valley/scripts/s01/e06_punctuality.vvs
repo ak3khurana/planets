@@ -4,7 +4,7 @@ EPISODE: 6
 VIRTUE: Punctuality
 TITLE: The Balloon Leaves at Nine
 MANTRA: Plan ahead, leave early — being on time shows I care.
-LOGLINE: Dash the carrot is always "just one more minute" late, until the once-a-year Big Sky Balloon lifts off without him and little Pip is left waiting at his gate, and Ezra's backwards plan and Grandpa Bo's story of the day his granny waited on the bridge help the fastest carrot in the valley learn that being on time is a way of saying "you matter."
+LOGLINE: Cody the carrot is always "just one more minute" late, until the once-a-year Big Sky Balloon lifts off without him and little Pip is left waiting at his gate, and Brij's backwards plan and Grandpa Bo's story of the day his granny waited on the bridge help the fastest carrot in the valley learn that being on time is a way of saying "you matter."
 THUMB_TEXT: WAIT FOR ME!
 THUMB_CHAR: dash
 THUMB_EMOTION: worried
@@ -12,10 +12,10 @@ THUMB_PROP: balloon
 THUMB_SETTING: hilltop
 
 # Open loops: (1) how did the fastest carrot miss the balloon? (cold open -> Ch2 -> Ch3)
-#             (2) "Where was Dash?" Pip's question from the balloon (cold open -> Ch3 -> Ch4 -> repair)
+#             (2) "Where was Cody?" Pip's question from the balloon (cold open -> Ch3 -> Ch4 -> repair)
 #             (3) the Big Question: what does being on time have to do with caring? (recap -> Story Stone -> SEED)
-#             (4) Dash's new promise: sunrise at six (repair -> "Six O'Clock Sharp")
-# Visible feeling: falling leaves, one for every minute someone waited; Dash, the fastest carrot, walking slowly;
+#             (4) Cody's new promise: sunrise at six (repair -> "Six O'Clock Sharp")
+# Visible feeling: falling leaves, one for every minute someone waited; Cody, the fastest carrot, walking slowly;
 # the honey-cake basket nobody ate. The cushion of time catches a real surprise (Pip's hiding scarf).
 # Timeline: Day 1 class; Day 2 the balloon at nine, the landing, the story, the repair; Day 3 sunrise at six.
 
@@ -37,12 +37,12 @@ DASH (worried, look=camera): I only needed one more minute!
 @sfx wind
 @pause 1
 DASH (sad, look=camera, shot=close): But... I'm the fastest carrot in the valley.
-NARRATOR: This is Dash. He can outrun a rabbit, a river, even a rolling wagon.
+NARRATOR: This is Cody. He can outrun a rabbit, a river, even a rolling wagon.
 NARRATOR: So how did the fastest carrot in the valley miss the balloon?
 @unprop balloon
 @pause 0.8
 NARRATOR (slow): And up in that balloon, one very little chick is asking one very big question.
-NARRATOR (whisper): Where was Dash?
+NARRATOR (whisper): Where was Cody?
 @sfx whoosh
 
 === TITLE
@@ -60,7 +60,7 @@ PIP (thinking, look=camera): Gold, blue, pink, green... and orange!
 @fx sparkles
 @sfx chime
 PIP (joyful, hop, look=camera): Five of twenty!
-BARNABY (proud, point): Apricot is the newest. For Sunny's little-by-little garden.
+BARNABY (proud, point): Apricot is the newest. For Benny's little-by-little garden.
 PIP (proud, look=barnaby): And my sunflower is still the tallest!
 BARNABY (thinking, look=camera): Today's root has a long name. Punctuality.
 @emotion pip surprised
@@ -86,12 +86,12 @@ PIP (proud, look=camera): Under my wing it goes. It's getting crowded under ther
 @sfx birds
 OLIVE (happy, look=camera): Good morning, my little acorns! Who-who is here today?
 RUBY (proud, hips): Ruby! Here, and first in line. Core-rect!
-SUNNY (sleepy, zzz): Sunny. Mostly here.
-EZRA (happy, nod): Ezra. Here, at exactly nine o'clock.
+SUNNY (sleepy, zzz): Benny. Mostly here.
+EZRA (happy, nod): Brij. Here, at exactly nine o'clock.
 PIP (excited, bounce): Pip! Here! Me too!
-OLIVE (thinking, look=camera): And Dash?
+OLIVE (thinking, look=camera): And Cody?
 @pause 1.2
-NARRATOR: Dash's spot was empty. Again.
+NARRATOR: Cody's spot was empty. Again.
 @sfx whoosh
 @enter dash 0.04 from=left excited
 @move dash 0.08
@@ -111,10 +111,10 @@ SUNNY (thinking, look=olive): Do clouds taste like marshmallows? I'm asking for 
 PIP (worried, look=olive): Can little chicks go too?
 OLIVE (loving, nod, look=pip): Little ones ride with a big buddy, who holds their wing.
 @emotion pip excited
-PIP (excited, hop, look=dash): Dash! Will you be my big buddy? Please?
+PIP (excited, hop, look=dash): Cody! Will you be my big buddy? Please?
 DASH (proud, look=pip): Sure thing, Pip! I'll come to your gate at half past eight. We'll walk up the hill together.
 PIP (happy, look=camera): Because my legs are only this big.
-EZRA (thinking, look=dash): Dash, that hill takes fifteen minutes to climb. I measured it twice.
+EZRA (thinking, look=dash): Cody, that hill takes fifteen minutes to climb. I measured it twice.
 DASH (proud, look=ezra): Fifteen? I can do it in two!
 EZRA (thinking, look=dash): Uphill? With a chick on your back?
 DASH (happy, wave): Easy! I'll be early. I'm always early.
@@ -127,11 +127,11 @@ DASH (embarrassed, look=lily): That was different. That was a squirrel.
 @caption The next morning...
 @cast dash 0.4 happy facing=right
 @sfx birds
-NARRATOR: The next morning, Dash was up with the sun. Bright and early.
+NARRATOR: The next morning, Cody was up with the sun. Bright and early.
 DASH (proud, look=camera): See? Pip's gate at half past eight. Balloon at nine. Plenty of time.
 @enter maple 0.84 from=right happy
 @give basket maple
-MAPLE (surprised, look=dash): Oh, my stars and butter! Dash, up before the birds?
+MAPLE (surprised, look=dash): Oh, my stars and butter! Cody, up before the birds?
 MAPLE (happy, look=dash): Here's the honey-cake basket, for the balloon picnic.
 @give basket dash
 MAPLE (thinking, look=dash): When will you leave for Pip's gate, honey?
@@ -150,7 +150,7 @@ DASH (excited, look=camera): But first, one more lap. Just one.
 @caption Twenty past eight...
 @sfx tick
 @enter gracie 0.86 from=right excited
-GRACIE (excited, look=dash): Dash! I'm going up the hill now. I want a spot by the edge of the basket!
+GRACIE (excited, look=dash): Cody! I'm going up the hill now. I want a spot by the edge of the basket!
 DASH (excited, bounce, look=gracie): Race you to the pond and back first?
 GRACIE (thinking, look=dash): Now? Isn't it almost time to get Pip?
 DASH (happy, shrug): One more minute!
@@ -158,7 +158,7 @@ GRACIE (worried, look=dash): That's what worries me. See you up there!
 @exit gracie to=right
 @caption Twenty-five past eight...
 @sfx tick
-NARRATOR: Then a yellow butterfly fluttered right past Dash's nose.
+NARRATOR: Then a yellow butterfly fluttered right past Cody's nose.
 @emotion dash excited
 DASH (excited, look=camera): A butterfly! I bet I can beat it to the river.
 
@@ -178,24 +178,24 @@ NARRATOR: One more minute feels so small, doesn't it? Let's see what happens.
 @cast pip 0.56 happy facing=left
 @give scarf pip
 @sfx birds
-PIP (happy, look=camera): Half past eight. Dash will come now.
+PIP (happy, look=camera): Half past eight. Cody will come now.
 @pause 1.2
 PIP (thinking, look=camera): One, two, three... all the way to twenty.
 @pause 1
 @emotion pip worried
-PIP (worried, look=camera): Twenty. Twenty again. Dash is coming. He promised.
+PIP (worried, look=camera): Twenty. Twenty again. Cody is coming. He promised.
 @enter lily 0.2 from=left shy
 LILY (shy, look=pip): Pip? Aren't you going up the hill?
-PIP (happy, look=lily): Dash is my big buddy. I have to wait right here, so he can find me.
+PIP (happy, look=lily): Cody is my big buddy. I have to wait right here, so he can find me.
 LILY (worried, look=camera): I noticed something. It's almost quarter to nine.
 @exit lily to=right
 @sfx tick
 @caption Quarter to nine...
 @enter ezra 0.86 from=right worried
-EZRA (worried, look=pip): Pip! It's quarter to nine. Where's Dash?
+EZRA (worried, look=pip): Pip! It's quarter to nine. Where's Cody?
 PIP (worried, look=ezra): He's coming. He said half past eight.
 EZRA (determined, look=pip): We can't wait any longer, Pip. Climb on my back. I'll be your big buddy.
-PIP (sad, look=ezra): But Dash...
+PIP (sad, look=ezra): But Cody...
 EZRA (loving, look=pip): Hold on tight. Fifteen minutes, and I'm a slow runner.
 @exit ezra to=right
 @exit pip to=right
@@ -220,7 +220,7 @@ NARRATOR (slow): And you know what happened next. The balloon floated away, with
 @give basket dash
 @prop balloon 0.82
 @sfx wind
-NARRATOR: Dash waited on the hilltop for one whole hour. It felt like a hundred years.
+NARRATOR: Cody waited on the hilltop for one whole hour. It felt like a hundred years.
 @enter olive 0.76 from=right happy
 @enter gracie 0.62 from=right excited
 @enter pip 0.5 from=right tired
@@ -251,9 +251,9 @@ NARRATOR: Everyone wiggled. Everyone except one carrot.
 @cast ezra 0.9 tired facing=left
 @prop balloon 0.84
 @give basket dash
-SUNNY (surprised, look=dash): Our snacks! Dash, you had the honey cakes the whole time?
+SUNNY (surprised, look=dash): Our snacks! Cody, you had the honey cakes the whole time?
 SUNNY (sad, look=camera): We flew around the whole valley with no snacks. My tummy rumbled louder than the breeze.
-DASH (embarrassed, fast): It wasn't my fault! There was a squirrel. And a butterfly. And Gracie wanted to race.
+DASH (embarrassed, fast): It wasn't my fault! There was a squirrel. And a butterfly. And Gigi wanted to race.
 GRACIE (surprised, look=dash): I didn't want to race. You did.
 DASH (embarrassed, look=gracie): Well... the butterfly was really fast.
 @pause 0.8
@@ -268,11 +268,11 @@ DASH (embarrassed, look=pip): But I was only a little bit late.
 PIP (thinking, look=dash): Is a little late the same as not coming?
 @emotion dash guilty
 @pause 1.2
-OLIVE (loving, look=dash): Let's think it through together, Dash. Who was waiting for you this morning?
-DASH (guilty, whisper): Pip. And Ezra. And you. And the whole balloon.
+OLIVE (loving, look=dash): Let's think it through together, Cody. Who was waiting for you this morning?
+DASH (guilty, whisper): Pip. And Brij. And you. And the whole balloon.
 @drop basket
 @pause 0.6
-NARRATOR (slow): Dash didn't race. He didn't zoom. The fastest carrot in the valley walked away... slowly.
+NARRATOR (slow): Cody didn't race. He didn't zoom. The fastest carrot in the valley walked away... slowly.
 @exit dash to=left
 @pause 0.8
 SUNNY (thinking, look=pip): He didn't even eat a honey cake.
@@ -280,11 +280,11 @@ PIP (sad, look=sunny): Me neither.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=6
-Q: When Dash was late, who lost time?
-A: Only Dash
-B: Pip, Ezra, Miss Olive, and everyone who waited
+Q: When Cody was late, who lost time?
+A: Only Cody
+B: Pip, Brij, Miss Olive, and everyone who waited
 C: Nobody at all
-NARRATOR: Dash was late. So whose minutes did he spend? Think...
+NARRATOR: Cody was late. So whose minutes did he spend? Think...
 @countdown
 NARRATOR: When we're late, we spend other people's minutes too. Not just our own.
 
@@ -303,7 +303,7 @@ SUNNY (happy, point, look=barnaby): On your head, Grandpa. They wanted a balloon
 BARNABY (happy, look=sunny): So they are!
 @enter dash 0.16 from=left sad
 @move dash 0.24
-BARNABY (surprised, look=dash): Dash? I didn't hear you zoom in. Not even one whoosh.
+BARNABY (surprised, look=dash): Cody? I didn't hear you zoom in. Not even one whoosh.
 BARNABY (loving, look=dash): What's the matter, little root?
 DASH (sad, sigh, look=barnaby): I missed the balloon. And Pip waited for me. And everybody flew with no snacks.
 DASH (embarrassed, fast): But there was a squirrel. And a butterfly. And one more lap...
@@ -352,7 +352,7 @@ DASH (thinking, look=camera, shot=close): So being on time is a way of saying, "
 BARNABY (proud, look=dash): You found that out yourself.
 @emotion dash sad
 DASH (sad, look=barnaby): But the balloon is gone. It's too late.
-BARNABY (loving, look=dash): The balloon is gone, Dash. But is Pip?
+BARNABY (loving, look=dash): The balloon is gone, Cody. But is Pip?
 @pause 1.5
 @emotion dash determined
 DASH (determined): No. I'm going to Pip's gate. And this time, I'm walking. Carefully. Quickly. Walking!
@@ -375,7 +375,7 @@ PIP (thinking, look=dash): More than a squirrel?
 DASH (loving, look=pip): More than every squirrel in the whole valley.
 PIP (happy, look=camera): That's a lot of squirrels.
 @pause 0.6
-PIP (loving, look=dash): I forgive you, Dash.
+PIP (loving, look=dash): I forgive you, Cody.
 @action pip hug
 @fx hearts pip
 @pause 0.8
@@ -401,7 +401,7 @@ PIP (thinking, look=dash): I don't think the sun knows about it.
 @enter dash 0.16 from=left happy
 @enter pip 0.3 from=left excited
 @give scarf pip
-PIP (excited, look=dash): Dash, you were at my gate before me! You were waiting!
+PIP (excited, look=dash): Cody, you were at my gate before me! You were waiting!
 DASH (happy, look=pip): I wanted to be the one who waits, for once. It's long, isn't it?
 PIP (thinking, look=dash): Did you count dragonflies, like Grandpa?
 DASH (happy, look=pip): Fireflies. Forty-two. Then you couldn't find your scarf.
@@ -421,7 +421,7 @@ DASH (loving, look=pip): And we didn't miss one second.
 @enter ruby 0.7 from=right happy
 @enter sunny 0.8 from=right sleepy
 @give basket sunny
-GRACIE (surprised, look=dash): Leaping lettuce! Dash got here first?
+GRACIE (surprised, look=dash): Leaping lettuce! Cody got here first?
 RUBY (proud, look=dash): Six o'clock exactly. Core-rect!
 EZRA (proud, look=dash): We planned backwards too. Sunrise picnic!
 SUNNY (sleepy, look=camera): I got up before my snacks did. Hill snacks! Finally!
@@ -437,7 +437,7 @@ PIP (excited, bounce): Me too! Me too!
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
-NARRATOR: Dash plans ahead now. Let's say it together, nice and clear!
+NARRATOR: Cody plans ahead now. Let's say it together, nice and clear!
 
 # ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: three seeds of being on time
 === DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
@@ -480,7 +480,7 @@ BARNABY (happy, look=camera): Six fruits glow. Fourteen more to grow. Roots firs
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: What did Dash keep saying, all morning long?
+Q: What did Cody keep saying, all morning long?
 A: "Just one more minute!"
 B: "Let's leave early!"
 C: "Measure twice!"
@@ -489,7 +489,7 @@ WHY: One more minute, then one more, then one more... and the balloon floated aw
 Q: In Grandpa Bo's story, who waited for him on the hot bridge?
 A: A sleepy turtle
 B: His Granny Hazel
-C: Mama Maple
+C: Mama Clover
 ANSWER: B
 WHY: She waited because he mattered to her. The next market day, he came early.
 Q: What is a cushion of time?

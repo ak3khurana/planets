@@ -58,7 +58,7 @@ PIP (thinking, look=camera): Gold, blue, pink, green, orange, teal, purple... an
 @fx sparkles
 @sfx chime
 PIP (joyful, hop, look=camera): Eight of twenty!
-BARNABY (proud, point): Warm red is the newest. For the night Lily carried the storm lantern.
+BARNABY (proud, point): Warm red is the newest. For the night Shelly carried the storm lantern.
 PIP (proud, look=barnaby): And I stayed put!
 BARNABY (thinking, look=camera): Today's root is honoring your parents.
 PIP (thinking, look=barnaby): What does honoring mean?
@@ -91,7 +91,7 @@ RUBY (happy, shrug): I know, I know.
 NARRATOR (whisper): Ruby didn't know. Not yet.
 @enter pip 0.1 from=left excited
 @move pip 0.16
-PIP (proud, look=ruby): I came early! Dash taught me. With a cushion!
+PIP (proud, look=ruby): I came early! Cody taught me. With a cushion!
 RUBY (happy, look=pip): You're the first guest, Pip. Core-rect!
 @action pip point
 PIP (thinking, look=applewood): Mother Applewood, why is your big branch so crooked?
@@ -129,16 +129,16 @@ DASH (happy, cover, look=gracie): Little blossom?
 GRACIE (happy, look=dash): Little apple, round and bright. Creak, creak, creak, all day and night!
 @action dash cover
 @action sunny cover
-NARRATOR: Gracie copied the song in a creaky old voice. And the friends began to giggle.
+NARRATOR: Gigi copied the song in a creaky old voice. And the friends began to giggle.
 APPLEWOOD (happy, look=sunny): Before we pick, we always say, "Thank you, tree." It's the old way.
 RUBY (embarrassed, look=applewood): Mama, nobody does that anymore.
 EZRA (happy, look=applewood): Measure twice, cut once! Mother Applewood, how old is your orchard?
-APPLEWOOD (happy, look=ezra): Older than your grandpa's grandpa, Ezra. These old roots go very deep.
+APPLEWOOD (happy, look=ezra): Older than your grandpa's grandpa, Brij. These old roots go very deep.
 @give basket sunny
 SUNNY (joyful, look=applewood): Are these old-time apple rings? Mother Applewood, these are the best snack in the valley!
 LILY (shy, look=ruby): I noticed something. Your mama's song is pretty, Ruby.
 @pause 0.6
-NARRATOR: But Gracie and Dash were still giggling. And Ruby's cheeks turned redder than an apple.
+NARRATOR: But Gigi and Cody were still giggling. And Ruby's cheeks turned redder than an apple.
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
@@ -304,7 +304,7 @@ NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (happy, look=ruby): When I was a young calf, my papa was the biggest buffalo in the valley. And the loudest singer.
 BARNABY (happy): He wore a floppy old straw hat, with a hole in the top. And at every Valley Fair, he sang the Old Buffalo Song.
 BARNABY (happy, look=pip): Loud enough to shake the apples off the trees.
-PIP (surprised, look=barnaby): Louder than Lily's shout?
+PIP (surprised, look=barnaby): Louder than Shelly's shout?
 BARNABY (happy, nod, look=pip): Much louder. And the other calves giggled. "Here comes Bo's papa, in his holey old hat!"
 RUBY (guilty, whisper, look=barnaby): That's like my friends.
 @music sad
@@ -398,7 +398,7 @@ APPLEWOOD (loving, look=pip): Once, in a hailstorm, I bent my branch over a tiny
 PIP (surprised, look=ruby): Over you?
 RUBY (proud, look=camera): Over me. That's my mama. She's old, and she's wise, and she bent her branch for me.
 EZRA (proud, look=applewood): I measured your crooked branch. Twice. It's the strongest branch in the whole orchard.
-APPLEWOOD (loving, look=ezra): Strong things often bend, Ezra. That's how they hold on.
+APPLEWOOD (loving, look=ezra): Strong things often bend, Brij. That's how they hold on.
 LILY (happy, look=ruby): I noticed something. The birds came back for the party too.
 @sfx birds
 SUNNY (happy, look=applewood): Can I have some more old-time apple rings? The old ways taste the best.

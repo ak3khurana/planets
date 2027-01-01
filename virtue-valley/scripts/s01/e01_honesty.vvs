@@ -4,19 +4,19 @@ EPISODE: 1
 VIRTUE: Honesty
 TITLE: The Cracked Honey Pot
 MANTRA: Tell the truth, set your heart free!
-LOGLINE: Gracie the goat wants to prove she is big enough to help Mama Maple get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Sunny takes the blame and a heavy gray stone follows her everywhere, until Grandpa Bo's story of a little calf hiding in a hayloft helps her climb down and tell the truth.
+LOGLINE: Gigi the goat wants to prove she is big enough to help Mama Clover get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Benny takes the blame and a heavy gray stone follows her everywhere, until Grandpa Bo's story of a little calf hiding in a hayloft helps her climb down and tell the truth.
 THUMB_TEXT: WHO CRACKED IT?
 THUMB_CHAR: gracie
 THUMB_EMOTION: scared
 THUMB_PROP: honeypot_cracked
 THUMB_SETTING: bakery
 
-# Open loops: (1) will Gracie tell, or hide it? (cold open -> Ch2 -> Ch7)
+# Open loops: (1) will Gigi tell, or hide it? (cold open -> Ch2 -> Ch7)
 #             (2) the Big Question: is honesty just not telling lies? (recap -> SEED)
 #             (3) the gray stone: what is it, and will it ever go? (Ch2 -> Ch7)
-# Visible feeling: the guilt stone that grows each time the truth stays hidden; Gracie, who climbs
-# everything, stops bouncing; Sunny, who always eats his snack, won't eat.
-# Pip's arc: copies Gracie's fib ("A breeze did it!"), then copies her honesty.
+# Visible feeling: the guilt stone that grows each time the truth stays hidden; Gigi, who climbs
+# everything, stops bouncing; Benny, who always eats his snack, won't eat.
+# Pip's arc: copies Gigi's fib ("A breeze did it!"), then copies her honesty.
 # Bakery stage: shelf unit x 0.21-0.47 (honey pot slot 0.33), table x 0.41-0.68, flour sacks far left.
 
 # ---------------------------------------------------------------- COLD OPEN: the accident (open loop)
@@ -25,10 +25,10 @@ THUMB_SETTING: bakery
 @prop stool 0.12
 @enter gracie 0.56 from=right sneaky
 @pause 1
-GRACIE (sneaky, whisper, peek): Mama Maple? Hello?
+GRACIE (sneaky, whisper, peek): Mama Clover? Hello?
 @pause 0.4
 @emotion gracie excited
-GRACIE (excited, whisper, point): There it is. Mama Maple's special blue honey pot!
+GRACIE (excited, whisper, point): There it is. Mama Clover's special blue honey pot!
 @emotion gracie sad
 GRACIE (sad, look=camera): Everyone says I'm too little for big jobs.
 @emotion gracie determined
@@ -59,14 +59,14 @@ GRACIE (scared): Whoa, I'm slipping!
 @pause 0.6
 @move gracie 0.41
 @emotion gracie scared
-GRACIE (scared, gasp, shot=close): Oh no... Mama Maple's special pot!
+GRACIE (scared, gasp, shot=close): Oh no... Mama Clover's special pot!
 GRACIE (scared, tremble, look=camera): It's cracked, right down the side. And it was her grandmother's!
 @pause 0.6
 GRACIE (worried, whisper, look=camera): Nobody saw. Maybe nobody has to know...
 @sfx ding
 @emote gracie exclaim
 GRACIE (scared, hide): That's the garden gate! Someone's coming!
-NARRATOR (slow): Will Gracie tell the truth? Or will she hide it?
+NARRATOR (slow): Will Gigi tell the truth? Or will she hide it?
 @sfx whoosh
 
 === TITLE
@@ -111,22 +111,22 @@ EZRA (thinking, lean): And I'm measuring the cake table. Measure twice, cut once
 @sfx whoosh
 @enter dash 0.88 from=right excited
 DASH (excited, bounce): Delivery runner, ready to go! Root-tastic!
-MAPLE (happy, look=dash): Dash, please fetch more flags from the orchard.
+MAPLE (happy, look=dash): Cody, please fetch more flags from the orchard.
 @run dash 0.05
 @exit dash to=left
 @pause 0.6
-MAPLE (surprised, look=camera): Dash! The orchard is the other way!
+MAPLE (surprised, look=camera): Cody! The orchard is the other way!
 @sfx whoosh
 @enter dash 0.1 from=left excited
 DASH (embarrassed, fast): I knew that!
 @run dash 0.95
 @exit dash to=right
 @sfx boing
-MAPLE (proud, look=sunny): Sunny helped me deliver milk all week. So he gets a special job.
+MAPLE (proud, look=sunny): Benny helped me deliver milk all week. So he gets a special job.
 @give basket sunny
 SUNNY (proud, bounce): I'm the Official Honey Cake Carrier! That's bananas!
 GRACIE (excited, hop, look=maple): Can I have a big job too? I'm the best climber in the valley!
-MAPLE (loving, look=gracie): Maybe next year, Gracie, when you're a bit bigger.
+MAPLE (loving, look=gracie): Maybe next year, Gigi, when you're a bit bigger.
 @emotion gracie sad
 @action gracie sigh
 PIP (excited, bounce, look=maple): Me too! Me too! I want a big job!
@@ -153,7 +153,7 @@ GRACIE (determined, whisper, look=camera): If I bring the honey pot down, she'll
 @prop honeypot_cracked 0.33
 @prop stool 0.3
 NARRATOR: And that's how the special pot ended up on the floor. Cracked.
-GRACIE (scared, look=camera): If Mama Maple sees this, she'll never let me help!
+GRACIE (scared, look=camera): If Mama Clover sees this, she'll never let me help!
 @move gracie 0.37
 @give honeypot_cracked gracie
 @emotion gracie sneaky
@@ -176,7 +176,7 @@ GRACIE (sneaky, whisper, look=camera): There. From the front, it looks perfect.
 @drop stool
 @fx stone gracie
 @sfx gulp
-NARRATOR: Look behind Gracie! What's that little gray stone? Keep your eye on it.
+NARRATOR: Look behind Gigi! What's that little gray stone? Keep your eye on it.
 @emote gracie question
 @pause 0.6
 @emotion gracie worried
@@ -185,10 +185,10 @@ NARRATOR: Look behind Gracie! What's that little gray stone? Keep your eye on it
 @enter maple 0.62 from=right happy
 @enter sunny 0.76 from=right sleepy
 @enter pip 0.86 from=right happy
-MAPLE (happy, wave): Gracie! You got here fast.
-GRACIE (embarrassed, hips): Hi, Mama Maple! I was just... standing here.
+MAPLE (happy, wave): Gigi! You got here fast.
+GRACIE (embarrassed, hips): Hi, Mama Clover! I was just... standing here.
 PIP (happy, hips, look=gracie): Me too! I'm standing here too!
-MAPLE (happy, look=sunny): Sunny, rest here and guard the bakery. Pip and I will pick berries for the cakes.
+MAPLE (happy, look=sunny): Benny, rest here and guard the bakery. Pip and I will pick berries for the cakes.
 PIP (excited, hop): Berries! Me too! Me too!
 @exit maple to=right
 @exit pip to=right
@@ -198,7 +198,7 @@ SUNNY (sleepy, look=camera): Oh! Do you smell honey?
 @pause 0.6
 SUNNY (happy, look=camera): The shelf is dripping honey. What a sweet shelf!
 @emotion gracie worried
-GRACIE (worried, whisper): Sunny, wait...
+GRACIE (worried, whisper): Benny, wait...
 @action sunny reach
 @pause 0.6
 SUNNY (sleepy): Just one tiny lick. And then one tiny nap.
@@ -207,19 +207,19 @@ SUNNY (sleepy): Just one tiny lick. And then one tiny nap.
 @emote sunny zzz
 @sfx snore
 @music mystery
-GRACIE (worried, think, look=camera): Should I tell? But then Mama Maple will think I'm too little forever.
+GRACIE (worried, think, look=camera): Should I tell? But then Mama Clover will think I'm too little forever.
 
 # ---------------------------------------------------------------- CHOICE QUESTION
 === QUESTION | kind=choice | seconds=6
-Q: What would you do if you were Gracie?
-A: Tell Mama Maple the truth right away
+Q: What would you do if you were Gigi?
+A: Tell Mama Clover the truth right away
 B: Keep the crack a secret
 C: Say someone else did it
-NARRATOR: Gracie's heart is pounding. What would you do? Say A, B, or C out loud!
+NARRATOR: Gigi's heart is pounding. What would you do? Say A, B, or C out loud!
 @countdown
-NARRATOR: It's not easy, is it? Let's see what Gracie does.
+NARRATOR: It's not easy, is it? Let's see what Gigi does.
 
-# ---------------------------------------------------------------- CH 3: the first consequence (Sunny is blamed)
+# ---------------------------------------------------------------- CH 3: the first consequence (Benny is blamed)
 === STORY | setting=bakery | time=day | music=pastoral | chapter="Who Cracked the Pot?"
 @cast sunny 0.22 sleepy
 @prop basket 0.29
@@ -228,7 +228,7 @@ NARRATOR: It's not easy, is it? Let's see what Gracie does.
 @caption That afternoon...
 @emote sunny zzz
 @sfx snore
-NARRATOR: Gracie didn't tell anyone.
+NARRATOR: Gigi didn't tell anyone.
 @enter maple 0.56 from=right happy
 @enter gracie 0.68 from=right worried
 @enter pip 0.77 from=right happy
@@ -239,7 +239,7 @@ MAPLE (happy, look=sunny): Wake up, sleepyhead! It's honey cake time.
 @give basket sunny
 SUNNY (surprised, jump): I'm awake! I was only resting my eyes.
 DASH (happy, hips, look=sunny): Resting them very loudly. We heard you snoring from the garden!
-PIP (excited, point, look=sunny): Sunny has honey on his nose!
+PIP (excited, point, look=sunny): Benny has honey on his nose!
 SUNNY (embarrassed, shrug): That's just... nose honey. Very normal.
 @sfx boing
 @move maple 0.41
@@ -252,10 +252,10 @@ MAPLE (happy, reach): Now, one spoonful from my special pot...
 @music sad
 MAPLE (surprised, gasp): Oh no. My grandmother's pot... it's cracked!
 @emotion dash surprised
-MAPLE (sad, look=sunny): Sunny, you were napping by the shelf. And there's honey on your nose.
-SUNNY (worried, headshake): I licked a drip, Mama Maple. But I didn't crack it. Honest!
+MAPLE (sad, look=sunny): Benny, you were napping by the shelf. And there's honey on your nose.
+SUNNY (worried, headshake): I licked a drip, Mama Clover. But I didn't crack it. Honest!
 @emotion maple thinking
-MAPLE (thinking, think, look=gracie): Gracie, you were here too. Did you see anything?
+MAPLE (thinking, think, look=gracie): Gigi, you were here too. Did you see anything?
 @pause 0.8
 @emotion gracie guilty
 GRACIE (guilty, shrug): Maybe... a breeze knocked it?
@@ -264,7 +264,7 @@ GRACIE (guilty, shrug): Maybe... a breeze knocked it?
 PIP (excited, hop, look=maple): A breeze did it! Bad breeze! Peep!
 MAPLE (surprised, look=gracie): A breeze? Inside my bakery?
 @emotion maple sad
-MAPLE (sad, sigh, look=sunny): I'm not angry, Sunny. But tomorrow, I'll carry the honey cakes myself.
+MAPLE (sad, sigh, look=sunny): I'm not angry, Benny. But tomorrow, I'll carry the honey cakes myself.
 @emotion sunny sad
 SUNNY (sad, shrink): Oh. Okay.
 @drop basket
@@ -272,7 +272,7 @@ SUNNY (sad, shrink): Oh. Okay.
 @exit sunny to=right
 @pause 1
 @fx stone_grow
-NARRATOR: Gracie could have spoken up. But she didn't. Did you see? The stone grew again.
+NARRATOR: Gigi could have spoken up. But she didn't. Did you see? The stone grew again.
 
 # ---------------------------------------------------------------- WIGGLE BREAK (inside the story: the class gets ready for a listening game)
 === STORY | setting=forest | time=day | music=playful | chapter="Shake Out the Wiggles"
@@ -305,7 +305,7 @@ NARRATOR: Now take one slow breath in... and let it out.
 @music warm
 OLIVE (loving): Lovely. Now sit down, nice and calm.
 @pause 0.6
-LILY (shy, look=gracie): Gracie, you hardly wiggled at all.
+LILY (shy, look=gracie): Gigi, you hardly wiggled at all.
 
 # ---------------------------------------------------------------- CH 4: the consequence grows; the heavy feeling, shown
 === STORY | setting=forest | time=day | music=playful | chapter="Two Truths and a Tumble"
@@ -329,7 +329,7 @@ DASH (excited, point, look=pip): Count for me, Pip. Go!
 @sfx whoosh
 PIP (excited, bounce): One, two, three, um... ten!
 @pause 1.2
-OLIVE (thinking, look=camera): Still no Dash. I think we found the tumble.
+OLIVE (thinking, look=camera): Still no Cody. I think we found the tumble.
 @sfx boing
 PIP (joyful, hop): My turn! One, I'm Pip. Two, I'm four. Three, I'm a big, scary dragon!
 RUBY (joyful, point, look=pip): The dragon! That's the tumble!
@@ -338,8 +338,8 @@ PIP (proud, nod): Yes! I'm a chick. Peep!
 @action lily hop
 @pause 0.6
 @emotion gracie sad
-LILY (thinking, look=gracie): I noticed something... Gracie isn't laughing.
-OLIVE (loving, look=gracie): Gracie, do you want a turn?
+LILY (thinking, look=gracie): I noticed something... Gigi isn't laughing.
+OLIVE (loving, look=gracie): Gigi, do you want a turn?
 GRACIE (sad, headshake): Not today, Miss Olive.
 @pause 0.6
 OLIVE (thinking, look=camera): Let's think it through together.
@@ -347,20 +347,20 @@ OLIVE (thinking, look=camera): Who-who can tell me... why is a game tumble fun, 
 LILY (thinking): In a game, everyone knows it's pretend. A fib tricks somebody.
 @fx stone_grow
 @sfx heartbeat
-OLIVE (happy, nod, look=lily): Wise thinking, Lily.
+OLIVE (happy, nod, look=lily): Wise thinking, Shelly.
 @sfx whoosh
 @enter dash 0.26 from=left tired
 DASH (tired, sweat): I'm back! I ran right past the river. Twice.
 @sfx boing
 @enter sunny 0.7 from=right sad
 @give honey_cakes sunny
-SUNNY (sad, look=olive): Mama Maple sent honey cakes for snack time. Each one has a honey smile.
+SUNNY (sad, look=olive): Mama Clover sent honey cakes for snack time. Each one has a honey smile.
 SUNNY (sad, headshake): I don't want one. I'm not hungry.
-RUBY (surprised, look=lily): Sunny always eats his snack. Sometimes he eats mine too.
-SUNNY (sad, look=camera): Mama Maple thinks I cracked her pot. I'm not the cake carrier anymore.
+RUBY (surprised, look=lily): Benny always eats his snack. Sometimes he eats mine too.
+SUNNY (sad, look=camera): Mama Clover thinks I cracked her pot. I'm not the cake carrier anymore.
 @fx stone_grow
 @pause 0.8
-PIP (thinking, look=gracie): Gracie, why is your face sad when the cakes are happy?
+PIP (thinking, look=gracie): Gigi, why is your face sad when the cakes are happy?
 @pause 1.2
 GRACIE (guilty, look=camera, shot=close): Because my heart feels heavy, Pip. So heavy.
 @emotion gracie determined
@@ -371,11 +371,11 @@ PIP (excited, hop): Me too! Me too!
 
 # ---------------------------------------------------------------- THINK QUESTION (name the feeling)
 === QUESTION | kind=think | seconds=5
-Q: Gracie loves games. Why can't she laugh today?
+Q: Gigi loves games. Why can't she laugh today?
 A: She is hiding the truth, and her heart feels heavy
 B: The jokes are not funny
 C: She is too sleepy
-NARRATOR: Everyone else is laughing. Why isn't Gracie? Think about it...
+NARRATOR: Everyone else is laughing. Why isn't Gigi? Think about it...
 @countdown
 NARRATOR: Hiding the truth makes a heart heavy, even in a happy game.
 
@@ -395,9 +395,9 @@ PIP (thinking, point, look=barnaby): Grandpa Bo, your glasses are on your head. 
 BARNABY (happy, look=pip): So they are! Thank you, Pip.
 @emotion barnaby loving
 @move barnaby 0.59
-BARNABY (loving, look=gracie): Gracie, that's a heavy stone you're carrying.
-GRACIE (sad, tear, shot=close): I cracked Mama Maple's pot. Then I hid the crack.
-GRACIE (sad, look=barnaby): Now Sunny's in trouble. And I said a breeze did it.
+BARNABY (loving, look=gracie): Gigi, that's a heavy stone you're carrying.
+GRACIE (sad, tear, shot=close): I cracked Mama Clover's pot. Then I hid the crack.
+GRACIE (sad, look=barnaby): Now Benny's in trouble. And I said a breeze did it.
 @emotion pip surprised
 PIP (surprised, look=gracie): Not the breeze? But I told everyone the breeze did it!
 @emotion gracie guilty
@@ -409,7 +409,7 @@ BARNABY (happy, shrug): A squirrel with buffalo teeth! My heart got so heavy, I 
 PIP (joyful, hop): Squirrels don't have buffalo teeth!
 BARNABY (loving): The next morning, I told the truth. And that heavy feeling? Gone.
 @emotion gracie scared
-GRACIE (scared, tremble): But if I tell, Mama Maple won't trust me. She'll say I'm too little forever.
+GRACIE (scared, tremble): But if I tell, Mama Clover won't trust me. She'll say I'm too little forever.
 BARNABY (loving, headshake): Hiding the truth breaks trust. Telling the truth mends it.
 BARNABY (loving, look=gracie): And a mistake is something you did. It's not who you are.
 @give story_stone barnaby
@@ -426,7 +426,7 @@ GRACIE (surprised, look=barnaby): A climber? Like me?
 @prop story_stone 0.5 y=table
 @fx stone gracie
 @give story_stone barnaby
-BARNABY (happy, look=gracie): Not as fast as you, Gracie.
+BARNABY (happy, look=gracie): Not as fast as you, Gigi.
 @emotion pip surprised
 PIP (surprised, look=barnaby): Buffaloes can climb?
 BARNABY (happy, shrug): Very slowly. One hoof, one wobble, then another hoof.
@@ -469,7 +469,7 @@ GRACIE (thinking, look=camera, shot=close): I'm like that little calf, hiding up
 GRACIE (determined, look=barnaby): I have to climb down and make it right.
 PIP (thinking, look=gracie): Do we need a ladder?
 GRACIE (happy, look=pip): No ladder, Pip. Just true words.
-BARNABY (loving, look=gracie): My mama loved me before I made anything right. Mama Maple loves you that way, too.
+BARNABY (loving, look=gracie): My mama loved me before I made anything right. Mama Clover loves you that way, too.
 @give story_stone barnaby
 @pause 0.5
 @give story_stone gracie
@@ -493,25 +493,25 @@ PIP (determined, nod): I'll walk very bravely. Peep!
 @enter gracie 0.33 from=left determined
 @fx stone gracie
 @give story_stone gracie
-NARRATOR: Gracie held the Story Stone. Then she took a Brave Breath. Breathe in with her...
+NARRATOR: Gigi held the Story Stone. Then she took a Brave Breath. Breathe in with her...
 @action gracie breathe
 @pause 1.6
 NARRATOR: ...and out.
 @action gracie sigh
 @pause 0.6
-GRACIE (guilty, look=maple): Mama Maple? Sunny? I need to tell you something.
-GRACIE (guilty, shot=close): It wasn't a breeze. And it wasn't Sunny. It was me.
+GRACIE (guilty, look=maple): Mama Clover? Benny? I need to tell you something.
+GRACIE (guilty, shot=close): It wasn't a breeze. And it wasn't Benny. It was me.
 @emotion maple surprised
 @emotion sunny surprised
 GRACIE (guilty, tear): I climbed your shelf to show you I'm big. I dropped your pot, and I hid the crack.
 GRACIE (guilty): I'm so sorry.
-NARRATOR (whisper): What do you think Mama Maple will say?
+NARRATOR (whisper): What do you think Mama Clover will say?
 @pause 1.5
 @music warm
 @action maple breathe
 @pause 0.8
 @emotion maple loving
-MAPLE (loving): Oh, Gracie. Come here.
+MAPLE (loving): Oh, Gigi. Come here.
 @give story_stone pip
 @move gracie 0.54
 @pause 0.6
@@ -523,16 +523,16 @@ MAPLE (loving, look=gracie): Thank you for telling me the truth. I'm sad about m
 @sfx sparkle
 GRACIE (joyful, jump): Leaping lettuce! My heart feels light again!
 @face gracie right
-GRACIE (shy, look=sunny): Sunny, you got blamed for my mistake. That wasn't fair. I'm sorry.
-SUNNY (happy, nod): I forgive you, Gracie. That was brave.
+GRACIE (shy, look=sunny): Benny, you got blamed for my mistake. That wasn't fair. I'm sorry.
+SUNNY (happy, nod): I forgive you, Gigi. That was brave.
 SUNNY (embarrassed, shrug): And I have a truth too. I licked that honey drip. Twice.
-MAPLE (happy, look=sunny): I know, Sunny. It's still on your nose.
+MAPLE (happy, look=sunny): I know, Benny. It's still on your nose.
 @sfx boing
 MAPLE (loving, look=sunny): And I'm sorry I didn't believe you. Will you carry the honey cakes tomorrow?
 SUNNY (joyful, cheer): Yes! That's bananas!
 PIP (excited, hop, look=maple): Me too! Me too! I have a truth! The breeze didn't do it!
 MAPLE (happy, look=pip): Thank you, Pip.
-GRACIE (determined, look=maple): Mama Maple, how can I help fix your pot?
+GRACIE (determined, look=maple): Mama Clover, how can I help fix your pot?
 MAPLE (happy, point): My grandmother had a trick. We fill the cracks with golden honey-wax.
 @move gracie 0.5
 @give paintbrush gracie
@@ -556,7 +556,7 @@ GRACIE (happy, nod): I'll ask first. Every time.
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
-NARRATOR: Gracie found the bravest words. Let's say them together!
+NARRATOR: Gigi found the bravest words. Let's say them together!
 
 # ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD (path)
 === DIAGRAM | kind=path | title="Miss Olive's Chalkboard"
@@ -593,20 +593,20 @@ OLIVE (loving): And trust grows back, stronger than before. Which path will you 
 BARNABY (happy, look=camera): Remember the question in your pocket? Is honesty just not telling lies?
 PIP (excited, hop): I kept it under my wing!
 BARNABY (loving, look=camera): Honesty is more. It's letting the truth out, even when it's hard.
-BARNABY (proud, point): And then making it right, just like Gracie. Now, everyone, look up!
+BARNABY (proud, point): And then making it right, just like Gigi. Now, everyone, look up!
 @fx seed_glow
 @sfx chime
 NARRATOR: The very first Virtue Fruit is glowing! Honey gold, like a mended pot.
 ALL (joyful, cheer): It's glowing!
 PIP (excited, point): One... of twenty! I counted it!
-BARNABY (loving, look=camera): That glow is a picture of what grew in Gracie's heart. Roots first, then fruits.
+BARNABY (loving, look=camera): That glow is a picture of what grew in Gigi's heart. Roots first, then fruits.
 @action gracie bounce
-LILY (happy, point): I noticed something. Gracie is bouncing again!
+LILY (happy, point): I noticed something. Gigi is bouncing again!
 EZRA (happy, look=gracie): Measure twice, cut once... and tell the truth the first time!
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: When Gracie hid the truth, what followed her everywhere?
+Q: When Gigi hid the truth, what followed her everywhere?
 A: A fluffy white cloud
 B: A heavy gray stone
 C: A friendly butterfly
@@ -618,7 +618,7 @@ B: He told the truth, said sorry, and baked a new honey cake
 C: He blamed the squirrel again
 ANSWER: B
 WHY: His mama loved him first. Then he told the truth and made things right.
-Q: How did Gracie and Mama Maple fix the cracked pot?
+Q: How did Gigi and Mama Clover fix the cracked pot?
 A: They hid it behind the flour
 B: They threw it away
 C: They filled the cracks with golden honey-wax
@@ -627,7 +627,7 @@ WHY: The truth let them mend it together. Mended things can be the most beautifu
 
 === MISSION
 TEXT: When I make a mistake, I will tell a grown-up the truth the very same day.
-NARRATOR: Here's your Honesty Mission! When you make a mistake this week, take a Brave Breath, like Gracie.
+NARRATOR: Here's your Honesty Mission! When you make a mistake this week, take a Brave Breath, like Gigi.
 NARRATOR: Then tell a grown-up the truth, the very same day. Feel how light your heart becomes!
 
 === GROWNUPS
@@ -638,7 +638,7 @@ TALK: What makes it hard to tell the truth?
 TALK: When did telling the truth make your heart feel light?
 HOST: Welcome to the Grown-Ups' Corner. Children often hide mistakes because they are afraid.
 HOST: In one study, a story that praised honesty made children more truthful. Stories that punished lying did not.
-HOST: That's why Mama Maple stays calm, thanks Gracie first, and then mends the pot with her.
+HOST: That's why Mama Clover stays calm, thanks Gigi first, and then mends the pot with her.
 HOST: Tonight, ask your child what makes the truth hard to tell. Then tell them about a time it was hard for you, too.
 
 # ---------------------------------------------------------------- TEASER -> EP 2 (a gentle open question, then a calm goodbye)

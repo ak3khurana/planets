@@ -4,7 +4,7 @@ EPISODE: 2
 VIRTUE: Integrity
 TITLE: Shiny on the Outside
 MANTRA: Same inside, same outside — true all the way to the core!
-LOGLINE: Ruby the apple keeps her promise to partner with slow, careful Lily in Miss Olive's Riddle Race, but when Grandpa Bo dozes off and the answer scroll rolls to her feet, one secret peek leaves her shiny on the outside and hollow on the inside, until Grandpa Bo's Story Stone, and the rainy night he went back to shut a gate nobody would have checked, helps her own up, even though nobody saw.
+LOGLINE: Ruby the apple keeps her promise to partner with slow, careful Shelly in Miss Olive's Riddle Race, but when Grandpa Bo dozes off and the answer scroll rolls to her feet, one secret peek leaves her shiny on the outside and hollow on the inside, until Grandpa Bo's Story Stone, and the rainy night he went back to shut a gate nobody would have checked, helps her own up, even though nobody saw.
 THUMB_TEXT: WOULD YOU PEEK?
 THUMB_CHAR: ruby
 THUMB_EMOTION: sneaky
@@ -13,7 +13,7 @@ THUMB_SETTING: fair
 
 # Open loops: (1) will Ruby peek when nobody is watching? (cold open -> Ch3 -> resolution)
 #             (2) Grandpa Bo's riddle: what can you break without touching it? (recap -> Ch2 -> Ch3 -> SEED)
-#             (3) Lily's quiet question: why is a promise the answer? (Ch4 -> SEED)
+#             (3) Shelly's quiet question: why is a promise the answer? (Ch4 -> SEED)
 #             (4) who rings the Big Bell at sunset? (Ch3 -> resolution)
 #             (5) Grandpa Bo's Story Stone: the gate he went back to shut (Ch5 -> Ch6 -> resolution, chalkboard)
 # Visible feeling: a hollow "knock, knock" on Ruby's chest that becomes a clear chime once she has
@@ -35,7 +35,7 @@ THUMB_SETTING: fair
 RUBY (thinking, think): What can you break... without ever touching it?
 RUBY (worried, hips, look=camera): I always know the answer. So why can't I think of this one?
 RUBY (worried): Riddle one was easy. Riddle two was easy. But riddle three?
-RUBY (worried): Lily is thinking by the pond. Dash is running laps. And my brain is stuck.
+RUBY (worried): Shelly is thinking by the pond. Cody is running laps. And my brain is stuck.
 @emote pip zzz
 PIP (sleepy, whisper): Peep... I'm guarding, too.
 @pause 0.6
@@ -75,7 +75,7 @@ PIP (happy, point, look=barnaby): They're on your head, Grandpa!
 BARNABY (happy, look=pip): So they are. Sneaky spectacles!
 @fx sparkles
 PIP (excited, hop, point): One fruit! Honey gold. One... of twenty!
-BARNABY (proud, nod): That's Gracie's fruit, for the day she told the truth.
+BARNABY (proud, nod): That's Gigi's fruit, for the day she told the truth.
 BARNABY (loving, look=camera): Today's root has a big name. Integrity.
 PIP (surprised, look=barnaby): That's a big word for a little chick.
 BARNABY (happy, look=pip): It means being whole. The same inside and outside.
@@ -116,7 +116,7 @@ DASH (excited, point): Picture it. You and me, ringing the Big Bell!
 @emotion ruby excited
 @emote ruby sparkle
 RUBY (excited, look=camera): Ringing the Big Bell? Ooh!
-DASH (happy, shrug, look=lily): Lily can find another partner. Right, Lily?
+DASH (happy, shrug, look=lily): Shelly can find another partner. Right, Shelly?
 @emotion lily hurt
 @action lily shrink
 LILY (hurt, whisper): Oh... okay.
@@ -125,8 +125,8 @@ LILY (hurt, whisper): Oh... okay.
 NARRATOR: Ruby loves winning. But she just made a promise. What should she do?
 @pause 1.5
 @emotion ruby determined
-RUBY (determined, headshake, look=dash): Thanks, Dash. But I promised Lily. A promise is a promise.
-DASH (surprised, shrug): Slow over fast? Okay. I'll ask Gracie. But that bell is mine!
+RUBY (determined, headshake, look=dash): Thanks, Cody. But I promised Shelly. A promise is a promise.
+DASH (surprised, shrug): Slow over fast? Okay. I'll ask Gigi. But that bell is mine!
 @run dash 0.9
 @exit dash to=right
 @pause 0.4
@@ -160,7 +160,7 @@ SUNNY (excited, jump): Ooh! Bananas! A bunch of bananas is called a hand!
 @emotion lily thinking
 LILY (thinking, think, look=sunny): That's true! But I think the answer is... a clock.
 @emote lily idea
-RUBY (joyful, hop, look=lily): Lily, you got it!
+RUBY (joyful, hop, look=lily): Shelly, you got it!
 OLIVE (thinking, look=camera): Riddle two. What gets wetter... the more it dries?
 @pause 1.2
 @emote ruby idea
@@ -169,9 +169,9 @@ OLIVE (happy, look=barnaby): And riddle three comes from Grandpa Bo.
 BARNABY (thinking, look=camera): What can you break... without ever touching it?
 NARRATOR: Hey! That's the riddle in your pocket. Do you know it yet?
 @pause 1.5
-OLIVE (happy): Bring me all three answers. I'll be at Mama Maple's honey cake stall.
+OLIVE (happy): Bring me all three answers. I'll be at Mama Clover's honey cake stall.
 @exit olive to=right
-DASH (excited, bounce, look=gracie): Running helps me think! Come on, Gracie!
+DASH (excited, bounce, look=gracie): Running helps me think! Come on, Gigi!
 @exit dash to=left
 @exit gracie to=left
 EZRA (thinking, look=sunny): Let's think it through slowly. Measure twice, cut once!
@@ -252,7 +252,7 @@ BARNABY (embarrassed, look=olive): Oh dear! Did I nod off? Silly old Bo!
 PIP (surprised, hop): Peep! I was guarding with my eyes shut.
 OLIVE (happy, look=lily): Answers, please!
 LILY (joyful, look=olive): A clock, a towel, and a promise!
-OLIVE (happy, nod): Three out of three! Ruby and Lily win the Riddle Race!
+OLIVE (happy, nod): Three out of three! Ruby and Shelly win the Riddle Race!
 @sfx applause
 @fx confetti
 @enter dash 0.825 from=right tired
@@ -284,7 +284,7 @@ NARRATOR (slow): Shiny on the outside. Empty on the inside.
 @cast pip 0.755 happy facing=left
 @prop bell 0.415 y=table
 @prop scroll 0.585 y=table
-OLIVE (happy, look=camera): Next, we help Mama Maple carry her trays to the bakery.
+OLIVE (happy, look=camera): Next, we help Mama Clover carry her trays to the bakery.
 OLIVE (happy, look=camera): A big job needs wide-awake bodies!
 OLIVE (happy, look=camera): Stand up with us, friends at home.
 OLIVE (happy, reach): Stretch up tall, like a tree. Reach your branches to the sky.
@@ -318,10 +318,10 @@ PIP (happy, look=barnaby): Mine too, Grandpa! Peep!
 MAPLE (joyful, look=ruby): Oh, my stars and butter! Here come our winners!
 MAPLE (happy, point): I baked you a bell cake. Honey sponge, with blueberry icing.
 SUNNY (excited, look=maple): Blueberry icing? That's bananas!
-MAPLE (happy, look=sunny): Sunny, dear, that cake is for the winners.
+MAPLE (happy, look=sunny): Benny, dear, that cake is for the winners.
 SUNNY (embarrassed, shrug): I know. I'm just smelling it. Very, very carefully.
 MAPLE (happy, look=ruby): Go on, Ruby. The first slice is yours.
-RUBY (guilty, look=maple): Thank you, Mama Maple. I'm... not very hungry.
+RUBY (guilty, look=maple): Thank you, Mama Clover. I'm... not very hungry.
 SUNNY (surprised, look=ruby): Not hungry? For cake? Are you sick?
 @pause 0.5
 PIP (excited, bounce, look=ruby): Ruby, how did you solve riddle three? Teach me!
@@ -346,8 +346,8 @@ MAPLE (loving, look=ruby): All right. Whatever it is, you can always come and te
 @exit ruby to=left
 @pause 0.8
 MAPLE (loving, look=lily): When she's ready, she'll talk. And we'll listen.
-SUNNY (sad, look=maple): Mama Maple? Can we save Ruby's slice for later?
-MAPLE (loving, look=sunny): That's very kind, Sunny. We'll save it.
+SUNNY (sad, look=maple): Mama Clover? Can we save Ruby's slice for later?
+MAPLE (loving, look=sunny): That's very kind, Benny. We'll save it.
 PIP (happy, look=lily): When I'm big, I'll do everything just like Ruby. Everything!
 @emotion lily worried
 @pause 1
@@ -397,7 +397,7 @@ BARNABY (loving, look=ruby): Thank you for telling me. That took courage.
 BARNABY (loving, look=ruby): You're not a wax apple, Ruby. Peeking is something you did. It's not who you are.
 BARNABY (loving, nod): I love you, inside and out. And you can always choose again.
 @emotion ruby worried
-RUBY (worried, look=barnaby): But nobody saw me. If I tell, we lose the bell. And Lily will be so sad.
+RUBY (worried, look=barnaby): But nobody saw me. If I tell, we lose the bell. And Shelly will be so sad.
 RUBY (sad): And Pip wants to be just like me.
 @pause 0.6
 BARNABY (thinking, look=ruby): Anyone can shine up an outside. So who sees the inside?
@@ -482,15 +482,15 @@ RUBY (loving, look=pip): Not a real gate, Pip. An inside one. You'll see.
 @prop scroll 0.585 y=table
 RUBY (thinking, look=camera, shot=close): Everyone saw my shiny outside. But I know my inside. Time to shut my gate.
 @pause 0.6
-OLIVE (happy, look=camera): The sun is setting! Ruby and Lily, come and ring the Big Bell!
-NARRATOR: Ruby took a Brave Breath, just like Gracie did. Breathe in with her...
+OLIVE (happy, look=camera): The sun is setting! Ruby and Shelly, come and ring the Big Bell!
+NARRATOR: Ruby took a Brave Breath, just like Gigi did. Breathe in with her...
 @action ruby breathe
 @pause 2
 NARRATOR: ...and out.
 @pause 0.6
 RUBY (determined, look=olive): Wait. Before we ring it, I need to tell everyone something.
 RUBY (guilty, shot=close): I didn't solve riddle three. The scroll rolled to my feet... and I peeked.
-RUBY (guilty, tear, look=lily): I'm sorry, Lily. I'm sorry, everyone. I broke my promise to play fair.
+RUBY (guilty, tear, look=lily): I'm sorry, Shelly. I'm sorry, everyone. I broke my promise to play fair.
 @pause 0.8
 PIP (surprised, look=ruby): You peeked? But I want to be just like you.
 RUBY (loving, look=pip): Oh, Pip. Please don't copy my peek.
@@ -519,9 +519,9 @@ OLIVE (happy): Three new riddles, then. Fair and square!
 @sfx ding
 @music playful
 @caption One honest race later...
-NARRATOR: This time, Ruby waited for Lily. Slow, careful... and honest.
-OLIVE (happy, point): First place, Dash and Gracie! Second place, Ruby and Lily!
-OLIVE (happy, look=sunny): And third place, Sunny and Ezra!
+NARRATOR: This time, Ruby waited for Shelly. Slow, careful... and honest.
+OLIVE (happy, point): First place, Cody and Gigi! Second place, Ruby and Shelly!
+OLIVE (happy, look=sunny): And third place, Benny and Brij!
 SUNNY (happy, look=olive): Third? Is there a snack for third?
 EZRA (happy, look=sunny): I measured. There is exactly one honey cake left.
 @sfx applause
@@ -530,7 +530,7 @@ DASH (excited, jump): Root-tastic!
 @give bell dash
 @sfx bell
 @action gracie cheer
-RUBY (joyful, cheer, look=dash): Hooray for Dash and Gracie!
+RUBY (joyful, cheer, look=dash): Hooray for Cody and Gigi!
 @action ruby tap
 @pause 0.45
 @sfx chime
@@ -538,7 +538,7 @@ RUBY (joyful, cheer, look=dash): Hooray for Dash and Gracie!
 RUBY (joyful, look=camera): We came second. But it feels better than first. I'm crisp and whole, all the way to the core!
 @fx glow ruby
 @sfx sparkle
-OLIVE (loving, look=ruby): One more ring, for the bravest answer of the day. Ruby and Lily, together!
+OLIVE (loving, look=ruby): One more ring, for the bravest answer of the day. Ruby and Shelly, together!
 @give bell ruby
 @move dash 0.2
 @sfx bell
@@ -582,7 +582,7 @@ RUBY (happy): And it never says, "Nobody will know." I will know, in the dark an
 BARNABY (happy, look=camera): Remember my riddle? What can you break... without ever touching it?
 @pause 1.2
 ALL (excited, cheer): A promise!
-RUBY (loving, look=lily): Lily, you asked me why. Now I know.
+RUBY (loving, look=lily): Shelly, you asked me why. Now I know.
 RUBY (loving, look=lily): You don't break a promise with your hands. You break it with your choices.
 RUBY (happy, look=lily): And telling the truth helps mend it.
 BARNABY (proud, point): Now, everyone, look up!
@@ -591,24 +591,24 @@ BARNABY (proud, point): Now, everyone, look up!
 NARRATOR: The second Virtue Fruit is glowing! Cornflower blue, like a clear evening sky.
 PIP (excited, hop, point): One... two! Two of twenty!
 SUNNY (happy, look=ruby): Blueberry blue, like your bell cake. I saved you a slice, Ruby!
-RUBY (joyful, look=sunny): Thank you, Sunny. Now I'm hungry!
+RUBY (joyful, look=sunny): Thank you, Benny. Now I'm hungry!
 BARNABY (loving, look=camera): That glow is a picture of what grew inside Ruby today. Roots first, then fruits.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: What did Ruby promise Lily in the morning?
+Q: What did Ruby promise Shelly in the morning?
 A: To be her Riddle Race partner
 B: To give her the Big Bell
 C: To run forty laps
 ANSWER: A
-WHY: Ruby kept her word, even when Dash's fast team looked shinier.
+WHY: Ruby kept her word, even when Cody's fast team looked shinier.
 Q: Why did young Grandpa Bo go back out in the rain?
 A: To find a smooth stone
 B: Somebody was watching him
 C: To keep his promise and shut the gate
 ANSWER: C
 WHY: Nobody was watching. He wanted to be the same in the dark as in the daylight.
-Q: Dash said, "Nobody even saw you!" What did Ruby say?
+Q: Cody said, "Nobody even saw you!" What did Ruby say?
 A: "I saw me"
 B: "I won"
 C: "Nobody will ever know"
@@ -636,14 +636,14 @@ HOST: Then tell them about a time you were tempted, and what you chose.
 === TEASER | setting=cottage | time=dawn | music=mystery
 @cast sunny 0.42 sleepy facing=right
 @emote sunny zzz
-NARRATOR: Next time on Virtue Valley... Sunny wakes up feeling a little different.
+NARRATOR: Next time on Virtue Valley... Benny wakes up feeling a little different.
 @enter pip 0.72 from=right excited
 @fx spots sunny
 @sfx pop
-PIP (surprised, exclaim, look=sunny): Sunny! You have dots! Lots and lots of dots!
+PIP (surprised, exclaim, look=sunny): Benny! You have dots! Lots and lots of dots!
 SUNNY (surprised, gasp, shot=close): Dots? On me?
 PIP (thinking, look=sunny): Did ladybugs sit on you?
-NARRATOR: What do Sunny's spots mean? And what will his friends say?
-NARRATOR: Find out next time, in Sunny's Brown Spots. Until then, little ones, stay the same inside and out.
+NARRATOR: What do Benny's spots mean? And what will his friends say?
+NARRATOR: Find out next time, in Benny's Brown Spots. Until then, little ones, stay the same inside and out.
 
 === OUTRO

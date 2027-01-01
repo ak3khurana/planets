@@ -630,7 +630,7 @@ def s4n_a(c):
 
 
 def s4n_b(c):
-    """STAND UP & WIGGLE! Miss Olive leads; Pip and Dash join in."""
+    """STAND UP & WIGGLE! Miss Olive leads; Pip and Cody join in."""
     background(c, "forest", "day", 1100, (540, 1060), sat=1.45)
     sticker(c, lambda k: char(k, "olive", 540, 1700, 2.7, "happy", arms=(120, 120), look=(0.0, 0.0),
                               mouth=0.6, mround=0.4))
@@ -644,7 +644,7 @@ def s4n_b(c):
 
 
 def s4n_c(c):
-    """CAN YOU WIGGLE? Dash, the fastest wiggler in the valley, with speed lines."""
+    """CAN YOU WIGGLE? Cody, the fastest wiggler in the valley, with speed lines."""
     background(c, "forest", "day", 700, (540, 1080), sat=1.5, burst_alpha=0.36)
     sticker(c, lambda k: char(k, "cody", 560, 1960, 3.1, "excited", arms=(125, 125), head_rot=8,
                               look=(-0.1, -0.1), mouth=0.8, mround=0.4))
@@ -656,7 +656,7 @@ def s4n_c(c):
 
 
 def s4n_d(c):
-    """STRETCH UP TALL! Lily reaches for the sun."""
+    """STRETCH UP TALL! Shelly reaches for the sun."""
     background(c, "forest", "dawn", 900, (540, 980), sat=1.45, bright=1.08)
     glow(c, 540, 900, 380, "#fff3c4", 0.6)
     sticker(c, lambda k: char(k, "shelly", 540, 1960, 3.4, "happy", arms=(165, 165), head_rot=0,
@@ -668,33 +668,33 @@ def s4n_d(c):
 
 
 COVERS_S1E01 = {
-    "S1": ("uh_oh_gracie", "Uh-oh, Gracie! Will she tell the truth?", [
-        ("A", "UH-OH!", "Gracie's shock face over the cracked pot", s1_a),
-        ("B", "WILL SHE TELL?", "Gracie looks at the viewer, cracked pot beside her", s1_b),
-        ("C", "TELL OR HIDE?", "Gracie between a green and a red choice", s1_c),
-        ("D", "CRACK!", "The pot itself, mid-crash, Gracie peeking", s1_d),
-        ("E", "SHHH... A SECRET!", "Sneaky Gracie and the pot that looks perfect from the front", s1_e)]),
+    "S1": ("uh_oh_gigi", "Uh-oh, Gigi! Will she tell the truth?", [
+        ("A", "UH-OH!", "Gigi's shock face over the cracked pot", s1_a),
+        ("B", "WILL SHE TELL?", "Gigi looks at the viewer, cracked pot beside her", s1_b),
+        ("C", "TELL OR HIDE?", "Gigi between a green and a red choice", s1_c),
+        ("D", "CRACK!", "The pot itself, mid-crash, Gigi peeking", s1_d),
+        ("E", "SHHH... A SECRET!", "Sneaky Gigi and the pot that looks perfect from the front", s1_e)]),
     "S2": ("official_trailer", "The Cracked Honey Pot: Official Trailer", [
         ("A", "THE CRACKED HONEY POT", "Movie-poster cast line-up", s2_a),
         ("B", "ONE CRACK. ONE SECRET.", "The pot, huge and moody", s2_b),
-        ("C", "A STONE THAT GROWS?!", "The heavy stone towers over Gracie", s2_c),
-        ("D", "WHO DID IT?", "Mama Maple finds the crack; Gracie hides", s2_d),
+        ("C", "A STONE THAT GROWS?!", "The heavy stone towers over Gigi", s2_c),
+        ("D", "WHO DID IT?", "Mama Clover finds the crack; Gigi hides", s2_d),
         ("E", "NEW EPISODE!", "The whole cast, happy", s2_e)]),
     "S3": ("squirrel_with_buffalo_teeth", "A Squirrel with Buffalo Teeth?!", [
         ("A", "BUFFALO TEETH?!", "Grandpa Bo grinning, Pip laughing, the honey cake", s3n_a),
         ("B", "A SQUIRREL DID IT?!", "Grandpa Bo's honey-cake confession", s3_d),
         ("C", "WHO ATE THE CAKE?", "Sneaky Bo, the cake and a big question mark", s3n_b),
-        ("D", "SILLY GRANDPA!", "Bo laughing, Gracie surprised", s3_c),
+        ("D", "SILLY GRANDPA!", "Bo laughing, Gigi surprised", s3_c),
         ("E", "GRANDPA'S SECRET", "Bo, warm and wise, with the Story Stone", s3_e)]),
     "S4": ("shake_out_the_wiggles", "Shake Out the Wiggles!", [
         ("A", "WIGGLE TIME!", "Pip mid-wiggle, wings up", s4n_a),
-        ("B", "STAND UP & WIGGLE!", "Miss Olive leads, Pip and Dash join in", s4n_b),
-        ("C", "CAN YOU WIGGLE?", "Dash, the fastest wiggler, with speed lines", s4n_c),
-        ("D", "STRETCH UP TALL!", "Lily reaches for the sun", s4n_d)]),
+        ("B", "STAND UP & WIGGLE!", "Miss Olive leads, Pip and Cody join in", s4n_b),
+        ("C", "CAN YOU WIGGLE?", "Cody, the fastest wiggler, with speed lines", s4n_c),
+        ("D", "STRETCH UP TALL!", "Shelly reaches for the sun", s4n_d)]),
     "S5": ("what_would_you_do", "What would YOU do?", [
-        ("A", "WHAT WOULD YOU DO?", "Gracie, the pot and three answer bubbles", s5_a),
+        ("A", "WHAT WOULD YOU DO?", "Gigi, the pot and three answer bubbles", s5_a),
         ("B", "A, B OR C?", "Three giant answer bubbles", s5_b),
-        ("C", "YOU DECIDE!", "Gracie turns the question to the viewer", s5_c),
+        ("C", "YOU DECIDE!", "Gigi turns the question to the viewer", s5_c),
         ("D", "WOULD YOU TELL?", "Close-up guilt and a giant question mark", s5_d),
         ("E", "FAMILY QUIZ!", "For parents and kids to play together", s5_e)]),
 }

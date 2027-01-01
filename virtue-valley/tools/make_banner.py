@@ -294,7 +294,7 @@ def profile_logo():
 if __name__ == "__main__":
     banner()
     profile_picture()
-    profile_character("gigi", "gracie", "happy", s=3.0, feet=1150)
+    profile_character("gigi", "gigi", "happy", s=3.0, feet=1150)
     profile_character("pip", "pip", "excited", s=4.0, feet=900)
     profile_logo()
     print("ok")

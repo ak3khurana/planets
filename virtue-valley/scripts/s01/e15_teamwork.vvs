@@ -4,7 +4,7 @@ EPISODE: 15
 VIRTUE: Teamwork
 TITLE: The Great Wagon Race
 MANTRA: Together we're stronger — every friend has a part!
-LOGLINE: Ruby the apple wants to steer, push and decide everything in the Great Wagon Race, until the wobbly wheel Lily warned her about pops off at the bridge, her friends walk away, and one apple can't budge the wagon alone, and Grandpa Bo's story of the fallen log the whole valley rolled away, with the best idea from the smallest mouse, helps her find a part for every friend.
+LOGLINE: Ruby the apple wants to steer, push and decide everything in the Great Wagon Race, until the wobbly wheel Shelly warned her about pops off at the bridge, her friends walk away, and one apple can't budge the wagon alone, and Grandpa Bo's story of the fallen log the whole valley rolled away, with the best idea from the smallest mouse, helps her find a part for every friend.
 THUMB_TEXT: I'LL DO IT ALL!
 THUMB_CHAR: ruby
 THUMB_EMOTION: determined
@@ -12,12 +12,12 @@ THUMB_PROP: wagon_broken
 THUMB_SETTING: river
 
 # Open loops: (1) where did Ruby's team go, and can one apple pull a whole wagon? (cold open -> Ch3 -> resolution)
-#             (2) Lily's wobbly wheel: "Not now, Lily!" (Ch2 -> the bridge -> resolution, Pip fixes the pin)
+#             (2) Shelly's wobbly wheel: "Not now, Shelly!" (Ch2 -> the bridge -> resolution, Pip fixes the pin)
 #             (3) Pip's job: "You can cheer" (Ch1 -> Ch3 in the rain -> resolution: wheel checker)
 #             (4) the Big Question: is a team strongest when one does everything, or everyone does something? (recap -> SEED)
 # Visible feeling: Ruby running from the front of the wagon to the back and back again; apples bobbing away
 # down the river; one apple in the rain pulling a wagon that won't move; the Ruby-shaped gap in Miss Olive's circle.
-# The grown-ups' team (Bo pulls, Maple steers, Olive flies ahead calling bumps) shows teamwork in passing.
+# The grown-ups' team (Bo pulls, Clover steers, Olive flies ahead calling bumps) shows teamwork in passing.
 # Bo's Story Stone: as the biggest young calf he tried to shove a fallen log out of the stream alone and sent
 # the small ones away; the stream kept rising; a field mouse named Tansy said "roll it on round sticks"; the whole
 # valley did its part, and the log rolled. Mother Applewood remembers: she dropped apples for everyone that night.
@@ -59,7 +59,7 @@ BARNABY (happy, nod, look=pip): You may, Pip.
 PIP (excited, point): Twelve, thirteen... fourteen! Fourteen of twenty!
 @fx sparkles
 @sfx chime
-BARNABY (proud, look=camera): Berry pink, for Ezra's tea party, where everyone was welcome. Even the pebble.
+BARNABY (proud, look=camera): Berry pink, for Brij's tea party, where everyone was welcome. Even the pebble.
 BARNABY (thinking, look=camera): Today's root is teamwork.
 BARNABY (thinking, look=camera, shot=close): Here's my question. Is a team strongest when one friend does everything... or when every friend does something?
 BARNABY (happy, look=camera): Keep this question in your pocket.
@@ -82,7 +82,7 @@ NARRATOR: Every summer, Virtue Valley has the Great Wagon Race.
 NARRATOR: Each team pulls a wagon full of apples from the orchard, across the meadow, over the river bridge, all the way to the fair.
 APPLEWOOD (happy, look=ruby): And the winners take home the Golden Wheel. Every apple in this wagon is from my branches.
 GRACIE (excited, jump): Leaping lettuce! And this year, the grown-ups have a team too!
-SUNNY (happy, look=camera): Grandpa Bo pulls. Mama Maple steers. And Miss Olive flies ahead.
+SUNNY (happy, look=camera): Grandpa Bo pulls. Mama Clover steers. And Miss Olive flies ahead.
 @emotion ruby proud
 RUBY (proud, hips, look=camera): Then our team needs a captain. A natural leader. Somebody who's always right.
 DASH (thinking, look=ruby): Is that... you?
@@ -103,9 +103,9 @@ RUBY (proud, look=applewood): I know, Mama. But this apple's got it.
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
-Q: Lily noticed a wobbly wheel. Ruby is in a hurry. What should Ruby do?
+Q: Shelly noticed a wobbly wheel. Ruby is in a hurry. What should Ruby do?
 A: Say "Not now!" and keep going
-B: Stop, and listen to Lily
+B: Stop, and listen to Shelly
 C: Fix it after the race
 NARRATOR: The wheel wobbles. Ruby is in a hurry. What should she do? Say A, B, or C!
 @countdown
@@ -122,10 +122,10 @@ NARRATOR: A good captain listens to her team, even in a hurry. Let's see what Ru
 @cast gracie 0.12 excited facing=right y=high
 @prop wagon 0.62
 NARRATOR: Down the lane, across the meadow, toward the bridge rolled the practice wagon. Wobble, wobble.
-RUBY (determined, shout): Dash, pull left! No, right! No, my right!
+RUBY (determined, shout): Cody, pull left! No, right! No, my right!
 DASH (surprised, look=ruby): Which right?
 @move ruby 0.42
-RUBY (determined, look=sunny): Sunny, let me push! You're pushing too hard!
+RUBY (determined, look=sunny): Benny, let me push! You're pushing too hard!
 @move ruby 0.66
 NARRATOR: Ruby ran to the front to steer. Then to the back to push. Then to the front again.
 GRACIE (excited, point): Bump ahead! Big bump!
@@ -133,9 +133,9 @@ RUBY (proud, look=gracie): I'll decide where the bumps are!
 @sfx boing
 @pause 0.4
 LILY (worried, look=ruby): Ruby, the wheel... it's wobbling more.
-RUBY (determined, headshake): Not now, Lily!
+RUBY (determined, headshake): Not now, Shelly!
 EZRA (worried, look=ruby): Ruby, the heavy apples are on top. The plan says...
-RUBY (determined): Later, Ezra! We're almost at the bridge!
+RUBY (determined): Later, Brij! We're almost at the bridge!
 @sfx crack
 @swap wagon wagon_broken
 @sfx splash
@@ -143,8 +143,8 @@ RUBY (determined): Later, Ezra! We're almost at the bridge!
 @music sad
 NARRATOR: Pop went the wheel. Tumble went the wagon. And splash, splash, splash went the apples, right into the river.
 @pause 1
-RUBY (angry, hips, look=dash): Dash! You pulled crooked!
-RUBY (angry, look=sunny): Sunny, you pushed too hard! And Lily, you distracted me!
+RUBY (angry, hips, look=dash): Cody! You pulled crooked!
+RUBY (angry, look=sunny): Benny, you pushed too hard! And Shelly, you distracted me!
 @pause 0.8
 LILY (hurt, whisper): I was trying to tell you.
 GRACIE (hurt, look=ruby): This isn't a team, Ruby. It's just Ruby's wagon.
@@ -176,12 +176,12 @@ NARRATOR: Ruby pulled. And pulled. The wagon didn't move. Not one bit.
 @enter olive 0.3 from=left happy
 @give wagon barnaby
 NARRATOR: Across the bridge came the grown-ups' team, practicing in the rain. Slowly. Together.
-OLIVE (happy, look=maple): Puddle ahead, Maple! A little to the left.
+OLIVE (happy, look=maple): Puddle ahead, Clover! A little to the left.
 MAPLE (happy, look=barnaby): Left it is. Steady, Bo.
 BARNABY (happy, look=camera): Oh dear. My spectacles just fell in with the apples.
 MAPLE (joyful, look=barnaby): Got them! Here you go.
 @fx specs_up barnaby
-NARRATOR: Grandpa Bo pulled. Mama Maple steered. Miss Olive called the bumps. And they laughed the whole way.
+NARRATOR: Grandpa Bo pulled. Mama Clover steered. Miss Olive called the bumps. And they laughed the whole way.
 @emotion ruby sad
 MAPLE (loving, look=ruby): Ruby, sweet pea, you're soaked. Where's your team?
 RUBY (sad, look=maple): They quit.
@@ -278,7 +278,7 @@ NARRATOR: No apple can do everything. Let's see where Ruby goes to think.
 NARRATOR: Ruby went home, to the orchard. Back to the tree she grew on.
 RUBY (sad, look=applewood): Mama, nobody wants to be on my team.
 APPLEWOOD (loving, look=ruby): What happened, my little apple?
-RUBY (sad, sigh, look=applewood): I wanted to steer, and push, and decide. I said "not now" to Lily, and "later" to Ezra.
+RUBY (sad, sigh, look=applewood): I wanted to steer, and push, and decide. I said "not now" to Shelly, and "later" to Brij.
 RUBY (guilty, look=applewood): Then the wheel broke. And I blamed everybody but me.
 APPLEWOOD (loving, look=ruby): Look up at me, Ruby. Roots, trunk, branches, leaves. Does my trunk try to be my leaves?
 RUBY (thinking, look=applewood): No. The trunk holds everything up. The leaves catch the sun.
@@ -332,7 +332,7 @@ BARNABY (joyful, look=camera): And that great big log rolled away, like a barrel
 APPLEWOOD (loving, look=ruby): I remember. I dropped my sweetest apples for all of you that evening.
 BARNABY (loving, look=ruby, shot=close): I was the strongest one there, Ruby. But I wasn't strong enough alone. And the best idea came from the smallest.
 @pause 1
-RUBY (thinking, look=barnaby): I said Pip could only cheer. I said "not now" to Lily. And "later" to Ezra.
+RUBY (thinking, look=barnaby): I said Pip could only cheer. I said "not now" to Shelly. And "later" to Brij.
 RUBY (thinking, look=applewood): I wanted to be the whole team. But a team is everybody.
 BARNABY (loving, look=ruby): And what does a captain do, then?
 @pause 0.8
@@ -351,18 +351,18 @@ RUBY (determined, look=camera): A captain asks. Every friend. And I'm going to a
 @move ruby 0.76
 RUBY (shy, look=dash): Can I say something?
 RUBY (guilty, look=lily, shot=close): I'm sorry. I didn't listen to you. I wanted to do everything myself, and when it broke, I blamed you.
-RUBY (guilty, look=dash): Dash, you didn't pull crooked. Sunny, you pushed just right. Lily, you were trying to help me.
+RUBY (guilty, look=dash): Cody, you didn't pull crooked. Benny, you pushed just right. Shelly, you were trying to help me.
 @pause 0.8
 LILY (shy, look=ruby): Thank you for saying that.
 SUNNY (happy, look=ruby): I forgive you, Ruby. Even if you say I push too hard.
 DASH (happy, nod, look=ruby): Me too. I forgive you.
-RUBY (shy, look=ezra): Ezra, what's your idea?
+RUBY (shy, look=ezra): Brij, what's your idea?
 EZRA (happy, look=ruby): A new pin for the wheel. And heavy apples at the bottom.
-RUBY (shy, look=gracie): Gracie? Dash? Sunny?
+RUBY (shy, look=gracie): Gigi? Cody? Benny?
 GRACIE (excited, jump): I'll call out the bumps from up high!
 DASH (excited, bounce): I'll pull the front rope!
 SUNNY (happy, look=ruby): I'll push at the back. Just right.
-RUBY (thinking, look=lily): And Lily, will you steer? You notice everything.
+RUBY (thinking, look=lily): And Shelly, will you steer? You notice everything.
 LILY (surprised, look=ruby): Me? Steer?
 @pause 0.4
 LILY (determined, nod): Okay. I'll try.
@@ -370,12 +370,12 @@ RUBY (loving, look=pip): And Pip, I need you for the most important job. Wheel c
 RUBY (happy, look=pip): You're the only one small enough to see under the wagon.
 PIP (joyful, hop, look=ruby): Me? A big job? Again?
 DASH (thinking, look=ruby): But Ruby, what will you do?
-RUBY (happy, look=sunny): I'll push, next to Sunny. Even captains can push.
+RUBY (happy, look=sunny): I'll push, next to Benny. Even captains can push.
 @move ezra 0.8
 @sfx knock
 @swap wagon_broken wagon
 @sfx tada
-NARRATOR: Ezra fixed the pin. Pip checked it twice. And the team was a team again.
+NARRATOR: Brij fixed the pin. Pip checked it twice. And the team was a team again.
 GRACIE (joyful, look=ruby): Welcome back, Captain.
 @fx hearts ruby
 
@@ -394,14 +394,14 @@ GRACIE (joyful, look=ruby): Welcome back, Captain.
 NARRATOR: Down the lane, across the meadow, over the bridge, and all the way to the fair. Here they come!
 @sfx drumroll
 @enter gracie 0.76 from=right excited
-GRACIE (excited, shout): Bump ahead! Left, Lily!
-LILY (determined, look=dash): A little left, Dash. Now straight.
+GRACIE (excited, shout): Bump ahead! Left, Shelly!
+LILY (determined, look=dash): A little left, Cody. Now straight.
 DASH (excited, look=lily): Root-tastic! I can steer by her voice!
 PIP (surprised, exclaim, look=ruby): Wobble! The wheel pin is wiggling out!
 NARRATOR: Pip slipped under the wagon, and pushed the pin back in with his whole tiny body.
 @sfx pop
 PIP (proud, look=camera): Fixed! Wheel checker says go!
-RUBY (happy, look=ezra): Ezra, what do you think? Fast or slow over the bridge?
+RUBY (happy, look=ezra): Brij, what do you think? Fast or slow over the bridge?
 @enter ezra 0.66 from=right happy
 EZRA (thinking, look=ruby): Slow on the bridge. Then fast to the finish.
 @enter sunny 0.3 from=left happy
@@ -434,7 +434,7 @@ STEP: s2 | Share: every friend has a part | hands
 STEP: s3 | Cheer: win or lose, together | heart
 OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who knows the three seeds of teamwork?
 @reveal s1
-OLIVE (happy): Seed one is Ask. Before you decide, ask, "What's your idea?" Like Ruby asked Ezra, and Lily.
+OLIVE (happy): Seed one is Ask. Before you decide, ask, "What's your idea?" Like Ruby asked Brij, and Shelly.
 @reveal s2
 OLIVE (thinking): Seed two is Share. Share the jobs, so every friend has a part. Even the littlest wheel checker.
 @reveal s3
@@ -468,7 +468,7 @@ BARNABY (happy, look=camera): Fifteen fruits glow. Only five to go.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: What did Lily notice before the practice run?
+Q: What did Shelly notice before the practice run?
 A: The left wheel was wobbly
 B: The apples were green
 C: It was going to snow
@@ -514,8 +514,8 @@ NARRATOR: Next time on Virtue Valley... it's Treasure Day at the Little Acorn Sc
 GRACIE (excited, look=barnaby): Grandpa Bo, could I borrow your Story Stone? Just for Treasure Day?
 BARNABY (loving, look=gracie): You may. But I need it back for Story Night.
 GRACIE (proud, look=camera): I'll keep it in the safest place I know. My nook!
-PIP (thinking, look=camera): Gracie's nook has everything in it. Even one sock.
-NARRATOR: Will the Story Stone be safe in Gracie's nook? Find out next time, in The Lost Story Stone.
+PIP (thinking, look=camera): Gigi's nook has everything in it. Even one sock.
+NARRATOR: Will the Story Stone be safe in Gigi's nook? Find out next time, in The Lost Story Stone.
 NARRATOR (slow): Until then, ask, share, and cheer together. Goodbye, friends.
 
 === OUTRO

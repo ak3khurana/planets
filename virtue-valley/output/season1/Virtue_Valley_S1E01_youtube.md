@@ -7,9 +7,9 @@ The Cracked Honey Pot 🍯 | Honesty for Kids | Virtue Valley Cartoon S1E1
 ## Description
 
 ```
-Gracie the goat wants to prove she is big enough to help Mama Maple get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Sunny takes the blame and a heavy gray stone follows her everywhere, until Grandpa Bo's story of a little calf hiding in a hayloft helps her climb down and tell the truth.
+Gigi the goat wants to prove she is big enough to help Mama Clover get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Benny takes the blame and a heavy gray stone follows her everywhere, until Grandpa Bo's story of a little calf hiding in a hayloft helps her climb down and tell the truth.
 
-A gentle 18-minute animated story about HONESTY for children aged 4–10 (and the grown-ups who watch with them), with Grandpa Bo the water buffalo, Mama Maple the cow, Miss Olive the owl, Gracie the goat, Lily the lamb, Ruby the apple, Sunny the banana, Dash the carrot, Ezra the eggplant and little Pip the chick.
+A gentle 18-minute animated story about HONESTY for children aged 4–10 (and the grown-ups who watch with them), with Grandpa Bo the water buffalo, Mama Clover the cow, Miss Olive the owl, Gigi the goat, Shelly the lamb, Ruby the apple, Benny the banana, Cody the carrot, Brij the eggplant and little Pip the chick.
 
 ✨ Today's chant: "Tell the truth, set your heart free!"
 🎯 Mission: When I make a mistake, I will tell a grown-up the truth the very same day.
@@ -53,7 +53,7 @@ Season 1: Good Roots. Twenty virtues, twenty Virtue Fruits on the Great Virtue T
 
 ## Tags
 
-Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, character building for kids, virtues for kids, good habits for kids, kindergarten stories, preschool cartoon, calm cartoons for kids, slow TV for kids, animal cartoon, fruit cartoon, homeschool, life lessons for kids, emotional intelligence for kids, honesty, honesty for kids, honesty story, Grandpa Bo, Gracie the goat
+Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, character building for kids, virtues for kids, good habits for kids, kindergarten stories, preschool cartoon, calm cartoons for kids, slow TV for kids, animal cartoon, fruit cartoon, homeschool, life lessons for kids, emotional intelligence for kids, honesty, honesty for kids, honesty story, Grandpa Bo, Gigi the goat
 
 ## Upload settings
 

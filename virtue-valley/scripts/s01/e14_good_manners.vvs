@@ -4,7 +4,7 @@ EPISODE: 14
 VIRTUE: Good Manners
 TITLE: The Fair Tea Party
 MANTRA: Please and thank you, and I notice you!
-LOGLINE: Careful Ezra writes forty-two rules for the Fair Tea Party and spends the whole party catching everyone else's mistakes, until little Pip, the only one who noticed Grandpa Bo's empty cup, spills the tea and hops away, and Bo's story of the Harvest Supper and the little mole who slurped his soup helps Ezra learn that good manners are please, thank you, and the gift of noticing others.
+LOGLINE: Careful Brij writes forty-two rules for the Fair Tea Party and spends the whole party catching everyone else's mistakes, until little Pip, the only one who noticed Grandpa Bo's empty cup, spills the tea and hops away, and Bo's story of the Harvest Supper and the little mole who slurped his soup helps Brij learn that good manners are please, thank you, and the gift of noticing others.
 THUMB_TEXT: TOO MANY RULES?
 THUMB_CHAR: ezra
 THUMB_EMOTION: surprised
@@ -16,8 +16,8 @@ THUMB_SETTING: fair
 #             (3) whose cup was empty? (Ch3 -> Ch5 -> resolution: Bo's cup is filled first)
 #             (4) the Big Question: doing everything just right, or something more? (recap -> SEED)
 # Visible feeling: the silent, perfect table; the soggy rule book dripping; Pip saying "Thank you, pebble"
-# alone at the pond because "pebbles don't yell about spilling"; the stool Ezra carries for Pip at the end.
-# Good manners here: please and thank you (Pip practices them all episode), and noticing others. Ezra's rules
+# alone at the pond because "pebbles don't yell about spilling"; the stool Brij carries for Pip at the end.
+# Good manners here: please and thank you (Pip practices them all episode), and noticing others. Brij's rules
 # are not bad, but he used them to catch people rather than to welcome them.
 # Bo's Story Stone: at the Harvest Supper at the old mill, young Bo, proud of his manners, called out
 # little Moss the mole for slurping; old Mr. Elkhorn slurped his own soup on purpose so Moss would feel at home.
@@ -63,7 +63,7 @@ BARNABY (happy, nod, look=pip): You may, Pip. And thank you for asking so nicely
 PIP (excited, point): Eleven, twelve... thirteen! Thirteen of twenty!
 @fx sparkles
 @sfx chime
-BARNABY (proud, look=camera): Sunshine yellow, for the day Sunny and Dash learned to listen. With their ears, and their feet.
+BARNABY (proud, look=camera): Sunshine yellow, for the day Benny and Cody learned to listen. With their ears, and their feet.
 PIP (proud, look=camera): Ears first, then feet. I still do it every day.
 BARNABY (thinking, look=camera): Today's root is good manners.
 BARNABY (thinking, look=camera, shot=close): Here's my question. Are good manners about doing everything just right... or about something more?
@@ -90,21 +90,21 @@ PIP (happy, look=camera): Please, pebble, may I sit next to you?
 @pause 0.4
 PIP (happy, look=camera): Thank you, pebble.
 MAPLE (joyful, look=camera): Oh, my stars and butter. That's the most polite pebble in the valley.
-PIP (thinking, look=maple): Mama Maple? Are manners for people, or for cups?
+PIP (thinking, look=maple): Mama Clover? Are manners for people, or for cups?
 MAPLE (happy, look=pip): What a question. What do you think?
 PIP (thinking, look=camera): I think I'll find out at the tea party.
 @enter ezra 0.12 from=left proud
 @give checklist ezra
-EZRA (proud, look=maple): Mama Maple! I'm in charge of the tea party this year. I measured everything twice.
+EZRA (proud, look=maple): Mama Clover! I'm in charge of the tea party this year. I measured everything twice.
 EZRA (proud, look=maple): And I wrote down the rules. All forty-two of them.
 MAPLE (surprised, look=ezra): Forty-two?
 EZRA (happy, look=maple): Rule one, say please. Rule two, say thank you. Rule three, napkin on your lap.
 EZRA (proud): Rule forty-two, pinkies up.
 PIP (thinking, look=ezra): I don't have pinkies. I have feathers.
 EZRA (thinking, look=pip): I'll make a rule for feathers.
-MAPLE (loving, look=ezra): Rules can help, Ezra. Just remember who the tea party is for.
+MAPLE (loving, look=ezra): Rules can help, Brij. Just remember who the tea party is for.
 EZRA (happy, nod, look=maple): The guests! And every cup will be perfect.
-NARRATOR: Ezra nodded. But he was already looking at his list.
+NARRATOR: Brij nodded. But he was already looking at his list.
 
 # ---------------------------------------------------------------- CH2: rule after rule; "too little to pour"
 === STORY | setting=fair | time=day | music=playful | chapter="Rule Number Nine"
@@ -119,7 +119,7 @@ NARRATOR: Ezra nodded. But he was already looking at his list.
 @prop honey_cakes 0.7
 @give checklist ezra
 @sfx birds
-NARRATOR: At the fair, the friends got the tea party ready. And Ezra checked his list.
+NARRATOR: At the fair, the friends got the tea party ready. And Brij checked his list.
 EZRA (determined, look=camera): Cups. Spoons. Honey cakes. Napkins, folded into little triangles.
 @sfx whoosh
 @enter dash 0.94 from=right excited
@@ -130,14 +130,14 @@ DASH (embarrassed, look=ezra): Oops. Sorry.
 GRACIE (excited, jump): I'll hang the flags! Way up high!
 @move gracie 0.86 y=high
 EZRA (angry, point, look=gracie): Rule twelve! No climbing on the tea table!
-GRACIE (surprised, look=ezra): I'm on the fence, Ezra. Not the table.
+GRACIE (surprised, look=ezra): I'm on the fence, Brij. Not the table.
 EZRA (thinking, look=gracie): Rule twelve and a half.
 @sfx boing
-EZRA (worried, fast, look=sunny): Sunny! Give me the spoons. Faster!
+EZRA (worried, fast, look=sunny): Benny! Give me the spoons. Faster!
 SUNNY (surprised, whisper, look=lily): He didn't say please.
-LILY (thinking, look=sunny): I noticed something. Ezra hasn't said please all morning. Or thank you.
+LILY (thinking, look=sunny): I noticed something. Brij hasn't said please all morning. Or thank you.
 RUBY (thinking, look=lily): And he wrote those rules himself. Rule one and rule two.
-PIP (excited, bounce, look=ezra): Ezra, can I help? Please? I can pour the tea! Thank you!
+PIP (excited, bounce, look=ezra): Brij, can I help? Please? I can pour the tea! Thank you!
 EZRA (worried, headshake, look=pip): No, Pip. You're too little. The teapot is heavy.
 EZRA (worried, look=pip): Just sit there, and don't touch anything.
 @emotion pip sad
@@ -148,7 +148,7 @@ NARRATOR: So Pip sat. Very politely. And very, very quietly.
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
-Q: Ezra needs the spoons. What could he say?
+Q: Brij needs the spoons. What could he say?
 A: Give me the spoons. Faster!
 B: Could you pass the spoons, please?
 C: Grab them, without a word
@@ -169,27 +169,27 @@ NARRATOR: Please and thank you are little words. But they tell someone, "You mat
 @prop picnic_blanket 0.54
 @prop honey_cakes 0.58
 @give checklist ezra
-EZRA (proud, look=barnaby): Welcome, guests. Grandpa Bo, sit there. Miss Olive, there. Mama Maple, there.
-BARNABY (happy, look=ezra): Thank you, Ezra. What a beautiful table.
+EZRA (proud, look=barnaby): Welcome, guests. Grandpa Bo, sit there. Miss Olive, there. Mama Clover, there.
+BARNABY (happy, look=ezra): Thank you, Brij. What a beautiful table.
 EZRA (proud, look=camera): Rule eighteen, guests say something nice about the table. Check.
 SUNNY (happy, reach): Ooh, honey cakes!
-EZRA (angry, point, look=sunny): Sunny! Rule four! Guests first!
+EZRA (angry, point, look=sunny): Benny! Rule four! Guests first!
 @emotion sunny embarrassed
 @action sunny shrink
 @pause 0.6
 DASH (happy, reach, look=maple): Could you pass the...
-EZRA (angry, look=dash): Dash! Rule nineteen! No reaching!
+EZRA (angry, look=dash): Cody! Rule nineteen! No reaching!
 @emotion dash embarrassed
 @pause 0.8
 MAPLE (happy, look=olive): Miss Olive, how was your week?
 EZRA (worried, look=maple): Shh! Rule twenty-two. No chatting during the pouring.
-MAPLE (embarrassed, whisper, look=camera): Oh. Sorry, Ezra.
+MAPLE (embarrassed, whisper, look=camera): Oh. Sorry, Brij.
 NARRATOR: Nobody talked. Nobody laughed. Every rule was followed. And the tea party was very, very quiet.
 @sfx tick
 @pause 1
 NARRATOR: Grandpa Bo finished his tea. He looked at his empty cup. Then at the teapot. But nobody noticed.
 NARRATOR: Nobody... except Pip.
-PIP (thinking, whisper, look=ezra): Ezra? Grandpa Bo's cup is empty.
+PIP (thinking, whisper, look=ezra): Brij? Grandpa Bo's cup is empty.
 EZRA (thinking, look=camera): Not now, Pip. I'm checking rule thirty.
 @move pip 0.5
 @give water_jug pip
@@ -204,8 +204,8 @@ EZRA (angry, shout, look=pip): Pip! Rule seven! No spilling! Little chicks shoul
 PIP (sad, shrink, whisper): I was only being manners.
 @exit pip to=left
 @pause 1
-NARRATOR (slow): Ezra looked down at his rule book. It was soaked with tea, dripping, page by page.
-OLIVE (loving, look=ezra): Ezra? Every rule was followed. But I wonder... was everyone welcome?
+NARRATOR (slow): Brij looked down at his rule book. It was soaked with tea, dripping, page by page.
+OLIVE (loving, look=ezra): Brij? Every rule was followed. But I wonder... was everyone welcome?
 
 # ---------------------------------------------------------------- WIGGLE BREAK (inside the story: a rule against wiggling?)
 === STORY | setting=meadow | time=day | music=playful | chapter="Shake Out the Wiggles"
@@ -224,7 +224,7 @@ OLIVE (happy, reach): Stretch up tall, like a teapot spout. Tall, tall, tall!
 ALL (happy, reach): Tall like a teapot!
 OLIVE (joyful, wiggle): Now wiggle, from your beak to your toes!
 ALL (joyful, wiggle): Wiggle, wiggle, wiggle!
-DASH (happy, look=ezra): Ezra, you're not wiggling. Is there a rule against it?
+DASH (happy, look=ezra): Brij, you're not wiggling. Is there a rule against it?
 EZRA (sad, look=dash): I don't know. That page got wet.
 RUBY (happy, look=ezra): Then here's a new one. Rule forty-three: everybody wiggles!
 @action ezra wiggle
@@ -236,7 +236,7 @@ OLIVE (loving, slow): ...and out. Now sit down softly.
 GRACIE (worried, look=olive): Miss Olive, where's Pip? He never misses the wiggles.
 LILY (sad, look=gracie): He's at the pond. He says manners are only for big kids.
 @pause 0.8
-OLIVE (thinking, look=ezra): Ezra, who are good manners for?
+OLIVE (thinking, look=ezra): Brij, who are good manners for?
 EZRA (thinking, look=olive): For doing things right?
 OLIVE (loving, look=ezra): Doing things right... for whom?
 EZRA (sad, look=camera): I'm not sure anymore.
@@ -269,17 +269,17 @@ EZRA (guilty, whisper, look=camera): He noticed. And I didn't.
 LILY (loving, look=pip): I don't think manners are only for big kids, Pip.
 PIP (sad, whisper, look=lily): Then why do I feel so little?
 @pause 1
-NARRATOR (slow): Lily didn't have an answer. So she sat with him, and with the pebble, until the sun moved.
+NARRATOR (slow): Shelly didn't have an answer. So she sat with him, and with the pebble, until the sun moved.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=5
 Q: At the tea party, who noticed that Grandpa Bo's cup was empty?
-A: Ezra, with his rule book
+A: Brij, with his rule book
 B: Pip, the littlest guest
 C: Nobody at all
 NARRATOR: Forty-two rules, and one empty cup. Who noticed? Think...
 @countdown
-NARRATOR: The littlest guest noticed. Now, what will Ezra do?
+NARRATOR: The littlest guest noticed. Now, what will Brij do?
 
 # ---------------------------------------------------------------- CH5: the mentor at the cottage; spectacles; "whose cup was empty?"
 === STORY | setting=cottage | time=day | music=warm | chapter="An Empty Cup"
@@ -293,16 +293,16 @@ BARNABY (thinking): Come in! I'd say hello properly, if I could find my spectacl
 EZRA (sad, point, look=barnaby): Grandpa Bo... they're on your head.
 @action barnaby reach
 @fx specs_down barnaby
-BARNABY (happy, look=ezra): So they are! Thank you, Ezra. They have very bad manners, wandering off like that.
+BARNABY (happy, look=ezra): So they are! Thank you, Brij. They have very bad manners, wandering off like that.
 @move ezra 0.4
 EZRA (sad, look=barnaby): I followed every rule at the tea party. But nobody smiled. And Pip won't come to school.
-BARNABY (loving, look=ezra): Ezra, let me ask you something. At your tea party, whose cup was empty?
+BARNABY (loving, look=ezra): Brij, let me ask you something. At your tea party, whose cup was empty?
 EZRA (thinking, look=barnaby): I... don't know. I was checking my list.
 BARNABY (loving, look=ezra): Mine was.
 @pause 1
 EZRA (guilty, look=barnaby): And Pip was trying to fill it. And I yelled rule seven at him.
 EZRA (sad, look=camera): I made a rule for everything. Even feathers. But I never made one for empty cups.
-BARNABY (loving, nod, look=ezra): Thank you for telling me, Ezra. You have a careful mind. Let's give it a careful heart to go with it.
+BARNABY (loving, nod, look=ezra): Thank you for telling me, Brij. You have a careful mind. Let's give it a careful heart to go with it.
 BARNABY (loving, look=ezra): Sit down. Let me tell you a story from when I was a young calf.
 @give story_stone barnaby
 
@@ -361,12 +361,12 @@ EZRA (happy, look=pip): Will you please come to a new tea party, tomorrow? As my
 PIP (thinking, look=ezra): Can I pour?
 EZRA (happy, look=pip): We'll pour together. Thank you for thinking about it.
 @emotion pip joyful
-PIP (joyful, hop, look=ezra): I forgive you, Ezra! Please, yes! Thank you!
+PIP (joyful, hop, look=ezra): I forgive you, Brij! Please, yes! Thank you!
 @action pip hug
 @fx hearts pip
 PIP (thinking, look=ezra): Is there a rule for feathers yet?
 EZRA (happy, look=pip): Yes. Feathers are always welcome.
-PIP (happy, look=lily): Lily, I don't feel so little now.
+PIP (happy, look=lily): Shelly, I don't feel so little now.
 LILY (happy, look=camera): I noticed something. The pebble looks happy too.
 
 # ---------------------------------------------------------------- RESOLUTION 2: the tea party for Pip (Pip's question answered)
@@ -387,16 +387,16 @@ NARRATOR: The cups weren't in perfect lines this time. But everyone was smiling.
 RUBY (happy, look=ezra): Is there room for one more apple?
 EZRA (happy, look=ruby): Always. I saved you a seat.
 EZRA (happy, look=pip): Pip, I noticed you couldn't reach the table. So I brought you a stool.
-PIP (joyful, look=ezra): A stool! Thank you, Ezra!
+PIP (joyful, look=ezra): A stool! Thank you, Brij!
 @move pip 0.46 y=mid
-EZRA (shy, look=sunny): Sunny, Dash, I'm sorry I called out your rules in front of everybody.
+EZRA (shy, look=sunny): Benny, Cody, I'm sorry I called out your rules in front of everybody.
 SUNNY (happy, look=ezra): That's okay. I'm sorry I grabbed. Please may I have a honey cake?
 EZRA (happy, look=sunny): Thank you for asking. Please, take two.
 @give water_jug ezra
 EZRA (happy, look=pip): Ready, Pip? Together.
 @sfx pop
-NARRATOR: Ezra held the big teapot. Pip held the very end of the handle. And Grandpa Bo's cup was filled first.
-BARNABY (loving, look=pip): Thank you, Pip. And thank you, Ezra.
+NARRATOR: Brij held the big teapot. Pip held the very end of the handle. And Grandpa Bo's cup was filled first.
+BARNABY (loving, look=pip): Thank you, Pip. And thank you, Brij.
 BARNABY (thinking, look=camera): Now, where are my spectacles? I'd like a good look at this lovely tea.
 PIP (happy, point, look=barnaby): Grandpa Bo! They're in your teacup!
 BARNABY (happy, look=pip): So they are! Well, they wanted to come to the tea party too.
@@ -406,7 +406,7 @@ EZRA (loving, look=camera): Notice who needs something.
 @pause 0.8
 OLIVE (proud, look=ezra): Who-who wrote such a wise rule?
 DASH (happy, look=ezra): A careful inventor with a careful heart.
-PIP (thinking, look=maple): Mama Maple, I found out! Manners are for people. Not for cups.
+PIP (thinking, look=maple): Mama Clover, I found out! Manners are for people. Not for cups.
 RUBY (proud, look=pip): Core-rect, Pip!
 MAPLE (joyful, look=pip): Oh, my stars and butter. What a wise little chick.
 @fx confetti
@@ -456,7 +456,7 @@ BARNABY (proud, point): Now, everyone, look up.
 @sfx chime
 NARRATOR: The fourteenth Virtue Fruit is glowing! Berry pink, like a cup of warm berry tea.
 PIP (excited, bounce): Twelve, thirteen... fourteen! Fourteen of twenty! Thank you, fruit!
-BARNABY (loving, look=ezra): That glow is a picture of the good manners growing in your heart, Ezra.
+BARNABY (loving, look=ezra): That glow is a picture of the good manners growing in your heart, Brij.
 EZRA (happy, look=pip): Pip showed me. I just measured it.
 BARNABY (happy, look=camera): Fourteen fruits glow. Six to go.
 
@@ -465,7 +465,7 @@ BARNABY (happy, look=camera): Fourteen fruits glow. Six to go.
 Q: What did Pip notice at the first tea party?
 A: Grandpa Bo's cup was empty
 B: The honey cakes were too small
-C: Ezra's rule book was missing
+C: Brij's rule book was missing
 ANSWER: A
 WHY: Noticing what someone needs is the heart of good manners.
 Q: In Grandpa Bo's story, what did old Mr. Elkhorn do when little Moss slurped his soup?
@@ -474,12 +474,12 @@ B: He slurped his own soup too, so Moss would feel welcome
 C: He left the supper
 ANSWER: B
 WHY: Good manners help other people feel welcome, not small.
-Q: What did Ezra bring Pip at the new tea party?
+Q: What did Brij bring Pip at the new tea party?
 A: A longer rule book
 B: A bigger teapot
 C: A stool, so he could reach the table
 ANSWER: C
-WHY: Ezra noticed what Pip needed. That's good manners.
+WHY: Brij noticed what Pip needed. That's good manners.
 
 === MISSION
 TEXT: When I sit down to eat, I will say please and thank you, and notice who needs something.

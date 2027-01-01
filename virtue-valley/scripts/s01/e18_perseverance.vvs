@@ -4,7 +4,7 @@ EPISODE: 18
 VIRTUE: Perseverance
 TITLE: The Kite That Wouldn't Fly
 MANTRA: Don't give up — try again, a brand-new way!
-LOGLINE: Shy Lily builds her very first kite for Kite Day on the hilltop, but it crashes twenty-six times while everyone else's flies, so she leaves it in the grass and says she's "just not a kite kind of lamb," until little Pip, who keeps getting stuck at twenty-six when he counts, and Grandpa Bo's story of the heavy bell he couldn't ring as a young calf help her rest, notice, and try again a brand-new way.
+LOGLINE: Shy Shelly builds her very first kite for Kite Day on the hilltop, but it crashes twenty-six times while everyone else's flies, so she leaves it in the grass and says she's "just not a kite kind of lamb," until little Pip, who keeps getting stuck at twenty-six when he counts, and Grandpa Bo's story of the heavy bell he couldn't ring as a young calf help her rest, notice, and try again a brand-new way.
 THUMB_TEXT: ONE MORE TRY?
 THUMB_CHAR: lily
 THUMB_EMOTION: determined
@@ -12,27 +12,27 @@ THUMB_PROP: kite_broken
 THUMB_SETTING: hilltop
 
 # Open loops: (1) what comes after twenty-six? (cold open -> Ch3 -> Ch4 -> resolution: "Twenty-seven!")
-#             (2) will Lily ever try again? (cold open -> Ch3 -> memory -> resolution)
+#             (2) will Shelly ever try again? (cold open -> Ch3 -> memory -> resolution)
 #             (3) the Big Question: what do you do when you've tried and tried, and it still doesn't work? (recap -> SEED)
 #             (4) why does the kite spin? (Ch2 "it spins" -> Ch4 Miss Olive's question -> resolution: short tail, wrong way)
-# Shown, not told: Lily won't look at the sky; she flinches when anyone says "kite"; she snaps at Pip once,
+# Shown, not told: Shelly won't look at the sky; she flinches when anyone says "kite"; she snaps at Pip once,
 # which is not like her; she leaves her kite in the grass. At the end she lets Pip hold the string.
 # Pip's own perseverance runs alongside: he learns to count past twenty, gets stuck at twenty-six, and keeps
-# starting over, cheerfully. His "twenty-seven" and Lily's twenty-seventh try arrive together.
+# starting over, cheerfully. His "twenty-seven" and Shelly's twenty-seventh try arrive together.
 # Grandpa Bo's Story Stone: as a young calf he could not ring the hilltop bell; he pulled harder and
 # harder, and quit. The old bell-keeper said, "Rest tonight. Tomorrow, watch the bell first." Little pulls at
 # the right moment. He didn't get stronger; he rested, noticed, and tried a new way.
-# Lily's tail is made from her spring wool (her Treasure Day treasure, Ep 16). Never "wind": it is a breeze.
+# Shelly's tail is made from her spring wool (her Treasure Day treasure, Ep 16). Never "wind": it is a breeze.
 
 # ---------------------------------------------------------------- HOOK: try twenty-four, twenty-five, twenty-six
 === COLD_OPEN | setting=hilltop | time=sunset | music=tension
 @cast lily 0.28 determined facing=right
 @cast pip 0.66 excited facing=left
 @give kite lily
-NARRATOR (whisper): This is Lily, the quietest lamb in Virtue Valley. And this is Lily's very first kite.
+NARRATOR (whisper): This is Shelly, the quietest lamb in Virtue Valley. And this is Shelly's very first kite.
 NARRATOR: She has tried to fly it... a lot.
 LILY (determined, whisper): One more. Just one more.
-PIP (excited, bounce): Try twenty-four! Go, Lily!
+PIP (excited, bounce): Try twenty-four! Go, Shelly!
 @run lily 0.5
 @sfx whoosh
 @sfx boing
@@ -52,9 +52,9 @@ PIP (determined, look=lily): Try twenty-six! You can do it!
 @pause 1
 LILY (sad, whisper, shot=close): Maybe I'm just not a kite kind of lamb.
 @move lily 0.2
-PIP (thinking, look=lily): Lily? What comes after twenty-six?
+PIP (thinking, look=lily): Shelly? What comes after twenty-six?
 @pause 1
-NARRATOR (slow): Twenty-six tries. Twenty-six crashes. What comes after twenty-six? Will Lily ever find out?
+NARRATOR (slow): Twenty-six tries. Twenty-six crashes. What comes after twenty-six? Will Shelly ever find out?
 @sfx whoosh
 
 === TITLE
@@ -70,7 +70,7 @@ PIP (excited, bounce, look=barnaby): Peep! Can I count? I'm practicing big numbe
 BARNABY (happy, nod, look=pip): Go ahead, Pip.
 @fx sparkles
 PIP (excited, point, fast): One, two, three, all the way up to... seventeen! Seventeen of twenty!
-BARNABY (proud, look=camera): The newest one is golden brown. For Sunny's two fair halves.
+BARNABY (proud, look=camera): The newest one is golden brown. For Benny's two fair halves.
 BARNABY (thinking, look=camera): Today's root has a big name. Perseverance. It means you keep going, even when something is hard.
 BARNABY (thinking, look=camera, shot=close): Here's my question. What do you do when you've tried and tried, and it still doesn't work?
 BARNABY (happy, look=camera): Keep this question in your pocket.
@@ -78,16 +78,16 @@ BARNABY (happy, look=camera): Keep this question in your pocket.
 PIP (proud, look=camera): Wing up. Question in. Wing down. Peep!
 @pause 0.6
 
-# ---------------------------------------------------------------- PART 1, CHAPTER 1: the want (Lily's first kite; Pip's big numbers)
-=== STORY | setting=bakery | time=day | music=pastoral | chapter="Lily's First Kite"
+# ---------------------------------------------------------------- PART 1, CHAPTER 1: the want (Shelly's first kite; Pip's big numbers)
+=== STORY | setting=bakery | time=day | music=pastoral | chapter="Shelly's First Kite"
 @caption The day before Kite Day...
 @cast lily 0.4 happy facing=right
 @cast pip 0.26 excited facing=right
 @cast maple 0.68 happy facing=left
 @prop kite 0.52 y=table
-NARRATOR: Lily was making something at Mama Maple's big bakery table. Very carefully.
-MAPLE (happy, look=lily): A kite! Did you make that all by yourself, Lily?
-LILY (shy, nod, look=maple): Sticks from the Old Oak. Paper from Ezra. And a tail made from my spring wool.
+NARRATOR: Shelly was making something at Mama Clover's big bakery table. Very carefully.
+MAPLE (happy, look=lily): A kite! Did you make that all by yourself, Shelly?
+LILY (shy, nod, look=maple): Sticks from the Old Oak. Paper from Brij. And a tail made from my spring wool.
 MAPLE (happy): And a little of my flour paste, to hold it all together.
 LILY (shy, look=maple): Every Kite Day, I just watch everyone else's kites. This year, I want mine up there too.
 LILY (shy, look=camera): Way up high. Over the whole valley.
@@ -103,12 +103,12 @@ LILY (happy, look=pip): Twenty-one. Then twenty-two. Lots more.
 PIP (surprised, look=camera): Lots more? Then I'd better start practicing.
 @enter gracie 0.88 from=right excited
 GRACIE (excited, look=lily): Ooh, a kite! Can I test it? I'll climb the bakery roof and throw it!
-LILY (shy, headshake, look=gracie): No, thank you, Gracie. I want to fly it myself.
+LILY (shy, headshake, look=gracie): No, thank you, Gigi. I want to fly it myself.
 GRACIE (happy, look=lily): Then I'll cheer from the roof!
 @give kite lily
 LILY (happy, look=camera): Tomorrow, my kite flies.
 
-# ---------------------------------------------------------------- PART 1, CHAPTER 2: Kite Day; everyone's kite flies but Lily's
+# ---------------------------------------------------------------- PART 1, CHAPTER 2: Kite Day; everyone's kite flies but Shelly's
 === STORY | setting=hilltop | time=day | music=playful | chapter="Kite Day"
 @caption Kite Day, on the hilltop...
 @cast dash 0.16 excited facing=right
@@ -125,7 +125,7 @@ RUBY (proud, point): Mine is the highest. Core-rect!
 EZRA (happy, look=ruby): Mine is exactly in the middle. I measured.
 @enter gracie 0.92 from=right excited
 GRACIE (excited, look=camera): Mine got stuck in a tree! So I climbed up and launched it from there!
-PIP (excited, bounce, look=lily): Your turn, Lily! I'll count. Try one!
+PIP (excited, bounce, look=lily): Your turn, Shelly! I'll count. Try one!
 @run lily 0.6
 @sfx whoosh
 @sfx boing
@@ -133,10 +133,10 @@ NARRATOR: Up, around and around... and down.
 PIP (happy, look=lily): Try two!
 @run lily 0.4
 @sfx boing
-DASH (excited, look=lily): Run faster, Lily! Like me!
-NARRATOR: So Lily ran faster. Tries three, four, five and six. Around and around, and down.
+DASH (excited, look=lily): Run faster, Shelly! Like me!
+NARRATOR: So Shelly ran faster. Tries three, four, five and six. Around and around, and down.
 SUNNY (happy, look=lily): Throw it higher!
-NARRATOR: So she threw it higher. Tries seven, eight and nine. Around and around... and right onto Sunny's sandwich.
+NARRATOR: So she threw it higher. Tries seven, eight and nine. Around and around... and right onto Benny's sandwich.
 @sfx splash
 SUNNY (surprised, look=camera): My sandwich! Oh, it's fine. Kites are crunchy.
 @sfx boing
@@ -145,20 +145,20 @@ LILY (determined, whisper): One more. Just one more.
 PIP (determined, look=lily): Then try ten! Ten is my favorite.
 @fx timelapse
 NARRATOR: Try ten. Try fifteen. Try twenty.
-PIP (thinking, look=camera): Twenty... twenty-what? Twenty-one! Lily said there's more.
-EZRA (happy, look=lily): Lily, do you want me to measure your kite? Maybe something is off.
+PIP (thinking, look=camera): Twenty... twenty-what? Twenty-one! Shelly said there's more.
+EZRA (happy, look=lily): Shelly, do you want me to measure your kite? Maybe something is off.
 LILY (shy, headshake, look=ezra): Not yet, thank you. I want to try a little more.
-NARRATOR: One by one, all the other kites came down for lunch. But Lily kept trying.
+NARRATOR: One by one, all the other kites came down for lunch. But Shelly kept trying.
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
-Q: Lily's kite has crashed twenty times. What would you do?
+Q: Shelly's kite has crashed twenty times. What would you do?
 A: Quit, and go home
 B: Take a rest, then try again
 C: Stomp on the kite
 NARRATOR: What would you do? Say A, B, or C out loud!
 @countdown
-NARRATOR: Twenty crashes is a lot. Let's see what Lily does.
+NARRATOR: Twenty crashes is a lot. Let's see what Shelly does.
 
 # ---------------------------------------------------------------- PART 1, CHAPTER 3: twenty-six (the cold open, caught up); the wrong turn
 === STORY | setting=hilltop | time=sunset | music=tension | chapter="Twenty-Six"
@@ -166,7 +166,7 @@ NARRATOR: Twenty crashes is a lot. Let's see what Lily does.
 @cast lily 0.34 tired facing=right
 @cast pip 0.66 determined facing=left
 @give kite lily
-NARRATOR: The sun was going down. Everyone else had gone home for supper. Everyone but Lily and Pip.
+NARRATOR: The sun was going down. Everyone else had gone home for supper. Everyone but Shelly and Pip.
 PIP (determined, look=lily): Try twenty-four!
 @run lily 0.5
 @sfx boing
@@ -183,9 +183,9 @@ PIP (determined, look=lily): Twenty-six! You can do it!
 @pause 1
 NARRATOR: This time, the kite came down so hard, its paper ripped.
 @action lily lean
-NARRATOR: Lily tried to smooth the paper flat. But her hooves were shaking.
+NARRATOR: Shelly tried to smooth the paper flat. But her hooves were shaking.
 LILY (sad, whisper, shot=close): Maybe I'm just not a kite kind of lamb.
-PIP (thinking, look=lily): Lily? What comes after twenty-six?
+PIP (thinking, look=lily): Shelly? What comes after twenty-six?
 LILY (sad, look=pip): Nothing comes after twenty-six, Pip. I'm done.
 @pause 0.8
 LILY (hurt, look=camera): Kites are silly anyway. I don't even like kites.
@@ -195,7 +195,7 @@ LILY (angry, look=pip): Then go count something else, Pip!
 @emotion pip hurt
 @action pip shrink
 @pause 1.2
-NARRATOR (slow): Lily had never said anything sharp before. Not ever.
+NARRATOR (slow): Shelly had never said anything sharp before. Not ever.
 @emotion lily guilty
 LILY (guilty, whisper): I... I have to go home.
 @exit lily to=left
@@ -219,7 +219,7 @@ ALL (happy, reach): Tall like a tree!
 OLIVE (joyful, wiggle): Now wiggle like a kite tail in the breeze!
 @action lily shrink
 PIP (excited, wiggle): Wiggle, wiggle, wiggle!
-OLIVE (loving, look=lily): A tiny wiggle is still a wiggle, Lily.
+OLIVE (loving, look=lily): A tiny wiggle is still a wiggle, Shelly.
 @music warm
 OLIVE (loving, breathe, slow): Now one slow breath in... and out.
 @pause 2
@@ -255,11 +255,11 @@ RUBY (embarrassed, look=ezra): Practice, practice.
 PIP (determined, look=olive): Twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty...
 @pause 0.8
 PIP (thinking, look=olive): I'm stuck at twenty-six again. Start over! One, two, three...
-OLIVE (happy, look=lily): And Lily? What's your hardest thing?
+OLIVE (happy, look=lily): And Shelly? What's your hardest thing?
 LILY (sad, look=olive): I don't have one anymore. I quit it.
 @emotion lily sad
-NARRATOR: All morning, Lily didn't look at the sky. Not once. And when Dash said "kite," she flinched.
-OLIVE (thinking, look=lily): Lily, may I ask you something? What did your kite do, each time before it fell?
+NARRATOR: All morning, Shelly didn't look at the sky. Not once. And when Cody said "kite," she flinched.
+OLIVE (thinking, look=lily): Shelly, may I ask you something? What did your kite do, each time before it fell?
 LILY (sad, look=olive): It spun. Around and around. Then down.
 OLIVE (loving, look=lily): Every fall tells us something. Let's think it through together.
 LILY (hurt, look=olive): I don't want to think about kites, Miss Olive.
@@ -269,7 +269,7 @@ LILY (thinking, look=pip): Pip, why don't you just quit?
 PIP (determined, look=lily): Because the next number is right after twenty-six. I can almost feel it.
 @pause 1
 @emotion lily thinking
-NARRATOR: Lily said nothing. But she looked toward the hilltop. Just for a moment.
+NARRATOR: Shelly said nothing. But she looked toward the hilltop. Just for a moment.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=6
@@ -288,13 +288,13 @@ NARRATOR: Pip believes the next try could be the one. That's a very strong littl
 @sfx birds
 @fx ripple
 NARRATOR: Down by the pond, Pip was practicing all by himself. He was counting lily pads.
-PIP (happy, point, look=camera): Lily pads! Like Lily. Twenty-four, twenty-five, twenty-six, twenty...
+PIP (happy, point, look=camera): Shelly pads! Like Shelly. Twenty-four, twenty-five, twenty-six, twenty...
 @pause 0.8
 PIP (sad, look=camera): Stuck again.
 @enter lily 0.16 from=left shy
 @action lily hide
-NARRATOR: Lily came down the path. She wanted to say sorry. But she hid behind the tall reeds instead.
-PIP (sad, whisper): Lily isn't a kite kind of lamb. Maybe I'm not a big-number kind of chick.
+NARRATOR: Shelly came down the path. She wanted to say sorry. But she hid behind the tall reeds instead.
+PIP (sad, whisper): Shelly isn't a kite kind of lamb. Maybe I'm not a big-number kind of chick.
 @emotion lily worried
 @pause 1.2
 LILY (worried, whisper, look=camera): Oh no. He's saying my words.
@@ -303,7 +303,7 @@ LILY (worried, whisper, look=camera): Oh no. He's saying my words.
 PIP (determined, look=camera): No. I'm a try-again kind of chick. One, two, three...
 @fx ripple
 @pause 0.6
-NARRATOR (slow): Lily watched the littlest chick in the valley start all over again. Then she turned, and walked up the hill.
+NARRATOR (slow): Shelly watched the littlest chick in the valley start all over again. Then she turned, and walked up the hill.
 @exit lily to=left
 
 # ---------------------------------------------------------------- PART 2, CHAPTER 6: the mentor, the kite in the grass
@@ -313,8 +313,8 @@ NARRATOR (slow): Lily watched the littlest chick in the valley start all over ag
 @prop kite_broken 0.5
 @sfx birds
 @enter lily 0.18 from=left shy
-NARRATOR: That evening, Lily climbed back up the hilltop, all by herself.
-BARNABY (happy, look=lily): Ah, Lily. I found this kite lying in the grass. I thought someone might come back for it.
+NARRATOR: That evening, Shelly climbed back up the hilltop, all by herself.
+BARNABY (happy, look=lily): Ah, Shelly. I found this kite lying in the grass. I thought someone might come back for it.
 BARNABY (embarrassed, look=lily): I even tried to fly it myself. It landed on my head. Right on my spectacles.
 LILY (shy, look=barnaby): It's mine, Grandpa. It's broken. It never flew.
 @move lily 0.38
@@ -322,7 +322,7 @@ LILY (sad, look=barnaby): I tried twenty-six times. Everybody else's flew on the
 LILY (sad, shot=close): And yesterday, I said something sharp to Pip. That's not like me at all.
 @pause 0.8
 LILY (worried, look=barnaby): And today, Pip almost quit too, because of my words. But he didn't.
-BARNABY (loving, nod, look=lily): The littlest ones are always listening. Thank you for telling me, Lily.
+BARNABY (loving, nod, look=lily): The littlest ones are always listening. Thank you for telling me, Shelly.
 BARNABY (loving, look=lily): Trying and trying can wear a heart out.
 BARNABY (happy, point): Do you see that bell, up in the tower?
 LILY (thinking, look=barnaby): The big bell? That rings on Harvest Night?
@@ -362,7 +362,7 @@ BARNABY (happy, look=camera): Little pulls, at just the right moment. Pull, and 
 BARNABY (joyful, look=lily): And the whole valley heard it ring!
 @memory off
 @pause 0.8
-BARNABY (loving, look=lily): I didn't get any stronger that night, Lily. I rested. I noticed. And I tried a new way.
+BARNABY (loving, look=lily): I didn't get any stronger that night, Shelly. I rested. I noticed. And I tried a new way.
 LILY (thinking, look=camera, shot=close): Rest. Notice. Try a new way.
 LILY (thinking, look=barnaby): My kite spun around and around, every single time. Maybe it was trying to tell me something.
 BARNABY (loving, look=lily): Maybe it was. What will you do?
@@ -381,18 +381,18 @@ LILY (shy, look=barnaby): But first, I need to say sorry to a little chick.
 @prop kite_broken 0.5
 @enter lily 0.34 from=left determined
 LILY (guilty, look=pip): Pip, I'm sorry I said, "Go count something else." You were helping me, and I was sharp.
-PIP (happy, look=lily): I forgive you, Lily. I counted clouds instead. There were nine.
+PIP (happy, look=lily): I forgive you, Shelly. I counted clouds instead. There were nine.
 LILY (shy, look=pip): Will you count my tries again? Starting at twenty-seven?
 PIP (determined, nod): I'm still stuck at twenty-six. But I'll keep trying too.
 @move lily 0.48
 @action lily lean
-NARRATOR: This time, Lily didn't run. First, she noticed.
+NARRATOR: This time, Shelly didn't run. First, she noticed.
 LILY (thinking, look=ezra): I noticed something. The tail is shorter than the kite. Is that why it spins?
 EZRA (thinking, look=lily): Let me measure. Yes! A spinning kite needs a longer tail. About twice as long.
 @give wool_thread lily
 LILY (determined, look=camera): Then I'll add the rest of my spring wool. My treasure.
 @sfx rustle
-NARRATOR: She tied on more wool. She patched the rip with Mama Maple's flour paste.
+NARRATOR: She tied on more wool. She patched the rip with Mama Clover's flour paste.
 @swap kite_broken kite
 @fx sparkles lily
 @sfx sparkle
@@ -400,7 +400,7 @@ LILY (thinking, look=gracie): And I noticed something else. Look at the grass. I
 GRACIE (surprised, look=lily): Leaping lettuce! The breeze is coming from over there.
 LILY (thinking, look=camera): All twenty-six times, I ran with the breeze behind me. This time, I'll face into it.
 DASH (excited, look=lily): Want me to run it for you? Super fast?
-LILY (loving, look=dash): Thank you, Dash. But this one, I want to do myself.
+LILY (loving, look=dash): Thank you, Cody. But this one, I want to do myself.
 @give kite lily
 @pause 0.6
 PIP (determined, look=lily): Ready? Twenty-six was the last one. So this one is twenty...
@@ -420,7 +420,7 @@ GRACIE (joyful, cheer, look=lily): Way up high, over the whole valley!
 EZRA (proud, look=lily): Twenty-seven tries. I wrote every one down.
 @enter ruby 0.92 from=right happy
 @enter sunny 0.08 from=left happy
-RUBY (surprised, look=lily): It's higher than mine! Lily, you were right to keep going.
+RUBY (surprised, look=lily): It's higher than mine! Shelly, you were right to keep going.
 RUBY (proud, look=camera): See? I'm practicing.
 SUNNY (happy, look=camera): And this time, no sandwiches were harmed!
 LILY (loving, look=pip): Pip, hold the string with me. We found twenty-seven together.
@@ -437,7 +437,7 @@ BARNABY (proud, look=lily): Pull, and wait. Pull, and wait. You found it all by 
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
-NARRATOR: Lily rested, noticed, and tried again. Let's say it together!
+NARRATOR: Shelly rested, noticed, and tried again. Let's say it together!
 
 # ---------------------------------------------------------------- MISS OLIVE'S CHALKBOARD: three seeds of perseverance
 === DIAGRAM | kind=seeds | title="Miss Olive's Chalkboard"
@@ -450,7 +450,7 @@ OLIVE (happy, look=pip): That helps, Pip! And perseverance has three seeds.
 @reveal s1
 OLIVE (loving): Seed one is Rest. Take a breath, and come back. Resting isn't quitting.
 @reveal s2
-OLIVE (thinking): Seed two is Notice. What is the problem telling you? Lily's kite kept spinning.
+OLIVE (thinking): Seed two is Notice. What is the problem telling you? Shelly's kite kept spinning.
 @reveal s3
 OLIVE (proud): Seed three is Try again, a brand-new way. Like a longer tail, and facing the breeze.
 LILY (shy, look=camera): Rest, notice, try. I'll keep all three.
@@ -475,18 +475,18 @@ BARNABY (proud, point): Now, everyone, look up.
 NARRATOR: The eighteenth Virtue Fruit is glowing! Clay red, warm as a flowerpot in the sun.
 PIP (excited, bounce): One, two... I'll skip to the end. Eighteen! Eighteen of twenty!
 PIP (proud, look=camera): Eighteen is easy. It comes way before twenty-six.
-BARNABY (loving, look=lily): That glow is a picture of the perseverance growing in you, Lily. Twenty-seven tries deep.
+BARNABY (loving, look=lily): That glow is a picture of the perseverance growing in you, Shelly. Twenty-seven tries deep.
 LILY (shy, look=pip): And in Pip. He never stopped counting.
 BARNABY (happy, look=camera): Eighteen fruits glow. Just two more to grow.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: Why did Lily's kite keep spinning and falling?
+Q: Why did Shelly's kite keep spinning and falling?
 A: Its tail was too short, and she ran the wrong way
 B: Kites can't fly on hilltops
-C: Dash was running too fast
+C: Cody was running too fast
 ANSWER: A
-WHY: Lily noticed the short tail and the bending grass. Then she tried a brand-new way.
+WHY: Shelly noticed the short tail and the bending grass. Then she tried a brand-new way.
 Q: In Grandpa Bo's story, how did young Bo finally ring the big bell?
 A: He pulled harder and harder
 B: He rested, watched, and pulled at just the right moment
@@ -498,7 +498,7 @@ A: Twenty
 B: One hundred
 C: Twenty-seven
 ANSWER: C
-WHY: Pip got stuck again and again. He kept starting over, until twenty-seven came, right along with Lily's kite.
+WHY: Pip got stuck again and again. He kept starting over, until twenty-seven came, right along with Shelly's kite.
 
 === MISSION
 TEXT: When something is hard, I will rest, notice, and try again a new way.
@@ -525,7 +525,7 @@ HOST: And tell them about something you had to try many times. Your stories of s
 @prop wagon 0.2
 NARRATOR: Next time on Virtue Valley... it's Harvest Day in Mother Applewood's orchard, with rain clouds on the way!
 EZRA (excited, look=camera): I'm inventing a machine that picks a hundred apples an hour!
-PIP (happy, look=ezra): Ezra, can you lift me up? I can't reach the apples.
+PIP (happy, look=ezra): Brij, can you lift me up? I can't reach the apples.
 EZRA (thinking, look=camera): Not now, Pip. I'm busy helping.
 @pause 0.8
 NARRATOR: Busy helping... but helping who? Find out next time.

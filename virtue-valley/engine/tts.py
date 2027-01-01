@@ -574,15 +574,15 @@ VOICES_V4 = {
     "NARRATOR": ("af_heart", 0.0, 0.0, 1.0),        # warm storyteller
     "HOST": ("af_heart", 0.0, 0.0, 1.0),
     "bo": ("am_michael", -1.5, -0.8, 0.9),          # Grandpa Bo: warm, slow, low
-    "clover": ("af_sarah", 0.0, 0.0, 0.98),         # Mama Maple: warm mother
+    "clover": ("af_sarah", 0.0, 0.0, 0.98),         # Mama Clover: warm mother
     "olive": ("af_kore", -0.5, -0.3, 0.96),         # Miss Olive: calm, low, wise
     "applewood": ("af_kore", -1.5, -0.8, 0.9),      # Mother Applewood: old and soft
-    "gigi": ("af_bella", 2.0, 0.6, 1.03),           # Gracie (~250 Hz)
-    "shelly": ("af_nicole", 3.5, 1.5, 0.98),        # Lily: soft, shy
+    "gigi": ("af_bella", 2.0, 0.6, 1.03),           # Gigi (~250 Hz)
+    "shelly": ("af_nicole", 3.5, 1.5, 0.98),        # Shelly: soft, shy
     "ruby": ("af_aoede", 2.5, 1.0, 1.02),           # Ruby: bright, confident
-    "benny": ("af_river", 2.0, 1.0, 1.0),           # Sunny (~195 Hz)
-    "cody": ("af_nova", 2.0, 1.2, 1.05),            # Dash: quick, high energy (~240 Hz)
-    "brij": ("af_alloy", 2.0, 1.0, 0.98),           # Ezra: calm, a little older (~175 Hz)
+    "benny": ("af_river", 2.0, 1.0, 1.0),           # Benny (~195 Hz)
+    "cody": ("af_nova", 2.0, 1.2, 1.05),            # Cody: quick, high energy (~240 Hz)
+    "brij": ("af_alloy", 2.0, 1.0, 0.98),           # Brij: calm, a little older (~175 Hz)
     "pip": ("af_bella", 4.5, 2.5, 1.0),             # Pip: the littlest (~285 Hz)
 }
 TAGS_V4 = {"happy": "[happy]", "joyful": "[happy]", "excited": "[happy]", "proud": "[happy]",

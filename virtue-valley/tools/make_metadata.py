@@ -32,12 +32,12 @@ CHAR_TAG = {"bo": "Grandpa Bo the buffalo", "clover": "Mama Clover the cow", "gi
             "ruby": "Ruby the apple", "benny": "Benny the banana", "cody": "Cody the carrot", "brij": "Brij the brinjal",
             "applewood": "Mother Applewood"}
 # The five-season cast (SEASON: header); script ids are the new names, which the engine maps onto the drawings.
-CHAR_TAG_V4 = {"barnaby": "Grandpa Bo the water buffalo", "maple": "Mama Maple the cow", "gracie": "Gracie the goat",
-               "lily": "Lily the lamb", "ruby": "Ruby the apple", "sunny": "Sunny the banana", "dash": "Dash the carrot",
-               "ezra": "Ezra the eggplant", "pip": "Pip the chick", "olive": "Miss Olive the owl",
+CHAR_TAG_V4 = {"barnaby": "Grandpa Bo the water buffalo", "maple": "Mama Clover the cow", "gracie": "Gigi the goat",
+               "lily": "Shelly the lamb", "ruby": "Ruby the apple", "sunny": "Benny the banana", "dash": "Cody the carrot",
+               "ezra": "Brij the eggplant", "pip": "Pip the chick", "olive": "Miss Olive the owl",
                "applewood": "Mother Applewood"}
-CAST_V4 = ("Grandpa Bo the water buffalo, Mama Maple the cow, Miss Olive the owl, Gracie the goat, Lily the lamb, "
-           "Ruby the apple, Sunny the banana, Dash the carrot, Ezra the eggplant and little Pip the chick")
+CAST_V4 = ("Grandpa Bo the water buffalo, Mama Clover the cow, Miss Olive the owl, Gigi the goat, Shelly the lamb, "
+           "Ruby the apple, Benny the banana, Cody the carrot, Brij the eggplant and little Pip the chick")
 S_TAGS = ["character building for kids", "virtues for kids", "good habits for kids", "kindergarten stories",
           "preschool cartoon", "calm cartoons for kids", "slow TV for kids", "animal cartoon", "fruit cartoon",
           "homeschool", "life lessons for kids", "emotional intelligence for kids"]
@@ -279,7 +279,7 @@ def describe_season(ep, plan):
                  f"This is episode {num} of 20; watch in order to see the Golden Blossom bloom on Harvest Night.")
     lines.append(f"#VirtueValley #{v.replace(' ', '').replace('-', '')} #KidsStories #MoralStories #CharacterEducation")
     lines.append("```\n")
-    star = CHAR_TAG_V4.get(h.get("THUMB_CHAR", "").split(",")[0].strip().lower(), "Gracie the goat")
+    star = CHAR_TAG_V4.get(h.get("THUMB_CHAR", "").split(",")[0].strip().lower(), "Gigi the goat")
     tags = BASE_TAGS[:8] + S_TAGS + [v.lower(), f"{v.lower()} for kids", f"{v.lower()} story", "Grandpa Bo", star]
     lines.append("## Tags\n")
     lines.append(", ".join(tags) + "\n")

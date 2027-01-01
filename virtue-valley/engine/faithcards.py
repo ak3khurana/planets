@@ -265,7 +265,7 @@ def verse_card(r, c, plan, t, rel, state):
         u = t - read[0] + 0.2
         kk = ease_out_back(clamp(u / 0.45, 0, 1))
         c.save(); c.translate(960, top - 92); c.scale(kk, kk)
-        ribbon(c, 0, 0, "LISTEN TO GRANDPA BARNABY" if five_season() else "LISTEN TO GRANDPA BO", soft("#2fb7a8"), 44)
+        ribbon(c, 0, 0, "LISTEN TO GRANDPA BO", soft("#2fb7a8"), 44)
         c.restore()
     # bible, storyteller, friends
     open_bible(c, 960, 905, 520, t, clamp(rel / 0.6, 0, 1))

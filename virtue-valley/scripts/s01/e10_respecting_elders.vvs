@@ -85,7 +85,7 @@ PIP (proud, look=camera): Under my wing. With the other nine.
 @sfx birds
 BARNABY (happy, look=camera): Good morning! Today is my Long Walk. Once a year, all the way around the valley, to the top of Lookout Hill.
 DASH (excited, bounce, look=barnaby): Race you to the top!
-BARNABY (happy, headshake, look=dash): It's not a race, Dash. It's a walk. A long, slow walk, with eleven stops, and a story at every one.
+BARNABY (happy, headshake, look=dash): It's not a race, Cody. It's a walk. A long, slow walk, with eleven stops, and a story at every one.
 GRACIE (worried, look=dash): Eleven stories?
 SUNNY (happy, look=barnaby): Do the stops have snacks?
 MAPLE (happy, look=sunny): I'll meet you at the top with a picnic supper. Bo always gets there just as the sun goes down.
@@ -125,7 +125,7 @@ BARNABY (happy, look=pip): This is stop number two. Did I ever tell you about th
 GRACIE (tired, sigh, look=barnaby): Yes, Grandpa. Two times.
 BARNABY (happy, look=gracie): Well, it was a very fast snail. And it was a very hot day...
 @action dash sigh
-NARRATOR: And while Grandpa Bo talked, Dash began to copy him.
+NARRATOR: And while Grandpa Bo talked, Cody began to copy him.
 @emotion dash sneaky
 DASH (sneaky, slow, look=gracie): Look at me. I'm a slow old buffalo. One big hoof.
 @action gracie cover
@@ -172,7 +172,7 @@ GRACIE (excited, look=ruby): Come on, Ruby! Hurry!
 @emotion ruby guilty
 @exit ruby to=right
 LILY (worried, look=barnaby): Grandpa? Are you okay?
-BARNABY (loving, look=lily): Go on, Lily. I'm slow, but I always come.
+BARNABY (loving, look=lily): Go on, Shelly. I'm slow, but I always come.
 @exit lily to=right
 @pause 0.8
 @emotion barnaby sad
@@ -345,7 +345,7 @@ OLIVE (loving, look=camera): Who-who. Now that's the sound of good listening.
 @cast barnaby 0.88 loving facing=left
 @give story_stone barnaby
 NARRATOR: Grandpa Bo turned his smooth Story Stone over in his muddy hooves.
-BARNABY (happy, look=dash): When I was a young calf, I was quick. Not as quick as you, Dash. But quick.
+BARNABY (happy, look=dash): When I was a young calf, I was quick. Not as quick as you, Cody. But quick.
 BARNABY (happy): My grandpa, Grandpa Rowan, was the slowest buffalo in the valley. Every year he walked the Long Walk. And one year, he took me.
 BARNABY (guilty): He stopped at every tree and told a story. I rolled my eyes. I copied his slow walk behind his back.
 @emotion gracie embarrassed
@@ -439,7 +439,7 @@ MAPLE (joyful, look=barnaby): Right on time! Oh, my stars and butter. Muddy to t
 BARNABY (happy, look=camera): Stop number eleven. The top of Lookout Hill.
 BARNABY (loving): Grandpa Rowan brought me here at the end of my first Long Walk. He said, "Now you know the way. One day, you'll show someone else."
 LILY (happy, look=barnaby): I noticed something. You can see the whole valley from up here. The bakery, the river, the Virtue Tree.
-BARNABY (loving, look=lily): That's the thing about elders, Lily. We've walked a long way. So we can see a long way.
+BARNABY (loving, look=lily): That's the thing about elders, Shelly. We've walked a long way. So we can see a long way.
 @give honey_cakes sunny
 SUNNY (joyful, look=maple): Honey cakes! That's bananas! The longest walk, and the yummiest stop.
 EZRA (proud, look=camera): I wrote down all eleven stories. My favorite is stop number seven. The winter the river froze.
@@ -556,7 +556,7 @@ NARRATOR: Next time on Virtue Valley... One Basket of Berries! It's a dry summer
 GRACIE (excited, look=camera): Leaping lettuce! The best berry bush in the whole valley! Finders keepers. They're all mine!
 PIP (surprised, look=gracie): All of them?
 GRACIE (sneaky, whisper, look=pip): Shh. Nobody can know.
-NARRATOR: When there's only a little to go around, will Gracie keep it all? Or will she open her hands?
+NARRATOR: When there's only a little to go around, will Gigi keep it all? Or will she open her hands?
 @pause 1
 NARRATOR (slow): Until then, slow down and listen. Goodbye, friends!
 

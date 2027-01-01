@@ -4,7 +4,7 @@ EPISODE: 4
 VIRTUE: Kindness
 TITLE: The Secret Kindness Keeper
 MANTRA: One kind deed makes ripples that travel far.
-LOGLINE: When secret kindnesses start appearing all over Virtue Valley, Detective Gracie and her Deputy Pip follow a trail of tiny white threads, while Dash chases a Kindness Badge that doesn't exist, until a shy friend and Grandpa Bo's story of one long, cold winter show them why the quietest kindness travels the farthest.
+LOGLINE: When secret kindnesses start appearing all over Virtue Valley, Detective Gigi and her Deputy Pip follow a trail of tiny white threads, while Cody chases a Kindness Badge that doesn't exist, until a shy friend and Grandpa Bo's story of one long, cold winter show them why the quietest kindness travels the farthest.
 THUMB_TEXT: WHO DID THIS?
 THUMB_CHAR: gracie
 THUMB_EMOTION: surprised
@@ -13,9 +13,9 @@ THUMB_SETTING: garden
 
 # Open loops: (1) who is the secret helper, and why stay a secret? (cold open -> Ch 4)
 #             (2) Bo's question: if nobody ever finds out, does a kindness still count? (recap -> link scene -> SEED)
-#             (3) Gracie's announced big reveal at the bakery tomorrow (Ch 3 -> Ch 4 -> "Case Closed")
-#             (4) the firewood Dash knocks over (Ch 2 -> "The Quietest Carrot")
-# Visible feeling: Dash's checklist (dragged, then dropped); Gracie's sigh at sunset; the glow on Lily, then on Dash.
+#             (3) Gigi's announced big reveal at the bakery tomorrow (Ch 3 -> Ch 4 -> "Case Closed")
+#             (4) the firewood Cody knocks over (Ch 2 -> "The Quietest Carrot")
+# Visible feeling: Cody's checklist (dragged, then dropped); Gigi's sigh at sunset; the glow on Shelly, then on Cody.
 # Bakery stage: shelf x 0.21-0.47, table x 0.41-0.68, oven far right (0.85); firewood (planks) beside the oven.
 
 # ---------------------------------------------------------------- HOOK: the midnight mending (open loop 1)
@@ -67,8 +67,8 @@ PIP (thinking, look=camera): A gold one. A blue one. A pink one!
 @fx sparkles
 @sfx chime
 PIP (joyful, hop, look=camera): Three of twenty!
-BARNABY (proud, point): Honesty, from Gracie's mended honey pot. Integrity, from Ruby's honest race.
-BARNABY (loving): And compassion, from the day Dash sat down beside Sunny.
+BARNABY (proud, point): Honesty, from Gigi's mended honey pot. Integrity, from Ruby's honest race.
+BARNABY (loving): And compassion, from the day Cody sat down beside Benny.
 PIP (thinking, look=barnaby): Is twenty a lot?
 BARNABY (happy, look=pip): Twenty is all your fingers and all your toes.
 @emotion pip surprised
@@ -98,7 +98,7 @@ PIP (thinking, headshake, look=gracie): Not me. I was sleeping.
 @action gracie lean
 GRACIE (surprised, point): Leaping lettuce! A tiny white thread, tied in a knot!
 @emote gracie idea
-GRACIE (determined, hips, look=camera): A mystery! Detective Gracie is on the case!
+GRACIE (determined, hips, look=camera): A mystery! Detective Gigi is on the case!
 PIP (excited, bounce, look=gracie): Me too! Me too!
 GRACIE (happy, look=pip): Then you can be my deputy. Deputy Pip!
 PIP (thinking, look=gracie): What's a deputy?
@@ -133,7 +133,7 @@ BARNABY (thinking, look=camera): A Kindness Badge? Oh, dear me.
 @give notebook gracie
 GRACIE (determined, look=pip): Deputy, a good detective writes down every clue.
 PIP (thinking, look=gracie): I can't write yet. I'll remember really hard.
-GRACIE (excited, point, look=camera): Clue one, a mended kite. Clue two, shiny spectacles. Next stop, Mama Maple's bakery!
+GRACIE (excited, point, look=camera): Clue one, a mended kite. Clue two, shiny spectacles. Next stop, Mama Clover's bakery!
 
 # ---------------------------------------------------------------- CHOICE QUESTION
 === QUESTION | kind=choice | seconds=6
@@ -141,9 +141,9 @@ Q: If you did something kind, what would you do next?
 A: Tell everybody, so they cheer
 B: Keep it a quiet, happy secret
 C: Wait for a prize
-NARRATOR: Dash wants everybody to see his kindness. What about you? Say A, B, or C out loud!
+NARRATOR: Cody wants everybody to see his kindness. What about you? Say A, B, or C out loud!
 @countdown
-NARRATOR: Good thinking! Now let's see how Dash's big plan goes.
+NARRATOR: Good thinking! Now let's see how Cody's big plan goes.
 
 # ---------------------------------------------------------------- CH 2: the wrong turn (loud kindness) and its first consequence
 === STORY | setting=bakery | time=day | music=playful | chapter="Look at Me Being Kind!"
@@ -161,7 +161,7 @@ GRACIE (determined, look=camera): Three kindnesses. Three white threads. One Sec
 @sfx whoosh
 @enter dash 0.14 from=left excited
 @give sack dash
-DASH (excited, shout): Make way! Dash the carrot is carrying a heavy sack, for Mama Maple!
+DASH (excited, shout): Make way! Cody the carrot is carrying a heavy sack, for Mama Clover!
 @run dash 0.95
 @exit dash to=right
 @sfx whoosh
@@ -172,13 +172,13 @@ MAPLE (thinking, look=gracie): Wasn't that sack for me?
 DASH (embarrassed, look=camera): I ran right past the bakery. Again.
 @drop sack
 DASH (proud, hips, look=maple): There! Did everybody see that? Very kind, right?
-MAPLE (happy, nod, look=dash): Thank you, Dash.
+MAPLE (happy, nod, look=dash): Thank you, Cody.
 DASH (excited, look=maple): Can you tell everybody I did it? Really loudly?
 MAPLE (thinking, look=dash): My, my. That's a lot of telling for one sack of flour.
 @give basket pip
-PIP (determined, look=maple): I'll carry the cake basket, Mama Maple. All by myself!
+PIP (determined, look=maple): I'll carry the cake basket, Mama Clover. All by myself!
 @move pip 0.4
-DASH (excited, shout): Look out! Dash will help the teeny baby chick who can't do it himself!
+DASH (excited, shout): Look out! Cody will help the teeny baby chick who can't do it himself!
 @run dash 0.48
 @give basket dash
 @emotion pip hurt
@@ -195,13 +195,13 @@ DASH (excited, shout, look=camera): Speed delivery! Is everybody watching?
 @pause 1
 MAPLE (worried, look=dash): Oh! My firewood.
 @pause 0.6
-MAPLE (loving, look=dash): Dash, dear. Slow down. Will you help me stack it again?
+MAPLE (loving, look=dash): Cody, dear. Slow down. Will you help me stack it again?
 DASH (embarrassed, look=maple): Um... later! I have lots more kindnesses to do!
 @drop basket
 @exit dash to=right
 @sfx whoosh
 @pause 1
-PIP (sad, look=gracie): Gracie? Why does Dash look at everybody when he helps?
+PIP (sad, look=gracie): Gigi? Why does Cody look at everybody when he helps?
 @pause 0.8
 GRACIE (thinking, look=pip): That's a really good question, Deputy.
 MAPLE (loving, look=pip): Pip, would you carry the basket for me? All by yourself?
@@ -209,7 +209,7 @@ MAPLE (loving, look=pip): Pip, would you carry the basket for me? All by yoursel
 @give basket pip
 PIP (proud, look=camera): Peep! All by myself.
 GRACIE (thinking, look=pip): Clue three, a stacked woodpile.
-PIP (thinking, look=gracie): Clue four, Dash knocked it down.
+PIP (thinking, look=gracie): Clue four, Cody knocked it down.
 GRACIE (happy, look=pip): That's not a clue, Deputy. That's a mess.
 
 # ---------------------------------------------------------------- MOVEMENT BREAK (inside the story: calm bodies for good noticing)
@@ -244,7 +244,7 @@ OLIVE (loving, slow, look=camera): Now, one slow breath in...
 OLIVE (loving, slow, look=camera): And out. Now sit down, nice and still.
 @pause 1
 
-# ---------------------------------------------------------------- CH 3: the consequence grows (Pip copies Dash; Gracie's promise)
+# ---------------------------------------------------------------- CH 3: the consequence grows (Pip copies Cody; Gigi's promise)
 === STORY | setting=forest | time=day | music=playful | chapter="Kindness Number Twelve"
 @cast lily 0.16 shy
 @cast sunny 0.26 sleepy
@@ -254,7 +254,7 @@ OLIVE (loving, slow, look=camera): And out. Now sit down, nice and still.
 @cast ruby 0.66 happy
 @cast olive 0.8 happy facing=left
 @prop flowerpot 0.21
-OLIVE (happy, look=gracie): Tomorrow, our class visits Mama Maple's bakery for honey cakes.
+OLIVE (happy, look=gracie): Tomorrow, our class visits Mama Clover's bakery for honey cakes.
 GRACIE (excited, jump, look=olive): And tomorrow, I'll tell everybody who the Secret Kindness Keeper is!
 RUBY (proud, hips, look=gracie): I bet I guess it first. I usually do!
 @emotion lily worried
@@ -262,8 +262,8 @@ RUBY (proud, hips, look=gracie): I bet I guess it first. I usually do!
 @sfx whoosh
 @enter dash 0.72 from=right excited
 @give checklist dash
-DASH (excited, shout): Kindness number twelve! I sharpened Ezra's pencil! Did everybody see?
-EZRA (thinking, look=dash): Thank you, Dash. It's very sharp now. And very short.
+DASH (excited, shout): Kindness number twelve! I sharpened Brij's pencil! Did everybody see?
+EZRA (thinking, look=dash): Thank you, Cody. It's very sharp now. And very short.
 @drop checklist
 @give watering_can dash
 DASH (excited, shout): Kindness number thirteen! Watering the flowers!
@@ -275,12 +275,12 @@ SUNNY (surprised, shake, look=dash): Hey! I'm a banana, not a bean sprout!
 @give scarf lily
 @move lily 0.2
 @give scarf sunny
-NARRATOR (whisper): Did you notice? Someone quietly gave Sunny a scarf to dry off. Nobody else saw.
+NARRATOR (whisper): Did you notice? Someone quietly gave Benny a scarf to dry off. Nobody else saw.
 DASH (proud, look=olive): Miss Olive, when do I get my Kindness Badge?
 OLIVE (thinking, look=dash): Who-who told you about a badge?
 @emotion sunny embarrassed
 SUNNY (embarrassed, shrug, look=olive): Me, I think. But I was asleep at the time.
-OLIVE (loving, look=dash): Let's think it through together, Dash. If nobody saw your kindness, would it still count?
+OLIVE (loving, look=dash): Let's think it through together, Cody. If nobody saw your kindness, would it still count?
 DASH (thinking, look=olive): But then how would anybody know to cheer?
 @pause 1
 @emotion pip excited
@@ -292,11 +292,11 @@ PIP (excited, shout, look=camera): Look at me! Pip is being kind! Did you see?
 @action dash shrink
 DASH (embarrassed, whisper, look=camera): Is that what I sound like?
 @pause 1
-GRACIE (sneaky, look=ezra): Ezra! You fix things. Were you up before sunrise?
+GRACIE (sneaky, look=ezra): Brij! You fix things. Were you up before sunrise?
 EZRA (thinking, nod, look=gracie): I was. Measuring the moon. Twice.
-GRACIE (thinking, look=camera): Ezra is purple. The thread is white. Not him.
+GRACIE (thinking, look=camera): Brij is purple. The thread is white. Not him.
 @emote gracie idea
-GRACIE (determined, look=pip): The Keeper helps droopy things. And Ezra's sunflowers are droopy.
+GRACIE (determined, look=pip): The Keeper helps droopy things. And Brij's sunflowers are droopy.
 GRACIE (sneaky, whisper, look=pip): Tonight, we have a stakeout. That means we hide and watch.
 @emotion lily worried
 @emote lily sweat
@@ -304,8 +304,8 @@ GRACIE (sneaky, whisper, look=pip): Tonight, we have a stakeout. That means we h
 # ---------------------------------------------------------------- PREDICT QUESTION
 === QUESTION | kind=predict | seconds=6
 Q: Who do you think the Secret Kindness Keeper is?
-A: Ezra the eggplant
-B: Lily the lamb
+A: Brij the eggplant
+B: Shelly the lamb
 C: Grandpa Bo
 NARRATOR: Think, detectives! A tiny white thread. A lantern in the dark. A friend who notices droopy things.
 NARRATOR: Who do you think it is? Say your guess out loud!
@@ -336,7 +336,7 @@ GRACIE (excited, point, shout): Aha! Gotcha, Secret Kindness Keeper!
 @emotion lily scared
 @action lily shrink
 LILY (scared, gasp, look=gracie): Oh! You found me.
-GRACIE (surprised, look=lily): Lily? The white thread... it's your wool!
+GRACIE (surprised, look=lily): Shelly? The white thread... it's your wool!
 @move pip 0.44
 PIP (excited, bounce, look=lily): You fixed my kite!
 LILY (shy, nod, look=pip): It had a sad hole. So I stitched it, with a little of my wool.
@@ -345,7 +345,7 @@ LILY (shy, look=pip): The dark is a bit scary. So I bring my lantern.
 GRACIE (excited, look=lily): The spectacles, the firewood, the sunflowers? All you? Tomorrow, everybody will cheer for you!
 @emotion lily worried
 @drop watering_can
-LILY (worried, headshake, look=gracie): Please don't tell, Gracie. Please.
+LILY (worried, headshake, look=gracie): Please don't tell, Gigi. Please.
 GRACIE (surprised, look=lily): But why? You should get the biggest thank-you ever!
 LILY (shy, look=gracie): When nobody knows, the kindness stays about them. Not about me.
 @music warm
@@ -363,7 +363,7 @@ PIP (thinking, look=gracie): Are we keeping a secret now?
 GRACIE (worried, look=pip): I don't know, Deputy. My feet want to run and tell everybody.
 @emotion gracie sad
 @pause 0.6
-GRACIE (sad, look=pip): But my heart keeps seeing Lily's face.
+GRACIE (sad, look=pip): But my heart keeps seeing Shelly's face.
 @pause 1.2
 @music sad
 @enter dash 0.82 from=right sad
@@ -375,7 +375,7 @@ DASH (sad, sigh): Thirty kindnesses. Thirty! And still no badge.
 @give story_stone barnaby
 BARNABY (happy, look=gracie): My, my. Why such sad faces, in such a happy garden?
 DASH (sad, look=barnaby): Grandpa Bo, when do I get my Kindness Badge?
-BARNABY (loving, look=dash): Dash... there is no Kindness Badge.
+BARNABY (loving, look=dash): Cody... there is no Kindness Badge.
 @sfx slide
 DASH (surprised, exclaim, shot=close): No badge? Then why would the Keeper do it? What do they get?
 @pause 0.8
@@ -416,7 +416,7 @@ BARNABY (happy, look=gracie): I'm eighty years old. And I still don't know.
 @emotion pip surprised
 PIP (surprised, look=camera): Eighty! That's a lot of not knowing.
 @pause 0.6
-BARNABY (loving, look=dash): But Dash, every winter by my fire, I remember those sticks. I still feel that kindness.
+BARNABY (loving, look=dash): But Cody, every winter by my fire, I remember those sticks. I still feel that kindness.
 BARNABY (thinking, look=dash): So I passed it on. I did something quiet for somebody else.
 DASH (excited, look=barnaby): What? What did you do?
 @pause 0.6
@@ -455,14 +455,14 @@ PIP (sneaky, whisper, look=camera): Tiptoe kindness. Shh.
 BARNABY (happy, look=pip): It means, do your kindness quietly.
 BARNABY (loving, look=dash): And the kind one gets something too. A warm, quiet glow, right here inside.
 DASH (surprised, look=barnaby): Even with no badge? Even when nobody sees?
-BARNABY (loving, look=dash): Every single time. And Dash, we loved you before you did one kind thing. No badge needed.
+BARNABY (loving, look=dash): Every single time. And Cody, we loved you before you did one kind thing. No badge needed.
 @pause 1
 @emotion dash determined
 DASH (determined, look=camera): Then I'll try one. A secret one. Just one.
 @emotion gracie determined
 GRACIE (determined, nod, look=camera): And I know what my secret kindness will be.
 
-# ---------------------------------------------------------------- RESOLUTION 1: Dash's secret repair (open loop 4 paid)
+# ---------------------------------------------------------------- RESOLUTION 1: Cody's secret repair (open loop 4 paid)
 === STORY | setting=bakery | time=dawn | music=night | chapter="The Quietest Carrot"
 @caption Before sunrise...
 @prop plank 0.66
@@ -509,16 +509,16 @@ DASH (surprised, whisper, look=camera): Oh. It feels warm in here. Quiet and war
 MAPLE (surprised, gasp, look=olive): Oh, my stars and butter! My firewood is stacked again. The Keeper came back!
 @emotion lily surprised
 LILY (surprised, whisper, look=camera): That wasn't me. Someone else is keeping kindness secrets now.
-RUBY (excited, look=gracie): Gracie, you said you'd tell us! Who is the Secret Kindness Keeper?
+RUBY (excited, look=gracie): Gigi, you said you'd tell us! Who is the Secret Kindness Keeper?
 @pause 1.2
 GRACIE (determined, look=ruby): I solved the case. But the Keeper's name... stays a secret.
 RUBY (surprised, look=gracie): What? But you're the detective!
 GRACIE (happy, look=ruby): Some kindness grows best in the quiet. So I'm keeping it quiet too.
 @emotion lily loving
-LILY (loving, whisper, look=gracie): Thank you, Gracie.
+LILY (loving, whisper, look=gracie): Thank you, Gigi.
 OLIVE (loving, look=gracie): A detective who keeps a kind secret. Now that is a wise detective.
 @emote pip idea
-PIP (thinking, point, look=dash): Dash has wood in his leaves.
+PIP (thinking, point, look=dash): Cody has wood in his leaves.
 @emotion dash surprised
 @pause 0.6
 GRACIE (happy, look=pip): Deputy Pip, some clues we keep to ourselves.
@@ -603,14 +603,14 @@ A: A muddy hoofprint
 B: A tiny white thread of wool
 C: A banana peel
 ANSWER: B
-WHY: It was Lily's wool! Good detectives notice small things.
+WHY: It was Shelly's wool! Good detectives notice small things.
 Q: In Grandpa Bo's story, what did he find by his door each winter morning?
 A: A shiny gold badge
 B: A bundle of sticks for the fire
 C: A note with a name on it
 ANSWER: B
 WHY: Someone kept his family warm all winter, and never said who. He still remembers it.
-Q: What did Dash find out about secret kindness?
+Q: What did Cody find out about secret kindness?
 A: It only counts if people cheer
 B: It still counts, and it feels warm inside
 C: It wins a Kindness Badge
@@ -620,7 +620,7 @@ WHY: There was no badge. But a quiet kindness still counts, and it feels warm in
 === MISSION
 TEXT: This week, I will do one secret kindness and tell no one.
 NARRATOR: Here's your Kindness Mission! This week, notice someone who needs a little help.
-NARRATOR: Do one kind thing, quietly, like Lily. Your grown-up can be your deputy and help you plan it.
+NARRATOR: Do one kind thing, quietly, like Shelly. Your grown-up can be your deputy and help you plan it.
 NARRATOR: Then keep it a happy secret, and notice how warm it feels inside.
 
 === GROWNUPS
@@ -644,7 +644,7 @@ HOST: Heavy secrets always go to a grown-up they trust.
 NARRATOR: Next time on Virtue Valley... the Harvest Garden Contest!
 OLIVE (happy, point): In two weeks, we judge. And the best garden wins the blue ribbon.
 SUNNY (excited, look=camera): A blue ribbon? I want it. I just don't want the waiting part.
-NARRATOR: Sunny has a plan to grow everything by tomorrow. And Pip has just one seed.
+NARRATOR: Benny has a plan to grow everything by tomorrow. And Pip has just one seed.
 PIP (determined, nod): Every morning. I will be very serious.
 NARRATOR: Can a whole garden grow by tomorrow? What do you think?
 @pause 1

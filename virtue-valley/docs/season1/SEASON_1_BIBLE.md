@@ -37,28 +37,28 @@
 ## 2. The cast (new names for the five-season plan)
 
 The names were chosen to be warm, easy for a 4-year-old to say and remember, distinct in their first letter and sound, and meaningful:
-- **Gracie** = grace;
-- **Lily** = "consider the lilies";
+- **Gigi** = grace;
+- **Shelly** = "consider the lilies";
 - **Ruby** = "far above rubies";
 - **Bo** = "son of encouragement" (Acts 4:36);
-- **Ezra** = the careful scribe;
+- **Brij** = the careful scribe;
 - **Olive** = the olive branch of peace and the wise owl.
 
 **Script speaker tags** (use these; the engine maps them onto the existing drawings):
-`BARNABY  MAPLE  GRACIE  LILY  RUBY  SUNNY  DASH  EZRA  PIP  OLIVE  APPLEWOOD  NARRATOR  ALL  HOST`.
+`BO  CLOVER  GIGI  SHELLY  RUBY  BENNY  CODY  BRIJ  PIP  OLIVE  APPLEWOOD  NARRATOR  ALL  HOST`.
 
 Directive ids are the same names in lower case: `@cast gracie 0.4 happy`, `@move barnaby 0.6`, `look=lily`.
 
 | Name (tag) | Who | Age feel | Personality | Says |
 |---|---|---|---|---|
-| **Grandpa Bo** (`BARNABY`) | Water buffalo, keeper of the Virtue Tree, storyteller | 80 | Slow, warm, plain-spoken, gently funny; spectacles always end up on his head; carries the smooth **Story Stone**. **Never hums, never says "Hmm-hmm".** | "Roots first, then fruits." |
-| **Mama Maple** (`MAPLE`) | Cow; runs the Milk & Honey Bakery; everyone's second mother | 40s | Nurturing and firm. She shows how a loving adult meets a mistake: **calm → curious → connected → repair**. | "Oh, my stars and butter!" |
-| **Gracie** (`GRACIE`) | Goat kid | 7 | Bouncy, brave, climbs everything, big heart, feet faster than her thinking | "Leaping lettuce!" |
-| **Lily** (`LILY`) | Lamb | 6 | Shy, gentle and observant; notices what others miss; quiet strength | "I noticed something..." |
+| **Grandpa Bo** (`BO`) | Water buffalo, keeper of the Virtue Tree, storyteller | 80 | Slow, warm, plain-spoken, gently funny; spectacles always end up on his head; carries the smooth **Story Stone**. **Never hums, never says "Hmm-hmm".** | "Roots first, then fruits." |
+| **Mama Clover** (`CLOVER`) | Cow; runs the Milk & Honey Bakery; everyone's second mother | 40s | Nurturing and firm. She shows how a loving adult meets a mistake: **calm → curious → connected → repair**. | "Oh, my stars and butter!" |
+| **Gigi** (`GIGI`) | Goat kid | 7 | Bouncy, brave, climbs everything, big heart, feet faster than her thinking | "Leaping lettuce!" |
+| **Shelly** (`SHELLY`) | Lamb | 6 | Shy, gentle and observant; notices what others miss; quiet strength | "I noticed something..." |
 | **Ruby** (`RUBY`) | Apple | 8 | Clever, confident, a natural leader who loves winning and being right | "Core-rect!" |
-| **Sunny** (`SUNNY`) | Banana | 7 | Funny, laid-back and snack-loving; sleepy in the mornings; a soft centre | "That's bananas!" |
-| **Dash** (`DASH`) | Carrot | 8 | The fastest runner; energetic, competitive and impatient; a good heart under the show-off | "Root-tastic!" |
-| **Ezra** (`EZRA`) | Eggplant | 9 | A careful inventor with a notebook and round glasses; measures everything twice; calm and kind | "Measure twice, cut once!" |
+| **Benny** (`BENNY`) | Banana | 7 | Funny, laid-back and snack-loving; sleepy in the mornings; a soft centre | "That's bananas!" |
+| **Cody** (`CODY`) | Carrot | 8 | The fastest runner; energetic, competitive and impatient; a good heart under the show-off | "Root-tastic!" |
+| **Brij** (`BRIJ`) | Eggplant | 9 | A careful inventor with a notebook and round glasses; measures everything twice; calm and kind | "Measure twice, cut once!" |
 | **Pip** (`PIP`) — **new** | A tiny yellow chick, the littlest friend | 4 | Copies the big kids, asks "Why?", takes everything literally, says the truest thing in the room without knowing it. He stands for the youngest viewer. | "Peep!" and "Me too! Me too!" |
 | **Miss Olive** (`OLIVE`) — **new** | A tawny owl, teacher of the Little Acorn School in the Old Oak | 50s | Wise, warm, unhurried and a bit playful; asks rather than tells; owl puns used sparingly ("Who-who can tell me...?"). She hosts **Miss Olive's Chalkboard** (the DIAGRAM) and helps lead the quiz and the movement break. | "Let's think it through together." |
 | **Mother Applewood** (`APPLEWOOD`) | The ancient apple tree, Ruby's mother | very old | Soft-spoken, deeply loving | "Every apple remembers its tree." |
@@ -79,7 +79,7 @@ Directive ids are the same names in lower case: `@cast gracie 0.4 happy`, `@move
 - **Bo:**
   - tells the Story Stone memory (a short story from his own childhood that mirrors the virtue);
   - is the mentor in the story, but the **kids solve their own problem**.
-- **Mama Maple:** the warm parent figure, the one a friend confesses to or comes home to.
+- **Mama Clover:** the warm parent figure, the one a friend confesses to or comes home to.
 
 ### Speech rules (these make the voices sound natural)
 - **Short, speakable sentences.**
@@ -169,7 +169,7 @@ Each segment is listed with its length and spoken words.
   - `@fx screen_shake` at most once per episode (gentle bump);
   - no `flash` or `lightning`, except in a storm scene that needs one;
   - sparkles, glows and hearts are fine.
-- **Laughter:** at least one good laugh per chapter, from character comedy (Sunny's snacks, Bo's spectacles, Pip's literal mind, Dash running past the place he meant to stop).
+- **Laughter:** at least one good laugh per chapter, from character comedy (Benny's snacks, Bo's spectacles, Pip's literal mind, Cody running past the place he meant to stop).
 - **Emotional arc:** every episode ends warm. No episode ends in fear.
 
 ---
@@ -181,19 +181,19 @@ Each segment is listed with its length and spoken words.
 These are the beats; the writer builds the scenes. Episodes 1–5 grow out of the earlier 10-minute scripts (`scripts/ep01_honesty.vvs` … `ep05_hard_work.vvs`). Keep the best moments from those, then deepen, add the new segments, and bring in Pip and Miss Olive.
 
 ### Ep 1 — Honesty — "The Cracked Honey Pot" — `scripts/s01/e01_honesty.vvs`
-- **Focus:** Gracie (and Sunny, who is wrongly blamed).
+- **Focus:** Gigi (and Benny, who is wrongly blamed).
 - **Fruit colour:** honey gold.
 - **Mantra:** *Tell the truth, set your heart free!*
 - **Story:**
-  - Gracie wants to prove she is big enough to help Mama Maple get ready for the Honey Cake Fair.
-  - She climbs to the high shelf for Maple's treasured blue honey pot, which belonged to Maple's grandmother, and cracks it.
-  - She hides it. Sleepy Sunny, honey on his nose from a stolen lick, gets the blame.
-  - A heavy grey stone (`@fx stone` / `stone_grow`) follows Gracie everywhere, a picture of the weight of a hidden wrong.
-  - Pip, Gracie's shadow, asks, "Gracie, why is your face sad when the cakes are happy?"
-  - Miss Olive's class plays "Two Truths and a Tumble", and Gracie can't laugh.
+  - Gigi wants to prove she is big enough to help Mama Clover get ready for the Honey Cake Fair.
+  - She climbs to the high shelf for Clover's treasured blue honey pot, which belonged to Clover's grandmother, and cracks it.
+  - She hides it. Sleepy Benny, honey on his nose from a stolen lick, gets the blame.
+  - A heavy grey stone (`@fx stone` / `stone_grow`) follows Gigi everywhere, a picture of the weight of a hidden wrong.
+  - Pip, Gigi's shadow, asks, "Gigi, why is your face sad when the cakes are happy?"
+  - Miss Olive's class plays "Two Truths and a Tumble", and Gigi can't laugh.
 - **Resolution:**
-  - Gracie tells Maple the truth and clears Sunny's name. The stone crumbles (`@fx stone_crumble`).
-  - Maple: calm → curious → connected → repair.
+  - Gigi tells Clover the truth and clears Benny's name. The stone crumbles (`@fx stone_crumble`).
+  - Clover: calm → curious → connected → repair.
   - They mend the pot together with golden honey-wax (`honeypot_golden`). "Mended things can be the most beautiful."
 - **Chalkboard:** the **path** diagram. Left: hide the truth → heavy heart → trust breaks. Right: tell the truth → free heart → trust grows.
 - **Mission:** "When I make a mistake, I will tell a grown-up the truth the very same day."
@@ -204,39 +204,39 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
 - **Teaser:** Ruby, a Riddle Race, and a rolled-up answer scroll...
 
 ### Ep 2 — Integrity — "Shiny on the Outside" — `scripts/s01/e02_integrity.vvs`
-- **Focus:** Ruby (and Lily).
+- **Focus:** Ruby (and Shelly).
 - **Fruit colour:** cornflower blue.
 - **Mantra:** *Same inside, same outside — true all the way to the core!*
 - **Story:**
   - Miss Olive's Riddle Race; the prize is ringing the Big Bell at the Fair.
-  - Ruby promises to partner with slow, careful Lily instead of fast Dash.
+  - Ruby promises to partner with slow, careful Shelly instead of fast Cody.
   - Grandpa Bo guards the answer scroll, dozes off ("Oh dear! Did I nod off? Silly old Bo!" becomes "...Silly old Bo!"), and the scroll rolls to Ruby's feet.
   - One secret peek; they win. Pip cheers "Ruby is the smartest in the whole world!", and Ruby feels hollow.
-  - Lily, who noticed something, does not accuse. She asks a quiet question.
+  - Shelly, who noticed something, does not accuse. She asks a quiet question.
   - (Keep the strongest beats of `scripts/ep02_integrity.vvs`.)
 - **Resolution:**
   - Ruby owns up, though nobody saw, and gives back the bell-ringing.
-  - The race is run again. Ruby and Lily come second, honestly, and it feels better than first.
-  - Miss Olive lets Ruby and Lily ring the bell together "for the bravest answer of the day."
+  - The race is run again. Ruby and Shelly come second, honestly, and it feels better than first.
+  - Miss Olive lets Ruby and Shelly ring the bell together "for the bravest answer of the day."
 - **Chalkboard:** the **is / is-not** chart. Integrity IS: the same when no one watches, keeping promises, owning up. It is NOT: looking good, winning at any cost, "nobody will know".
 - **Mission:** "When no one is watching, I will do what I would do if everyone were watching."
-- **Teaser:** Sunny wakes up... spotty?
+- **Teaser:** Benny wakes up... spotty?
 
-### Ep 3 — Compassion — "Sunny's Brown Spots" — `scripts/s01/e03_compassion.vvs`
-- **Focus:** Dash (who learns), Sunny (who is hurting), Lily (who models).
+### Ep 3 — Compassion — "Benny's Brown Spots" — `scripts/s01/e03_compassion.vvs`
+- **Focus:** Cody (who learns), Benny (who is hurting), Shelly (who models).
 - **Fruit colour:** rose.
 - **Mantra:** *I see you, I feel with you, I'm here for you.*
 - **Story:**
-  - Sunny wakes up covered in brown spots, which happens to every banana as it ripens.
-  - Dash makes a joke ("Spotty Sunny!") that makes the others laugh, and Sunny hides in the river reeds.
-  - **Pip copies the joke** to Sunny's face, delighted, because the big kids laughed. Dash hears how it sounds coming from the littlest, and his ears burn.
-  - Lily sits quietly with Sunny without fixing anything.
+  - Benny wakes up covered in brown spots, which happens to every banana as it ripens.
+  - Cody makes a joke ("Spotty Benny!") that makes the others laugh, and Benny hides in the river reeds.
+  - **Pip copies the joke** to Benny's face, delighted, because the big kids laughed. Cody hears how it sounds coming from the littlest, and his ears burn.
+  - Shelly sits quietly with Benny without fixing anything.
   - Miss Olive explains kindly that brown spots mean a banana's starch is turning to sugar: "Your spots mean you're getting sweeter." It is true, and it is a gift.
-  - Dash tries to make up for it with speed (bringing ten things at once) and learns that compassion slows down and **feels with**.
+  - Cody tries to make up for it with speed (bringing ten things at once) and learns that compassion slows down and **feels with**.
 - **Resolution:**
-  - Dash sits down next to Sunny, says sorry with no excuses, and asks "What does it feel like?"
-  - He teaches Pip the new words ("Sunny is sweet").
-  - The friends make Sunny a "Sweetest in the Valley" ribbon.
+  - Cody sits down next to Benny, says sorry with no excuses, and asks "What does it feel like?"
+  - He teaches Pip the new words ("Benny is sweet").
+  - The friends make Benny a "Sweetest in the Valley" ribbon.
 - **Chalkboard:** the **seeds** diagram, three seeds of compassion: **See** (notice), **Feel** (imagine), **Help** (come near).
 - **Mission:** "When I see someone sad, I will sit next to them and ask, 'Do you want to talk?'"
 - **Grown-ups:**
@@ -246,57 +246,57 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
 - **Teaser:** secret kindnesses appear all over the valley... who is doing it?
 
 ### Ep 4 — Kindness — "The Secret Kindness Keeper" — `scripts/s01/e04_kindness.vvs`
-- **Focus:** Gracie (detective), Pip (her "deputy"), Lily (the secret helper), Dash.
+- **Focus:** Gigi (detective), Pip (her "deputy"), Shelly (the secret helper), Cody.
 - **Fruit colour:** sage green.
 - **Mantra:** *One kind deed makes ripples that travel far.*
 - **Story:**
-  - Small secret kindnesses appear all over the valley: Bo's lost spectacles placed on his chair, Maple's wood stacked, a mended kite.
-  - Detective Gracie and Deputy Pip follow tiny white clues (`wool_thread`).
-  - Meanwhile Dash hears a rumour of a "Kindness Badge" and starts doing loud kindnesses for credit. He narrates every good deed and checks if anyone saw.
-  - The clues lead to shy Lily, who begs them not to tell.
+  - Small secret kindnesses appear all over the valley: Bo's lost spectacles placed on his chair, Clover's wood stacked, a mended kite.
+  - Detective Gigi and Deputy Pip follow tiny white clues (`wool_thread`).
+  - Meanwhile Cody hears a rumour of a "Kindness Badge" and starts doing loud kindnesses for credit. He narrates every good deed and checks if anyone saw.
+  - The clues lead to shy Shelly, who begs them not to tell.
 - **Resolution:**
-  - There is no badge. Dash is disappointed, then tries one secret kindness and discovers the quiet joy of it.
-  - Gracie keeps Lily's secret, and the detectives become secret keepers too.
+  - There is no badge. Cody is disappointed, then tries one secret kindness and discovers the quiet joy of it.
+  - Gigi keeps Shelly's secret, and the detectives become secret keepers too.
 - **Chalkboard:** the **path** diagram, Ripples. One kind deed → someone smiles → they pass it on → the whole valley glows.
 - **Mission:** "This week I will do one secret kindness and tell no one."
-- **Teaser:** the Harvest Garden Contest... and Sunny has a plan to grow everything by tomorrow.
+- **Teaser:** the Harvest Garden Contest... and Benny has a plan to grow everything by tomorrow.
 
-### Ep 5 — Hard Work — "Sunny's Shortcut Garden" — `scripts/s01/e05_hard_work.vvs`
-- **Focus:** Sunny (and Pip as the quiet contrast; Ezra the patient helper).
+### Ep 5 — Hard Work — "Benny's Shortcut Garden" — `scripts/s01/e05_hard_work.vvs`
+- **Focus:** Benny (and Pip as the quiet contrast; Brij the patient helper).
 - **Fruit colour:** apricot.
 - **Mantra:** *Little by little, day by day — hard work grows the sweetest fruit.*
 - **Story:**
-  - The Harvest Garden Contest is in two weeks. Sunny wants the blue ribbon without the waiting, and tries shortcuts.
+  - The Harvest Garden Contest is in two weeks. Benny wants the blue ribbon without the waiting, and tries shortcuts.
     - Planting everything at once, too deep.
     - Flooding the plot so it grows "ten times faster", which turns it into mud soup.
-    - Hiring Dash to "run" the watering.
+    - Hiring Cody to "run" the watering.
   - Pip plants one seed and gives it a little water each morning, very seriously.
-  - At the bakery, Mama Maple has Sunny churn butter. Cream only becomes butter if you keep going, and his arms ache, but it works.
-  - Ezra helps Sunny make a chart of ten tiny minutes a day.
+  - At the bakery, Mama Clover has Benny churn butter. Cream only becomes butter if you keep going, and his arms ache, but it works.
+  - Brij helps Benny make a chart of ten tiny minutes a day.
 - **Resolution:**
-  - Sunny replants properly and keeps his ten tiny minutes a day.
-  - On contest day his garden is small but healthy. He doesn't win the blue ribbon (Ezra's tomatoes do) but wins the "Faithful Gardener" ribbon, and Pip's single sunflower is the tallest thing in the valley.
-  - Sunny: "The sweetest thing I grew was... me."
+  - Benny replants properly and keeps his ten tiny minutes a day.
+  - On contest day his garden is small but healthy. He doesn't win the blue ribbon (Brij's tomatoes do) but wins the "Faithful Gardener" ribbon, and Pip's single sunflower is the tallest thing in the valley.
+  - Benny: "The sweetest thing I grew was... me."
 - **Chalkboard:** the **seeds** diagram, three seeds of hard work: **Start** (begin even when it's small), **Stick** (keep going when it's boring), **Finish** (do it all the way).
 - **Mission:** "Every day this week, I will finish one job all the way to the end, the first time I'm asked."
-- **Teaser:** a hot-air balloon that leaves at nine o'clock sharp... and Dash, who is always "just one more minute."
+- **Teaser:** a hot-air balloon that leaves at nine o'clock sharp... and Cody, who is always "just one more minute."
 
 ---
 
 ## 6. Episodes 6–20 (loglines)
 
-6. **Punctuality — "The Balloon Leaves at Nine."** Dash is "just one more minute" late to everything, until the balloon ride he dreamed of lifts off without him.
-7. **Carefulness — "The Wobbly Bridge."** Ezra measures twice; Gracie and Sunny rush the bridge repair and it wobbles.
-8. **Courage — "Lily and the Storm Lantern."** Shy Lily must carry the lantern through the storm to find Pip.
+6. **Punctuality — "The Balloon Leaves at Nine."** Cody is "just one more minute" late to everything, until the balloon ride he dreamed of lifts off without him.
+7. **Carefulness — "The Wobbly Bridge."** Brij measures twice; Gigi and Benny rush the bridge repair and it wobbles.
+8. **Courage — "Shelly and the Storm Lantern."** Shy Shelly must carry the lantern through the storm to find Pip.
 9. **Honoring Parents — "The Apple and the Old Tree."** Ruby is embarrassed by Mother Applewood's old ways.
 10. **Respecting Elders — "Grandpa Bo's Long Walk."** The friends learn to listen to the slow stories of the old.
-11. **Sharing — "One Basket of Berries."** Gracie finds the best berry bush and wants it all.
-12. **Responsibility — "Pip's Big Job."** Pip is trusted to water Mama Maple's seedlings every morning, and the big kids learn from the littlest.
-13. **Listening & Obedience — "Stay on the Path."** Sunny and Dash ignore Bo's warning about the soft riverbank.
+11. **Sharing — "One Basket of Berries."** Gigi finds the best berry bush and wants it all.
+12. **Responsibility — "Pip's Big Job."** Pip is trusted to water Mama Clover's seedlings every morning, and the big kids learn from the littlest.
+13. **Listening & Obedience — "Stay on the Path."** Benny and Cody ignore Bo's warning about the soft riverbank.
 14. **Good Manners — "The Fair Tea Party."** Please, thank you, and the gift of noticing others.
 15. **Teamwork — "The Great Wagon Race."** Ruby wants to steer, push and decide.
-16. **Tidiness & Order — "The Lost Story Stone."** Gracie's messy nook swallows Bo's Story Stone.
+16. **Tidiness & Order — "The Lost Story Stone."** Gigi's messy nook swallows Bo's Story Stone.
 17. **Fairness — "Two Halves of the Last Cookie."**
-18. **Perseverance — "The Kite That Wouldn't Fly."** Lily tries twenty-seven times.
+18. **Perseverance — "The Kite That Wouldn't Fly."** Shelly tries twenty-seven times.
 19. **Helpfulness — "Hands for the Harvest."**
 20. **Gratitude — "Harvest Night" (finale).** The twentieth fruit glows; the Golden Blossom blooms.

@@ -49,7 +49,7 @@ All files are in `/home/user/planets/virtue-valley/`:
 ```
 Welcome to Virtue Valley, where little hearts grow good roots! 🌱🍎
 
-Grandpa Bo the water buffalo, Mama Maple the cow, Miss Olive the owl and their friends Gracie the goat, Lily the lamb, little Pip the chick, Ruby the apple, Sunny the banana, Dash the carrot and Ezra the eggplant live in a sunny valley around the Great Virtue Tree. Each time a good root grows in their hearts, a new Virtue Fruit begins to glow.
+Grandpa Bo the water buffalo, Mama Clover the cow, Miss Olive the owl and their friends Gigi the goat, Shelly the lamb, little Pip the chick, Ruby the apple, Benny the banana, Cody the carrot and Brij the eggplant live in a sunny valley around the Great Virtue Tree. Each time a good root grows in their hearts, a new Virtue Fruit begins to glow.
 
 Every 18–20 minute animated story teaches one virtue a child can live today: honesty, kindness, courage, patience, sharing, good manners, gratitude and more.
 
@@ -95,7 +95,7 @@ Add the channel's own Instagram, TikTok and Facebook pages as they go live, so e
 
 ### 1.7 Branding
 - **Banner:** `branding/channel_banner_2560x1440.jpg` (0.4 MB; the limit is 6 MB). The logo, tagline and "Honesty • Kindness • Courage" pill sit inside the 1235×338 area every device shows. On TVs and wide screens, Miss Olive in the Virtue Tree and the apple tree also appear.
-- **Profile picture:** **Pip the chick** (`profile_picture_800_pip.png`) is the pick. A big, friendly face with eye contact reads best at the 36-pixel size shown beside every video. The alternatives are Gracie, the heart apple (the brand mark) and the logo, though the logo is hard to read when tiny.
+- **Profile picture:** **Pip the chick** (`profile_picture_800_pip.png`) is the pick. A big, friendly face with eye contact reads best at the 36-pixel size shown beside every video. The alternatives are Gigi, the heart apple (the brand mark) and the logo, though the logo is hard to read when tiny.
 
 ### 1.8 Home tab layout
 - **Channel trailer** (for people who haven't subscribed): the Official Trailer Short, if Studio lets you pick it; otherwise Episode 1.
@@ -119,11 +119,11 @@ The Cracked Honey Pot 🍯 | Honesty for Kids | Virtue Valley Cartoon S1E1
 
 **Tags** (from the kit file):
 ```
-Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, character building for kids, virtues for kids, good habits for kids, kindergarten stories, preschool cartoon, calm cartoons for kids, animal cartoon, fruit cartoon, homeschool, life lessons for kids, honesty, honesty for kids, honesty story, Grandpa Bo, Gracie the goat
+Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, character building for kids, virtues for kids, good habits for kids, kindergarten stories, preschool cartoon, calm cartoons for kids, animal cartoon, fruit cartoon, homeschool, life lessons for kids, honesty, honesty for kids, honesty story, Grandpa Bo, Gigi the goat
 ```
 
 **Thumbnail:**
-- Main: `Virtue_Valley_S1E01_thumbnail.jpg` ("WHO CRACKED IT?": Gracie's shocked face, the cracked pot, Like/Subscribe/Share buttons).
+- Main: `Virtue_Valley_S1E01_thumbnail.jpg` ("WHO CRACKED IT?": Gigi's shocked face, the cracked pot, Like/Subscribe/Share buttons).
 - If Studio offers **Test & compare** (thumbnail A/B testing), test it against options **C close-up** and **B golden hour** from `thumbnail_options/e01/`, and keep the winner.
 
 **Settings:**
@@ -154,20 +154,20 @@ If the option doesn't appear for a made-for-kids Short, the on-screen end card a
 
 ---
 
-### S1: Uh-oh, Gracie! (0:50)
-File: `Virtue_Valley_S1E01_Short_S1_uh_oh_gracie.mp4`. The whole cold open: Gracie climbs for the honey pot, CRASH, the crack, "Someone's coming!", then "Will she tell?"
+### S1: Uh-oh, Gigi! (0:50)
+File: `Virtue_Valley_S1E01_Short_S1_uh_oh_gigi.mp4`. The whole cold open: Gigi climbs for the honey pot, CRASH, the crack, "Someone's coming!", then "Will she tell?"
 
 Cover: **B "WILL SHE TELL?"**. Alternatives: A "UH-OH!", D "CRACK!".
 
 **Title**
 ```
-Uh-oh, Gracie! 🍯 Will She Tell the Truth? | Virtue Valley #shorts
+Uh-oh, Gigi! 🍯 Will She Tell the Truth? | Virtue Valley #shorts
 ```
 **Description**
 ```
-Gracie the goat just cracked Mama Maple's special honey pot... and someone's coming! Will she tell the truth? 🍯
+Gigi the goat just cracked Mama Clover's special honey pot... and someone's coming! Will she tell the truth? 🍯
 
-▶ See what Gracie does in the full episode, "The Cracked Honey Pot", on the Virtue Valley channel.
+▶ See what Gigi does in the full episode, "The Cracked Honey Pot", on the Virtue Valley channel.
 
 A gentle cartoon about honesty for kids 3–8.
 #VirtueValley #KidsCartoon #Honesty
@@ -186,7 +186,7 @@ The Cracked Honey Pot 🍯 Official Trailer | Virtue Valley Kids Cartoon #shorts
 ```
 One little goat. One cracked honey pot. One big secret. 🍯
 
-Meet Gracie, Pip, Grandpa Bo, Mama Maple and all their friends in the very first Virtue Valley story, a gentle, funny cartoon about honesty.
+Meet Gigi, Pip, Grandpa Bo, Mama Clover and all their friends in the very first Virtue Valley story, a gentle, funny cartoon about honesty.
 
 ▶ Watch the full episode, "The Cracked Honey Pot", on the Virtue Valley channel.
 #VirtueValley #KidsCartoon #Honesty
@@ -220,34 +220,34 @@ Shake Out the Wiggles! 🐥 Stretch & Wiggle with Miss Olive | Virtue Valley #sh
 ```
 **Description**
 ```
-Stand up! Stretch up tall like a tree... now wiggle, wiggle, wiggle all the way down to your toes! 🐥🦉 A 30-second movement break with Miss Olive, Pip and Dash, perfect before quiet time.
+Stand up! Stretch up tall like a tree... now wiggle, wiggle, wiggle all the way down to your toes! 🐥🦉 A 30-second movement break with Miss Olive, Pip and Cody, perfect before quiet time.
 
 ▶ More games in the full episode, "The Cracked Honey Pot", on the Virtue Valley channel.
 #VirtueValley #BrainBreak #KidsMovement
 ```
 
 ### S5: What Would YOU Do? (0:39)
-File: `Virtue_Valley_S1E01_Short_S5_what_would_you_do.mp4`. Gracie hides the crack, wonders "Should I tell?", and then the A/B/C question card with a countdown.
+File: `Virtue_Valley_S1E01_Short_S5_what_would_you_do.mp4`. Gigi hides the crack, wonders "Should I tell?", and then the A/B/C question card with a countdown.
 
 Cover: **A "WHAT WOULD YOU DO?"**. Alternatives: B "A, B OR C?", E "FAMILY QUIZ!".
 
 **Title**
 ```
-What Would YOU Do? 🤔 Gracie's Big Choice | Virtue Valley #shorts
+What Would YOU Do? 🤔 Gigi's Big Choice | Virtue Valley #shorts
 ```
 **Description**
 ```
-Gracie cracked the honey pot and hid it. Should she tell? 🤔
-A) Tell Mama Maple the truth right away
+Gigi cracked the honey pot and hid it. Should she tell? 🤔
+A) Tell Mama Clover the truth right away
 B) Keep the crack a secret
 C) Say someone else did it
 Say your answer out loud!
 
-▶ See what Gracie chooses in "The Cracked Honey Pot" on the Virtue Valley channel.
+▶ See what Gigi chooses in "The Cracked Honey Pot" on the Virtue Valley channel.
 #VirtueValley #KidsCartoon #Honesty
 ```
 
-**Tags for every Short:** Virtue Valley, kids cartoon, honesty for kids, moral stories for kids, character education, preschool, kindergarten, Gracie the goat
+**Tags for every Short:** Virtue Valley, kids cartoon, honesty for kids, moral stories for kids, character education, preschool, kindergarten, Gigi the goat
 
 ---
 
@@ -271,9 +271,9 @@ Use the same five videos as they are. The Virtue Valley logo at the top brands e
 ### Captions
 *(Replace `[link]` with the Episode 1 link on Facebook; on Instagram and TikTok keep "link in bio".)*
 
-**S1: Uh-oh, Gracie!**
-- TikTok / Reels: `Uh-oh! 🍯 Gracie cracked the special honey pot... and someone's coming. Parents: pause here and ask "What should she do?" 👀 Full episode on YouTube: Virtue Valley (link in bio) #VirtueValley #ParentingTips #KidsCartoon #Honesty #MomsOfInstagram`
-- Facebook: `Uh-oh! 🍯 Gracie cracked the special honey pot... will she tell the truth? A gentle cartoon about honesty for kids 3–8. Watch the full episode free on YouTube 👉 [link]`
+**S1: Uh-oh, Gigi!**
+- TikTok / Reels: `Uh-oh! 🍯 Gigi cracked the special honey pot... and someone's coming. Parents: pause here and ask "What should she do?" 👀 Full episode on YouTube: Virtue Valley (link in bio) #VirtueValley #ParentingTips #KidsCartoon #Honesty #MomsOfInstagram`
+- Facebook: `Uh-oh! 🍯 Gigi cracked the special honey pot... will she tell the truth? A gentle cartoon about honesty for kids 3–8. Watch the full episode free on YouTube 👉 [link]`
 
 **S2: Official Trailer**
 - TikTok / Reels: `Our first story is here! 🌱 One little goat, one cracked honey pot, one big secret. Calm, funny cartoons that teach honesty, kindness and courage for kids 3–8. Full episode on YouTube: Virtue Valley (link in bio) #VirtueValley #KidsCartoon #ScreenTimeDoneRight #ParentsOfInstagram`
@@ -288,8 +288,8 @@ Use the same five videos as they are. The Virtue Valley logo at the top brands e
 - Facebook: `Need a 30-second brain break? 🐥🦉 Stand up and wiggle with Miss Olive and Pip! Teachers and parents, save this one. Full episode 👉 [link]`
 
 **S5: What Would YOU Do?**
-- TikTok / Reels: `Play this with your child 🤔 Gracie hid the crack. A, B or C, what would YOU do? Ask them, then watch what Gracie chooses in the full episode on YouTube: Virtue Valley (link in bio) #VirtueValley #ParentingTips #KidsCartoon #Honesty`
-- Facebook: `Family question of the day 🤔 Gracie hid the crack. A) tell the truth B) keep it secret C) blame someone else. What would your child choose? See Gracie's choice 👉 [link]`
+- TikTok / Reels: `Play this with your child 🤔 Gigi hid the crack. A, B or C, what would YOU do? Ask them, then watch what Gigi chooses in the full episode on YouTube: Virtue Valley (link in bio) #VirtueValley #ParentingTips #KidsCartoon #Honesty`
+- Facebook: `Family question of the day 🤔 Gigi hid the crack. A) tell the truth B) keep it secret C) blame someone else. What would your child choose? See Gigi's choice 👉 [link]`
 
 **Hashtag bank:** pick 3–5 per post; don't repeat the same set every time.
 `#VirtueValley #KidsCartoon #CartoonForKids #MoralStories #CharacterEducation #Honesty #Kindness #ParentingTips #MomLife #DadLife #PreschoolActivities #KindergartenTeacher #Homeschool #BrainBreak #ScreenTimeDoneRight #GentleParenting`
@@ -303,7 +303,7 @@ Posts appear only if the whole channel is **not** set as made for kids (section 
 **Post 1: Launch day** (image: the banner, or the Episode 1 thumbnail)
 ```
 🎉 Welcome to Virtue Valley! Our very first story is here: "The Cracked Honey Pot."
-Gracie the goat cracks a special honey pot, hides it, and learns that telling the truth sets a heavy heart free.
+Gigi the goat cracks a special honey pot, hides it, and learns that telling the truth sets a heavy heart free.
 Calm, bright, 18 minutes, made for kids 3–8 and the grown-ups who watch with them. 💛
 ▶ Watch Episode 1 now, and tell us: what did your little one think?
 ```
@@ -311,11 +311,11 @@ Calm, bright, 18 minutes, made for kids 3–8 and the grown-ups who watch with t
 **Post 2: Poll** (the day after launch)
 ```
 Which Virtue Valley friend is your child's favorite? 🌱
-○ Gracie the goat 🐐
+○ Gigi the goat 🐐
 ○ Pip the chick 🐥
 ○ Grandpa Bo 🐃
-○ Dash the carrot 🥕
-○ Sunny the banana 🍌
+○ Cody the carrot 🥕
+○ Benny the banana 🍌
 ```
 
 **Post 3: This week's mission** (image: S5 cover A, or the episode's mission frame)
@@ -376,7 +376,7 @@ Post it in parent, homeschool and teacher groups only where the group's rules al
 | Day | YouTube | Other platforms (1–2 h later) | Posts |
 |---|---|---|---|
 | Jan 1 (launch) | Episode 1 + S2 Trailer | S2 Trailer | Post 1 |
-| Jan 2 | S1 Uh-oh, Gracie! | S1 | Post 2 (poll) |
+| Jan 2 | S1 Uh-oh, Gigi! | S1 | Post 2 (poll) |
 | Jan 3 | S5 What Would YOU Do? | S5 | Post 3 (mission) |
 | Jan 4 | S3 Buffalo Teeth | S3 | — |
 | Jan 5 | S4 Shake Out the Wiggles | S4 | Post 4 (question) |
