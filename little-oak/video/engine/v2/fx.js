@@ -94,7 +94,7 @@ if (STYLE_V2) {
     let inner = `<circle cx="${cx}" cy="${cy}" r="62" fill="${o.iconBg ? mixC(o.iconBg, PAL.paper2, .6) : PAL.paper2}"/>` + lune(cx, cy, 62, 62, 320, 140, dk(PAL.paper2, .07));
     for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283; inner += `<circle cx="${f1(cx + Math.cos(a) * 55)}" cy="${f1(cy + Math.sin(a) * 55)}" r="2.2" fill="${PAL.ochre}"/>`; }
     inner += `<g transform="translate(${cx} ${cy})">${restyleInner(icon)}</g>`;
-    inner += tx(-w / 2 + 178, -h / 2 + 76, o.kicker || 'NEW WORD', { size: 24, font: 'Nunito', anchor: 'start', fill: C.teal, ls: 3 });
+    inner += tx(-w / 2 + 178, -h / 2 + 76, o.kicker || 'NEW WORD', { size: 28, font: 'Nunito', anchor: 'start', fill: C.teal, ls: 3, max: w - 222 });
     inner += tx(-w / 2 + 176, -h / 2 + 128, word, { size: 60, anchor: 'start', fill: o.wordCol || C.title });
     // a dotted ochre rule under the word
     const rx0 = -w / 2 + 180, rx1 = w / 2 - 44;
@@ -196,7 +196,7 @@ if (STYLE_V2) {
     s += `<circle r="176" fill="${PAL.milk}"/><circle r="174.5" fill="none" stroke="${C.rule}" stroke-width="3"/><circle r="166" fill="none" stroke="${PAL.paper2}" stroke-width="2"/>`;
     // the ring of two-tone oak leaves (same places as style 1)
     // text (same fitting as style 1); the ring of two-tone oak leaves keeps clear of it
-    const ksz = fit(kicker, 270, 24, 2) * .92, boxes = [[kicker.length * (.68 + 2 / ksz) * ksz / 2, -52 - ksz * .8, -50]];
+    const ksz = fit(kicker, 270, 30, 2), boxes = [[kicker.length * (.68 + 2 / ksz) * ksz / 2, -52 - ksz * .8, -50]];
     let ts = tx(0, -52, kicker, { size: ksz, font: 'Nunito', fill: C.teal, ls: 2 });
     if (title.length > 12 && title.includes(' ')) {
       const ws = title.split(' '), hh = Math.ceil(ws.length / 2), l1 = ws.slice(0, hh).join(' '), l2 = ws.slice(hh).join(' ');

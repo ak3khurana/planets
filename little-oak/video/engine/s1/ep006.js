@@ -557,7 +557,7 @@ if (STYLE_V2) (function () {
     s += strokeP(jar, '#bcd6d4', 3, 'opacity=".9"') + fill('M-24 -70L-18 -70L-20 -12L-26 -14Z', '#ffffff', 'opacity=".6"');
     s += fill(rect(-34, -90, 68, 14), PAL.woodLit) + fill(rect(-34, -80, 68, 4), PAL.wood) + fill(rect(14, -90, 20, 14), PAL.wood);
     if (drop > .85 && drop < 1.3) for (let i = 0; i < 3; i++) s += star4(-20 + i * 20, -100 - i * 6, 8, '#fff3c4', 1 - Math.abs(drop - 1) * 3);
-    if (o.label !== false) s += strokeP('M22 -84Q40 -80 44 -60', PAL.coral, 2) + Gt(48, -44, 1, 8, fill('M-26 -16H22L30 0L22 16H-26Z', PAL.milk) + fill('M12 -16H22L30 0L22 16H12Z', PAL.paper2) + txt(0, 6, `TILL: ${n}`, 14, PAL.inkSoft, { font: 'Nunito', weight: 900, max: 50 }));
+    if (o.label !== false) s += strokeP('M22 -84Q40 -80 44 -60', PAL.coral, 2) + Gt(52, -44, 1.45, 8, fill('M-26 -16H22L30 0L22 16H-26Z', PAL.milk) + fill('M12 -16H22L30 0L22 16H12Z', PAL.paper2) + txt(0, 6, `TILL: ${n}`, 14, PAL.inkSoft, { font: 'Nunito', weight: 900, max: 50 }));
     return Gt(o.x || 0, o.y || 0, o.s || 1, 0, s);
   };
   // the OPEN sign on its string (hangs from a nail: origin = the nail; board 110 x 56 below). o: state 'open'|'closed'|
@@ -844,7 +844,7 @@ if (STYLE_V2) (function () {
     s += T(1350, 246, 'PATH A', 40, chY, k1, 'middle') + T(1650, 246, 'PATH B', 40, chY, k1, 'middle');
     if (k1 > 0) s += strokeP(`M1500 212V${f1(212 + 340 * k1)}`, ch, 3, 'opacity=".7" stroke-linecap="round"') + strokeP('M1290 256H1410M1590 256H1710', ch, 2.4, `opacity="${f2(.7 * k1)}"`);
     s += T(1226, 300, 'Pay 5 coins', 30, ch, k2) + T(1226, 350, '\u2192 "500 coins!"', 32, ch, k2 - .2) + T(1226, 404, 'Evidence:', 28, ch, k2 - .4) + T(1356, 406, '???', 34, chP, k2 - .6);
-    s += T(1522, 300, 'Pay 5 coins', 30, ch, k3) + T(1522, 346, '\u2192 10 cups \u00d7 1 coin', 28, ch, k3 - .2, 'start', 268) + T(1540, 384, '= 10 coins', 32, chY, k3 - .4) + T(1524, 414, '(if every cup sells)', 22, ch, k3 - .6, 'start', 260);
+    s += T(1522, 300, 'Pay 5 coins', 30, ch, k3) + T(1522, 346, '\u2192 10 cups \u00d7 1 coin', 28, ch, k3 - .2, 'start', 268) + T(1540, 384, '= 10 coins', 32, chY, k3 - .4) + T(1524, 416, '(if every cup sells)', 26, ch, k3 - .6, 'start', 260);
     s += T(1522, 466, '+ new skills', 30, ch, k4) + T(1522, 512, '+ happy neighbors', 30, ch, k4 - .4, 'start', 262);
     if (o.hl) { const x = o.hl === 'A' ? 1210 : 1508; s += fill(rect(x, 212, 284, 340), '#fff6d8', 'opacity=".08"'); }
     return s;
@@ -873,7 +873,7 @@ if (STYLE_V2) (function () {
     s += fill(rect(-250, 96, 500, 18), PAL.woodLit) + fill(rect(-250, 108, 500, 6), PAL.wood);
     // the glazier's tin on the pavement
     const tin = 'M230 240L236 180H300L306 240Z';
-    s += fill(tin, PAL.greyL) + clipFill(tin, 'M282 170H320V250H280Z', PAL.grey) + fill(ellD(268, 180, 32, 6), PAL.greyD) + txt(268, 222, 'GLAZIER', 10, PAL.slateDk, { font: 'Nunito', weight: 900 });
+    s += fill(tin, PAL.greyL) + clipFill(tin, 'M282 170H320V250H280Z', PAL.grey) + fill(ellD(268, 180, 32, 6), PAL.greyD) + (o.label === false ? '' : txt(268, 222, 'GLAZIER', 10, PAL.slateDk, { font: 'Nunito', weight: 900 }));
     const cn = clamp(o.coins || 0); for (let i = 0; i < 3; i++) { const k = clamp(cn * 3 - i); if (k > 0 && k < 1) s += coinV(268 + (i - 1) * 10, lerp(40, 176, Ease.in(k)), 11, { spin: t * 12 + i }); }
     // the ball: flies in from the left, hits, drops and bounces away
     const bl = clamp(o.ball || 0);
@@ -1051,7 +1051,7 @@ if (STYLE_V2) (function () {
   function bennyHands(o, t) {
     const p = o.p ?? ((t * 1.6) % 1);
     switch (o.pose) {
-      case 'pouch': { const sh = -Math.abs(Math.sin((o.shake ?? 0) * Math.PI * 2)) * 16; return { F: [18, -178 + sh], N: [58, -182 + sh], holdN: PROP.coinPouch ? Gt(38, -160 + sh, 1, 0, PROP.coinPouch(0, 0, .62, { rot: 180, open: 1 })) : '' }; }
+      case 'pouch': { const sh = -Math.abs(Math.sin((o.shake ?? 0) * Math.PI * 2)) * 16; return { F: [18, -178 + sh], N: [58, -182 + sh], holdN: PROP.coinPouch ? Gt(38, -160 + sh, 1, 0, PROP.coinPouch(0, 0, .62, { rot: 180, open: 1, coins: false })) : '' }; }
       case 'blueprint': return { F: [-34, -150], N: [74, -152], holdN: PROP.berryPlan6({ x: 20, y: -164, s: .42, ...(o.plan || {}) }) };
       case 'lever': return { F: [-36, -100], N: o.knob || [92, -170] };
       case 'hammer': { const a = Math.sin(p * Math.PI * 2), hx = 70 + a * 8, hy = -150 + a * 34; return { F: [-20, -96], N: [hx, hy], holdN: PROP.hammer ? PROP.hammer(hx - 4, hy + 16, .62, { rot: 60 - a * 50 }) : '' }; }
