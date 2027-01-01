@@ -44,9 +44,18 @@ The characters are only animals, birds, fruits and vegetables, as in Episode 1, 
 - Words appear in sync with the voice that names them (Mayer's signalling and temporal-contiguity principles).
 
 ## 5. Voices
-- Every line is cast for a feeling first, then tuned: base rate and pitch per character (`CAST`), per-line
-  `r`/`p`, and in-line prosody `{r:+8 p:-4 v:-3}` / `{=}` / `{beat:0.4}` at phrase breaks, so a line can move from
-  a whisper to a shout or slow down to savour a word. Scripture is read a touch slower and lower.
+- **Smooth before clever (January 2027, after the owner heard robotic moments).** Every line is synthesized as ONE
+  utterance so the sentence keeps its natural melody; `{beat:0.4}` pauses are cut in at word boundaries. Pace a
+  line with punctuation (commas, ellipses, question and exclamation marks) and `{beat}`. Per-line `r`/`p` are
+  clamped to ±10 % / ±4 Hz; small in-line `{r:.. p:..}` changes are ignored. Only a put-on voice (more than ±8 % or
+  ±6 Hz) or a level change `{v:..}` still splits a line, so keep those for deliberate character moments. Give a guest a
+  voice near its natural pitch (base within about ±8 Hz); big pitch shifts are what sound synthetic.
+- Series voices live in `lib/tts.py` `SERIES_CAST` and apply to every episode, speech and songs alike: Sammy
+  en-CA-ClaraNeural (+4 %, +16 Hz), Benny en-US-GuyNeural (−4 %, +12 Hz), Owl en-US-AvaMultilingualNeural; Hazel
+  (Emma), Grandpa (Oliver, en-GB), Felix (Roger), Turnip (Emily, en-IE) stay in each episode's `CAST`.
+- *Check:* `python3 tools/voicemos.py epNNN` (UTMOS naturalness): every speaker's mean ≥ 4.0 and no line of 0.8 s or
+  more below 3.3. Fix a low line by rewording or re-punctuating it (clipped one-word sentences and stuttered
+  repeats score low), never by pushing its rate or pitch. Scripture is read a touch slower and lower.
 - Leave room to think: viewer-response pauses (`P(...)`, 2 s) after direct questions, Blue's Clues style
   (Anderson et al., 2000, *Media Psychology* 2(2)).
 - *Check:* `python3 lib/asr_check.py epNNN` (mean similarity ≥ .90; every line under .85 is listened to and either
@@ -78,6 +87,10 @@ The characters are only animals, birds, fruits and vegetables, as in Episode 1, 
   in every segment; Shorts at −14 LUFS.
 
 ## 9. Picture style
+- **Sammy's silhouette (January 2027, the owner found the round sparrow too fat):** a big round head with a springy
+  chestnut crown tuft, the red zigzag scarf, a small upright teardrop body with a cream bib, thin legs and a perky
+  cocked tail. That shape must read at thumbnail size. Costumes and wraps drawn round him follow the teardrop
+  (body about x −31..32, y −86..−27 in rig units), never the old 100 × 92 ball.
 - Style 1 (Episodes 1–2 as first made): storybook, rounded, outlined. Style 2 (from the owner's art direction,
   December 2026): folk-modern, with flat geometric planes, planar shading, pattern as texture and a gouache surface.
   See `little-oak/bible/ART_STYLE_V2.md`. Switch with `?style=2` (or `STYLE_DEFAULT` in `engine/core.js`).
