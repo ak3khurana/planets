@@ -37,6 +37,7 @@ import skia  # noqa: E402
 
 import cards  # noqa: E402
 import fxlib  # noqa: E402
+import icons  # noqa: E402
 import mix  # noqa: E402
 import music  # noqa: E402
 import render as R  # noqa: E402
@@ -391,14 +392,17 @@ def end_card(c, bg, thumb, head, accent, u, ep_title, virtue, num):
     if a2 > 0:
         f = font("fredoka", 44, 700)
         txt = "Ask a grown-up to SUBSCRIBE!"
-        w = f.measureText(txt) + 70
+        tw = f.measureText(txt)
+        w = tw + 70 + 58
         bob = 1 + 0.03 * math.sin(u * 5)
         c.save()
         c.translate(TEXT_CX, 1255)
         c.scale(bob * (0.6 + 0.4 * a2), bob * (0.6 + 0.4 * a2))
         c.drawPath(rrect_path(-w / 2, -44, w, 88, 44), fill(INK, alpha=a2))
         c.drawPath(rrect_path(-w / 2 + 6, -38, w - 12, 76, 38), fill("#ff2626", alpha=a2))
-        draw_text(c, txt, 0, 16, f, "#ffffff", "center", alpha=a2)
+        ring = 14 * math.sin(u * 9) * (0.5 + 0.5 * math.sin(u * 1.7))
+        icons.draw(c, "bell", -w / 2 + 35 + 29, -2, 46, "#ffffff", rot=ring, alpha=a2)
+        draw_text(c, txt, -w / 2 + 35 + 58 + 12 + tw / 2, 16, f, "#ffffff", "center", alpha=a2)
         c.restore()
 
 

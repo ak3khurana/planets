@@ -32,6 +32,7 @@ import skia  # noqa: E402
 
 import cards  # noqa: E402
 import fxlib  # noqa: E402
+import icons  # noqa: E402
 import series  # noqa: E402
 from art import (H, W, draw_text, fill, font, glow, hexc, lin, mix, poly, rad, shade,  # noqa: E402
                  smooth_closed, stroke)
@@ -339,46 +340,17 @@ EP = {
 RAIL_X = 1790          # centre of the right-hand button column (1920-wide canvas)
 
 
-def _play(c, r):
-    tri = skia.Path()
-    tri.moveTo(-r * 0.32, -r * 0.42)
-    tri.lineTo(r * 0.5, 0)
-    tri.lineTo(-r * 0.32, r * 0.42)
-    tri.close()
-    c.drawPath(tri, fill("#ffffff"))
-    c.drawPath(tri, stroke("#ffffff", r * 0.14))   # rounds the corners
+def _thumb_icon(c, r):
+    icons.draw(c, "thumb", -r * 0.02, -r * 0.04, r * 1.12, "#ffffff")
 
 
-def _share_arrow(c, r):
-    """Curved 'share' arrow (shaft sweeping up-right into a big head)."""
-    k = r / 60.0
-    c.save()
-    c.scale(k, k)
-    shaft = skia.Path()
-    shaft.moveTo(-36, 34)
-    shaft.cubicTo(-34, -6, -8, -16, 16, -16)
-    c.drawPath(shaft, stroke("#ffffff", 17))
-    head = poly([(8, -44), (44, -14), (8, 16)])
-    c.drawPath(head, fill("#ffffff"))
-    c.drawPath(head, stroke("#ffffff", 8))
-    c.restore()
+def _bell_icon(c, r):
+    icons.draw(c, "bell", 0, r * 0.02, r * 1.0, "#ffffff", rot=-8)
+    icons.bell_rays(c, 0, r * 0.02, r * 1.0, "#ffffff")
 
 
-def _bell(c, x, y, s):
-    c.save()
-    c.translate(x, y)
-    c.scale(s, s)
-    body = skia.Path()
-    body.moveTo(-22, 14)
-    body.cubicTo(-20, -4, -20, -26, 0, -28)
-    body.cubicTo(20, -26, 20, -4, 22, 14)
-    body.close()
-    c.drawCircle(0, 0, 34, fill(INK))
-    c.drawCircle(0, 0, 29, fill("#ffd23f"))
-    c.drawPath(body, fill(INK))
-    c.drawCircle(0, 19, 6, fill(INK))
-    c.drawLine(-26, 15, 26, 15, stroke(INK, 6))
-    c.restore()
+def _share_icon(c, r):
+    icons.draw(c, "share", r * 0.02, -r * 0.02, r * 1.12, "#ffffff")
 
 
 def _round_button(c, x, y, r, col, icon):
@@ -418,15 +390,13 @@ def action_rail(c):
 
     Kept above y~960 so YouTube's duration stamp (bottom-right) never covers them."""
     x = RAIL_X
-    _round_button(c, x, 160, 78, "#2f7cff",
-                  lambda k, r: cards.thumbs_up(k, -2, 6, r / 52, "#ffffff", ink="#1b3f8f"))
+    _round_button(c, x, 160, 78, "#2f7cff", _thumb_icon)
     _label(c, "LIKE", x, 278, 46, "#2f7cff")
-    # subscribe: the biggest, with a bell and sparkles
-    _round_button(c, x, 462, 98, "#ff2626", _play)
-    _bell(c, x + 78, 386, 1.05)
+    # subscribe: the biggest, a ringing bell and sparkles
+    _round_button(c, x, 462, 98, "#ff2626", _bell_icon)
     sparkles(c, [(x - 108, 375, 26), (x - 96, 540, 18)])
     _label(c, "SUBSCRIBE", x - 14, 602, 44, "#ff2626")
-    _round_button(c, x, 776, 78, "#1fbf5b", _share_arrow)
+    _round_button(c, x, 776, 78, "#1fbf5b", _share_icon)
     _label(c, "SHARE", x, 894, 46, "#1fbf5b")
 
 

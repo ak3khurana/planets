@@ -15,7 +15,7 @@ All files are in `/home/user/planets/virtue-valley/`:
 | Five Shorts (1080×1920) | `output/season1/shorts_e01/Virtue_Valley_S1E01_Short_S1…S5_*.mp4` |
 | Shorts covers (24, with comparison sheets) | `output/season1/short_covers_e01/S1E01_Short_S1…S5_cover_A…E.jpg` |
 | Channel banner 2560×1440 | `branding/channel_banner_2560x1440.jpg` (and `channel_banner_guides.jpg` with the safe areas marked) |
-| Profile picture options 800×800 | `branding/profile_picture_800_pip.png` (recommended), `_gracie.png`, `_logo.png`, `profile_picture_800.png` (heart apple) |
+| Profile picture options 800×800 | `branding/profile_picture_800_pip.png` (recommended), `_gigi.png`, `_logo.png`, `profile_picture_800.png` (heart apple) |
 
 ---
 

@@ -12,6 +12,7 @@ from settings import PAD_X, PAD_Y, blit_layer, build
 from timeline import FPS, VIRTUE_COLORS, SPEAKER_LABEL
 import series
 import fxlib
+import icons
 from fxlib import star_path
 
 INK = "#2b2233"
@@ -1054,16 +1055,8 @@ def outro_card(r, c, plan, t, rel, state):
 
 # ------------------------------------------------------------------ LIKE & SUBSCRIBE
 def thumbs_up(c, x, y, s, col, ink="#2b2233"):
-    c.save(); c.translate(x, y); c.scale(s, s)
-    parts = [skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-40, -6, -20, 40), 5, 5),     # cuff
-             skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-16, -10, 36, 40), 13, 13),    # fist
-             skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-12, -50, 9, 2), 10, 10)]     # thumb
-    for rr in parts:
-        p = skia.Path(); p.addRRect(rr)
-        c.drawPath(p, fill(col)); c.drawPath(p, stroke(ink, 4.5))
-    for yy in (4, 16, 28):
-        c.drawLine(10, yy, 34, yy, stroke(ink, 3.5))
-    c.restore()
+    """The familiar thumbs-up icon, about 100*s px tall, centred at (x, y)."""
+    icons.draw(c, "thumb", x, y, 100 * s, col)
 
 
 def glove(c, x, y, s, press=0.0, ink="#2b2233"):
@@ -1080,32 +1073,52 @@ def glove(c, x, y, s, press=0.0, ink="#2b2233"):
     c.restore()
 
 
-def yt_button(c, cx, cy, w, h, label, base, on, k, icon=None, tapped=0.0):
-    """A chunky, bouncy button. on = 0..1 (pressed state blend)."""
+def yt_button(c, cx, cy, w, h, label, base, on, k, icon=None, tapped=0.0, icon_cols=None):
+    """A clean, rounded app-style button: icon + label, centred, with a soft shadow.
+    base = (fill off, fill on, text off, text on); icon_cols = (icon off, icon on), default the text colours.
+    on = 0..1 (tapped state blend); the icon gives a little pop (thumb), ring (bell) or nudge (share) when tapped."""
     if k <= 0:
         return
     base = tuple(soft(b_) for b_ in base)
+    icon_cols = tuple(soft(b_) for b_ in icon_cols) if icon_cols else (base[2], base[3])
     sq = 1 - 0.12 * math.sin(math.pi * clamp(tapped / 0.18, 0, 1)) if 0 < tapped < 0.18 else 1 + 0.12 * math.sin(math.pi * clamp((tapped - 0.18) / 0.3, 0, 1)) if 0.18 <= tapped < 0.48 else 1.0
     c.save(); c.translate(cx, cy); c.scale(k * sq, k * (2 - sq) if sq != 1 else k)
-    body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, h / 2), h / 2, h / 2))
-    c.save(); c.translate(0, 12); c.drawPath(body, fill("#000000", alpha=0.25, blur=12)); c.restore()
+    body = _rr_path(-w / 2, -h / 2, w, h, h / 2)
+    c.save(); c.translate(0, h * 0.09); c.drawPath(body, fill("#000000", alpha=0.28, blur=h * 0.09)); c.restore()
     colr = mix(base[0], base[1], on)
-    c.drawPath(body, fill(shader=lin(0, -h / 2, 0, h / 2, [mix(colr, "#ffffff", 0.25), colr, shade(colr, -0.15)])))
-    c.drawPath(body, stroke("#2b2233", 7))
-    hi = skia.Path(); hi.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-w / 2 + 26, -h / 2 + 12, w / 2 - 26, -h / 2 + 30), 9, 9))
-    c.drawPath(hi, fill("#ffffff", alpha=0.35))
+    c.drawPath(body, fill(shader=lin(0, -h / 2, 0, h / 2, [mix(colr, "#ffffff", 0.18), colr, shade(colr, -0.1)])))
+    c.drawPath(body, stroke("#2b2233", h * 0.045, 0.9))
+    hi = _rr_path(-w / 2 + h * 0.3, -h / 2 + h * 0.09, w - h * 0.6, h * 0.16, h * 0.08)
+    c.drawPath(hi, fill("#ffffff", alpha=0.3))
     tc = mix(base[2], base[3], on)
-    f = font("title", 66)
-    tx = 30 if icon else 0
-    if icon == "thumb":
-        thumbs_up(c, -w / 2 + 92, 4, 1.25, mix("#ffffff", "#ffffff", on))
-    elif icon == "play":
-        c.drawPath(_rr_path(-w / 2 + 44, -34, 90, 68, 20), fill("#ffffff"))
-        tri = poly([(-w / 2 + 78, -18), (-w / 2 + 78, 18), (-w / 2 + 108, 0)])
-        c.drawPath(tri, fill(mix(soft("#ff2a2a"), "#7a7a7a", on)))
+    ic = mix(icon_cols[0], icon_cols[1], on)
+    pad, isz, gap = h * 0.34, (h * 0.56 if icon else 0), (h * 0.14 if icon else 0)
+    size = h * 0.5
+    f = font("title", size)
+    tw = f.measureText(label)
+    avail = w - 2 * pad - isz - gap
+    if tw > avail:                                  # long labels shrink to fit the pill
+        size *= avail / tw
+        f = font("title", size)
+        tw = f.measureText(label)
+    x0 = -(isz + gap + tw) / 2
+    if icon:
+        ix = x0 + isz / 2
+        u = tapped
+        if icon in ("thumb", "like"):
+            pop = 1 + 0.28 * math.sin(math.pi * clamp(u / 0.35, 0, 1)) if u > 0 else 1.0
+            icons.draw(c, "thumb", ix, -h * 0.02, isz * pop, ic, rot=-12 * math.sin(math.pi * clamp(u / 0.35, 0, 1)) if u > 0 else 0)
+        elif icon in ("bell", "play"):
+            ring = 18 * math.sin(u * 22) * math.exp(-u * 3.2) if u > 0 else 0.0
+            icons.draw(c, "bell", ix, -h * 0.01, isz * 0.95, ic, rot=ring)
+            if u > 0 and u < 1.2:
+                icons.bell_rays(c, ix, -h * 0.01, isz * 0.8, ic, alpha=clamp(1.2 - u, 0, 1))
+        elif icon == "share":
+            nud = h * 0.08 * math.sin(math.pi * clamp(u / 0.3, 0, 1)) if u > 0 else 0.0
+            icons.draw(c, "share", ix + nud, -h * 0.01, isz, ic)
     dark_text = sum(int(tc[i:i + 2], 16) for i in (1, 3, 5)) < 300
-    draw_text(c, label, tx, 24, f, tc, "center", outline_color=None if dark_text else "#2b2233",
-              outline_w=0 if dark_text else 8)
+    draw_text(c, label, x0 + isz + gap + tw / 2, size * 0.36, f, tc, "center",
+              outline_color=None if dark_text else "#2b2233", outline_w=0 if dark_text else h * 0.06)
     c.restore()
 
 
@@ -1122,12 +1135,12 @@ def reminder_pop(c, u):
     c.save()
     c.translate(36 + off, 34)
     c.scale(0.4, 0.4)
-    panel(c, 0, 0, 1458, 178, r=89, col="#ffffff", alpha=0.9, border="#2b2233", bw=6, shadow=True)
+    panel(c, 0, 0, 1488, 178, r=89, col="#ffffff", alpha=0.9, border="#2b2233", bw=6, shadow=True)
     # a quick glint sweeps across the panel as it lands, so it reads as a little flash
     g = clamp((u - 0.4) / 0.55, 0, 1)
     if 0 < g < 1:
         c.save()
-        clip = skia.Path(); clip.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(0, 0, 1458, 178), 89, 89))
+        clip = skia.Path(); clip.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(0, 0, 1488, 178), 89, 89))
         c.clipPath(clip, skia.ClipOp.kIntersect, True)
         gx = -300 + 2100 * ease(g)
         c.drawPath(poly([(gx, -10), (gx + 140, -10), (gx + 40, 190), (gx - 100, 190)]),
@@ -1137,14 +1150,14 @@ def reminder_pop(c, u):
     on1 = clamp((u - taps["like"]) / 0.15, 0, 1)
     on2 = clamp((u - taps["sub"]) / 0.15, 0, 1)
     on3 = clamp((u - taps["share"]) / 0.15, 0, 1)
-    yt_button(c, 244, 89, 440, 120, "LIKED!" if on1 > 0.5 else "LIKE", ("#ffffff", "#3ea6ff", "#2b2233", "#ffffff"),
-              on1, 1.0, icon="thumb", tapped=u - taps["like"])
-    yt_button(c, 784, 89, 600, 120, "SUBSCRIBED" if on2 > 0.5 else "SUBSCRIBE", ("#ff2a2a", "#8c8c96", "#ffffff", "#ffffff"),
-              on2, 1.0, icon="play", tapped=u - taps["sub"])
-    yt_button(c, 1269, 89, 330, 120, "SHARE", ("#ffd23f", "#2fbf71", "#2b2233", "#ffffff"), on3, 1.0,
-              icon=None, tapped=u - taps["share"])
+    yt_button(c, 244, 89, 440, 120, "LIKED!" if on1 > 0.5 else "LIKE", ("#ffffff", "#2f7cff", "#2b2233", "#ffffff"),
+              on1, 1.0, icon="thumb", tapped=u - taps["like"], icon_cols=("#2f7cff", "#ffffff"))
+    yt_button(c, 784, 89, 600, 120, "SUBSCRIBED" if on2 > 0.5 else "SUBSCRIBE", ("#ff2626", "#e4e4ea", "#ffffff", "#2b2233"),
+              on2, 1.0, icon="bell", tapped=u - taps["sub"])
+    yt_button(c, 1284, 89, 360, 120, "SHARED!" if on3 > 0.5 else "SHARE", ("#ffffff", "#1fbf5b", "#2b2233", "#ffffff"), on3, 1.0,
+              icon="share", tapped=u - taps["share"], icon_cols=("#1fbf5b", "#ffffff"))
     # the tapping hand travels from button to button
-    stops = [(244, taps["like"]), (784, taps["sub"]), (1269, taps["share"])]
+    stops = [(244, taps["like"]), (784, taps["sub"]), (1284, taps["share"])]
     hx = stops[0][0]
     for (x0, t0), (x1, t1) in zip(stops, stops[1:]):
         if u >= t0:
@@ -1182,10 +1195,10 @@ def cta_card(r, c, plan, t, rel, state):
     on2 = clamp((t - ts) / 0.15, 0, 1)
     wob1 = 1 + 0.03 * math.sin(t * 5.2) * (1 - on1)
     wob2 = 1 + 0.03 * math.sin(t * 5.2 + 1.3) * (1 - on2)
-    yt_button(c, 960, 430, 560, 150, "LIKED!" if on1 > 0.5 else "LIKE", ("#ffffff", "#3ea6ff", "#2b2233", "#ffffff"), on1,
-              k1 * wob1, "thumb", t - tl)
-    yt_button(c, 960, 655, 700, 150, "SUBSCRIBED!" if on2 > 0.5 else "SUBSCRIBE", ("#ff2a2a", "#8c8c96", "#ffffff", "#ffffff"),
-              on2, k2 * wob2, "play", t - ts)
+    yt_button(c, 960, 430, 560, 150, "LIKED!" if on1 > 0.5 else "LIKE", ("#ffffff", "#2f7cff", "#2b2233", "#ffffff"), on1,
+              k1 * wob1, "thumb", t - tl, icon_cols=("#2f7cff", "#ffffff"))
+    yt_button(c, 960, 655, 700, 150, "SUBSCRIBED!" if on2 > 0.5 else "SUBSCRIBE", ("#ff2626", "#e4e4ea", "#ffffff", "#2b2233"),
+              on2, k2 * wob2, "bell", t - ts)
     # bursts
     parts = state.setdefault("parts", fxlib.Particles())
     if t >= tl and not state.get("b1"):
