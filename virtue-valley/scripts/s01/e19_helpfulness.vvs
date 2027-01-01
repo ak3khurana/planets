@@ -16,6 +16,10 @@ THUMB_SETTING: orchard
 #             (2) "Not now, I'm busy helping" (Ch2 x3 -> Pip says it back, Ch4 -> Brij's apology, resolution)
 #             (3) the Big Question: what makes a helper truly helpful? (recap -> memory -> SEED)
 #             (4) Pip's "little hands" (Ch1 -> Ch4 one tiny apple -> resolution: Pip's first apple)
+#             (5) Grandpa Bo's "help me up again later" (Ch6 -> memory: Brij's first "What do you need?" is to Bo)
+# Cyclical: the cold open's "Brij, can you lift me up?" / "Not now, Pip" comes back as the first "What do you need?"
+# and the lift; the apples that flew everywhere but the basket end in a basket that floats right down.
+# Season loop: eighteen -> nineteen of twenty; Clover's bruised-apple applesauce is for Harvest Night (Ep 20).
 # Shown, not told: Brij measures three times and gets three answers; his notebook stays shut; Pip carries
 # one tiny apple with both wings; the ladder wobbles with no one to hold it.
 # Grandpa Bo's Story Stone: on a flood night when he was a calf, the whole valley built a wall of sand
@@ -33,7 +37,7 @@ THUMB_SETTING: orchard
 @prop wagon 0.46
 @prop rope 0.54
 NARRATOR (whisper): Rain is coming tonight. And Mother Applewood's apples must be picked by sunset.
-PIP (sad, look=ezra): Brij? Can you lift me up? I can't reach the apples.
+PIP (sad, look=ezra): Brij? Can you lift me up? I cannot reach the apples.
 EZRA (excited, look=camera): Not now, Pip. I'm busy helping!
 EZRA (proud, point): Behold! The Apple-Picker! It picks a hundred apples an hour!
 EZRA (determined): Three, two, one... Apple-Picker, go!
@@ -48,7 +52,7 @@ NARRATOR: Apples flew left. Apples flew right. Apples flew everywhere... except 
 APPLEWOOD (worried, slow): Oh... my poor apples.
 EZRA (surprised, sweat, shot=close): That was not in my measurements.
 @pause 0.8
-NARRATOR (slow): Brij only wanted to help. So why isn't he helping? And who will bring the harvest in?
+NARRATOR (slow): Brij only wanted to help. So why is he not helping? And who will bring the harvest in before the rain?
 @sfx whoosh
 
 === TITLE
@@ -89,7 +93,7 @@ PIP (proud, look=camera): Wing up. Question in. Wing down. Ready to help!
 @sfx birds
 APPLEWOOD (loving): Good morning, little ones. My branches are full, and my old limbs are tired.
 APPLEWOOD (worried): Rain is coming tonight. If my apples are still up here, they'll fall and bruise.
-RUBY (proud, look=applewood): Don't worry, Mama. We'll pick every single one. Core-rect!
+RUBY (proud, look=applewood): Leave it to us, Mama. We'll pick every single one. Core-rect!
 BARNABY (happy, look=camera): On Harvest Day, every hand counts.
 GRACIE (excited, jump): Leaping lettuce! I'll climb to the very top branches!
 SUNNY (happy, look=gracie): I'll hold the ladder. And I'll guard the snacks.
@@ -110,8 +114,10 @@ EZRA (excited, look=barnaby): I have a better idea. I'll invent a machine. The A
 EZRA (proud): A hundred apples an hour. Measure twice, build once!
 DASH (surprised, look=ezra): A hundred an hour? That's faster than me!
 BARNABY (thinking, look=ezra): That's a big machine, Brij. And a short day.
-EZRA (determined, look=barnaby): Don't worry. When it's done, I'll be the most helpful helper in the whole valley.
+EZRA (determined, look=barnaby): No need to worry. When it's done, I'll be the most helpful helper in the whole valley.
 @exit ezra to=left
+@sfx wind
+NARRATOR: And far over the hill, the first gray clouds began to gather.
 
 # ---------------------------------------------------------------- PART 1, CHAPTER 2: "Not now, I'm busy helping" (three times)
 === STORY | setting=garden | time=day | weather=cloudy | music=playful | chapter="Not Now"
@@ -139,7 +145,7 @@ LILY (shy, look=camera): Oh. Okay.
 @exit lily to=left
 @sfx knock
 @enter pip 0.12 from=left happy
-PIP (happy, look=ezra): Brij, can you lift me up? I can't reach any apples. Not even one.
+PIP (happy, look=ezra): Brij, can you lift me up? I cannot reach any apples. Not even one.
 EZRA (thinking, look=camera): Not now, Pip. I'm busy helping.
 PIP (sad, look=ezra): You say that a lot.
 @exit pip to=left
@@ -155,10 +161,10 @@ NARRATOR: And outside, three friends who needed a hand... kept waiting.
 Q: A friend asks for help, but you're busy with your own big plan. What would you do?
 A: Say "Not now," and keep going
 B: Stop, and lend a hand
-C: Pretend you didn't hear
+C: Pretend you did not hear
 NARRATOR: What would you do? Say A, B, or C out loud!
 @countdown
-NARRATOR: Big plans can wait a moment. A friend who needs a hand often can't. Let's see what happens.
+NARRATOR: Big plans can wait a moment. A friend who needs a hand often cannot. Let's see what happens.
 
 # ---------------------------------------------------------------- PART 1, CHAPTER 3: the Apple-Picker (the cold open, caught up)
 === STORY | setting=orchard | time=day | weather=cloudy | music=playful | chapter="One Hundred Apples an Hour"
@@ -167,6 +173,7 @@ NARRATOR: Big plans can wait a moment. A friend who needs a hand often can't. Le
 @cast dash 0.5 excited facing=left
 @cast pip 0.14 sad facing=right
 @cast ezra 0.3 excited facing=right
+@pose pip sit
 @prop wagon 0.42
 @prop rope 0.52
 NARRATOR: By noon, Brij rolled his machine into the orchard. Everybody stopped to look.
@@ -193,7 +200,7 @@ EZRA (embarrassed, look=ruby): The shake was supposed to be gentle. I measured g
 @pause 0.8
 NARRATOR: The bruised apples were too soft to keep. And the clouds were getting darker.
 EZRA (determined, look=ruby): I can fix it. I just need a little more time.
-RUBY (worried, look=applewood): We don't have a little more time.
+RUBY (worried, look=applewood): We do not have a little more time.
 @exit ezra to=left
 @pause 0.6
 NARRATOR (slow): And at the edge of the orchard, Pip sat all by himself, with nothing to do.
@@ -206,13 +213,21 @@ NARRATOR (slow): And at the edge of the orchard, Pip sat all by himself, with no
 @cast pip 0.5 sad facing=right
 @cast olive 0.66 happy facing=left
 @cast applewood 0.84 happy
+@pose gracie sit
+@pose sunny sit
+@pose lily sit
+@pose pip sit
 @sfx birds
 OLIVE (happy, look=camera): Tired pickers! Before the big afternoon picking, let's shake out our wiggles. You too, at home!
-OLIVE (happy, reach): Reach up high, like you're picking the very top apple.
+OLIVE (happy, reach): Up you get! Reach up high, like you're picking the very top apple.
+@pose gracie stand
+@pose lily stand
+@pose sunny stand
+@pose pip stand
 ALL (happy, reach): Reach, reach, reach!
 PIP (sad, reach): I'm reaching for the littlest apple. It's still too high.
 OLIVE (joyful, wiggle): Now wiggle like leaves in the breeze!
-APPLEWOOD (joyful, wiggle): Oh, I haven't wiggled in years!
+APPLEWOOD (joyful, wiggle): Oh, I have not wiggled in years!
 @music warm
 OLIVE (loving, breathe, slow): Now one slow breath in... and out.
 @pause 2
@@ -254,7 +269,7 @@ LILY (thinking, look=ezra): I noticed something. Your notebook has been shut all
 EZRA (sad, look=lily): My head is too full to write anything down.
 @sfx thunder
 @pause 0.8
-NARRATOR: Far away, thunder rumbled. The harvest wasn't even halfway done.
+NARRATOR: Far away, thunder rumbled. And the harvest was not even halfway done.
 @exit ezra to=left
 PIP (determined, look=camera): One apple. Barn and back. Very slowly.
 
@@ -276,22 +291,24 @@ NARRATOR (slow): Nobody came. Everybody was busy in the orchard, picking apples.
 EZRA (sad, whisper): So this is how it feels. To need a hand, and hear nothing back.
 @emotion ezra sad
 @sfx wind
-NARRATOR: Brij sat down beside his broken wagon. And for the first time all day, he didn't measure anything.
-@exit ezra to=left
+@pose ezra sit
+NARRATOR: Brij sat down beside his broken wagon. And for the first time all day, he did not measure a single thing.
+@pause 0.8
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=6
-Q: Brij built a big machine to help. Why wasn't he really helping?
+Q: Brij built a big machine to help. Why was he not really helping?
 A: His machine was too small
 B: He never asked what his friends needed
-C: Apples don't like machines
-NARRATOR: Brij worked so hard. So why wasn't it helping? Think...
+C: Apples do not like machines
+NARRATOR: Brij worked so hard. So why was it not helping? Think...
 @countdown
 NARRATOR: Brij was helping his way. But he never asked his friends what they needed.
 
 # ---------------------------------------------------------------- PART 2, CHAPTER 6: the mentor (a hand up, then a walk to the river)
 === STORY | setting=river | time=sunset | weather=cloudy | bridge=whole | music=warm | chapter="An Old Wall by the River"
 @cast barnaby 0.62 happy facing=left
+@pose barnaby sit
 @give story_stone barnaby
 @enter ezra 0.2 from=left sad
 @enter pip 0.1 from=left thinking
@@ -299,6 +316,7 @@ NARRATOR: Brij walked down to the river to think. Pip saw him go, and followed, 
 BARNABY (happy, look=ezra): Ah, Brij. Would you give an old buffalo a hand up? These knees are stiff.
 @move ezra 0.5
 @action ezra reach
+@pose barnaby stand
 EZRA (happy, look=barnaby): Of course, Grandpa. There you go.
 BARNABY (happy, look=ezra): Thank you. That was very helpful.
 @emotion ezra sad
@@ -312,12 +330,19 @@ EZRA (sad, look=barnaby): I called and called. Nobody came. It felt so lonely.
 BARNABY (happy, point): Do you see that grassy hump along the riverbank?
 PIP (thinking, look=barnaby): The long lumpy one?
 BARNABY (loving, look=pip): That lumpy one has a story. Come and sit, both of you.
+@pose barnaby sit
+@pose ezra sit
+@pose pip sit
+BARNABY (happy, look=ezra): I know. I only just got up. You can help me up again later.
 
 # ---------------------------------------------------------------- STORY STONE MEMORY: the lantern on the flood night
 === STORY | setting=river | time=sunset | weather=cloudy | bridge=whole | music=warm | chapter="The Lantern on the Flood Night"
 @cast pip 0.24 thinking facing=right
 @cast ezra 0.38 thinking facing=right
 @cast barnaby 0.62 loving facing=left
+@pose pip sit
+@pose ezra sit
+@pose barnaby sit
 @give story_stone barnaby
 NARRATOR: Grandpa Bo turned his smooth Story Stone in his big hooves.
 BARNABY (thinking, look=ezra): When I was a young calf, it rained for three days and three nights. This river rose higher and higher.
@@ -338,7 +363,7 @@ PIP (thinking, look=barnaby): Not even with your teeth?
 BARNABY (happy, look=pip): I'd learned my lesson about teeth.
 @pause 0.6
 BARNABY (sad, slow): And behind me, in the dark, the line stumbled. Somebody slipped. A sack splashed into the river.
-BARNABY (sad): Somebody called, "We can't see! Where's the light?"
+BARNABY (sad): Somebody called, "We cannot see! Where's the light?"
 @pause 0.8
 BARNABY (loving, look=ezra): I looked at that little lantern, sitting all alone on its rock. And I picked it back up.
 BARNABY (determined): I held it high, all night long. My arms ached. I switched hooves. I stood still in the rain.
@@ -349,7 +374,7 @@ BARNABY (loving, look=pip): Not at first. By morning, it was the heaviest lanter
 @memory off
 @unprop lantern
 BARNABY (proud, point, look=ezra): The wall held. The houses stayed dry. And that wall is still there. That grassy hump.
-BARNABY (loving, look=ezra): I never carried one sack that night. But I learned the most helpful job isn't the biggest one.
+BARNABY (loving, look=ezra): I never carried one sack that night. But I learned the most helpful job is not always the biggest one.
 BARNABY (loving): It's the one that's needed.
 @pause 1
 EZRA (thinking, look=camera, shot=close): I was trying to carry the biggest sack. And my friends needed lanterns.
@@ -357,8 +382,15 @@ EZRA (thinking): Someone to hold a ladder. Someone to carry one end of a basket.
 BARNABY (loving, look=ezra): So, Brij. What will you do?
 @pause 1.2
 @emotion ezra determined
+@pose ezra stand
 EZRA (determined, look=barnaby): I'll stop building. And I'll ask everyone one question. What do you need?
-PIP (excited, bounce, look=ezra): Me first! I know what I need!
+EZRA (happy, look=barnaby): Starting with you, Grandpa. What do you need?
+BARNABY (joyful, look=ezra): A hand up, please. You were listening!
+@move ezra 0.5
+@action ezra reach
+@pose barnaby stand
+@pose pip stand
+PIP (excited, bounce, look=ezra): Me next! I know what I need!
 
 # ---------------------------------------------------------------- RESOLUTION: what do you need? (the repair, the right invention, the last basket)
 === STORY | setting=orchard | time=sunset | weather=cloudy | music=warm | chapter="Ready Hands"
@@ -376,7 +408,7 @@ PIP (happy, look=ezra): I forgive you. I need a lift up!
 @action ezra reach
 @move pip 0.22 y=mid
 @sfx pop
-PIP (joyful, look=camera): My first apple! I picked it all by myself!
+PIP (joyful, look=camera): My first apple! I picked it with my very own little hands!
 @fx sparkles pip
 PIP (happy, look=ezra): Brij, you're a very good lifter.
 EZRA (happy, look=pip): And you're a very good picker.
@@ -386,7 +418,7 @@ SUNNY (tired, look=ezra): Someone to hold the other side of this ladder.
 EZRA (happy, nod): Done.
 @move ezra 0.62
 EZRA (happy, look=gracie): Gigi, what's the hardest part, way up there?
-GRACIE (tired, look=ezra): Getting the full baskets down. They're so heavy, I can't climb down holding them.
+GRACIE (tired, look=ezra): Getting the full baskets down. They're so heavy, I cannot climb down holding them.
 @emote ezra idea
 EZRA (excited, look=gracie): That, I can invent. And it's a very small invention.
 @give rope ezra
@@ -403,7 +435,7 @@ LILY (happy, look=applewood): That's the very last apple, Mother Applewood.
 @fx rain_on
 @sfx thunder
 NARRATOR: And just as the last basket went into the barn... the first raindrops began to fall.
-SUNNY (happy, look=ezra): Brij, you held that ladder so steady, Gigi didn't wobble once.
+SUNNY (happy, look=ezra): Brij, you held that ladder so steady, Gigi never wobbled once.
 LILY (shy, look=ezra): And thank you for carrying my basket.
 APPLEWOOD (loving, look=ezra): Every apple remembers its tree. And this old tree will remember its helpers.
 RUBY (loving, look=applewood): Even the little ones, Mama?
@@ -481,13 +513,13 @@ A: Sure, I'll help you!
 B: Not now, I'm busy helping
 C: Go and ask Cody
 ANSWER: B
-WHY: Brij was so busy with his big machine that he didn't stop for the friends who needed him.
+WHY: Brij was so busy with his big machine that he did not stop for the friends who needed him.
 Q: In Grandpa Bo's story, what job did his father give him on the flood night?
 A: Carry the heaviest sacks
 B: Stay home in bed
 C: Hold the lantern up high, so everyone could see
 ANSWER: C
-WHY: The most helpful job isn't the biggest one. It's the one that's needed.
+WHY: The most helpful job is not always the biggest one. It's the one that's needed.
 Q: What did Brij invent that really helped?
 A: One rope and a basket, to lower the apples
 B: A giant machine that throws apples
@@ -497,7 +529,7 @@ WHY: Brij asked Gigi what was hardest, then built exactly what she needed.
 
 === MISSION
 TEXT: When I see someone working, I will ask, "What do you need?" and lend a hand.
-NARRATOR: Here's your Helpfulness Mission! This week, when you see someone working hard, don't wait to be asked.
+NARRATOR: Here's your Helpfulness Mission! This week, when you see someone working hard, do not wait to be asked.
 NARRATOR: Walk right up, and ask, "What do you need?" Then lend your hands. Even little hands count!
 
 === GROWNUPS
@@ -508,7 +540,7 @@ TALK: Who in our family needs a helping hand this week?
 HOST: Welcome to the Grown-Ups' Corner.
 HOST: Researchers Felix Warneken and Michael Tomasello found that toddlers will cross a room to pick up something a grown-up dropped.
 HOST: That helping is slow and messy at first. Say yes to it anyway.
-HOST: A little one can't carry a basket. But they can carry one apple. Let them.
+HOST: A little one cannot carry a basket. But they can carry one apple. Let them.
 HOST: Teach the helper's question, "What do you need?"
 HOST: And when your child helps, thank them warmly. That's the reward that keeps helping growing.
 
@@ -523,7 +555,7 @@ NARRATOR: Next time on Virtue Valley... it's Harvest Night! Nineteen fruits glow
 PIP (excited, bounce, look=barnaby): Will the Golden Blossom bloom, Grandpa? Will it?
 DASH (proud, look=camera): I grew the most fruits! So I should hang the Harvest Lantern!
 @pause 0.8
-NARRATOR: Who will hang the Harvest Lantern? And what will make the twentieth fruit glow?
+NARRATOR: When the hilltop bell rings, who will hang the Harvest Lantern? And what will make the twentieth fruit glow?
 @pause 0.6
 NARRATOR (slow): Until then, ask somebody, "What do you need?" Goodbye, friends!
 

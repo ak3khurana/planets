@@ -26,6 +26,7 @@ ACTIONS = "jump hop bounce shake tremble nod headshake shrink spin wiggle lean w
 # hand on chin, hands on hips, hands over mouth, shoulders up
 ACTIONS += "reach gasp hide peek think hips cover shrug breathe".split()
 ACTIONS += ["tap"]                        # v3: knock twice on the chest ("I feel hollow")
+POSTURES = "stand sit lie sleep nap doze".split()   # @pose NAME <posture>: held until the next @pose / walk
 EMOTES = "exclaim question heart sparkle sweat zzz music idea storm tear anger dots star".split()
 SETTINGS = "meadow virtue_tree bakery garden river fair forest orchard cottage pond hilltop vine_arbor".split()
 TIMES = "dawn day sunset night".split()
@@ -340,6 +341,11 @@ def parse_directive(raw, lineno, errors):
             errors.append(f"{lineno}: unknown mood '{args[0]}'")
     elif name == "reveal":
         need(1)
+    elif name == "pose":
+        if need(2):
+            chk_char(args[0])
+            if args[1] not in POSTURES:
+                errors.append(f"{lineno}: unknown posture '{args[1]}' ({' '.join(POSTURES)})")
     else:
         errors.append(f"{lineno}: unknown directive @{name}")
     return Directive(name, args, kw, lineno)

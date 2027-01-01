@@ -23,7 +23,7 @@ NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "
 VIRTUE_COLORS = ["#ffc83d", "#3d8bff", "#ff6fa8", "#4cd07d", "#ff8a2b", "#3ed6e0", "#9b6bff", "#ff4d4d", "#9be04a", "#dde8ff"]
 
 DIR_COST = {"enter": 0.7, "exit": 0.35, "move": 0.3, "run": 0.2, "sfx": 0.08, "caption": 0.1,
-            "give": 0.4, "drop": 0.5, "roll": 1.3}       # v2: pick-up reach and a visible fall
+            "give": 0.4, "drop": 0.5, "roll": 1.3, "pose": 0.5}       # v2: pick-up reach and a visible fall
 FX_COST = {"seed_glow": 3.4, "stone": 0.6, "stone_grow": 0.8, "stone_crumble": 1.8, "golden_blossom": 6.5,
            "timelapse": 3.0, "lightning": 0.45, "splash": 0.8, "sparkles": 0.6, "hearts": 0.6, "confetti": 0.9,
            "bloom": 1.3, "lanterns": 1.6, "ripple": 1.3, "leaves_fall": 0.9, "flash": 0.3, "screen_shake": 0.4,
@@ -397,8 +397,8 @@ def compile_episode(ep, onstage_lookup=None):
             spoke = False
             for it in seg.items:
                 if it.kind == "dir":
-                    if not spoke and it.name in ("prop", "give") or (not spoke and it.name == "fx" and it.args[0] == "spots"):
-                        it.kw["quiet"] = "1"       # set-dressing before the first line: no puff / pop
+                    if not spoke and it.name in ("prop", "give", "pose") or (not spoke and it.name == "fx" and it.args[0] == "spots"):
+                        it.kw["quiet"] = "1"       # set-dressing before the first line: no puff / pop / sit-down
                     if it.name in ("cast", "enter"):
                         onstage.add(it.args[0])
                     if it.name == "exit":
@@ -422,6 +422,13 @@ def compile_episode(ep, onstage_lookup=None):
                             plan.sfx.append((t - FX_COST["seed_glow"] + 0.4, "magic"))
                         if it.args[0] == "golden_blossom":
                             plan.sfx.append((t - FX_COST["golden_blossom"] + 0.2, "tada"))
+                    elif it.name == "pose" and it.kw.get("quiet"):
+                        pass                       # already in that posture when the scene opens
+                    elif it.name == "pose":
+                        # a group sits / stands together: a small stagger, then one beat for the move
+                        nxt = seg.items[seg.items.index(it) + 1] if it is not seg.items[-1] else None
+                        more = nxt is not None and nxt.kind == "dir" and nxt.name == "pose"
+                        t += 0.1 if more else DIR_COST["pose"]
                     else:
                         t += DIR_COST.get(it.name, 0.0)
                 else:

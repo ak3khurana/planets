@@ -15,25 +15,30 @@ THUMB_SETTING: cottage
 #             (2) the Big Question: why does it matter where we put things? (recap -> SEED)
 #             (3) Pip: "Maybe it doesn't have a home" (Ch4 -> Ch5 -> resolution -> chalkboard)
 #             (4) where does Grandpa's spectacle hook come in? (memory -> Story Night, after all)
+#             (5) the deadline: "I need it back for Story Night, tomorrow at sunset" (Ch1 -> Ch2 ending -> Ch3)
+#             (6) what's in the big, lumpy sack? (Ch2 "Nobody ever looks inside a sack" -> Ch3 -> Ch4)
+# Cyclical: opens on Story Night with Bo's hooves empty and no story; ends on Story Night, Bo seated with the
+# stone in his hooves, beginning "Once, when I was a young calf..."
 # Shown, not told: Gigi stops climbing and stops saying "Leaping lettuce"; at the end she walks slowly,
 # with both hooves around the stone. Bo reaches for his stone and finds his hooves empty.
 # The Story Stone is lost, so Mama Clover tells the memory: a story Grandpa Bo once told HER, from his
 # own calf days (the hammer in the dark and one empty hook). Bo adds the last line himself at the end.
 # Continuity: the stone was found by the meadow gate on a rainy night (Ep 2); Benny's scarf blew away on
 # picnic day (Ep 3). Gigi found it in the Old Oak, meant to give it back, and her nook swallowed it.
-# Timeline: Day 1 Treasure Day and the speed tidy; Day 2 Story Night (cold open); Day 3 the search, the
-# bakery, the slow tidy and Story Night after all.
+# Timeline: Day 1 Treasure Day and the speed tidy; Day 2 Story Night (cold open); Day 3 the search and the
+# bakery; Day 4 the slow tidy and Story Night after all.
 
 # ---------------------------------------------------------------- HOOK: Story Night, and an empty sack
 === COLD_OPEN | setting=virtue_tree | time=sunset | music=mystery
 @cast barnaby 0.64 happy facing=left
 @cast pip 0.8 excited facing=left
 @fx fireflies_on
-NARRATOR (whisper): Story Night at the Great Virtue Tree. Everyone is waiting for a story.
+@pose barnaby sit
+NARRATOR (whisper): Grandpa Bo lent Gigi his most special treasure. And tonight, he needs it back.
 PIP (excited, bounce): Story Night! Story Night! Peep!
 @enter gracie 0.2 from=left worried
 @give sack gracie
-BARNABY (happy, look=gracie): Ah, Gigi. Just in time. May I have my Story Stone back now?
+BARNABY (happy, look=gracie): Ah, Gigi. May I have my Story Stone back now?
 GRACIE (worried, look=barnaby): Your Story Stone. Yes! It's right here. Somewhere.
 @drop sack
 @action gracie lean
@@ -47,7 +52,7 @@ GRACIE (worried, sweat, shot=close): It was in here. I'm almost sure it was in h
 @pause 0.8
 BARNABY (sad, look=gracie): Gigi... is my Story Stone lost?
 @pause 1
-NARRATOR (slow): Grandpa Bo's Story Stone is missing. Where did it go? And what will Gigi do?
+NARRATOR (slow): Where did Grandpa Bo's Story Stone go? And what will Gigi do?
 @sfx whoosh
 
 === TITLE
@@ -85,18 +90,17 @@ PIP (proud, look=camera): Wing up. Question in. Wing down. Now it has a place!
 OLIVE (happy, wave): Good morning, my little acorns! Who-who remembers what today is?
 SUNNY (excited, bounce): Treasure Day! Everyone brings one treasure, and tells its story.
 @give notebook ezra
-EZRA (proud, look=olive): My very first notebook. I measured my first bean sprout in it. One inch exactly.
+EZRA (proud, look=olive): My very first notebook. I measured my first bean sprout. One inch exactly.
 @give wool_thread lily
 LILY (shy, look=olive): My wool, from my very first spring trim. It's so soft.
 OLIVE (happy, look=gracie): And Gigi? What treasure did you bring?
-GRACIE (embarrassed, look=olive): I have a treasure. A really good one. A shiny blue marble.
+GRACIE (embarrassed, look=olive): I have a treasure! A shiny blue marble.
 GRACIE (embarrassed, look=camera): It's in my nook. Somewhere. My nook ate it.
 PIP (surprised, look=gracie): Your nook eats things? Does it have teeth?
 GRACIE (happy, look=pip): No teeth. Just lots and lots of stuff.
 @sfx rustle
 @enter barnaby 0.08 from=left happy
 @give story_stone barnaby
-BARNABY (happy, look=olive): Good morning, Miss Olive. Just passing by.
 @emote gracie idea
 GRACIE (excited, look=barnaby): Grandpa Bo! Could I borrow your Story Stone? Just for Treasure Day?
 @pause 0.6
@@ -112,7 +116,7 @@ OLIVE (thinking, look=gracie): A true treasure. Where do we keep treasures?
 LILY (shy, look=gracie): In a safe place. Where we can always find them.
 GRACIE (excited, hop): Leaping lettuce! I'll keep it in the safest place I know. My nook!
 @pause 0.6
-NARRATOR (slow): Gigi's nook. Let's go and take a look.
+NARRATOR (slow): The safest place she knew? Let's go and take a look at Gigi's nook.
 
 # ---------------------------------------------------------------- PART 1, CHAPTER 2: the nook, and the speed tidy
 === STORY | setting=cottage | time=day | music=playful | chapter="Operation Speed Tidy"
@@ -127,7 +131,7 @@ NARRATOR (slow): Gigi's nook. Let's go and take a look.
 @give story_stone gracie
 NARRATOR: This is Gigi's nook. There's a kite on the floor, paint on the pillow, and a scarf on the lamp.
 PIP (surprised, look=camera): Whoa! It's a mountain! Can I climb it?
-GRACIE (proud, look=pip): It's not messy, Pip. It's creative. I know right where everything is.
+GRACIE (proud, look=pip): It is not messy, Pip. It's creative. I know right where everything is.
 PIP (thinking, look=gracie): Then where's your blue marble?
 GRACIE (thinking, look=pip): Somewhere... over there. Or maybe over there.
 GRACIE (happy, look=camera): Story Stone, you sit right here on top, where I can see you.
@@ -164,7 +168,7 @@ GRACIE (proud, look=pip): Tidy on the outside! Nobody ever looks inside a sack.
 PIP (excited, bounce): Me too! Me too! I'll help stuff!
 @move pip 0.8
 @give honey_cakes pip
-GRACIE (surprised, look=pip): Not the honey cakes, Pip! Those aren't stuff. Those are lunch!
+GRACIE (surprised, look=pip): Not the honey cakes, Pip! Those are not stuff. Those are lunch!
 @sfx boing
 @enter maple 0.9 from=right happy
 MAPLE (surprised, look=gracie): Well! Look at this floor. That was fast.
@@ -175,6 +179,7 @@ GRACIE (embarrassed, look=maple): Oh... just stuff. Bye! Going climbing!
 @exit gracie to=left
 @pause 0.8
 NARRATOR: Gigi's floor was clear. But Grandpa Bo's Story Stone had no place at all.
+NARRATOR (slow): And Story Night was tomorrow.
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
@@ -194,7 +199,10 @@ NARRATOR: Stuffing is fast. But can you find things again? Let's see what happen
 @cast barnaby 0.64 happy facing=left
 @cast pip 0.8 excited facing=left
 @fx fireflies_on
-NARRATOR: Every week, the friends gather under the Virtue Tree for Story Night.
+@pose lily sit
+@pose sunny sit
+@pose barnaby sit
+NARRATOR: Every week, the friends gather here for Story Night.
 SUNNY (happy, look=lily): I brought snacks. For listening.
 LILY (happy, look=sunny): You always bring snacks.
 SUNNY (proud, look=lily): Listening makes me very hungry.
@@ -218,11 +226,11 @@ GRACIE (guilty, nod, whisper): I think so. I'm so sorry, Grandpa Bo.
 @action barnaby reach
 NARRATOR (slow): Grandpa Bo reached for his stone, the way he always does. But his hooves were empty.
 @emotion barnaby sad
-BARNABY (sad, slow, look=pip): Well. I don't think a story will come tonight, little ones. Another night, maybe.
+BARNABY (sad, slow, look=pip): Well. I do not think a story will come tonight, little ones. Another night, maybe.
 PIP (sad, look=barnaby): No story? Not even a little one?
 @exit barnaby to=right
 @pause 0.8
-LILY (worried, look=gracie): I noticed something. Grandpa didn't even say goodnight.
+LILY (worried, look=gracie): I noticed something. Grandpa Bo did not even say goodnight.
 GRACIE (determined, look=lily): I'll find it. I have to find it.
 @fx fireflies_off
 
@@ -235,11 +243,21 @@ GRACIE (determined, look=lily): I'll find it. I have to find it.
 @cast pip 0.52 excited facing=right
 @cast ezra 0.64 happy facing=right
 @cast olive 0.8 happy facing=left
+@pose gracie sit
+@pose dash sit
+@pose ruby sit
+@pose pip sit
+@pose ezra sit
 @sfx birds
 OLIVE (happy, look=camera): Today, my little acorns, we're a search party for the Story Stone.
+@pose dash stand
 DASH (excited, bounce): Search party! I'll search super fast!
 OLIVE (happy, look=camera): Good searchers need calm bodies and sharp eyes. So let's shake out our wiggles. You too, at home!
 OLIVE (happy, reach): Stand up tall, and stretch like a tree.
+@pose gracie stand
+@pose ruby stand
+@pose pip stand
+@pose ezra stand
 ALL (happy, reach): Tall like a tree!
 OLIVE (joyful, wiggle): Now wiggle your branches. Wiggle, wiggle!
 PIP (excited, wiggle): I'm wiggling my eyes. Are they sharp now?
@@ -248,6 +266,13 @@ OLIVE (loving, breathe, slow): Now one slow breath in... and out.
 @action gracie breathe
 @pause 2
 OLIVE (loving, look=camera): Now sit down softly. Calm bodies, sharp eyes!
+@pose gracie sit
+@pose dash sit
+@pose ruby sit
+@pose pip sit
+@pose ezra sit
+@pause 0.6
+GRACIE (determined, whisper, look=camera): Calm body. Sharp eyes. Story Stone... where are you?
 
 # ---------------------------------------------------------------- PART 2, CHAPTER 4: the big search makes a bigger mountain
 === STORY | setting=cottage | time=day | music=playful | chapter="The Bigger Mountain"
@@ -278,14 +303,15 @@ PIP (proud, look=camera): It's a very good pebble, though.
 @sfx rustle
 NARRATOR: They found Ruby's library book. Brij's lost pencil. Even a honey cake from last winter.
 RUBY (surprised, look=gracie): My library book! It's been missing for three whole weeks!
-NARRATOR (slow): But no Story Stone. And the nook? Now it was a bigger mountain than before.
+NARRATOR (slow): But no Story Stone. And now the nook was a bigger mountain than before.
 @pause 0.8
 @emotion gracie sad
-NARRATOR: Gigi sat down on top of the mountain. She didn't climb it. She didn't jump off it. She just sat.
-RUBY (worried, look=gracie): Gigi? You haven't said "Leaping lettuce" all day.
+@pose gracie sit
+NARRATOR: Gigi sat down on top of the mountain. She did not climb it. She did not jump off it. She just sat.
+RUBY (worried, look=gracie): Gigi? You have not said "Leaping lettuce" all day.
 GRACIE (sad, look=ruby): There's nothing leaping about today.
 @pause 0.6
-PIP (thinking, look=gracie): Maybe the stone isn't lost. Maybe it just doesn't have a home.
+PIP (thinking, look=gracie): Maybe the stone is not lost. Maybe it just does not have a home.
 GRACIE (sad, look=pip): Everything is lost in here, Pip. Even me.
 @exit gracie to=left
 @pause 1
@@ -308,9 +334,9 @@ NARRATOR: When nothing has a place, anything can get lost. Even the most special
 @enter gracie 0.32 from=left sad
 @enter pip 0.18 from=left worried
 MAPLE (happy, look=gracie): There's my favorite climber. Oh, sweet pea. Why the long face?
-GRACIE (guilty, look=maple): Mama Clover, I didn't really tidy my nook. I stuffed everything into one big sack.
+GRACIE (guilty, look=maple): Mama Clover, I did not really tidy my nook. I stuffed everything into one big sack.
 GRACIE (guilty): And Grandpa Bo's Story Stone went in, too.
-GRACIE (sad, shot=close): Now it's lost. And Grandpa couldn't tell his story. It's all my fault.
+GRACIE (sad, shot=close): Now it's lost. And Grandpa Bo could not tell his story. It's all my fault.
 @pause 0.8
 MAPLE (loving, nod, look=gracie): Thank you for telling me the whole thing. That took courage.
 MAPLE (thinking, look=gracie): Where does your paintbrush go, when you finish painting?
@@ -319,11 +345,15 @@ MAPLE (thinking, look=gracie): And your kite?
 GRACIE (embarrassed, look=maple): Wherever it lands.
 PIP (thinking, look=gracie): And the Story Stone?
 GRACIE (sad, look=pip): On top of the pile. Then into the sack. It never had a place of its own.
-PIP (thinking, look=maple): See? It doesn't have a home.
+PIP (thinking, look=maple): See? It does not have a home.
 MAPLE (loving, look=gracie): When I was a little calf, my room looked a lot like your nook.
 GRACIE (surprised, look=maple): Yours did? But your bakery is so tidy!
-MAPLE (happy, nod, look=gracie): It wasn't always. One day, Grandpa Bo told me a story from when he was a young calf.
+MAPLE (happy, nod, look=gracie): It was not always. One day, Grandpa Bo told me a story from when he was a young calf.
 MAPLE (loving, look=gracie): So tonight, I'll tell it for him. Come sit by the oven.
+@pose gracie sit
+@pose pip sit
+@pose maple sit
+MAPLE (thinking, look=camera): About a stormy night, a lost hammer... and one empty hook.
 
 # ---------------------------------------------------------------- STORY STONE MEMORY (told by Mama Clover): the hammer in the dark
 === STORY | setting=bakery | time=sunset | music=warm | chapter="One Empty Hook"
@@ -331,7 +361,10 @@ MAPLE (loving, look=gracie): So tonight, I'll tell it for him. Come sit by the o
 @cast gracie 0.42 thinking facing=right
 @cast maple 0.62 loving facing=left
 @prop honey_cakes 0.54 y=table
-NARRATOR: Mama Clover doesn't have a Story Stone. But she remembers every word.
+@pose pip sit
+@pose gracie sit
+@pose maple sit
+NARRATOR: Mama Clover does not have a Story Stone. But she remembers every word.
 MAPLE (thinking, look=gracie): Long ago, young Bo helped his grandpa in the big red barn.
 @memory on
 MAPLE (happy, look=gracie): His grandpa had a hook for every tool. A shelf for every bucket. A jar for every nail.
@@ -358,19 +391,21 @@ MAPLE (happy): A few taps, and the door was shut tight. The lambs were safe and 
 GRACIE (surprised, look=maple): He found it in the dark? Without even looking?
 MAPLE (happy, nod, look=gracie): A place for everything means you can find it, even in the dark.
 PIP (worried, look=maple): Was little Bo in trouble?
-MAPLE (loving, headshake, look=pip): His grandpa didn't scold him. He handed him one empty hook, and said, "Start with one."
+MAPLE (loving, headshake, look=pip): His grandpa did not scold him. He handed him one empty hook, and said, "Start with one."
 MAPLE (happy, look=gracie): So young Bo hung up one thing. The next day, one more. One hook at a time.
 @pause 0.8
 GRACIE (thinking, look=camera, shot=close): One hook at a time. Not one big sack.
 MAPLE (loving, look=gracie): So, Gigi. What could you do?
 @pause 1
 @emotion gracie determined
+@pose gracie stand
 GRACIE (determined, look=maple): I could give every single thing in my nook a home. One corner at a time.
 GRACIE (determined): Not a speed tidy. A slow tidy.
 MAPLE (proud, look=gracie): Now that's a plan with roots.
+@pose pip stand
 PIP (excited, bounce, look=gracie): Me too! Me too! I can be a hook!
 @sfx boing
-GRACIE (happy, look=pip): You can be my helper, Pip. Hooks don't hop.
+GRACIE (happy, look=pip): You can be my helper, Pip. Hooks do not hop.
 
 # ---------------------------------------------------------------- RESOLUTION 1: the slow tidy; everything goes home; the stone is found
 === STORY | setting=cottage | time=day | music=pastoral | chapter="A Home for Everything"
@@ -400,7 +435,7 @@ RUBY (proud, look=gracie): And back to the library, where it belongs. Core-rect!
 @sfx ding
 PIP (thinking, look=gracie): Does my pebble need a home too?
 GRACIE (happy, look=pip): Your pebble goes in your pocket, Pip.
-PIP (proud, look=camera): I don't have a pocket. It goes under my wing.
+PIP (proud, look=camera): I do not have a pocket. It goes under my wing.
 @fx timelapse
 NARRATOR: Corner by corner, the mountain got smaller. But still... no Story Stone.
 @enter sunny 0.08 from=left happy
@@ -429,10 +464,11 @@ PIP (excited, bounce): Now the stone needs a home too. Grandpa Bo!
 === STORY | setting=virtue_tree | time=sunset | music=warm | chapter="Story Night, After All"
 @cast barnaby 0.64 sad facing=left
 @fx specs_up barnaby
+@pose barnaby sit
 @enter gracie 0.22 from=left determined
 @give story_stone gracie
-NARRATOR: Gigi didn't run. She didn't leap. She walked, slowly, holding the stone with both hooves.
-GRACIE (guilty, look=barnaby): Grandpa Bo, I lost your Story Stone, because I didn't give it a home. I'm sorry.
+NARRATOR: Gigi did not run. She did not leap. She walked, slowly, holding the stone with both hooves.
+GRACIE (guilty, look=barnaby): Grandpa Bo, I lost your Story Stone, because I did not give it a home. I'm sorry.
 GRACIE (determined, look=barnaby): So I gave everything a home. And look what we found.
 @move gracie 0.48
 @give story_stone barnaby
@@ -441,7 +477,7 @@ GRACIE (determined, look=barnaby): So I gave everything a home. And look what we
 BARNABY (surprised, look=gracie): My Story Stone! Oh, Gigi.
 @pause 0.6
 BARNABY (loving, look=gracie): Thank you for telling me the truth, and for looking the slow, careful way.
-BARNABY (loving, look=gracie): I was sad last night. I'm not sad now. I forgive you.
+BARNABY (loving, look=gracie): I was sad on Story Night. I am not sad now. I forgive you.
 GRACIE (shy, look=barnaby): And I made a new shelf by my door. Just for borrowed treasures.
 BARNABY (happy, look=gracie): A shelf for borrowed treasures. Now that's a good root.
 @enter pip 0.88 from=right excited
@@ -459,6 +495,10 @@ BARNABY (embarrassed, look=camera): My spectacles. On the days I remember.
 @sfx boing
 MAPLE (joyful, look=barnaby): Which is about once a week!
 @fx fireflies_on
+@pose gracie sit
+@pose pip sit
+@pose maple sit
+BARNABY (loving, look=camera): Now then. Once, when I was a young calf...
 NARRATOR: And so there was Story Night, after all.
 
 # ---------------------------------------------------------------- CHANT
@@ -477,7 +517,7 @@ OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who knows where things
 @reveal left
 OLIVE (thinking): This path starts with stuffing it all in a sack. Fast and easy.
 @reveal l1
-OLIVE (thinking): But then you can't find what you need.
+OLIVE (thinking): But then you cannot find what you need.
 @reveal l2
 OLIVE (sad): And special things get lost. Even a Story Stone.
 @reveal right
@@ -511,7 +551,7 @@ NARRATOR: The sixteenth Virtue Fruit is glowing! Sky blue, clean and clear as a 
 PIP (excited, bounce): Sixteen! Sixteen of twenty!
 GRACIE (joyful, jump): Leaping lettuce! It's glowing!
 BARNABY (loving, look=gracie): That glow is a picture of the order growing in you, Gigi. One hook at a time.
-BARNABY (happy, look=camera): Sixteen fruits glow. Four more to grow.
+BARNABY (happy, look=camera): Sixteen fruits glow. Four more to grow, before Harvest Night and the Golden Blossom.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
@@ -546,8 +586,8 @@ POINT: Calm, predictable routines at home support children's attention and self-
 TALK: Which of your things doesn't have a home yet?
 TALK: What could our family put on a hook this week?
 HOST: Welcome to the Grown-Ups' Corner.
-HOST: Researchers who study noisy, disorganized homes find that calmer, more orderly routines help children focus and handle their feelings.
-HOST: Little ones can't tidy a whole room. But they can put the blocks in the blue box.
+HOST: Studies of noisy, busy homes find that calm, orderly routines help children focus and handle their feelings.
+HOST: Little ones cannot tidy a whole room. But they can put the blocks in the blue box.
 HOST: So keep it small, and do it together. And when they put something back, notice it: "You gave it a home!"
 
 # ---------------------------------------------------------------- NEXT TIME: Fairness (Ep 17)

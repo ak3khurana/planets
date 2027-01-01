@@ -14,7 +14,12 @@ THUMB_SETTING: river
 # Open loops: (1) who said the two little words? (cold open -> Ch2/Ch3)
 #             (2) will anyone stop for Benny? (cold open -> Ch3 -> Bo's story -> resolution)
 #             (3) what do brown spots really mean? (cold open -> Ch5 -> quiz)
-#             (4) the Big Question in Pip's "pocket" (recap -> SEED)
+#             (4) the Big Question in Pip's "pocket": is compassion just feeling sorry? (recap -> SEED)
+#             (5) Benny's three new picnic jokes: will he ever tell them? (cold open/Ch1 -> resolution)
+# Cyclical loop: the cold open's "Please do not look at me" and "Everybody laughed at me" return at the end as
+# "Look at me, everybody!" and one of Benny's jokes that everybody laughs at together, Benny too.
+# Staging: compassion here is literally sitting down beside someone (Shelly, Miss Olive, Bo, Cody); Cody is
+# the one who will not sit still in the wiggle break, and the one who finally sits down at the end.
 # Visible feeling: Benny's scarf; the music dropping out after the joke; Pip's happy echo;
 # Cody walking (not running) for the first time; the "Sweetest in the Valley" ribbon (medal prop).
 # Spots never mean "going bad": Benny fears "something is wrong with me"; Miss Olive's answer is growing sweeter.
@@ -23,11 +28,12 @@ THUMB_SETTING: river
 === COLD_OPEN | setting=river | time=day | bridge=whole | music=sad
 @cast sunny 0.42 sad facing=right
 @fx spots sunny
+@pose sunny sit
 @sfx rustle
 NARRATOR (whisper): Listen. Somebody is hiding in the reeds.
-SUNNY (sad, shrink, look=camera, shot=close): Please don't look at me. Not today.
+SUNNY (sad, shrink, look=camera, shot=close): Please do not look at me. Not today.
 NARRATOR: This is Benny. Yesterday, he was the sunniest banana in Virtue Valley.
-NARRATOR: Today, he woke up covered in brown spots. And now he won't come out.
+NARRATOR: Today, he woke up covered in brown spots. And now he will not come out.
 NARRATOR: Benny tells the best jokes in the whole valley. But today, a joke made him sad.
 SUNNY (hurt, whisper): Everybody laughed at me.
 @pause 0.6
@@ -56,11 +62,11 @@ BARNABY (happy, nod, look=pip): Go ahead, Pip.
 PIP (excited, point): One... two! Two of twenty!
 BARNABY (proud, look=camera): Honey gold, for the day Gigi told the truth. Cornflower blue, for Ruby, true to the core.
 PIP (thinking, look=barnaby): Why are the other ones not glowing yet?
-BARNABY (loving, look=pip): They're still growing, Pip. Roots first, then fruits.
+BARNABY (loving, look=pip): They're still growing, Pip. And when all twenty glow, the Golden Blossom comes back.
 BARNABY (thinking, look=camera): Today's root has a big name. Compassion.
 BARNABY (thinking, look=camera, shot=close): Here's my question. Is compassion just feeling sorry for someone? Or is it something more?
 BARNABY (happy, look=camera): Keep this question in your pocket.
-PIP (proud, look=barnaby): I still don't have a pocket.
+PIP (proud, look=barnaby): I still have no pocket.
 @pause 0.4
 PIP (happy, look=camera): So it goes under my wing again!
 
@@ -68,15 +74,18 @@ PIP (happy, look=camera): So it goes under my wing again!
 === STORY | setting=cottage | time=dawn | music=pastoral | chapter="Spotty Morning"
 @caption Earlier that morning...
 @cast sunny 0.42 sleepy facing=right
-@emote sunny zzz
+@pose sunny sleep
 @sfx snore
 NARRATOR: Benny the banana loved three things. Jokes, snacks, and sleeping in.
-SUNNY (sleepy, zzz): Just five more minutes. And a muffin.
+SUNNY (sleepy, whisper): Five more minutes... and a muffin.
 @sfx knock
 @enter pip 0.72 from=right excited
 PIP (excited, bounce, look=sunny): Peep! Benny, wake up! It's picnic day!
+@pose sunny sit
+@pause 0.6
 SUNNY (sleepy, look=pip): Is the picnic awake yet?
-PIP (thinking, look=camera): Picnics don't sleep. Do they?
+PIP (thinking, look=camera): Picnics do not sleep. Do they?
+@pose sunny stand
 SUNNY (happy, look=pip): Picnic day! I have three new jokes ready for everybody.
 @action sunny reach
 @fx spots sunny
@@ -86,7 +95,7 @@ PIP (surprised, exclaim, look=sunny): Benny! You have dots! Lots and lots of dot
 SUNNY (surprised, gasp): Dots? On me?
 PIP (thinking, look=sunny): Did ladybugs sit on you? A whole bunch of ladybugs?
 @emotion sunny worried
-SUNNY (worried, tremble): Bananas aren't supposed to have dots. What if something is wrong with me?
+SUNNY (worried, tremble): Bananas are not supposed to have dots. What if something is wrong with me?
 PIP (happy, hop, look=sunny): I like them. They look like freckles!
 SUNNY (worried, look=camera): But what will everybody say?
 @pause 0.6
@@ -95,6 +104,7 @@ SUNNY (determined, nod): I know. I'll wear my scarf. Nobody will notice a thing.
 NARRATOR: Benny wrapped his scarf around and around. It covered... about four spots.
 PIP (happy, look=sunny): You look like a banana in a scarf.
 SUNNY (embarrassed, sigh, look=pip): That's the idea, Pip.
+NARRATOR: A perfect plan. As long as nobody looked too closely... and the breeze stayed still.
 
 # ---------------------------------------------------------------- CH2: the test and the wrong turn
 === STORY | setting=meadow | time=day | music=playful | chapter="Two Little Words"
@@ -137,7 +147,7 @@ NARRATOR: Gigi giggled. Ruby giggled. And Pip watched the big kids very carefull
 NARRATOR (slow): But did you see Benny's face?
 SUNNY (hurt, shrink, whisper): I... I have to go.
 @exit sunny to=left
-LILY (worried, look=dash): I noticed something. Benny wasn't laughing.
+LILY (worried, look=dash): I noticed something. Benny was not laughing.
 DASH (happy, shrug, look=lily): Aw, it was just a joke. He'll be fine!
 GRACIE (guilty, look=camera): My giggle came out before my thinking did.
 DASH (excited, bounce): Come on! Race you to the Old Oak!
@@ -164,6 +174,7 @@ NARRATOR: Saying "Poor Benny" is easy. Going to find him is harder. Let's see wh
 === STORY | setting=river | time=day | bridge=whole | music=sad | chapter="The Littlest Echo"
 @cast sunny 0.46 sad facing=left
 @fx spots sunny
+@pose sunny sit
 @sfx rustle
 NARRATOR: Down by the river, Benny hid in the tallest reeds.
 SUNNY (sad, sigh): Nobody wants a spotty banana at a picnic.
@@ -173,7 +184,7 @@ SUNNY (sad, sigh): Nobody wants a spotty banana at a picnic.
 NARRATOR: Over the bridge came Cody. Then he heard a tiny sniffle in the reeds.
 @emotion dash thinking
 @pause 0.6
-DASH (thinking, look=sunny): Huh? Is somebody there?
+DASH (thinking, look=sunny): Wait. Is somebody there?
 @pause 0.5
 DASH (excited, shrug, look=camera): No time! I'm winning!
 @run dash 0.9
@@ -195,12 +206,12 @@ PIP (joyful, hop, look=dash): Cody, listen! I said your joke! Spotty Benny! Is i
 @action sunny shrink
 @pause 1.2
 NARRATOR: Cody looked at Benny's sad face. Then at Pip's happy little face.
-NARRATOR (slow): It was his own joke. But in the littlest voice... it didn't sound funny at all.
+NARRATOR (slow): It was his own joke. But in the littlest voice... it did not sound funny at all.
 @emotion dash embarrassed
 @emote dash sweat
 NARRATOR: Cody felt hot, all the way up to his leafy top.
 DASH (embarrassed, whisper, look=pip): Pip... let's just go.
-PIP (thinking, question, look=dash): Why? Didn't I say it right?
+PIP (thinking, question, look=dash): Why? Did I say it wrong?
 DASH (embarrassed, look=pip): Come on. Miss Olive is waiting.
 @exit dash to=right
 @exit pip to=right
@@ -209,13 +220,17 @@ DASH (embarrassed, look=pip): Come on. Miss Olive is waiting.
 LILY (shy, whisper, look=sunny): Hi, Benny. It's just me.
 SUNNY (hurt, look=lily): Go ahead and laugh. Everybody else did.
 @move lily 0.33
-NARRATOR: Shelly didn't laugh. She didn't say, "Cheer up!" She just sat down beside him.
+NARRATOR: Shelly did not laugh. She did not say, "Cheer up!"
+@pose lily sit
+NARRATOR: She just sat down beside him.
 @pause 1.5
 LILY (loving, look=sunny): Do you want to talk? Or should I just sit with you?
 SUNNY (sad, look=lily): Just sit. Please.
 @fx ripple
 @pause 2
 NARRATOR: So they sat together, and watched the river go by.
+@pause 0.6
+NARRATOR (slow): But up at the Old Oak, somebody else was not calm at all.
 
 # ---------------------------------------------------------------- WIGGLE BREAK (inside the story world)
 === STORY | setting=forest | time=day | music=playful | chapter="Shake Out the Wiggles"
@@ -238,10 +253,14 @@ EZRA (happy, nod, look=pip): I measured. They really are.
 OLIVE (loving, breathe, slow): Now one slow breath in, like smelling a flower...
 @pause 2
 OLIVE (loving, slow): ...and out. Now sit, nice and calm.
+@pose gracie sit
+@pose ruby sit
+@pose ezra sit
+@pose pip sit
 @pause 1
-NARRATOR: Everyone was calm. Everyone except Cody.
+NARRATOR: Everyone sat, calm and still. Everyone except Cody.
 @action dash shake
-DASH (worried, whisper, look=olive): Miss Olive? My wiggles won't come out.
+DASH (worried, whisper, look=olive): Miss Olive? My wiggles will not come out.
 OLIVE (loving, look=dash): Sometimes a wiggle is really a worry. What's on your heart?
 DASH (guilty, look=olive): I made Benny sad. I have to fix it. Fast!
 @run dash 0.95
@@ -279,16 +298,19 @@ MAPLE (happy, headshake, look=camera): Well! I do hope Benny needs a spoon.
 @cast lily 0.33 loving facing=right
 @cast sunny 0.46 sad facing=left
 @fx spots sunny
+@pose lily sit
+@pose sunny sit
 @sfx birds
 SUNNY (sad, look=lily): Shelly? Can you make my spots go away?
-LILY (loving, headshake, look=sunny): I can't. But I can stay right here.
+LILY (loving, headshake, look=sunny): I cannot. But I can stay right here.
 @pause 1
 @sfx whoosh
 @enter olive 0.8 from=right loving
 NARRATOR: Miss Olive had noticed two empty places at the picnic. Owls notice a lot.
 OLIVE (loving, look=sunny): There you are. May I sit with you both?
-@move olive 0.66
 SUNNY (shy, nod, look=olive): Okay.
+@move olive 0.66
+@pose olive sit
 OLIVE (thinking, look=sunny): Benny, what do you think your spots mean?
 SUNNY (worried, whisper): That something is wrong with me.
 OLIVE (loving, headshake): Oh, Benny. Nothing is wrong with you. Let's think it through together.
@@ -312,18 +334,18 @@ DASH (excited, fast, look=sunny): Sorry about the joke! All better? Great! Got t
 @drop basket
 @face dash right
 @pause 0.6
-SUNNY (sad, whisper, look=lily): He didn't even ask how I feel.
+SUNNY (sad, whisper, look=lily): He did not even ask how I feel.
 @face dash left
 @emotion dash worried
 DASH (worried, look=sunny): Wait. Ten things... and you're still sad?
-LILY (shy, look=dash): I noticed something. Benny doesn't need ten things.
+LILY (shy, look=dash): I noticed something. Benny does not need ten things.
 DASH (worried, look=lily): Then what does he need? I'm the fastest helper in the valley!
 OLIVE (thinking, look=dash): Cody, what did Shelly bring?
 DASH (thinking, look=lily): Nothing. She just... sat there.
 OLIVE (loving, nod, look=dash): Let's think about that.
 @emotion dash thinking
 @pause 0.8
-NARRATOR (slow): Cody didn't know what to say. So for the first time all day... he walked.
+NARRATOR (slow): Cody did not know what to say. So for the first time all day... he walked.
 @exit dash to=right
 
 # ---------------------------------------------------------------- QUESTION 2 (think): ten things, or one friend who stays?
@@ -333,7 +355,7 @@ A: Cody, with ten fast things
 B: Shelly, who stayed beside him
 NARRATOR: Ten things, or nothing at all. Who helped Benny more? Think...
 @countdown
-NARRATOR: Shelly didn't bring things. She brought herself, and she stayed.
+NARRATOR: Shelly did not bring things. She brought herself, and she stayed.
 
 # ---------------------------------------------------------------- CH6: the mentor, the spectacles, the Story Stone
 === STORY | setting=virtue_tree | time=sunset | music=warm | chapter="The Slowest Walk"
@@ -352,17 +374,23 @@ BARNABY (loving, look=dash): Now, why is the fastest carrot in the valley walkin
 @move dash 0.4
 DASH (sad, sigh, look=barnaby): I made a joke about Benny's spots. Everyone laughed, except Benny.
 DASH (guilty): Then Pip said it too. And it sounded awful.
-DASH (guilty, look=barnaby): I tried to fix it fast, with ten things. It didn't work.
+DASH (guilty, look=barnaby): I tried to fix it fast, with ten things. It did not work.
 @pause 0.8
 BARNABY (loving, nod, look=dash): Thank you for telling me, Cody. You have a good heart. Sometimes it needs your feet to slow down.
-DASH (sad, look=barnaby): But I don't know how to fix it slowly.
+DASH (sad, look=barnaby): But I do not know how to fix it slowly.
 @give story_stone barnaby
 BARNABY (loving, look=dash): Come and sit by me. Let me tell you a story from when I was a young calf.
+@pose barnaby sit
+@move dash 0.46
+@pose dash sit
+@pause 0.6
 
 # ---------------------------------------------------------------- CH7: Bo's Story Stone (the calf who ran past, then went back)
 === STORY | setting=virtue_tree | time=sunset | music=warm | chapter="The Calf Who Went Back"
 @cast barnaby 0.64 loving facing=left
 @cast dash 0.46 sad facing=right
+@pose barnaby sit
+@pose dash sit
 @give story_stone barnaby
 @sfx birds
 NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
@@ -388,8 +416,8 @@ BARNABY (embarrassed): I said, "All better!" and turned to go. But she was still
 @pause 0.6
 BARNABY (loving, look=dash): So I sat down beside her, and asked, "Are you hurt?"
 BARNABY (sad): She held up one little foot. It had a thorn in it.
-DASH (surprised, look=barnaby): You didn't know about the thorn?
-BARNABY (loving, headshake, look=dash): I didn't know, Cody. Because I never asked.
+DASH (surprised, look=barnaby): You did not know about the thorn?
+BARNABY (loving, headshake, look=dash): I did not know, Cody. Because I never asked.
 @emotion dash thinking
 @pause 0.8
 BARNABY (loving): I took the thorn out, very gently, and carried her to the Fair.
@@ -398,6 +426,7 @@ BARNABY (thinking, look=dash): So, Cody. How do you fix something slowly?
 DASH (thinking, look=barnaby): You go back. You sit down. And you ask what hurts, instead of guessing.
 BARNABY (proud, nod, look=dash): You found that out all by yourself.
 @emotion dash determined
+@pose dash stand
 DASH (determined, look=barnaby): I'm going back to Benny. Right now!
 @run dash 0.8
 BARNABY (happy, look=dash): Cody?
@@ -413,14 +442,18 @@ BARNABY (happy, look=camera): Some things are worth doing slowly.
 @cast lily 0.33 loving facing=right
 @cast sunny 0.46 sad facing=right
 @fx spots sunny
+@pose lily sit
+@pose sunny sit
 @enter dash 0.86 from=right determined
-NARRATOR: This time, Cody didn't run. He walked... and he stopped.
+NARRATOR: This time, Cody did not run. He walked... and he stopped.
 DASH (determined, look=camera, shot=close): I was the one who ran past. So was Grandpa Bo, once. Then he went back.
 DASH (determined, look=camera): Now I want to be the one who stops.
 DASH (shy, look=sunny): Benny? Can I sit with you?
 SUNNY (shy, nod, look=dash): Okay.
 LILY (happy, look=dash): There's room right here, Cody.
 @move dash 0.59
+@pose dash sit
+@pause 0.5
 DASH (guilty, look=sunny, shot=close): I'm sorry I laughed at your spots and called you a name. That was unkind.
 @pause 0.8
 DASH (loving, look=sunny): What does it feel like?
@@ -435,17 +468,25 @@ SUNNY (loving, hug, look=dash): I forgive you, Cody.
 DASH (thinking, look=sunny): But you love jokes, Benny.
 SUNNY (happy, look=dash): I love jokes where everybody laughs together. Even the one it's about.
 DASH (determined, nod): Then those are the only kind I'll tell.
+SUNNY (happy, look=dash): Want to hear one of my three new picnic jokes?
+SUNNY (excited, look=camera): Why did the banana go to the doctor?
+@pause 0.8
+SUNNY (joyful, look=camera): Because he was not peeling well!
+@sfx boing
+@emotion dash joyful
+@emotion lily joyful
+NARRATOR: And this time, everybody laughed together. Even the banana.
 @enter pip 0.88 from=right excited
 @move pip 0.74
 PIP (excited, bounce, look=dash): Peep! Cody! Are we still saying the funny words?
 DASH (loving, headshake, look=pip): No, Pip. Those words hurt Benny. I'm sorry I taught them to you.
 DASH (happy, look=pip): Here are some new words. Benny is sweet.
 PIP (joyful, hop, look=sunny): Benny is sweet!
-PIP (shy, look=sunny): I'm sorry too, Benny. I didn't know.
+PIP (shy, look=sunny): I'm sorry too, Benny. I did not know.
 SUNNY (loving, look=pip): I know, Pip. You can learn new words with me.
 @enter gracie 0.15 from=left guilty
 @enter ruby 0.24 from=left guilty
-GRACIE (guilty, look=sunny): Benny, I'm sorry I giggled. That wasn't kind.
+GRACIE (guilty, look=sunny): Benny, I'm sorry I giggled. That was not kind.
 RUBY (guilty, nod, look=sunny): Me too. I'm sorry.
 SUNNY (happy, look=gracie): Thank you. I forgive you both.
 @emotion gracie excited
@@ -458,10 +499,11 @@ SUNNY (surprised, look=camera): Sweetest in the Valley? Me?
 EZRA (proud, look=sunny): I measured the ribbon twice. It's exactly as long as your smile.
 @fx glow sunny
 @fx sparkles sunny
-SUNNY (joyful, jump, look=camera): My spots don't mean something's wrong. They mean I'm getting sweeter!
+@pose sunny stand
+SUNNY (joyful, jump, look=camera): Look at me, everybody! My spots do not mean something is wrong. They mean I'm getting sweeter!
 PIP (excited, bounce): Benny is sweet! Me too! Me too!
 @pause 0.6
-NARRATOR: And Benny's sunshine came back, spots and all.
+NARRATOR: Nobody was hiding in the reeds anymore. Benny's sunshine was back, spots and all.
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
@@ -474,7 +516,7 @@ STEP: s2 | Feel: imagine how they feel | heart
 STEP: s3 | Help: come near and stay | hands
 OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who knows the three seeds of compassion?
 @reveal s1
-OLIVE (happy): The first seed is See. Notice who is hurting, like Shelly noticed Benny wasn't laughing.
+OLIVE (happy): The first seed is See. Notice who is hurting, like Shelly noticed Benny was not laughing.
 @reveal s2
 OLIVE (loving): The second seed is Feel. Imagine how they feel inside. Cody asked, "What does it feel like?"
 @reveal s3
@@ -495,7 +537,7 @@ OLIVE (proud): Yes, Pip. Even the littlest helper can plant all three seeds.
 BARNABY (happy, look=camera): Remember the question in your pocket?
 PIP (excited, look=camera): I kept it under my wing!
 BARNABY (loving, look=camera): Is compassion just feeling sorry for someone? No. Compassion stops. It comes near, and it feels with you.
-BARNABY (loving, look=camera): When we feel with someone, we help carry their sadness, so they don't carry it alone.
+BARNABY (loving, look=camera): When we feel with someone, we help carry their sadness, so they never carry it alone.
 BARNABY (proud, point): Now, everyone, look up.
 @fx seed_glow
 @sfx chime
@@ -531,7 +573,7 @@ WHY: Compassion slows down, comes near, and feels with.
 === MISSION
 TEXT: When I see someone sad, I will sit next to them and ask, "Do you want to talk?"
 NARRATOR: Here's your Compassion Mission for this week.
-NARRATOR: When you see someone sad, don't run past. Sit down next to them, and ask, "Do you want to talk?"
+NARRATOR: When you see someone sad, never run past. Sit down next to them, and ask, "Do you want to talk?"
 
 === GROWNUPS
 POINT: Empathy grows when children have words for feelings. Name them together: "Benny looks embarrassed."
@@ -542,7 +584,7 @@ TALK: What could we do when someone is being laughed at?
 HOST: Welcome to the Grown-Ups' Corner. Children learn empathy when the feelings around them are given names.
 HOST: Studies of young children find that families who talk often about feelings raise children who understand others better.
 HOST: So say what you notice. "Grandpa looks tired. How could we help?"
-HOST: And tonight, ask your child: when did someone feel with you? Then tell them about a time someone felt with you.
+HOST: Tonight, ask your child when someone felt with them. Then tell them your own story, too.
 
 # ---------------------------------------------------------------- OPEN LOOP -> EP 4 (Kindness)
 === TEASER | setting=meadow | time=day | music=mystery
@@ -559,7 +601,8 @@ PIP (surprised, hop): Wait! The hole in my kite is gone!
 GRACIE (surprised, point): Leaping lettuce! A tiny white thread, tied in a knot!
 GRACIE (determined, hips, look=camera): A mystery! Detective Gigi is on the case!
 PIP (excited, bounce, look=gracie): Me too! Me too!
-NARRATOR: Who is the secret helper? Find out next time, in The Secret Kindness Keeper.
+NARRATOR: Who is the secret helper? And why would anyone keep a kindness secret?
+NARRATOR: Find out next time, in The Secret Kindness Keeper.
 NARRATOR (slow): Until then, be a noticer. Goodbye, friends.
 
 === OUTRO

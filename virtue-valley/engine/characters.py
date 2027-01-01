@@ -69,6 +69,10 @@ class Pose:
     tears: float = 0.0
     walk: float = 0.0           # 0..1 walking intensity
     glow: float = 0.0
+    asleep: float = 0.0         # 0..1: eyes close into soft sleeping curves
+    seated: float = 0.0         # 0..1 sitting down (posture)
+    lying: float = 0.0          # 0..1 lying back (posture)
+    ground: float = 0.0         # local y of the ground (moves up when seated)
 
 
 def emo(pose):
@@ -78,6 +82,17 @@ def emo(pose):
 # ------------------------------------------------------------------ shared face parts
 def draw_eye(c, x, y, r, pose, skin, iris="#3a2a2a", lashes=False, side=1, lid_color=None):
     e = emo(pose)
+    if pose.asleep >= 0.5:        # sound asleep: a gentle closed curve with a little lash flick
+        p = skia.Path()
+        p.moveTo(x - r * 0.78, y + r * 0.05)
+        p.quadTo(x, y + r * 0.62, x + r * 0.78, y + r * 0.05)
+        c.drawPath(p, stroke(INK, max(3.0, r * 0.26)))
+        if lashes:
+            for k in (0.45, 0.8):
+                bx = x + side * r * k
+                c.drawLine(bx, y + r * (0.36 if k < 0.6 else 0.22), bx + side * r * 0.18, y + r * 0.62,
+                           stroke(INK, r * 0.13))
+        return
     if e.get("arc"):
         p = skia.Path()
         p.moveTo(x - r * 0.75, y + r * 0.15)
@@ -859,9 +874,10 @@ class Bo(Character):
         c.drawLine(0, sy_ - 2, 16, sy_ - 2, stroke("#c9a227", 3.4))
         draw_mouth(c, 10, -240, 26, pose, lip="#2a2024")
         c.restore()
-        # stick in front hand
-        c.drawLine(hx + 4, hy - 30, hx + 14, 0, stroke("#7a5230", 9))
-        c.drawPath(smooth_open([(hx + 4, hy - 30), (hx - 6, hy - 48), (hx - 22, hy - 44)]), stroke("#7a5230", 9))
+        # stick in front hand (seated: planted out in front of him; lying down: laid aside)
+        if pose.lying < 0.5:
+            c.drawLine(hx + 4, hy - 30, hx + 14 + 58 * pose.seated, pose.ground, stroke("#7a5230", 9))
+            c.drawPath(smooth_open([(hx + 4, hy - 30), (hx - 6, hy - 48), (hx - 22, hy - 44)]), stroke("#7a5230", 9))
         limb(c, 78, -206, 66, pose.arm_r, 28, hide, end_color="#3a3238", outward=-1, bend=pose.bend_r, stretch=pose.stretch_r)
 
 

@@ -99,6 +99,7 @@ Spell sounds the way they should be spoken: `Hmm-hmm.`, `Leaping lettuce!`, `B-a
 | `@emotion <id> <emotion>` | Change face without speaking. |
 | `@action <id> <action>` | One-shot animation without speaking. |
 | `@emote <id> <emote>` | Pop an icon without speaking. |
+| `@pose <id> sit\|lie\|sleep\|nap\|doze\|stand` | Change body posture and HOLD it until the next `@pose` (a walk/run stands them up first). `sit` = really sits down on the ground (or on the seat, if at y=mid); `lie` = lies down, awake; `sleep` = lies down on a pillow under a quilt, eyes closed, breathing, drifting Z's; `nap` = lies down asleep on the grass (no quilt); `doze` = falls asleep sitting up, chin drooping; `stand` = gets up. Before a segment's first line the posture is set instantly (the scene opens with them already asleep/seated). Whenever dialogue or narration says someone sits, sleeps, lies down, naps, dozes off, wakes up or stands up, stage it with `@pose`. |
 | `@prop <prop> <x> [y=ground|table|shelf|high] [scale=1.0]` | Place a prop. |
 | `@unprop <prop>` | Remove a prop. |
 | `@swap <old_prop> <new_prop>` | Replace a prop in place (e.g. honeypot → honeypot_cracked). |

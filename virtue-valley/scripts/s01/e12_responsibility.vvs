@@ -15,8 +15,13 @@ THUMB_SETTING: garden
 #             (2) can nibbled seedlings grow back? (Ch3 "your roots are still here" -> resolution)
 #             (3) the Big Question: if nobody is checking, is it still your job? (recap -> Ch5 -> SEED)
 #             (4) "There are no baby jobs" (Ch1, Clover -> resolution, the big kids say it themselves)
-# Visible feeling: three bare stems; Pip asleep on his feet at the gate with a lantern; Gigi's "rock in my
-# tummy"; Pip's checklist suns (one for every morning, even the hard one).
+#             (5) Pip's checklist: will he get all four suns? (Ch1 -> Ch2 -> Ch3 "even on the hardest morning" -> resolution)
+# Visible feeling: three bare stems; Pip dozing off sitting up by the gate, still holding his lantern; Gigi's
+# "rock in my tummy"; Pip's checklist suns (one for every morning, even the hard one).
+# Staging: Pip sits down in the dirt by the bare stems and Shelly sits beside him (Ch3); the class sits, stands
+# and sits for the wiggle break; Pip DOZES at the gate, wakes with a mumble and is walked home (Ch4); the four
+# big kids sit for Bo's story and stand up one by one as they decide to tell (Ch5 -> Story Stone).
+# Cycle: "Good morning, seedlings... where did your leaves go?" (cold open) -> "Tom! Tomasina! Tiny Tim!" new leaves.
 # Responsibility here is shared-job drift: "everybody's job" became "nobody's job". The repair is to make it yours.
 # Bo's Story Stone: as a young calf he skipped carrying the morning milk to Granny Goose to go fishing,
 # found her waiting at noon with cold porridge and his honey biscuit, told her the true reason, and carried
@@ -27,6 +32,7 @@ THUMB_SETTING: garden
 @cast pip 0.36 happy facing=right
 @prop seedling 0.5
 @prop seedling 0.62
+@prop seedling 0.74
 @prop watering_can 0.3
 @give watering_can pip
 @sfx birds
@@ -39,12 +45,12 @@ PIP (surprised, gasp): Oh! Where did your leaves go?
 NARRATOR (whisper): Three little seedlings. Yesterday, they had leaves. This morning, only bare stems.
 NARRATOR: Pip had a checklist from Brij, with two little suns on it. Two mornings. Two little drinks.
 @sfx knock
-NARRATOR: Behind Pip, the garden gate swung open in the breeze. Creak... creak.
+NARRATOR: Behind Pip, the garden gate swung open in the breeze. Creak. Creak.
 @music sad
 PIP (worried, look=camera, shot=close): Did I do it wrong? Was I too little for a big job?
 @pause 1
 NARRATOR (slow): Pip was trusted with a big job. So was somebody else.
-NARRATOR: Whose job went wrong? And what will Pip tell Mama Clover?
+NARRATOR: So whose job went wrong? And what will Pip tell Mama Clover?
 @sfx whoosh
 
 === TITLE
@@ -107,6 +113,7 @@ EZRA (proud, look=pip): Every morning you water, you draw a little sun.
 @emotion pip determined
 PIP (determined, look=maple): I'll do it every morning. I will be very, very serious.
 MAPLE (loving, look=pip): I know you will. That's why I picked you.
+NARRATOR: Four mornings. Twelve seedlings. And one garden gate that must be latched every single night.
 
 # ---------------------------------------------------------------- CH2: twelve good mornings, and the night nobody latched the gate
 === STORY | setting=garden | time=dawn | music=pastoral | chapter="Twelve Good Mornings"
@@ -118,10 +125,10 @@ MAPLE (loving, look=pip): I know you will. That's why I picked you.
 @prop seedling 0.74
 @give watering_can pip
 @sfx birds
-NARRATOR: The sun wasn't even up. But Pip was.
+NARRATOR: The sun was not even up. But Pip was.
 PIP (happy, look=camera): Good morning, Tom. Good morning, Tomasina. Good morning, Tiny Tim.
 LILY (happy, look=pip): You named them all?
-PIP (proud, look=lily): Twelve names. I only know ten numbers, so you help me count.
+PIP (proud, look=lily): Twelve names. Twelve is a very big number, so you help me count.
 LILY (loving, nod): One, two, three... all the way to twelve.
 @sfx splash
 NARRATOR: A little drink for each one. Not a flood.
@@ -151,7 +158,7 @@ DASH (proud, look=gracie): Fastest latch in the valley! Root-tastic!
 GRACIE (excited, bounce, look=pip): Pip! We're playing leapfrog in the meadow. Come on!
 PIP (determined, look=gracie): After my job. Tom is very thirsty.
 GRACIE (happy, shrug, look=pip): They're just plants, Pip. They can wait.
-PIP (thinking, look=gracie): Mama Clover didn't say, "When you feel like it." She said every morning.
+PIP (thinking, look=gracie): Mama Clover did not say, "When you feel like it." She said every morning.
 @exit gracie to=right
 @sfx splash
 @sfx ding
@@ -217,17 +224,22 @@ SUNNY (sleepy, shrug): I thought the gate latched itself.
 @pause 0.8
 NARRATOR: Four big kids looked at each other. Then they all looked at their feet.
 DASH (embarrassed, shrug): Well, rabbits are sneaky. It's just three little seedlings.
-RUBY (thinking, look=dash): And Mama Clover won't be back until Saturday.
+RUBY (thinking, look=dash): And Mama Clover will not be back until Saturday.
 GRACIE (excited, point): Come on, let's go to the meadow! Last one there is a soggy carrot!
 @exit gracie to=right
 @exit dash to=right
 @exit ruby to=right
 @exit sunny to=right
 @pause 1
+@pose pip sit
 PIP (sad, whisper, look=lily): But Mama Clover trusted us.
+@move lily 0.34
+@pose lily sit
 LILY (loving, look=pip): She did, Pip. She trusted you most of all.
 PIP (sad, look=lily): Maybe I'm too little for a big job.
 LILY (loving, headshake, look=pip): You never missed one morning, Pip. That's not little.
+@pose pip stand
+@pose lily stand
 @move pip 0.5
 @sfx splash
 PIP (loving, whisper): You still get your drink, Tom. Your roots are still here.
@@ -242,9 +254,19 @@ NARRATOR (slow): And Pip drew his sun on the checklist. Even on the hardest morn
 @cast sunny 0.5 sleepy facing=right
 @cast dash 0.62 excited facing=right
 @cast olive 0.8 happy facing=left
+@pose gracie sit
+@pose ruby sit
+@pose pip sit
+@pose sunny sit
+@pose dash sit
 @sfx birds
 OLIVE (happy, look=camera): Good morning, little acorns! Today we practice digging for Planting Day. A big job!
 OLIVE (happy, look=camera): So first, let's shake out our wiggles. You too, at home! Stand up.
+@pose gracie stand
+@pose ruby stand
+@pose pip stand
+@pose sunny stand
+@pose dash stand
 OLIVE (happy, reach): Stretch up tall, like a tomato plant reaching for the sun.
 ALL (happy, reach): Tall like a tomato!
 OLIVE (joyful, wiggle): Now wiggle your leaves. Wiggle, wiggle!
@@ -253,6 +275,11 @@ ALL (joyful, wiggle): Wiggle, wiggle, wiggle!
 OLIVE (loving, breathe, slow): Now one slow breath in, like smelling a fresh tomato...
 @pause 2
 OLIVE (loving, slow): ...and out. Now sit down softly.
+@pose gracie sit
+@pose ruby sit
+@pose pip sit
+@pose sunny sit
+@pose dash sit
 @pause 0.6
 PIP (tired, sigh): I'm sitting. And yawning. I got up before the sun.
 @pause 0.6
@@ -262,6 +289,7 @@ OLIVE (thinking, look=ruby): And when a job belongs to everybody... who does it?
 @pause 1
 RUBY (embarrassed, look=camera): Nobody.
 OLIVE (loving, nod): Let's think about that.
+PIP (determined, whisper, look=camera): Well, I know who's guarding that gate tonight.
 
 # ---------------------------------------------------------------- CH4: the littlest guard (the heavy feeling)
 === STORY | setting=garden | time=sunset | music=sad | chapter="The Littlest Guard"
@@ -286,9 +314,9 @@ PIP (tired, look=dash): I know. But you're busy.
 @emote dash sweat
 NARRATOR: Cody felt hot, all the way up to his leafy top.
 @action pip sigh
-@emote pip zzz
+@pose pip doze
 @sfx snore
-NARRATOR: Then the littlest guard fell asleep, standing up, still holding his lantern.
+NARRATOR: Then the littlest guard sat down by the gate, and fell fast asleep, still holding his lantern.
 RUBY (sad, whisper, look=gracie): The littlest one is doing our job.
 SUNNY (sad, whisper, look=ruby): And his own job too. Every morning.
 GRACIE (sad, whisper): I feel like my tummy swallowed a rock.
@@ -297,7 +325,10 @@ GRACIE (sad, whisper): I feel like my tummy swallowed a rock.
 NARRATOR: Cody latched the gate, very quietly. Click.
 @move gracie 0.7
 @give lantern gracie
-DASH (loving, whisper, look=pip): Come on, Pip. We'll carry you home.
+@pose pip sit
+PIP (sleepy, whisper, look=dash): Is the gate... latched?
+DASH (loving, whisper, look=pip): It's latched, Pip. Come on. We'll walk you home.
+@pose pip stand
 @exit pip to=right
 @exit dash to=right
 @pause 0.8
@@ -306,11 +337,11 @@ NARRATOR: And on Saturday, Mama Clover was coming home.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=5
-Q: The gate wasn't Pip's job. Why did he stand guard anyway?
+Q: The gate was not Pip's job. Why did he stand guard anyway?
 A: He loves staying up late
 B: He cared about the seedlings, and Mama Clover trusted them
 C: He wanted to hold a lantern
-NARRATOR: It wasn't even his job. So why did Pip stand guard? Think...
+NARRATOR: It was not even his job. So why did Pip stand guard? Think...
 @countdown
 NARRATOR: Pip cared. He knew somebody was counting on them. Now, what will the big kids do?
 
@@ -338,6 +369,10 @@ DASH (guilty, look=barnaby): Then we walked away. And last night, Pip guarded th
 SUNNY (worried, look=barnaby): Mama Clover comes home tomorrow. We could just... not say anything. It's only three seedlings.
 BARNABY (loving, nod, look=sunny): Thank you for telling me the whole thing, Benny. Even that last part.
 BARNABY (loving, look=ruby): Sit down, all of you. Let me tell you a story from when I was a young calf.
+@pose ruby sit
+@pose gracie sit
+@pose sunny sit
+@pose dash sit
 @give story_stone barnaby
 
 # ---------------------------------------------------------------- CH6: Bo's Story Stone (Granny Goose's morning milk)
@@ -347,6 +382,10 @@ BARNABY (loving, look=ruby): Sit down, all of you. Let me tell you a story from 
 @cast sunny 0.36 thinking facing=right
 @cast dash 0.47 thinking facing=right
 @cast barnaby 0.68 loving facing=left
+@pose ruby sit
+@pose gracie sit
+@pose sunny sit
+@pose dash sit
 @give story_stone barnaby
 @pause 0.6
 NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
@@ -356,18 +395,18 @@ DASH (thinking, look=barnaby): That sounds like a little job.
 BARNABY (happy, nod, look=dash): That's just what I thought. A little job. A baby job.
 @memory on
 BARNABY (sneaky, look=camera): One morning, the big calves were going fishing at the river. They asked me to come.
-BARNABY (sneaky): I thought, Granny Goose won't mind. Just this once. So off I went, fishing all morning.
+BARNABY (sneaky): I thought, Granny Goose will not mind. Just this once. So off I went, fishing all morning.
 BARNABY (sad, look=gracie): At noon, I walked home past her cottage. And there she was, sitting by her door. Waiting.
 BARNABY (sad): Her porridge was cold. Because she had no milk to put on it.
 @pause 0.8
 BARNABY (sad, look=sunny): And on the step beside her was a honey biscuit. She saved one for me every single day.
 @emotion sunny sad
 SUNNY (sad, whisper, look=barnaby): Oh no. She waited all morning.
-BARNABY (loving, nod, look=sunny): She did. My little job wasn't little to her at all.
+BARNABY (loving, nod, look=sunny): She did. My little job was not little to her at all.
 GRACIE (worried, look=barnaby): Did you run away?
 BARNABY (thinking, look=gracie): I wanted to. My hooves wanted to tiptoe right past.
 BARNABY (determined): But I ran home, filled the pail, and carried it back, as fast as a calf can carry milk.
-BARNABY (guilty): I said, "I'm sorry, Granny Goose. I didn't forget. I went fishing instead."
+BARNABY (guilty): I said, "I'm sorry, Granny Goose. I did not forget. I went fishing instead."
 @pause 0.8
 RUBY (thinking, look=barnaby): What did she say?
 BARNABY (loving, look=ruby): She said, "Thank you for telling me the true reason." Then she gave me the honey biscuit anyway.
@@ -376,8 +415,12 @@ BARNABY (happy, look=camera): After that, I carried her milk every morning, rain
 BARNABY (loving, look=dash): Reliable means someone you can count on.
 @pause 1
 DASH (thinking, look=barnaby): Mama Clover was counting on us. And we each thought somebody else would do it.
-GRACIE (thinking): Pip didn't think somebody else would water. He just did it.
+GRACIE (thinking): Pip did not think somebody else would water. He just did it.
+@pose ruby stand
 RUBY (determined, look=barnaby): Tomorrow, when Mama Clover comes home, we're going to tell her. All four of us.
+@pose gracie stand
+@pose dash stand
+@pose sunny stand
 SUNNY (determined, nod): Even if it's only three seedlings. They were our three seedlings.
 BARNABY (proud, look=camera): Roots first, then fruits.
 
@@ -402,7 +445,7 @@ PIP (worried, look=maple): Mama Clover, I have to tell you something. Three seed
 RUBY (determined, look=maple): No, Pip. It was our job, Mama Clover. Not his.
 DASH (guilty, look=maple): We each thought somebody else latched the gate. So nobody did, and the rabbits got in.
 GRACIE (guilty, look=maple): Then we walked away. And Pip guarded the gate for us, with a lantern.
-SUNNY (guilty, look=maple): We're sorry, Mama Clover. We didn't do our part.
+SUNNY (guilty, look=maple): We're sorry, Mama Clover. We did not do our part.
 @pause 1
 MAPLE (loving, look=ruby): Thank you for telling me. All of you, together. That took courage.
 MAPLE (thinking, look=dash): Now, what do you think would make it right?
@@ -442,7 +485,7 @@ MAPLE (loving, look=dash): And you four told the truth and made it right. That's
 NARRATOR: That afternoon, the whole valley planted all twelve seedlings. Nibbled ones too.
 GRACIE (shy, look=pip): Pip, I'm sorry I called it a teeny job.
 DASH (shy, look=pip): Me too. There are no baby jobs. Only trusted ones.
-SUNNY (embarrassed, look=pip): And I'm sorry I said I could do it asleep. I really couldn't.
+SUNNY (embarrassed, look=pip): And I'm sorry I said I could do it asleep. I really could not.
 PIP (happy, look=sunny): I forgive you. You can water with me tomorrow. But gently!
 SUNNY (happy, nod): A little drink. Not a flood.
 @enter lily 0.92 from=right happy
@@ -496,6 +539,7 @@ NARRATOR: The twelfth Virtue Fruit is glowing! Deep blue, like the sky just befo
 PIP (excited, bounce): Ten, eleven... twelve! Twelve of twenty!
 BARNABY (loving, look=pip): That glow is a picture of the responsibility growing in all of you.
 SUNNY (happy, look=pip): Even the big kids. We learned it from the littlest.
+PIP (thinking, look=barnaby): Eight more till Harvest Night. I'm counting every one.
 BARNABY (happy, look=camera): Twelve fruits glow. Eight to go.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
@@ -547,7 +591,7 @@ NARRATOR: Next time on Virtue Valley... Grandpa Bo puts up a rope beside the riv
 BARNABY (thinking, look=dash): After the rain, the riverbank is soft. Stay on the path, behind the rope.
 DASH (excited, look=camera): Soft? That's okay. I'm fast!
 SUNNY (sneaky, look=dash): And look down there. A shortcut!
-NARRATOR: They heard every word. But did they really listen? Find out next time, in Stay on the Path.
+NARRATOR: They heard every word. But did they really listen? Or is somebody about to go... squelch?
 NARRATOR (slow): Until then, be someone your family can count on. Goodbye, friends.
 
 === OUTRO

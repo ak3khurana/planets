@@ -22,6 +22,7 @@ import fxlib
 import acting
 import characters
 import texture
+import posture
 
 V3 = False          # set per episode by Renderer (header ENGINE >= 3)
 # The picture look of the whole project: "classic" (default) = the sets, character colours, cards and
@@ -93,6 +94,21 @@ def get_scene(setting, time, weather, bridge="whole"):
 ROLL_DUR = 1.5
 
 
+def ah(a):
+    """Effective height of an actor for framing: lower when seated, much lower lying down."""
+    h = a.ch.height
+    sl = getattr(a, "sl_now", None)
+    if not sl or (sl[0] <= 0.001 and sl[1] <= 0.001):
+        return h
+    g = posture.GEOM.get(a.id)
+    if g is None:
+        return h
+    s_, l_ = sl
+    seated = h - g["drop"] * s_
+    lying = 2 * g["lie"] + 60
+    return seated + (lying - seated) * l_
+
+
 def wx(x):
     return 160 + float(x) * 1600
 
@@ -130,8 +146,33 @@ class Actor:
         self.acting = acting.Acting(self)
         self.hold_t = -9.0
         self.carry_from = None
+        self.posture = "stand"          # held posture (@pose): stand sit lie sleep nap doze
+        self.post_t = -99.0
+        self.post_from = (0.0, 0.0)
+        self.pending_move = None
+        self.queued_pose = None
+
+    def post_sl(self, t):
+        return posture.amounts(self.posture, self.post_t, self.post_from, t)
+
+    def set_posture(self, t, name, instant=False):
+        cur = self.post_sl(t)
+        self.posture = name
+        if instant:
+            self.post_t, self.post_from = -99.0, posture.TARGET.get(name, (0.0, 0.0))
+        else:
+            self.post_t, self.post_from = t, cur
+        if name != "stand" and self.holding is None:
+            self.carry_from = None
 
     def start_move(self, t, x, y=None, run=False, exit_dir=None):
+        if self.posture != "stand" or max(self.post_sl(t)) > 0.02:
+            # sitting or lying: get up first, then walk
+            lying = self.post_sl(t)[1] > 0.5
+            self.set_posture(t, "stand")
+            self.pending_move = (t + (0.95 if lying else 0.55), x, y, run, exit_dir)
+            return
+        self.pending_move = None
         x0, y0 = self.x, self.yo
         x1 = x
         y1 = YOFF.get(y, self.yo) if y else self.yo
@@ -161,11 +202,19 @@ class Actor:
         self.exit_after = t + dur if exit_dir else None
 
     def update(self, t):
+        self.sl_now = self.post_sl(t)
+        if self.pending_move and t >= self.pending_move[0]:
+            t0_, x_, y_, run_, ex_ = self.pending_move
+            self.pending_move = None
+            self.start_move(t0_, x_, y_, run_, ex_)
         if self.move:
             t0, t1, x0, x1, y0, y1, run = self.move
             if t >= t1:
                 self.x, self.yo = x1, y1
                 self.move = None
+                if self.queued_pose:
+                    self.set_posture(t1, self.queued_pose)
+                    self.queued_pose = None
                 if self.exit_after is not None:
                     self.visible = False
             elif self.hop is not None:
@@ -261,6 +310,37 @@ class Actor:
         elif not self.holding:
             self.carry_from = None
         p.bloom = self.bloom
+        # held posture (@pose): really sit, lie back, sleep
+        ps, pl = self.post_sl(t)
+        if ps > 0.001 or pl > 0.001:
+            raised = self.yo < -20
+            p.seated, p.lying = ps, pl
+            p.ground = posture.ground_local(self.id, ps, pl, raised)
+            if not self.move:
+                p.leg_l = p.leg_r = posture.leg_angles(ps, pl, raised)
+                p.leg_l += 3 * ps * (1 - pl)        # a little splay so both legs read
+                p.leg_r -= 3 * ps * (1 - pl)
+            calm = max(pl, 0.55 * ps)
+            dx *= 1 - 0.8 * calm
+            dy *= 1 - 0.85 * calm
+            rot *= 1 - 0.9 * calm
+            wsx = 1 + (wsx - 1) * (1 - calm)
+            wsy = 1 + (wsy - 1) * (1 - calm)
+        if self.posture in posture.ASLEEP:
+            tau = t - self.post_t
+            k = 1.0 if self.post_t < -50 else acting.smooth((tau - (0.9 if self.posture != "doze" else 0.5)) / 0.35)
+            p.asleep = k
+            if k > 0.5:
+                breath = math.sin(2 * math.pi * t / 3.6 + self.phase)
+                p.sx *= 1 + 0.025 * breath
+                p.sy *= 1 + 0.012 * breath
+                p.arm_l = p.arm_r = 6 + 2 * breath
+                p.bend_l = p.bend_r = -14
+                p.mouth = p.mouth if speaking else 0.0
+                if self.posture == "doze":         # chin on the chest, nodding
+                    nod = math.sin(2 * math.pi * t / 4.4 + self.phase)
+                    p.head_rot += 11 + 4 * nod
+                    p.head_dy += 7 + 2 * nod
         if self.specs is not None:
             t0, s0, s1 = self.specs
             u = clamp((t - t0) / 0.35, 0, 1)
@@ -414,7 +494,14 @@ class Stage:
             if act:
                 act.action, act.action_t = a[1], t
                 if V3 and a[1] == "tap":       # v3: the chest knock is a beat - the camera moves in on it
-                    self.beat = (t, act.id, [(act.x, GROUND_Y + act.yo - act.ch.height * 0.5)], 2.8)
+                    self.beat = (t, act.id, [(act.x, GROUND_Y + act.yo - ah(act) * 0.5)], 2.8)
+        elif n == "pose":
+            act = self.actors.get(a[0])
+            if act:
+                if act.move or act.pending_move:
+                    act.queued_pose = a[1]          # sit / lie down once they arrive
+                else:
+                    act.set_posture(t, a[1], instant=bool(kw.get("quiet")))
         elif n == "emote":
             act = self.actors.get(a[0])
             if act:
@@ -510,7 +597,7 @@ class Stage:
                 act = self.actors.get(pr["holder"])
                 if act:
                     act.holding = None
-                    x0, y0 = getattr(act, "hand_world", (act.x + 60 * act.facing, GROUND_Y + act.yo - act.ch.height * 0.45))
+                    x0, y0 = getattr(act, "hand_world", (act.x + 60 * act.facing, GROUND_Y + act.yo - ah(act) * 0.45))
                     big = PROP_SIZE.get(pr["id"], 80) >= 120
                     pr["x"] = act.x + (95 if big else 70) * act.facing
                     pr["y"] = GROUND_Y + 6
@@ -549,7 +636,7 @@ class Stage:
 
     def apply_fx(self, t, name, target, quiet=False):
         act = self.actors.get(target) if target else None
-        cx, cy = (act.x, GROUND_Y - act.ch.height * 0.6 + act.yo) if act else (960, 500)
+        cx, cy = (act.x, GROUND_Y - ah(act) * 0.6 + act.yo) if act else (960, 500)
         P = self.particles
         if name == "flash":
             self.flash = 1.0
@@ -822,7 +909,7 @@ class Renderer:
                 ho = pr.get("handoff")
                 if ho is not None and 0 <= t - ho[0] < 0.42 and ho[3] in st.actors:
                     rcv = st.actors[ho[3]]
-                    x1, y1 = getattr(rcv, "hand_world", (rcv.x, GROUND_Y + rcv.yo - rcv.ch.height * 0.45))
+                    x1, y1 = getattr(rcv, "hand_world", (rcv.x, GROUND_Y + rcv.yo - ah(rcv) * 0.45))
                     if PROP_SIZE.get(pr["id"], 80) >= 120:
                         y1 += 0.62 * PROP_SIZE[pr["id"]] * 0.5
                     v = acting.smooth((t - ho[0]) / 0.42)
@@ -979,7 +1066,7 @@ class Renderer:
         for a in actors:
             if a.glow:
                 k = clamp((t - a.glow_t) / 0.6, 0, 1)
-                glow(c, a.x, GROUND_Y + a.yo - a.ch.height * 0.5, a.ch.height * 0.9 * (1 + 0.05 * math.sin(t * 4)),
+                glow(c, a.x, GROUND_Y + a.yo - ah(a) * 0.5, ah(a) * 0.9 * (1 + 0.05 * math.sin(t * 4)),
                      "#ffd84a" if not night else "#ffe27a", g_alpha * k)
         for pr in st.props:
             if pr["id"] == "lantern" and night:
@@ -1079,21 +1166,48 @@ class Renderer:
         x = a.x + dx
         y = GROUND_Y + a.yo + dy
         from art import soft_shadow
+        ps, pl = a.post_sl(t)
+        pm = posture.matrix(a.id, ps, pl, a.yo < -20)
+
+        def to_world(px, py):          # a point in the character's own space -> stage space
+            if pm is not None:
+                q = pm.mapXY(px, py)
+                px, py = q.x(), q.y()
+            return x + (px if a.facing > 0 else -px) * wsx, y + py * wsy
         if a.yo > -20:
             lift = clamp(-dy / 160, 0, 0.6)
-            soft_shadow(c, a.x, GROUND_Y + a.yo + 4, ch.width * 0.42 * wsx * (1 - 0.45 * lift), 12, 0.28 * (1 - 0.5 * lift))
+            sx_ = a.x
+            srx = ch.width * 0.42 * wsx * (1 - 0.45 * lift)
+            if pl > 0.01:
+                sx_ = lerp(a.x, to_world(0, -ch.height * 0.45)[0], pl)
+                srx = lerp(srx, ch.height * 0.52, pl)
+            elif ps > 0.01:
+                srx *= 1 + 0.25 * ps
+            soft_shadow(c, sx_, GROUND_Y + a.yo + 4, srx, 12, 0.28 * (1 - 0.5 * lift))
         c.save()
         c.translate(x, y)
         c.rotate(rot)
         c.scale(wsx, wsy)
         if a.facing < 0:
             c.scale(-1, 1)
+        bed = 0.0
+        if pm is not None:
+            c.concat(pm)
+            if a.posture == "sleep":
+                bed = 1.0
+            elif getattr(a, "bed_was", False) and t - a.post_t < 0.45:
+                bed = 1 - (t - a.post_t) / 0.45     # waking: the quilt and pillow are put away
+            if bed > 0:
+                posture.draw_pillow(c, a.id, pl, bed)
+        a.bed_was = a.posture == "sleep" or (bed > 0 and getattr(a, "bed_was", False))
         if ART4:    # storybook print texture inside the character's fills (eyes and ink stay clean)
             texture.print_char(c, ch, pose, seed=zlib.crc32(a.id.encode()) % 97)
         else:
             ch.draw(c, pose)
+        if bed > 0:
+            posture.draw_blanket(c, a.id, pl, t, math.sin(2 * math.pi * t / 3.6 + a.phase), bed)
         hx, hy = ch.hand(pose)
-        a.hand_world = (x + (hx if a.facing > 0 else -hx) * wsx, y + (hy + 34) * wsy)
+        a.hand_world = to_world(hx, hy + 34)
         if a.holding and t >= a.hold_t:
             pop = acting.out_back(min(1.0, (t - a.hold_t) / 0.28), 2.2)
             c.save()
@@ -1105,8 +1219,21 @@ class Renderer:
             draw_prop(c, a.holding, t)
             c.restore()
         c.restore()
+        if pm is not None:
+            hx_, hy_ = posture.head_local(a.id, ch)
+            head_w = to_world(hx_, hy_)
+        else:
+            head_w = None
+        if pose.asleep > 0.5 and a.posture in posture.ASLEEP:
+            zx, zy = head_w if head_w else (a.x, y + ch.head_top() * 0.8)
+            posture.draw_zzz(c, zx, zy - 40, t - a.post_t, 0.9 if ch.height > 200 else 0.7)
         if a.emote and a.emote != "tear" and t - a.emote_t < 2.2:
-            fxlib.draw_emote(c, a.emote, a.x + 30 * a.facing, y + ch.head_top() + 10, t - a.emote_t)
+            if a.emote == "zzz" and a.posture in posture.ASLEEP:
+                pass                        # the sleeper already drifts its own Z's
+            elif head_w is not None:
+                fxlib.draw_emote(c, a.emote, head_w[0] + 30 * a.facing, head_w[1] - 90, t - a.emote_t)
+            else:
+                fxlib.draw_emote(c, a.emote, a.x + 30 * a.facing, y + ch.head_top() + 10, t - a.emote_t)
 
     # ------------------------------------------------ camera direction
     def mentioned(self, st, le):
@@ -1163,8 +1290,8 @@ class Renderer:
                 continue
             sx = 960 + (a.x - cam.cx) * cam.z
             hw = self.half_w(a) * cam.z
-            top = 540 + (GROUND_Y + a.yo - a.ch.height - 10 - cam.cy) * cam.z
-            faces.append((sx - hw, sx + hw, top, top + 0.62 * a.ch.height * cam.z))
+            top = 540 + (GROUND_Y + a.yo - ah(a) - 10 - cam.cy) * cam.z
+            faces.append((sx - hw, sx + hw, top, top + 0.62 * ah(a) * cam.z))
 
         def cover(px, py):
             x0, x1, y0, y1 = px - 160, px + 160, py - 125, py + 125
@@ -1186,7 +1313,11 @@ class Renderer:
     @staticmethod
     def half_w(a):
         # measured drawn half-extent (ears, horns, raised arms), plus a little air
-        return HALF_EXTENT.get(a.id, a.ch.width * 0.62 + 18) + 8
+        hw = HALF_EXTENT.get(a.id, a.ch.width * 0.62 + 18) + 8
+        sl = getattr(a, "sl_now", None)
+        if sl and sl[1] > 0.001:               # lying down: as long as it is tall
+            hw = hw + (max(hw, a.ch.height * 0.62) - hw) * sl[1]
+        return hw
 
     def fit_edges(self, acts, keep, cx, z, widen=True):
         """No half-cut characters: everyone on screen is either whole (at most 3% clipped) or out (at most an 8% sliver).
@@ -1237,18 +1368,18 @@ class Renderer:
                 continue
             if a.x + self.half_w(a) < cx - hw or a.x - self.half_w(a) > cx + hw:
                 continue                    # not in frame horizontally
-            h = a.ch.height
+            h = ah(a)
             top_w = GROUND_Y + a.yo - h - 10
             chin_w = GROUND_Y + a.yo - 0.55 * h
             if sy(top_w) < 1080 and sy(chin_w) > 1020:
                 # option 1: push it fully out (the view moves up); keep the focus faces clear of the subtitles
                 c1 = top_w - 548 / z
-                if all(540 + (GROUND_Y + k.yo - 0.7 * k.ch.height - c1) * z <= 880 for k in kept):
+                if all(540 + (GROUND_Y + k.yo - 0.7 * ah(k) - c1) * z <= 880 for k in kept):
                     cy = min(cy, c1)
                     continue
                 # option 2: bring the whole face in (the view moves down); keep the focus heads in frame
                 c2 = chin_w - 470 / z
-                if all(540 + (GROUND_Y + k.yo - k.ch.height - 10 - c2) * z >= 30 for k in kept):
+                if all(540 + (GROUND_Y + k.yo - ah(k) - 10 - c2) * z >= 30 for k in kept):
                     cy = max(cy, c2)
         return cy
 
@@ -1272,7 +1403,7 @@ class Renderer:
             # an action beat (pick-up, drop): frame the actor whole together with where the prop is or lands
             b0, aid, pts, _ = st.beat
             a = st.actors[aid]
-            top = min([GROUND_Y + a.yo - a.ch.height - 50] + [py - 80 for _, py in pts])
+            top = min([GROUND_Y + a.yo - ah(a) - 50] + [py - 80 for _, py in pts])
             bot = max([GROUND_Y + 70] + [py + 60 for _, py in pts])
             l_ = min([a.x - self.half_w(a)] + [px for px, _ in pts]) - 170
             h_ = max([a.x + self.half_w(a)] + [px for px, _ in pts]) + 170
@@ -1331,7 +1462,7 @@ class Renderer:
             target = ((l2 + h2) / 2, ground_cy(z), z)
         elif shot != "wide" and focus:
             a = st.actors[focus[0]]
-            h = a.ch.height
+            h = ah(a)
             if a.id == "applewood":
                 target = (a.x, GROUND_Y - 400, 1.22)
                 keep = set()
