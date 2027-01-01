@@ -461,7 +461,7 @@ def episode_songdefs(ep):
 
 async def main(ep):
     m = tts.load_beats(ep)
-    tts.CAST_ROWS = m.CAST
+    tts.CAST_ROWS = {**m.CAST, **{k: v for k, v in tts.SERIES_CAST.items() if k in m.CAST}}   # the series voices sing too
     tts.CACHE = os.path.join(tts.ROOT, 'build', 'tts_cache'); os.makedirs(tts.CACHE, exist_ok=True)
     sem = asyncio.Semaphore(int(os.environ.get('TTS_CONC', '2')))
     pieces = [('title', 't00', TITLE, TITLE_BPM, 11.0), ('song', 'm00', SONG, SONG_BPM, 27.0), ('pipsong', 'b29', PIPSONG, PIP_BPM, 6.4)]

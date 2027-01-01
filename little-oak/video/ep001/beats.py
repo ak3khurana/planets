@@ -86,7 +86,7 @@ L("a08", "SAMMY", "MONEY?!", r=6, p=14, gap=0.35)
 L("a09", "GRANDPA", "Benny... five coins.", sfx=[("clinks5", 1.6)], gap=1.0)
 L("a10", "BENNY", "Five?! BEAN-iant! I'll turn this into a FORTUNE!", say="Five?! Bean-yunt! I'll turn this into a fortune!", r=4)
 L("a11", "GRANDPA", "Hazel... two coins.", sfx=[("clinks2", 1.5)], gap=0.7)
-L("a12", "HAZEL", "Two. Okay. Okay, okay, okay. Deep breath. I will be very, very careful.", say="Two. {beat:0.3} Okay. Okay, okay, okay. {beat:0.2} Deep breath. {beat:0.4} I will be very, very careful.", r=6)
+L("a12", "HAZEL", "Two! Okay, okay, okay, okay. Deep breath, Hazel. I will be very, very careful.", say="Two! {beat:0.3} Okay, okay, okay, okay. {beat:0.2} Deep breath, Hazel. {beat:0.4} I will be very, very careful.")
 L("a13", "GRANDPA", "And Sammy... one coin.", sfx=[("clinks1", 1.5)], gap=0.8)
 L("a14", "SAMMY", "Only... one?", say="Only... {beat:0.3} one?", r=-8, p=-4, gap=0.5)
 L("a15", "GRANDPA", "Each according to what you're ready for, little one. And never forget: a mustard seed is one of the smallest seeds in the garden. You'd be surprised what a small seed can become.",
@@ -103,7 +103,7 @@ L("a24", "GRANDPA", "No, no. I know a shortcut.", gap=0.6)
 H("a25", 2.0, sfx=[("swish", 0.0), ("thud", 1.1)])  # back to the present; shadow over the cart
 L("a26", "FELIX", "Well, if it isn't Mr. Moss. The original slow-and-steady. How's that working out for ya, old-timer?")
 L("a27", "GRANDPA", "Eighty years of compound interest, son. Pretty well.", say="Eighty years of compound interest, son. {beat:0.45} Pretty well.", gap=0.45, sfx=[("ting", 2.9)])
-L("a28", "HAZEL", "Oooh... he got him.", fx="whisper", gap=0.5)
+L("a28", "HAZEL", "Ooh. He got him.", fx="whisper", gap=0.5)
 L("a29", "GRANDPA", "Sammy. Before you buy that swing, I still have my one question. Whose coin is that?",
   say="Sammy. {beat:0.3} Before you buy that swing, I still have my one question. {beat:0.7} Whose coin is that?", gap=0.4)
 L("a30", "SAMMY", "Mine! You GAVE it to me!", r=4)
@@ -177,8 +177,8 @@ L("b06", "GLAM", "Like it! Want it!", gap=0.12)
 L("b07", "GLITZ+GLAM", "GOT it!", say="Got it!", r=4, sfx=[("shutter", 0.2)], gap=0.6)
 L("b08", "SAMMY", "Everybody has one...", r=-10, p=-4, gap=0.6)
 H("b09", 1.4, sfx=[("thought_in", 0.1)])  # background fades to soft gold
-L("b10", "SAMMY", "Okay, Sammy. Think. If this coin belongs to God... and Grandpa gave it to me to take care of... ...would a faithful steward spend it on the very first shiny thing he sees?",
-  say="Okay, Sammy. {beat:0.3} Think. {beat:0.6} If this coin belongs to God... {beat:0.3} and Grandpa gave it to me to take care of... {beat:0.8} would a faithful steward spend it on the very first shiny thing he sees?", fx="thought", r=-6, gap=0.6)
+L("b10", "SAMMY", "Okay, Sammy, think. If this coin belongs to God... and Grandpa gave it to me to take care of... ...would a faithful steward really spend it on the very first shiny thing he sees?",
+  say="Okay, Sammy, think. {beat:0.6} If this coin belongs to God... {beat:0.3} and Grandpa gave it to me to take care of... {beat:0.8} would a faithful steward really spend it on the very first shiny thing he sees?", fx="thought", gap=0.6)
 L("b11", "SAMMY", "What do YOU think I should do?", say="What do you think I should do?", gap=0.2)
 P("b12", 3.0, "What would a faithful steward do?")
 L("b13", "SAMMY", "Yeah. I think so too.", say="Yeah. {beat:0.25} I think so too.", gap=0.5)
@@ -195,7 +195,7 @@ L("b22", "GRANDPA", "Sammy... that is the very best question a steward can ask."
 L("b23", "BENNY", "I'm gonna make mine GROW! I've got about fourteen BEAN-iant ideas already!", say="I'm gonna make mine grow! I've got about fourteen bean-yunt ideas already!", r=4, sfx=[("bulbs", 1.6)])
 L("b24", "HAZEL", "And I'm going to keep mine safe. Very, very, VERY safe.", say="And I'm going to keep mine safe. {beat:0.3} Very, very, very safe.", gap=0.4)
 H("b25", 2.2)  # Grandpa's thoughtful glance at Hazel, then a smile
-L("b26", "GRANDPA", "Why don't we thank the Owner?", gap=0.9)
+L("b26", "GRANDPA", "Why don't we stop and thank the Owner?", gap=0.9)
 L("b27", "GRANDPA", "Heavenly Father, everything we have is Yours. Thank You for trusting us with Your good gifts. Help us be faithful stewards, little by little. In Jesus' name, amen.",
   say="Heavenly Father, {beat:0.3} everything we have is Yours. {beat:0.4} Thank You for trusting us with Your good gifts. {beat:0.4} Help us be faithful stewards, {beat:0.15} little by little. {beat:0.4} In Jesus' name, amen.", r=-8, gap=0.2)
 L("b28", "ALL", "Amen.", gap=0.6)

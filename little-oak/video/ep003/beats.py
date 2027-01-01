@@ -53,7 +53,7 @@ CAST = {
     # who each wear a giant gold coin on a ribbon like a mayor's medallion and perch over tiny Benny like stuffy bank
     # managers, bossing him around: they are what his five coins have become in the dream (money acting as the boss).
     # Glossy blue-black feathers, puffed chests, half-closed haughty eyes. Comic, never scary. Voices: slow, low, booming.
-    "CROW": ("en-US-GuyNeural", -14, -24),          # the HEAD CROW: biggest, most pompous, the largest medallion; a deep announcer's boom
+    "CROW": ("en-US-EricNeural", -10, -6),            # the HEAD CROW: biggest, most pompous, the largest medallion; a deep announcer's boom
     "CROW2": ("en-US-EricNeural", -4, -4),          # a fussy, persnickety crow with a monocle (dry and precise)
     "CROW3": ("en-AU-WilliamMultilingualNeural", -14, -16),   # the deepest, a heavy-set crow; heard only in the unison lines
 }

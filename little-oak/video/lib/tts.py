@@ -19,6 +19,21 @@ SR = 48000
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
+# The series voices, one source of truth for every episode (an episode's beats.py CAST still lists its guests).
+# Chosen by ear-proxy: each voice's UTMOS naturalness on real lines (see tools/voicemos.py). Sammy moved from
+# en-US-AnaNeural (robotic on many lines, MOS ~3.0) to en-CA-ClaraNeural lifted 16 Hz (MOS ~4.2, still a young voice).
+SERIES_CAST = {
+    "SAMMY": ("en-CA-ClaraNeural", 4, 16),           # was en-US-AnaNeural 0/0 (MOS 3.4 -> 4.3 on Episode 1's lines)
+    "BENNY": ("en-US-GuyNeural", -4, 12),            # was en-US-BrianNeural -12/+14 (3.8 -> 4.3), still a young, excitable voice
+    "OWL": ("en-US-AvaMultilingualNeural", -4, -4),  # was en-GB-HollieNeural -4/-4 (3.7 -> 4.2), a warm teacher
+}
+# how far one line (or an in-line change) may push a voice away from its base before it starts to sound synthetic
+LINE_RATE = 10      # +-% per line
+LINE_PITCH = 4      # +-Hz per line
+INLINE_RATE = 8     # in-line {r:..} changes up to this are folded into the surrounding sentence...
+INLINE_PITCH = 6    # ...and so are {p:..} changes up to this; bigger ones (a put-on voice) keep their own piece
+TOTAL_PITCH = 8     # no piece ends up more than this from the voice's base pitch
+
 
 def load_beats(ep):
     spec = importlib.util.spec_from_file_location("beats", os.path.join(ROOT, ep, "beats.py"))
@@ -138,18 +153,159 @@ async def synth(text, voice, rate, pitch, cache_dir, sem):
         return trim(decode_mp3(f.read()))
 
 
+async def synth_words(text, voice, rate, pitch, cache_dir, sem):
+    """One whole utterance plus its word timings [(start s, dur s, word)], cached like synth() (untrimmed)."""
+    key = hashlib.sha1(f"{voice}|{rate}|{pitch}|{text}|wb".encode()).hexdigest()[:16]
+    path, jpath = os.path.join(cache_dir, key + ".mp3"), os.path.join(cache_dir, key + ".words.json")
+    if not (os.path.exists(path) and os.path.exists(jpath)):
+        async with sem:
+            for attempt in range(9):
+                try:
+                    c = edge_tts.Communicate(text, voice, rate=fmt_rate(rate), pitch=fmt_pitch(pitch), boundary="WordBoundary")
+                    buf, words = io.BytesIO(), []
+                    async for chunk in c.stream():
+                        if chunk["type"] == "audio":
+                            buf.write(chunk["data"])
+                        elif chunk["type"] == "WordBoundary":
+                            words.append((chunk["offset"] / 1e7, chunk["duration"] / 1e7, chunk["text"]))
+                    if buf.tell() == 0:
+                        raise RuntimeError("empty audio")
+                    with open(path, "wb") as f:
+                        f.write(buf.getvalue())
+                    with open(jpath, "w") as f:
+                        json.dump(words, f)
+                    break
+                except Exception:
+                    if attempt == 8:
+                        raise
+                    await asyncio.sleep(min(30, 2 ** attempt))
+    with open(path, "rb") as f:
+        x = decode_mp3(f.read())
+    with open(jpath) as f:
+        return x, json.load(f)
+
+
+MARK = "\ue000"   # stands in for a {beat} while the text is cleaned
+
+
+def plan_line(say, rate, pitch, base_rate, base_pitch):
+    """Split a line's markup into as FEW utterances as possible, so each sentence keeps its natural melody.
+    -> [('utt', text, rate, pitch, gain_db, [(char_pos, pause_s)]) | ('sil', s)]
+    {beat} pauses become cut-in pauses inside an utterance; small in-line {r p} changes are folded in; only a big
+    one (a put-on voice) or a level change {v} starts a new utterance."""
+    pieces, cur, buf = [], (0, 0, 0), ""
+
+    def flush():
+        nonlocal buf
+        raw = re.sub(r"\s+", " ", buf).strip()
+        buf = ""
+        if not raw:
+            return
+        # pauses at the very start or end of a piece are plain silence between pieces
+        lead = re.match(r"^((?:%s\s*)+)" % MARK, raw)
+        if lead:
+            pieces.append(("sil", sum(beats_at[:lead.group(1).count(MARK)])))
+            del beats_at[:lead.group(1).count(MARK)]
+            raw = raw[lead.end():]
+        tail_n = len(re.search(r"((?:\s*%s)*)$" % MARK, raw).group(1).replace(" ", "")) if raw else 0
+        tail = beats_at[len(beats_at) - tail_n:] if tail_n else []
+        if tail_n:
+            del beats_at[len(beats_at) - tail_n:]
+            raw = re.sub(r"(\s*%s)+$" % MARK, "", raw)
+        if raw.replace(MARK, "").strip():
+            txt = re.sub(r"\s+([,.!?;:])", r"\1", clean(raw))
+            pauses = []
+            while MARK in txt:
+                i = txt.index(MARK)
+                pauses.append((len(txt[:i].rstrip()), beats_at.pop(0)))
+                txt = (txt[:i].rstrip() + " " + txt[i + 1:].lstrip()).strip()
+            dr, dp, dv = cur
+            r = max(base_rate - 14, min(base_rate + 14, rate + dr))
+            p = max(base_pitch - TOTAL_PITCH, min(base_pitch + TOTAL_PITCH, pitch + dp))
+            pieces.append(("utt", re.sub(r"\s+", " ", txt), int(r), int(p), dv, pauses))
+        if tail:
+            pieces.append(("sil", sum(tail)))
+
+    beats_at = []
+    pos = 0
+    for m in TOKEN_RE.finditer(say):
+        buf += say[pos:m.start()]
+        pos = m.end()
+        if m.group(0).startswith("{beat"):
+            buf += " " + MARK + " "
+            beats_at.append(float(m.group(1) or 0.6))
+            continue
+        if m.group(2):
+            d = dict(r=0, p=0, v=0)
+            for k, val in re.findall(r"([rpv]):([+-]?[\d.]+)", m.group(2)):
+                d[k] = float(val)
+            new = (d["r"], d["p"], d["v"]) if (abs(d["r"]) > INLINE_RATE or abs(d["p"]) > INLINE_PITCH or d["v"]) else (0, 0, 0)
+        else:
+            new = (0, 0, 0)
+        if new != cur:
+            flush()
+            cur = new
+    buf += say[pos:]
+    flush()
+    return pieces
+
+
+def cut_in_pauses(x, words, text, pauses):
+    """Insert silence at word boundaries of one synthesized utterance: at the quietest point between the word before
+    the pause and the word after it, topping the natural gap up to the pause the script asks for (+ 60 ms, matching
+    the old trimmed-piece timing), with 6 ms fades either side of the cut."""
+    if not pauses or not words:
+        return x
+    spans, cur = [], 0
+    low = text.lower()
+    for (o, d, w) in words:
+        i = low.find(w.lower(), cur)
+        if i < 0:
+            i = cur
+        spans.append((i, i + len(w), o, d))
+        cur = i + len(w)
+    cuts = []
+    win, fade = int(.01 * SR), int(.006 * SR)
+    for cp, sec in pauses:
+        ks = [j for j, sp in enumerate(spans) if sp[1] <= cp]
+        if not ks or ks[-1] + 1 >= len(spans):
+            continue
+        k = ks[-1]
+        a = int((spans[k][2] + spans[k][3]) * SR)
+        b = max(a + 1, int(spans[k + 1][2] * SR))
+        lo, hi = max(0, a - int(.03 * SR)), min(len(x), b + int(.03 * SR))
+        seg = x[lo:hi]
+        c = lo + int(np.argmin(np.convolve(seg ** 2, np.ones(win) / win, "same"))) if len(seg) > 2 * win else (a + b) // 2
+        add = max(0.0, sec + .06 - (b - a) / SR)
+        cuts.append((c, add))
+    parts, last = [], 0
+    for c, add in sorted(cuts):
+        left = x[last:c].copy()
+        if len(left) > fade:
+            left[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+        parts += [left, np.zeros(int(add * SR), np.float32)]
+        last = c
+    right = x[last:].copy()
+    if len(right) > fade and cuts:
+        right[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+    parts.append(right)
+    # a fade is only needed where the cut fell inside sound; in silence it is inaudible either way
+    return np.concatenate(parts)
+
+
 async def render_line(beat, who, cast, cache_dir, sem):
     voice, br, bp = cast[who]
-    rate = br + beat.get("r", 0)
-    pitch = bp + beat.get("p", 0)
+    rate = br + max(-LINE_RATE, min(LINE_RATE, beat.get("r", 0)))
+    pitch = bp + max(-LINE_PITCH, min(LINE_PITCH, beat.get("p", 0)))
     parts = []
-    for seg in segments(beat.get("say", beat["text"])):
-        if seg[0] == "say":
-            _, val, dr, dp, dv = seg
-            x = await synth(val, voice, rate + dr, pitch + dp, cache_dir, sem)
-            parts.append(x * np.float32(10 ** (dv / 20)) if dv else x)
-        else:
-            parts.append(np.zeros(int(seg[1] * SR), dtype=np.float32))
+    for pc in plan_line(beat.get("say", beat["text"]), rate, pitch, br, bp):
+        if pc[0] == "sil":
+            parts.append(np.zeros(int(pc[1] * SR), dtype=np.float32))
+            continue
+        _, txt, r, p, dv, pauses = pc
+        x, words = await synth_words(txt, voice, r, p, cache_dir, sem)
+        x = trim(cut_in_pauses(x, words, txt, pauses))
+        parts.append(x * np.float32(10 ** (dv / 20)) if dv else x)
     return np.concatenate(parts) if parts else np.zeros(1, dtype=np.float32)
 
 
@@ -166,6 +322,7 @@ def envelope(x, fps=24):
 
 async def main(ep):
     m = load_beats(ep)
+    m.CAST.update({k: v for k, v in SERIES_CAST.items() if k in m.CAST})
     out_dir = os.path.join(ROOT, "build", ep, "vo")
     cache_dir = os.path.join(ROOT, "build", "tts_cache")
     os.makedirs(out_dir, exist_ok=True)
