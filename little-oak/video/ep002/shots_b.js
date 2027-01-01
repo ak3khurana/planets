@@ -16,6 +16,7 @@
   const scr = (c, wx, wy) => [(wx - c[0]) * c[2] + 960, (wy - c[1]) * c[2] + 540];   // d=1 world → screen
   // the smooth gray pebble (~84×60 at s=1, centred). smile 0..1 brings out the little crack that looks like a grin
   function pebble(x, y, s = 1, o = {}) {
+    if (STYLE_V2) return V2.pebble(x, y, s, o);
     let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(o.rot || 0)}) scale(${f2(s)})">`;
     g += `<ellipse cx="2" cy="27" rx="38" ry="6" fill="#3b2719" opacity="${o.shadow === false ? 0 : .18}"/>`;
     g += `<path d="M-41 7 C-45 -17 -15 -31 12 -28 C41 -25 49 0 35 16 C19 31 -33 33 -41 7Z" fill="#a9adab" stroke="${OUT}" stroke-width="4.5"/>`;
@@ -29,6 +30,7 @@
   }
   // red ✗ over an icon (k 0..1 draws the two strokes)
   function cross(x, y, r, k) {
+    if (STYLE_V2) return V2.cross(x, y, r, k);
     if (k <= 0) return '';
     const a = clamp(k * 2), b = clamp(k * 2 - 1);
     return `<path d="M${f1(x - r)} ${f1(y - r)} L${f1(x - r + 2 * r * a)} ${f1(y - r + 2 * r * a)}" stroke="#b8442e" stroke-width="${f1(r * .26)}" fill="none"/>` + (b > 0 ? `<path d="M${f1(x + r)} ${f1(y - r)} L${f1(x + r - 2 * r * b)} ${f1(y - r + 2 * r * b)}" stroke="#b8442e" stroke-width="${f1(r * .26)}" fill="none"/>` : '');
@@ -36,13 +38,15 @@
   function check(x, y, r, k) { return k <= 0 ? '' : `<path d="M${f1(x - r)} ${f1(y)} L${f1(x - r * .25)} ${f1(y + r * .7)} L${f1(x + r)} ${f1(y - r * .8)}" stroke="#4f8a3e" stroke-width="${f1(r * .28)}" fill="none" stroke-dasharray="${f1(r * 3.2)}" stroke-dashoffset="${f1(r * 3.2 * (1 - k))}"/>`; }
   // a round icon medallion (cream disc, outline) with an icon inside
   function medal(x, y, r, inner, k = 1, o = {}) {
+    if (STYLE_V2) return V2.medal(x, y, r, inner, k, o);
     if (k <= 0) return '';
     return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(k))})"><circle r="${r}" fill="${o.bg || '#fff7e2'}" stroke="${OUT}" stroke-width="5"/>${o.ring ? `<circle r="${r - 7}" fill="none" stroke="${o.ring}" stroke-width="3"/>` : ''}${inner}</g>`;
   }
   // a little musical note
-  const note = (x, y, s = 1, rot = 0, col = '#6b3f12') => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(rot)}) scale(${f2(s)})"><ellipse cx="0" cy="0" rx="13" ry="9.5" transform="rotate(-20)" fill="${col}"/><path d="M11 -3 V-44 Q24 -38 27 -24" stroke="${col}" stroke-width="5" fill="none"/></g>`;
+  const note = (x, y, s = 1, rot = 0, col = '#6b3f12') => STYLE_V2 ? V2.note(x, y, s, rot, col) : `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(rot)}) scale(${f2(s)})"><ellipse cx="0" cy="0" rx="13" ry="9.5" transform="rotate(-20)" fill="${col}"/><path d="M11 -3 V-44 Q24 -38 27 -24" stroke="${col}" stroke-width="5" fill="none"/></g>`;
   // a soft thought bubble with an icon; tail puffs run down toward (tx,ty) (local to the bubble centre)
   function thought(x, y, r, inner, k, tx = -.8, ty = 1.4) {
+    if (STYLE_V2) return V2.thought(x, y, r, inner, k, tx, ty);
     if (k <= 0) return '';
     const p = popScale(k);
     let cl = ''; for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; cl += `<circle cx="${f1(Math.cos(a) * r * .72)}" cy="${f1(Math.sin(a) * r * .62)}" r="${f1(r * (.42 + (i % 2) * .08))}"/>`; }
@@ -53,15 +57,124 @@
   }
   // a pill caption on a cream backing (text fitted to its box)
   function pill(x, y, text, size, o = {}) {
+    if (STYLE_V2) return V2.pill(x, y, text, size, o);
     const fam = o.font || 'Fraunces', wt = o.weight || 900;
     const sz = o.max ? fitSize(text, o.max, size, fam, wt) : size;
     const w = textW(text, sz, fam, wt) + (o.pad || 60), h = sz * 1.5;
     return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(o.rot || 0)}) scale(${f2(o.k === undefined ? 1 : popScale(o.k))})"><rect x="${f1(-w / 2)}" y="${f1(-h / 2)}" width="${f1(w)}" height="${f1(h)}" rx="${f1(h / 2)}" fill="${o.bg || '#fbf1d6'}" stroke="${OUT}" stroke-width="5"${o.shadow === false ? '' : ' filter="url(#fShadow)"'}/>${txt(0, sz * .34, text, { size: sz, font: fam, weight: wt, fill: o.fill || '#6b3f12', stroke: false })}</g>`;
   }
 
+  // ───────── style 2 ("folk-modern", the default): the same helpers drawn as flat colour planes with no outlines,
+  // planar shading lit from the upper left, the STYLE palette, cream paper faces in teal frames, flat offset shadows.
+  // V2 exists only when STYLE_V2 (STYLE and GEO are read nowhere else), so style 1 draws exactly as before.
+  const V2 = STYLE_V2 ? (() => {
+    const PAL = STYLE.PAL, dk = STYLE.dk, lit = STYLE.lit, mix = STYLE.mix, lune = STYLE.lune, split = GEO.split;
+    const SH = '#3a2117', BROWN = '#5a3420', DEEP = PAL.barkDk;          // flat shadow ink; deep-brown lettering
+    const TXT = { '#6b3f12': BROWN, '#5a3415': BROWN, '#a8452e': PAL.vermDk };
+    const rr = (x, y, w, h, r) => { r = Math.max(0, Math.min(r, w / 2, h / 2)); return `M${f1(x + r)} ${f1(y)}H${f1(x + w - r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x + w)} ${f1(y + r)}V${f1(y + h - r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x + w - r)} ${f1(y + h)}H${f1(x + r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x)} ${f1(y + h - r)}V${f1(y + r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x + r)} ${f1(y)}Z`; };
+    const fl = (d, c, ex = '') => `<path d="${d}" fill="${c}"${ex ? ' ' + ex : ''}/>`;
+    const circ = (cx, cy, r, c, ex = '') => `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="${c}"${ex ? ' ' + ex : ''}/>`;
+    const ring = (cx, cy, r) => `M${f1(cx - r)} ${f1(cy)}a${f1(r)} ${f1(r)} 0 1 0 ${f1(2 * r)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-2 * r)} 0`;
+    // the pebble: a cool stone grey (it reads as stone on the warm wood), lit face upper left, shade face lower right
+    const PEB = 'M-41 7 C-45 -17 -15 -31 12 -28 C41 -25 49 0 35 16 C19 31 -33 33 -41 7Z', STONE = mix(PAL.greyL, PAL.mistDk, .3);
+    function pebble(x, y, s = 1, o = {}) {
+      let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(o.rot || 0)}) scale(${f2(s)})">`;
+      if (o.shadow !== false) g += `<ellipse cx="4" cy="27" rx="38" ry="6" fill="${SH}" opacity=".16"/>`;
+      g += fl(PEB, STONE) + split(PEB, 'M-60 12C-22 28 22 14 44 -34H70V50H-60Z', dk(STONE, .2)) + split(PEB, 'M-60 -50H36C4 -28 -26 -18 -60 2Z', lit(STONE, .26));
+      g += `<path d="M-24 -15q14 -9 30 -5" stroke="${PAL.milk}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>` + circ(17, -17, 2.8, PAL.milk, 'opacity=".8"');
+      const sp = dk(STONE, .32);
+      g += circ(-24, 10, 1.8, sp) + circ(26, 6, 1.5, sp) + circ(-6, 18, 1.4, sp) + circ(6, -6, 1.2, sp, 'opacity=".6"');
+      const k = o.smile || 0;
+      g += `<path d="M-12 4 Q2 ${f1(10 + k * 7)} 16 3" stroke="${PAL.inkSoft}" stroke-width="${f1(2.2 + k * 1.6)}" stroke-linecap="round" fill="none" opacity="${f2(.16 + k * .8)}"/>`;
+      if (k > .02) g += circ(-7, -6, 2 + k * 1.4, PAL.ink, `opacity="${f2(k)}"`) + circ(11, -7, 2 + k * 1.4, PAL.ink, `opacity="${f2(k)}"`);
+      return g + `</g>`;
+    }
+    function cross(x, y, r, k) {
+      if (k <= 0) return '';
+      const a = clamp(k * 2), b = clamp(k * 2 - 1), st = `stroke="${PAL.vermDk}" stroke-width="${f1(r * .26)}" stroke-linecap="round" fill="none"`;
+      return `<path d="M${f1(x - r)} ${f1(y - r)} L${f1(x - r + 2 * r * a)} ${f1(y - r + 2 * r * a)}" ${st}/>` + (b > 0 ? `<path d="M${f1(x + r)} ${f1(y - r)} L${f1(x + r - 2 * r * b)} ${f1(y - r + 2 * r * b)}" ${st}/>` : '');
+    }
+    // a printed seal: flat shadow, teal ring (shade on the lower right), cream face, a ring of ochre seed dots
+    function medal(x, y, r, inner, k = 1, o = {}) {
+      if (k <= 0) return '';
+      const face = o.bg ? mix(o.bg, PAL.milk, .3) : PAL.milk, T = Math.max(5, r * .085), n = Math.round(r * .36);
+      let g = `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(k))})">` + circ(6, 8, r, SH, 'opacity=".2"');
+      g += circ(0, 0, r, PAL.tealDk) + lune(0, 0, r, r, 315, 135, dk(PAL.tealDk, .22)) + circ(0, 0, r - T, face) + lune(0, 0, r - T, r - T, 330, 150, dk(face, .05));
+      for (let i = 0; i < n; i++) { const a = i / n * 6.283; g += circ(Math.cos(a) * (r - T - 6.5), Math.sin(a) * (r - T - 6.5), Math.max(1.6, r * .028), PAL.ochre); }
+      return g + inner + `</g>`;
+    }
+    // a musical note: plum or ochre, with a small lit spot on the head
+    const NOTE = { '#6b3f12': PAL.plum, '#c9961e': PAL.ochreDk };
+    const note = (x, y, s = 1, rot = 0, col = '#6b3f12') => { const c = NOTE[col] || col; return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(rot)}) scale(${f2(s)})"><ellipse cx="0" cy="0" rx="13" ry="9.5" transform="rotate(-20)" fill="${c}"/><ellipse cx="-4" cy="-2.5" rx="4.6" ry="2.6" transform="rotate(-20)" fill="${lit(c, .32)}"/><path d="M11 -3 V-44 Q24 -38 27 -24" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"/></g>`; };
+    // a cream cloud: flat shadow, a paper shade band under the scallops, two tail puffs
+    function thought(x, y, r, inner, k, tx = -.8, ty = 1.4) {
+      if (k <= 0) return '';
+      let d = '';
+      for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; d += ring(Math.cos(a) * r * .72, Math.sin(a) * r * .62, r * (.42 + (i % 2) * .08)); }
+      d += `M${f1(-r * .8)} 0a${f1(r * .8)} ${f1(r * .66)} 0 1 0 ${f1(r * 1.6)} 0a${f1(r * .8)} ${f1(r * .66)} 0 1 0 ${f1(-r * 1.6)} 0`;
+      const P = [[tx * r * .95, ty * r * .8, r * .14], [tx * r * 1.25, ty * r * 1.12, r * .085]];
+      let s = `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(popScale(k))})">`;
+      s += `<g transform="translate(8 10)" fill="${SH}" opacity=".18"><path d="${d}"/>${P.map(([px, py, pr]) => `<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(pr)}"/>`).join('')}</g>`;
+      P.forEach(([px, py, pr]) => { s += circ(px, py, pr, PAL.milk) + lune(px, py, pr, pr, 330, 150, PAL.paper2); });
+      s += fl(d, PAL.milk) + split(d, `M${f1(-2 * r)} ${f1(r * .42)}H${f1(2 * r)}V${f1(2 * r)}H${f1(-2 * r)}Z`, PAL.paper2);
+      return s + inner + `</g>`;
+    }
+    // a printed paper pill: flat shadow, teal frame band (darker along the bottom: a bevel), cream face, ochre rule
+    function pill(x, y, text, size, o = {}) {
+      const fam = o.font || 'Fraunces', wt = o.weight || 900;
+      const sz = o.max ? fitSize(text, o.max, size, fam, wt) : size;
+      const w = textW(text, sz, fam, wt, 0, o.italic) + (o.pad || 60), h = sz * 1.5, r = h / 2, T = Math.max(4.5, Math.min(8, h * .085)), F = o.frame || PAL.tealDk;
+      let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(o.rot || 0)}) scale(${f2(o.k === undefined ? 1 : popScale(o.k))})">`;
+      if (o.shadow !== false) g += fl(rr(-w / 2 + 6, -h / 2 + 8, w, h, r), SH, 'opacity=".22"');
+      g += fl(rr(-w / 2, -h / 2, w, h, r), dk(F, .24)) + fl(rr(-w / 2, -h / 2, w, h - T * .9, r), F) + fl(rr(-w / 2 + r * .5, -h / 2, w - r, 2.5, 1), lit(F, .2));
+      g += fl(rr(-w / 2 + T, -h / 2 + T, w - 2 * T, h - 2 * T, r - T), o.face || PAL.milk) + `<path d="${rr(-w / 2 + T - 1, -h / 2 + T - 1, w - 2 * T + 2, h - 2 * T + 2, r - T + 1)}" fill="none" stroke="${PAL.ochre}" stroke-width="2.4"/>`;
+      return g + txt(0, sz * .34, text, { size: sz, font: fam, weight: wt, fill: TXT[o.fill || '#6b3f12'] || o.fill, stroke: false, italic: o.italic }) + `</g>`;
+    }
+    // a heart: coral, the right half a shade plane, a lit spot upper left
+    const HEART = 'M0 22 C-34 -2 -30 -30 -12 -30 C-4 -30 0 -24 0 -18 C0 -24 4 -30 12 -30 C30 -30 34 -2 0 22Z';
+    const heart = () => `<path d="M3 26 C-31 2 -27 -26 -9 -26 C-1 -26 3 -20 3 -14 C3 -20 7 -26 15 -26 C33 -26 37 2 3 26Z" fill="${SH}" opacity=".16"/>` + fl(HEART, PAL.coral) + split(HEART, 'M0 -40H40V30H0Z', PAL.coralDk) + `<ellipse cx="-15" cy="-18" rx="6" ry="4" transform="rotate(-30 -15 -18)" fill="${PAL.coralLit}"/>`;
+    // a sweat drop: pale teal with a shade half and a lit fleck
+    const DROP = 'M0 -12 C6 -4 8 2 0 8 C-8 2 -6 -4 0 -12Z';
+    const drop = () => fl(DROP, PAL.tealLit) + split(DROP, 'M0 -14H10V10H0Z', PAL.teal) + circ(-2.6, 0, 1.8, PAL.milk, 'opacity=".9"');
+    // lettering printed without an outline: a darker offset print underneath, then the colour
+    const print = (x, y, s, o, under = DEEP, off = (o.size || 48) * .05) => txt(x + off, y + off * 1.3, s, Object.assign({}, o, { fill: under, stroke: false })) + txt(x, y, s, Object.assign({}, o, { stroke: false }));
+    // the want-chain bar: the cream card with the teal key frame (the FX card language), at any width
+    const bar = (x, y, w, h, op) => FX.parch(x + w / 2, y + h / 2, w, h, '', 1, { _raw: true, op });
+    // the corner wall clock: a wooden rim with planar shading, a cream face, ink hands, an ochre pin
+    function clock(mA, hA) {
+      let s = circ(6, 8, 74, SH, 'opacity=".22"') + circ(0, 0, 74, PAL.wood) + lune(0, 0, 74, 74, 315, 135, PAL.woodDk) + lune(0, 0, 70, 70, 165, 275, PAL.woodLit);
+      s += circ(0, 0, 60, PAL.milk) + lune(0, 0, 60, 60, 330, 150, PAL.paper) + `<circle r="60.5" fill="none" stroke="${PAL.ochre}" stroke-width="2.4"/>`;
+      for (let i = 0; i < 12; i++) s += `<path transform="rotate(${i * 30})" d="M0 -52 V${i % 3 ? -46 : -40}" stroke="${PAL.inkSoft}" stroke-width="${i % 3 ? 3 : 5}" stroke-linecap="round"/>`;
+      s += `<path transform="rotate(${f2(hA)})" d="M0 6 V-30" stroke="${PAL.ink}" stroke-width="8" stroke-linecap="round"/><path transform="rotate(${f2(mA)})" d="M0 8 V-46" stroke="${PAL.ink}" stroke-width="5" stroke-linecap="round"/>`;
+      return s + circ(0, 0, 7, PAL.ochre) + lune(0, 0, 7, 7, 315, 135, PAL.ochreDk);
+    }
+    // the sing-along line: milk lettering on a deep-brown band with an inset ochre rule
+    function lyric(x, y, l, size) {
+      const w = textW(l, size, 'Nunito', 900) + 72, h = size * 1.42, y0 = y - size * .34 - h / 2;
+      return fl(rr(x - w / 2, y0, w, h, h / 2), DEEP, 'opacity=".84"') + `<path d="${rr(x - w / 2 + 6, y0 + 6, w - 12, h - 12, h / 2 - 6)}" fill="none" stroke="${PAL.ochre}" stroke-width="2" opacity=".75"/>` + txt(x, y, l, { size, font: 'Nunito', weight: 900, fill: PAL.milk, stroke: false });
+    }
+    // a title letter in folk wood type: a honey face (upper two thirds lit), weighted with a same-colour edge (not an
+    // outline), on a short deep-brown extrusion to the lower right; an oak sprig on top
+    function letter(ch, sz) {
+      const id = uid('bTL'), T = (dx, dy, c) => txt(dx, dy, ch, { size: sz, fill: c, stroke: c, sw: sz * .05, shadow: false });
+      let s = T(sz * .045, sz * .06, DEEP) + T(sz * .03, sz * .04, DEEP) + T(sz * .015, sz * .02, DEEP) + T(0, 0, PAL.honey);
+      s += `<clipPath id="${id}"><rect x="${-sz}" y="${-sz * 1.2}" width="${2 * sz}" height="${f1(sz * .95)}"/></clipPath><g clip-path="url(#${id})">${T(0, 0, PAL.honeyLit)}</g>`;
+      return s + GEO.leaf(-15, -153, .5, -40, PAL.sage) + GEO.leaf(9, -152, .46, 45, PAL.moss);
+    }
+    // the floor boards (plate): wood planks with darker seams, a skirting board with a lit top edge
+    function floor(x0, y0, w, y1) {
+      let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${y1 - y0}" fill="${PAL.wood}"/>`;
+      for (let i = 0; i < 5; i++) { const y = y0 + 34 + i * (58 + i * 16); s += `<rect x="${x0}" y="${y}" width="${w}" height="5" fill="${dk(PAL.wood, .2)}"/><rect x="${x0}" y="${y + 5}" width="${w}" height="3" fill="${lit(PAL.wood, .12)}"/>`; }
+      s += `<rect x="${x0}" y="${y0 - 24}" width="${w}" height="24" fill="${PAL.woodDk}"/><rect x="${x0}" y="${y0 - 24}" width="${w}" height="5" fill="${PAL.woodLit}"/>`;
+      return STYLE.paint(s, 'paint');
+    }
+    return { PAL, BROWN, pebble, cross, medal, note, thought, pill, heart, drop, print, bar, clock, lyric, letter, floor };
+  })() : null;
+
   // ───────── the shop floor (Episode 1 never showed it; Grandpa needs somewhere to stand). Flat planes only: the door
   // itself is the engine's exterior set (SETS.ep2 'steps'), so no scenery is hand-drawn here.
   definePlate('b_floor', { x: -400, y: FLOOR - 30, w: 2800, h: 1430 - FLOOR }, () => {
+    if (STYLE_V2) return V2.floor(-400, FLOOR, 2800, 1400);
     let s = `<rect x="-400" y="${FLOOR}" width="2800" height="${1400 - FLOOR}" fill="#b98352"/>`;
     for (let i = 0; i < 5; i++) s += `<rect x="-400" y="${FLOOR + 34 + i * (58 + i * 16)}" width="2800" height="5" fill="#a5703f"/>`;
     s += `<rect x="-400" y="${FLOOR - 24}" width="2800" height="24" fill="#a8743f"/><rect x="-400" y="${FLOOR - 24}" width="2800" height="5" fill="#c4915a"/>`;
@@ -156,7 +269,7 @@
     const c = camKF(t, [[S('c00'), [1060, 560, 1.0]], [En('c00'), [1000, 590, 1.12]]], Ease.sine);
     let s = coldOpen(t, c);
     const nm = pin(t, S('c00') + .2, En('c00') - .1);
-    if (nm > 0) s += `<g opacity="${f2(nm)}"><rect x="200" y="56" width="700" height="88" rx="44" fill="#2a1a10" opacity=".6"/>${txt(550, 114, 'The next morning...', { size: 46, font: 'IM Fell English', weight: 400, fill: '#fff7e6', stroke: false, italic: true })}</g>`;
+    if (nm > 0) s += STYLE_V2 ? `<g opacity="${f2(nm)}">${V2.pill(550, 100, 'The next morning...', 46, { font: 'IM Fell English', weight: 400, italic: true, pad: 90 })}</g>` : `<g opacity="${f2(nm)}"><rect x="200" y="56" width="700" height="88" rx="44" fill="#2a1a10" opacity=".6"/>${txt(550, 114, 'The next morning...', { size: 46, font: 'IM Fell English', weight: 400, fill: '#fff7e6', stroke: false, italic: true })}</g>`;
     return s;
   });
   // c01: straight to camera, pebble held high; "...for THIS?" it comes right up to the lens
@@ -169,7 +282,7 @@
       const lift = 1, [hx, hy] = scr(c, CO.pip + 80, CT - 58 - lift * 34);
       const x = lerp(hx, 1180, thr), y = lerp(hy, 790, thr), k = lerp(.62 * c[2], 4.2, thr);
       s += pebble(x, y, k, { rot: -8 * thr, shadow: false });
-      s += `<rect width="1920" height="1080" fill="url(#gVig)" opacity="${f2(.5 * thr)}"/>`;
+      s += STYLE_V2 ? FX.vignette(f2(.5 * thr)) : `<rect width="1920" height="1080" fill="url(#gVig)" opacity="${f2(.5 * thr)}"/>`;
     }
     return s;
   });
@@ -180,7 +293,8 @@
     const fr = clamp((t - S('c02')) / (En('c02') - S('c02')));
     s += FX.think(560, 300, B('c02').prompt, prog(t, S('c02') - .1, S('c02') + .3, Ease.lin), fr);
     const k = pop(t, S('c02') + .15, .45);
-    if (k > 0) s += `<g transform="translate(560 940) scale(.9) scale(${f2(popScale(k))})"><rect x="-300" y="-110" width="600" height="220" rx="30" fill="#fbf1d6" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/><g transform="translate(-170 4)">${ICON.seedcake(1.9)}</g>${txt(0, 26, '⇄', { size: 90, font: 'Nunito', fill: '#b8863a', stroke: false })}<g transform="translate(170 0)">${pebble(0, 0, 1.45, { shadow: false })}</g></g>`;
+    if (k > 0 && STYLE_V2) s += `<g transform="translate(560 940) scale(.9)">${FX.parch(0, 0, 600, 220, `<g transform="translate(-170 4)">${ICON.seedcake(1.9)}</g>${txt(0, 26, '⇄', { size: 90, font: 'Nunito', fill: V2.PAL.ochreDk, stroke: false })}<g transform="translate(170 0)">${pebble(0, 0, 1.45, { shadow: false })}</g>`, k, { _raw: true })}</g>`;
+    else if (k > 0) s += `<g transform="translate(560 940) scale(.9) scale(${f2(popScale(k))})"><rect x="-300" y="-110" width="600" height="220" rx="30" fill="#fbf1d6" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/><g transform="translate(-170 4)">${ICON.seedcake(1.9)}</g>${txt(0, 26, '⇄', { size: 90, font: 'Nunito', fill: '#b8863a', stroke: false })}<g transform="translate(170 0)">${pebble(0, 0, 1.45, { shadow: false })}</g></g>`;
     return s;
   });
   // c03: smooth... round-ish... squint... it's smiling (a slow push to the pebble)
@@ -209,7 +323,7 @@
     const c = camKF(t, [[S('c05'), [930, 610, 1.85]], [W('c05', 'song') - .2, [925, 600, 1.95]], [S('c07'), [915, 595, 2.05]]], Ease.sine);
     let s = coldOpen(t, c);
     const sg = pop(t, W('c05', 'song') - .1, .4) * (1 - prog(t, En('c05') + .1, En('c05') + .4));
-    if (sg > 0) s += FX.sparkles(t, 900, 330, 150, 8, 23) + `<g transform="translate(1210 300) rotate(-6) scale(${f2(popScale(sg))})">${txt(0, 0, 'a SONG!', { size: 96, fill: '#ffe08a', sw: 14 })}</g>`;
+    if (sg > 0) s += FX.sparkles(t, 900, 330, 150, 8, 23) + (STYLE_V2 ? FX.headline(1210, 300, ['a SONG!'], sg, { size: 96, rot: -6, fills: ['#ffd84a'] }) : `<g transform="translate(1210 300) rotate(-6) scale(${f2(popScale(sg))})">${txt(0, 0, 'a SONG!', { size: 96, fill: '#ffe08a', sw: 14 })}</g>`);
     return s;
   });
   // c07: four lovely notes. Close, then a slow pull back: the whole shop has frozen
@@ -271,8 +385,10 @@
     const r1 = pop(t, W('c13', 'rocks') - .1), x1 = prog(t, W('c13', 'money') - .05, W('c13', 'money') + .35, Ease.lin);
     const r2 = pop(t, W('c13', 'songs') - .1), x2 = prog(t, W('c13', 'money', 1) - .05, W('c13', 'money', 1) + .35, Ease.lin);
     const out = 1 - prog(t, En('c13') - .1, En('c13') + .3);
-    if (r1 > 0) s += `<g opacity="${f2(out)}">${medal(330, 250, 96, pebble(0, 4, 1.4, { shadow: false }) + cross(0, 0, 62, x1), r1)}${r1 >= 1 ? txt(330, 400, 'rocks', { size: 44, font: 'Nunito', fill: '#fff7e6', sw: 8 }) : ''}</g>`;
-    if (r2 > 0) s += `<g opacity="${f2(out)}">${medal(1590, 250, 96, note(-18, 26, 1.6, 0) + note(24, 12, 1.2, 8) + cross(0, 0, 62, x2), r2)}${r2 >= 1 ? txt(1590, 400, 'songs', { size: 44, font: 'Nunito', fill: '#fff7e6', sw: 8 }) : ''}</g>`;
+    // (style 2 sets the two medallions in closer, either side of the "?", so their labels clear the ladybug's hat and Mrs. Turnip's eyes)
+    const [m1, m2, my] = STYLE_V2 ? [670, 1250, 215] : [330, 1590, 250];
+    if (r1 > 0) s += `<g opacity="${f2(out)}">${medal(m1, my, 96, pebble(0, 4, 1.4, { shadow: false }) + cross(0, 0, 62, x1), r1)}${r1 >= 1 ? (STYLE_V2 ? V2.pill(m1, my + 132, 'rocks', 44, { font: 'Nunito' }) : txt(330, 400, 'rocks', { size: 44, font: 'Nunito', fill: '#fff7e6', sw: 8 })) : ''}</g>`;
+    if (r2 > 0) s += `<g opacity="${f2(out)}">${medal(m2, my, 96, note(-18, 26, 1.6, 0) + note(24, 12, 1.2, 8) + cross(0, 0, 62, x2), r2)}${r2 >= 1 ? (STYLE_V2 ? V2.pill(m2, my + 132, 'songs', 44, { font: 'Nunito' }) : txt(1590, 400, 'songs', { size: 44, font: 'Nunito', fill: '#fff7e6', sw: 8 })) : ''}</g>`;
     const q = pop(t, W('c13', 'what') - .1, .5);
     if (q > 0) s += `<g opacity="${f2(out)}">${PROP.questionMark(960, 200 - up * 20, .8 * popScale(q), { t, spin: Math.sin(t * 1.5) * .4 })}</g>`;
     return s;
@@ -286,7 +402,7 @@
     const p = prog(t, S('c14') + .05, S('c14') + .6, Ease.lin);
     // three candidates: a pebble (no), a song (no), a coin (?)
     const ic = [[620, pebble(0, 0, 1.3, { shadow: false }), 0], [960, note(-16, 24, 1.5, 0) + note(22, 10, 1.15, 8), .12], [1300, coin(0, 0, 44, { glow: .8, spin: t * 1.4 }), .24]];
-    ic.forEach(([x, inn, d], i) => { const k = prog(t, S('c14') + .25 + d, S('c14') + .7 + d, Ease.lin); if (k > 0) s += medal(x, 250, 82, inn + (i < 2 ? cross(0, 0, 52, clamp((k - .4) * 2)) : txt(54, -40, '?', { size: 80, fill: '#ffe08a', sw: 10 })), k); });
+    ic.forEach(([x, inn, d], i) => { const k = prog(t, S('c14') + .25 + d, S('c14') + .7 + d, Ease.lin); if (k > 0) s += medal(x, 250, 82, inn + (i < 2 ? cross(0, 0, 52, clamp((k - .4) * 2)) : (STYLE_V2 ? V2.print(54, -40, '?', { size: 80, fill: V2.PAL.honeyLit }) : txt(54, -40, '?', { size: 80, fill: '#ffe08a', sw: 10 }))), k); });
     s += FX.headline(960, 590, ['What makes money...', 'MONEY?'], p, { size: 104, fills: ['#fff7e6', '#ffd84a'] });
     return s;
   });
@@ -313,14 +429,14 @@
     const un = x => (x - (4700 - W0 / 2)) / W0;
     const arcY = x => -600 - Math.sin(Math.PI * clamp(un(x))) * 70, arcR = x => -Math.cos(Math.PI * clamp(un(x))) * 12;
     const gl = prog(lt, tl0 - .2, tl0 + 1, Ease.sine);
-    if (gl > 0) title += `<ellipse cx="4700" cy="-680" rx="900" ry="300" fill="url(#gHalo)" opacity="${f2(gl * .8)}"/>`;
+    if (gl > 0) title += `<ellipse cx="4700" cy="-680" rx="900" ry="300" fill="url(#${STYLE_V2 ? 'stGlow' : 'gHalo'})" opacity="${f2(gl * (STYLE_V2 ? .45 : .8))}"/>`;
     let k = 0;
     letters.forEach((ch, i) => {
       if (ch === ' ') return;
       const p = prog(lt, tl0 + k * .09, tl0 + k * .09 + .45, Ease.back); k++;
       if (p <= 0) return;
       const x = xs[i], y = arcY(x);
-      title += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(arcR(x) + (1 - p) * -30)}) scale(${f2(p)})">${txt(0, 0, ch, { size: SZ, fill: '#ffe28a', sw: 24 })}<path d="M-34 -140 q16 -30 40 -18 q-12 26 -40 18z M10 -144 q24 -18 40 0 q-22 16 -40 0z" fill="#7ab85a" stroke="${OUT}" stroke-width="3.5"/></g>`;
+      title += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(arcR(x) + (1 - p) * -30)}) scale(${f2(p)})">` + (STYLE_V2 ? V2.letter(ch, SZ) : `${txt(0, 0, ch, { size: SZ, fill: '#ffe28a', sw: 24 })}<path d="M-34 -140 q16 -30 40 -18 q-12 26 -40 18z M10 -144 q24 -18 40 0 q-22 16 -40 0z" fill="#7ab85a" stroke="${OUT}" stroke-width="3.5"/>`) + `</g>`;
     });
     const ac = prog(lt, tl0 + 1.1, tl0 + 1.6, Ease.back);
     if (ac > 0) { const ax = xs[9] + 92, ay = arcY(xs[9]) - 8; title += `<g transform="translate(${f1(ax)} ${f1(ay)}) rotate(14) scale(${f2(ac * .62)})">${acorn(0, 0, 1)}</g>`; }
@@ -340,7 +456,7 @@
       inner += pebble(px, py, PEB * 1.1, { rot: (px - oX) * .9, shadow: false });
     }
     let ui = '';
-    LYR.forEach(([a, l], i) => { const b = i < 3 ? LYR[i + 1][0] : 10.4; const p = env(lt, a, b, .2, .2); if (p > 0) ui += `<g opacity="${f2(p)}">${txt(960, 1000, l, { size: 52, font: 'Nunito', fill: '#fff7e6', sw: 9 })}</g>`; });
+    LYR.forEach(([a, l], i) => { const b = i < 3 ? LYR[i + 1][0] : 10.4; const p = env(lt, a, b, .2, .2); if (p > 0) ui += `<g opacity="${f2(p)}">${STYLE_V2 ? V2.lyric(960, 1000, l, 52) : txt(960, 1000, l, { size: 52, font: 'Nunito', fill: '#fff7e6', sw: 9 })}</g>`; });
     return { svg: world(c, [[1, P('pano') + inner]]) + ui };
   });
   trans(S('t00'), 'dip', .5, { col: '#fff4d6' });
@@ -357,7 +473,7 @@
     let inner = txt(0, -62, 'EPISODE 2', { size: 40, font: 'Nunito', fill: '#2a86b8', stroke: false, ls: 6 });
     inner += `<g transform="rotate(${f2(wob)} ${f1(x0 + wW / 2)} ${BASE})">${txt(x0 + wW / 2, BASE, 'W', { size: SZ, fill: '#6b3f12', stroke: false })}</g>`;
     inner += txt(x0 + wW, BASE, T.slice(1), { size: SZ, fill: '#6b3f12', stroke: false, anchor: 'start' });
-    inner += `<g transform="translate(0 100)">${[-1, 1].map(k => `<path transform="translate(${k * 330} 0) scale(${k} 1)" d="M0 0 C18 -18 44 -18 60 0 C44 16 18 16 0 0Z" fill="#7ab85a" stroke="${OUT}" stroke-width="3"/>`).join('')}</g>`;
+    inner += `<g transform="translate(0 100)">${[-1, 1].map(k => STYLE_V2 ? GEO.leaf(k * 362, 0, .5, k * 90, k > 0 ? V2.PAL.sage : V2.PAL.moss) : `<path transform="translate(${k * 330} 0) scale(${k} 1)" d="M0 0 C18 -18 44 -18 60 0 C44 16 18 16 0 0Z" fill="#7ab85a" stroke="${OUT}" stroke-width="3"/>`).join('')}</g>`;
     s += FX.parch(960, CY, 1240, 320, inner, p);
     // Benny peeks up from the bottom of the frame, just in time
     const BX = 300, rise = prog(lt, clk + .25, clk + .6, Ease.back), BY = lerp(1560, 1185, rise), BSc = 1.25;
@@ -570,18 +686,20 @@
     const sc = prog(t, ns[0].at - .1, ns[0].at + .4, Ease.io);
     const X = CH_X.map((x, i) => i === 1 ? lerp(CH_X[0], CH_X[1], sc) : x);
     let R = X[1] + 112; ns.forEach((n, i) => { if (i > 1) R = Math.max(R, lerp(X[i - 1] + 112, X[i] + 112, prog(t, n.at - .1, n.at + .3, Ease.io))); });
-    if (bo > 0) s += `<rect x="40" y="18" width="${f1(R - 40)}" height="184" rx="34" fill="#fbf1d6" stroke="${OUT}" stroke-width="5" filter="url(#fShadow)" opacity="${f2(bo * .96)}"/>`;
+    // (style 2: the card grows link by link, instead of opening at its full width before BROOM, NAILS and STRING exist)
+    const RV = STYLE_V2 ? ns.reduce((r, n, i) => i > 1 && t > n.at - .1 ? Math.max(r, lerp(X[i - 1] + 112, X[i] + 112, prog(t, n.at - .1, n.at + .3, Ease.io))) : r, X[1] + 112) : R;
+    if (bo > 0) s += STYLE_V2 ? V2.bar(28, 12, RV - 28, 200, f2(bo)) : `<rect x="40" y="18" width="${f1(R - 40)}" height="184" rx="34" fill="#fbf1d6" stroke="${OUT}" stroke-width="5" filter="url(#fShadow)" opacity="${f2(bo * .96)}"/>`;
     ns.forEach((n, i) => {
       const p = i === 0 ? pop(t, n.at + .15, .45) : pop(t, n.at, .5); if (p <= 0) return;
       const gy = fall > 0 ? Math.pow(Math.max(0, fall - i * .07), 2) * 900 : 0, gr = fall > 0 ? (i % 2 ? 1 : -1) * Math.max(0, fall - i * .07) * 160 : 0;
       const x = X[i], y = CH_Y + gy;
       // arrow from the previous node (scratcher → honey is drawn once the scratcher is offered)
-      if (i > 0 && fall <= 0) { const a = i === 1 ? pop(t, ns[0].at + .45, .4) : pop(t, n.at + .05, .5); if (a > 0) s += arrow(X[i - 1] + 66, CH_Y, X[i - 1] + 66 + (x - X[i - 1] - 132) * a, CH_Y, '#a0703c', 7, 1); }
+      if (i > 0 && fall <= 0) { const a = i === 1 ? pop(t, ns[0].at + .45, .4) : pop(t, n.at + .05, .5); if (a > 0) s += arrow(X[i - 1] + 66, CH_Y, X[i - 1] + 66 + (x - X[i - 1] - 132) * a, CH_Y, STYLE_V2 ? V2.PAL.woodDk : '#a0703c', 7, 1); }
       const glow = o.hl === i ? env(t, o.hlAt - .1, o.hlAt + .9, .1, .4) : 0;
       let g = '';
-      if (glow > 0) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(74 + glow * 10)}" fill="url(#gGlow)" opacity="${f2(glow)}"/>`;
+      if (glow > 0) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(74 + glow * 10)}" fill="url(#${STYLE_V2 ? 'stGlow' : 'gGlow'})" opacity="${f2(glow)}"/>`;
       g += `<g transform="rotate(${f2(gr)} ${f1(x)} ${f1(y)})">` + medal(x, y, 58, `<g transform="scale(1.08)">${n.icon()}</g>`, p, { bg: n.bg }) + (i === 0 && o.x ? cross(x, y, 42, o.x) : '') + `</g>`;
-      g += txt(x, y + 90, n.lab, { size: 30, font: 'Nunito', weight: 900, fill: '#5a3415', stroke: false });
+      g += txt(x, y + 90, n.lab, { size: 30, font: 'Nunito', weight: 900, fill: STYLE_V2 ? V2.BROWN : '#5a3415', stroke: false });
       s += `<g opacity="${f2(fall > 0 ? 1 - clamp((fall - .5) / 1.2) : 1)}" transform="translate(${f1(x)} ${f1(y)}) scale(${f2(1 + glow * .12)}) translate(${f1(-x)} ${f1(-y)})">${g}</g>`;
     });
     return s + `</g></g>`;
@@ -592,6 +710,7 @@
     if (k <= 0) return '';
     const u = clamp((t - S('a08') - .3) / (S('a18') - S('a08') - .3)), mins = u * 134;
     const mA = mins * 6, hA = 270 + mins * .5, x = 1790, y = 118;
+    if (STYLE_V2) return `<g transform="translate(${x} ${y}) scale(${f2(popScale(k))})">${V2.clock(mA, hA)}</g>`;
     let s = `<g transform="translate(${x} ${y}) scale(${f2(popScale(k))})"><circle r="74" fill="#b07a45" stroke="${OUT}" stroke-width="5" filter="url(#fShadow)"/><circle r="60" fill="#fff7e2"/>`;
     for (let i = 0; i < 12; i++) s += `<path transform="rotate(${i * 30})" d="M0 -52 V${i % 3 ? -46 : -40}" stroke="#5a3415" stroke-width="${i % 3 ? 3 : 5}"/>`;
     s += `<path transform="rotate(${f2(hA)})" d="M0 6 V-30" stroke="#3b2719" stroke-width="8"/><path transform="rotate(${f2(mA)})" d="M0 8 V-46" stroke="#3b2719" stroke-width="5"/><circle r="7" fill="#c9961e" stroke="${OUT}" stroke-width="2.5"/>`;
@@ -801,7 +920,7 @@
     const c = camKF(t, [[S('a18'), [1040, 580, 1.3]], [S('a19'), [1000, 585, 1.28]], [W('a19', 'nobody'), [960, 585, 1.3]]]);
     let s = shopA(t, c);
     // sweat drops
-    if (t < W('a19', 'nobody')) { const [hx, hy] = scr(c, bennyX(t), CT - 250 * BS); for (let i = 0; i < 2; i++) { const u = ((t * .9 + i * .5) % 1); s += `<path transform="translate(${f1(hx - 34 + i * 70)} ${f1(hy - 10 + u * 50)}) scale(${f2(c[2] * .8)})" d="M0 -12 C6 -4 8 2 0 8 C-8 2 -6 -4 0 -12Z" fill="#cfe8f2" stroke="${OUT}" stroke-width="2.5" opacity="${f2(Math.sin(u * Math.PI))}"/>`; } }
+    if (t < W('a19', 'nobody')) { const [hx, hy] = scr(c, bennyX(t), CT - 250 * BS); for (let i = 0; i < 2; i++) { const u = ((t * .9 + i * .5) % 1); s += STYLE_V2 ? `<g transform="translate(${f1(hx - 34 + i * 70)} ${f1(hy - 10 + u * 50)}) scale(${f2(c[2] * .8)})" opacity="${f2(Math.sin(u * Math.PI))}">${V2.drop()}</g>` : `<path transform="translate(${f1(hx - 34 + i * 70)} ${f1(hy - 10 + u * 50)}) scale(${f2(c[2] * .8)})" d="M0 -12 C6 -4 8 2 0 8 C-8 2 -6 -4 0 -12Z" fill="#cfe8f2" stroke="${OUT}" stroke-width="2.5" opacity="${f2(Math.sin(u * Math.PI))}"/>`; } }
     return s + hud(t, recap(t));
   });
   const bennyX = (t) => { const st = sfxAt('stagger', S('a18'), S('a18') + .5); return lerp(90, AO.ben, prog(t, S('a18') - .1, st + 1.3, Ease.out)); };
@@ -833,7 +952,7 @@
     const o = { x: 1, fall: t > flopAt() - .1 ? t - (flopAt() - .1) : -1, op: prog(t, S('a22') - .3, S('a22') + .3, Ease.lin) };
     s += hud(t, o);
     // a soft golden pulse along the whole chain on "supply chain"
-    if (ch > 0) s += `<rect x="40" y="18" width="${CH_X[4] + 112 - 40}" height="184" rx="34" fill="none" stroke="#e0b44a" stroke-width="${f1(6 + ch * 4)}" opacity="${f2(ch * .8)}"/>`;
+    if (ch > 0) s += STYLE_V2 ? `<rect x="28" y="12" width="${CH_X[4] + 112 - 28}" height="200" rx="14" fill="none" stroke="${V2.PAL.honeyLit}" stroke-width="${f1(6 + ch * 4)}" opacity="${f2(ch * .85)}"/>` : `<rect x="40" y="18" width="${CH_X[4] + 112 - 40}" height="184" rx="34" fill="none" stroke="#e0b44a" stroke-width="${f1(6 + ch * 4)}" opacity="${f2(ch * .8)}"/>`;
     return s;
   });
 
@@ -871,7 +990,8 @@
     const c = camKF(t, [[S('a27') - .2, [430, 760, 1.4]], [W('a27', 'tilly'), [470, 740, 1.38]], [S('a28'), [480, 735, 1.36]]]);
     let s = shopA(t, c);
     const k = pop(t, W('a27', 'coin') - .1, .45);
-    if (k > 0) s += `<g transform="translate(1340 300) scale(${f2(popScale(k))})"><rect x="-230" y="-96" width="460" height="192" rx="30" fill="#fbf1d6" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/>${coin(-120, 0, 46, { glow: .6, spin: t * 1.2 })}${txt(0, 26, '⇄', { size: 84, font: 'Nunito', fill: '#b8863a', stroke: false })}<g transform="translate(120 0)">${ICON.seedcake(1.6)}</g></g>`;
+    if (k > 0 && STYLE_V2) s += FX.parch(1060, 240, 460, 192, `${coin(-120, 0, 46, { glow: .6, spin: t * 1.2 })}${txt(0, 26, '⇄', { size: 84, font: 'Nunito', fill: V2.PAL.ochreDk, stroke: false })}<g transform="translate(120 0)">${ICON.seedcake(1.6)}</g>`, k, { _raw: true });
+    else if (k > 0) s += `<g transform="translate(1340 300) scale(${f2(popScale(k))})"><rect x="-230" y="-96" width="460" height="192" rx="30" fill="#fbf1d6" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/>${coin(-120, 0, 46, { glow: .6, spin: t * 1.2 })}${txt(0, 26, '⇄', { size: 84, font: 'Nunito', fill: '#b8863a', stroke: false })}<g transform="translate(120 0)">${ICON.seedcake(1.6)}</g></g>`;
     return s;
   });
   // a28: "In a heartbeat."
@@ -879,7 +999,7 @@
     const c = camKF(t, [[S('a28') - .15, [1170, 560, 1.7]], [S('a29') - .2, [1175, 556, 1.74]]]);
     let s = shopA(t, c);
     const h = pop(t, W('a28', 'heartbeat') - .1, .4);
-    if (h > 0) { const [hx, hy] = scr(c, TUR.x + 150, CT - 250); const b = 1 + Math.max(0, Math.sin((t - W('a28', 'heartbeat')) * 9)) * .1; s += `<g transform="translate(${f1(hx)} ${f1(hy)}) scale(${f2(popScale(h) * b * 1.5)})"><path d="M0 22 C-34 -2 -30 -30 -12 -30 C-4 -30 0 -24 0 -18 C0 -24 4 -30 12 -30 C30 -30 34 -2 0 22Z" fill="#d9675a" stroke="${OUT}" stroke-width="4"/></g>`; }
+    if (h > 0) { const [hx, hy] = scr(c, TUR.x + 150, CT - 250); const b = 1 + Math.max(0, Math.sin((t - W('a28', 'heartbeat')) * 9)) * .1; s += `<g transform="translate(${f1(hx)} ${f1(hy)}) scale(${f2(popScale(h) * b * 1.5)})">` + (STYLE_V2 ? V2.heart() : `<path d="M0 22 C-34 -2 -30 -30 -12 -30 C-4 -30 0 -24 0 -18 C0 -24 4 -30 12 -30 C30 -30 34 -2 0 22Z" fill="#d9675a" stroke="${OUT}" stroke-width="4"/>`) + `</g>`; }
     return s;
   });
   // a29: "But that's not FAIR! My coin is teeny. My pebble is way bigger. And my song was way prettier!"
@@ -888,7 +1008,9 @@
     let s = shopA(t, c);
     // three medallions: the coin is the smallest, the pebble the biggest, the song the prettiest... and yet
     const M = [[W('a29', 'teeny') - .1, 520, 54, coin(0, 0, 22, { glow: .5, spin: t }), 'teeny'], [W('a29', 'bigger') - .1, 960, 86, pebble(0, 4, 1.25, { shadow: false }), 'bigger'], [W('a29', 'prettier') - .1, 1400, 86, note(-16, 26, 1.5, 0, '#c9961e') + note(24, 12, 1.15, 8, '#c9961e'), 'prettier']];
-    M.forEach(([a, x, r, inn, lab]) => { const k = pop(t, a, .45); if (k <= 0) return; s += medal(x, 220, r, inn, k) + (k >= 1 ? tag(x, 220 + r + 44, lab, 1, { size: 34 }) : ''); });
+    // (style 2 moves the row left, over the empty wall, so "prettier" no longer half-covers the SOLD OUT sign)
+    const MX = STYLE_V2 ? [300, 640, 980] : [520, 960, 1400];
+    M.forEach(([a, x0, r, inn, lab], i) => { const x = MX[i], k = pop(t, a, .45); if (k <= 0) return; s += medal(x, 220, r, inn, k) + (k >= 1 ? tag(x, 220 + r + 44, lab, 1, { size: 34 }) : ''); });
     return s;
   });
   // a30–a31: "And Benny's Back Scratchers actually DO something!" ...(muffled) "Thank you, Hazel."
@@ -905,8 +1027,9 @@
     const c = camKF(t, [[S('a32') - .2, [905, 615, 1.6]], [S('a33'), [915, 610, 1.66]]]);
     let s = shopA(t, c);
     const k1 = pop(t, W('a32', 'coin') - .1, .45), k2 = pop(t, W('a32', 'stuff') - .1, .45);
-    if (k1 > 0) { s += medal(560, 230, 84, coin(0, 0, 40, { glow: .8, spin: t * 1.3 }), k1); for (let i = 0; i < 3; i++) { const hk = pop(t, W('a32', 'everybody') + i * .15, .35); if (hk > 0 && k1 >= 1) s += `<g transform="translate(${560 + (i - 1) * 74} ${130 - (i % 2) * 18}) scale(${f2(popScale(hk) * .8)})"><path d="M0 22 C-34 -2 -30 -30 -12 -30 C-4 -30 0 -24 0 -18 C0 -24 4 -30 12 -30 C30 -30 34 -2 0 22Z" fill="#d9675a" stroke="${OUT}" stroke-width="4"/></g>`; } }
-    if (k2 > 0) [[1240, pebble(0, 4, .9, { shadow: false })], [1400, note(-12, 22, 1.2, 0, '#c9961e') + note(18, 10, .9, 8, '#c9961e')], [1560, backScratcher(-14, 44, .5, 24)]].forEach(([x, inn], i) => { const k = pop(t, W('a32', 'stuff') - .1 + i * .12, .4); if (k > 0) s += `<g opacity=".88">${medal(x, 240, 64, inn, k, { bg: '#efe6d2' })}</g>`; });
+    // (style 2 sets "our stuff" just right of the coin, on the open wall, rather than over the SOLD OUT sign)
+    if (k1 > 0) { s += medal(560, 230, 84, coin(0, 0, 40, { glow: .8, spin: t * 1.3 }), k1); for (let i = 0; i < 3; i++) { const hk = pop(t, W('a32', 'everybody') + i * .15, .35); if (hk > 0 && k1 >= 1) s += `<g transform="translate(${560 + (i - 1) * 74} ${130 - (i % 2) * 18}) scale(${f2(popScale(hk) * .8)})">` + (STYLE_V2 ? V2.heart() : `<path d="M0 22 C-34 -2 -30 -30 -12 -30 C-4 -30 0 -24 0 -18 C0 -24 4 -30 12 -30 C30 -30 34 -2 0 22Z" fill="#d9675a" stroke="${OUT}" stroke-width="4"/>`) + `</g>`; } }
+    if (k2 > 0) [[1240, pebble(0, 4, .9, { shadow: false })], [1400, note(-12, 22, 1.2, 0, '#c9961e') + note(18, 10, .9, 8, '#c9961e')], [1560, backScratcher(-14, 44, .5, 24)]].forEach(([x0, inn], i) => { const x = STYLE_V2 ? 820 + i * 150 : x0, k = pop(t, W('a32', 'stuff') - .1 + i * .12, .4); if (k > 0) s += `<g opacity=".88">${medal(x, 240, 64, inn, k, { bg: '#efe6d2' })}</g>`; });
     return s;
   });
   // a33: "One of the oldest questions in the world. Benny... you're hosting the Seed Lab today."
