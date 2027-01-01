@@ -8,7 +8,7 @@ All files are in `/home/user/planets/virtue-valley/`:
 
 | What | File |
 |---|---|
-| Episode 1 video (18:03, 1080p, subtitles burned in) | `output/season1/Virtue_Valley_S1E01_The_Cracked_Honey_Pot.mp4` |
+| Episode 1 video (18:01, 1080p, subtitles burned in) | `output/season1/Virtue_Valley_S1E01_The_Cracked_Honey_Pot.mp4` |
 | Episode 1 subtitles | `output/season1/Virtue_Valley_S1E01_The_Cracked_Honey_Pot.en.srt` |
 | Episode 1 thumbnail (main) | `output/season1/Virtue_Valley_S1E01_thumbnail.jpg` |
 | Episode 1 thumbnail options | `output/season1/thumbnail_options/e01/` (A as written, B golden hour, C close-up) |

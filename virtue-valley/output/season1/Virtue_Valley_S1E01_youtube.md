@@ -23,20 +23,20 @@ CHAPTERS
 1:50 Chapter 1: Big Enough
 3:04 Chapter 2: The Crack in the Pot
 4:07 What Would You Do?
-4:32 Chapter 3: Who Cracked the Pot?
-5:39 Chapter 4: Shake Out the Wiggles
-6:20 Chapter 5: Two Truths and a Tumble
-8:08 Think About It!
-8:32 Chapter 6: Grandpa Bo's Story Stone
-11:41 Chapter 7: The Bravest Words
-13:32 Say It Together
-13:51 Picture It: Miss Olive's Chalkboard
-14:25 The Virtue Fruit
-15:09 Quiz Time!
-16:32 Your Mission
-16:47 Grown-Ups' Corner
-17:14 Next Time
-17:50 Goodbye!
+4:31 Chapter 3: Who Cracked the Pot?
+5:36 Chapter 4: Shake Out the Wiggles
+6:17 Chapter 5: Two Truths and a Tumble
+8:06 Think About It!
+8:30 Chapter 6: Grandpa Bo's Story Stone
+11:39 Chapter 7: The Bravest Words
+13:31 Say It Together
+13:50 Picture It: Miss Olive's Chalkboard
+14:24 The Virtue Fruit
+15:07 Quiz Time!
+16:30 Your Mission
+16:44 Grown-Ups' Corner
+17:12 Next Time
+17:47 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Children tell the truth more when the adult's first response is calm. Breathe first, then listen.
