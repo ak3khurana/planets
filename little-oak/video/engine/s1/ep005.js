@@ -87,7 +87,7 @@
                     Act Two ranking 1 SEEDS, 2 GIFT (solved), 3 COSTUME (cross strikes it)
    PROP.titleClip({x,y,s,p,wFall})   the title crammed onto a clipboard; the W falls off
    PROP.thoughtBubble({x,y,s,icon,p,tail}) icons coin|weevil|magpie|hole|frost|calendar|pouch|question
-   PROP.coinPouch({x,y,s,col,coins}), PROP.paperBag({x,y,s,rot,k}), PROP.flowerpot({x,y,s,soil,acorn:'in',sprig})
+   PROP.coinPouch5({x,y,s,col,coins}), PROP.paperBag({x,y,s,rot,k}), PROP.flowerpot({x,y,s,soil,acorn:'in',sprig})
    PROP.wantCard({x,y,s,rot,kind,acorn,dim}) 15 kinds (E5.WANTS); PROP.shopShelf({x,y,s,honey,flour,pat,t})
    PROP.chalkPie({x,y,s,p,hl,labels}) MONEY / TIME / STUFF / ENERGY in chalk
    PROP.fortBox({x,y,s,rot,open,sparkle,tag,t}) Felix's Fort-in-a-Box
@@ -828,11 +828,13 @@ if (STYLE_V2) (function () {
     const hy = -160 + (o.headDy || 0);
     // arms: the recurring rig's default arms are the last thing inside the breathing group; replace them for the new poses
     const armAt = s.indexOf('fill="' + HZ.arm + '"'), a0 = armAt > 0 ? s.lastIndexOf('<', armAt) : -1;
-    const face = hzFace(o, M, hy, t);
-    if (a0 > 0 && s.slice(a0 - 4, a0) === '</g>') {
-      const arms = P5 ? hzArms(o.pose, o, t) : s.slice(a0, s.length - 4);
-      s = s.slice(0, a0 - 4) + face + '</g>' + arms + '</g>';
-    } else s += face;
+    if (P5 && a0 > 0 && s.slice(a0 - 4, a0) === '</g>') s = s.slice(0, a0) + hzArms(o.pose, o, t) + '</g>';
+    // the face overlays go at the end of the head's own group (it tilts with the head), so they sit on her eyes and
+    // mouth whatever the pose draws before the arms (the clipboard group used to swallow them, 80 px too high)
+    const face = hzFace(o, M, hy, t), hg = s.indexOf('<g transform="rotate(');
+    let he = -1;
+    if (hg >= 0) { const re = /<g[\s>]|<\/g>/g; re.lastIndex = hg; let d = 0, m; while ((m = re.exec(s))) { if (m[0] === '</g>') { if (--d === 0) { he = m.index; break; } } else d++; } }
+    s = he > 0 ? s.slice(0, he) + face + s.slice(he) : s + face;
     // bristling fur behind the head and body
     const br = o.bristle ?? M.bristle ?? (o.pose === 'startle' ? 1 : 0);
     if (br) {
@@ -850,6 +852,7 @@ if (STYLE_V2) (function () {
     }
     return place(o, s);
   };
+  Object.keys(baseHazel).forEach(k => { if (!(k in CH.hazel)) CH.hazel[k] = baseHazel[k]; });
   // her long golden-hour shadow (the gag on the walk home): Hazel in any pose, flattened to one warm dark plane and
   // laid along the ground. o: as CH.hazel, plus len (skew, default 2.2: the shadow reaches right), flat (default .34),
   // col, op (default .34). Origin: her feet, as CH.hazel.
@@ -970,6 +973,7 @@ if (STYLE_V2) (function () {
     const fr = `<g transform="translate(${f1((o.x || 0) + sh)} ${f1(o.y || 0)}) scale(${f2(f * s)} ${f2(s)})">${fill(d, PAL.pipDk)}</g>`;
     return fr + baseSammy({ ...o, x: (o.x || 0) + sh });
   };
+  Object.keys(baseSammy).forEach(k => { if (!(k in CH.sammy)) CH.sammy[k] = baseSammy[k]; });   // keep helpers earlier kits hang on the rig (CH.sammy.e4Neck)
 
   /* ═════════════════════════════ PROPS ═════════════════════════════ */
   // the pinecone (recurring: Ep5's marker on the buried coins, Ep7's tumbles out of Grandpa's satchel). Origin: the
@@ -1074,7 +1078,8 @@ if (STYLE_V2) (function () {
     return g;
   };
   // the coin pouch, standalone. Origin: its centre; ~50 x 60 at s 1. o: x, y, s, col, coins (peeking out: 0..2)
-  PROP.coinPouch = (o = {}) => Gt(o.x || 0, o.y || 0, (o.s || 1) * 1.6, o.rot || 0, (o.coins ? coinV(-4, -14, 6) + (o.coins > 1 ? coinV(5, -16, 6) : '') : '') + pouchV(1, o.col));
+  PROP.coinPouch5 = (o = {}) =>   // (Episode 3 owns PROP.coinPouch(x, y, s, o))
+    Gt(o.x || 0, o.y || 0, (o.s || 1) * 1.6, o.rot || 0, (o.coins ? coinV(-4, -14, 6) + (o.coins > 1 ? coinV(5, -16, 6) : '') : '') + pouchV(1, o.col));
   // the paper bag (standalone; origin its open mouth). o: x, y, s, rot, k 0..1 inflation
   PROP.paperBag = (o = {}) => Gt(o.x || 0, o.y || 0, (o.s || 1) * 2, o.rot || 0, paperBagV(o.k ?? .5));
 

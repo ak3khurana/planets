@@ -673,7 +673,7 @@
     s += A('benny', t, { x: bx, y: SQ.y - bob, s: .95, sy, rot, pose: bp, mood: bm, look: bl });
     // his coin pouch at the hip (under the idle paw); it jiggles and clinks when he squeezes it
     const jig = hop(t, tClink - .06, .3, 1);
-    s += PROP.coinPouch({ x: bx + 58 * .95, y: SQ.y - 70 * .95 - bob - jig * 6, s: .7, rot: Math.sin(t * 30) * 8 * jig, coins: 2 });
+    s += PROP.coinPouch5({ x: bx + 58 * .95, y: SQ.y - 70 * .95 - bob - jig * 6, s: .7, rot: Math.sin(t * 30) * 8 * jig, coins: 2 });
     if (t > tClink && t < tClink + .9) s += FX.sparkles(t, bx + 58, SQ.y - 92, 34, 3, 37, '#fff3c4');
     return s;
   }
@@ -727,7 +727,7 @@
     const shake = between(t, W('n02', 'spent') - .1, tMoth + .2) ? Math.sin(t * 28) * 12 : 0;
     const hx = bx + 70 * k, hy = by - 120 * k;
     let inner = A('benny', t, { x: bx, y: by, s: k, pose: 'hold', mood: t > tMoth - .15 ? 'surprised' : 'worried', look: t > tMoth ? [.6, -.6] : [.4, -.5], sy: 1 + .05 * hop(t, tMoth - .1, .4, 1) });
-    inner += PROP.coinPouch({ x: hx + 4, y: hy + 26 + Math.abs(shake) * .4, s: .9, rot: 180 + shake });
+    inner += PROP.coinPouch5({ x: hx + 4, y: hy + 26 + Math.abs(shake) * .4, s: .9, rot: 180 + shake });
     const mu = clamp((t - tMoth) / 1.2);
     if (mu > 0) inner += PROP.moth({ x: hx + 4 + mu * 160 + Math.sin(mu * 9) * 18, y: hy + 52 - mu * 260, s: 1.3, t });
     return oakDay(t, c, inner) + filmFrame() + ribbon(t);
