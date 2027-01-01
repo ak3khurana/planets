@@ -798,6 +798,8 @@ class ShortMaker:
                 continue
             if name == "slide" and any(n2 in fxlib.ONO and n2 != name and 0 < t2 - ts < 0.9 for t2, n2 in sfx_sorted):
                 continue
+            if name == "snore":
+                continue      # the sleeper is usually off the tall frame, so "Zzz..." would land on whoever is awake
             if name in fxlib.ONO and 0 <= t - ts < 1.25 and ts < plan.end - 1.2:
                 word, col = fxlib.ONO[name]
                 hx = (hash((round(ts, 2), name)) % 1000) / 1000.0

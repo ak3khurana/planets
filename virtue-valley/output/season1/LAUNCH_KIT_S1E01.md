@@ -192,7 +192,7 @@ Meet Gracie, Pip, Grandpa Barnaby, Mama Maple and all their friends in the very 
 #VirtueValley #KidsCartoon #Honesty
 ```
 
-### S3: A Squirrel with Buffalo Teeth?! (0:36)
+### S3: A Squirrel with Buffalo Teeth?! (0:35)
 File: `Virtue_Valley_S1E01_Short_S3_squirrel_with_buffalo_teeth.mp4`. Grandpa Barnaby confesses his childhood honey-cake fib: "A squirrel with buffalo teeth!" Pip: "Squirrels don't have buffalo teeth!" Then "the squirrel was me."
 
 Cover: **A "BUFFALO TEETH?!"**. Alternatives: B "A SQUIRREL DID IT?!", D "SILLY GRANDPA!".
