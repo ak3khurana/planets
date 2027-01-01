@@ -1,0 +1,100 @@
+{
+ "SAMMY": {
+  "ref": "SAMMY.wav",
+  "text": "Hi! I'm Sammy. I found a shiny coin this morning, and guess what? It's mine! Well... maybe. Grandpa says we should think about that.",
+  "design": "A cheerful young boy, about ten years old, with a bright, clear, warm voice and a General American accent. Curious and full of wonder, lively and expressive, like the lead character voice in an animated family film."
+ },
+ "BENNY": {
+  "ref": "BENNY.wav",
+  "text": "Whoa, whoa, whoa! Did somebody say snacks? I'm Benny, the bean with the plan! And my plans are almost never a disaster. Almost.",
+  "design": "A confident, playful boy around twelve with a deeper kid voice and a relaxed American accent. Jokey and bold, a lovable show-off with a laugh in his voice."
+ },
+ "HAZEL": {
+  "ref": "HAZEL.wav",
+  "text": "Okay, let me check my numbers. Five coins, plus two coins, plus one coin... that's eight! I counted twice. Well, three times. I like counting.",
+  "design": "A bright, confident girl of about eleven with a warm mid-range American voice. Articulate and cheerful, a little bossy in a friendly way, very expressive."
+ },
+ "GRANDPA": {
+  "ref": "GRANDPA.wav",
+  "text": "Well now, good morning, my little sprouts. Come sit by me. Everything we have is a gift from God, and He trusts us to take good care of it.",
+  "design": "A warm, gentle elderly American man around seventy-five with a deep, slightly gravelly voice. Slow, calm and kind, smiling as he speaks, like a loving grandfather telling a bedtime story."
+ },
+ "FELIX": {
+  "ref": "FELIX.wav",
+  "text": "Well, well, well! Step right up, my friend! Today only, this beautiful, sparkling treasure can be yours for one tiny coin! What a deal!",
+  "design": "A smooth, fast-talking salesman in his thirties with a bright, charming American voice. Sly, playful and theatrical like a carnival showman, confident and persuasive but never scary."
+ },
+ "OWL": {
+  "ref": "OWL.wav",
+  "text": "Whooo's ready to learn something wonderful? Our word economy comes from an old Greek word that means managing a household. Fascinating, isn't it?",
+  "design": "A warm, intelligent British woman in her fifties with clear received pronunciation. A kind, enthusiastic professor who loves sharing fascinating facts, gentle and articulate."
+ },
+ "TURNIP": {
+  "ref": "TURNIP.wav",
+  "text": "Oh, hello there, dearie! Welcome to my little trading post. The honey's fresh, the bread is warm, and the prices are honest. What can I get you?",
+  "design": "A kind middle-aged American woman with a soft, rounded voice, gentle and caring, a little sing-song, with comforting warmth."
+ },
+ "ADA": {
+  "ref": "ADA.wav",
+  "text": "Alright, team, listen up! Crumbs go to the left, seeds go to the right, and nobody takes more than they need. Let's move, move, move!",
+  "design": "A brisk, bright American woman in her thirties, organized and upbeat, a cheerful forewoman giving quick, clear instructions."
+ },
+ "BARNABY": {
+  "ref": "BARNABY.wav",
+  "text": "Measure twice, cut once! That's what my father taught me. Now hand me that hammer, friend, and let's build something that lasts.",
+  "design": "A big-hearted American builder in his forties with a deep, easygoing voice and a chuckle in it, practical and dependable."
+ },
+ "BEA": {
+  "ref": "BEA.wav",
+  "text": "Every drop counts! Welcome to the Honeycomb Bank. I'm Bea, the head teller, and I love sorting coins. Give first, save next, spend wisely!",
+  "design": "A warm, energetic American woman in her twenties with a quick, smiling voice, precise and upbeat like a favorite teacher."
+ },
+ "CAKE": {
+  "ref": "CAKE.wav",
+  "text": "Psst. Over here. Eat meeee. Just one little nibble. Nobody will ever know. I'm so sweet, and soft, and delicious.",
+  "design": "A cute, breathy, mischievous voice, soft and slow, a gentle temptress whispering sweetly, American accent."
+ },
+ "CROW2": {
+  "ref": "CROW2.wav",
+  "text": "Ahem. You missed a spot. And another one. Honestly, must I do everything myself? Sloppy, sloppy, sloppy.",
+  "design": "A prim, whiny American man with a reedy tenor voice, impatient and picky, clipped and exasperated."
+ },
+ "CROW3": {
+  "ref": "CROW3.wav",
+  "text": "Duh, yeah. Shiny. I like shiny. Can I hold one? Just one? Pleeease? Ohh, it's so pretty.",
+  "design": "A big, slow, dim-witted American man with a very deep, rumbly voice, good-natured and dopey."
+ },
+ "GLAM": {
+  "ref": "GLAM.wav",
+  "text": "Like it! Want it! Got it! Okay, wait, wait. Do I look fabulous? Because the light right here is, like, amazing.",
+  "design": "A stylish young woman with a soft, airy, valley-girl American voice, dreamy and distracted, playful and charming."
+ },
+ "GOOSE": {
+  "ref": "GOOSE.wav",
+  "text": "Honk. Now listen here, folks. If it smells like a scam, it is a scam. And nobody pulls a fast one in my town. Not on my watch.",
+  "design": "A booming, deadpan American lawman with a deep, resonant voice, slow and serious like an old Western sheriff, gruff but fair."
+ },
+ "HERON": {
+  "ref": "HERON.wav",
+  "text": "Grace and peace, little ones. The chapel is filling its winter basket, with scarves and blankets for families who need them. God loves a cheerful giver.",
+  "design": "A gentle, warm American pastor in his sixties with a calm, resonant baritone, kind and reassuring, speaking slowly with quiet joy."
+ },
+ "MAYOR": {
+  "ref": "MAYOR.wav",
+  "text": "Citizens of Virtue Valley! I have an announcement! A most important, most official announcement! The accounts, at the Old Oak, at sunset!",
+  "design": "A jovial, blustery small-town American mayor in his fifties, hearty and a bit pompous, with a round, booming voice."
+ },
+ "PASTOR": {
+  "same_as": "HERON"
+ },
+ "CROW": {
+  "ref": "CROW.wav",
+  "text": "Silence! Behold the Coin Crows, the shiniest birds in all the valley! Polish the edges! Coins have edges, you know!",
+  "design": "A pompous, self-important middle-aged American man with a very deep, low, booming bass voice, slow and grand like a circus ringmaster, a comic villain."
+ },
+ "GLITZ": {
+  "ref": "GLITZ.wav",
+  "text": "Hey, MagPics fam! Oh my gosh, you guys, look at this! It's brand new, it's sparkly, and it's totally, totally perfect. Like and subscribe!",
+  "design": "A cheerful teenage girl vlogger with a smooth, lively mid-range American voice, quick and expressive, friendly and a little dramatic, never shrill."
+ }
+}

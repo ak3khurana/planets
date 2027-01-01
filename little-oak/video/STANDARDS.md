@@ -44,18 +44,27 @@ The characters are only animals, birds, fruits and vegetables, as in Episode 1, 
 - Words appear in sync with the voice that names them (Mayer's signalling and temporal-contiguity principles).
 
 ## 5. Voices
-- **Smooth before clever (January 2027, after the owner heard robotic moments).** Every line is synthesized as ONE
-  utterance so the sentence keeps its natural melody; `{beat:0.4}` pauses are cut in at word boundaries. Pace a
-  line with punctuation (commas, ellipses, question and exclamation marks) and `{beat}`. Per-line `r`/`p` are
-  clamped to ±10 % / ±4 Hz; small in-line `{r:.. p:..}` changes are ignored. Only a put-on voice (more than ±8 % or
-  ±6 Hz) or a level change `{v:..}` still splits a line, so keep those for deliberate character moments. Give a guest a
-  voice near its natural pitch (base within about ±8 Hz); big pitch shifts are what sound synthetic.
-- Series voices live in `lib/tts.py` `SERIES_CAST` and apply to every episode, speech and songs alike: Sammy
-  en-CA-ClaraNeural (+4 %, +16 Hz), Benny en-US-GuyNeural (−4 %, +12 Hz), Owl en-US-AvaMultilingualNeural; Hazel
-  (Emma), Grandpa (Oliver, en-GB), Felix (Roger), Turnip (Emily, en-IE) stay in each episode's `CAST`.
-- *Check:* `python3 tools/voicemos.py epNNN` (UTMOS naturalness): every speaker's mean ≥ 4.0 and no line of 0.8 s or
-  more below 3.3. Fix a low line by rewording or re-punctuating it (clipped one-word sentences and stuttered
-  repeats score low), never by pushing its rate or pitch. Scripture is read a touch slower and lower.
+- **Human, not synthetic (January 2027, the owner: "robotic voice don't engage anybody").** Every character speaks
+  through a local Qwen3-TTS voice-cloning engine from ONE designed reference take (`voices/<WHO>.wav`, described in
+  `voices/cast.json`), so each voice is the same person in every episode while every line gets its own natural,
+  acted reading. The old neural edge voices are only a fallback (`LO_TTS=edge`), never for a series character.
+- **Accents:** everyone speaks General American, matching each other. The one exception is Professor Hoot, a British
+  professor. Grandpa Moss is a warm, slow, deep-voiced American grandfather (no British accent).
+- **Cast (reference voices, designed from text descriptions):** Sammy, a bright ten-year-old boy (the lead; about
+  280 Hz); Benny, a deeper, jokey twelve-year-old (about 230 Hz); Hazel, a quick, crisp eleven-year-old girl (about
+  400 Hz); Grandpa Moss, about 100 Hz and the slowest speaker; Felix, a fast, smooth showman; Professor Hoot (she), a
+  warm British professor; Mrs. Turnip, a gentle, sing-song American shopkeeper. Guests get their own designed takes.
+  The three kids must stay clearly apart in pitch and manner.
+- **Writing for the voices:** one utterance per stretch of speech; a `{beat}` of 0.3 s or more is a real pause (the line
+  splits there); shorter beats and `{r}`/`{p}` tweaks are ignored, because the voice phrases from punctuation far more
+  naturally than a cut-in silence. Pace with commas, ellipses, question and exclamation marks. `{v:..}` still sets a
+  piece's level.
+- **Takes:** each utterance gets up to three takes; Whisper must hear the script (word match ≥ .85) or the best of the
+  three is kept and listed as "check" in the tts output. Fix a listed line by rewording it, not by forcing it.
+- **New character:** design candidates with the VoiceDesign model (see `tools/setup_voices.sh`), score them
+  (Whisper match, UTMOS, pitch apart from the rest of the cast), add the chosen take to `voices/`.
+- *Check:* `python3 tools/voicemos.py epNNN` (UTMOS) for outliers. UTMOS under-scores children's and very lively
+  voices, so compare within a speaker, not against the adults.
 - Leave room to think: viewer-response pauses (`P(...)`, 2 s) after direct questions, Blue's Clues style
   (Anderson et al., 2000, *Media Psychology* 2(2)).
 - *Check:* `python3 lib/asr_check.py epNNN` (mean similarity ≥ .90; every line under .85 is listened to and either

@@ -323,9 +323,209 @@ def envelope(x, fps=24):
     return [round(float(a), 3) for a in v]
 
 
+# ───────────── the series voice engine: Qwen3-TTS voice cloning, run locally ─────────────
+# Every character speaks from one designed reference take (voices/<WHO>.wav + voices/cast.json), so a voice stays the
+# same person in every episode while each line gets its own natural reading. The neural edge voices above remain as a
+# fallback (LO_TTS=edge) and for any character without a designed voice yet.
+ENGINE = os.environ.get("LO_TTS", "qwen")
+QWEN_PY = os.environ.get("LO_QWEN_PY", "/home/user/venv-qwen/bin/python")
+QWEN_MODEL = os.environ.get("LO_QWEN_MODEL", "/home/user/tts-models/Qwen3-TTS-12Hz-1.7B-Base")
+VOICE_DIR = os.path.join(ROOT, "voices")
+QSR = 24000
+SPLIT_BEAT = 0.3        # a {beat} this long or longer is a real pause (separate utterances); shorter ones are left to
+                        # the voice, which phrases from punctuation far more naturally than a cut-in silence
+TAKES = 3               # takes per utterance at most; the first that Whisper hears as the script is kept
+GOOD = 0.85             # word-match ratio that passes at once
+
+
+def voice_cast():
+    with open(os.path.join(VOICE_DIR, "cast.json")) as f:
+        return json.load(f)
+
+
+def voice_of(who, cast):
+    v = cast.get(who)
+    while v and "same_as" in v:
+        v = cast.get(v["same_as"])
+    return v
+
+
+# words the cloned voices say better respelled (whole words, case-sensitive); captions keep the script's spelling
+PRON = {"Bea": "Bee", "Bea's": "Bee's"}
+
+
+def qplan(say):
+    """A line's markup -> [('utt', text, gain_db) | ('sil', s)]: one utterance per stretch between real pauses."""
+    out, buf, gain = [], [], 0.0
+    for w, r in PRON.items():
+        say = re.sub(r"\b%s\b" % re.escape(w), r, say)
+
+    def flush():
+        if buf:
+            t = re.sub(r"\s+([,.!?;:])", r"\1", re.sub(r"\s+", " ", " ".join(buf))).strip()
+            if re.search(r"[A-Za-z0-9]", t):
+                out.append(("utt", t, gain))
+            buf.clear()
+
+    for seg in segments(say):
+        if seg[0] == "sil":
+            if seg[1] >= SPLIT_BEAT:
+                flush()
+                out.append(("sil", seg[1]))
+            continue
+        _, txt, _r, _p, v = seg
+        if v != gain and buf:
+            flush()
+        gain = v
+        buf.append(txt)
+    flush()
+    return out
+
+
+_norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")).split()
+
+
+def qkey(v, text):
+    with open(os.path.join(VOICE_DIR, v["ref"]), "rb") as f:
+        h = hashlib.sha1(f.read()).hexdigest()[:10]
+    return hashlib.sha1(f"{os.path.basename(QWEN_MODEL)}|{h}|{v['text']}|{text}".encode()).hexdigest()[:16]
+
+
+def run_worker(items, cache_dir):
+    if not items:
+        return
+    job = os.path.join(cache_dir, f"job_{os.getpid()}.json")
+    with open(job, "w") as f:
+        json.dump(dict(model=QWEN_MODEL, batch=int(os.environ.get("QTTS_BATCH", "16")), items=items), f)
+    subprocess.run([QWEN_PY, os.path.join(HERE, "qtts_worker.py"), job], check=True)
+    os.remove(job)
+
+
+def qc_take(asr, path, text):
+    """Whisper's word match for a raw take, and where its speech starts and ends (s)."""
+    import difflib
+    from scipy.signal import resample_poly
+    x, sr = sf.read(path, dtype="float32")
+    segs, _ = asr.transcribe(resample_poly(x, 2, 3).astype(np.float32), beam_size=3, language="en", word_timestamps=True)
+    words = [w for sg in segs for w in (sg.words or [])]
+    heard = " ".join(w.word.strip() for w in words)
+    sim = difflib.SequenceMatcher(None, _norm(text), _norm(heard)).ratio()
+    a, b = (max(0.0, words[0].start - .15), words[-1].end + .35) if words else (0.0, len(x) / sr)
+    return dict(sim=round(sim, 3), a=round(a, 3), b=round(b, 3), heard=heard, dur=round(len(x) / sr, 3))
+
+
+def take_audio(path, meta):
+    from scipy.signal import resample_poly
+    x, sr = sf.read(path, dtype="float32")
+    x = x[int(meta["a"] * sr): int(min(meta["b"], meta["dur"]) * sr)]
+    x = trim(resample_poly(x, SR // 1000, sr // 1000).astype(np.float32))
+    f = min(len(x) // 4, int(.008 * SR))
+    if f > 1:
+        x[:f] *= np.linspace(0, 1, f, dtype=np.float32)
+        x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+    return x
+
+
+def q_synthesize(utts, cache_dir):
+    """utts: {key: (who, text, voice)} -> {key: (48 kHz clip, meta)}; makes up to TAKES takes, keeps the best."""
+    from faster_whisper import WhisperModel
+    meta = {}
+    for k in utts:
+        mp = os.path.join(cache_dir, k + ".json")
+        if os.path.exists(mp):
+            with open(mp) as f:
+                meta[k] = json.load(f)
+    asr = None
+    for take in range(1, TAKES + 1):
+        todo = [k for k in utts if k not in meta or (meta[k]["sim"] < GOOD and meta[k]["takes"] < take and take <= TAKES)]
+        todo = [k for k in todo if meta.get(k, {}).get("takes", 0) == take - 1]
+        if not todo:
+            continue
+        gen = [k for k in todo if not os.path.exists(os.path.join(cache_dir, f"{k}_t{take}.wav"))]   # an interrupted run's takes are kept
+        print(f"[tts] take {take}: {len(todo)} utterances ({len(todo) - len(gen)} already made)", flush=True)
+        run_worker([dict(text=utts[k][1], ref_wav=os.path.join(VOICE_DIR, utts[k][2]["ref"]), ref_text=utts[k][2]["text"],
+                         seed=take, out=os.path.join(cache_dir, f"{k}_t{take}.wav")) for k in gen], cache_dir)
+        asr = asr or WhisperModel("base.en", device="cpu", compute_type="int8")
+        for k in todo:
+            q = qc_take(asr, os.path.join(cache_dir, f"{k}_t{take}.wav"), utts[k][1])
+            q.update(take=take)
+            best = meta.get(k)
+            if best is None or q["sim"] > best["sim"] + .02:
+                best = q
+            best["takes"] = take
+            meta[k] = best
+            with open(os.path.join(cache_dir, k + ".json"), "w") as f:
+                json.dump(best, f)
+    return {k: (take_audio(os.path.join(cache_dir, f"{k}_t{meta[k]['take']}.wav"), meta[k]), meta[k]) for k in utts}
+
+
+async def q_main(ep, m):
+    cast = voice_cast()
+    out_dir = os.path.join(ROOT, "build", ep, "vo")
+    cache_dir = os.path.join(ROOT, "build", "qtts_cache")
+    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(cache_dir, exist_ok=True)
+    plans, utts, edge_jobs = [], {}, []
+    for b in m.BEATS:
+        if b["kind"] != "line":
+            continue
+        whos = m.ALL if b["who"] == "ALL" else b["who"].split("+")
+        for who in whos:
+            v = voice_of(who, cast)
+            if v is None:
+                print(f"[tts] WARNING: no designed voice for {who}; using its edge voice {m.CAST[who][0]}", flush=True)
+                edge_jobs.append((b, who))
+                plans.append((b, who, None))
+                continue
+            pieces = []
+            for pc in qplan(b.get("say", b["text"])):
+                if pc[0] == "utt":
+                    k = qkey(v, pc[1])
+                    utts[k] = (who, pc[1], v)
+                    pieces.append(("utt", k, pc[2]))
+                else:
+                    pieces.append(pc)
+            plans.append((b, who, pieces))
+    clips = q_synthesize(utts, cache_dir)
+    edge = {}
+    if edge_jobs:
+        sem = asyncio.Semaphore(3)
+        res = await asyncio.gather(*(render_line(b, w, m.CAST, os.path.join(ROOT, "build", "tts_cache"), sem) for b, w in edge_jobs))
+        edge = {(b["id"], w): x for (b, w), x in zip(edge_jobs, res)}
+    count = {}
+    for b, who, _ in plans:
+        count[b["id"]] = count.get(b["id"], 0) + 1
+    index, low = {}, []
+    for b, who, pieces in plans:
+        if pieces is None:
+            x = edge[(b["id"], who)]
+        else:
+            parts = []
+            for pc in pieces:
+                if pc[0] == "sil":
+                    parts.append(np.zeros(int(pc[1] * SR), np.float32))
+                else:
+                    y, q = clips[pc[1]]
+                    parts.append(y * np.float32(10 ** (pc[2] / 20)) if pc[2] else y)
+                    if q["sim"] < GOOD:
+                        low.append((q["sim"], b["id"], who, utts[pc[1]][1], q["heard"]))
+            x = np.concatenate(parts) if parts else np.zeros(1, np.float32)
+        name = b["id"] if count[b["id"]] == 1 else f"{b['id']}_{who}"
+        sf.write(os.path.join(out_dir, name + ".wav"), x, SR, subtype="FLOAT")
+        index.setdefault(b["id"], []).append(dict(who=who, file=name + ".wav", dur=round(len(x) / SR, 3), env=envelope(x)))
+    with open(os.path.join(out_dir, "index.json"), "w") as f:
+        json.dump(index, f)
+    total = sum(max(v["dur"] for v in vs) for vs in index.values())
+    print(f"{sum(len(v) for v in index.values())} clips for {len(index)} lines; {total:.1f}s of speech")
+    for sim, bid, who, text, heard in sorted(low)[:20]:
+        print(f"  check {bid} {who} ({sim:.2f}): {text!r} heard {heard!r}")
+
+
 async def main(ep):
     m = load_beats(ep)
     m.CAST.update({k: v for k, v in SERIES_CAST.items() if k in m.CAST})
+    if ENGINE == "qwen":
+        return await q_main(ep, m)
     out_dir = os.path.join(ROOT, "build", ep, "vo")
     cache_dir = os.path.join(ROOT, "build", "tts_cache")
     os.makedirs(out_dir, exist_ok=True)
