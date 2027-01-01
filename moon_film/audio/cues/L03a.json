@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/planets/moon_film/audio/lines/L03a.wav",
+    "duration": 1.99
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.20, "value": "X" },
+    { "start": 0.20, "end": 0.29, "value": "F" },
+    { "start": 0.29, "end": 0.36, "value": "C" },
+    { "start": 0.36, "end": 0.84, "value": "B" },
+    { "start": 0.84, "end": 0.89, "value": "F" },
+    { "start": 0.89, "end": 1.01, "value": "C" },
+    { "start": 1.01, "end": 1.08, "value": "B" },
+    { "start": 1.08, "end": 1.99, "value": "X" }
+  ]
+}

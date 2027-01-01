@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/planets/moon_film/audio/lines/L14.wav",
+    "duration": 3.88
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.17, "value": "X" },
+    { "start": 0.17, "end": 0.30, "value": "B" },
+    { "start": 0.30, "end": 0.51, "value": "C" },
+    { "start": 0.51, "end": 0.58, "value": "B" },
+    { "start": 0.58, "end": 0.79, "value": "E" },
+    { "start": 0.79, "end": 0.86, "value": "F" },
+    { "start": 0.86, "end": 0.95, "value": "A" },
+    { "start": 0.95, "end": 1.92, "value": "X" },
+    { "start": 1.92, "end": 2.02, "value": "B" },
+    { "start": 2.02, "end": 2.16, "value": "G" },
+    { "start": 2.16, "end": 2.23, "value": "H" },
+    { "start": 2.23, "end": 2.30, "value": "C" },
+    { "start": 2.30, "end": 2.58, "value": "B" },
+    { "start": 2.58, "end": 2.65, "value": "C" },
+    { "start": 2.65, "end": 2.72, "value": "H" },
+    { "start": 2.72, "end": 2.79, "value": "C" },
+    { "start": 2.79, "end": 2.93, "value": "B" },
+    { "start": 2.93, "end": 3.88, "value": "X" }
+  ]
+}

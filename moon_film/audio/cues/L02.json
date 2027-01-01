@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "soundFile": "/home/user/planets/moon_film/audio/lines/L02.wav",
+    "duration": 5.78
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.14, "value": "X" },
+    { "start": 0.14, "end": 0.24, "value": "B" },
+    { "start": 0.24, "end": 0.31, "value": "C" },
+    { "start": 0.31, "end": 0.38, "value": "B" },
+    { "start": 0.38, "end": 0.46, "value": "A" },
+    { "start": 0.46, "end": 0.58, "value": "E" },
+    { "start": 0.58, "end": 0.86, "value": "C" },
+    { "start": 0.86, "end": 1.30, "value": "X" },
+    { "start": 1.30, "end": 1.45, "value": "B" },
+    { "start": 1.45, "end": 1.52, "value": "G" },
+    { "start": 1.52, "end": 1.80, "value": "C" },
+    { "start": 1.80, "end": 1.94, "value": "B" },
+    { "start": 1.94, "end": 2.23, "value": "X" },
+    { "start": 2.23, "end": 2.31, "value": "B" },
+    { "start": 2.31, "end": 2.40, "value": "A" },
+    { "start": 2.40, "end": 2.54, "value": "F" },
+    { "start": 2.54, "end": 2.68, "value": "C" },
+    { "start": 2.68, "end": 2.75, "value": "B" },
+    { "start": 2.75, "end": 3.03, "value": "C" },
+    { "start": 3.03, "end": 3.10, "value": "G" },
+    { "start": 3.10, "end": 3.17, "value": "E" },
+    { "start": 3.17, "end": 3.31, "value": "B" },
+    { "start": 3.31, "end": 3.45, "value": "C" },
+    { "start": 3.45, "end": 4.01, "value": "B" },
+    { "start": 4.01, "end": 4.08, "value": "C" },
+    { "start": 4.08, "end": 4.22, "value": "A" },
+    { "start": 4.22, "end": 4.71, "value": "X" },
+    { "start": 4.71, "end": 4.78, "value": "D" },
+    { "start": 4.78, "end": 4.92, "value": "B" },
+    { "start": 4.92, "end": 4.99, "value": "F" },
+    { "start": 4.99, "end": 5.20, "value": "C" },
+    { "start": 5.20, "end": 5.41, "value": "B" },
+    { "start": 5.41, "end": 5.78, "value": "X" }
+  ]
+}

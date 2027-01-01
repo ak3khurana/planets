@@ -1,0 +1,5 @@
+build/
+__pycache__/
+audio/music/*.wav
+audio/lines/*.wav
+audio/final_mix.wav
