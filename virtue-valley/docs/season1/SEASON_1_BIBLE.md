@@ -1,6 +1,6 @@
 # Virtue Valley — Season 1: *Good Roots*
 
-> "Roots first, then fruits." — Grandpa Barnaby
+> "Roots first, then fruits." — Grandpa Bo
 
 > **Content rule (from the client, binding):** Virtue Valley is a virtue and character-building cartoon with the **animal and fruit friends only**, exactly like the first ten Virtue Valley episodes. **No Bible characters, Bible stories, scripture, memory verses or prayer, and no mention of God, Jesus, the Bible, church, heaven or angels.** Those belong to separate videos. The validator rejects PARABLE, VERSE and PRAYER segments and faith words in SEASON scripts.
 
@@ -21,16 +21,16 @@
 ## 1. Premise & season loop
 
 - **The Great Virtue Tree** stands at the heart of Virtue Valley. Once it bloomed with a **Golden Blossom**; over the years the blossom faded.
-- Grandpa Barnaby keeps the tree and carries his smooth **Story Stone**. He explains:
+- Grandpa Bo keeps the tree and carries his smooth **Story Stone**. He explains:
 
-> **Barnaby:** "A tree is only as strong as its roots. Good roots grow in us — honesty, kindness, courage — when we listen, learn, and live what we learn. When twenty good roots are truly *lived* in this valley, twenty Virtue Fruits will glow... and on Harvest Night the Golden Blossom will bloom again."
+> **Bo:** "A tree is only as strong as its roots. Good roots grow in us — honesty, kindness, courage — when we listen, learn, and live what we learn. When twenty good roots are truly *lived* in this valley, twenty Virtue Fruits will glow... and on Harvest Night the Golden Blossom will bloom again."
 
 - **Each episode:**
   - One friend meets a real, relatable test, usually makes a wrong turn, feels it, and is met by grace.
-  - Barnaby turns his Story Stone and tells a short, true-to-life memory from when he was a young calf in the valley, which mirrors the virtue.
+  - Bo turns his Story Stone and tells a short, true-to-life memory from when he was a young calf in the valley, which mirrors the virtue.
   - The friend makes a brave repair, and a new **Virtue Fruit** glows in the virtue's colour. The counter reads **"Virtue Fruits: N / 20."**
 - **The glow is a picture, not magic** (never say magic, luck, wish, spell or fairy). The root grows inside; the fruit is what everyone can see.
-- **Barnaby's line**, used sparingly: *"Roots first, then fruits."*
+- **Bo's line**, used sparingly: *"Roots first, then fruits."*
 
 ---
 
@@ -40,7 +40,7 @@ The names were chosen to be warm, easy for a 4-year-old to say and remember, dis
 - **Gracie** = grace;
 - **Lily** = "consider the lilies";
 - **Ruby** = "far above rubies";
-- **Barnaby** = "son of encouragement" (Acts 4:36);
+- **Bo** = "son of encouragement" (Acts 4:36);
 - **Ezra** = the careful scribe;
 - **Olive** = the olive branch of peace and the wise owl.
 
@@ -51,7 +51,7 @@ Directive ids are the same names in lower case: `@cast gracie 0.4 happy`, `@move
 
 | Name (tag) | Who | Age feel | Personality | Says |
 |---|---|---|---|---|
-| **Grandpa Barnaby** (`BARNABY`) | Water buffalo, keeper of the Virtue Tree, storyteller | 80 | Slow, warm, plain-spoken, gently funny; spectacles always end up on his head; carries the smooth **Story Stone**. **Never hums, never says "Hmm-hmm".** | "Roots first, then fruits." |
+| **Grandpa Bo** (`BARNABY`) | Water buffalo, keeper of the Virtue Tree, storyteller | 80 | Slow, warm, plain-spoken, gently funny; spectacles always end up on his head; carries the smooth **Story Stone**. **Never hums, never says "Hmm-hmm".** | "Roots first, then fruits." |
 | **Mama Maple** (`MAPLE`) | Cow; runs the Milk & Honey Bakery; everyone's second mother | 40s | Nurturing and firm. She shows how a loving adult meets a mistake: **calm → curious → connected → repair**. | "Oh, my stars and butter!" |
 | **Gracie** (`GRACIE`) | Goat kid | 7 | Bouncy, brave, climbs everything, big heart, feet faster than her thinking | "Leaping lettuce!" |
 | **Lily** (`LILY`) | Lamb | 6 | Shy, gentle and observant; notices what others miss; quiet strength | "I noticed something..." |
@@ -76,7 +76,7 @@ Directive ids are the same names in lower case: `@cast gracie 0.4 happy`, `@move
   - hosts the DIAGRAM;
   - appears in at least one story scene, where she asks a question that helps a friend think and does not lecture;
   - leads the movement break.
-- **Barnaby:**
+- **Bo:**
   - tells the Story Stone memory (a short story from his own childhood that mirrors the virtue);
   - is the mentor in the story, but the **kids solve their own problem**.
 - **Mama Maple:** the warm parent figure, the one a friend confesses to or comes home to.
@@ -118,7 +118,7 @@ Each segment is listed with its length and spoken words.
 1. **`COLD_OPEN`** (0:45–1:00, ~90–120 words): drop into the most dramatic moment of the episode (an open loop). No "hello"; it ends on an unanswered question.
 2. *(auto: intro jingle and title)*
 3. **`STORY` recap at `virtue_tree`** (0:50, ~90–110 words):
-   - Barnaby and Pip at the tree. Pip counts the fruits ("N minus 1 of twenty!").
+   - Bo and Pip at the tree. Pip counts the fruits ("N minus 1 of twenty!").
    - Today's root is named.
    - The **Big Question** is given: "Keep this question in your pocket..."
 4. **Part 1: `STORY` chapters ×2–3** plus **`QUESTION` #1 (a choice)** (4:30, ~520–600 words):
@@ -126,7 +126,7 @@ Each segment is listed with its length and spoken words.
    - the test;
    - the wrong turn and its first consequence.
 5. **`STORY` "wiggle break"** (0:40–0:50, ~60–80 words):
-   - **Inside the story world**: Miss Olive (or Barnaby) invites everyone, on screen and at home, to stand, stretch tall like a tree, wiggle, take one slow breath, and sit.
+   - **Inside the story world**: Miss Olive (or Bo) invites everyone, on screen and at home, to stand, stretch tall like a tree, wiggle, take one slow breath, and sit.
    - Use `@action` (stretch = `reach`, `wiggle`, `breathe`), `music=playful`, then calm.
    - It must connect to the plot; e.g. the friends need to "shake out the wiggles" before the big job.
 6. **Part 2: `STORY` chapters ×2** plus **`QUESTION` #2 (think or predict)** (4:00, ~480–540 words):
@@ -134,7 +134,7 @@ Each segment is listed with its length and spoken words.
    - the heavy feeling (shown, not told);
    - the mentor moment leads into the Story Stone memory.
 7. **`STORY` "Story Stone" memory** (1:45–2:30, ~200–280 words), usually in the cottage or at the tree:
-   - Barnaby turns his Story Stone and tells a short, true-to-life memory from when he was a young calf in Virtue Valley: a mistake, a heavy feeling, a brave choice, kindness received, a repair. It mirrors the virtue without preaching.
+   - Bo turns his Story Stone and tells a short, true-to-life memory from when he was a young calf in Virtue Valley: a mistake, a heavy feeling, a brave choice, kindness received, a repair. It mirrors the virtue without preaching.
    - The kids react and ask questions (Pip's questions are gold). The focus friend names the link in their own words and still chooses for themself.
 8. **`STORY` resolution** (2:00–2:30, ~250–300 words):
    - the brave choice and the repair;
@@ -169,14 +169,14 @@ Each segment is listed with its length and spoken words.
   - `@fx screen_shake` at most once per episode (gentle bump);
   - no `flash` or `lightning`, except in a storm scene that needs one;
   - sparkles, glows and hearts are fine.
-- **Laughter:** at least one good laugh per chapter, from character comedy (Sunny's snacks, Barnaby's spectacles, Pip's literal mind, Dash running past the place he meant to stop).
+- **Laughter:** at least one good laugh per chapter, from character comedy (Sunny's snacks, Bo's spectacles, Pip's literal mind, Dash running past the place he meant to stop).
 - **Emotional arc:** every episode ends warm. No episode ends in fear.
 
 ---
 
 ## 5. Episode outlines, Episodes 1–5
 
-> In every episode Barnaby's **Story Stone memory** (a short story from his own calfhood) takes the place the old Bible story had. No Bible material appears anywhere in Virtue Valley.
+> In every episode Bo's **Story Stone memory** (a short story from his own calfhood) takes the place the old Bible story had. No Bible material appears anywhere in Virtue Valley.
 
 These are the beats; the writer builds the scenes. Episodes 1–5 grow out of the earlier 10-minute scripts (`scripts/ep01_honesty.vvs` … `ep05_hard_work.vvs`). Keep the best moments from those, then deepen, add the new segments, and bring in Pip and Miss Olive.
 
@@ -210,7 +210,7 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
 - **Story:**
   - Miss Olive's Riddle Race; the prize is ringing the Big Bell at the Fair.
   - Ruby promises to partner with slow, careful Lily instead of fast Dash.
-  - Grandpa Barnaby guards the answer scroll, dozes off ("Oh dear! Did I nod off? Silly old Bo!" becomes "...Silly old Barnaby!"), and the scroll rolls to Ruby's feet.
+  - Grandpa Bo guards the answer scroll, dozes off ("Oh dear! Did I nod off? Silly old Bo!" becomes "...Silly old Bo!"), and the scroll rolls to Ruby's feet.
   - One secret peek; they win. Pip cheers "Ruby is the smartest in the whole world!", and Ruby feels hollow.
   - Lily, who noticed something, does not accuse. She asks a quiet question.
   - (Keep the strongest beats of `scripts/ep02_integrity.vvs`.)
@@ -250,7 +250,7 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
 - **Fruit colour:** sage green.
 - **Mantra:** *One kind deed makes ripples that travel far.*
 - **Story:**
-  - Small secret kindnesses appear all over the valley: Barnaby's lost spectacles placed on his chair, Maple's wood stacked, a mended kite.
+  - Small secret kindnesses appear all over the valley: Bo's lost spectacles placed on his chair, Maple's wood stacked, a mended kite.
   - Detective Gracie and Deputy Pip follow tiny white clues (`wool_thread`).
   - Meanwhile Dash hears a rumour of a "Kindness Badge" and starts doing loud kindnesses for credit. He narrates every good deed and checks if anyone saw.
   - The clues lead to shy Lily, who begs them not to tell.
@@ -289,13 +289,13 @@ These are the beats; the writer builds the scenes. Episodes 1–5 grow out of th
 7. **Carefulness — "The Wobbly Bridge."** Ezra measures twice; Gracie and Sunny rush the bridge repair and it wobbles.
 8. **Courage — "Lily and the Storm Lantern."** Shy Lily must carry the lantern through the storm to find Pip.
 9. **Honoring Parents — "The Apple and the Old Tree."** Ruby is embarrassed by Mother Applewood's old ways.
-10. **Respecting Elders — "Grandpa Barnaby's Long Walk."** The friends learn to listen to the slow stories of the old.
+10. **Respecting Elders — "Grandpa Bo's Long Walk."** The friends learn to listen to the slow stories of the old.
 11. **Sharing — "One Basket of Berries."** Gracie finds the best berry bush and wants it all.
 12. **Responsibility — "Pip's Big Job."** Pip is trusted to water Mama Maple's seedlings every morning, and the big kids learn from the littlest.
-13. **Listening & Obedience — "Stay on the Path."** Sunny and Dash ignore Barnaby's warning about the soft riverbank.
+13. **Listening & Obedience — "Stay on the Path."** Sunny and Dash ignore Bo's warning about the soft riverbank.
 14. **Good Manners — "The Fair Tea Party."** Please, thank you, and the gift of noticing others.
 15. **Teamwork — "The Great Wagon Race."** Ruby wants to steer, push and decide.
-16. **Tidiness & Order — "The Lost Story Stone."** Gracie's messy nook swallows Barnaby's Story Stone.
+16. **Tidiness & Order — "The Lost Story Stone."** Gracie's messy nook swallows Bo's Story Stone.
 17. **Fairness — "Two Halves of the Last Cookie."**
 18. **Perseverance — "The Kite That Wouldn't Fly."** Lily tries twenty-seven times.
 19. **Helpfulness — "Hands for the Harvest."**

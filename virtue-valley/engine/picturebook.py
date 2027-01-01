@@ -1,6 +1,6 @@
 """Picture-book Bible stories (ENGINE 4 PARABLE segments).
 
-In the five-season episodes the PARABLE is no longer a shadow-puppet theatre: Grandpa Barnaby reads
+In the five-season episodes the PARABLE is no longer a shadow-puppet theatre: Grandpa Bo reads
 from a big picture book standing open on an easel, and the story plays on its double-page spread as a
 living mid-century folk-art illustration (flat cut-paper shapes, translucent overlaps, sponge / riso
 grain, a limited warm palette, folk motifs, torn-paper edges). The friends sit on the rug in front.
@@ -2132,7 +2132,7 @@ RX0, RY0, RX1, RY1 = -70, -36, 1990, 1100
 
 
 def room_image():
-    """Cached: Barnaby's sunny reading corner (folk wallpaper, wooden floor, a woven rug), the easel and
+    """Cached: Bo's sunny reading corner (folk wallpaper, wooden floor, a woven rug), the easel and
     the open book's covers and page block (the spread itself is drawn on top)."""
     if "room" in _CHROME:
         return _CHROME["room"]
@@ -2393,9 +2393,9 @@ def _page_or_turn(r, plan, c, state, t, rel):
     draw_page(c, state, t)
 
 
-# ====================================================================== the friends and Barnaby
+# ====================================================================== the friends and Bo
 def draw_audience(r, c, plan, state, t, lift=0.0):
-    """Barnaby beside the book and the friends on the rug: shadow.py's line-up and reactions, in their
+    """Bo beside the book and the friends on the rug: shadow.py's line-up and reactions, in their
     own bright colours (no theatre dimming). `lift` raises them in the wide shot (they slide down out of
     the frame as the camera pushes in to the page, like a foreground layer)."""
     from cards import draw_char, mouth_for
@@ -2430,7 +2430,7 @@ def draw_audience(r, c, plan, state, t, lift=0.0):
             draw_emote(c, "zzz", x, 840 - lift, (t % 2.0) + 0.2)
 
 
-AUD_LIFT = 110          # how much higher the friends and Barnaby sit in the wide shot (and at the push-in,
+AUD_LIFT = 110          # how much higher the friends and Bo sit in the wide shot (and at the push-in,
                         # 80 lower, so no tops of heads peek in at the bottom edge of the page shot)
 
 

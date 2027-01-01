@@ -4,7 +4,7 @@ EPISODE: 2
 VIRTUE: Integrity
 TITLE: Shiny on the Outside
 MANTRA: Same inside, same outside — true all the way to the core!
-LOGLINE: Ruby the apple keeps her promise to partner with slow, careful Lily in Miss Olive's Riddle Race, but when Grandpa Barnaby dozes off and the answer scroll rolls to her feet, one secret peek leaves her shiny on the outside and hollow on the inside, until Grandpa Barnaby's Story Stone, and the rainy night he went back to shut a gate nobody would have checked, helps her own up, even though nobody saw.
+LOGLINE: Ruby the apple keeps her promise to partner with slow, careful Lily in Miss Olive's Riddle Race, but when Grandpa Bo dozes off and the answer scroll rolls to her feet, one secret peek leaves her shiny on the outside and hollow on the inside, until Grandpa Bo's Story Stone, and the rainy night he went back to shut a gate nobody would have checked, helps her own up, even though nobody saw.
 THUMB_TEXT: WOULD YOU PEEK?
 THUMB_CHAR: ruby
 THUMB_EMOTION: sneaky
@@ -12,10 +12,10 @@ THUMB_PROP: scroll
 THUMB_SETTING: fair
 
 # Open loops: (1) will Ruby peek when nobody is watching? (cold open -> Ch3 -> resolution)
-#             (2) Grandpa Barnaby's riddle: what can you break without touching it? (recap -> Ch2 -> Ch3 -> SEED)
+#             (2) Grandpa Bo's riddle: what can you break without touching it? (recap -> Ch2 -> Ch3 -> SEED)
 #             (3) Lily's quiet question: why is a promise the answer? (Ch4 -> SEED)
 #             (4) who rings the Big Bell at sunset? (Ch3 -> resolution)
-#             (5) Grandpa Barnaby's Story Stone: the gate he went back to shut (Ch5 -> Ch6 -> resolution, chalkboard)
+#             (5) Grandpa Bo's Story Stone: the gate he went back to shut (Ch5 -> Ch6 -> resolution, chalkboard)
 # Visible feeling: a hollow "knock, knock" on Ruby's chest that becomes a clear chime once she has
 # made it right; the untouched bell cake; the shiny-but-hollow wax apple.
 # Pip's thread: he copies Ruby ("Cross my beak!", the Ruby pose, "just like Ruby"), so Ruby asks him
@@ -51,7 +51,7 @@ RUBY (surprised, gasp, whisper): The answer scroll! It rolled right to my feet.
 @action ruby peek
 @pause 0.8
 @emotion ruby sneaky
-RUBY (sneaky, whisper): Grandpa Barnaby is asleep. Pip is asleep. Everyone else is far away.
+RUBY (sneaky, whisper): Grandpa Bo is asleep. Pip is asleep. Everyone else is far away.
 RUBY (sneaky, whisper, look=camera, shot=close): Nobody's watching. Nobody would ever know...
 @sfx heartbeat
 @pause 0.6
@@ -149,7 +149,7 @@ PIP (proud, hips, look=lily): Cross my beak!
 @prop scroll 0.585 y=table
 @sfx ding
 OLIVE (happy, look=camera): Welcome to the Great Riddle Race!
-OLIVE (happy, point): Every answer is on this scroll, and Grandpa Barnaby will guard it.
+OLIVE (happy, point): Every answer is on this scroll, and Grandpa Bo will guard it.
 PIP (excited, hop): And me! I'm guarding too!
 OLIVE (happy, look=camera): Now, do you all promise to play fair?
 ALL (excited, cheer): We promise!
@@ -165,7 +165,7 @@ OLIVE (thinking, look=camera): Riddle two. What gets wetter... the more it dries
 @pause 1.2
 @emote ruby idea
 RUBY (excited, jump): A towel! It dries you, so it gets wet. Core-rect!
-OLIVE (happy, look=barnaby): And riddle three comes from Grandpa Barnaby.
+OLIVE (happy, look=barnaby): And riddle three comes from Grandpa Bo.
 BARNABY (thinking, look=camera): What can you break... without ever touching it?
 NARRATOR: Hey! That's the riddle in your pocket. Do you know it yet?
 @pause 1.5
@@ -205,7 +205,7 @@ RUBY (surprised, whisper, look=camera, shot=close): The answer scroll... right a
 Q: What would you do if you were Ruby?
 A: Peek, just a tiny bit
 B: Roll it back without looking
-C: Wake Grandpa Barnaby and give it back
+C: Wake Grandpa Bo and give it back
 NARRATOR: Nobody is watching. What would you do? Say A, B, or C out loud!
 @countdown
 NARRATOR: Hard, isn't it? Let's see what Ruby chooses.
@@ -247,7 +247,7 @@ LILY (joyful, hop): A promise! Ruby, you're so clever!
 @enter olive 0.5 from=right happy
 @emotion barnaby surprised
 @action barnaby shake
-BARNABY (embarrassed, look=olive): Oh dear! Did I nod off? Silly old Barnaby!
+BARNABY (embarrassed, look=olive): Oh dear! Did I nod off? Silly old Bo!
 @emotion pip surprised
 PIP (surprised, hop): Peep! I was guarding with my eyes shut.
 OLIVE (happy, look=lily): Answers, please!
@@ -370,7 +370,7 @@ NARRATOR: On the outside, she's a winner. But her inside knows she peeked.
 @prop sweet_apple 0.78 scale=1.3
 @enter ruby 0.3 from=left sad
 BARNABY (happy, look=ruby): Why the long stem, little apple?
-RUBY (sad, look=barnaby): Grandpa Barnaby, we won. So why do I feel so hollow?
+RUBY (sad, look=barnaby): Grandpa Bo, we won. So why do I feel so hollow?
 BARNABY (thinking, point): Look. Two apples for the Fair. Which one would you choose?
 @sfx sparkle
 RUBY (excited, point): The shiny one! It sparkles!
@@ -406,8 +406,8 @@ BARNABY (happy, look=ruby): Come, little apple. Walk up the hill with me. I have
 @exit ruby to=right
 @exit barnaby to=right
 
-# ---------------------------------------------------------------- CH 6: Grandpa Barnaby's Story Stone (a true memory from the valley)
-# Mirrors the episode: young Barnaby, alone on a rainy night, skips a promised job because "nobody will
+# ---------------------------------------------------------------- CH 6: Grandpa Bo's Story Stone (a true memory from the valley)
+# Mirrors the episode: young Bo, alone on a rainy night, skips a promised job because "nobody will
 # ever know", feels the same hollow knock as Ruby, and goes back anyway. He asks; Ruby chooses for herself.
 === STORY | setting=hilltop | time=day | music=warm | chapter="The Story Stone"
 @caption Up on the hilltop...
@@ -602,7 +602,7 @@ B: To give her the Big Bell
 C: To run forty laps
 ANSWER: A
 WHY: Ruby kept her word, even when Dash's fast team looked shinier.
-Q: Why did young Grandpa Barnaby go back out in the rain?
+Q: Why did young Grandpa Bo go back out in the rain?
 A: To find a smooth stone
 B: Somebody was watching him
 C: To keep his promise and shut the gate

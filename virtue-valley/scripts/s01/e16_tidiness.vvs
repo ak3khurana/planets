@@ -4,7 +4,7 @@ EPISODE: 16
 VIRTUE: Tidiness
 TITLE: The Lost Story Stone
 MANTRA: A place for everything, and everything in its place!
-LOGLINE: Gracie the goat borrows Grandpa Barnaby's treasured Story Stone for Treasure Day, then "speed tidies" her messy nook by stuffing everything into one big sack, and the stone disappears, until Mama Maple shares the story of a young calf, a stormy night and one empty hook in a barn, and Gracie learns that a place for everything helps you find what matters most.
+LOGLINE: Gracie the goat borrows Grandpa Bo's treasured Story Stone for Treasure Day, then "speed tidies" her messy nook by stuffing everything into one big sack, and the stone disappears, until Mama Maple shares the story of a young calf, a stormy night and one empty hook in a barn, and Gracie learns that a place for everything helps you find what matters most.
 THUMB_TEXT: WHERE IS IT?
 THUMB_CHAR: gracie
 THUMB_EMOTION: worried
@@ -16,9 +16,9 @@ THUMB_SETTING: cottage
 #             (3) Pip: "Maybe it doesn't have a home" (Ch4 -> Ch5 -> resolution -> chalkboard)
 #             (4) where does Grandpa's spectacle hook come in? (memory -> Story Night, after all)
 # Shown, not told: Gracie stops climbing and stops saying "Leaping lettuce"; at the end she walks slowly,
-# with both hooves around the stone. Barnaby reaches for his stone and finds his hooves empty.
-# The Story Stone is lost, so Mama Maple tells the memory: a story Grandpa Barnaby once told HER, from his
-# own calf days (the hammer in the dark and one empty hook). Barnaby adds the last line himself at the end.
+# with both hooves around the stone. Bo reaches for his stone and finds his hooves empty.
+# The Story Stone is lost, so Mama Maple tells the memory: a story Grandpa Bo once told HER, from his
+# own calf days (the hammer in the dark and one empty hook). Bo adds the last line himself at the end.
 # Continuity: the stone was found by the meadow gate on a rainy night (Ep 2); Sunny's scarf blew away on
 # picnic day (Ep 3). Gracie found it in the Old Oak, meant to give it back, and her nook swallowed it.
 # Timeline: Day 1 Treasure Day and the speed tidy; Day 2 Story Night (cold open); Day 3 the search, the
@@ -47,7 +47,7 @@ GRACIE (worried, sweat, shot=close): It was in here. I'm almost sure it was in h
 @pause 0.8
 BARNABY (sad, look=gracie): Gracie... is my Story Stone lost?
 @pause 1
-NARRATOR (slow): Grandpa Barnaby's Story Stone is missing. Where did it go? And what will Gracie do?
+NARRATOR (slow): Grandpa Bo's Story Stone is missing. Where did it go? And what will Gracie do?
 @sfx whoosh
 
 === TITLE
@@ -98,7 +98,7 @@ GRACIE (happy, look=pip): No teeth. Just lots and lots of stuff.
 @give story_stone barnaby
 BARNABY (happy, look=olive): Good morning, Miss Olive. Just passing by.
 @emote gracie idea
-GRACIE (excited, look=barnaby): Grandpa Barnaby! Could I borrow your Story Stone? Just for Treasure Day?
+GRACIE (excited, look=barnaby): Grandpa Bo! Could I borrow your Story Stone? Just for Treasure Day?
 @pause 0.6
 BARNABY (thinking, look=gracie): My Story Stone is very special to me, Gracie. I found it on a rainy night, long ago.
 BARNABY (loving, look=gracie): You may borrow it. But I need it back for Story Night, tomorrow at sunset.
@@ -106,7 +106,7 @@ GRACIE (determined, nod): Cross my hooves. I'll keep it super safe.
 @give story_stone gracie
 @fx sparkles gracie
 @sfx chime
-GRACIE (proud, look=camera): Grandpa Barnaby's Story Stone! It holds a hundred stories. Maybe a thousand!
+GRACIE (proud, look=camera): Grandpa Bo's Story Stone! It holds a hundred stories. Maybe a thousand!
 EZRA (thinking, look=gracie): So smooth. I'd measure it, but I might drop it.
 OLIVE (thinking, look=gracie): A true treasure. Where do we keep treasures?
 LILY (shy, look=gracie): In a safe place. Where we can always find them.
@@ -174,7 +174,7 @@ GRACIE (embarrassed, look=maple): Oh... just stuff. Bye! Going climbing!
 @run gracie 0.06
 @exit gracie to=left
 @pause 0.8
-NARRATOR: Gracie's floor was clear. But Grandpa Barnaby's Story Stone had no place at all.
+NARRATOR: Gracie's floor was clear. But Grandpa Bo's Story Stone had no place at all.
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
@@ -213,10 +213,10 @@ NARRATOR: Out came the paintbrush. The kite. Three acorns. But no stone.
 GRACIE (worried, sweat, shot=close): It was in here. It has to be in here.
 @music sad
 BARNABY (sad, look=gracie): Gracie... is my Story Stone lost?
-GRACIE (guilty, nod, whisper): I think so. I'm so sorry, Grandpa Barnaby.
+GRACIE (guilty, nod, whisper): I think so. I'm so sorry, Grandpa Bo.
 @pause 1
 @action barnaby reach
-NARRATOR (slow): Grandpa Barnaby reached for his stone, the way he always does. But his hooves were empty.
+NARRATOR (slow): Grandpa Bo reached for his stone, the way he always does. But his hooves were empty.
 @emotion barnaby sad
 BARNABY (sad, slow, look=pip): Well. I don't think a story will come tonight, little ones. Another night, maybe.
 PIP (sad, look=barnaby): No story? Not even a little one?
@@ -309,7 +309,7 @@ NARRATOR: When nothing has a place, anything can get lost. Even the most special
 @enter pip 0.18 from=left worried
 MAPLE (happy, look=gracie): There's my favorite climber. Oh, sweet pea. Why the long face?
 GRACIE (guilty, look=maple): Mama Maple, I didn't really tidy my nook. I stuffed everything into one big sack.
-GRACIE (guilty): And Grandpa Barnaby's Story Stone went in, too.
+GRACIE (guilty): And Grandpa Bo's Story Stone went in, too.
 GRACIE (sad, shot=close): Now it's lost. And Grandpa couldn't tell his story. It's all my fault.
 @pause 0.8
 MAPLE (loving, nod, look=gracie): Thank you for telling me the whole thing. That took courage.
@@ -322,7 +322,7 @@ GRACIE (sad, look=pip): On top of the pile. Then into the sack. It never had a p
 PIP (thinking, look=maple): See? It doesn't have a home.
 MAPLE (loving, look=gracie): When I was a little calf, my room looked a lot like your nook.
 GRACIE (surprised, look=maple): Yours did? But your bakery is so tidy!
-MAPLE (happy, nod, look=gracie): It wasn't always. One day, Grandpa Barnaby told me a story from when he was a young calf.
+MAPLE (happy, nod, look=gracie): It wasn't always. One day, Grandpa Bo told me a story from when he was a young calf.
 MAPLE (loving, look=gracie): So tonight, I'll tell it for him. Come sit by the oven.
 
 # ---------------------------------------------------------------- STORY STONE MEMORY (told by Mama Maple): the hammer in the dark
@@ -332,17 +332,17 @@ MAPLE (loving, look=gracie): So tonight, I'll tell it for him. Come sit by the o
 @cast maple 0.62 loving facing=left
 @prop honey_cakes 0.54 y=table
 NARRATOR: Mama Maple doesn't have a Story Stone. But she remembers every word.
-MAPLE (thinking, look=gracie): Long ago, young Barnaby helped his grandpa in the big red barn.
+MAPLE (thinking, look=gracie): Long ago, young Bo helped his grandpa in the big red barn.
 @memory on
 MAPLE (happy, look=gracie): His grandpa had a hook for every tool. A shelf for every bucket. A jar for every nail.
-MAPLE (happy, look=pip): But young Barnaby thought hooks were fussy. He dropped things anywhere.
-PIP (surprised, look=maple): Grandpa Barnaby was messy?
+MAPLE (happy, look=pip): But young Bo thought hooks were fussy. He dropped things anywhere.
+PIP (surprised, look=maple): Grandpa Bo was messy?
 MAPLE (happy, nod, look=pip): Very messy. With very big hooves.
 @music storm
 @fx rain_on
 @sfx thunder
 MAPLE (worried, look=gracie): One stormy night, the barn door blew open. It banged and banged in the rain.
-MAPLE (worried): The little lambs were frightened. His grandpa called, "Barnaby! Quick! Bring the hammer!"
+MAPLE (worried): The little lambs were frightened. His grandpa called, "Bo! Quick! Bring the hammer!"
 MAPLE (sad): But where was the hammer? Under the hay? Behind a bucket?
 GRACIE (worried, whisper, look=maple): Just like me.
 MAPLE (sad, look=gracie): The door kept banging. The lambs kept crying.
@@ -357,9 +357,9 @@ MAPLE (happy): A few taps, and the door was shut tight. The lambs were safe and 
 @memory off
 GRACIE (surprised, look=maple): He found it in the dark? Without even looking?
 MAPLE (happy, nod, look=gracie): A place for everything means you can find it, even in the dark.
-PIP (worried, look=maple): Was little Barnaby in trouble?
+PIP (worried, look=maple): Was little Bo in trouble?
 MAPLE (loving, headshake, look=pip): His grandpa didn't scold him. He handed him one empty hook, and said, "Start with one."
-MAPLE (happy, look=gracie): So young Barnaby hung up one thing. The next day, one more. One hook at a time.
+MAPLE (happy, look=gracie): So young Bo hung up one thing. The next day, one more. One hook at a time.
 @pause 0.8
 GRACIE (thinking, look=camera, shot=close): One hook at a time. Not one big sack.
 MAPLE (loving, look=gracie): So, Gracie. What could you do?
@@ -423,7 +423,7 @@ SUNNY (surprised, look=gracie): It's the Story Stone!
 GRACIE (joyful, jump): Leaping lettuce! It was hiding in your scarf, all along!
 GRACIE (thinking, look=camera, shot=close): Giving everything a home... helped me find the thing I lost.
 @give story_stone gracie
-PIP (excited, bounce): Now the stone needs a home too. Grandpa Barnaby!
+PIP (excited, bounce): Now the stone needs a home too. Grandpa Bo!
 
 # ---------------------------------------------------------------- RESOLUTION 2: the repair, grace, Story Night after all
 === STORY | setting=virtue_tree | time=sunset | music=warm | chapter="Story Night, After All"
@@ -432,7 +432,7 @@ PIP (excited, bounce): Now the stone needs a home too. Grandpa Barnaby!
 @enter gracie 0.22 from=left determined
 @give story_stone gracie
 NARRATOR: Gracie didn't run. She didn't leap. She walked, slowly, holding the stone with both hooves.
-GRACIE (guilty, look=barnaby): Grandpa Barnaby, I lost your Story Stone, because I didn't give it a home. I'm sorry.
+GRACIE (guilty, look=barnaby): Grandpa Bo, I lost your Story Stone, because I didn't give it a home. I'm sorry.
 GRACIE (determined, look=barnaby): So I gave everything a home. And look what we found.
 @move gracie 0.48
 @give story_stone barnaby
@@ -521,7 +521,7 @@ B: Gave every single thing a home
 C: Asked Pip to eat the mess
 ANSWER: A
 WHY: Stuffing it all in looks tidy on the outside. But then things get lost, even the Story Stone.
-Q: In Mama Maple's story, how did young Barnaby's grandpa find the hammer in the dark?
+Q: In Mama Maple's story, how did young Bo's grandpa find the hammer in the dark?
 A: He lit a great big lantern
 B: It was on its hook, where it always was
 C: He asked the little lambs

@@ -4,7 +4,7 @@ EPISODE: 20
 VIRTUE: Gratitude
 TITLE: Harvest Night
 MANTRA: Say thank you — nothing good grows all alone!
-LOGLINE: On Harvest Night, with nineteen Virtue Fruits glowing, the friends argue over who grew the most fruits and who should hang the Harvest Lantern, until little Pip, who only grew one, slips away to the pond, and Grandpa Barnaby's story of the blue-ribbon pumpkin he once said he grew "all by myself" shows them that no fruit ever grew alone. They thank everyone who helped them grow, the twentieth fruit glows, and the Golden Blossom blooms at last.
+LOGLINE: On Harvest Night, with nineteen Virtue Fruits glowing, the friends argue over who grew the most fruits and who should hang the Harvest Lantern, until little Pip, who only grew one, slips away to the pond, and Grandpa Bo's story of the blue-ribbon pumpkin he once said he grew "all by myself" shows them that no fruit ever grew alone. They thank everyone who helped them grow, the twentieth fruit glows, and the Golden Blossom blooms at last.
 THUMB_TEXT: HARVEST NIGHT!
 THUMB_CHAR: pip
 THUMB_EMOTION: excited
@@ -21,7 +21,7 @@ THUMB_SETTING: virtue_tree
 # Pip is in almost every fruit: his question (Ep 1), the echo (Ep 3), the one seed (Ep 5), waiting at Dash's
 # gate (Ep 6), going back for Lily's toy lamb (Ep 8), his big job (Ep 12), his instant stop (Ep 13), the empty
 # cup (Ep 14), "it doesn't have a home" (Ep 16), thank you for a crumb (Ep 17), counting (Ep 18), "Not now" (Ep 19).
-# Grandpa Barnaby's Story Stone: as a calf he grew the biggest pumpkin at the Harvest Fair and told the judge
+# Grandpa Bo's Story Stone: as a calf he grew the biggest pumpkin at the Harvest Fair and told the judge
 # "Me! All by myself!" His grandmother had saved the seed, a little lamb carried water the week he was sick,
 # and an old farmer lent the wheelbarrow. The ribbon felt heavier than the pumpkin. In the morning he cut it
 # into pieces, one for each helper. The Golden Blossom blooms because twenty good roots were lived together.
@@ -195,7 +195,7 @@ OLIVE (loving, look=lily): Mama Maple says Pip is by the pond, counting fireflie
 @prop lantern 0.5
 @fx fireflies_on
 NARRATOR: Harvest Night. The friends gathered under the Great Virtue Tree, with the Harvest Lantern ready.
-DASH (proud, look=barnaby): Grandpa Barnaby, you choose. Who grew the most fruits?
+DASH (proud, look=barnaby): Grandpa Bo, you choose. Who grew the most fruits?
 RUBY (proud, look=barnaby): It's me, right? I made a chart.
 GRACIE (proud, look=barnaby): I had four! Leaping lettuce, it has to be me!
 @pause 0.6
@@ -238,7 +238,7 @@ NARRATOR: When everybody counts their own fruits, the littlest one can feel like
 @cast ezra 0.92 thinking facing=left
 @give story_stone barnaby
 @fx fireflies_on
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone in his big hooves, one last time this season.
+NARRATOR: Grandpa Bo turned his smooth Story Stone in his big hooves, one last time this season.
 BARNABY (thinking, look=dash): When I was a young calf, I grew a pumpkin for the Harvest Fair. The biggest pumpkin in the valley.
 @memory on
 BARNABY (proud): It was so big, I could sit on it. So round, it could roll down a hill. And once, it did.
@@ -352,7 +352,7 @@ LILY (shy, look=olive): This one is for Miss Olive. For all her questions.
 OLIVE (loving, look=lily): Who-who, me? Thank you, Lily.
 SUNNY (happy, look=ezra): Mine is for Ezra, and his ten-tiny-minutes chart.
 DASH (loving, look=lily): Mine is for Lily, who sat down beside Sunny and showed me how.
-EZRA (loving, look=barnaby): And this one is for Grandpa Barnaby. For every story.
+EZRA (loving, look=barnaby): And this one is for Grandpa Bo. For every story.
 BARNABY (loving, look=ezra): Thank you, Ezra. And thank you, every one of you, for listening to an old buffalo.
 PIP (excited, bounce, look=maple): Mine is for Mama Maple, for trusting me with her seedlings.
 PIP (excited, look=camera): And for everybody who ever waited for a little chick!
@@ -442,7 +442,7 @@ B: Who ate the last honey cake
 C: Who could climb the highest
 ANSWER: A
 WHY: They were so busy counting their own fruits, they forgot to notice who helped them grow.
-Q: In Grandpa Barnaby's story, what did he do with his blue ribbon?
+Q: In Grandpa Bo's story, what did he do with his blue ribbon?
 A: He hung it on his wall
 B: He cut it into pieces, one for every helper
 C: He gave it back to the judge
@@ -450,7 +450,7 @@ ANSWER: B
 WHY: His grandmother, a little lamb, an old farmer and the bees all helped. Nothing good grows all alone.
 Q: Who hung the Harvest Lantern at the top of the tree?
 A: Dash, all by himself
-B: Grandpa Barnaby
+B: Grandpa Bo
 C: Pip, lifted up by everybody's hands
 ANSWER: C
 WHY: Nobody grew a fruit alone, so nobody hung the lantern alone. And Pip was in almost every fruit.
@@ -485,7 +485,7 @@ NARRATOR: This season in Virtue Valley is ending. But new adventures are already
 BARNABY (happy, look=pip): Twenty good roots this year. And there are so many more good roots to grow.
 PIP (excited, bounce, look=barnaby): More? After twenty comes twenty-one! I know that one!
 BARNABY (happy, look=pip): So it does, Pip. So it does.
-PIP (thinking, look=barnaby): Grandpa Barnaby? Will you plant the new seeds with us?
+PIP (thinking, look=barnaby): Grandpa Bo? Will you plant the new seeds with us?
 BARNABY (loving, nod, look=pip): Every single one, little friend. Side by side.
 LILY (shy, wave, look=camera): Thank you for growing with us.
 NARRATOR (slow): Until next time, keep growing good roots, little ones. Goodbye, friends.

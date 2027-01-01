@@ -813,7 +813,7 @@ SPEAKER_LABEL = {"NARRATOR": None, "HOST": None, "ALL": "Everyone", "bo": "Grand
                  "gigi": "Gigi", "shelly": "Shelly", "ruby": "Ruby", "benny": "Benny", "cody": "Cody", "brij": "Brij",
                  "applewood": "Mother Applewood"}
 # the five-season cast names (SEASON: header)
-SPEAKER_LABEL_V4 = dict(SPEAKER_LABEL, bo="Grandpa Barnaby", clover="Mama Maple", gigi="Gracie", shelly="Lily",
+SPEAKER_LABEL_V4 = dict(SPEAKER_LABEL, bo="Grandpa Bo", clover="Mama Maple", gigi="Gracie", shelly="Lily",
                         benny="Sunny", cody="Dash", brij="Ezra", pip="Pip", olive="Miss Olive")
 
 

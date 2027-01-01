@@ -4,7 +4,7 @@ EPISODE: 4
 VIRTUE: Kindness
 TITLE: The Secret Kindness Keeper
 MANTRA: One kind deed makes ripples that travel far.
-LOGLINE: When secret kindnesses start appearing all over Virtue Valley, Detective Gracie and her Deputy Pip follow a trail of tiny white threads, while Dash chases a Kindness Badge that doesn't exist, until a shy friend and Grandpa Barnaby's story of one long, cold winter show them why the quietest kindness travels the farthest.
+LOGLINE: When secret kindnesses start appearing all over Virtue Valley, Detective Gracie and her Deputy Pip follow a trail of tiny white threads, while Dash chases a Kindness Badge that doesn't exist, until a shy friend and Grandpa Bo's story of one long, cold winter show them why the quietest kindness travels the farthest.
 THUMB_TEXT: WHO DID THIS?
 THUMB_CHAR: gracie
 THUMB_EMOTION: surprised
@@ -12,7 +12,7 @@ THUMB_PROP: lantern
 THUMB_SETTING: garden
 
 # Open loops: (1) who is the secret helper, and why stay a secret? (cold open -> Ch 4)
-#             (2) Barnaby's question: if nobody ever finds out, does a kindness still count? (recap -> link scene -> SEED)
+#             (2) Bo's question: if nobody ever finds out, does a kindness still count? (recap -> link scene -> SEED)
 #             (3) Gracie's announced big reveal at the bakery tomorrow (Ch 3 -> Ch 4 -> "Case Closed")
 #             (4) the firewood Dash knocks over (Ch 2 -> "The Quietest Carrot")
 # Visible feeling: Dash's checklist (dragged, then dropped); Gracie's sigh at sunset; the glow on Lily, then on Dash.
@@ -306,7 +306,7 @@ GRACIE (sneaky, whisper, look=pip): Tonight, we have a stakeout. That means we h
 Q: Who do you think the Secret Kindness Keeper is?
 A: Ezra the eggplant
 B: Lily the lamb
-C: Grandpa Barnaby
+C: Grandpa Bo
 NARRATOR: Think, detectives! A tiny white thread. A lantern in the dark. A friend who notices droopy things.
 NARRATOR: Who do you think it is? Say your guess out loud!
 @countdown
@@ -374,7 +374,7 @@ DASH (sad, sigh): Thirty kindnesses. Thirty! And still no badge.
 @enter barnaby 0.15 from=left happy
 @give story_stone barnaby
 BARNABY (happy, look=gracie): My, my. Why such sad faces, in such a happy garden?
-DASH (sad, look=barnaby): Grandpa Barnaby, when do I get my Kindness Badge?
+DASH (sad, look=barnaby): Grandpa Bo, when do I get my Kindness Badge?
 BARNABY (loving, look=dash): Dash... there is no Kindness Badge.
 @sfx slide
 DASH (surprised, exclaim, shot=close): No badge? Then why would the Keeper do it? What do they get?
@@ -382,7 +382,7 @@ DASH (surprised, exclaim, shot=close): No badge? Then why would the Keeper do it
 @music warm
 BARNABY (loving, look=dash): Come down to the pond, all of you. Let me tell you a story from when I was a young calf.
 
-# ---------------------------------------------------------------- STORY STONE MEMORY: Barnaby's winter sticks (answers "what do they get?")
+# ---------------------------------------------------------------- STORY STONE MEMORY: Bo's winter sticks (answers "what do they get?")
 === STORY | setting=pond | time=sunset | music=warm | chapter="The Bundle by the Door"
 @cast barnaby 0.22 loving facing=right
 @cast pip 0.38 thinking
@@ -391,7 +391,7 @@ BARNABY (loving, look=dash): Come down to the pond, all of you. Let me tell you 
 @give story_stone barnaby
 @fx fireflies_on
 @pause 0.6
-NARRATOR: Grandpa Barnaby turns his smooth Story Stone. A story is coming.
+NARRATOR: Grandpa Bo turns his smooth Story Stone. A story is coming.
 BARNABY (thinking, look=camera): Long ago, there came one very cold winter.
 BARNABY (sad, look=pip): Snow up to my knees. My mother was sick in bed, and our woodpile was empty.
 PIP (worried, look=barnaby): No wood? Then no fire?
@@ -604,7 +604,7 @@ B: A tiny white thread of wool
 C: A banana peel
 ANSWER: B
 WHY: It was Lily's wool! Good detectives notice small things.
-Q: In Grandpa Barnaby's story, what did he find by his door each winter morning?
+Q: In Grandpa Bo's story, what did he find by his door each winter morning?
 A: A shiny gold badge
 B: A bundle of sticks for the fire
 C: A note with a name on it

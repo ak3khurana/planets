@@ -4,7 +4,7 @@ EPISODE: 14
 VIRTUE: Good Manners
 TITLE: The Fair Tea Party
 MANTRA: Please and thank you, and I notice you!
-LOGLINE: Careful Ezra writes forty-two rules for the Fair Tea Party and spends the whole party catching everyone else's mistakes, until little Pip, the only one who noticed Grandpa Barnaby's empty cup, spills the tea and hops away, and Barnaby's story of the Harvest Supper and the little mole who slurped his soup helps Ezra learn that good manners are please, thank you, and the gift of noticing others.
+LOGLINE: Careful Ezra writes forty-two rules for the Fair Tea Party and spends the whole party catching everyone else's mistakes, until little Pip, the only one who noticed Grandpa Bo's empty cup, spills the tea and hops away, and Bo's story of the Harvest Supper and the little mole who slurped his soup helps Ezra learn that good manners are please, thank you, and the gift of noticing others.
 THUMB_TEXT: TOO MANY RULES?
 THUMB_CHAR: ezra
 THUMB_EMOTION: surprised
@@ -13,13 +13,13 @@ THUMB_SETTING: fair
 
 # Open loops: (1) every rule was followed, so why is nobody smiling, and why did Pip hop away? (cold open -> Ch3)
 #             (2) Pip's question: are manners for people, or for cups? (Ch1 -> resolution: "For people!")
-#             (3) whose cup was empty? (Ch3 -> Ch5 -> resolution: Barnaby's cup is filled first)
+#             (3) whose cup was empty? (Ch3 -> Ch5 -> resolution: Bo's cup is filled first)
 #             (4) the Big Question: doing everything just right, or something more? (recap -> SEED)
 # Visible feeling: the silent, perfect table; the soggy rule book dripping; Pip saying "Thank you, pebble"
 # alone at the pond because "pebbles don't yell about spilling"; the stool Ezra carries for Pip at the end.
 # Good manners here: please and thank you (Pip practices them all episode), and noticing others. Ezra's rules
 # are not bad, but he used them to catch people rather than to welcome them.
-# Barnaby's Story Stone: at the Harvest Supper at the old mill, young Barnaby, proud of his manners, called out
+# Bo's Story Stone: at the Harvest Supper at the old mill, young Bo, proud of his manners, called out
 # little Moss the mole for slurping; old Mr. Elkhorn slurped his own soup on purpose so Moss would feel at home.
 
 # ---------------------------------------------------------------- HOOK: the spill
@@ -169,7 +169,7 @@ NARRATOR: Please and thank you are little words. But they tell someone, "You mat
 @prop picnic_blanket 0.54
 @prop honey_cakes 0.58
 @give checklist ezra
-EZRA (proud, look=barnaby): Welcome, guests. Grandpa Barnaby, sit there. Miss Olive, there. Mama Maple, there.
+EZRA (proud, look=barnaby): Welcome, guests. Grandpa Bo, sit there. Miss Olive, there. Mama Maple, there.
 BARNABY (happy, look=ezra): Thank you, Ezra. What a beautiful table.
 EZRA (proud, look=camera): Rule eighteen, guests say something nice about the table. Check.
 SUNNY (happy, reach): Ooh, honey cakes!
@@ -187,9 +187,9 @@ MAPLE (embarrassed, whisper, look=camera): Oh. Sorry, Ezra.
 NARRATOR: Nobody talked. Nobody laughed. Every rule was followed. And the tea party was very, very quiet.
 @sfx tick
 @pause 1
-NARRATOR: Grandpa Barnaby finished his tea. He looked at his empty cup. Then at the teapot. But nobody noticed.
+NARRATOR: Grandpa Bo finished his tea. He looked at his empty cup. Then at the teapot. But nobody noticed.
 NARRATOR: Nobody... except Pip.
-PIP (thinking, whisper, look=ezra): Ezra? Grandpa Barnaby's cup is empty.
+PIP (thinking, whisper, look=ezra): Ezra? Grandpa Bo's cup is empty.
 EZRA (thinking, look=camera): Not now, Pip. I'm checking rule thirty.
 @move pip 0.5
 @give water_jug pip
@@ -255,7 +255,7 @@ LILY (loving, look=pip): Hi, Pip. May I sit with you, too?
 PIP (sad, nod, look=lily): Okay. The pebble says okay too.
 @pause 0.8
 LILY (thinking, look=pip): Pip, why did you pick up that big teapot?
-PIP (sad, look=lily): Grandpa Barnaby's cup was empty. He kept looking at the teapot. Nobody saw.
+PIP (sad, look=lily): Grandpa Bo's cup was empty. He kept looking at the teapot. Nobody saw.
 LILY (loving, look=pip): You noticed.
 @pause 0.8
 PIP (sad, look=lily): But then I spilled. Maybe manners are only for big kids.
@@ -273,7 +273,7 @@ NARRATOR (slow): Lily didn't have an answer. So she sat with him, and with the p
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=5
-Q: At the tea party, who noticed that Grandpa Barnaby's cup was empty?
+Q: At the tea party, who noticed that Grandpa Bo's cup was empty?
 A: Ezra, with his rule book
 B: Pip, the littlest guest
 C: Nobody at all
@@ -283,14 +283,14 @@ NARRATOR: The littlest guest noticed. Now, what will Ezra do?
 
 # ---------------------------------------------------------------- CH5: the mentor at the cottage; spectacles; "whose cup was empty?"
 === STORY | setting=cottage | time=day | music=warm | chapter="An Empty Cup"
-@caption That afternoon, at Grandpa Barnaby's cottage...
+@caption That afternoon, at Grandpa Bo's cottage...
 @cast barnaby 0.66 thinking facing=left
 @fx specs_up barnaby
 @sfx knock
 @enter ezra 0.16 from=left sad
 @give book ezra
 BARNABY (thinking): Come in! I'd say hello properly, if I could find my spectacles.
-EZRA (sad, point, look=barnaby): Grandpa Barnaby... they're on your head.
+EZRA (sad, point, look=barnaby): Grandpa Bo... they're on your head.
 @action barnaby reach
 @fx specs_down barnaby
 BARNABY (happy, look=ezra): So they are! Thank you, Ezra. They have very bad manners, wandering off like that.
@@ -306,13 +306,13 @@ BARNABY (loving, nod, look=ezra): Thank you for telling me, Ezra. You have a car
 BARNABY (loving, look=ezra): Sit down. Let me tell you a story from when I was a young calf.
 @give story_stone barnaby
 
-# ---------------------------------------------------------------- CH6: Barnaby's Story Stone (the Harvest Supper and the little mole)
+# ---------------------------------------------------------------- CH6: Bo's Story Stone (the Harvest Supper and the little mole)
 === STORY | setting=cottage | time=day | music=warm | chapter="The Harvest Supper"
 @cast ezra 0.4 thinking facing=right
 @cast barnaby 0.66 loving facing=left
 @give story_stone barnaby
 @pause 0.6
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=ezra): When I was a young calf, my mother took me to the Harvest Supper at the old mill.
 BARNABY (happy, look=camera): Long tables, lanterns, and everybody in the whole valley.
 @memory on
@@ -340,7 +340,7 @@ EZRA (thinking, look=barnaby): Because he made Moss feel at home?
 BARNABY (loving, nod, look=ezra): That's what I learned that night. Good manners aren't for showing what we know. They're for making others feel welcome.
 BARNABY (happy): After supper, I found Moss. I said I was sorry. The next year, we sat together again. And we both slurped.
 @pause 0.6
-EZRA (thinking, look=camera): Pip noticed Grandpa Barnaby's cup. He had the best manners at the whole tea party.
+EZRA (thinking, look=camera): Pip noticed Grandpa Bo's cup. He had the best manners at the whole tea party.
 EZRA (determined, look=barnaby): I need to fix it. Not with a rule. With noticing.
 
 # ---------------------------------------------------------------- RESOLUTION 1: please, Pip (the repair; grace from the littlest)
@@ -353,7 +353,7 @@ EZRA (determined, look=barnaby): I need to fix it. Not with a rule. With noticin
 EZRA (shy, look=pip): Pip? May I please sit with you?
 PIP (surprised, look=ezra): You said please.
 EZRA (guilty, look=pip, shot=close): Pip, I'm sorry I yelled rule seven at you. And I'm sorry I said you were too little.
-EZRA (loving, look=pip): You were the only one who noticed Grandpa Barnaby's cup. You had the best manners at the whole tea party.
+EZRA (loving, look=pip): You were the only one who noticed Grandpa Bo's cup. You had the best manners at the whole tea party.
 @pause 0.8
 PIP (shy, look=ezra): Even with the spill?
 EZRA (loving, nod, look=pip): Even with the spill. Spills wipe up. Noticing is the important part.
@@ -395,10 +395,10 @@ EZRA (happy, look=sunny): Thank you for asking. Please, take two.
 @give water_jug ezra
 EZRA (happy, look=pip): Ready, Pip? Together.
 @sfx pop
-NARRATOR: Ezra held the big teapot. Pip held the very end of the handle. And Grandpa Barnaby's cup was filled first.
+NARRATOR: Ezra held the big teapot. Pip held the very end of the handle. And Grandpa Bo's cup was filled first.
 BARNABY (loving, look=pip): Thank you, Pip. And thank you, Ezra.
 BARNABY (thinking, look=camera): Now, where are my spectacles? I'd like a good look at this lovely tea.
-PIP (happy, point, look=barnaby): Grandpa Barnaby! They're in your teacup!
+PIP (happy, point, look=barnaby): Grandpa Bo! They're in your teacup!
 BARNABY (happy, look=pip): So they are! Well, they wanted to come to the tea party too.
 @give book ezra
 EZRA (proud, look=camera): I made one change to my rule book. A new rule number one.
@@ -463,12 +463,12 @@ BARNABY (happy, look=camera): Fourteen fruits glow. Six to go.
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
 Q: What did Pip notice at the first tea party?
-A: Grandpa Barnaby's cup was empty
+A: Grandpa Bo's cup was empty
 B: The honey cakes were too small
 C: Ezra's rule book was missing
 ANSWER: A
 WHY: Noticing what someone needs is the heart of good manners.
-Q: In Grandpa Barnaby's story, what did old Mr. Elkhorn do when little Moss slurped his soup?
+Q: In Grandpa Bo's story, what did old Mr. Elkhorn do when little Moss slurped his soup?
 A: He told Moss to stop
 B: He slurped his own soup too, so Moss would feel welcome
 C: He left the supper

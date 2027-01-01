@@ -2,9 +2,9 @@ SEASON: 1
 ENGINE: 4
 EPISODE: 10
 VIRTUE: Respecting Elders
-TITLE: Grandpa Barnaby's Long Walk
+TITLE: Grandpa Bo's Long Walk
 MANTRA: Listen to elders with love — their wisdom lights the way.
-LOGLINE: On Grandpa Barnaby's once-a-year Long Walk, the fast young friends race ahead, copy his slow steps and never let him finish, until they take the wrong path at the three gray stones and land in the Bramble Bog, where a slow, kind buffalo sits down in the mud and tells them how his own grandpa once found him in the very same spot.
+LOGLINE: On Grandpa Bo's once-a-year Long Walk, the fast young friends race ahead, copy his slow steps and never let him finish, until they take the wrong path at the three gray stones and land in the Bramble Bog, where a slow, kind buffalo sits down in the mud and tells them how his own grandpa once found him in the very same spot.
 THUMB_TEXT: TOO SLOW, GRANDPA?
 THUMB_CHAR: dash
 THUMB_EMOTION: embarrassed
@@ -12,10 +12,10 @@ THUMB_PROP: mud
 THUMB_SETTING: pond
 
 # Open loops: (1) how did the friends get stuck in the Bramble Bog? (cold open -> Ch4 -> Ch5)
-#             (2) what was Grandpa Barnaby trying to say about the three gray stones? (Ch1 -> Ch2 -> Ch4 -> Story Stone)
+#             (2) what was Grandpa Bo trying to say about the three gray stones? (Ch1 -> Ch2 -> Ch4 -> Story Stone)
 #             (3) the Big Question: why listen to elders, even when they're slow? (recap -> Story Stone -> SEED)
 #             (4) the snail story nobody lets him finish (Ch2 -> resolution, Pip retells it)
-# Visible feeling: Barnaby's shoulders dropping at each giggle; leaves falling as he sits alone; the mud holding
+# Visible feeling: Bo's shoulders dropping at each giggle; leaves falling as he sits alone; the mud holding
 # tighter the more the friends hurry. The way out of the mud is the elder's slow wisdom itself.
 # Not a finale: ten of twenty is halfway. The bog is sticky and silly, never dangerous.
 
@@ -37,11 +37,11 @@ DASH (worried, shout, look=camera): I can't move! I'm the fastest rabbit in the 
 GRACIE (worried, look=dash): Leaping lettuce! My hooves are stuck like jam in a jar!
 SUNNY (surprised, look=ruby): And there's a frog sitting on my head.
 @sfx boing
-PIP (thinking, look=dash): Grandpa Barnaby said something about three gray stones. But we never let him finish.
+PIP (thinking, look=dash): Grandpa Bo said something about three gray stones. But we never let him finish.
 DASH (guilty, look=pip): Because he was too slow. And his stories were too long.
 @pause 1
-NARRATOR: Just this morning, these friends set out on Grandpa Barnaby's Long Walk.
-NARRATOR: So how did they end up stuck in the mud? And what was Grandpa Barnaby trying to tell them?
+NARRATOR: Just this morning, these friends set out on Grandpa Bo's Long Walk.
+NARRATOR: So how did they end up stuck in the mud? And what was Grandpa Bo trying to tell them?
 @sfx whoosh
 
 === TITLE
@@ -88,7 +88,7 @@ DASH (excited, bounce, look=barnaby): Race you to the top!
 BARNABY (happy, headshake, look=dash): It's not a race, Dash. It's a walk. A long, slow walk, with eleven stops, and a story at every one.
 GRACIE (worried, look=dash): Eleven stories?
 SUNNY (happy, look=barnaby): Do the stops have snacks?
-MAPLE (happy, look=sunny): I'll meet you at the top with a picnic supper. Barnaby always gets there just as the sun goes down.
+MAPLE (happy, look=sunny): I'll meet you at the top with a picnic supper. Bo always gets there just as the sun goes down.
 BARNABY (thinking, look=camera): Now, before we go. Where did I put my spectacles?
 ALL (happy): On your head!
 @action barnaby reach
@@ -118,21 +118,21 @@ NARRATOR: Remember those three gray stones. They're going to matter.
 @cast dash 0.6 tired facing=right
 @cast barnaby 0.78 happy facing=left
 @sfx birds
-NARRATOR: Grandpa Barnaby walked very slowly. One big hoof. Then the other.
+NARRATOR: Grandpa Bo walked very slowly. One big hoof. Then the other.
 @action dash tap
 DASH (tired, look=camera): We've been waiting forever. Maybe two forevers.
 BARNABY (happy, look=pip): This is stop number two. Did I ever tell you about the snail who beat me in a race?
 GRACIE (tired, sigh, look=barnaby): Yes, Grandpa. Two times.
 BARNABY (happy, look=gracie): Well, it was a very fast snail. And it was a very hot day...
 @action dash sigh
-NARRATOR: And while Grandpa Barnaby talked, Dash began to copy him.
+NARRATOR: And while Grandpa Bo talked, Dash began to copy him.
 @emotion dash sneaky
 DASH (sneaky, slow, look=gracie): Look at me. I'm a slow old buffalo. One big hoof.
 @action gracie cover
 GRACIE (sneaky, look=dash): Now, where did I put my spectacles?
 @action sunny cover
 @action ruby cover
-NARRATOR: The friends giggled. And Grandpa Barnaby heard every giggle.
+NARRATOR: The friends giggled. And Grandpa Bo heard every giggle.
 @emotion barnaby sad
 PIP (excited, bounce, look=barnaby): Too slow, Grandpa! Too slow!
 @pause 1.2
@@ -142,7 +142,7 @@ NARRATOR (whisper): They didn't know. Not one of them.
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
-Q: Grandpa Barnaby walks slowly and tells long stories. What would you do?
+Q: Grandpa Bo walks slowly and tells long stories. What would you do?
 A: Run on ahead without him
 B: Walk beside him and listen to his story
 C: Copy his slow walk to make friends laugh
@@ -150,7 +150,7 @@ NARRATOR: Your legs want to go fast. What would you do? Say A, B, or C out loud!
 @countdown
 NARRATOR: Waiting for someone slower takes patience. Let's see what the friends do.
 
-# ---------------------------------------------------------------- CH 3: the consequence lands (Barnaby left behind)
+# ---------------------------------------------------------------- CH 3: the consequence lands (Bo left behind)
 === STORY | setting=forest | time=day | music=sad | chapter="Go On Ahead"
 @cast barnaby 0.24 sad facing=right
 @cast lily 0.42 worried facing=left
@@ -177,10 +177,10 @@ BARNABY (loving, look=lily): Go on, Lily. I'm slow, but I always come.
 @pause 0.8
 @emotion barnaby sad
 @action barnaby sigh
-NARRATOR (whisper): And Grandpa Barnaby sat down beside the path, all by himself.
+NARRATOR (whisper): And Grandpa Bo sat down beside the path, all by himself.
 @fx leaves_fall
 @give story_stone barnaby
-NARRATOR (slow): Grandpa Barnaby has walked this path for sixty years. He knows every root, every puddle, and every wrong turn.
+NARRATOR (slow): Grandpa Bo has walked this path for sixty years. He knows every root, every puddle, and every wrong turn.
 BARNABY (sad, whisper, look=camera): I hope they wait for me at the three gray stones.
 @pause 1.2
 
@@ -194,7 +194,7 @@ BARNABY (sad, whisper, look=camera): I hope they wait for me at the three gray s
 @cast ruby 0.62 guilty
 @cast ezra 0.74 happy
 @enter olive 0.88 from=right happy
-OLIVE (surprised, look=dash): Who-who! Halfway already? But where's Barnaby?
+OLIVE (surprised, look=dash): Who-who! Halfway already? But where's Bo?
 DASH (proud, look=olive): Way back there. He's too slow. He told us to go on ahead.
 OLIVE (thinking, look=dash): Did he, now. Well, those legs have been zooming. Let's give them a stretch. You too, at home. Stand up!
 OLIVE (happy, slow): First, walk like a big, slow buffalo. Big, heavy steps. Stomp, stomp.
@@ -214,9 +214,9 @@ OLIVE (loving, breathe, slow): One slow breath in, slow like a buffalo...
 @pause 2
 OLIVE (loving, slow): ...and out. Now sit down, gently.
 @pause 1
-OLIVE (thinking, look=dash): Slow walkers see things fast walkers miss. Let's think it through together. Did Barnaby tell you anything about the way ahead?
+OLIVE (thinking, look=dash): Slow walkers see things fast walkers miss. Let's think it through together. Did Bo tell you anything about the way ahead?
 DASH (happy, shrug, look=olive): Something about stones. We'll figure it out.
-OLIVE (thinking, look=camera): Who-who. I think I'll fly back and walk with Barnaby for a while.
+OLIVE (thinking, look=camera): Who-who. I think I'll fly back and walk with Bo for a while.
 @exit olive to=left
 @enter lily 0.04 from=left sad
 @move lily 0.08
@@ -288,7 +288,7 @@ PIP (loving, look=camera): He'll come. Grandpa's slow, but he always comes.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=6
-Q: Why do you think Grandpa Barnaby kept trying to tell the friends about the three gray stones?
+Q: Why do you think Grandpa Bo kept trying to tell the friends about the three gray stones?
 A: He just wanted to tell a long story
 B: He knew the way, and wanted to keep them safe
 C: He wanted everybody to walk slowly
@@ -344,7 +344,7 @@ OLIVE (loving, look=camera): Who-who. Now that's the sound of good listening.
 @cast ezra 0.76 happy facing=right
 @cast barnaby 0.88 loving facing=left
 @give story_stone barnaby
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his muddy hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his muddy hooves.
 BARNABY (happy, look=dash): When I was a young calf, I was quick. Not as quick as you, Dash. But quick.
 BARNABY (happy): My grandpa, Grandpa Rowan, was the slowest buffalo in the valley. Every year he walked the Long Walk. And one year, he took me.
 BARNABY (guilty): He stopped at every tree and told a story. I rolled my eyes. I copied his slow walk behind his back.
@@ -513,13 +513,13 @@ BARNABY (happy, look=camera): Ten fruits glow. Ten more to grow. Roots first, th
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: What was Grandpa Barnaby trying to tell the friends?
+Q: What was Grandpa Bo trying to tell the friends?
 A: At the three gray stones, go left
 B: Stop number two has snacks
 C: Run as fast as you can
 ANSWER: A
 WHY: He knew the way. The friends just never let him finish.
-Q: In Grandpa Barnaby's story, who came for him when he was stuck in the bog?
+Q: In Grandpa Bo's story, who came for him when he was stuck in the bog?
 A: A fast rabbit
 B: His slow, kind Grandpa Rowan
 C: Nobody came

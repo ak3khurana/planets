@@ -49,7 +49,7 @@ All files are in `/home/user/planets/virtue-valley/`:
 ```
 Welcome to Virtue Valley, where little hearts grow good roots! 🌱🍎
 
-Grandpa Barnaby the water buffalo, Mama Maple the cow, Miss Olive the owl and their friends Gracie the goat, Lily the lamb, little Pip the chick, Ruby the apple, Sunny the banana, Dash the carrot and Ezra the eggplant live in a sunny valley around the Great Virtue Tree. Each time a good root grows in their hearts, a new Virtue Fruit begins to glow.
+Grandpa Bo the water buffalo, Mama Maple the cow, Miss Olive the owl and their friends Gracie the goat, Lily the lamb, little Pip the chick, Ruby the apple, Sunny the banana, Dash the carrot and Ezra the eggplant live in a sunny valley around the Great Virtue Tree. Each time a good root grows in their hearts, a new Virtue Fruit begins to glow.
 
 Every 18–20 minute animated story teaches one virtue a child can live today: honesty, kindness, courage, patience, sharing, good manners, gratitude and more.
 
@@ -119,7 +119,7 @@ The Cracked Honey Pot 🍯 | Honesty for Kids | Virtue Valley Cartoon S1E1
 
 **Tags** (from the kit file):
 ```
-Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, character building for kids, virtues for kids, good habits for kids, kindergarten stories, preschool cartoon, calm cartoons for kids, animal cartoon, fruit cartoon, homeschool, life lessons for kids, honesty, honesty for kids, honesty story, Grandpa Barnaby, Gracie the goat
+Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, character building for kids, virtues for kids, good habits for kids, kindergarten stories, preschool cartoon, calm cartoons for kids, animal cartoon, fruit cartoon, homeschool, life lessons for kids, honesty, honesty for kids, honesty story, Grandpa Bo, Gracie the goat
 ```
 
 **Thumbnail:**
@@ -186,24 +186,24 @@ The Cracked Honey Pot 🍯 Official Trailer | Virtue Valley Kids Cartoon #shorts
 ```
 One little goat. One cracked honey pot. One big secret. 🍯
 
-Meet Gracie, Pip, Grandpa Barnaby, Mama Maple and all their friends in the very first Virtue Valley story, a gentle, funny cartoon about honesty.
+Meet Gracie, Pip, Grandpa Bo, Mama Maple and all their friends in the very first Virtue Valley story, a gentle, funny cartoon about honesty.
 
 ▶ Watch the full episode, "The Cracked Honey Pot", on the Virtue Valley channel.
 #VirtueValley #KidsCartoon #Honesty
 ```
 
 ### S3: A Squirrel with Buffalo Teeth?! (0:35)
-File: `Virtue_Valley_S1E01_Short_S3_squirrel_with_buffalo_teeth.mp4`. Grandpa Barnaby confesses his childhood honey-cake fib: "A squirrel with buffalo teeth!" Pip: "Squirrels don't have buffalo teeth!" Then "the squirrel was me."
+File: `Virtue_Valley_S1E01_Short_S3_squirrel_with_buffalo_teeth.mp4`. Grandpa Bo confesses his childhood honey-cake fib: "A squirrel with buffalo teeth!" Pip: "Squirrels don't have buffalo teeth!" Then "the squirrel was me."
 
 Cover: **A "BUFFALO TEETH?!"**. Alternatives: B "A SQUIRREL DID IT?!", D "SILLY GRANDPA!".
 
 **Title**
 ```
-A Squirrel with Buffalo Teeth?! 🐃😂 Grandpa Barnaby's Silly Secret #shorts
+A Squirrel with Buffalo Teeth?! 🐃😂 Grandpa Bo's Silly Secret #shorts
 ```
 **Description**
 ```
-When Grandpa Barnaby was a little calf, he ate his brother's honey cake... and blamed a squirrel with buffalo teeth! 😂 What happened next is the best part.
+When Grandpa Bo was a little calf, he ate his brother's honey cake... and blamed a squirrel with buffalo teeth! 😂 What happened next is the best part.
 
 ▶ Hear the whole story in "The Cracked Honey Pot" on the Virtue Valley channel.
 #VirtueValley #KidsCartoon #Honesty
@@ -280,8 +280,8 @@ Use the same five videos as they are. The Virtue Valley logo at the top brands e
 - Facebook: `🎉 Virtue Valley is here! Calm, funny cartoon stories that grow good hearts: honesty, kindness and courage for kids 3–8. Episode 1, "The Cracked Honey Pot", is free on YouTube 👉 [link]`
 
 **S3: Buffalo Teeth**
-- TikTok / Reels: `Grandpa Barnaby blamed a squirrel... with BUFFALO TEETH 😂🐃 Kids laugh, then learn why telling the truth makes a heavy heart light. Full episode on YouTube: Virtue Valley (link in bio) #VirtueValley #KidsCartoon #FunnyKids #Honesty`
-- Facebook: `"A squirrel with buffalo teeth!" 😂 Grandpa Barnaby's silly secret, and the brave thing he did next. Full episode for kids 3–8 👉 [link]`
+- TikTok / Reels: `Grandpa Bo blamed a squirrel... with BUFFALO TEETH 😂🐃 Kids laugh, then learn why telling the truth makes a heavy heart light. Full episode on YouTube: Virtue Valley (link in bio) #VirtueValley #KidsCartoon #FunnyKids #Honesty`
+- Facebook: `"A squirrel with buffalo teeth!" 😂 Grandpa Bo's silly secret, and the brave thing he did next. Full episode for kids 3–8 👉 [link]`
 
 **S4: Shake Out the Wiggles**
 - TikTok / Reels: `30-second brain break! 🐥 Stretch up tall, wiggle to your toes, one slow breath. Great before homework, quiet time or dinner. More in the full episode on YouTube: Virtue Valley (link in bio) #BrainBreak #KidsMovement #TeachersOfInstagram #HomeschoolMom #VirtueValley`
@@ -313,7 +313,7 @@ Calm, bright, 18 minutes, made for kids 3–8 and the grown-ups who watch with t
 Which Virtue Valley friend is your child's favorite? 🌱
 ○ Gracie the goat 🐐
 ○ Pip the chick 🐥
-○ Grandpa Barnaby 🐃
+○ Grandpa Bo 🐃
 ○ Dash the carrot 🥕
 ○ Sunny the banana 🍌
 ```

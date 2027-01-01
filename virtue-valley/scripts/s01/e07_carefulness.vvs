@@ -4,7 +4,7 @@ EPISODE: 7
 VIRTUE: Carefulness
 TITLE: The Wobbly Bridge
 MANTRA: Measure twice, cut once — little details hold big things.
-LOGLINE: When a storm washes away the little bridge to Mother Applewood's orchard the day before Apple Picking Day, Gracie and Sunny rush their half with eyeball measuring and one-loop knots, until a soggy sack of potatoes, careful Ezra and Grandpa Barnaby's story of the wren house he built too fast show them that little details hold up big things.
+LOGLINE: When a storm washes away the little bridge to Mother Applewood's orchard the day before Apple Picking Day, Gracie and Sunny rush their half with eyeball measuring and one-loop knots, until a soggy sack of potatoes, careful Ezra and Grandpa Bo's story of the wren house he built too fast show them that little details hold up big things.
 THUMB_TEXT: WILL IT HOLD?
 THUMB_CHAR: gracie
 THUMB_EMOTION: surprised
@@ -45,7 +45,7 @@ SUNNY (surprised, look=gracie): Was that supposed to happen?
 @fx ripple
 NARRATOR: This is Gracie. Fast feet, big heart... and very wet fur.
 NARRATOR: How did one quick little knot make one giant splash?
-EZRA (worried, look=camera, shot=close): And tomorrow, the whole valley has to cross this bridge. Even Grandpa Barnaby.
+EZRA (worried, look=camera, shot=close): And tomorrow, the whole valley has to cross this bridge. Even Grandpa Bo.
 NARRATOR (slow): Can a wobbly bridge ever hold a buffalo?
 @sfx whoosh
 
@@ -257,8 +257,8 @@ GRACIE (worried, look=olive): Check them... one by one? That will take forever.
 @enter ezra 0.88 from=right happy
 @give notebook ezra
 EZRA (loving, look=gracie): Not forever, Gracie. Just carefully.
-GRACIE (worried, look=ezra): But it's almost dark. And tomorrow, the whole valley crosses. Even Grandpa Barnaby.
-SUNNY (worried, look=camera): And Grandpa Barnaby is the biggest of all.
+GRACIE (worried, look=ezra): But it's almost dark. And tomorrow, the whole valley crosses. Even Grandpa Bo.
+SUNNY (worried, look=camera): And Grandpa Bo is the biggest of all.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=6
@@ -292,7 +292,7 @@ SUNNY (happy, look=gracie): That's bananas! She made a joke!
 GRACIE (determined, look=maple): We'll fish them out tomorrow. Every one we can find.
 MAPLE (loving, look=gracie): That's a fine way to make it right.
 @give bread_loaf maple
-MAPLE (happy, look=sunny): Now, will you carry this loaf to Grandpa Barnaby's cottage? He's expecting it.
+MAPLE (happy, look=sunny): Now, will you carry this loaf to Grandpa Bo's cottage? He's expecting it.
 @give bread_loaf sunny
 @run gracie 0.06
 MAPLE (happy, look=gracie): Carefully, Gracie!
@@ -337,7 +337,7 @@ BARNABY (loving, look=gracie): Come and sit, all of you. Let me tell you a story
 @cast barnaby 0.66 loving facing=left
 @give story_stone barnaby
 @pause 0.6
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=gracie): When I was a young calf, a storm blew a little wren's nest right out of our hedge.
 BARNABY (proud): So I said, "Don't worry, Mother Wren. I'll build you a house. By lunchtime!"
 GRACIE (surprised, look=barnaby): By lunchtime? That's what I said!
@@ -541,7 +541,7 @@ B: She rushed and skipped the checks
 C: The potatoes were too bouncy
 ANSWER: B
 WHY: Gracie tied one quick loop and skipped the tug test. Little details hold up big things.
-Q: In Grandpa Barnaby's story, what went wrong with the wren house he built by lunchtime?
+Q: In Grandpa Bo's story, what went wrong with the wren house he built by lunchtime?
 A: The roof dripped on the nest
 B: It was too small for the wrens
 C: It blew away in the breeze

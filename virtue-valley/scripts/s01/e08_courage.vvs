@@ -4,7 +4,7 @@ EPISODE: 8
 VIRTUE: Courage
 TITLE: Lily and the Storm Lantern
 MANTRA: Brave is doing right, even when I'm scared.
-LOGLINE: When a storm rolls into Virtue Valley and little Pip goes back to the Old Oak for Lily's toy lamb, shy Lily, who is scared of thunder, the dark and speaking up, must find her loudest voice and carry the storm lantern down the mushroom path, and Grandpa Barnaby's story of the dark cellar stairs shows her that brave isn't never being scared.
+LOGLINE: When a storm rolls into Virtue Valley and little Pip goes back to the Old Oak for Lily's toy lamb, shy Lily, who is scared of thunder, the dark and speaking up, must find her loudest voice and carry the storm lantern down the mushroom path, and Grandpa Bo's story of the dark cellar stairs shows her that brave isn't never being scared.
 THUMB_TEXT: CAN LILY BE BRAVE?
 THUMB_CHAR: lily
 THUMB_EMOTION: scared
@@ -15,7 +15,7 @@ THUMB_SETTING: forest
 #             (2) the Big Question: is being brave the same as never feeling scared? (recap -> Q2 -> Story Stone -> Honey Milk -> SEED)
 #             (3) Lily's whispered secret, the white-mushroom path (Ch1 -> Ch3 -> Mushroom Path)
 #             (4) Miss Olive's storm rule, "Stay put. A grown-up will come." (Ch1 -> Stay Put -> Mushroom Path -> quiz)
-# Safety: Lily tells the grown-ups; everyone waits indoors until the lightning passes; Mama Maple and Grandpa Barnaby go
+# Safety: Lily tells the grown-ups; everyone waits indoors until the lightning passes; Mama Maple and Grandpa Bo go
 # with her. Pip is shown safe and dry in the Old Oak's hollow before the search, so no child is left in fear.
 # Visible feeling: the little storm cloud over Lily's head; her whisper nobody hears; the lantern shining brighter
 # with every brave step (a picture of courage, not magic).
@@ -306,13 +306,13 @@ NARRATOR: Lily's knees were knocking. And she spoke up anyway. That's what brave
 @prop lantern 0.8 y=table
 @fx rain_on
 @give story_stone barnaby
-LILY (scared, look=barnaby): Grandpa Barnaby, I'm scared of the dark. And thunder. I'm scared of everything.
+LILY (scared, look=barnaby): Grandpa Bo, I'm scared of the dark. And thunder. I'm scared of everything.
 BARNABY (loving, look=lily): Then you and I have something in common.
 LILY (surprised, look=barnaby): You? Scared?
-NARRATOR: While they waited for the lightning to pass, Grandpa Barnaby turned his smooth Story Stone.
+NARRATOR: While they waited for the lightning to pass, Grandpa Bo turned his smooth Story Stone.
 BARNABY (thinking, look=lily): When I was a young calf, I was scared of the dark. Very scared.
 BARNABY (sad): One stormy night, the lamp in our barn went out. My little sister Daisy started to cry.
-BARNABY (thinking): My mother said, "Barnaby, the lamp oil is down in the cellar. Will you fetch it?"
+BARNABY (thinking): My mother said, "Bo, the lamp oil is down in the cellar. Will you fetch it?"
 GRACIE (worried, look=barnaby): The dark cellar?
 BARNABY (guilty, nod, look=gracie): I looked at those dark stairs... and I hid in the hay. I pretended to be asleep.
 @music sad
@@ -511,7 +511,7 @@ B: Go into the woods all alone
 C: Hide under a blanket
 ANSWER: A
 WHY: When someone needs help, telling a grown-up right away is smart, and it's brave too.
-Q: In Grandpa Barnaby's story, what did he sing on the dark cellar stairs?
+Q: In Grandpa Bo's story, what did he sing on the dark cellar stairs?
 A: "Boom, boom, thunder!"
 B: "One step, two step, buffalo step!"
 C: "Ready or not, here I come!"

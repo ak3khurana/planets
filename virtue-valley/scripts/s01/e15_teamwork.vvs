@@ -4,7 +4,7 @@ EPISODE: 15
 VIRTUE: Teamwork
 TITLE: The Great Wagon Race
 MANTRA: Together we're stronger — every friend has a part!
-LOGLINE: Ruby the apple wants to steer, push and decide everything in the Great Wagon Race, until the wobbly wheel Lily warned her about pops off at the bridge, her friends walk away, and one apple can't budge the wagon alone, and Grandpa Barnaby's story of the fallen log the whole valley rolled away, with the best idea from the smallest mouse, helps her find a part for every friend.
+LOGLINE: Ruby the apple wants to steer, push and decide everything in the Great Wagon Race, until the wobbly wheel Lily warned her about pops off at the bridge, her friends walk away, and one apple can't budge the wagon alone, and Grandpa Bo's story of the fallen log the whole valley rolled away, with the best idea from the smallest mouse, helps her find a part for every friend.
 THUMB_TEXT: I'LL DO IT ALL!
 THUMB_CHAR: ruby
 THUMB_EMOTION: determined
@@ -17,8 +17,8 @@ THUMB_SETTING: river
 #             (4) the Big Question: is a team strongest when one does everything, or everyone does something? (recap -> SEED)
 # Visible feeling: Ruby running from the front of the wagon to the back and back again; apples bobbing away
 # down the river; one apple in the rain pulling a wagon that won't move; the Ruby-shaped gap in Miss Olive's circle.
-# The grown-ups' team (Barnaby pulls, Maple steers, Olive flies ahead calling bumps) shows teamwork in passing.
-# Barnaby's Story Stone: as the biggest young calf he tried to shove a fallen log out of the stream alone and sent
+# The grown-ups' team (Bo pulls, Maple steers, Olive flies ahead calling bumps) shows teamwork in passing.
+# Bo's Story Stone: as the biggest young calf he tried to shove a fallen log out of the stream alone and sent
 # the small ones away; the stream kept rising; a field mouse named Tansy said "roll it on round sticks"; the whole
 # valley did its part, and the log rolled. Mother Applewood remembers: she dropped apples for everyone that night.
 
@@ -82,7 +82,7 @@ NARRATOR: Every summer, Virtue Valley has the Great Wagon Race.
 NARRATOR: Each team pulls a wagon full of apples from the orchard, across the meadow, over the river bridge, all the way to the fair.
 APPLEWOOD (happy, look=ruby): And the winners take home the Golden Wheel. Every apple in this wagon is from my branches.
 GRACIE (excited, jump): Leaping lettuce! And this year, the grown-ups have a team too!
-SUNNY (happy, look=camera): Grandpa Barnaby pulls. Mama Maple steers. And Miss Olive flies ahead.
+SUNNY (happy, look=camera): Grandpa Bo pulls. Mama Maple steers. And Miss Olive flies ahead.
 @emotion ruby proud
 RUBY (proud, hips, look=camera): Then our team needs a captain. A natural leader. Somebody who's always right.
 DASH (thinking, look=ruby): Is that... you?
@@ -177,11 +177,11 @@ NARRATOR: Ruby pulled. And pulled. The wagon didn't move. Not one bit.
 @give wagon barnaby
 NARRATOR: Across the bridge came the grown-ups' team, practicing in the rain. Slowly. Together.
 OLIVE (happy, look=maple): Puddle ahead, Maple! A little to the left.
-MAPLE (happy, look=barnaby): Left it is. Steady, Barnaby.
+MAPLE (happy, look=barnaby): Left it is. Steady, Bo.
 BARNABY (happy, look=camera): Oh dear. My spectacles just fell in with the apples.
 MAPLE (joyful, look=barnaby): Got them! Here you go.
 @fx specs_up barnaby
-NARRATOR: Grandpa Barnaby pulled. Mama Maple steered. Miss Olive called the bumps. And they laughed the whole way.
+NARRATOR: Grandpa Bo pulled. Mama Maple steered. Miss Olive called the bumps. And they laughed the whole way.
 @emotion ruby sad
 MAPLE (loving, look=ruby): Ruby, sweet pea, you're soaked. Where's your team?
 RUBY (sad, look=maple): They quit.
@@ -269,7 +269,7 @@ NARRATOR: One apple, one wagon. What does Ruby really need? Think...
 @countdown
 NARRATOR: No apple can do everything. Let's see where Ruby goes to think.
 
-# ---------------------------------------------------------------- CH5: the mentor in the orchard (Mother Applewood and Barnaby)
+# ---------------------------------------------------------------- CH5: the mentor in the orchard (Mother Applewood and Bo)
 === STORY | setting=orchard | time=sunset | music=warm | chapter="Many Branches"
 @cast applewood 0.84 loving
 @cast ruby 0.5 sad facing=right
@@ -287,7 +287,7 @@ APPLEWOOD (loving): Every part does its own job. That's how a tree grows apples.
 @enter barnaby 0.08 from=left thinking
 @fx specs_up barnaby
 BARNABY (thinking, look=camera): Now, where are my spectacles? I need them to find the ripe apples.
-PIP (happy, point, look=barnaby): Grandpa Barnaby, they're on your head. Again.
+PIP (happy, point, look=barnaby): Grandpa Bo, they're on your head. Again.
 @action barnaby reach
 @fx specs_down barnaby
 BARNABY (happy, look=pip): So they are! Thank you, Pip. Spectacles need a team, too.
@@ -298,7 +298,7 @@ BARNABY (loving, look=ruby): Come and sit. Let me tell you a story from when I w
 APPLEWOOD (happy, look=barnaby): Oh, I remember this one.
 @give story_stone barnaby
 
-# ---------------------------------------------------------------- CH6: Barnaby's Story Stone (the log in the stream)
+# ---------------------------------------------------------------- CH6: Bo's Story Stone (the log in the stream)
 === STORY | setting=orchard | time=sunset | music=warm | chapter="The Log in the Stream"
 @cast barnaby 0.16 loving facing=right
 @cast pip 0.36 thinking facing=right
@@ -306,7 +306,7 @@ APPLEWOOD (happy, look=barnaby): Oh, I remember this one.
 @cast applewood 0.84 loving
 @give story_stone barnaby
 @pause 0.6
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (proud, look=ruby): When I was a young calf, I was the biggest calf in the valley. And the strongest.
 BARNABY (thinking): One spring, a great big log fell across the stream. It blocked the water, and the stream began to rise.
 BARNABY (worried): Higher and higher. Soon it would flood the gardens.
@@ -407,7 +407,7 @@ EZRA (thinking, look=ruby): Slow on the bridge. Then fast to the finish.
 @enter sunny 0.3 from=left happy
 SUNNY (happy, look=ruby): Push, Captain!
 RUBY (joyful, cheer): Pushing!
-MAPLE (joyful, look=barnaby): Pull, Barnaby! The children are catching up!
+MAPLE (joyful, look=barnaby): Pull, Bo! The children are catching up!
 BARNABY (happy, look=camera): My old legs are trying their very best!
 @sfx whoosh
 NARRATOR: The grown-ups' wagon. The friends' wagon. Side by side, nose to nose, across the finish line!
@@ -474,8 +474,8 @@ B: The apples were green
 C: It was going to snow
 ANSWER: A
 WHY: Good teammates listen when a friend notices something.
-Q: In Grandpa Barnaby's story, how did they finally move the big log?
-A: Young Barnaby pushed it all by himself
+Q: In Grandpa Bo's story, how did they finally move the big log?
+A: Young Bo pushed it all by himself
 B: They waited for it to float away
 C: Everyone worked together, using the smallest one's idea
 ANSWER: C
@@ -511,7 +511,7 @@ HOST: Tonight, ask your child: what are you good at on a team?
 @give story_stone barnaby
 @sfx birds
 NARRATOR: Next time on Virtue Valley... it's Treasure Day at the Little Acorn School!
-GRACIE (excited, look=barnaby): Grandpa Barnaby, could I borrow your Story Stone? Just for Treasure Day?
+GRACIE (excited, look=barnaby): Grandpa Bo, could I borrow your Story Stone? Just for Treasure Day?
 BARNABY (loving, look=gracie): You may. But I need it back for Story Night.
 GRACIE (proud, look=camera): I'll keep it in the safest place I know. My nook!
 PIP (thinking, look=camera): Gracie's nook has everything in it. Even one sock.

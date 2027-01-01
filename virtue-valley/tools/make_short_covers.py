@@ -591,7 +591,7 @@ def compare_sheet(paths, labels, title, out):
 
 # ------------------------------------------------------------------ Season 1 Episode 1 Shorts (new names, new S3/S4)
 def s3n_a(c):
-    """BUFFALO TEETH?! Grandpa Barnaby grinning, Pip laughing, the honey cake between them."""
+    """BUFFALO TEETH?! Grandpa Bo grinning, Pip laughing, the honey cake between them."""
     background(c, "cottage", "sunset", 900, (540, 1050), sat=1.5)
     sticker(c, lambda k: char(k, "bo", 360, 1960, 2.75, "joyful", arms=(110, 110), head_rot=-6,
                               look=(0.3, 0.0), mouth=0.9, mround=0.3))
@@ -605,7 +605,7 @@ def s3n_a(c):
 
 
 def s3n_b(c):
-    """WHO ATE THE CAKE? Sneaky young-at-heart Barnaby, the cake and two question marks."""
+    """WHO ATE THE CAKE? Sneaky young-at-heart Bo, the cake and two question marks."""
     background(c, "cottage", "day", 1000, (540, 1050), sat=1.45)
     sticker(c, lambda k: char(k, "bo", 340, 1960, 2.75, "sneaky", arms=(40, 90), head_rot=8,
                               look=(0.6, 0.2)))
@@ -681,11 +681,11 @@ COVERS_S1E01 = {
         ("D", "WHO DID IT?", "Mama Maple finds the crack; Gracie hides", s2_d),
         ("E", "NEW EPISODE!", "The whole cast, happy", s2_e)]),
     "S3": ("squirrel_with_buffalo_teeth", "A Squirrel with Buffalo Teeth?!", [
-        ("A", "BUFFALO TEETH?!", "Grandpa Barnaby grinning, Pip laughing, the honey cake", s3n_a),
-        ("B", "A SQUIRREL DID IT?!", "Grandpa Barnaby's honey-cake confession", s3_d),
-        ("C", "WHO ATE THE CAKE?", "Sneaky Barnaby, the cake and a big question mark", s3n_b),
-        ("D", "SILLY GRANDPA!", "Barnaby laughing, Gracie surprised", s3_c),
-        ("E", "GRANDPA'S SECRET", "Barnaby, warm and wise, with the Story Stone", s3_e)]),
+        ("A", "BUFFALO TEETH?!", "Grandpa Bo grinning, Pip laughing, the honey cake", s3n_a),
+        ("B", "A SQUIRREL DID IT?!", "Grandpa Bo's honey-cake confession", s3_d),
+        ("C", "WHO ATE THE CAKE?", "Sneaky Bo, the cake and a big question mark", s3n_b),
+        ("D", "SILLY GRANDPA!", "Bo laughing, Gracie surprised", s3_c),
+        ("E", "GRANDPA'S SECRET", "Bo, warm and wise, with the Story Stone", s3_e)]),
     "S4": ("shake_out_the_wiggles", "Shake Out the Wiggles!", [
         ("A", "WIGGLE TIME!", "Pip mid-wiggle, wings up", s4n_a),
         ("B", "STAND UP & WIGGLE!", "Miss Olive leads, Pip and Dash join in", s4n_b),

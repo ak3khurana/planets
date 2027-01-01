@@ -4,7 +4,7 @@ EPISODE: 5
 VIRTUE: Hard Work
 TITLE: Sunny's Shortcut Garden
 MANTRA: Little by little, day by day — hard work grows the sweetest fruit.
-LOGLINE: Two weeks before the Harvest Garden Contest, sleepy Sunny the banana tries every shortcut and turns his garden into mud soup, until a jug of cream, Grandpa Barnaby's story of the pond he dug as a young calf and little Pip's one patient seed teach him that the sweetest things grow little by little, day by day.
+LOGLINE: Two weeks before the Harvest Garden Contest, sleepy Sunny the banana tries every shortcut and turns his garden into mud soup, until a jug of cream, Grandpa Bo's story of the pond he dug as a young calf and little Pip's one patient seed teach him that the sweetest things grow little by little, day by day.
 THUMB_TEXT: TOO MUCH WATER?
 THUMB_CHAR: sunny
 THUMB_EMOTION: surprised
@@ -18,7 +18,7 @@ THUMB_SETTING: garden
 # Garden layout: Sunny's plot about x 0.38, Pip's seed (pebble) about x 0.5, the shed on the far right.
 # Timeline: Day 1 announcement and flood; Day 2 wiggle break; Day 4 sprouts, the bakery and the story;
 #           Day 5 the repair and the new start; ten mornings of ten tiny minutes; Contest Day.
-# Grandpa Barnaby's story: as a young calf he tried to dig a pond in one giant day (a teacup of mud),
+# Grandpa Bo's story: as a young calf he tried to dig a pond in one giant day (a teacup of mud),
 # then dug ten scoops every morning, all summer. That hole is Lily Pond. It sets up Ezra's ten tiny minutes.
 
 # ---------------------------------------------------------------- HOOK: the flood
@@ -327,7 +327,7 @@ MAPLE (proud, look=sunny): That's hard work, Sunny. A little more, and a little 
 GRACIE (excited, look=maple): Ooh! Is that fresh butter?
 DASH (proud, look=sunny): I smelled it from the meadow. I only ran past the bakery twice.
 @emotion sunny sad
-SUNNY (sad, look=barnaby): Grandpa Barnaby, I can make butter. But my garden is ruined.
+SUNNY (sad, look=barnaby): Grandpa Bo, I can make butter. But my garden is ruined.
 BARNABY (loving, look=sunny): Then come and sit, all of you. Let me tell you a story from long ago.
 
 # ---------------------------------------------------------------- GRANDPA BARNABY'S STORY STONE: the pond he dug as a young calf
@@ -540,7 +540,7 @@ B: His garden turned into mud soup
 C: He grew a banana tree
 ANSWER: B
 WHY: Too much at once makes a mess. Good things grow little by little.
-Q: How did young Grandpa Barnaby dig his pond?
+Q: How did young Grandpa Bo dig his pond?
 A: All at once, in one giant day
 B: The birds dug it for him
 C: Ten scoops every morning, all summer

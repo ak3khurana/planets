@@ -4,7 +4,7 @@ EPISODE: 12
 VIRTUE: Responsibility
 TITLE: Pip's Big Job
 MANTRA: You can count on me — I'll do my part, every time!
-LOGLINE: While Mama Maple is away, little Pip is trusted to water her twelve seedlings every morning and the big kids are trusted to latch the garden gate every night, but when each big kid thinks somebody else did it, the rabbits get in, and it takes the littlest friend standing guard with a lantern, and Grandpa Barnaby's story of Granny Goose's morning milk, for the big kids to make the job their own.
+LOGLINE: While Mama Maple is away, little Pip is trusted to water her twelve seedlings every morning and the big kids are trusted to latch the garden gate every night, but when each big kid thinks somebody else did it, the rabbits get in, and it takes the littlest friend standing guard with a lantern, and Grandpa Bo's story of Granny Goose's morning milk, for the big kids to make the job their own.
 THUMB_TEXT: WHO LEFT IT OPEN?
 THUMB_CHAR: pip
 THUMB_EMOTION: worried
@@ -18,7 +18,7 @@ THUMB_SETTING: garden
 # Visible feeling: three bare stems; Pip asleep on his feet at the gate with a lantern; Gracie's "rock in my
 # tummy"; Pip's checklist suns (one for every morning, even the hard one).
 # Responsibility here is shared-job drift: "everybody's job" became "nobody's job". The repair is to make it yours.
-# Barnaby's Story Stone: as a young calf he skipped carrying the morning milk to Granny Goose to go fishing,
+# Bo's Story Stone: as a young calf he skipped carrying the morning milk to Granny Goose to go fishing,
 # found her waiting at noon with cold porridge and his honey biscuit, told her the true reason, and carried
 # the milk every morning after. She called him her reliable boy: someone you can count on.
 
@@ -316,7 +316,7 @@ NARRATOR: Pip cared. He knew somebody was counting on them. Now, what will the b
 
 # ---------------------------------------------------------------- CH5: the mentor at the cottage; spectacles; "we could just not say anything"
 === STORY | setting=cottage | time=day | music=warm | chapter="Four Knocks on the Door"
-@caption The next morning, at Grandpa Barnaby's cottage...
+@caption The next morning, at Grandpa Bo's cottage...
 @cast barnaby 0.68 thinking facing=left
 @fx specs_up barnaby
 @sfx knock
@@ -325,7 +325,7 @@ NARRATOR: Pip cared. He knew somebody was counting on them. Now, what will the b
 @enter sunny 0.32 from=left sad
 @enter dash 0.42 from=left sad
 BARNABY (thinking): Come in, come in. I'd see who it is, if I could find my spectacles.
-SUNNY (sad, point, look=barnaby): Grandpa Barnaby... they're on your head.
+SUNNY (sad, point, look=barnaby): Grandpa Bo... they're on your head.
 @action barnaby reach
 @fx specs_down barnaby
 BARNABY (happy, look=sunny): So they are! They wanted to get up early too.
@@ -340,7 +340,7 @@ BARNABY (loving, nod, look=sunny): Thank you for telling me the whole thing, Sun
 BARNABY (loving, look=ruby): Sit down, all of you. Let me tell you a story from when I was a young calf.
 @give story_stone barnaby
 
-# ---------------------------------------------------------------- CH6: Barnaby's Story Stone (Granny Goose's morning milk)
+# ---------------------------------------------------------------- CH6: Bo's Story Stone (Granny Goose's morning milk)
 === STORY | setting=cottage | time=day | music=warm | chapter="Granny Goose's Milk"
 @cast ruby 0.14 thinking facing=right
 @cast gracie 0.25 thinking facing=right
@@ -349,7 +349,7 @@ BARNABY (loving, look=ruby): Sit down, all of you. Let me tell you a story from 
 @cast barnaby 0.68 loving facing=left
 @give story_stone barnaby
 @pause 0.6
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=dash): When I was a young calf, I had one job. Every morning, I carried a pail of milk to Granny Goose.
 BARNABY (thinking): She was very old. Her legs were too tired to walk to the farm.
 DASH (thinking, look=barnaby): That sounds like a little job.
@@ -506,7 +506,7 @@ B: Bake the bread
 C: Latch the garden gate
 ANSWER: A
 WHY: Pip watered every morning, even the nibbled seedlings, until they grew new leaves.
-Q: In Grandpa Barnaby's story, what did he do after Granny Goose waited all morning?
+Q: In Grandpa Bo's story, what did he do after Granny Goose waited all morning?
 A: He went fishing again
 B: He told her the true reason, and brought her milk every morning
 C: He hid behind the barn
@@ -543,7 +543,7 @@ HOST: Tonight, ask your child: what job would you like to be all yours this week
 @prop rope 0.46
 @prop sign 0.52
 @sfx birds
-NARRATOR: Next time on Virtue Valley... Grandpa Barnaby puts up a rope beside the river path.
+NARRATOR: Next time on Virtue Valley... Grandpa Bo puts up a rope beside the river path.
 BARNABY (thinking, look=dash): After the rain, the riverbank is soft. Stay on the path, behind the rope.
 DASH (excited, look=camera): Soft? That's okay. I'm fast!
 SUNNY (sneaky, look=dash): And look down there. A shortcut!

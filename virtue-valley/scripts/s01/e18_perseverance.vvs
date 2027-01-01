@@ -4,7 +4,7 @@ EPISODE: 18
 VIRTUE: Perseverance
 TITLE: The Kite That Wouldn't Fly
 MANTRA: Don't give up — try again, a brand-new way!
-LOGLINE: Shy Lily builds her very first kite for Kite Day on the hilltop, but it crashes twenty-six times while everyone else's flies, so she leaves it in the grass and says she's "just not a kite kind of lamb," until little Pip, who keeps getting stuck at twenty-six when he counts, and Grandpa Barnaby's story of the heavy bell he couldn't ring as a young calf help her rest, notice, and try again a brand-new way.
+LOGLINE: Shy Lily builds her very first kite for Kite Day on the hilltop, but it crashes twenty-six times while everyone else's flies, so she leaves it in the grass and says she's "just not a kite kind of lamb," until little Pip, who keeps getting stuck at twenty-six when he counts, and Grandpa Bo's story of the heavy bell he couldn't ring as a young calf help her rest, notice, and try again a brand-new way.
 THUMB_TEXT: ONE MORE TRY?
 THUMB_CHAR: lily
 THUMB_EMOTION: determined
@@ -19,7 +19,7 @@ THUMB_SETTING: hilltop
 # which is not like her; she leaves her kite in the grass. At the end she lets Pip hold the string.
 # Pip's own perseverance runs alongside: he learns to count past twenty, gets stuck at twenty-six, and keeps
 # starting over, cheerfully. His "twenty-seven" and Lily's twenty-seventh try arrive together.
-# Grandpa Barnaby's Story Stone: as a young calf he could not ring the hilltop bell; he pulled harder and
+# Grandpa Bo's Story Stone: as a young calf he could not ring the hilltop bell; he pulled harder and
 # harder, and quit. The old bell-keeper said, "Rest tonight. Tomorrow, watch the bell first." Little pulls at
 # the right moment. He didn't get stronger; he rested, noticed, and tried a new way.
 # Lily's tail is made from her spring wool (her Treasure Day treasure, Ep 16). Never "wind": it is a breeze.
@@ -334,7 +334,7 @@ BARNABY (loving, look=lily): When I was a young calf, that bell and I were not f
 @cast barnaby 0.62 loving facing=left
 @give story_stone barnaby
 @prop kite_broken 0.24
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone in his big hooves.
 BARNABY (thinking, look=lily): When I was a young calf, I was given a very big job. Ringing that bell every evening, to call everyone home.
 @memory on
 BARNABY (proud): I was so proud. I grabbed the rope, and I pulled with all my might.
@@ -487,7 +487,7 @@ B: Kites can't fly on hilltops
 C: Dash was running too fast
 ANSWER: A
 WHY: Lily noticed the short tail and the bending grass. Then she tried a brand-new way.
-Q: In Grandpa Barnaby's story, how did young Barnaby finally ring the big bell?
+Q: In Grandpa Bo's story, how did young Bo finally ring the big bell?
 A: He pulled harder and harder
 B: He rested, watched, and pulled at just the right moment
 C: The old ram rang it for him

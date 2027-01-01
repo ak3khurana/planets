@@ -4,7 +4,7 @@ EPISODE: 17
 VIRTUE: Fairness
 TITLE: Two Halves of the Last Cookie
 MANTRA: Fair shares, fair turns, the same rules for everyone!
-LOGLINE: When Mama Maple's last honey cookie breaks into one big piece and one tiny piece, Sunny the banana keeps the big one and tells little Pip that "little chicks get little halves," until Pip starts going to the back of every line, Sunny hears himself shout "Not fair!", and Grandpa Barnaby's story of a warm peach pie teaches him the fairest rule in the valley: one cuts, the other chooses.
+LOGLINE: When Mama Maple's last honey cookie breaks into one big piece and one tiny piece, Sunny the banana keeps the big one and tells little Pip that "little chicks get little halves," until Pip starts going to the back of every line, Sunny hears himself shout "Not fair!", and Grandpa Bo's story of a warm peach pie teaches him the fairest rule in the valley: one cuts, the other chooses.
 THUMB_TEXT: WHICH HALF?
 THUMB_CHAR: sunny
 THUMB_EMOTION: sneaky
@@ -18,7 +18,7 @@ THUMB_SETTING: bakery
 # to the back of the line by himself; Sunny's pebble lands nowhere near the basket after "Not fair!".
 # Sunny knows the rule when it is about others ("One each. That's fair!", Ch2) and when it is against him
 # (Dash cuts in, Ch4). The test is seeing it when HE is the one with the bigger half.
-# Grandpa Barnaby's Story Stone: as a calf he cut a warm peach pie for himself and his little brother,
+# Grandpa Bo's Story Stone: as a calf he cut a warm peach pie for himself and his little brother,
 # kept the big piece, and heard his brother's tummy rumble that night. His mother's rule the next day:
 # "You cut. Your brother chooses first." He has never cut so carefully in his life.
 # The cookies ride in a basket (there is no single-cookie prop), so the count is told, not shown.
@@ -301,7 +301,7 @@ BARNABY (loving, look=sunny): I know that taste. Come and sit, both of you. Let 
 @cast sunny 0.42 sad facing=right
 @cast barnaby 0.64 loving facing=left
 @give story_stone barnaby
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone in his big hooves.
 BARNABY (thinking, look=sunny): When I was a young calf, I had a little brother. Much littler than me.
 @memory on
 BARNABY (happy): One summer evening, our mother baked one warm peach pie. "Share it," she said.
@@ -317,7 +317,7 @@ BARNABY (sad, slow): That night, in the dark, I heard his tummy rumble. And I co
 @pause 0.8
 BARNABY (thinking, look=sunny): The biggest piece of pie I ever ate. And I can't remember one bite of it.
 BARNABY (happy): The next day, our mother baked another peach pie. And she made a new rule.
-BARNABY (happy, look=camera): "Barnaby, you cut. Your brother chooses first."
+BARNABY (happy, look=camera): "Bo, you cut. Your brother chooses first."
 @emotion sunny surprised
 SUNNY (surprised, look=barnaby): Oh! Then you'd have to cut it really even!
 BARNABY (happy, nod, look=sunny): I measured with a blade of grass. I turned it this way and that way. I squinted.
@@ -473,12 +473,12 @@ B: Little chicks get little halves
 C: You can have the whole thing
 ANSWER: B
 WHY: Sunny made up a rule that was good for Sunny. Little chicks matter just as much as big bananas.
-Q: In Grandpa Barnaby's story, what new rule did his mother give him?
+Q: In Grandpa Bo's story, what new rule did his mother give him?
 A: The biggest calf gets the biggest piece
 B: Whoever is fastest gets the pie
 C: You cut, and your brother chooses first
 ANSWER: C
-WHY: One cuts, the other chooses. So young Barnaby cut the halves exactly the same.
+WHY: One cuts, the other chooses. So young Bo cut the halves exactly the same.
 Q: How did Pip get the first turn at Pebble Toss?
 A: The back of the line went first, because that was the fair rule
 B: He was the biggest one there

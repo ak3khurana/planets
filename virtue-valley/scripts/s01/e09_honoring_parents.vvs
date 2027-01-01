@@ -4,7 +4,7 @@ EPISODE: 9
 VIRTUE: Honoring Parents
 TITLE: The Apple and the Old Tree
 MANTRA: Honor your roots — they help you grow.
-LOGLINE: When Ruby hosts her very first Apple Party, she is embarrassed by Mother Applewood's old song, old stories and old ways, until hurtful words make the leaves fall, and Grandpa Barnaby's story of his papa's booming song sends Ruby home to say sorry, listen all the way to the end, and learn the secret of the crooked branch.
+LOGLINE: When Ruby hosts her very first Apple Party, she is embarrassed by Mother Applewood's old song, old stories and old ways, until hurtful words make the leaves fall, and Grandpa Bo's story of his papa's booming song sends Ruby home to say sorry, listen all the way to the end, and learn the secret of the crooked branch.
 THUMB_TEXT: JUST AN OLD TREE?
 THUMB_CHAR: ruby
 THUMB_EMOTION: guilty
@@ -255,10 +255,10 @@ PIP (shy, look=ruby): I came back. I still want to know about the crooked branch
 RUBY (sad, look=pip): I don't know the story, Pip. I never let her finish. Not once.
 PIP (thinking, look=ruby): Why not?
 RUBY (sad, look=pip): Because it's old.
-PIP (thinking, look=ruby): Grandpa Barnaby is old. His stories are the best ones.
+PIP (thinking, look=ruby): Grandpa Bo is old. His stories are the best ones.
 @pause 1
 @emotion ruby thinking
-RUBY (thinking, look=pip): Pip... will you walk with me to Grandpa Barnaby's?
+RUBY (thinking, look=pip): Pip... will you walk with me to Grandpa Bo's?
 PIP (proud, nod, look=ruby): I'm a very good walker. Very slow.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
@@ -300,12 +300,12 @@ BARNABY (loving, look=ruby): Come and sit, both of you. Let me tell you a story 
 @cast barnaby 0.62 loving facing=left
 @give story_stone barnaby
 @pause 0.6
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (happy, look=ruby): When I was a young calf, my papa was the biggest buffalo in the valley. And the loudest singer.
 BARNABY (happy): He wore a floppy old straw hat, with a hole in the top. And at every Valley Fair, he sang the Old Buffalo Song.
 BARNABY (happy, look=pip): Loud enough to shake the apples off the trees.
 PIP (surprised, look=barnaby): Louder than Lily's shout?
-BARNABY (happy, nod, look=pip): Much louder. And the other calves giggled. "Here comes Barnaby's papa, in his holey old hat!"
+BARNABY (happy, nod, look=pip): Much louder. And the other calves giggled. "Here comes Bo's papa, in his holey old hat!"
 RUBY (guilty, whisper, look=barnaby): That's like my friends.
 @music sad
 BARNABY (guilty, look=ruby): So one year, I said, "Papa, please don't come to the Fair. You embarrass me."
@@ -464,12 +464,12 @@ B: "You're just an old tree!"
 C: "Sing it again!"
 ANSWER: B
 WHY: Unkind words hurt, even when the one we hurt stays quiet.
-Q: In Grandpa Barnaby's story, why did his papa sing the old song so loud?
-A: He sang it all night when baby Barnaby was sick
+Q: In Grandpa Bo's story, why did his papa sing the old song so loud?
+A: He sang it all night when baby Bo was sick
 B: He wanted to be the loudest at the Fair
 C: He was scaring the crows away
 ANSWER: A
-WHY: The old song had love inside it. Young Barnaby just had to ask.
+WHY: The old song had love inside it. Young Bo just had to ask.
 Q: Why is Mother Applewood's big branch so crooked?
 A: She's just very old
 B: A goat climbed on it
@@ -497,7 +497,7 @@ HOST: Researchers found that children who know their family's stories feel more 
 @cast dash 0.3 excited facing=right
 @cast gracie 0.42 excited facing=right
 @cast barnaby 0.66 happy facing=left
-NARRATOR: Next time on Virtue Valley... Grandpa Barnaby's Long Walk!
+NARRATOR: Next time on Virtue Valley... Grandpa Bo's Long Walk!
 BARNABY (happy, look=gracie): Once a year, I walk all the way around the valley, to the top of Lookout Hill. This year, I'd like some company.
 DASH (excited, bounce, look=barnaby): Race you to the top!
 BARNABY (happy, headshake, look=dash): Oh, it's not a race. It's a walk. A long, slow walk, with a story at every stop.

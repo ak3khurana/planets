@@ -4,7 +4,7 @@ EPISODE: 19
 VIRTUE: Helpfulness
 TITLE: Hands for the Harvest
 MANTRA: Ready hands and a happy heart — how can I help?
-LOGLINE: On Harvest Day, with rain clouds on the way, careful Ezra builds a giant Apple-Picker to help bring in Mother Applewood's apples, and he is so busy "helping" that he tells every friend who needs a hand "Not now," until little Pip says it right back to him, and Grandpa Barnaby's story of the lantern he once put down on a flood night shows him that the most helpful hands first ask, "What do you need?"
+LOGLINE: On Harvest Day, with rain clouds on the way, careful Ezra builds a giant Apple-Picker to help bring in Mother Applewood's apples, and he is so busy "helping" that he tells every friend who needs a hand "Not now," until little Pip says it right back to him, and Grandpa Bo's story of the lantern he once put down on a flood night shows him that the most helpful hands first ask, "What do you need?"
 THUMB_TEXT: BUSY HELPING?
 THUMB_CHAR: ezra
 THUMB_EMOTION: excited
@@ -18,7 +18,7 @@ THUMB_SETTING: orchard
 #             (4) Pip's "little hands" (Ch1 -> Ch4 one tiny apple -> resolution: Pip's first apple)
 # Shown, not told: Ezra measures three times and gets three answers; his notebook stays shut; Pip carries
 # one tiny apple with both wings; the ladder wobbles with no one to hold it.
-# Grandpa Barnaby's Story Stone: on a flood night when he was a calf, the whole valley built a wall of sand
+# Grandpa Bo's Story Stone: on a flood night when he was a calf, the whole valley built a wall of sand
 # sacks by the river. His father gave him a lantern to hold up high. He wanted the big job, set the
 # lantern down, and could not budge one sack; in the dark the line stumbled. He picked the lantern back up
 # and held it all night. The wall is still there, grassy now, by the river.
@@ -319,7 +319,7 @@ BARNABY (loving, look=pip): That lumpy one has a story. Come and sit, both of yo
 @cast ezra 0.38 thinking facing=right
 @cast barnaby 0.62 loving facing=left
 @give story_stone barnaby
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone in his big hooves.
 BARNABY (thinking, look=ezra): When I was a young calf, it rained for three days and three nights. This river rose higher and higher.
 @memory on
 @music storm
@@ -482,7 +482,7 @@ B: Not now, I'm busy helping
 C: Go and ask Dash
 ANSWER: B
 WHY: Ezra was so busy with his big machine that he didn't stop for the friends who needed him.
-Q: In Grandpa Barnaby's story, what job did his father give him on the flood night?
+Q: In Grandpa Bo's story, what job did his father give him on the flood night?
 A: Carry the heaviest sacks
 B: Stay home in bed
 C: Hold the lantern up high, so everyone could see

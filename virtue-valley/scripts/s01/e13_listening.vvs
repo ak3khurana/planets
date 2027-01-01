@@ -4,7 +4,7 @@ EPISODE: 13
 VIRTUE: Listening
 TITLE: Stay on the Path
 MANTRA: First I hear, then I do — that's real listening!
-LOGLINE: Grandpa Barnaby asks the friends to stay on the river path because the rain has made the bank soft, and Sunny and Dash hear every word but duck under the rope anyway, until a sticky slide into the mud, little Pip's instant stop, and Barnaby's story of the foggy evening his grandmother's bell brought him home teach them that real listening is hearing, and then doing.
+LOGLINE: Grandpa Bo asks the friends to stay on the river path because the rain has made the bank soft, and Sunny and Dash hear every word but duck under the rope anyway, until a sticky slide into the mud, little Pip's instant stop, and Bo's story of the foggy evening his grandmother's bell brought him home teach them that real listening is hearing, and then doing.
 THUMB_TEXT: STUCK IN MUD!
 THUMB_CHAR: sunny
 THUMB_EMOTION: surprised
@@ -13,12 +13,12 @@ THUMB_SETTING: river
 
 # Open loops: (1) how did they end up in the mud, and will Pip listen when the big kids didn't? (cold open -> Ch3)
 #             (2) Miss Olive's question: hearing or listening? Pip: "Plus feet?" (Ch1 -> wiggle game -> resolution)
-#             (3) Barnaby's "best secret in the valley" at the pond (Ch1 -> resolution 2: the skipping-stone beach)
+#             (3) Bo's "best secret in the valley" at the pond (Ch1 -> resolution 2: the skipping-stone beach)
 #             (4) Sunny's honey cake floats away (Ch3 -> resolution 2, it turns up at the pond, very soggy)
 #             (5) the Big Question: is listening done with ears, or with something more? (recap -> SEED)
 # Visible feeling: muddy to the ears; a bite of riverbank sliding away where they stood; the picnic called
-# off; old Barnaby lifting stones alone at sunset. Pip stops the first time, because a friend said so.
-# Barnaby's Story Stone: as a young calf he kept building his dam when the fog rolled down from Misty Hill,
+# off; old Bo lifting stones alone at sunset. Pip stops the first time, because a friend said so.
+# Bo's Story Stone: as a young calf he kept building his dam when the fog rolled down from Misty Hill,
 # got lost in the white, stood still, listened, and followed his grandmother's porch bell home.
 
 # ---------------------------------------------------------------- HOOK: squelch
@@ -38,7 +38,7 @@ PIP (excited, bounce, look=dash): I'm coming! Me too! Me too!
 @move pip 0.27
 DASH (worried, shout, look=pip): Pip, stop! Stay on the path!
 @pause 1
-NARRATOR (slow): Grandpa Barnaby warned them. They heard every word. So how did they end up down here?
+NARRATOR (slow): Grandpa Bo warned them. They heard every word. So how did they end up down here?
 NARRATOR: And will little Pip listen... when the big kids didn't?
 @sfx whoosh
 
@@ -83,7 +83,7 @@ PIP (thinking, look=olive): Plus feet?
 OLIVE (happy, look=pip): Feet! Let's think about that today.
 @enter barnaby 0.94 from=right happy
 @give rope barnaby
-NARRATOR: Just then, Grandpa Barnaby came along. Slowly, of course. With a long rope and a sign.
+NARRATOR: Just then, Grandpa Bo came along. Slowly, of course. With a long rope and a sign.
 BARNABY (thinking, look=camera): Before your picnic, little ones, listen carefully. Last night's rain soaked the riverbank. It's soft, like pudding.
 SUNNY (excited, look=barnaby): Pudding? Where?
 BARNABY (happy, headshake, look=sunny): Not the eating kind, Sunny. The slippery, sinking kind.
@@ -110,13 +110,13 @@ LILY (thinking, look=camera): I noticed something. Dash and Sunny heard. But the
 @prop rope 0.5
 @prop sign 0.8
 @sfx birds
-NARRATOR: Grandpa Barnaby's rope stretched along the river. Behind it, the path. In front of it, the soft, soft bank.
+NARRATOR: Grandpa Bo's rope stretched along the river. Behind it, the path. In front of it, the soft, soft bank.
 DASH (excited, bounce): Last one to the pond is a soggy noodle!
-EZRA (thinking, look=dash): Grandpa Barnaby said walk. On the path. I wrote it down.
+EZRA (thinking, look=dash): Grandpa Bo said walk. On the path. I wrote it down.
 SUNNY (excited, point): Dash, look! Down there, by the water! Shiny, flat skipping stones!
 DASH (excited, look=sunny): The best ones! And a shortcut to the pond, right along the bank!
 @emotion ruby worried
-RUBY (worried, look=dash): Grandpa Barnaby said stay behind the rope.
+RUBY (worried, look=dash): Grandpa Bo said stay behind the rope.
 DASH (happy, shrug, look=ruby): He meant the little kids. We're fast.
 PIP (thinking, look=ruby): Is the rope only for little kids? I'm a little kid.
 RUBY (loving, look=pip): The rope is for everybody, Pip.
@@ -132,11 +132,11 @@ NARRATOR: Sunny looked at the rope. Dash looked at the rope. The rope just hung 
 === QUESTION | kind=choice | seconds=6
 Q: Sunny and Dash want to duck under the rope. What should they do?
 A: Go quickly, before anyone sees
-B: Stay on the path, like Grandpa Barnaby said
+B: Stay on the path, like Grandpa Bo said
 C: Go, but be extra careful
 NARRATOR: The stones are shiny. The rope is in the way. What should they do? Say A, B, or C!
 @countdown
-NARRATOR: Being careful is good. But Grandpa Barnaby knew something they didn't. Let's see.
+NARRATOR: Being careful is good. But Grandpa Bo knew something they didn't. Let's see.
 
 # ---------------------------------------------------------------- CH3: squelch (the cold open, caught up); Pip stops; the first consequence
 === STORY | setting=river | time=day | bridge=whole | music=tension | chapter="Squelch!"
@@ -232,15 +232,15 @@ OLIVE (loving, nod, look=dash): Let's think about that.
 @prop honey_cakes 0.58 y=table
 MAPLE (happy, look=sunny): Oh, my stars and butter. I found mud in places I didn't know a banana had.
 SUNNY (embarrassed): Behind my peel. Sorry, Mama Maple.
-DASH (angry, hips, look=maple): Grandpa Barnaby worries too much. Ropes are for little kids.
+DASH (angry, hips, look=maple): Grandpa Bo worries too much. Ropes are for little kids.
 SUNNY (sad, look=maple): And now there's no picnic. Everybody's sad, because of us.
 MAPLE (loving, look=sunny): Thank you for telling me how you feel, sweet pea.
-MAPLE (thinking, look=dash): Dash, why do you think Grandpa Barnaby put up that rope?
+MAPLE (thinking, look=dash): Dash, why do you think Grandpa Bo put up that rope?
 DASH (angry, shrug): To spoil our fun?
 @pause 0.6
 PIP (thinking, look=dash): Dash? When you said "Stop!" to me, was that to spoil my fun?
 DASH (surprised, look=pip): No! I said it because... I didn't want you to get stuck, too.
-PIP (happy, look=dash): Oh. Like Grandpa Barnaby's rope.
+PIP (happy, look=dash): Oh. Like Grandpa Bo's rope.
 @pause 1.2
 @emotion dash thinking
 NARRATOR: Dash opened his mouth. Then he shut it again.
@@ -249,7 +249,7 @@ PIP (happy, look=maple): Because Dash is my friend. Friends say stop when it's i
 @sfx knock
 @enter ezra 0.9 from=right worried
 EZRA (worried, look=maple): I measured the broken bend. It's forty hoof-steps long.
-EZRA (sad, look=sunny): And Grandpa Barnaby is down there right now, carrying stones to fix it. All by himself.
+EZRA (sad, look=sunny): And Grandpa Bo is down there right now, carrying stones to fix it. All by himself.
 @emotion sunny sad
 SUNNY (sad, look=dash): With his old back?
 @pause 1
@@ -260,11 +260,11 @@ DASH (sad, look=sunny): Come on, Sunny. Let's go.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=5
-Q: Why did Grandpa Barnaby put up the rope?
+Q: Why did Grandpa Bo put up the rope?
 A: To spoil everybody's fun
 B: To keep his friends safe
 C: Because he really likes rope
-NARRATOR: Why did Grandpa Barnaby put up that rope? Think...
+NARRATOR: Why did Grandpa Bo put up that rope? Think...
 @countdown
 NARRATOR: A warning from someone who loves you isn't there to spoil the fun. It's there to keep you safe.
 
@@ -277,32 +277,32 @@ NARRATOR: A warning from someone who loves you isn't there to spoil the fun. It'
 @sfx birds
 @enter sunny 0.12 from=left sad
 @enter dash 0.22 from=left sad
-NARRATOR: At the broken bend, Grandpa Barnaby was lifting stones. Slowly. One at a time.
+NARRATOR: At the broken bend, Grandpa Bo was lifting stones. Slowly. One at a time.
 @action barnaby sigh
 BARNABY (tired, look=camera): Oof. These old bones are not as quick as they once were.
 SUNNY (sad, whisper, look=dash): He's doing it all by himself. Because of us.
 BARNABY (tired, look=camera): Now, which stones are flat? I could tell, if I had my spectacles.
-DASH (sad, point, look=barnaby): Grandpa Barnaby... they're on your head.
+DASH (sad, point, look=barnaby): Grandpa Bo... they're on your head.
 @action barnaby reach
 @fx specs_down barnaby
 BARNABY (happy, look=dash): So they are! They were watching the river for me.
 @move sunny 0.34
 @move dash 0.44
-SUNNY (worried, look=barnaby): Grandpa Barnaby? Are you mad at us?
+SUNNY (worried, look=barnaby): Grandpa Bo? Are you mad at us?
 BARNABY (loving, headshake, look=sunny): No, Sunny. I was worried. Worried and mad are not the same.
 DASH (sad, look=barnaby): I don't get it. We're fast. We're careful. Why do we have to listen?
 BARNABY (loving, look=dash): That's an honest question, Dash. I like honest questions.
 BARNABY (loving, look=sunny): Sit on this stone with me. Let me tell you a story from when I was a young calf.
 @give story_stone barnaby
 
-# ---------------------------------------------------------------- CH6: Barnaby's Story Stone (the fog and grandmother's bell)
+# ---------------------------------------------------------------- CH6: Bo's Story Stone (the fog and grandmother's bell)
 === STORY | setting=river | time=sunset | bridge=whole | music=warm | chapter="Grandmother's Bell"
 @cast sunny 0.34 thinking facing=right
 @cast dash 0.44 thinking facing=right
 @cast barnaby 0.64 loving facing=left
 @give story_stone barnaby
 @pause 0.6
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=dash): When I was a young calf, my grandmother had one rule for me.
 BARNABY (thinking, look=camera): "When the fog rolls down from Misty Hill, come straight home."
 SUNNY (thinking, look=barnaby): Fog? Like a cloud that sits on the ground?
@@ -346,7 +346,7 @@ SUNNY (determined, nod, look=dash): And the other half is doing.
 @cast dash 0.44 determined facing=right
 @cast barnaby 0.64 loving facing=left
 @prop plank 0.8
-DASH (guilty, look=barnaby, shot=close): Grandpa Barnaby, we heard your warning. But we didn't listen. We're sorry.
+DASH (guilty, look=barnaby, shot=close): Grandpa Bo, we heard your warning. But we didn't listen. We're sorry.
 SUNNY (guilty, look=barnaby): We broke the path, and the picnic. Can we help you fix it?
 BARNABY (loving, look=dash): Thank you, boys. I forgive you. And yes, I would love the help.
 @action barnaby hug
@@ -371,7 +371,7 @@ NARRATOR: So everyone carried stones, until the bend was strong again. Then the 
 @prop sign 0.72
 PIP (proud, look=camera): I painted the new sign. It says, Stay on the Path. With a picture of a banana in mud.
 SUNNY (embarrassed, look=pip): That's... very helpful, Pip.
-DASH (happy, look=pip): Pip, if Grandpa Barnaby says stay behind the rope...
+DASH (happy, look=pip): Pip, if Grandpa Bo says stay behind the rope...
 PIP (happy, look=dash): I stay behind the rope. The very first time. Like you taught me.
 
 # ---------------------------------------------------------------- RESOLUTION 2: the best secret in the valley (the open loops close)
@@ -403,7 +403,7 @@ LILY (surprised, point): I noticed something. Something is floating this way.
 SUNNY (joyful, look=lily): My honey cake! It took the river all the way here!
 @pause 0.6
 SUNNY (embarrassed, look=camera): It's very soggy. I'll let the fish have it.
-PIP (thinking, look=barnaby): Grandpa Barnaby? Is listening with ears, or with feet?
+PIP (thinking, look=barnaby): Grandpa Bo? Is listening with ears, or with feet?
 BARNABY (happy, look=pip): What do you think, Pip?
 PIP (joyful, hop): Both! Ears first. Then feet!
 OLIVE (proud, look=pip): Pip, I think you just answered my question.
@@ -427,7 +427,7 @@ OLIVE (thinking): On this path, we hear it... and then do our own thing anyway.
 @reveal l1
 OLIVE (thinking): We can slide into trouble, like Sunny and Dash in the mud.
 @reveal l2
-OLIVE (sad): And then others have to fix it. Like Grandpa Barnaby, carrying stones.
+OLIVE (sad): And then others have to fix it. Like Grandpa Bo, carrying stones.
 @reveal right
 OLIVE (happy): On this path, we hear it, and then we do it. Ears first, then feet.
 @reveal r1
@@ -459,13 +459,13 @@ BARNABY (happy, look=camera): Thirteen fruits glow. Seven to go.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: Why did Grandpa Barnaby put a rope along the river?
+Q: Why did Grandpa Bo put a rope along the river?
 A: The riverbank was soft after the rain
 B: The river was full of fish
 C: To keep the ducks in
 ANSWER: A
 WHY: He warned the friends because he loved them, and wanted them safe.
-Q: In Grandpa Barnaby's story, what brought him home through the fog?
+Q: In Grandpa Bo's story, what brought him home through the fog?
 A: A lantern
 B: His grandmother's bell
 C: A map
@@ -489,7 +489,7 @@ POINT: Come near, make eye contact, and say it once, calmly. Then thank them for
 POINT: Listening games build self-control. Preschoolers who played circle games like Red Light, Purple Light gained in self-regulation (Tominey & McClelland, 2011).
 TALK: What's the difference between hearing and listening?
 TALK: Which of our family rules keeps you safe?
-HOST: Welcome to the Grown-Ups' Corner. Did you notice that Grandpa Barnaby gave a reason with his warning?
+HOST: Welcome to the Grown-Ups' Corner. Did you notice that Grandpa Bo gave a reason with his warning?
 HOST: When children understand why a rule matters, they are more likely to follow it when no grown-up is watching.
 HOST: And games like Miss Olive Says are real practice. Stopping, waiting, and then doing is a skill that grows with use.
 HOST: Tonight, play one round together. Then ask: which of our family rules keeps you safe?

@@ -4,7 +4,7 @@ EPISODE: 3
 VIRTUE: Compassion
 TITLE: Sunny's Brown Spots
 MANTRA: I see you, I feel with you, I'm here for you.
-LOGLINE: When Sunny the banana wakes up covered in brown spots, one quick joke from Dash sends him hiding in the river reeds, and Dash learns from quiet Lily, little Pip and a story from Grandpa Barnaby's own calf days that compassion doesn't rush past: it stops, comes near and feels with.
+LOGLINE: When Sunny the banana wakes up covered in brown spots, one quick joke from Dash sends him hiding in the river reeds, and Dash learns from quiet Lily, little Pip and a story from Grandpa Bo's own calf days that compassion doesn't rush past: it stops, comes near and feels with.
 THUMB_TEXT: WHY THE SPOTS?
 THUMB_CHAR: sunny
 THUMB_EMOTION: worried
@@ -12,7 +12,7 @@ THUMB_PROP: none
 THUMB_SETTING: river
 
 # Open loops: (1) who said the two little words? (cold open -> Ch2/Ch3)
-#             (2) will anyone stop for Sunny? (cold open -> Ch3 -> Barnaby's story -> resolution)
+#             (2) will anyone stop for Sunny? (cold open -> Ch3 -> Bo's story -> resolution)
 #             (3) what do brown spots really mean? (cold open -> Ch5 -> quiz)
 #             (4) the Big Question in Pip's "pocket" (recap -> SEED)
 # Visible feeling: Sunny's scarf; the music dropping out after the joke; Pip's happy echo;
@@ -343,7 +343,7 @@ NARRATOR: Lily didn't bring things. She brought herself, and she stayed.
 @enter dash 0.18 from=left sad
 NARRATOR: Dash walked all the way to the Virtue Tree. Slowly. It felt very strange.
 BARNABY (thinking): Now, where did I put my spectacles?
-DASH (sad, point, look=barnaby): Grandpa Barnaby... they're on your head.
+DASH (sad, point, look=barnaby): Grandpa Bo... they're on your head.
 @action barnaby reach
 @fx specs_down barnaby
 BARNABY (happy, look=dash): So they are! They like the view from up there.
@@ -359,13 +359,13 @@ DASH (sad, look=barnaby): But I don't know how to fix it slowly.
 @give story_stone barnaby
 BARNABY (loving, look=dash): Come and sit by me. Let me tell you a story from when I was a young calf.
 
-# ---------------------------------------------------------------- CH7: Barnaby's Story Stone (the calf who ran past, then went back)
+# ---------------------------------------------------------------- CH7: Bo's Story Stone (the calf who ran past, then went back)
 === STORY | setting=virtue_tree | time=sunset | music=warm | chapter="The Calf Who Went Back"
 @cast barnaby 0.64 loving facing=left
 @cast dash 0.46 sad facing=right
 @give story_stone barnaby
 @sfx birds
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=dash): When I was a young calf, I was always in a hurry. Just like you.
 DASH (surprised, look=barnaby): You? But you're the slowest walker in the valley!
 BARNABY (happy, nod, look=dash): Now I am. Back then, stopping was the hard part.
@@ -415,7 +415,7 @@ BARNABY (happy, look=camera): Some things are worth doing slowly.
 @fx spots sunny
 @enter dash 0.86 from=right determined
 NARRATOR: This time, Dash didn't run. He walked... and he stopped.
-DASH (determined, look=camera, shot=close): I was the one who ran past. So was Grandpa Barnaby, once. Then he went back.
+DASH (determined, look=camera, shot=close): I was the one who ran past. So was Grandpa Bo, once. Then he went back.
 DASH (determined, look=camera): Now I want to be the one who stops.
 DASH (shy, look=sunny): Sunny? Can I sit with you?
 SUNNY (shy, nod, look=dash): Okay.
@@ -515,7 +515,7 @@ B: He is getting sweeter
 C: He needs a bath
 ANSWER: B
 WHY: As a banana gets ripe, its starch slowly turns into sugar.
-Q: In Grandpa Barnaby's story, what did he do when he climbed out of the mud?
+Q: In Grandpa Bo's story, what did he do when he climbed out of the mud?
 A: He went back to help the little tortoise
 B: He slid down the Mud Slide again
 C: He ran home for a nap

@@ -4,7 +4,7 @@ EPISODE: 6
 VIRTUE: Punctuality
 TITLE: The Balloon Leaves at Nine
 MANTRA: Plan ahead, leave early — being on time shows I care.
-LOGLINE: Dash the carrot is always "just one more minute" late, until the once-a-year Big Sky Balloon lifts off without him and little Pip is left waiting at his gate, and Ezra's backwards plan and Grandpa Barnaby's story of the day his granny waited on the bridge help the fastest carrot in the valley learn that being on time is a way of saying "you matter."
+LOGLINE: Dash the carrot is always "just one more minute" late, until the once-a-year Big Sky Balloon lifts off without him and little Pip is left waiting at his gate, and Ezra's backwards plan and Grandpa Bo's story of the day his granny waited on the bridge help the fastest carrot in the valley learn that being on time is a way of saying "you matter."
 THUMB_TEXT: WAIT FOR ME!
 THUMB_CHAR: dash
 THUMB_EMOTION: worried
@@ -321,7 +321,7 @@ BARNABY (loving, look=dash): Come and sit, both of you. Let me tell you a story 
 @cast barnaby 0.62 loving facing=left
 @give story_stone barnaby
 @pause 0.6
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=dash): When I was a young calf, I lived by the river with my Granny Hazel.
 BARNABY (loving): Every market day, I promised to meet her at the Old Mill Bridge at noon, to carry her honey jars home.
 SUNNY (thinking, look=barnaby): How did you know it was noon? Did you have a clock?
@@ -486,7 +486,7 @@ B: "Let's leave early!"
 C: "Measure twice!"
 ANSWER: A
 WHY: One more minute, then one more, then one more... and the balloon floated away without him.
-Q: In Grandpa Barnaby's story, who waited for him on the hot bridge?
+Q: In Grandpa Bo's story, who waited for him on the hot bridge?
 A: A sleepy turtle
 B: His Granny Hazel
 C: Mama Maple

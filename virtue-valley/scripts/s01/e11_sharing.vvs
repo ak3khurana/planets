@@ -4,7 +4,7 @@ EPISODE: 11
 VIRTUE: Sharing
 TITLE: One Basket of Berries
 MANTRA: Open hands, happy hearts — sharing makes it sweeter!
-LOGLINE: In a dry summer with hardly a berry in Virtue Valley, Gracie the goat climbs to the best berry bush of all and shouts "Finders keepers!", until her full basket leaves her hooves too full to climb and her heart too lonely to smile, and Grandpa Barnaby's story of the giant watermelon he once hid in the barn helps her open her hands.
+LOGLINE: In a dry summer with hardly a berry in Virtue Valley, Gracie the goat climbs to the best berry bush of all and shouts "Finders keepers!", until her full basket leaves her hooves too full to climb and her heart too lonely to smile, and Grandpa Bo's story of the giant watermelon he once hid in the barn helps her open her hands.
 THUMB_TEXT: ALL MINE?
 THUMB_CHAR: gracie
 THUMB_EMOTION: sneaky
@@ -18,7 +18,7 @@ THUMB_SETTING: hilltop
 # Visible feeling: hooves too full of basket to climb, leapfrog, or high-five; berries going warm and squishy;
 # a tummy ache; the basket even joins the wiggle break. Free hooves at the end: Gracie climbs again.
 # Mama Maple never forces the sharing: "They're your berries to choose with."
-# Barnaby's Story Stone: the giant watermelon he hid under the hay. It rolled into this very pond, everyone
+# Bo's Story Stone: the giant watermelon he hid under the hay. It rolled into this very pond, everyone
 # jumped in after it, and his one shared slice was the sweetest he ever tasted.
 
 # ---------------------------------------------------------------- HOOK: full hooves on the hilltop
@@ -293,7 +293,7 @@ NARRATOR: Keeping everything for yourself can feel very lonely. Let's see where 
 @enter pip 0.08 from=left thinking
 NARRATOR: Gracie carried her basket down the hill, all the way to the pond. Pip carried nothing at all.
 BARNABY (thinking): Now, where did I put my spectacles? I had them just now.
-GRACIE (sad, point, look=barnaby): Grandpa Barnaby... they're on your head.
+GRACIE (sad, point, look=barnaby): Grandpa Bo... they're on your head.
 @action barnaby reach
 @fx specs_down barnaby
 BARNABY (happy, look=gracie): So they are! They like to climb, just like you.
@@ -306,11 +306,11 @@ GRACIE (sad, look=barnaby): Now my tummy hurts. My berries are squishy. And I'm 
 @pause 0.8
 BARNABY (loving, nod, look=gracie): Thank you for telling me, Gracie. That took a brave heart.
 @move pip 0.28
-PIP (thinking, look=barnaby): Grandpa Barnaby, did you ever do finders keepers?
+PIP (thinking, look=barnaby): Grandpa Bo, did you ever do finders keepers?
 BARNABY (happy, look=pip): Did I ever. Come and sit, both of you. Let me tell you a story from when I was a young calf.
 @give story_stone barnaby
 
-# ---------------------------------------------------------------- CH6: Barnaby's Story Stone (the giant watermelon)
+# ---------------------------------------------------------------- CH6: Bo's Story Stone (the giant watermelon)
 === STORY | setting=pond | time=sunset | music=warm | chapter="The Giant Watermelon"
 @cast pip 0.28 thinking facing=right
 @cast gracie 0.42 sad facing=right
@@ -318,7 +318,7 @@ BARNABY (happy, look=pip): Did I ever. Come and sit, both of you. Let me tell yo
 @give story_stone barnaby
 @fx fireflies_on
 @pause 0.6
-NARRATOR: Grandpa Barnaby turned his smooth Story Stone over in his big hooves.
+NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=gracie): When I was a young calf, I grew a watermelon. Just one.
 BARNABY (proud, look=pip): But oh, what a watermelon. The biggest in the whole valley. Bigger than me!
 BARNABY (sneaky, look=gracie): I didn't want to share one bite. So I rolled it into the barn and hid it under the hay.
@@ -490,7 +490,7 @@ B: Her hooves were full of her basket
 C: The rock was too slippery
 ANSWER: B
 WHY: When we hold on to everything, our hands can't do the things we love.
-Q: In Grandpa Barnaby's story, what happened to his giant watermelon?
+Q: In Grandpa Bo's story, what happened to his giant watermelon?
 A: It rolled into the pond, and he shared it with his friends
 B: He ate the whole thing by himself
 C: A bird carried it away

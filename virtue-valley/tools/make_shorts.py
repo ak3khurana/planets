@@ -149,7 +149,7 @@ SEASON_SHORTS = {
                     dict(kind="end", vo="Virtue Valley. The Cracked Honey Pot. Watch the full episode now!",
                          head=["WATCH THE", "FULL EPISODE!"])]),
         dict(key="S3", slug="squirrel_with_buffalo_teeth", title=["A SQUIRREL WITH", "BUFFALO TEETH?"], music="episode",
-             name="Grandpa Barnaby's Silly Secret: A Squirrel with Buffalo Teeth!",
+             name="Grandpa Bo's Silly Secret: A Squirrel with Buffalo Teeth!",
              parts=[clip("When I was a calf, I ate my brother's honey cake.", "Squirrels don't have buffalo teeth!", pre=0.5, post=0.6),
                     clip("My brother sat up all night with a broom", "Not real at all.", pre=0.3, post=0.7),
                     dict(kind="end", vo="What will Gracie do next? See the full episode!",

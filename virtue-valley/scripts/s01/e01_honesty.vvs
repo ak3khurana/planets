@@ -4,7 +4,7 @@ EPISODE: 1
 VIRTUE: Honesty
 TITLE: The Cracked Honey Pot
 MANTRA: Tell the truth, set your heart free!
-LOGLINE: Gracie the goat wants to prove she is big enough to help Mama Maple get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Sunny takes the blame and a heavy gray stone follows her everywhere, until Grandpa Barnaby's story of a little calf hiding in a hayloft helps her climb down and tell the truth.
+LOGLINE: Gracie the goat wants to prove she is big enough to help Mama Maple get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Sunny takes the blame and a heavy gray stone follows her everywhere, until Grandpa Bo's story of a little calf hiding in a hayloft helps her climb down and tell the truth.
 THUMB_TEXT: WHO CRACKED IT?
 THUMB_CHAR: gracie
 THUMB_EMOTION: scared
@@ -76,7 +76,7 @@ NARRATOR (slow): Will Gracie tell the truth? Or will she hide it?
 @cast barnaby 0.58 happy
 @cast pip 0.4 excited facing=right
 @sfx birds
-BARNABY (happy, wave, look=camera): Good morning, little ones! I'm Grandpa Barnaby, keeper of the Great Virtue Tree.
+BARNABY (happy, wave, look=camera): Good morning, little ones! I'm Grandpa Bo, keeper of the Great Virtue Tree.
 PIP (excited, bounce, look=camera): And I'm Pip! Peep!
 BARNABY (thinking, point): Long ago, a Golden Blossom glowed up there. Then it faded.
 BARNABY (loving, look=camera): But a tree is only as strong as its roots.
@@ -364,7 +364,7 @@ PIP (thinking, look=gracie): Gracie, why is your face sad when the cakes are hap
 @pause 1.2
 GRACIE (guilty, look=camera, shot=close): Because my heart feels heavy, Pip. So heavy.
 @emotion gracie determined
-GRACIE (determined, nod): I need to talk to Grandpa Barnaby.
+GRACIE (determined, nod): I need to talk to Grandpa Bo.
 @exit gracie to=left
 PIP (excited, hop): Me too! Me too!
 @exit pip to=left
@@ -380,7 +380,7 @@ NARRATOR: Everyone else is laughing. Why isn't Gracie? Think about it...
 NARRATOR: Hiding the truth makes a heart heavy, even in a happy game.
 
 # ---------------------------------------------------------------- CH 5: the mentor (kids still choose for themselves)
-=== STORY | setting=cottage | time=sunset | music=warm | chapter="Grandpa Barnaby's Story Stone"
+=== STORY | setting=cottage | time=sunset | music=warm | chapter="Grandpa Bo's Story Stone"
 @cast barnaby 0.64 thinking
 @fx specs_up barnaby
 @prop story_stone 0.5 y=table
@@ -389,7 +389,7 @@ BARNABY (thinking, think): Come in! Now, where are my spectacles?
 @enter gracie 0.36 from=left sad
 @enter pip 0.24 from=left happy
 @fx stone gracie
-PIP (thinking, point, look=barnaby): Grandpa Barnaby, your glasses are on your head. Are they looking at the sky?
+PIP (thinking, point, look=barnaby): Grandpa Bo, your glasses are on your head. Are they looking at the sky?
 @action barnaby reach
 @fx specs_down barnaby
 BARNABY (happy, look=pip): So they are! Thank you, Pip.
@@ -417,7 +417,7 @@ BARNABY (happy): Come and sit. There's more to my squirrel story.
 BARNABY (happy, look=gracie): It's about a little calf who climbed up into a hayloft.
 GRACIE (surprised, look=barnaby): A climber? Like me?
 
-# ---------------------------------------------------------------- Barnaby's memory: the calf in the hayloft (mistake, heavy feeling,
+# ---------------------------------------------------------------- Bo's memory: the calf in the hayloft (mistake, heavy feeling,
 #                                                                  grace first, brave words, repair); then the link, named by the friend
 === STORY | setting=cottage | time=sunset | music=warm
 @cast pip 0.28 happy facing=right
@@ -612,7 +612,7 @@ B: A heavy gray stone
 C: A friendly butterfly
 ANSWER: B
 WHY: Hiding the truth feels heavy, and it gets heavier the longer we carry it.
-Q: In Grandpa Barnaby's story, how did the little calf make things right?
+Q: In Grandpa Bo's story, how did the little calf make things right?
 A: He stayed up in the hayloft
 B: He told the truth, said sorry, and baked a new honey cake
 C: He blamed the squirrel again
@@ -651,7 +651,7 @@ NARRATOR: Next time on Virtue Valley... Miss Olive's Great Riddle Race! The winn
 RUBY (excited, hips): A riddle race? I always know the answer. Core-rect!
 @emote barnaby zzz
 @sfx snore
-NARRATOR: Grandpa Barnaby is guarding the answer scroll. But his eyes are getting very heavy.
+NARRATOR: Grandpa Bo is guarding the answer scroll. But his eyes are getting very heavy.
 @sfx wind
 @roll scroll 0.36
 @sfx slide
