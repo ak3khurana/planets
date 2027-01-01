@@ -80,6 +80,23 @@ def alpha_expr(ranges):
     return f"alpha(X,Y)*(1-{m})"
 
 
+def size_cap(master):
+    """x264 rate cap so the final stays under VV_WM_MAX_MIB (default 385 MiB, below the 400 MiB
+    delivery limit; 0 = no cap). Quality is still set by the CRF: the cap only bites where a
+    long episode would otherwise run over."""
+    max_mib = float(os.environ.get("VV_WM_MAX_MIB", "385"))
+    if max_mib <= 0:
+        return []
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,bit_rate",
+                          "-of", "json", master], capture_output=True, text=True, check=True).stdout
+    import json
+    info = json.loads(out)
+    dur = float(info["format"]["duration"])
+    abps = sum(int(st.get("bit_rate") or 0) for st in info["streams"] if st.get("codec_type") == "audio")
+    vbps = int((max_mib * 1048576 * 8 / dur - abps) * 0.97)
+    return ["-maxrate", str(vbps), "-bufsize", str(2 * vbps)]
+
+
 def stamp(video, png, n, crf):
     t = tags(video)
     os.makedirs(MASTERS, exist_ok=True)
@@ -99,7 +116,7 @@ def stamp(video, png, n, crf):
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", master] + src + [
            "-filter_complex", wm + f"[0:v][w]overlay=W-w-{MARGIN_R}:{MARGIN_T}:format=auto:shortest=1,format=yuv420p[v]",
            "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", os.environ.get("VV_WM_PRESET", "fast"), "-tune", "animation",
-           "-crf", str(crf), "-x264-params", "keyint=48:min-keyint=24", "-c:a", "copy",
+           "-crf", str(crf)] + size_cap(master) + ["-x264-params", "keyint=48:min-keyint=24", "-c:a", "copy",
            "-map_metadata", "0", "-metadata", f"comment=vv_watermark={n}",
            "-movflags", "+faststart", tmp]
     subprocess.run(cmd, check=True)
