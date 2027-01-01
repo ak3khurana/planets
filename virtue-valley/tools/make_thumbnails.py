@@ -22,6 +22,7 @@ import glob
 import math
 import os
 import random
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -756,6 +757,7 @@ def season_scene(c, h, num, tm="day", zoom=1.12, hero_k=1.0, with_prop=True, her
     hero_s = SEASON_HERO_S.get(cid, 3.3) * hero_k
     mo, mr = SEASON_OPEN.get(emo, (0.3, 0.2))
     sticker(c, lambda k: char(k, cid, hx, 1160, hero_s, emo, mouth=mo, mround=mr, arms=(40, 40),
+                              spots=cid in h.get("_SPOTTED", ()),
                               look=(0.8, -0.15), shock=0.6 if emo in ("scared", "surprised") else 0.0), shadow=0.3)
     emote(c, SEASON_EMOTE.get(emo, "sparkle"), hx + 230, 240)
     big_text(c, two_lines(h.get("THUMB_TEXT", h.get("TITLE", "")).upper()), 1235, 290, accent, maxw=690,
@@ -781,6 +783,16 @@ def prop_fit(pid, s=3.2, box=430):
     return s, cx * s, cy * s
 
 
+def spotted(path):
+    """Characters the script gives spots (@fx spots NAME), so the thumbnail hero matches the story."""
+    from script import ALIAS
+    out = set()
+    for m in re.finditer(r"^@fx spots (\w+)", open(path).read(), re.M):
+        n = m.group(1).lower()
+        out.add(ALIAS.get(n, n))
+    return out
+
+
 def season_front(c, h, num, accent, night, hero_k=1.0, with_prop=True, hero_x=600):
     """The classic thumbnail front (as Ep01-10): a comic sunburst and glow behind the hero, a vignette
     in the virtue colour, the story object on a yellow starburst sticker, big words."""
@@ -801,6 +813,7 @@ def season_front(c, h, num, accent, night, hero_k=1.0, with_prop=True, hero_x=60
     hero_s = SEASON_HERO_S.get(cid, 3.3) * hero_k
     mo, mr = SEASON_OPEN.get(emo, (0.3, 0.2))
     sticker(c, lambda k: char(k, cid, hx, 1160, hero_s, emo, mouth=mo, mround=mr, arms=(40, 40),
+                              spots=cid in h.get("_SPOTTED", ()),
                               look=(0.8, -0.15), shock=0.6 if emo in ("scared", "surprised") else 0.0))
     emote(c, SEASON_EMOTE.get(emo, "sparkle"), hx + 230, 240)
     big_text(c, two_lines(h.get("THUMB_TEXT", h.get("TITLE", "")).upper()), 1235, 290, accent, maxw=690,
@@ -833,6 +846,7 @@ def thumbnail_season(h, out_dir, num):
 def thumbnail(path, out_dir):
     ep, _errs = parse(path)
     h = ep.header
+    h["_SPOTTED"] = spotted(path)
     num = int(h["EPISODE"])
     season_look(h)
     if "SEASON" in h:

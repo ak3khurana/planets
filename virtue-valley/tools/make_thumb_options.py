@@ -300,6 +300,7 @@ SEASON_OPTIONS = [
 def main_season(path):
     from script import parse
     h = parse(path)[0].header
+    h["_SPOTTED"] = mt.spotted(path)
     if "SEASON" not in h:
         raise SystemExit(f"{path}: no SEASON header (use --ep N for the older episodes)")
     num = int(h["EPISODE"])
