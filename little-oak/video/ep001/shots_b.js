@@ -72,7 +72,8 @@ cut(S('a05'), t => {
   let s = oakScene(t, camKF(t, [[S('a05'), [1000, 600, 1.05]], [En('a05'), [1010, 590, 1.1]]]), actOneCast(t), { flash: 1 });
   // little "...." patience dots over Grandpa
   const n = Math.floor(clamp((t - S('a05')) / 1.2) * 4);
-  s += `<g opacity="${f2(env(t, S('a05') + .4, En('a05') - .2, .3, .3))}">${txt(560, 300, '.'.repeat(Math.max(1, n % 5)), { size: 90, fill: '#fff7e6', sw: 10 })}</g>`;
+  const dots = Math.max(1, n % 5);
+  s += `<g opacity="${f2(env(t, S('a05') + .4, En('a05') - .2, .3, .3))}">${STYLE_V2 ? [...Array(dots)].map((_, i) => { const x = 560 + (i - (dots - 1) / 2) * 28; return `<circle cx="${f1(x + 2)}" cy="293" r="9" fill="${V2K.PAL.barkDk}" opacity=".35"/>` + GEO.seedDot(x, 290, 9, V2K.PAL.milk); }).join('') : txt(560, 300, '.'.repeat(dots), { size: 90, fill: '#fff7e6', sw: 10 })}</g>`;
   return s;
 });
 cut(S('a06'), t => oakScene(t, camKF(t, [[S('a06'), [790, 820, 2.4]], [En('a06'), [790, 810, 2.6]]]), actOneCast(t), { flash: 1 }));
@@ -97,7 +98,12 @@ cut(S('a15'), t => {
 cut(S('a16'), t => {
   let s = oakScene(t, camKF(t, [[S('a16'), [1200, 700, 1.35]], [En('a17'), [1180, 700, 1.4]]]), actOneCast(t), { flash: 1 });
   const p = prog(t, W('a16', 'five') - .2, W('a16', 'eight') + .3, Ease.lin);
-  if (p > 0) { const parts = ['5', '+', '2', '+', '1', '=', '8']; let x = 960 - 3 * 90; parts.forEach((ch, i) => { const k = popScale(clamp(p * 7 - i)); if (k > 0) s += `<g transform="translate(${x + i * 90} 240) scale(${f2(k)})">${txt(0, 0, ch, { size: 110, font: 'Caveat', fill: ch === '8' ? '#ffd84a' : '#fff7e6', sw: 12 })}</g>`; }); s += `<g opacity="${f2(prog(t, W('a16', 'trust') - .2, W('a16', 'trust') + .3))}">${txt(960, 330, 'coins entrusted', { size: 40, font: 'Nunito', fill: '#fff7e6', sw: 7 })}</g>`; }
+  if (p > 0 && STYLE_V2) { // style 2: the sum is written on a printed card (ink on cream), the total in vermilion
+    const parts = ['5', '+', '2', '+', '1', '=', '8']; let x = 960 - 3 * 90;
+    s += `<g transform="translate(960 262) scale(${f2(popScale(clamp(p * 7)))}) translate(-960 -262)">${V2K.card(960, 262, 720, 224)}</g>`;
+    parts.forEach((ch, i) => { const k = popScale(clamp(p * 7 - i)); if (k > 0) s += `<g transform="translate(${x + i * 90} 240) scale(${f2(k)})">${V2K.T(0, 0, ch, { size: 110, font: 'Caveat', fill: ch === '8' ? V2K.C.verm : V2K.C.brown })}</g>`; });
+    s += `<g opacity="${f2(prog(t, W('a16', 'trust') - .2, W('a16', 'trust') + .3))}">${V2K.T(960, 330, 'coins entrusted', { size: 40, font: 'Nunito', fill: V2K.C.teal })}</g>`;
+  } else if (p > 0) { const parts = ['5', '+', '2', '+', '1', '=', '8']; let x = 960 - 3 * 90; parts.forEach((ch, i) => { const k = popScale(clamp(p * 7 - i)); if (k > 0) s += `<g transform="translate(${x + i * 90} 240) scale(${f2(k)})">${txt(0, 0, ch, { size: 110, font: 'Caveat', fill: ch === '8' ? '#ffd84a' : '#fff7e6', sw: 12 })}</g>`; }); s += `<g opacity="${f2(prog(t, W('a16', 'trust') - .2, W('a16', 'trust') + .3))}">${txt(960, 330, 'coins entrusted', { size: 40, font: 'Nunito', fill: '#fff7e6', sw: 7 })}</g>`; }
   return s;
 });
 cut(S('a18'), t => oakScene(t, camKF(t, [[S('a18'), [1010, 760, 2.3]], [En('a19'), [1005, 760, 2.55]]]), actOneCast(t), { flash: 1 }) + FX.sparkles(t, 960, 760, 60, 5, 31));
@@ -105,7 +111,8 @@ cut(S('a20'), t => oakScene(t, camKF(t, [[S('a20'), [900, 680, 1.3]], [En('a21')
 cut(S('a22'), t => {
   let s = oakScene(t, camKF(t, [[S('a22'), [880, 650, 1.3]], [En('a24'), [960, 620, 1.1]]]), actOneCast(t), { flash: 1 });
   const p = env(t, S('a22') + 1.6, S('a22') + 3.3, .3, .3);
-  if (p > 0) s += `<g opacity="${f2(p)}">${txt(700, 360, 'Very.', { size: 64, font: 'Caveat', fill: '#fff7e6', sw: 8 })}${t > S('a22') + 2.3 ? txt(880, 400, 'Slowly.', { size: 64, font: 'Caveat', fill: '#fff7e6', sw: 8 }) : ''}</g>`;
+  const cv = (x, y, w) => STYLE_V2 ? V2K.slip(x, y, w, { size: 64, font: 'Caveat', weight: 700 }) : txt(x, y, w, { size: 64, font: 'Caveat', fill: '#fff7e6', sw: 8 });
+  if (p > 0) s += `<g opacity="${f2(p)}">${cv(700, 360, 'Very.')}${t > S('a22') + 2.3 ? cv(880, 400, 'Slowly.') : ''}</g>`;
   return s;
 });
 
@@ -121,7 +128,7 @@ function presentCast(t, o = {}) {
   const glint = env(t, S('a27') + 2.8, S('a27') + 3.5, .1, .4);
   s += A('grandpa', t, { x: gx, y: 1030, s: .85, pose: arrive < 1 ? 'walk' : 'idle', walkPhase: t * 1.4, pant: arrive >= 1 ? env(t, S('a26') - 1, S('a26') + 1.5, .2, .6) : 0, look: lm.grandpa, headDy: 0 });
   // twig and leaf from the "shortcut"
-  if (arrive > .5) s += `<g transform="translate(${gx + 312 * .85 + 30} ${1030 - 196 * .85 - 80}) rotate(20)"><path d="M0 0 L30 -26 M14 -12 l10 6" stroke="#6a4a2e" stroke-width="5"/><path d="M30 -26 q14 -16 26 -4 q-12 14 -26 4z" fill="#7ab85a" stroke="${OUT}" stroke-width="2.5"/></g>`;
+  if (arrive > .5) s += `<g transform="translate(${gx + 312 * .85 + 30} ${1030 - 196 * .85 - 80}) rotate(20)">${STYLE_V2 ? `<path d="M0 0 L30 -26 M14 -12 l10 6" stroke="${V2K.PAL.bark}" stroke-width="5" stroke-linecap="round"/>` + GEO.leaf(40, -34, .4, 52, V2K.PAL.sage) : `<path d="M0 0 L30 -26 M14 -12 l10 6" stroke="#6a4a2e" stroke-width="5"/><path d="M30 -26 q14 -16 26 -4 q-12 14 -26 4z" fill="#7ab85a" stroke="${OUT}" stroke-width="2.5"/>`}</g>`;
   if (glint > 0) s += FX.star(gx + 312 * .85 + 30, 1030 - 196 * .85 - 20, 14 * glint, glint);
   const pipPose = o.pipPose || (t > S('a30') && t < En('a30') ? 'hold' : 'offer');
   s += A('felix', t, { x: FEN_X, y: 1010, s: 1.05, f: -1, pose: o.fPose || (t > S('a33') && t < En('a33') ? 'lean' : 'paw'), mood: o.fMood || 'sly', look: lm.felix });
@@ -143,7 +150,7 @@ cut(S('a29'), t => {
   const push = prog(t, W('a29', 'whose') - 1.2, W('a29', 'whose') + .4, Ease.io);
   let s = squareScene(t, mix([1000, 760, 1.3], [1100, 740, 1.75], push), presentCast(t), { cart: { swingSpin: t } });
   const q = env(t, W('a29', 'whose'), En('a29') + .8, .25, .4);
-  if (q > 0) { const qw = textW('Whose coin is that?', 60, 'Fraunces', 900) + 80; s += `<g transform="translate(720 210) rotate(-2) scale(${f2(popScale(q))})"><rect x="${f1(-qw / 2)}" y="-58" width="${f1(qw)}" height="100" rx="50" fill="#fbf1d6" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/>${txt(0, 12, 'Whose coin is that?', { size: 60, fill: '#6b3f12', stroke: false })}</g>`; }
+  if (q > 0) { const qw = textW('Whose coin is that?', 60, 'Fraunces', 900) + 80; s += `<g transform="translate(720 210) rotate(-2) scale(${f2(popScale(q))})">${STYLE_V2 ? V2K.chip(0, -8, qw, 100, { T: 8, r: 24 }) : `<rect x="${f1(-qw / 2)}" y="-58" width="${f1(qw)}" height="100" rx="50" fill="#fbf1d6" stroke="${OUT}" stroke-width="6" filter="url(#fShadow)"/>`}${txt(0, 12, 'Whose coin is that?', { size: 60, fill: '#6b3f12', stroke: false })}</g>`; }
   return s;
 });
 cut(S('a30'), t => squareScene(t, camKF(t, [[S('a30'), [1230, 820, 1.9]], [En('a30'), [1230, 820, 2.0]]]), presentCast(t, { pipMood: 'excited' }), { cart: { swingSpin: t } }));
@@ -159,7 +166,7 @@ cut(S('a31'), t => {
 cut(S('a33'), t => {
   let s = squareScene(t, camKF(t, [[S('a33'), [1500, 740, 1.35]], [En('a33'), [1560, 740, 1.45]]]), presentCast(t), { cart: { swingSpin: t } });
   const p = prog(t, W('a33', 'possession') - .1, W('a33', 'possession') + .4, Ease.lin) * (1 - prog(t, En('a33') + .2, En('a33') + .6));
-  s += FX.parch(700, 260, 760, 200, txt(0, -18, "\"If it's in my hands...", { size: 46, fill: '#6b3f12', stroke: false, italic: true }) + txt(0, 46, "...it must be mine.\"  Hmm?", { size: 46, fill: '#6b3f12', stroke: false, italic: true }), p, { rot: -2 });
+  s += FX.parch(700, 260, 760, 200, txt(0, -18, STYLE_V2 ? '“If it’s in my hands...' : "\"If it's in my hands...", { size: 46, fill: '#6b3f12', stroke: false, italic: true }) + txt(0, 46, STYLE_V2 ? '...it must be mine.”  Hmm?' : "...it must be mine.\"  Hmm?", { size: 46, fill: '#6b3f12', stroke: false, italic: true }), p, { rot: -2 });
   return s;
 });
 cut(S('a34'), t => squareScene(t, camKF(t, [[S('a34'), [1000, 760, 1.3]], [En('a34'), [960, 740, 1.15]]]), presentCast(t), { cart: { swingSpin: t } }));
@@ -178,23 +185,31 @@ function chalkText(x, y, s, size, reveal, o = {}) {
   const x0 = o.anchor === 'start' ? x : x - w / 2;
   return `<clipPath id="${id}"><rect x="${f1(x0 - 10)}" y="${f1(y - size * 1.1)}" width="${f1((w + 20) * clamp(reveal))}" height="${f1(size * 1.5)}"/></clipPath><g clip-path="url(#${id})"><text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-family="Patrick Hand" font-size="${size}" fill="${o.col || '#f4f1e6'}" opacity=".93">${esc(s)}</text></g>`;
 }
-function chalkIcon(svg, reveal) { return reveal <= 0 ? '' : `<g opacity="${f2(clamp(reveal))}" style="filter:grayscale(1) brightness(2.2) contrast(.8)">${svg}</g>`; }
+// style 2: the icon is redrawn in chalk tones of the label's colour (no CSS filter); style 1 keeps the grey filter
+function chalkIcon(svg, reveal, tint) { return reveal <= 0 ? '' : STYLE_V2 ? `<g opacity="${f2(clamp(reveal))}">${V2K.chalk(svg, tint)}</g>` : `<g opacity="${f2(clamp(reveal))}" style="filter:grayscale(1) brightness(2.2) contrast(.8)">${svg}</g>`; }
+const CK_OWN = STYLE_V2 ? STYLE.mix(STYLE.PAL.honeyLit, STYLE.PAL.milk, .35) : '#ffe9a0', CK_STW = STYLE_V2 ? STYLE.mix(STYLE.PAL.tealLit, STYLE.PAL.milk, .5) : '#bfe6ff';
 function boardContent(t) {
   const flipT = S('s12') + 1.1;
   if (t < flipT + .25) {
     const r1 = prog(t, W('s01', 'today') - .2, W('s01', 'experiment') + .3, Ease.lin), r2 = prog(t, W('s01', 'owner') - .1, W('s01', 'steward') + .4, Ease.lin);
-    return chalkText(0, -70, "Today's experiment:", 46, r1) + chalkText(0, 20, 'OWNER', 70, r2 * 2, { col: '#ffe9a0' }) + chalkText(0, 80, 'or', 40, r2 * 2 - .6) + chalkText(0, 146, 'STEWARD?', 70, r2 * 2 - 1, { col: '#bfe6ff' });
+    return chalkText(0, -70, "Today's experiment:", 46, r1) + chalkText(0, 20, 'OWNER', 70, r2 * 2, { col: CK_OWN }) + chalkText(0, 80, 'or', 40, r2 * 2 - .6) + chalkText(0, 146, 'STEWARD?', 70, r2 * 2 - 1, { col: CK_STW });
   }
   const a = prog(t, flipT + .3, flipT + 1.4, Ease.lin), b = prog(t, flipT + 1.6, flipT + 3.2, Ease.lin);
   let s = `<path d="M0 -150 V160" stroke="#f4f1e6" stroke-width="3" opacity=".5"/>`;
-  s += chalkIcon(`<g transform="translate(-130 -92)">${ICON.crown(1)}</g>`, a * 2) + chalkText(-130, -10, 'OWNER', 52, a * 2 - .4, { col: '#ffe9a0' });
+  s += chalkIcon(`<g transform="translate(-130 -92)">${ICON.crown(1)}</g>`, a * 2, CK_OWN) + chalkText(-130, -10, 'OWNER', 52, a * 2 - .4, { col: CK_OWN });
   s += chalkText(-130, 40, 'the one it truly', 30, a * 2.4 - 1) + chalkText(-130, 74, 'belongs to', 30, a * 2.4 - 1.2);
-  s += chalkIcon(`<g transform="translate(130 -92)">${ICON.gloves(1)}</g>`, b * 2) + chalkText(130, -10, 'STEWARD', 52, b * 2 - .4, { col: '#bfe6ff' });
+  s += chalkIcon(`<g transform="translate(130 -92)">${ICON.gloves(1)}</g>`, b * 2, CK_STW) + chalkText(130, -10, 'STEWARD', 52, b * 2 - .4, { col: CK_STW });
   s += chalkText(130, 36, 'someone trusted to', 27, b * 2.6 - 1) + chalkText(130, 66, 'take care of what', 27, b * 2.6 - 1.15) + chalkText(130, 96, 'belongs to', 27, b * 2.6 - 1.3) + chalkText(130, 126, 'someone else', 27, b * 2.6 - 1.45);
   // goalie doodle
   const g = prog(t, S('s15'), S('s15') + 1.2, Ease.lin);
   if (g > 0) s += `<g opacity="${f2(g)}" transform="translate(-130 136)"><path d="M-30 -30 v40 M-15 -30 v40 M0 -30 v40 M15 -30 v40 M30 -30 v40 M-44 -16 h88 M-44 -2 h88" stroke="#f4f1e6" stroke-width="1.5" opacity=".55" fill="none"/><path d="M-46 12 V-32 H46 V12" stroke="#f4f1e6" stroke-width="4" fill="none"/><circle cx="24" cy="2" r="12" fill="#2f4a3a" stroke="#f4f1e6" stroke-width="3"/><path d="M24 -4 l5 3.5 -2 6 h-6 l-2 -6z" fill="#f4f1e6"/></g>`;
   return s;
+}
+// style 2: the mud tray as flat planes (wood box, lit rim, shaded right side, a wet mud top with a sheen)
+function mudTrayV2() {
+  const { PAL, dk, lit } = V2K, bx = 'M-90 0 L-80 -26 H80 L90 0Z';
+  return `<g transform="translate(1260 768)"><path d="${bx}" fill="${PAL.wood}"/><path d="M40 0 L50 -26 H80 L90 0Z" fill="${dk(PAL.wood, .18)}"/><path d="M-90 0 L-80 -26 H-66 L-74 0Z" fill="${lit(PAL.wood, .12)}"/><path d="M-84 -20 H84 L82 -26 H-82Z" fill="${lit(PAL.wood, .22)}"/>` +
+    `<ellipse cx="0" cy="-26" rx="78" ry="10" fill="${PAL.barkDk}"/><ellipse cx="-14" cy="-28" rx="40" ry="4" fill="${lit(PAL.bark, .12)}" opacity=".7"/></g>`;
 }
 function labCast(t, o = {}) {
   const cast = { hazel: LAB.hx, benny: LAB.bx, sammy: LAB.px, grandpa: 330 };
@@ -206,7 +221,7 @@ function labCast(t, o = {}) {
   s += chalkboard(LAB.board[0], LAB.board[1], 600, 380, flip > .5 || flip === 0 ? boardContent(t) : '', flip > 0 && flip < 1 ? flip : 0);
   s += brassBell(400, 762, t > S('s00') + .1 && t < S('s00') + 2 ? t - (S('s00') + .1) : 0, 1);
   // mud tray on the bench
-  s += `<g transform="translate(1260 768)"><path d="M-90 0 L-80 -26 H80 L90 0Z" fill="#8a5a30" stroke="${OUT}" stroke-width="4"/><ellipse cx="0" cy="-26" rx="78" ry="10" fill="#5a3a20"/></g>`;
+  s += STYLE_V2 ? mudTrayV2() : `<g transform="translate(1260 768)"><path d="M-90 0 L-80 -26 H80 L90 0Z" fill="#8a5a30" stroke="${OUT}" stroke-width="4"/><ellipse cx="0" cy="-26" rx="78" ry="10" fill="#5a3a20"/></g>`;
   // Hazel (goggles for no reason)
   const hPose = t > S('s05') && t < S('s06') + .7 ? 'book' : t > S('s06') + .7 && t < En('s07') + 1 ? 'hug' : t > S('s18') ? 'clip' : 'point';
   s += A('hazel', t, { x: LAB.hx, y: LAB.kidY, s: 1.0, pose: hPose, goggles: true, look: lm.hazel, mood: t > S('s06') + .6 && t < En('s07') ? 'gasp' : (t > S('s18') ? 'wonder' : 'happy') });
@@ -218,14 +233,14 @@ function labCast(t, o = {}) {
     const p = kf(jt, [[0, hand], [.7, [hand[0] - 20, 420]], [1.0, hand], [1.6, [hand[0] + 10, hand[1] - 40]], [2.0, [LAB.bx - 60, LAB.kidY - 120]], [2.4, [1270, 740]], [3, [1270, 745]]]);
     const rot = jt * 720 * (jt < 2.4 ? 1 : 0);
     wh = `<g transform="translate(${f1(p[0])} ${f1(p[1])}) rotate(${f2(rot)})">${ICON.whistle(.7)}</g>`;
-    if (jt > 2.4) wh += `<g transform="translate(1260 742)">${[...Array(8)].map((_, i) => { const a = -Math.PI * (i + .5) / 8, d = (jt - 2.4) * 160; return `<circle cx="${f1(Math.cos(a) * d)}" cy="${f1(Math.sin(a) * d * .8 + (jt - 2.4) * (jt - 2.4) * 300)}" r="7" fill="#5a3a20" opacity="${f2(1 - (jt - 2.4) * 1.5)}"/>`; }).join('')}</g>`;
+    if (jt > 2.4) wh += `<g transform="translate(1260 742)">${[...Array(8)].map((_, i) => { const a = -Math.PI * (i + .5) / 8, d = (jt - 2.4) * 160; return `<circle cx="${f1(Math.cos(a) * d)}" cy="${f1(Math.sin(a) * d * .8 + (jt - 2.4) * (jt - 2.4) * 300)}" r="7" fill="${STYLE_V2 ? V2K.PAL.barkDk : '#5a3a20'}" opacity="${f2(1 - (jt - 2.4) * 1.5)}"/>`; }).join('')}</g>`;
   }
   const behind = jt > 1.6 && jt < 2.1;
   if (behind) s += wh;
   s += A('benny', t, { x: LAB.bx, y: LAB.kidY + 6, s: .98, f: -1, pose: bPose, prop: !(jt > 0 && jt < 3) && t < S('s04'), look: lm.benny, mood: bPose === 'shrug' ? 'cocky' : 'happy', bulbs: 0 });
   if (!behind) s += wh;
   // muddy whistle resting in the tray afterwards
-  if (jt >= 3) s += `<g transform="translate(1270 748) rotate(70)">${ICON.whistle(.6)}</g><path d="M1250 740 q10 -8 20 0" stroke="#5a3a20" stroke-width="6"/>`;
+  if (jt >= 3) s += `<g transform="translate(1270 748) rotate(70)">${ICON.whistle(.6)}</g><path d="M1250 740 q10 -8 20 0" stroke="${STYLE_V2 ? V2K.PAL.barkDk : '#5a3a20'}" stroke-width="6"${STYLE_V2 ? ' stroke-linecap="round"' : ''}/>`;
   // Sammy on the bench
   s += A('sammy', t, { x: LAB.px, y: LAB.py, s: 1.0, pose: 'hold', lift: .7, coinGlow: .6, look: lm.sammy, mood: t > S('s19') && t < En('s19') ? 'wonder' : t > S('s11') && t < En('s11') ? 'think' : 'happy', tagOnCoin: t > S('s18') + 1.4 ? 1 : 0, tagOnBeak: t > S('s18') + 5.4 ? 1 : 0 });
   // Grandpa at the left
@@ -238,28 +253,32 @@ cut(S('s01'), t => labScene(t, camKF(t, [[S('s01'), [1100, 560, 1.12]], [En('s01
 cut(S('s02'), t => labScene(t, camKF(t, [[S('s02'), [1080, 620, 1.4]], [En('s04'), [1120, 600, 1.35]]]), labCast(t)));
 cut(S('s05'), t => labScene(t, camKF(t, [[S('s05'), [640, 640, 1.6]], [En('s05'), [660, 640, 1.75]]]), labCast(t)));
 cut(S('s06'), t => labScene(t, camKF(t, [[S('s06'), [1010, 610, 1.1]], [En('s07'), [1010, 610, 1.12]]]), labCast(t)));
+// style 2: while the two question cards are up (s08-s10) the camera pulls back a little and lifts, so the kids' heads sit
+// below the cards (style 1's framing put Hazel's face behind the "Library book" card); its right edge stops short of the
+// chalkboard's writing, and the THINK cloud sits over the bench front instead of over the kids
+const QCAM = [536, 612, 1.29];
 cut(S('s08'), t => {
-  let s = labScene(t, camKF(t, [[S('s08'), [420, 760, 1.6]], [En('s08'), [460, 740, 1.5]]]), labCast(t));
+  let s = labScene(t, STYLE_V2 ? camKF(t, [[S('s08'), [420, 760, 1.6]], [W('s08', 'whistle') - 1.3, [432, 754, 1.58]], [W('s08', 'whistle') + .15, QCAM], [En('s08'), [538, 611, 1.29]]]) : camKF(t, [[S('s08'), [420, 760, 1.6]], [En('s08'), [460, 740, 1.5]]]), labCast(t));
   const p = prog(t, W('s08', 'whistle') - .3, W('s08', 'whistle') + .2, Ease.lin), p2 = prog(t, W('s08', 'library') - .3, W('s08', 'library') + .2, Ease.lin);
   s += qPanels(t, p, p2, 0);
   return s;
 });
 function qPanels(t, p, p2, ans) {
   let s = '';
-  const mud = `<ellipse cx="0" cy="40" rx="120" ry="26" fill="#6a4426"/><ellipse cx="0" cy="34" rx="100" ry="18" fill="#7a5434"/>`;
+  const mud = STYLE_V2 ? `<ellipse cx="0" cy="40" rx="120" ry="26" fill="${V2K.PAL.bark}"/><ellipse cx="0" cy="34" rx="100" ry="18" fill="${V2K.lit(V2K.PAL.bark, .1)}"/><ellipse cx="-30" cy="30" rx="44" ry="5" fill="${V2K.lit(V2K.PAL.bark, .24)}" opacity=".7"/>` : `<ellipse cx="0" cy="40" rx="120" ry="26" fill="#6a4426"/><ellipse cx="0" cy="34" rx="100" ry="18" fill="#7a5434"/>`;
   s += FX.parch(560, 250, 480, 300, mud + `<g transform="translate(0 6) rotate(70)">${ICON.whistle(.8)}</g>` + txt(0, -96, "Benny's whistle", { size: 38, fill: '#6b3f12', stroke: false }) + (ans > 0 ? `<g opacity="${f2(ans)}">${`<g transform="translate(-150 112) scale(.4)">${ICON.crown(1)}</g>`}${txt(20, 124, "Owner: Benny", { size: 34, font: 'Nunito', fill: '#2a86b8', stroke: false })}</g>` : ''), p);
   s += FX.parch(1360, 250, 480, 300, mud + `<g transform="translate(0 4) rotate(-80) scale(.8)">${ICON.book(1)}</g>` + txt(0, -96, 'Library book', { size: 38, fill: '#6b3f12', stroke: false }) + (ans > 0 ? `<g opacity="${f2(ans)}">${`<g transform="translate(-170 112) scale(.4)">${ICON.crown(1)}</g>`}${txt(20, 124, 'Owner: the library', { size: 34, font: 'Nunito', fill: '#2a86b8', stroke: false })}</g>` : ''), p2);
   return s;
 }
 cut(S('s09'), t => {
-  let s = labScene(t, [460, 740, 1.5], labCast(t));
+  let s = labScene(t, STYLE_V2 ? [538, 611, 1.29] : [460, 740, 1.5], labCast(t));
   s += qPanels(t, 1, 1, 0);
   const fr = (t - S('s09')) / (En('s09') - S('s09'));
-  s += FX.think(960, 760, B('s09').prompt, prog(t, S('s09'), S('s09') + .4, Ease.lin), fr);
+  s += FX.think(STYLE_V2 ? 1040 : 960, STYLE_V2 ? 900 : 760, B('s09').prompt, prog(t, S('s09'), S('s09') + .4, Ease.lin), fr);
   return s;
 });
 cut(S('s10'), t => {
-  let s = labScene(t, camKF(t, [[S('s10'), [460, 740, 1.5]], [En('s10'), [520, 720, 1.4]]]), labCast(t));
+  let s = labScene(t, camKF(t, STYLE_V2 ? [[S('s10'), [538, 611, 1.29]], [En('s10'), [542, 606, 1.28]]] : [[S('s10'), [460, 740, 1.5]], [En('s10'), [520, 720, 1.4]]]), labCast(t));
   const out = 1 - prog(t, En('s10') - .1, En('s10') + .4);
   s += qPanels(t, out, out, prog(t, W('s10', 'whistle') - .1, W('s10', 'library') + .3, Ease.lin));
   return s;

@@ -104,6 +104,7 @@ const TB = {
 
   // sticker headline: chunky 3D extrusion, white outer rim, dark outline, gradient face, soft shadow
   word(x, y, str, o = {}) {
+    if (STYLE_V2) return TB.wordV2(x, y, str, o);
     const size = o.size || 180, fam = o.font || 'Fraunces', wt = o.weight || 900;
     const rimF = o.rim || .3;
     let sz = size;
@@ -133,13 +134,44 @@ const TB = {
     return s + `</g>`;
   },
 
-  // oak leaf (points up, about 100 units tall)
-  leaf: (x, y, s = 1, rot = 0, col = '#5fa83e') => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${s})"><path d="M0 50 C-4 32 -20 34 -26 22 C-18 17 -16 10 -24 2 C-16 -2 -14 -9 -20 -18 C-10 -18 -8 -27 -12 -36 C-4 -34 -2 -44 0 -50 C2 -44 4 -34 12 -36 C8 -27 10 -18 20 -18 C14 -9 16 -2 24 2 C16 10 18 17 26 22 C20 34 4 32 0 50Z" fill="${col}" stroke="#2a1608" stroke-width="5"/><path d="M0 48 V-40 M0 10 L-14 0 M0 -12 L12 -20" stroke="#2a1608" stroke-width="3.5" fill="none" opacity=".55"/></g>`,
+  // style 2: the same headline cut from paper: soft cast shadow, a flat extrusion, a wide dark-brown rim (the card
+  // it is cut from), then a flat face with a lower shade band; no gradient, no ink outline, no gloss
+  wordV2(x, y, str, o = {}) {
+    const size = o.size || 180, fam = o.font || 'Fraunces', wt = o.weight || 900, rimF = o.rim || .3;
+    let sz = size;
+    if (o.max) for (let k = 0; k < 4; k++) sz = Math.min(size, sz * o.max / (textW(str, sz, fam, wt, o.ls === undefined ? Math.round(sz * .02) : o.ls) + sz * rimF));
+    const ls = o.ls === undefined ? Math.round(sz * .02) : o.ls;
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${o.anchor || 'middle'}" font-family="${fam}" font-weight="${wt}" font-size="${f1(sz)}"${ls ? ` letter-spacing="${ls}"` : ''}`;
+    const e = esc(str), fid = uid('tbWs'), cid = uid('tbWc');
+    const rim = '#4a2c1c', side = STYLE.dk(rim, .35), face = o.fill || '#ffd21f', shade = o.bot || '#ff9d0a';
+    let s = `<defs><filter id="${fid}" x="-20%" y="-40%" width="140%" height="190%"><feGaussianBlur stdDeviation="${f1(sz * .07)}"/></filter><clipPath id="${cid}"><rect x="-4000" y="${f1(y - sz * .28)}" width="9000" height="${f1(sz * .6)}"/></clipPath></defs>`;
+    s += `<g${o.rot ? ` transform="rotate(${o.rot} ${f1(x)} ${f1(y)})"` : ''}>`;
+    const rimW = sz * rimF * .72;
+    s += `<text ${a} fill="#0e0702" stroke="#0e0702" stroke-width="${f1(rimW)}" stroke-linejoin="round" transform="translate(${f1(sz * .05)} ${f1(sz * .16)})" opacity=".5" filter="url(#${fid})">${e}</text>`;
+    const depth = o.depth === undefined ? .075 : o.depth, steps = 6;
+    for (let k = steps; k >= 1; k--) s += `<text ${a} fill="${side}" stroke="${side}" stroke-width="${f1(rimW)}" stroke-linejoin="round" transform="translate(${f1(sz * depth * .35 * k / steps)} ${f1(sz * depth * k / steps)})">${e}</text>`;
+    s += `<text ${a} fill="${rim}" stroke="${rim}" stroke-width="${f1(rimW)}" stroke-linejoin="round">${e}</text>`;
+    s += `<text ${a} fill="${face}">${e}</text><text ${a} fill="${shade}" clip-path="url(#${cid})">${e}</text>`;
+    return s + `</g>`;
+  },
+
+  // oak leaf (points up, about 100 units tall); style 2: the engine's flat two-tone oak leaf
+  leaf: (x, y, s = 1, rot = 0, col = '#5fa83e') => STYLE_V2 ? GEO.leaf(x, y + 8 * s, s * 1.5, rot, col === '#5fa83e' ? STYLE.PAL.moss : STYLE.mix(col, STYLE.PAL.moss, .55)) : `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${s})"><path d="M0 50 C-4 32 -20 34 -26 22 C-18 17 -16 10 -24 2 C-16 -2 -14 -9 -20 -18 C-10 -18 -8 -27 -12 -36 C-4 -34 -2 -44 0 -50 C2 -44 4 -34 12 -36 C8 -27 10 -18 20 -18 C14 -9 16 -2 24 2 C16 10 18 17 26 22 C20 34 4 32 0 50Z" fill="${col}" stroke="#2a1608" stroke-width="5"/><path d="M0 48 V-40 M0 10 L-14 0 M0 -12 L12 -20" stroke="#2a1608" stroke-width="3.5" fill="none" opacity=".55"/></g>`,
 
   // series badge, top-left: oak leaf + LITTLE OAK + EP n
   badge(ep = 1, x = 34, y = 30, sc = 1) {
     const w1 = textW('LITTLE OAK', 40, 'Fraunces', 900, 2) + 120, pw = textW('EP ' + ep, 36, 'Nunito', 1000, 1) + 36;
     let s = `<g transform="translate(${x} ${y}) scale(${sc})">`;
+    if (STYLE_V2) {
+      // style 2: a teal-framed cream pill and a honey EP chip, no outlines
+      const P = STYLE.PAL, W = w1 + pw + 18;
+      s += `<rect x="6" y="10" width="${f1(W)}" height="78" rx="39" fill="#3a2117" opacity=".32"/><rect x="0" y="0" width="${f1(W)}" height="78" rx="39" fill="${P.tealDk}"/>`;
+      s += `<rect x="6" y="6" width="${f1(W - 12)}" height="66" rx="33" fill="${P.milk}"/>` + TB.leaf(48, 39, .62, -18);
+      s += `<text x="88" y="53" font-family="Fraunces" font-weight="900" font-size="40" letter-spacing="2" fill="${P.mossDk}">LITTLE OAK</text>`;
+      s += `<rect x="${f1(w1)}" y="12" width="${f1(pw)}" height="54" rx="27" fill="${P.honey}"/><path d="M${f1(w1)} 39 H${f1(w1 + pw)} a27 27 0 0 1 -27 27 H${f1(w1 + 27)} a27 27 0 0 1 -27 -27Z" fill="${P.ochre}"/>`;
+      s += `<text x="${f1(w1 + pw / 2)}" y="52" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="36" letter-spacing="1" fill="${P.barkDk}">EP ${ep}</text>`;
+      return s + `</g>`;
+    }
     s += `<rect x="4" y="9" width="${f1(w1 + pw + 18)}" height="78" rx="39" fill="#1c0f08" opacity=".5"/>`;
     s += `<rect x="0" y="0" width="${f1(w1 + pw + 18)}" height="78" rx="39" fill="#fff7e2" stroke="#2a1608" stroke-width="5"/>`;
     s += TB.leaf(48, 39, .62, -18);
@@ -173,7 +205,7 @@ const TB = {
   spark: (x, y, r, col = '#fff6c0', op = 1) => `<path transform="translate(${f1(x)} ${f1(y)})" d="M0 ${-r} L${f1(r * .22)} ${f1(-r * .22)} L${r} 0 L${f1(r * .22)} ${f1(r * .22)} L0 ${r} L${f1(-r * .22)} ${f1(r * .22)} L${-r} 0 L${f1(-r * .22)} ${f1(-r * .22)}Z" fill="${col}" opacity="${op}"/>`,
   // big shiny coin with an outline and a glow, for when the rig's own coin is too small
   bigCoin(x, y, r, glow = 1, o = {}) {
-    let s = glow ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 2.6 * glow)}" fill="url(#gGlow)"/>` : '';
+    let s = glow ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 2.6 * glow)}" fill="url(#${STYLE_V2 ? 'stGlow' : 'gGlow'})"/>` : '';
     s += `<circle cx="${f1(x + r * .03)}" cy="${f1(y + r * .07)}" r="${f1(r)}" fill="#7a4a06"/>`;
     s += coin(x, y, r, { spin: o.spin });
     s += TB.spark(x - r * .42, y - r * .42, r * .3);
@@ -218,6 +250,8 @@ THUMBS.push({
 function tbTag(ax, ay, hx, hy, k, rot, o = {}) {
   // godTag's hole sits at local (-63, 0); place the tag so the hole lands on (hx, hy)
   const a = rot * Math.PI / 180, tx = hx + 63 * k * Math.cos(a), ty = hy + 63 * k * Math.sin(a);
+  const sq = `M${f1(ax)} ${f1(ay)} Q${f1((ax + hx) / 2 + (o.sag || 0))} ${f1((ay + hy) / 2 + 30)} ${f1(hx)} ${f1(hy)}`;
+  if (STYLE_V2) return `<path d="${sq}" fill="none" stroke="${STYLE.PAL.ochreDk}" stroke-width="${f1(2.4 * k)}" stroke-linecap="round"/>` + godTag(tx, ty, k, rot, { string: false });
   let s = `<path d="M${f1(ax)} ${f1(ay)} Q${f1((ax + hx) / 2 + (o.sag || 0))} ${f1((ay + hy) / 2 + 30)} ${f1(hx)} ${f1(hy)}" fill="none" stroke="#2a1608" stroke-width="${f1(3.2 * k)}"/>`;
   s += `<path d="M${f1(ax)} ${f1(ay)} Q${f1((ax + hx) / 2 + (o.sag || 0))} ${f1((ay + hy) / 2 + 30)} ${f1(hx)} ${f1(hy)}" fill="none" stroke="#c9a46a" stroke-width="${f1(1.6 * k)}"/>`;
   return s + godTag(tx, ty, k, rot, { string: false });
@@ -257,6 +291,7 @@ THUMBS.push({
 
 // the snapped Sparkle Swing seat: plain grey twig under a coat of pink paint and glitter
 function tbStick(x, y, rot, len, k = 1) {
+  if (STYLE_V2) return tbStickV2(x, y, rot, len, k);
   let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${k})">`;
   g += `<path d="M0 -30 H${len} l22 12 l-16 10 l24 10 l-20 10 l10 14 H0Z" fill="#a39d90" stroke="#2a1608" stroke-width="9"/>`;
   g += `<path d="M${len - 4} -18 l14 8 M${len - 2} 6 l16 6" stroke="#6f6a60" stroke-width="5"/>`;
@@ -265,6 +300,20 @@ function tbStick(x, y, rot, len, k = 1) {
   g += `<path d="M${len * .66} -30 q14 12 2 26 h30 q-10 -14 6 -26z" fill="#a39d90"/>`;
   g += `<path d="M${len * .4} -6 h40 M${len * .43} 12 h26" stroke="#857f73" stroke-width="4"/>`;
   g += `<path d="M14 -14 H${len * .26}" stroke="#ffd3e8" stroke-width="9"/>`;
+  [[30, 10], [70, -12], [len * .2, 14], [len * .55, -16], [len * .8, 8]].forEach(([px, py], i) => g += TB.spark(px, py, 7 + (i % 2) * 4, '#fff6c0'));
+  return g + `</g>`;
+}
+
+// style 2: the same stick in flat planes: grey wood with a shade band, rose paint in two tones, chipped patches
+function tbStickV2(x, y, rot, len, k = 1) {
+  const P = STYLE.PAL, gw = P.grey, gd = P.greyD, pk = P.rose;
+  let g = `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${k})">`;
+  g += `<path d="M0 -30 H${len} l22 12 l-16 10 l24 10 l-20 10 l10 14 H0Z" fill="${gw}"/><path d="M0 8 H${len + 6} l24 10 l-20 10 l10 2 H0Z" fill="${gd}" opacity=".55"/>`;
+  g += `<path d="M${len - 4} -18 l14 8 M${len - 2} 6 l16 6" stroke="${gd}" stroke-width="5" stroke-linecap="round"/>`;
+  g += `<rect x="0" y="-30" width="${len - 20}" height="60" rx="14" fill="${pk}"/><path d="M0 4 H${len - 20} V16 a14 14 0 0 1 -14 14 H14 a14 14 0 0 1 -14 -14Z" fill="${STYLE.dk(pk, .16)}"/>`;
+  g += `<path d="M${len * .34} -30 q22 18 4 60 h54 q-20 -30 8 -60z" fill="${gw}"/><path d="M${len * .66} -30 q14 12 2 26 h30 q-10 -14 6 -26z" fill="${gw}"/>`;
+  g += `<path d="M${len * .4} -6 h40 M${len * .43} 12 h26" stroke="${gd}" stroke-width="4" stroke-linecap="round"/>`;
+  g += `<path d="M14 -16 H${len * .26}" stroke="${P.roseLit}" stroke-width="9" stroke-linecap="round"/>`;
   [[30, 10], [70, -12], [len * .2, 14], [len * .55, -16], [len * .8, 8]].forEach(([px, py], i) => g += TB.spark(px, py, 7 + (i % 2) * 4, '#fff6c0'));
   return g + `</g>`;
 }
@@ -281,9 +330,10 @@ THUMBS.push({
     // Felix, panicking
     s += TB.pop(CH.felix({ x: 460, y: 1570, s: 5.25, t: .2, pose: 'shrug', mood: 'panic', talk: .55, look: [1, .45], tilt: 6 }),
       { rims: [{ col: '#ffd0f4', op: .9, d: 30, blur: 8, light: [1, -.4], inset: 18 }], shade: { col: '#3a0a50', op: .45, d: 170, blur: 55, light: [1, -.4] }, shadow: { dx: 24, dy: 30, blur: 28, op: .5 } });
-    s += `<path d="M935 250 q20 36 0 56 q-20 -20 0 -56z" fill="#bfe6ff" stroke="#2a1608" stroke-width="6"/><path d="M985 330 q14 26 0 42 q-14 -16 0 -42z" fill="#bfe6ff" stroke="#2a1608" stroke-width="5"/>`;
+    if (STYLE_V2) { const dl = STYLE.mix(STYLE.PAL.tealLit, STYLE.PAL.milk, .45), dd = STYLE.PAL.tealLit; s += `<path d="M935 250 q20 36 0 56 q-20 -20 0 -56z" fill="${dl}"/><path d="M935 250 q20 36 0 56z" fill="${dd}"/><path d="M985 330 q14 26 0 42 q-14 -16 0 -42z" fill="${dl}"/><path d="M985 330 q14 26 0 42z" fill="${dd}"/>`; }
+    else s += `<path d="M935 250 q20 36 0 56 q-20 -20 0 -56z" fill="#bfe6ff" stroke="#2a1608" stroke-width="6"/><path d="M985 330 q14 26 0 42 q-14 -16 0 -42z" fill="#bfe6ff" stroke="#2a1608" stroke-width="5"/>`;
     // the ropes it hung from, and the two snapped halves falling, shedding glitter
-    s += `<path d="M1180 -20 Q1170 300 1135 600 M1620 -20 Q1640 300 1670 590" fill="none" stroke="#2a1608" stroke-width="18"/><path d="M1180 -20 Q1170 300 1135 600 M1620 -20 Q1640 300 1670 590" fill="none" stroke="#f2c23a" stroke-width="10"/>`;
+    s += STYLE_V2 ? `<path d="M1180 -20 Q1170 300 1135 600 M1620 -20 Q1640 300 1670 590" fill="none" stroke="${STYLE.PAL.ochreDk}" stroke-width="14" stroke-linecap="round"/><path d="M1176 -20 Q1166 300 1131 600 M1616 -20 Q1636 300 1666 590" fill="none" stroke="${STYLE.PAL.ochreLit}" stroke-width="5" stroke-linecap="round"/>` : `<path d="M1180 -20 Q1170 300 1135 600 M1620 -20 Q1640 300 1670 590" fill="none" stroke="#2a1608" stroke-width="18"/><path d="M1180 -20 Q1170 300 1135 600 M1620 -20 Q1640 300 1670 590" fill="none" stroke="#f2c23a" stroke-width="10"/>`;
     s += TB.pop(tbStick(1090, 700, 26, 270, 1.4) + `<g transform="translate(3370 0) scale(-1 1)">${tbStick(1690, 690, 32, 260, 1.4)}</g>`, { rims: [{ col: '#fff', op: .7, d: 12, blur: 4, light: [0, -1], inset: 8 }], shadow: { dx: 16, dy: 26, blur: 16, op: .5 } });
     const r = R(9);
     for (let i = 0; i < 34; i++) { const x = 1040 + r() * 760, y = 560 + r() * 470; s += TB.spark(x, y, 10 + r() * 20, ['#fff6c0', '#ff8ac0', '#bfe6ff'][i % 3], .95); }
@@ -304,7 +354,9 @@ THUMBS.push({
     let s = TB.bg('bg4', '#8fdcff', '#0a2466', 960, 560, { mid: '#2f8ae6', rays: 20, rayOp: .1, seed: 2, bokeh: 0, r: 1300 });
     s += TB.blur(10, `<g transform="translate(-60 -40) scale(.95)">${P('lab_back')}</g>`, { op: .22 });
     s += TB.bokeh(3, 16, [0, 0, 1920, 1080], { rMin: 20, rMax: 70, opMin: .05, opMax: .14, blur: 4, cols: ['#ffffff'] });
-    const plaque = (x, y, icon, glow, rot) => TB.light(x, y, 330, glow, .75) + TB.pop(`<g transform="translate(${x} ${y}) rotate(${rot}) scale(4.3)">${icon}</g>`, { rims: [{ col: '#ffffff', op: .55, d: 14, blur: 5, light: [-.6, -1], inset: 10 }], shadow: { dx: 12, dy: 24, blur: 16, op: .5 } });
+    // style 2: each icon sits on a folk seal (teal ring, cream face, dotted ochre rule) instead of floating on the blue
+    const seal = (r, col) => { const P = STYLE.PAL, ri = r - r * .085; return `<circle r="${r}" fill="${col}"/>${STYLE.lune(0, 0, r, r, 315, 135, STYLE.dk(col, .2))}<circle r="${f1(ri)}" fill="${P.milk}"/>${STYLE.lune(0, 0, ri, ri, 330, 150, P.paper)}<circle r="${f1(ri - 10)}" fill="none" stroke="${P.ochreLit}" stroke-width="5" stroke-dasharray="0.1 16" stroke-linecap="round"/>`; };
+    const plaque = (x, y, icon, glow, rot) => TB.light(x, y, 330, glow, .75) + TB.pop(`<g transform="translate(${x} ${y}) rotate(${rot})">${STYLE_V2 ? seal(215, STYLE.PAL.tealDk) : ''}<g transform="scale(${STYLE_V2 ? 3.4 : 4.3})">${icon}</g></g>`, { rims: [{ col: '#ffffff', op: .55, d: 14, blur: 5, light: [-.6, -1], inset: 10 }], shadow: { dx: 12, dy: 24, blur: 16, op: .5 } });
     s += plaque(370, 330, ICON.crown(1), '#ffe9a0', -7);
     s += plaque(1550, 330, ICON.gloves(1), '#d8ffd0', 7);
     s += TB.pop(CH.sammy({ x: 870, y: 1490, s: 7, t: .5, pose: 'stand', wingA: 12, mood: 'think', look: [-.1, -1], wind: .2, coin: false, tilt: -8 }),
@@ -327,12 +379,12 @@ THUMBS.push({
     let s = TB.blur(2.5, `<g transform="translate(${cx} ${cy}) scale(${k}) translate(-1040 -520)">${P('bark')}</g>`);
     s += TB.full('#1a0c04', 'opacity=".28"');
     // glow and rays around the window
-    s += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(rx + 300)}" ry="${f1(ry + 300)}" fill="url(#gHalo)" opacity=".9"/>`;
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(rx + 300)}" ry="${f1(ry + 300)}" fill="url(#${STYLE_V2 ? 'stGlow' : 'gHalo'})" opacity=".9"/>`;
     for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + .1; s += `<path d="M${cx} ${cy} L${f1(cx + Math.cos(a - .05) * 1700)} ${f1(cy + Math.sin(a - .05) * 1700)} L${f1(cx + Math.cos(a + .05) * 1700)} ${f1(cy + Math.sin(a + .05) * 1700)}Z" fill="#ffe7a0" opacity=".15"/>`; }
     const cid = uid('thClip');
     s += `<defs><clipPath id="${cid}"><ellipse cx="${cx}" cy="${cy}" rx="${f1(rx)}" ry="${f1(ry)}"/></clipPath></defs>`;
     s += `<g clip-path="url(#${cid})"><g transform="translate(${cx} ${cy}) scale(.92) translate(-1000 -600)">${P('eden')}</g>${TB.light(cx + 20, cy - 160, 420, '#fffbe0', .55)}</g>`;
-    s += `<ellipse cx="${cx}" cy="${cy}" rx="${f1(rx)}" ry="${f1(ry)}" fill="none" stroke="#ffd86b" stroke-width="18"/><ellipse cx="${cx}" cy="${cy}" rx="${f1(rx + 15)}" ry="${f1(ry + 15)}" fill="none" stroke="#2a1608" stroke-width="9"/>`;
+    s += STYLE_V2 ? `<ellipse cx="${cx}" cy="${cy}" rx="${f1(rx + 14)}" ry="${f1(ry + 14)}" fill="none" stroke="${STYLE.PAL.ochreDk}" stroke-width="14"/><ellipse cx="${cx}" cy="${cy}" rx="${f1(rx)}" ry="${f1(ry)}" fill="none" stroke="${STYLE.PAL.goldLit}" stroke-width="18"/>` : `<ellipse cx="${cx}" cy="${cy}" rx="${f1(rx)}" ry="${f1(ry)}" fill="none" stroke="#ffd86b" stroke-width="18"/><ellipse cx="${cx}" cy="${cy}" rx="${f1(rx + 15)}" ry="${f1(ry + 15)}" fill="none" stroke="#2a1608" stroke-width="9"/>`;
     // the window's light falls on Sammy
     s += TB.light(640, 620, 640, '#ffe3a0', .45);
     s += TB.pop(CH.sammy({ x: 420, y: 1350, s: 6.3, t: .4, pose: 'stand', mood: 'wonder', gasp: true, sparkle: true, look: [.85, -.4], wind: .25, wingA: -40 }),

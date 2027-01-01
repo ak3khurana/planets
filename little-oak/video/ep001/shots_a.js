@@ -67,6 +67,83 @@ function camKF(t, keys) { return kf(t, keys); }
 // screen-space overlay helper
 const UI = s => s;
 
+// ───────── style 2 (folk-modern) kit for the drawing the shot files do themselves ─────────
+// Built only when STYLE_V2 (style 1 never calls it, so its frames stay byte-identical). The look follows the FX cards of
+// engine/v2/fx.js: cream paper, a flat teal frame, an ochre rule, a flat offset shadow, ink-on-cream text, two-tone
+// planes lit from the upper left, no outlines. Every helper keeps the style-1 box it replaces (same centre and size).
+//   V2K.card(x,y,w,h,o)       printed card centred on (x,y) (FX.parch frame); o: col, T (frame band), r, face, keys, knots
+//   V2K.chip(x,y,w,h,o)       a small card (thin band, no keys) for the chips, pills and labels the shots draw
+//   V2K.seal(r,o)             round icon seal centred on 0,0 (replaces <circle r fill=cream stroke=OUT>); o.col ring colour
+//   V2K.slip(x,y,str,o)       a caption on a paper slip (replaces outlined floating text); o: size, font, weight, fill,
+//                             anchor, italic, ls, max, frame
+//   V2K.ribbon(x,y,str,o)     a one-line printed ribbon (FX.headline's band); o: size, fill, rot
+//   V2K.word(x,y,str,o)       display lettering (titles, the logo): honey letters, a lower shade plane, a deep offset print
+//   V2K.arrow(...)            flat arrow (same args as shots_d.js arrow())
+//   V2K.chalk(svg,tint)       an icon redrawn in chalk tones of one palette tint (for the chalkboard)
+//   V2K.bubble(r)             thought bubble disc (FX.think's cloud language)
+const V2K = STYLE_V2 ? (() => {
+  const PAL = STYLE.PAL, dk = STYLE.dk, lit = STYLE.lit, mx = STYLE.mix, lune = STYLE.lune;
+  const C = { ink: PAL.ink, brown: '#5a3420', teal: '#38636b', title: '#4e2f22', verm: PAL.vermDk, shadow: '#3a2117', frame: PAL.tealDk };
+  const rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); return `M${f1(x + r)} ${f1(y)}H${f1(x + w - r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x + w)} ${f1(y + r)}V${f1(y + h - r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x + w - r)} ${f1(y + h)}H${f1(x + r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x)} ${f1(y + h - r)}V${f1(y + r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x + r)} ${f1(y)}Z`; };
+  const T = (x, y, s, o = {}) => txt(x, y, s, Object.assign({}, o, { stroke: false }));
+  const card = (x, y, w, h, o = {}, inner = '') => FX.parch(x, y, w, h, inner, 1, { _frame: o, _raw: true, rot: o.rot });
+  const chip = (x, y, w, h, o = {}, inner = '') => card(x, y, w, h, Object.assign({ T: 7, r: Math.min(18, h / 2) }, o), inner);
+  function seal(r, o = {}) {
+    const F = o.col || C.frame;
+    let s = `<circle cx="${f1(r * .06)}" cy="${f1(r * .09)}" r="${f1(r)}" fill="${C.shadow}" opacity=".2"/>`;
+    s += `<circle r="${f1(r)}" fill="${F}"/>` + lune(0, 0, r, r, 315, 135, dk(F, .2)) + lune(0, 0, r, r, 190, 255, lit(F, .16));
+    const ri = r - Math.max(4, r * .085);
+    s += `<circle r="${f1(ri)}" fill="${o.face || PAL.milk}"/>` + lune(0, 0, ri, ri, 330, 150, o.face ? dk(o.face, .06) : PAL.paper);
+    if (r >= 40) s += `<circle r="${f1(ri - 3)}" fill="none" stroke="${PAL.ochreLit}" stroke-width="2" stroke-dasharray="0.1 7" stroke-linecap="round"/>`;
+    return s;
+  }
+  function slip(x, y, str, o = {}) {
+    const size0 = o.size || 40, fam = o.font || 'Nunito', wt = o.weight || 900, ls = o.ls || 0;
+    const size = o.max ? fitSize(str, o.max, size0, fam, wt, ls, o.italic) : size0;
+    const tw = textW(str, size, fam, wt, ls, o.italic), pad = size * .5, w = tw + 2 * pad, h = size * 1.3;
+    const cx = o.anchor === 'start' ? x + tw / 2 : o.anchor === 'end' ? x - tw / 2 : x, cy = y - size * .3;
+    let s = card(cx, cy, w + 14, h + 14, Object.assign({ T: 7, r: Math.min(14, h / 2), col: o.frame || C.frame }, o.card || {}));
+    return s + T(x, y, str, { size, font: fam, weight: wt, fill: o.fill || C.brown, anchor: o.anchor, italic: o.italic, ls });
+  }
+  const ribbon = (x, y, str, o = {}) => FX.headline(x, y, [str], 1, { size: o.size || 60, rot: o.rot || .001, fills: [o.fill || '#fff7e6'] });
+  // display lettering: honey face, a lower shade plane (light from above), a deep warm offset print under it
+  function word(x, y, str, o = {}) {
+    const size = o.size || 132, fam = o.font || 'Fraunces', wt = o.weight || 900, face = o.face || PAL.honeyLit, id = uid('v2w');
+    const a = `x="${f1(x)}" y="${f1(y)}" text-anchor="${o.anchor || 'middle'}" font-family="${fam}" font-weight="${wt}" font-size="${f1(size)}"${o.ls ? ` letter-spacing="${o.ls}"` : ''}`, e = esc(str);
+    const d = o.depth === undefined ? size * .05 : o.depth;
+    const rw = o.rim ? size * .08 : 0, pc = o.print || PAL.barkDk;
+    let s = `<text ${a} fill="${pc}"${rw ? ` stroke="${pc}" stroke-width="${f1(rw)}" stroke-linejoin="round"` : ''} transform="translate(${f1(d * .7)} ${f1(d)})">${e}</text>`;
+    if (o.rim) s += `<text ${a} fill="${o.rim}" stroke="${o.rim}" stroke-width="${f1(rw)}" stroke-linejoin="round">${e}</text>`;
+    s += `<text ${a} fill="${face}">${e}</text>`;
+    s += `<clipPath id="${id}"><rect x="${f1(x - size * 12)}" y="${f1(y - size * .3)}" width="${f1(size * 24)}" height="${f1(size * .5)}"/></clipPath><text ${a} fill="${o.shade || mx(face, PAL.ochre, .55)}" clip-path="url(#${id})">${e}</text>`;
+    return s;
+  }
+  function arrow(x1, y1, x2, y2, col = PAL.ochreDk, w = 7, p = 1) {
+    if (p <= 0) return '';
+    const x = lerp(x1, x2, p), y = lerp(y1, y2, p), a = Math.atan2(y - y1, x - x1), ca = Math.cos(a), sa = Math.sin(a);
+    const hx = x - ca * 20, hy = y - sa * 20, nx = -sa, ny = ca, hw = w / 2;
+    const P = pts => 'M' + pts.map(q => f1(q[0]) + ' ' + f1(q[1])).join('L') + 'Z';
+    let s = `<path d="${P([[x1 + nx * hw * .7, y1 + ny * hw * .7], [hx + nx * hw, hy + ny * hw], [hx - nx * hw, hy - ny * hw], [x1 - nx * hw * .7, y1 - ny * hw * .7]])}" fill="${col}"/>`;
+    s += `<path d="${P([[x, y], [hx + nx * 14, hy + ny * 14], [hx - nx * 14, hy - ny * 14]])}" fill="${col}"/>`;
+    s += `<path d="${P([[x, y], [hx - nx * 14, hy - ny * 14], [hx, hy]])}" fill="${dk(col, .18)}"/>`;
+    return s;
+  }
+  // chalk: every fill and stroke of an icon becomes a chalk tone of `tint` by its lightness (dark parts sink into the board)
+  const lum = h => { const [r, g, b] = STYLE.rgb(h); return (.2126 * r + .7152 * g + .0722 * b) / 255; };
+  const BOARD = '#2f4a3a';
+  function chalk(svg, tint = PAL.milk) {
+    const tone = h => mx(BOARD, tint, clamp(.42 + .7 * lum(h)));
+    return `<g opacity=".9">${svg.replace(/(fill|stroke)="(#[0-9a-fA-F]{6})"/g, (m, k, c) => `${k}="${tone(c)}"`).replace(/fill="url\(#st\w+\)"/g, 'fill="none"')}</g>`;
+  }
+  function bubble(r) {
+    let s = `<circle cx="7" cy="9" r="${r}" fill="${C.shadow}" opacity=".18"/><circle r="${r}" fill="${PAL.milk}"/>`;
+    s += lune(0, 0, r, r, 340, 140, PAL.paper2) + lune(0, 0, r * .96, r * .96, 10, 110, dk(PAL.paper2, .06));
+    for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283; s += `<circle cx="${f1(Math.cos(a) * (r - 8))}" cy="${f1(Math.sin(a) * (r - 8))}" r="2.2" fill="${PAL.ochreLit}"/>`; }
+    return s;
+  }
+  return { PAL, C, dk, lit, mx, lune, rr, T, card, chip, seal, slip, ribbon, word, arrow, chalk, bubble, glow: 'url(#stGlow)' };
+})() : null;
+
 // ───────── shot registry ─────────
 const CUTS = [], TRANS = [];
 function cut(at, draw) { CUTS.push({ at, draw }); }
@@ -166,7 +243,7 @@ cut(0, t => {
   const c = camKF(t, [[0, [980, 380, 1.08]], [S('c01'), [1040, 470, 1.0]]]);
   let inner = '';
   // Sammy as a streaking blur across the trees (two passes)
-  const pass = (t0, x0, x1, y0, y1) => { const u = (t - t0) / .9; if (u < 0 || u > 1) return ''; const x = lerp(x0, x1, Ease.io(u)), y = lerp(y0, y1, u) + Math.sin(u * 9) * 20; let s = ''; for (let k = 6; k >= 1; k--) s += `<ellipse cx="${f1(x - k * 34)}" cy="${f1(y)}" rx="${36 - k * 3}" ry="${14 - k}" fill="#b07a4d" opacity="${f2(.12 * (7 - k) / 2)}"/>`; return s + CH.sammy({ x, y, s: .55, t, pose: 'fly', wind: 1, coin: true, coinGlow: .8 }) + FX.feathers(t, t0 + .3, x - 80, y, 4, 3); };
+  const pass = (t0, x0, x1, y0, y1) => { const u = (t - t0) / .9; if (u < 0 || u > 1) return ''; const x = lerp(x0, x1, Ease.io(u)), y = lerp(y0, y1, u) + Math.sin(u * 9) * 20; let s = ''; for (let k = 6; k >= 1; k--) s += `<ellipse cx="${f1(x - k * 34)}" cy="${f1(y)}" rx="${36 - k * 3}" ry="${14 - k}" fill="${STYLE_V2 ? V2K.PAL.pip : '#b07a4d'}" opacity="${f2(.12 * (7 - k) / 2)}"/>`; return s + CH.sammy({ x, y, s: .55, t, pose: 'fly', wind: 1, coin: true, coinGlow: .8 }) + FX.feathers(t, t0 + .3, x - 80, y, 4, 3); };
   inner += pass(.6, -100, 2300, 360, 280) + pass(1.9, 2400, 700, 300, 520);
   inner += FX.sparkles(t, 2150, 600, 200, 8, 2, '#ffffff');
   return { svg: squareScene(t, c, inner, { noCart: true }) };
@@ -177,7 +254,7 @@ cut(S('c01'), t => {
   const c = [lerp(-100, 1500, lt / (d + 1.2)), 430, 1.15];
   const py = 470 + Math.sin(lt * 5) * 14;
   let ui = '';
-  for (let i = 0; i < 9; i++) { const y = 300 + (i * 97) % 460, x = 1920 - ((lt * 1400 + i * 260) % 2400); ui += `<path d="M${f1(x)} ${y} h${140 + (i % 3) * 60}" stroke="#fff" stroke-width="${3 + i % 3}" opacity=".55"/>`; }
+  for (let i = 0; i < 9; i++) { const y = 300 + (i * 97) % 460, x = 1920 - ((lt * 1400 + i * 260) % 2400); ui += `<path d="M${f1(x)} ${y} h${140 + (i % 3) * 60}" stroke="${STYLE_V2 ? V2K.PAL.milk : '#fff'}" stroke-width="${3 + i % 3}" opacity=".55"${STYLE_V2 ? ' stroke-linecap="round"' : ''}/>`; }
   ui += CH.sammy({ x: 900, y: py, s: 1.6, t, pose: 'fly', wind: 1, coin: true, coinGlow: 1, mood: 'excited', talk: mouth('SAMMY', t), blink: 0, look: [.5, 0] });
   ui += FX.feathers(t, S('c01') + .3, 760, py - 80, 3, 9);
   return { svg: squareScene(t, c, '', { noCart: true }) + ui };
@@ -252,10 +329,20 @@ cut(S('c09'), t => {
   const c = camKF(t, [[S('c09'), [1400, 720, 1.8]], [En('c09') + .4, [1410, 730, 2.0]]]);
   const step = (t - S('c09')) * 1.1;
   // a dusty lane winds up the hill toward the Old Oak; Grandpa is a small figure on it
-  let inner = `<path d="M1180 900 C1260 840 1330 800 1360 772 C1400 740 1470 726 1520 716" stroke="#e6d3a8" stroke-width="46" fill="none" opacity=".9"/><path d="M1180 900 C1260 840 1330 800 1360 772 C1400 740 1470 726 1520 716" stroke="#d6bf8e" stroke-width="4" stroke-dasharray="10 16" fill="none"/>`;
+  let inner = STYLE_V2 ? laneV2() : `<path d="M1180 900 C1260 840 1330 800 1360 772 C1400 740 1470 726 1520 716" stroke="#e6d3a8" stroke-width="46" fill="none" opacity=".9"/><path d="M1180 900 C1260 840 1330 800 1360 772 C1400 740 1470 726 1520 716" stroke="#d6bf8e" stroke-width="4" stroke-dasharray="10 16" fill="none"/>`;
   inner += CH.grandpa({ x: 1330 + step * 3, y: 790 - step * 2, s: .26, f: 1, t, pose: 'walk', walkPhase: step * 2, talk: mouth('GRANDPA', t) });
   return { svg: world(c, [[1, P('sq_back') + inner]]) };
 });
+// style 2: the lane as a flat plane that runs in from below the frame and narrows over the rise (no sausage ends)
+function laneV2() {
+  const { PAL, dk } = V2K, pts = [[960, 1110, 230], [1180, 900, 140], [1360, 774, 86], [1520, 718, 44], [1680, 688, 8]];
+  const sm = (i, k) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); return [pts[i][0] - dy / L * pts[i][2] / 2 * k, pts[i][1] + dx / L * pts[i][2] / 2 * k]; };
+  const side = k => pts.map((_, i) => sm(i, k));
+  const path = (A, Bs) => 'M' + A.concat(Bs.slice().reverse()).map(q => f1(q[0]) + ' ' + f1(q[1])).join('L') + 'Z';
+  const L = side(-1), R = side(1), Mi = side(.45);
+  return `<path d="${path(L, R)}" fill="${PAL.paper2}" opacity=".95"/><path d="${path(Mi, R)}" fill="${dk(PAL.paper2, .07)}" opacity=".9"/>` +
+    [[1080, 1000, 9], [1250, 860, 6], [1440, 748, 4], [1130, 930, 5]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f1(r * .55)}" fill="${PAL.paper3}"/>`).join('');
+}
 // freeze-frame; Sammy talks to camera
 function freezeBG(t) {
   const c = [1440, 780, 1.32];
@@ -273,7 +360,13 @@ cut(S('c10'), t => {
   const inset = prog(t, W('c11', 'tortoise') - .2, W('c11', 'tortoise') + .3, Ease.back) * (1 - prog(t, En('c11') - .1, En('c11') + .3));
   s += `<g transform="translate(0 0)">${A('sammy', t, { x: px, y: py, s: ps, mood: t > S('c12') ? 'excited' : 'happy', look: [0, 0], pose: t > S('c12') ? 'stand' : 'hold', coinGlow: .9, tilt: Math.sin(t * 2) * 3 })}</g>`;
   // picture-in-picture: Grandpa... walking... very slowly
-  if (inset > 0) {
+  if (inset > 0 && STYLE_V2) {
+    // style 2: a round printed window (teal ring, cream rim) on the frozen frame; the slip below says how long
+    const k = inset, { PAL, dk } = V2K;
+    s += `<g transform="translate(1440 400) scale(${f2(k)})">${V2K.seal(236)}<clipPath id="pip_in"><circle r="212"/></clipPath><g clip-path="url(#pip_in)"><rect x="-240" y="-240" width="480" height="480" fill="${PAL.sky}"/><path d="M-240 40 Q-60 -6 240 50 V260 H-240Z" fill="${PAL.sageLit}"/><path d="M-240 120 Q20 84 240 128 V260 H-240Z" fill="${PAL.sage}"/><path d="M-240 196 Q20 170 240 200 V260 H-240Z" fill="${dk(PAL.sage, .1)}"/>${CH.grandpa({ x: -40, y: 150, s: .62, t, pose: 'walk', walkPhase: t * .7 })}</g>`;
+    s += `<g transform="translate(150 -170)">${ICON.clock(.9)}<path d="M0 0 L${f1(Math.cos(t * 6) * 24)} ${f1(Math.sin(t * 6) * 24)}" stroke="${PAL.verm}" stroke-width="5" stroke-linecap="round"/></g>`;
+    s += V2K.slip(0, 300, '≈ 20 minutes', { size: 46 }) + `</g>`;
+  } else if (inset > 0) {
     const k = inset;
     s += `<g transform="translate(1440 400) scale(${f2(k)})"><circle r="230" fill="#cfe7d2" stroke="${OUT}" stroke-width="10"/><clipPath id="pip_in"><circle r="225"/></clipPath><g clip-path="url(#pip_in)"><rect x="-240" y="60" width="480" height="200" fill="#9fc27a"/>${CH.grandpa({ x: -40, y: 150, s: .62, t, pose: 'walk', walkPhase: t * .7 })}</g>`;
     s += `<g transform="translate(150 -170)">${ICON.clock(.9)}<path d="M0 0 L${f1(Math.cos(t * 6) * 24)} ${f1(Math.sin(t * 6) * 24)}" stroke="#c43b3b" stroke-width="5"/></g>`;
@@ -281,7 +374,7 @@ cut(S('c10'), t => {
   }
   // "might not even be mine!" question mark on the coin
   const q = prog(t, W('c12', 'mine') - .2, W('c12', 'mine') + .3, Ease.back);
-  if (q > 0) s += `<g transform="translate(1260 420) scale(${f2(q)})">${coin(0, 0, 70, { glow: 1 })}${txt(80, -40, '?', { size: 150, fill: '#f2a83a', sw: 18 })}</g>`;
+  if (q > 0) s += `<g transform="translate(1260 420) scale(${f2(q)})">${coin(0, 0, 70, { glow: 1 })}${STYLE_V2 ? V2K.word(80, -40, '?', { size: 150, face: V2K.PAL.coral, shade: V2K.PAL.coralDk }) : txt(80, -40, '?', { size: 150, fill: '#f2a83a', sw: 18 })}</g>`;
   return { svg: s };
 });
 cut(S('c13'), t => {
@@ -316,14 +409,14 @@ cut(S('t00'), t => {
   const arcY = x => -600 - Math.sin(Math.PI * un(x)) * 70, arcR = x => -Math.cos(Math.PI * un(x)) * 12;
   // soft glow behind the logo
   const gl = prog(lt, tl0 - .2, tl0 + 1, Ease.sine);
-  if (gl > 0) title += `<ellipse cx="4700" cy="-680" rx="900" ry="300" fill="url(#gHalo)" opacity="${f2(gl * .8)}"/>`;
+  if (gl > 0) title += `<ellipse cx="4700" cy="-680" rx="900" ry="300" fill="${STYLE_V2 ? V2K.glow : 'url(#gHalo)'}" opacity="${f2(gl * .8)}"/>`;
   let k = 0;
   letters.forEach((ch, i) => {
     if (ch === ' ') return;
     const p = prog(lt, tl0 + k * .09, tl0 + k * .09 + .45, Ease.back); k++;
     if (p <= 0) return;
     const x = xs[i], y = arcY(x);
-    title += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(arcR(x) + (1 - p) * -30)}) scale(${f2(p)})">${txt(0, 0, ch, { size: SZ, fill: '#ffe28a', sw: 24 })}<path d="M-34 -140 q16 -30 40 -18 q-12 26 -40 18z M10 -144 q24 -18 40 0 q-22 16 -40 0z" fill="#7ab85a" stroke="${OUT}" stroke-width="3.5"/></g>`;
+    title += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(arcR(x) + (1 - p) * -30)}) scale(${f2(p)})">${STYLE_V2 ? V2K.word(0, 0, ch, { size: SZ, depth: 14, rim: V2K.PAL.milk }) + GEO.leaf(-18, -160, .62, -58, V2K.PAL.sage) + GEO.leaf(30, -164, .56, 44, V2K.PAL.moss) : txt(0, 0, ch, { size: SZ, fill: '#ffe28a', sw: 24 }) + `<path d="M-34 -140 q16 -30 40 -18 q-12 26 -40 18z M10 -144 q24 -18 40 0 q-22 16 -40 0z" fill="#7ab85a" stroke="${OUT}" stroke-width="3.5"/>`}</g>`;
   });
   // a little acorn tucked under the K, the seed the whole town is named for
   const ac = prog(lt, tl0 + 1.1, tl0 + 1.6, Ease.back);
@@ -337,7 +430,7 @@ cut(S('t00'), t => {
   // lyric line (sing-along)
   let ui = '';
   const lyr = [[1.0, 'Small seeds! (Small seeds!)'], [3.0, 'Faithful hands! (Faithful hands!)'], [5.0, 'God gives the growth...'], [7.0, '...in LITTLE OAK!']];
-  lyr.forEach(([a, l], i) => { const b = i < 3 ? lyr[i + 1][0] : 10.4; const p = env(lt, a, b, .2, .2); if (p > 0) ui += `<g opacity="${f2(p)}">${txt(960, 1000, l, { size: 52, font: 'Nunito', fill: '#fff7e6', sw: 9 })}</g>`; });
+  lyr.forEach(([a, l], i) => { const b = i < 3 ? lyr[i + 1][0] : 10.4; const p = env(lt, a, b, .2, .2); if (p > 0) ui += `<g opacity="${f2(p)}">${STYLE_V2 ? V2K.slip(960, 1000, l, { size: 52 }) : txt(960, 1000, l, { size: 52, font: 'Nunito', fill: '#fff7e6', sw: 9 })}</g>`; });
   return { svg: world(c, [[1, P('pano') + inner]]) + ui };
 });
 cut(S('t01'), t => {
@@ -345,7 +438,7 @@ cut(S('t01'), t => {
   const c = [4700, -660 + lt * 6, .8];
   let s = world(c, [[1, P('pano')]]);
   const p = prog(lt, 0, .5, Ease.lin);
-  s += FX.parch(960, 560, 1100, 300, txt(0, -54, 'EPISODE 1', { size: 40, font: 'Nunito', fill: '#2a86b8', stroke: false, ls: 6 }) + txt(0, 40, 'Who Owns the Garden?', { size: 84, fill: '#6b3f12', stroke: false }) + `<g transform="translate(0 100)">${[-1, 1].map(k => `<path transform="translate(${k * 330} 0) scale(${k} 1)" d="M0 0 C18 -18 44 -18 60 0 C44 16 18 16 0 0Z" fill="#7ab85a" stroke="${OUT}" stroke-width="3"/>`).join('')}</g>`, p);
+  s += FX.parch(960, 560, 1100, 300, txt(0, -54, 'EPISODE 1', { size: 40, font: 'Nunito', fill: '#2a86b8', stroke: false, ls: 6 }) + txt(0, 40, 'Who Owns the Garden?', { size: 84, fill: '#6b3f12', stroke: false }) + `<g transform="translate(0 100)">${STYLE_V2 ? GEO.leaf(-366, 0, .56, -90, V2K.PAL.moss) + GEO.leaf(366, 0, .56, 90, V2K.PAL.sage) + acorn(0, 4, .3) : [-1, 1].map(k => `<path transform="translate(${k * 330} 0) scale(${k} 1)" d="M0 0 C18 -18 44 -18 60 0 C44 16 18 16 0 0Z" fill="#7ab85a" stroke="${OUT}" stroke-width="3"/>`).join('')}</g>`, p);
   return { svg: s };
 });
 trans(S('t00'), 'dip', .5, { col: '#fff4d6' });
