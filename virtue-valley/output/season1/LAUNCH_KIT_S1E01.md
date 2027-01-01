@@ -192,7 +192,7 @@ Meet Gigi, Pip, Grandpa Bo, Mama Clover and all their friends in the very first 
 #VirtueValley #KidsCartoon #Honesty
 ```
 
-### S3: A Squirrel with Buffalo Teeth?! (0:35)
+### S3: A Squirrel with Buffalo Teeth?! (0:36)
 File: `Virtue_Valley_S1E01_Short_S3_squirrel_with_buffalo_teeth.mp4`. Grandpa Bo confesses his childhood honey-cake fib: "A squirrel with buffalo teeth!" Pip: "Squirrels don't have buffalo teeth!" Then "the squirrel was me."
 
 Cover: **A "BUFFALO TEETH?!"**. Alternatives: B "A SQUIRREL DID IT?!", D "SILLY GRANDPA!".
@@ -226,7 +226,7 @@ Stand up! Stretch up tall like a tree... now wiggle, wiggle, wiggle all the way 
 #VirtueValley #BrainBreak #KidsMovement
 ```
 
-### S5: What Would YOU Do? (0:39)
+### S5: What Would YOU Do? (0:38)
 File: `Virtue_Valley_S1E01_Short_S5_what_would_you_do.mp4`. Gigi hides the crack, wonders "Should I tell?", and then the A/B/C question card with a countdown.
 
 Cover: **A "WHAT WOULD YOU DO?"**. Alternatives: B "A, B OR C?", E "FAMILY QUIZ!".

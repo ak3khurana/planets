@@ -133,7 +133,7 @@ SEASON_SHORTS = {
     (1, 1): [
         dict(key="S1", slug="uh_oh_gigi", title=["UH-OH,", "GIGI!"], music="episode",
              name="Uh-oh, Gigi! The Cracked Honey Pot",
-             parts=[clip("There it is. Mama Clover's special blue honey pot!", "Or will she hide it?", pre=0.6, post=0.5),
+             parts=[clip("There it is. Mama Clover's special blue honey pot!", "Or will she hide it?", pre=0.2, post=0.4),
                     dict(kind="end", vo="Will Gigi tell the truth? Find out in the full episode!",
                          head=["WILL SHE", "TELL?"])]),
         dict(key="S2", slug="official_trailer", title=["THE CRACKED", "HONEY POT"], music="mystery",
