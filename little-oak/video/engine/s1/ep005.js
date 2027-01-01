@@ -968,7 +968,7 @@ if (STYLE_V2) (function () {
     const k = clamp(o.shudder), t = o.t || 0, sh = Math.sin(t * 60) * 3 * k;
     let d = '';
     const ring = (cx, cy, rx, ry, n, a0, a1, L) => { for (let i = 0; i < n; i++) { const a = (a0 + (a1 - a0) * i / (n - 1)) * Math.PI / 180, w = .11; d += `M${P2(cx + Math.cos(a - w) * rx * .9, cy + Math.sin(a - w) * ry * .9)}L${P2(cx + Math.cos(a) * (rx + L * k), cy + Math.sin(a) * (ry + L * k))}L${P2(cx + Math.cos(a + w) * rx * .9, cy + Math.sin(a + w) * ry * .9)}Z`; } };
-    ring(0, -58, 50, 46, 14, 100, 380, 18); ring(14, -102, 35, 35, 11, 170, 370, 14);
+    ring(0, -56, 33, 31, 12, 100, 380, 16); ring(14, -102, 35, 35, 11, 170, 370, 14);   // the slim sparrow's teardrop body, then his head
     const s = o.s || 1, f = o.f || 1;
     const fr = `<g transform="translate(${f1((o.x || 0) + sh)} ${f1(o.y || 0)}) scale(${f2(f * s)} ${f2(s)})">${fill(d, PAL.pipDk)}</g>`;
     return fr + baseSammy({ ...o, x: (o.x || 0) + sh });

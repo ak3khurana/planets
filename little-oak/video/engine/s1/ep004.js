@@ -290,10 +290,12 @@ if (STYLE_V2) (function () {
     // band / knot / shawl / snug wrap (drawn where the band was: above the head's lower edge, under the near wing)
     const wingOut = ['hold', 'offer', 'present', 'raise'].includes(pose);
     let band = '';
-    if (o.snug) band = snugWrap(t, o.glint || 0);
+    // the shawl and the snug wrap were cut for the round sparrow: fit them to the slim one's teardrop body
+    const slim = g => `<g transform="translate(0 -54) scale(.68 .8) translate(0 54)">${g}</g>`;
+    if (o.snug) band = slim(snugWrap(t, o.glint || 0));
     else {
       band = un >= .85 ? scarfKnot(t) : scarfBand({ gold, rib });
-      if (o.shawl) band += leafShawl(o.shawl === true ? 1 : clamp(o.shawl), t, wingOut);
+      if (o.shawl) band += slim(leafShawl(o.shawl === true ? 1 : clamp(o.shawl), t, wingOut));
       if (gold && o.glint) band += star4(11, -70, 8 * o.glint, '#fff6d8', o.glint);
     }
     s = s.replace(RE_BAND, () => band);
@@ -313,7 +315,7 @@ if (STYLE_V2) (function () {
     }
     if (sh > 0) {
       const k = .5 + .5 * Math.sin(t * 20);
-      x += `<g opacity="${f2(sh * (.5 + .5 * k))}">` + strokeP(`M-62 ${f1(-74 + bob)}q-6 6 0 12M-68 ${f1(-80 + bob)}q-8 10 0 22M66 ${f1(-46 + bob)}q6 6 0 12`, PAL.slateLit, 2.6, 'stroke-linecap="round"') + `</g>`;
+      x += `<g opacity="${f2(sh * (.5 + .5 * k))}">` + strokeP(`M-62 ${f1(-74 + bob)}q-6 6 0 12M-68 ${f1(-80 + bob)}q-8 10 0 22M50 ${f1(-46 + bob)}q6 6 0 12`, PAL.slateLit, 2.6, 'stroke-linecap="round"') + `</g>`;
       s = `<g transform="translate(${f2(Math.sin(t * 57) * 1.6 * sh)} 0)">${s}</g>`;
     }
     return place(o, s + x);

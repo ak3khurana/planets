@@ -21,7 +21,7 @@ if (STYLE_V2) {
     brow: '#4f2c1b', ink: PAL.ink,
   };
   // the wing, hinged at the shoulder (4,0), pointing back (-x); near wings are lighter than far ones
-  function wingV(near) {
+  function wingV(near, sx = 1, sy = .8) {
     const k = near ? 0 : .16;
     const cov = dk(SP.wing, k), lo = dk(SP.wingDk, k), litC = dk(SP.wingLit, k), buff = dk(SP.buff, k * 1.2);
     let s = '';
@@ -34,6 +34,9 @@ if (STYLE_V2) {
     s += `<path d="M6 2C-8 -12 -40 -10 -58 6L-46 1C-32 -5 -14 -5 2 3Z" fill="${litC}"/>`;
     s += `<path d="M2 7.5C-10 10 -26 11.5 -40 11.5C-46 11.5 -50 12 -53 13.5a5 5 0 0 0 9 4a5.2 5.2 0 0 0 10 -1a5.4 5.4 0 0 0 10.5 -1.4a5.4 5.4 0 0 0 10.5 -2a5 5 0 0 0 10 -3.2C4 9.6 3.5 8.5 2 7.5Z" fill="${buff}"/>`;
     s += `<path d="M-6 3.5a4 4 0 0 0 8 0M-17 4.5a4 4 0 0 0 8 0M-28 5a4 4 0 0 0 8 0M-39 6a4 4 0 0 0 8 0" stroke="${dk(cov, .25)}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/>`;
+    // the slim sparrow's wings are narrower (sy) and, folded at rest, shorter (sx); the length a held wing needs to
+    // reach its coin is set by the caller's scale, so only its thickness changes
+    if (sx !== 1 || sy !== 1) s = s.replace(/<path /g, `<path transform="scale(${sx} ${sy})" `);
     return s;
   }
   // scarf tail: the same centreline as style 1's scarfTail, split lengthwise into a lit and a shade half,
@@ -72,19 +75,64 @@ if (STYLE_V2) {
     s += `<path d="${z}" stroke="${PAL.milk}" stroke-width="1.8" fill="none" stroke-linejoin="round" opacity=".9"/>`;
     return s;
   }
-  // tail fan: three angular feathers, each split lengthwise with a dark tip band and a pale shaft line
+  // THE SLIM SPARROW (Jan 2027 redesign): a big round head on a small upright teardrop body, a cream bib, thin long
+  // legs, a perky cocked tail of three long feathers and a springy chestnut tuft on the crown: a silhouette a child can
+  // draw from memory (round head + tuft + red zigzag scarf + teardrop + cocked tail). The head, scarf, wing hinges and
+  // feet keep their old anchors, so every shot list and kit wrapper frames him exactly as before.
+  // tail: three long round-tipped feathers cocked up and back from the rump, each with a shade half, a dark tip band
+  // and a pale shaft
+  function tailFeather(len, w, c) {
+    const d = `M0 ${f1(-w / 2)}C${f1(-len * .4)} ${f1(-w * .6)} ${f1(-len * .78)} ${f1(-w * .78)} ${f1(-len + 4)} ${f1(-w * .62)}Q${f1(-len - 3)} 0 ${f1(-len + 4)} ${f1(w * .62)}C${f1(-len * .78)} ${f1(w * .78)} ${f1(-len * .4)} ${f1(w * .6)} 0 ${f1(w / 2)}Z`;
+    let s = `<path d="${d}" fill="${c}"/>`;
+    s += `<path d="M0 0L${f1(-len - 1)} 0Q${f1(-len - 2)} ${f1(w * .4)} ${f1(-len + 4)} ${f1(w * .62)}C${f1(-len * .78)} ${f1(w * .78)} ${f1(-len * .4)} ${f1(w * .6)} 0 ${f1(w / 2)}Z" fill="${dk(c, .16)}"/>`;
+    s += `<path d="M${f1(-len * .8)} ${f1(-w * .76)}C${f1(-len * .9)} ${f1(-w * .72)} ${f1(-len + 4)} ${f1(-w * .64)} ${f1(-len + 4)} ${f1(-w * .62)}Q${f1(-len - 3)} 0 ${f1(-len + 4)} ${f1(w * .62)}C${f1(-len * .9)} ${f1(w * .72)} ${f1(-len * .8)} ${f1(w * .76)} ${f1(-len * .8)} ${f1(w * .76)}Z" fill="${dk(c, .34)}"/>`;
+    s += `<path d="M-3 -.6L${f1(-len * .78)} -1.4" stroke="${lit(c, .28)}" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>`;
+    return s;
+  }
   function tailV(bob, tailA) {
-    let s = `<g transform="translate(-40 ${f1(-50 + bob * .5)}) rotate(${f2(tailA)})">`;
-    [-26, -10, 6].forEach((a, i) => {
-      const c = [SP.tailLit, SP.tail, SP.tailDk][i];
-      s += `<g transform="rotate(${a})"><path d="M0 -6L-44 -12L-50 -4L-44 4L0 6Z" fill="${c}"/><path d="M0 0L-50 -4L-44 4L0 6Z" fill="${dk(c, .16)}"/><path d="M-37 -11L-44 -12L-50 -4L-44 4L-37 4Z" fill="${dk(c, .32)}"/><path d="M-4 -2.5L-40 -7M-4 2.5L-40 1" stroke="${lit(c, .2)}" stroke-width="1.5" opacity=".8"/><path d="M-44 -12L-50 -4L-44 4L-46.5 4L-52.5 -4L-46.5 -12Z" fill="${SP.buff}" opacity=".55"/></g>`;
-    });
+    let s = `<g transform="translate(-24 ${f1(-50 + bob * .5)}) rotate(${f2(28 + tailA)})">`;
+    [[-14, 50, SP.tailDk], [14, 52, SP.tail], [0, 62, SP.tailLit]].forEach(([a, len, c]) => { s += `<g transform="rotate(${a})">${tailFeather(len, 11, c)}</g>`; });
     return s + `</g>`;
   }
+  // thin orange legs (a little longer now the body sits higher), three forward toes and a back toe each
   function legsV() {
     const L = SP.leg;
-    return `<path d="M-12.5 -17L-8 -17L-10.5 0L-13.5 0Z" fill="${SP.legDk}"/><path d="M8 -17L12.5 -17L13.6 0L10.6 0Z" fill="${L}"/>` +
-      `<path d="M-23 1.5L-12 -1.2L-4 1.2L-12 2.6Z M-12 0L-15 4.5L-12.6 4.6Z M1 1.5L12 -1.2L23 1.2L12 2.6Z M12 0L11 4.6L13.4 4.6Z" fill="${L}"/>`;
+    return `<path d="M-10 -31L-6.4 -31L-8.6 0L-11.6 0Z" fill="${SP.legDk}"/><path d="M6.4 -31L10 -31L11.4 0L8.4 0Z" fill="${L}"/>` +
+      `<path d="M-21 1.5L-10 -1.2L-2 1.2L-10 2.6Z M-10 0L-13 4.5L-10.6 4.6Z M-1 1.5L10 -1.2L21 1.2L10 2.6Z M10 0L9 4.6L11.4 4.6Z" fill="${L}"/>`;
+  }
+  // the body: an upright teardrop (rump at the back, a round chest in front) that ends under the head; present puffs
+  // the chest out (pf 1)
+  function bodyV(pf) {
+    const cx = 32 + pf * 5, cy = -27 + pf * 1;
+    const D = `M-12 -86C-24 -82 -31 -70 -31 -56C-31 -41 -19 ${cy} 1 ${cy}C20 ${cy} ${cx} -37 ${cx} -52C${cx} -66 ${cx - 3} -78 22 -86Z`;
+    let s = `<path d="${D}" fill="${SP.body}"/>`;
+    // shade plane along the belly and chest, lit plane along the back
+    s += `<path d="M-31 -54C-29 -39 -18 ${cy} 1 ${cy}C20 ${cy} ${cx} -37 ${cx} -52C${cx} -64 ${cx - 2} -74 ${cx - 6} -80C${cx - 4} -62 ${cx - 12} -42 1 -39C-14 -37 -26 -44 -31 -54Z" fill="${SP.bodyDk}"/>`;
+    s += `<path d="M-12 -86C-24 -82 -31 -70 -31 -56C-27 -67 -19 -77 -6 -82Z" fill="${SP.bodyLit}"/>`;
+    s += `<path d="${D}" fill="url(#stScalesD)" opacity=".1"/>`;
+    // the cream bib down the front, its own shade plane, four sparrow flecks
+    const bx = cx - 1.5;
+    s += `<path d="M4 ${cy - 2.5}C19 ${cy - 2.5} ${bx} -38 ${bx} -52C${bx} -63 ${bx - 2} -72 ${bx - 6} -79C${bx - 16} -76 ${4 + pf * 3} -66 ${1 + pf * 3} -52C-1 -42 -1 ${cy + 6} 4 ${cy - 2.5}Z" fill="${SP.cream}"/>`;
+    s += `<path d="M6 ${cy - 2.5}C20 ${cy - 2.5} ${bx} -38 ${bx} -52C${bx} -61 ${bx - 1} -68 ${bx - 3} -73C${bx - 3} -56 ${bx - 10} -40 6 ${cy - 2.5}Z" fill="${SP.creamDk}"/>`;
+    const fx = 12 + pf * 3;
+    s += `<path d="M${fx - 2} -62q2 4 0 7q-2 -3 0 -7ZM${fx + 9} -54q2 4 0 7q-2 -3 0 -7ZM${fx - 4} -47q2 4 0 7q-2 -3 0 -7ZM${fx + 6} -40q2 4 0 7q-2 -3 0 -7Z" fill="${lit(SP.bodyDk, .2)}" opacity=".5"/>`;
+    return s;
+  }
+  // the signature crown tuft: three springy chestnut feathers sweeping back off the crown; it bounces a beat behind
+  // the head (sp: degrees of sway) and is drawn BEHIND the head circle so its roots tuck in
+  function tuftV(hx, hy, sp) {
+    // each feather is a curved leaf from its root (bx,by) to its tip (tx,ty): width w, bellied up and forward by bend
+    const leaf = (bx, by, tx, ty, w, bend, c, cl) => {
+      const L = Math.hypot(tx - bx, ty - by), nx = -(ty - by) / L, ny = (tx - bx) / L, mx = (bx + tx) / 2 + nx * bend, my = (by + ty) / 2 + ny * bend;
+      let d = `<path d="M${f1(bx + nx * w * .5)} ${f1(by + ny * w * .5)}Q${f1(mx + nx * w)} ${f1(my + ny * w)} ${f1(tx)} ${f1(ty)}Q${f1(mx - nx * w)} ${f1(my - ny * w)} ${f1(bx - nx * w * .5)} ${f1(by - ny * w * .5)}Z" fill="${c}"/>`;
+      if (cl) d += `<path d="M${f1(bx + nx * w * .5)} ${f1(by + ny * w * .5)}Q${f1(mx + nx * w)} ${f1(my + ny * w)} ${f1(tx)} ${f1(ty)}Q${f1(mx + nx * w * .25)} ${f1(my + ny * w * .25)} ${f1(bx)} ${f1(by)}Z" fill="${cl}"/>`;
+      return d;
+    };
+    let s = `<g transform="rotate(${f2(sp)} ${hx - 4} ${hy - 30})">`;
+    s += leaf(hx - 14, hy - 24, hx - 36, hy - 40, 7, 5, SP.capDk);
+    s += leaf(hx - 6, hy - 29, hx - 28, hy - 55, 9, 8, SP.cap, SP.capLit);
+    s += leaf(hx + 3, hy - 31, hx - 8, hy - 50, 7, 6, SP.cap, SP.capLit);
+    return s + `</g>`;
   }
 
   CH.sammy = function (o) {
@@ -103,31 +151,23 @@ if (STYLE_V2) {
     // legs
     if (!fly) { if (!o._noLegs) s += legsV(); }
     else {
-      if (o.coin) s += STYLE.coin(4, -4, 15, { glow: o.coinGlow || .6 });
-      s += `<path d="M-6 -16Q-14 -10 -20 -12M8 -16Q2 -8 -6 -10" stroke="${SP.leg}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-      if (o.coin) s += `<path d="M-10 -10q6 6 14 2M2 -10q6 6 14 0" stroke="${SP.leg}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+      if (o.coin) s += STYLE.coin(4, -10, 15, { glow: o.coinGlow || .6 });
+      s += `<path d="M-6 -28Q-14 -20 -22 -22M8 -28Q2 -18 -6 -20" stroke="${SP.leg}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+      if (o.coin) s += `<path d="M-10 -18q6 6 14 2M2 -18q6 6 14 0" stroke="${SP.leg}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
     }
     // far wing
     const flap = fly ? Math.sin(t * (o.flapRate || 22)) : 0;
     const farA = fly ? -35 + flap * 45 : -8;
     const lift = present ? clamp(o.lift === undefined ? .3 : o.lift) : 0, item = present ? [80, -58 - lift * 34] : null;
     if (present) { const k = Math.hypot(item[0] - 14 - 8, item[1] + 4 + 74) / 64; s += `<g transform="translate(8 ${f1(-74 + bob)}) rotate(${f2(Math.atan2(item[1] + 4 - (-74), item[0] - 14 - 8) * 180 / Math.PI + 163)}) scale(${f2(k)} ${f2(-k)})">${wingV(false)}</g>`; }
-    else s += `<g transform="translate(8 ${f1(-74 + bob)}) rotate(${f2(farA + 180)}) scale(1 -1)">${wingV(false)}</g>`;
+    else if (fly) s += `<g transform="translate(8 ${f1(-74 + bob)}) rotate(${f2(farA + 180)}) scale(1 -1)">${wingV(false)}</g>`;
+    // at rest the far wing folds behind the back: only its upper edge shows, over the near wing
+    else s += `<g transform="translate(4 ${f1(-76 + bob)}) rotate(${f2(10 + Math.sin(t * 2.2 + 1) * 2)})">${wingV(false, .7, .72)}</g>`;
     // scarf tails (behind the body)
     s += o.scarfAskew ? scarfTailV(-10, -84 + bob, (o.scarfLen || 46) * .8, 14, t * 3, wind, Math.PI * .4) : scarfTailV(-14, -76 + bob, o.scarfLen || 46, 15, t * (fly ? 14 : 3), wind, Math.PI * .62);
     // body
     s += `<g transform="translate(0 ${f1(bob)})">`;
-    const brx = present ? 54 : 50, bry = present ? 48 : 46;
-    s += `<ellipse cx="0" cy="-58" rx="${brx}" ry="${bry}" fill="${SP.body}"/>`;
-    s += lune(0, -58, brx, bry, 25, 165, SP.bodyDk);
-    s += lune(0, -58, brx * .96, bry * .96, 188, 282, SP.bodyLit);
-    // tone-on-tone feather scales over the brown body (the breast covers the front)
-    s += `<ellipse cx="0" cy="-58" rx="${brx}" ry="${bry}" fill="url(#stScalesD)" opacity=".1"/>`;
-    // the cream breast, its own lit/shade planes, sparrow flecks
-    const bx = present ? 16 : 12, bcx = present ? 35 : 31, bcy = present ? 31 : 28;
-    s += `<ellipse cx="${bx}" cy="-46" rx="${bcx}" ry="${bcy}" fill="${SP.cream}"/>`;
-    s += lune(bx, -46, bcx, bcy, 340, 140, SP.creamDk);
-    s += `<path d="M${bx - 4} -55q2 4 0 7q-2 -3 0 -7ZM${bx + 9} -47q2 4 0 7q-2 -3 0 -7ZM${bx - 10} -40q2 4 0 7q-2 -3 0 -7ZM${bx + 4} -34q2 4 0 7q-2 -3 0 -7Z" fill="${lit(SP.bodyDk, .2)}" opacity=".5"/>`;
+    s += bodyV(present ? 1 : 0);
     const heldWing = (th, dist) => {
       let w = `<g transform="translate(-2 -68) rotate(${f2(th - 170)}) scale(${f2(dist / 62)})">${wingV(true)}</g>`;
       if (o.coin !== false) {
@@ -141,6 +181,8 @@ if (STYLE_V2) {
     // head
     const hx = 14, hy = -102 + (o.headDy || 0) + (sing ? -5 : 0), tilt = (o.tilt || 0) + (sing ? -12 : present ? -5 : 0);
     s += `<g transform="rotate(${f2(tilt)} 10 -80)">`;
+    // the crown tuft springs a beat behind the head's bob (and streams back in flight)
+    if (!o.noTuft) s += tuftV(hx, hy, fly ? 10 + Math.sin(t * 9 - 1) * 5 : Math.sin(t * 2.6 - 1.1) * 4 + (sing ? 6 : 0) + (mood === 'excited' || mood === 'wonder' ? -5 : mood === 'sad' ? 14 : 0));
     s += `<circle cx="${hx}" cy="${hy}" r="35" fill="${SP.body}"/>`;
     s += lune(hx, hy, 35, 35, 15, 160, SP.bodyDk);
     // cream cheek with its shade plane
@@ -196,7 +238,7 @@ if (STYLE_V2) {
     } else if (pose === 'think') {
       s += `<g transform="translate(-2 -68) rotate(${f2(-26 - 170)}) scale(.78)">${wingV(true)}</g>`;
     } else {
-      s += `<g transform="translate(-2 -70) rotate(${f2(nearA)})">${wingV(true)}</g>`;
+      s += `<g transform="translate(-2 -70) rotate(${f2(nearA)})">${wingV(true, fly ? 1 : .74, fly ? .8 : .76)}</g>`;
     }
     s += `</g>`; // bob
     if (o.tagOnBeak) s += godTag(hx + 60, hy + 18 + bob, .34, 18 + Math.sin(t * 4) * 5, { op: o.tagOnBeak, string: false });
