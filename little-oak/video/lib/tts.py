@@ -26,6 +26,7 @@ SERIES_CAST = {
     "SAMMY": ("en-CA-ClaraNeural", 4, 16),           # was en-US-AnaNeural 0/0 (MOS 3.4 -> 4.3 on Episode 1's lines)
     "BENNY": ("en-US-GuyNeural", -4, 12),            # was en-US-BrianNeural -12/+14 (3.8 -> 4.3), still a young, excitable voice
     "OWL": ("en-US-AvaMultilingualNeural", -4, -4),  # was en-GB-HollieNeural -4/-4 (3.7 -> 4.2), a warm teacher
+    "TURNIP": ("en-IE-EmilyNeural", -2, 0),          # was -6/-6: the same Irish voice without the pitch drop (3.75 -> 3.9)
 }
 # how far one line (or an in-line change) may push a voice away from its base before it starts to sound synthetic
 LINE_RATE = 10      # +-% per line
@@ -275,6 +276,8 @@ def cut_in_pauses(x, words, text, pauses):
         b = max(a + 1, int(spans[k + 1][2] * SR))
         lo, hi = max(0, a - int(.03 * SR)), min(len(x), b + int(.03 * SR))
         seg = x[lo:hi]
+        if sec <= .15 and (b - a) / SR < .04:
+            continue        # a micro-pause between words that run together: cutting into the voicing sounds worse than none
         c = lo + int(np.argmin(np.convolve(seg ** 2, np.ones(win) / win, "same"))) if len(seg) > 2 * win else (a + b) // 2
         add = max(0.0, sec + .06 - (b - a) / SR)
         cuts.append((c, add))

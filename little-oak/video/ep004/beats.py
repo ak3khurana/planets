@@ -127,7 +127,7 @@ L("a09", "HAZEL", "Sammy, wanting something really badly doesn't make it a need.
   say="Sammy, {beat:0.25} wanting something really badly {beat:0.15} doesn't make it a need.", r=-8, p=-2, pre=0.7, gap=0.45)
 L("a10", "SAMMY", "Says the squirrel with nine clipboards.", say="Says the squirrel {beat:0.1} with nine clipboards.", r=-6, p=-3, gap=0.6)
 L("a11", "HAZEL", "Eleven. And I NEED all of them. ...Okay. I see the problem.",
-  say="Eleven. {beat:0.3} {r:+4 p:+4}And I NEED all of them. {beat:1.6} {r:-10 p:-4}Okay. {beat:0.4} I see the problem.",
+  say="Eleven. {beat:0.3} And I NEED all of them. {beat:1.6} Okay... {beat:0.3} I see the problem.",
   sfx=[("flip", 2.4)], gap=0.45)
 H("a12", 5.4, sfx=[("e4_shuffle", 0.1), ("e4_shuffle", 2.4)])
 # Grandpa Moss shuffles up, a long woolly muffler wound around his neck (he has been arriving for a while)
@@ -247,8 +247,8 @@ L("r17", "GRANDPA", "\"And having food and raiment let us be therewith content.\
   say="{r:-10 p:-3}And having food and raiment {beat:0.3} let us be therewith content. {beat:0.7} {=}That means {beat:0.1} if we have food to eat and clothes to wear, {beat:0.2} we can be happy and thankful.",
   gap=0.45)
 H("r18", 3.0, sfx=[("badge", 0.3)])  # VIRTUE SPOTLIGHT: PRUDENCE
-L("r19", "GRANDPA", "Prudence means choosing wisely and carefully. Needs first. Then, if there's room, a want or two, with a thankful heart.",
-  say="Prudence {beat:0.2} means choosing wisely and carefully. {beat:0.5} Needs first. {beat:0.45} Then, {beat:0.1} if there's room, {beat:0.1} a want or two, {beat:0.2} {r:-4 p:-1}with a thankful heart.",
+L("r19", "GRANDPA", "Prudence means choosing wisely and carefully. Needs come first. And then, if there's room, a want or two... with a thankful heart.",
+  say="Prudence means choosing wisely and carefully. {beat:0.5} Needs come first. {beat:0.4} And then, if there's room, a want or two... {beat:0.2} with a thankful heart.",
   gap=0.4)
 H("r20", 2.0, sfx=[("close_bloom", 0.1)])  # the Ring Window closes; the rings settle back into frosty bark
 

@@ -150,7 +150,7 @@ L("s01", "SAMMY", "Welcome to the Seed Lab! Two paths! Same price! Five coins ea
   sfx=[("pop", 1.75), ("pop", 2.55), ("ding", 3.4)])  # game-show host, hopping along the chalk
 L("s02", "SAMMY", "So it doesn't matter which one Benny picks, right? Same price!",
   say="So it doesn't matter which one Benny picks, {beat:0.1} right? {beat:0.3} {r:+4 p:+6}Same price!")  # breezy, sure of himself (the misconception)
-L("s03", "HAZEL", "Hmm. Is it?", say="Hmm. {beat:0.45} Is it?", r=-8, p=-2, gap=0.4)  # one eyebrow up
+L("s03", "HAZEL", "Hmm. Is it, really?", say="Hmm. {beat:0.45} Is it, really?", r=-4, gap=0.4)  # one eyebrow up
 L("s04", "SAMMY", "What do YOU think? What's the REAL cost of buying the kit?",
   say="{r:-4 p:+4}What do you think? {beat:0.4} {=}What's the real cost {beat:0.1} of buying the kit?", r=-2)  # to camera, leaning in
 P("s05", 3.0, "What's the REAL cost?")
@@ -230,7 +230,7 @@ H("b00", 2.4, seg="Act Two: Benny's Berry-ade", sfx=[("e6_cart", 0.2)])  # back 
 L("b01", "BENNY", "Mr. Fox, one question. Who has actually gotten five hundred coins from this kit?",
   say="Mister Fox, {beat:0.2} one question. {beat:0.45} Who has actually gotten five hundred coins {beat:0.1} from this kit?",
   r=-4)  # calm and polite, the way Grandpa asks things
-L("b02", "FELIX", "Oh, loads of people!", say="Oh, {beat:0.1} loads of people!", r=6, p=4, gap=0.25)  # breezy, waving a paw
+L("b02", "FELIX", "Oh, loads and loads of people!", r=4, gap=0.25)  # breezy, waving a paw
 L("b03", "BENNY", "Name one.", r=-10, p=-4, gap=0.3)  # flat, firm
 L("b04", "FELIX", "...Me. Every time somebody buys one.",
   say="Me. {beat:0.55} {r:-6 p:-4}Every time somebody buys one.", r=-4, p=-2, pre=0.9)  # a long beat; then a tiny, sheepish answer
@@ -258,7 +258,7 @@ L("b15", "BENNY", "And THAT'S how I got here.", say="And that's {beat:0.1} how I
 H("b16", 6.0, sfx=[("e6_saw", 0.3), ("hammer", 3.4), ("hammer", 3.9), ("hammer", 4.4)])  # montage to the main theme on banjo: Benny, Sammy and Hazel build the stand from scrap wood; Benny saws, then hammers
 L("b17", "BARNABY", "Measure twice!", fx="distant", r=-2, gap=0.3)  # Barnaby the beaver, calling from far across the square
 H("b18", 5.4, sfx=[("e6_ratchet", 0.4), ("e6_ratchet", 1.2), ("e6_paint", 2.2), ("e6_paint", 2.7), ("e6_squirt", 4.3)])  # the Squeeze-o-Matic goes up: a lever, a wheel, a funnel; Hazel paints the sign: BENNY'S BERRY-ADE, 1 COIN; Sammy tests the lever and gets squirted in the face; he licks his beak happily
-L("b19", "SAMMY", "Mmm! Ten out of ten!", say="Mmm! {beat:0.2} {r:+6 p:+8}Ten out of ten!", gap=0.5)  # dripping purple, blissful
+L("b19", "SAMMY", "Mmm! That's a ten out of ten!", say="Mmm! {beat:0.2} That's a ten out of ten!", r=4, gap=0.5)  # dripping purple, blissful
 H("b20", 2.4, sfx=[("sign_flip", 0.4), ("sparkle", 1.0)])  # opening day: the OPEN sign flips; Benny stands behind the counter, beaming
 H("b21", 4.4, sfx=[("e6_leaf", 0.4), ("e6_cricket", 2.2)])  # nobody comes. A leaf blows past. A cricket chirps. Benny's smile slowly wilts (no music: a full 4 seconds of quiet)
 L("b22", "BENNY", "Seventy percent sure. Sixty...",
@@ -277,7 +277,7 @@ L("b29", "BENNY", "My first coin. I EARNED it!",
 H("b30", 4.2, sfx=[("e6_coinflip", 0.2), ("gasp_swoosh", 1.8), ("catch", 3.0)])  # Benny flips the coin in celebration; it sails high, wobbles toward the creek... Hazel gasps... Benny catches it at the last second
 L("b31", "BENNY", "Relax, Hazel. It's not like I'm gonna bury it.",
   say="Relax, Hazel. {beat:0.3} It's not like I'm gonna bury it.", r=-2, p=2, gap=0.25)  # breezy, no idea what he's said
-L("b32", "HAZEL", "Ha! Ha ha ha!", say="Ha! {beat:0.05} Ha ha ha!", r=8, p=14, gap=0.2)  # a laugh a little too loud
+L("b32", "HAZEL", "Ha ha ha! Of course not!", r=6, p=2, gap=0.2)  # a laugh a little too loud
 H("b33", 2.4, sfx=[("e6_willow", 0.3)])  # her smile fades as she glances toward the willow by the creek
 L("b34", "GRANDPA", "Benny, what made you so sure?", say="Benny, {beat:0.15} what made you so sure?", r=-2)  # curious, warm
 L("b35", "BENNY", "I'm not totally sure. But I looked at both price tags. Even the ghost ones.",

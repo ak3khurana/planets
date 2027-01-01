@@ -129,8 +129,9 @@ L("a24", "HAZEL", "If I pick the costume, I won't have a gift. If I pick the gif
   sfx=[("e5_bubbles", 0.4)], gap=0.22)  # faster and faster, higher and higher, the bubbles crowding in; then the last two words small and scared
 H("a25", 2.2)  # the bubbles jam together around her head; she freezes, eyes wide
 H("a26", 4.4, sfx=[("e5_bag", 0.2)])  # she breathes into a paper bag: it inflates and deflates, twice
-L("a27", "HAZEL", "Okay, okay, okay. Deep breath.", say="Okay, {beat:0.1} okay, {beat:0.1} okay. {beat:0.6} {r:-10 p:-4}Deep breath.",
-  r=-2, sfx=[("e5_breath", 3.2)], gap=1.8)  # talking herself down; then the breath, in and out
+L("a27", "HAZEL", "Okay, okay, okay, okay. Deep breath, Hazel.",
+  say="Okay, okay, okay, okay. {beat:0.6} Deep breath, Hazel.",
+  r=-2, sfx=[("e5_breath", 4.3)], gap=1.8)  # talking herself down; then the breath, in and out
 L("a28", "SAMMY", "Want me to breathe for you? I'm a really good breather.",
   say="Want me to breathe for you? {beat:0.45} {r:+4 p:+6}I'm a really good breather.", gap=0.7)  # sincere, generous
 L("a29", "GRANDPA", "Hazel. What you're feeling has a name. And the wisest person I know about \"not enough\" runs the Trading Post. Let's go see Tilly.",
@@ -141,7 +142,7 @@ H("a30", 6.4, sfx=[("e5_creak", 0.3), ("e5_creak", 1.9), ("e5_steps", 4.0)])  # 
 # ───────────────────────── THE SEED LAB ─────────────────────────
 H("s00", 2.6, seg="The Seed Lab: Ten Acorns, Fifteen Wants", sfx=[("lab_bubble", 0.2), ("bulbs", 0.9)])  # the Seed Lab (grown-ups' reminder pill appears now, 7 s): Mrs. Tilly Turnip behind the bench in her apron, beaming, a small shop shelf beside her; Benny assists; on the table a neat row of 10 acorns and a fan of 15 picture cards (kite, book, seed cake, drum, paint set...)
 L("s01", "TURNIP", "Welcome to the Seed Lab, dears! I've run a store for thirty years, so I know a thing or two about \"not enough.\"",
-  say="Welcome to the Seed Lab, dears! {beat:0.4} I've run a store for thirty years, {beat:0.15} so I know a thing or two {beat:0.1} about... {beat:0.3} {r:-6 p:-2}not enough.", r=2)  # warm and twinkly
+  say="Welcome to the Seed Lab, dears! {beat:0.4} I've run a store for thirty years, so I know a thing or two about... {beat:0.3} not enough.", r=2)  # warm and twinkly
 L("s02", "BENNY", "Our experiment: here are ten acorns. That's Hazel's money. And here are fifteen wants. Every want costs one acorn.",
   say="Our experiment: {beat:0.3} here are ten acorns. {beat:0.2} That's Hazel's money. {beat:0.45} And here are fifteen wants. {beat:0.35} {r:-4 p:+2}Every want costs one acorn.",
   sfx=[("acorn_pop", 1.5), ("e5_cards", 4.4)])
@@ -188,8 +189,8 @@ L("r01", "GRANDPA", "Some rings are so thin you can hardly see them. Those were 
   say="Some rings are so thin {beat:0.1} you can hardly see them. {beat:0.5} Those were the drought years. {beat:0.6} {r:-4 p:-2}Let's count back... {beat:0.45} to one of the thinnest rings of all.",
   r=-4, sfx=[("timesweep", 5.4)])  # his finger traces a hair-thin ring
 H("r02", 5.2, sfx=[("wind", 0.0)])  # watercolor and stained-glass light (no people are ever shown): cracked ochre earth, a dry brook bed, two ravens wheeling over it; a dusty road winds to the gate of a small town by the sea
-L("r03", "GRANDPA", "God's prophet Elijah had told the king there would be no rain. And there wasn't, for a long, long time. Then God sent Elijah to a town called Zarephath. At the gate he found a widow gathering sticks.",
-  say="God's prophet Elijah had told the king there would be no rain. {beat:0.45} And there wasn't, {beat:0.15} {r:-8 p:-2}for a long, {beat:0.12} long time. {beat:0.6} {=}Then God sent Elijah to a town called Zarephath. {beat:0.5} At the gate {beat:0.1} he found a widow {beat:0.1} gathering sticks.")
+L("r03", "GRANDPA", "God's prophet Elijah had told the king there would be no rain. And there wasn't, for a long, long time. Then God sent Elijah to a little town called Zarephath. And there at the gate, he found a poor widow gathering sticks.",
+  say="God's prophet Elijah had told the king there would be no rain. {beat:0.45} And there wasn't, for a long, long time. {beat:0.6} Then God sent Elijah to a little town called Zarephath. {beat:0.5} And there at the gate, he found a poor widow gathering sticks.")
 H("r04", 5.0, sfx=[("e5_sticks", 0.6), ("e5_sticks", 2.6)])  # at the town gate, a little bundle of dry sticks lies tied with twine; beyond it a humble open doorway, warm light inside, a small sparrow on the sill
 L("r05", "GRANDPA", "Elijah asked her for some water, and a little bread. And she said, \"I have not a cake, but an handful of meal in a barrel, and a little oil in a cruse.\"",
   say="Elijah asked her for some water, {beat:0.15} and a little bread. {beat:0.55} And she said, {beat:0.35} {r:-10 p:-3}I have not a cake, {beat:0.25} but an handful of meal in a barrel, {beat:0.25} and a little oil in a cruse.",
@@ -220,8 +221,8 @@ H("r18", 3.0, sfx=[("badge", 0.3)])  # VIRTUE SPOTLIGHT: COURAGE
 
 # ───────────────────────── ACT TWO ─────────────────────────
 H("b00", 2.8, seg="Act Two: The Willow", sfx=[("e5_breath", 0.1), ("e5_scribble", 1.5)])  # the Old Oak; Hazel sits with her clipboard, takes a deep breath, and draws a ladder with three rungs
-L("b01", "HAZEL", "Okay. Ranking. Number one: the wildflower seeds. They'll grow, and bloom, and make everybody happy.",
-  say="Okay. {beat:0.4} Ranking. {beat:0.55} Number one: {beat:0.15} the wild flower seeds. {beat:0.3} {r:+2 p:+4}They'll grow, {beat:0.08} and bloom, {beat:0.08} and make everybody happy.",
+L("b01", "HAZEL", "Okay. Time for a ranking. Number one: the wildflower seeds. They'll grow, and bloom, and make everybody happy.",
+  say="Okay. Time for a ranking. {beat:0.5} Number one: {beat:0.15} the wildflower seeds. {beat:0.3} They'll grow, and bloom, and make everybody happy.",
   r=-2, sfx=[("pop", 2.1)])  # steadier now, deciding as she goes
 L("b02", "HAZEL", "And Grandpa, they can be your gift! A ring of wildflowers around your Oak!",
   say="And Grandpa, {beat:0.1} they can be your gift! {beat:0.3} A ring of wild flowers around your Oak!", r=4, p=8, pre=0.3)  # she looks up: the idea lands, delighted
@@ -235,8 +236,8 @@ L("b07", "GRANDPA", "That's a wise ranking, Hazel. You gave up something good to
   say="That's a wise ranking, Hazel. {beat:0.45} You gave up something good {beat:0.1} to get something better. {beat:0.5} That's exactly what a steward does.", gap=0.4)
 H("b08", 2.4, sfx=[("e5_steps", 0.1), ("shop_bell", 1.3)])  # the Trading Post: Hazel marches to the counter
 L("b09", "HAZEL", "Mrs. Turnip, two coins' worth of wildflower seeds, please!", say="Mrs. Turnip, two coins' worth of wild flower seeds, please!", r=4, p=4, sfx=[("clinks2", 2.6)])  # bright and decided; coins down on the counter
-L("b10", "TURNIP", "Oh, dear. The seed wagon doesn't come until the week of the Fair. Wildflowers get sown after the first hard frost, so they can sleep through winter and bloom in spring. Hold on to your coins till then.",
-  say="Oh, dear. {beat:0.45} The seed wagon doesn't come until the week of the Fair. {beat:0.45} Wild flowers get sown after the first hard frost, {beat:0.15} so they can sleep through winter {beat:0.1} and bloom in spring. {beat:0.5} {r:-2 p:+2}Hold on to your coins till then.")
+L("b10", "TURNIP", "Oh dear, oh dear. The seed wagon doesn't come until the week of the Fair. Wildflowers get sown after the first hard frost, so they can sleep through the winter and bloom in the spring. Hold on to your coins until then, dear.",
+  say="Oh dear, oh dear. {beat:0.45} The seed wagon doesn't come until the week of the Fair. {beat:0.45} Wildflowers get sown after the first hard frost, so they can sleep through the winter and bloom in the spring. {beat:0.5} Hold on to your coins until then, dear.")
 L("b11", "HAZEL", "Hold on to them. For three whole weeks.",
   say="{r:-6 p:-2}Hold on to them. {beat:0.55} {r:-10 p:-4}For three whole weeks.", pre=0.6, sfx=[("e5_gulp", -0.5)], gap=0.45)  # gulping
 L("b12", "FELIX", "Three weeks? With holes in pockets? Coin-gobbling weevils? And MAGPIES, who everybody knows steal shiny things?",

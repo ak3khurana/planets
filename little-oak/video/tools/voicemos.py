@@ -39,8 +39,10 @@ def main(ep, out=None):
     spk = {m.group(1): m.group(2) for m in re.finditer(r'L\("(\w+)",\s*"([\w+]+)"', src)}
     vo = os.path.join(ROOT, "build", ep, "vo")
     rows = []
+    import json
+    live = {c["file"] for cs in json.load(open(os.path.join(vo, "index.json"))).values() for c in cs}
     for fn in sorted(os.listdir(vo)):
-        if not fn.endswith(".wav"):
+        if not fn.endswith(".wav") or fn not in live:     # skip clips left over from an older script
             continue
         x = load16(os.path.join(vo, fn))
         d = len(x) / 16000

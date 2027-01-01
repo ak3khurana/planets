@@ -53,9 +53,9 @@ CAST = {
     # who each wear a giant gold coin on a ribbon like a mayor's medallion and perch over tiny Benny like stuffy bank
     # managers, bossing him around: they are what his five coins have become in the dream (money acting as the boss).
     # Glossy blue-black feathers, puffed chests, half-closed haughty eyes. Comic, never scary. Voices: slow, low, booming.
-    "CROW": ("en-US-EricNeural", -10, -6),            # the HEAD CROW: biggest, most pompous, the largest medallion; a deep announcer's boom
+    "CROW": ("en-US-ChristopherNeural", -10, -8),          # the HEAD CROW: biggest, most pompous, the largest medallion; a deep announcer's boom
     "CROW2": ("en-US-EricNeural", -4, -4),          # a fussy, persnickety crow with a monocle (dry and precise)
-    "CROW3": ("en-AU-WilliamMultilingualNeural", -14, -16),   # the deepest, a heavy-set crow; heard only in the unison lines
+    "CROW3": ("en-AU-WilliamMultilingualNeural", -8, -8),     # the deepest, a heavy-set crow; heard only in the unison lines
 }
 ALL = ["SAMMY", "HAZEL", "BENNY", "GRANDPA"]
 CROWS = "CROW+CROW2+CROW3"
@@ -344,7 +344,7 @@ L("b16", "BENNY", "I'm sorry I snapped at you. You're not sticky. Okay, you're a
   r=-8, gap=0.45)  # sincere, unhurried
 L("b17", "SAMMY", "More than FIVE coins?!", say="More than {r:+6 p:+10}five coins?!", r=4, p=6, gap=0.3)  # lighting up
 L("b18", "BENNY", "More than five HUNDRED.", say="More than five... {beat:0.25} {r:+4 p:+6}hundred.", r=-4, gap=0.3)
-L("b19", "SAMMY", "Hip-hip-HOORAY!", say="Hip, hip, {r:+6 p:+12}hoo-ray!", r=8, p=4, sfx=[("e3_hug", 1.1)], gap=0.5)  # flinging himself into a hug
+L("b19", "SAMMY", "Hip-hip-HOORAY!", say="Hip hip, hooray!", r=6, sfx=[("e3_hug", 1.1)], gap=0.5)  # flinging himself into a hug
 L("b20", "HAZEL", "Captain Bean! Your team's down by three!", say="Captain Bean! {beat:0.2} Your team's down by three!", r=4, p=4,
   pre=0.6, sfx=[("whistle", -0.55)])  # blowing a whistle
 L("b21", "BENNY", "Then let's go!", r=8, p=6, gap=0.3)
