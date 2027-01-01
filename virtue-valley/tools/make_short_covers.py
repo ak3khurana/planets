@@ -589,23 +589,138 @@ def compare_sheet(paths, labels, title, out):
     return out
 
 
+# ------------------------------------------------------------------ Season 1 Episode 1 Shorts (new names, new S3/S4)
+def s3n_a(c):
+    """BUFFALO TEETH?! Grandpa Barnaby grinning, Pip laughing, the honey cake between them."""
+    background(c, "cottage", "sunset", 900, (540, 1050), sat=1.5)
+    sticker(c, lambda k: char(k, "bo", 360, 1960, 2.75, "joyful", arms=(110, 110), head_rot=-6,
+                              look=(0.3, 0.0), mouth=0.9, mround=0.3))
+    sticker(c, lambda k: (burst(k, 860, 1060, 140, "#ffe066", n=12, rot=10),
+                          prop(k, "honey_cakes", 860, 1140, 1.9)), outer=12, inner=7)
+    sticker(c, lambda k: char(k, "pip", 880, 1860, 2.6, "joyful", arms=(120, 120), look=(-0.6, -0.2),
+                              facing=-1, mouth=0.8, mround=0.5), outer=12, inner=7)
+    emote(c, "exclaim", 960, 1420, 1.6)
+    headline(c, ["BUFFALO", "TEETH?!"], y=500, max_size=210)
+    chrome(c)
+
+
+def s3n_b(c):
+    """WHO ATE THE CAKE? Sneaky young-at-heart Barnaby, the cake and two question marks."""
+    background(c, "cottage", "day", 1000, (540, 1050), sat=1.45)
+    sticker(c, lambda k: char(k, "bo", 340, 1960, 2.75, "sneaky", arms=(40, 90), head_rot=8,
+                              look=(0.6, 0.2)))
+    sticker(c, lambda k: (burst(k, 830, 1250, 170, "#ffe066", n=13, rot=-6),
+                          prop(k, "honey_cakes", 830, 1340, 2.3)), outer=12, inner=7)
+    big_q(c, 900, 900, 200, rot=12)
+    headline(c, ["WHO ATE", "THE CAKE?"], y=500, max_size=190)
+    chrome(c)
+
+
+def s4n_a(c):
+    """WIGGLE TIME! Pip mid-wiggle, wings up, in Miss Olive's forest class."""
+    background(c, "forest", "day", 900, (540, 1080), sat=1.5)
+    sticker(c, lambda k: char(k, "pip", 540, 1900, 4.6, "joyful", arms=(130, 130), head_rot=-10,
+                              look=(0.0, -0.1), mouth=0.8, mround=0.5))
+    mt.motion_lines(c, 130, 1050, 4, 120, 70)
+    mt.motion_lines(c, 830, 1050, 4, 120, 70)
+    sparkles(c, [(880, 900, 30), (190, 880, 26), (930, 1300, 22)])
+    tag(c, "MOVE WITH US!", y=262, col="#2fb35a")
+    headline(c, ["WIGGLE", "TIME!"], y=520, max_size=230)
+    chrome(c)
+
+
+def s4n_b(c):
+    """STAND UP & WIGGLE! Miss Olive leads; Pip and Dash join in."""
+    background(c, "forest", "day", 1100, (540, 1060), sat=1.45)
+    sticker(c, lambda k: char(k, "olive", 540, 1700, 2.7, "happy", arms=(120, 120), look=(0.0, 0.0),
+                              mouth=0.6, mround=0.4))
+    sticker(c, lambda k: char(k, "pip", 190, 1960, 2.3, "joyful", arms=(120, 120), look=(0.5, -0.2)),
+            outer=12, inner=7)
+    sticker(c, lambda k: char(k, "cody", 890, 2000, 2.0, "excited", arms=(130, 130), look=(-0.5, -0.2),
+                              facing=-1), outer=12, inner=7)
+    tag(c, "MOVE WITH US!", y=262, col="#2fb35a")
+    headline(c, ["STAND UP", "& WIGGLE!"], y=520, max_size=190)
+    chrome(c)
+
+
+def s4n_c(c):
+    """CAN YOU WIGGLE? Dash, the fastest wiggler in the valley, with speed lines."""
+    background(c, "forest", "day", 700, (540, 1080), sat=1.5, burst_alpha=0.36)
+    sticker(c, lambda k: char(k, "cody", 560, 1960, 3.1, "excited", arms=(125, 125), head_rot=8,
+                              look=(-0.1, -0.1), mouth=0.8, mround=0.4))
+    mt.motion_lines(c, 120, 1150, 5, 140, 64)
+    emote(c, "star", 880, 900, 2.0)
+    tag(c, "MOVE WITH US!", y=262, col="#2fb35a")
+    headline(c, ["CAN YOU", "WIGGLE?"], y=520, max_size=210)
+    chrome(c)
+
+
+def s4n_d(c):
+    """STRETCH UP TALL! Lily reaches for the sun."""
+    background(c, "forest", "dawn", 900, (540, 980), sat=1.45, bright=1.08)
+    glow(c, 540, 900, 380, "#fff3c4", 0.6)
+    sticker(c, lambda k: char(k, "shelly", 540, 1960, 3.4, "happy", arms=(165, 165), head_rot=0,
+                              look=(0.0, -0.5), mouth=0.5, mround=0.4))
+    sparkles(c, [(860, 980, 30), (210, 1000, 26)])
+    tag(c, "MOVE WITH US!", y=262, col="#2fb35a")
+    headline(c, ["STRETCH", "UP TALL!"], y=520, max_size=210)
+    chrome(c)
+
+
+COVERS_S1E01 = {
+    "S1": ("uh_oh_gracie", "Uh-oh, Gracie! Will she tell the truth?", [
+        ("A", "UH-OH!", "Gracie's shock face over the cracked pot", s1_a),
+        ("B", "WILL SHE TELL?", "Gracie looks at the viewer, cracked pot beside her", s1_b),
+        ("C", "TELL OR HIDE?", "Gracie between a green and a red choice", s1_c),
+        ("D", "CRACK!", "The pot itself, mid-crash, Gracie peeking", s1_d),
+        ("E", "SHHH... A SECRET!", "Sneaky Gracie and the pot that looks perfect from the front", s1_e)]),
+    "S2": ("official_trailer", "The Cracked Honey Pot: Official Trailer", [
+        ("A", "THE CRACKED HONEY POT", "Movie-poster cast line-up", s2_a),
+        ("B", "ONE CRACK. ONE SECRET.", "The pot, huge and moody", s2_b),
+        ("C", "A STONE THAT GROWS?!", "The heavy stone towers over Gracie", s2_c),
+        ("D", "WHO DID IT?", "Mama Maple finds the crack; Gracie hides", s2_d),
+        ("E", "NEW EPISODE!", "The whole cast, happy", s2_e)]),
+    "S3": ("squirrel_with_buffalo_teeth", "A Squirrel with Buffalo Teeth?!", [
+        ("A", "BUFFALO TEETH?!", "Grandpa Barnaby grinning, Pip laughing, the honey cake", s3n_a),
+        ("B", "A SQUIRREL DID IT?!", "Grandpa Barnaby's honey-cake confession", s3_d),
+        ("C", "WHO ATE THE CAKE?", "Sneaky Barnaby, the cake and a big question mark", s3n_b),
+        ("D", "SILLY GRANDPA!", "Barnaby laughing, Gracie surprised", s3_c),
+        ("E", "GRANDPA'S SECRET", "Barnaby, warm and wise, with the Story Stone", s3_e)]),
+    "S4": ("shake_out_the_wiggles", "Shake Out the Wiggles!", [
+        ("A", "WIGGLE TIME!", "Pip mid-wiggle, wings up", s4n_a),
+        ("B", "STAND UP & WIGGLE!", "Miss Olive leads, Pip and Dash join in", s4n_b),
+        ("C", "CAN YOU WIGGLE?", "Dash, the fastest wiggler, with speed lines", s4n_c),
+        ("D", "STRETCH UP TALL!", "Lily reaches for the sun", s4n_d)]),
+    "S5": ("what_would_you_do", "What would YOU do?", [
+        ("A", "WHAT WOULD YOU DO?", "Gracie, the pot and three answer bubbles", s5_a),
+        ("B", "A, B OR C?", "Three giant answer bubbles", s5_b),
+        ("C", "YOU DECIDE!", "Gracie turns the question to the viewer", s5_c),
+        ("D", "WOULD YOU TELL?", "Close-up guilt and a giant question mark", s5_d),
+        ("E", "FAMILY QUIZ!", "For parents and kids to play together", s5_e)]),
+}
+
+
 def main():
-    out = os.path.join(ROOT, "output", "short_covers", "ep01")
+    season = "--season1" in sys.argv
+    table = COVERS_S1E01 if season else COVERS
+    prefix = "S1E01" if season else "Ep01"
+    out = os.path.join(ROOT, "output", "season1", "short_covers_e01") if season else \
+        os.path.join(ROOT, "output", "short_covers", "ep01")
     if "--out" in sys.argv:
         out = sys.argv[sys.argv.index("--out") + 1]
-    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else list(COVERS)
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else list(table)
     os.makedirs(out, exist_ok=True)
     for sid in only:
-        slug, title, opts = COVERS[sid]
+        slug, title, opts = table[sid]
         paths, labels = [], []
         for key, text, _desc, fn in opts:
             img = render(fn)
-            base = os.path.join(out, f"Ep01_Short_{sid}_cover_{key}")
+            base = os.path.join(out, f"{prefix}_Short_{sid}_cover_{key}")
             img.save(base + ".jpg", skia.kJPEG, 90)
             paths.append(base + ".jpg")
             labels.append(f"{key}  {text}")
             print(base + ".jpg", os.path.getsize(base + ".jpg") // 1024, "KB", flush=True)
-        print(compare_sheet(paths, labels, f"{sid}  {title}", os.path.join(out, f"Ep01_Short_{sid}_covers_compare.jpg")))
+        print(compare_sheet(paths, labels, f"{sid}  {title}", os.path.join(out, f"{prefix}_Short_{sid}_covers_compare.jpg")))
 
 
 if __name__ == "__main__":

@@ -127,6 +127,49 @@ SHORTS = {
 }
 
 
+# Five-season episodes, keyed (season, episode). Shorts carry no spoken like/subscribe, no Bible content.
+SEASON_SHORTS = {
+    (1, 1): [
+        dict(key="S1", slug="uh_oh_gracie", title=["UH-OH,", "GRACIE!"], music="episode",
+             name="Uh-oh, Gracie! The Cracked Honey Pot",
+             parts=[clip("There it is. Mama Maple's special blue honey pot!", "Or will she hide it?", pre=0.6, post=0.5),
+                    dict(kind="end", vo="Will Gracie tell the truth? Find out in the full episode!",
+                         head=["WILL SHE", "TELL?"])]),
+        dict(key="S2", slug="official_trailer", title=["THE CRACKED", "HONEY POT"], music="mystery",
+             name="The Cracked Honey Pot: Official Trailer",
+             parts=[card(["IN VIRTUE", "VALLEY..."], "In Virtue Valley, one little goat wanted to show she was big enough."),
+                    clip("Almost... got it!", "Oh no... Mama Maple's special pot!", pre=0.2, post=0.45),
+                    card(["ONE CRACK.", "ONE SECRET."], "One crack. One big secret."),
+                    clip("From the front, it looks perfect", pre=0.3, post=0.35),
+                    clip("My grandmother's pot... it's cracked!", pre=0.2, post=0.25),
+                    clip("Maybe... a breeze knocked it?", "A breeze did it! Bad breeze!", pre=0.15, post=0.35),
+                    card(["AND A STONE", "THAT GROWS..."], "And a stone that keeps on growing!", "meadow"),
+                    clip("A squirrel with buffalo teeth!", pre=0.15, post=0.3),
+                    clip("Mama Maple? Sunny? I need to tell you something.", pre=0.3, post=0.7),
+                    dict(kind="end", vo="Virtue Valley. The Cracked Honey Pot. Watch the full episode now!",
+                         head=["WATCH THE", "FULL EPISODE!"])]),
+        dict(key="S3", slug="squirrel_with_buffalo_teeth", title=["A SQUIRREL WITH", "BUFFALO TEETH?"], music="episode",
+             name="Grandpa Barnaby's Silly Secret: A Squirrel with Buffalo Teeth!",
+             parts=[clip("When I was a calf, I ate my brother's honey cake.", "Squirrels don't have buffalo teeth!", pre=0.5, post=0.6),
+                    clip("My brother sat up all night with a broom", "Not real at all.", pre=0.3, post=0.7),
+                    dict(kind="end", vo="What will Gracie do next? See the full episode!",
+                         head=["WHAT WILL", "GRACIE DO?"])]),
+        dict(key="S4", slug="shake_out_the_wiggles", title=["SHAKE OUT", "THE WIGGLES!"], music="episode",
+             name="Shake Out the Wiggles with Miss Olive!",
+             parts=[clip("Good listeners need calm bodies.", "Now sit down, nice and calm.", pre=0.4, post=0.8),
+                    dict(kind="end", vo="Great wiggling, friends! Play more games with us in Virtue Valley!",
+                         head=["GREAT", "WIGGLING!"])]),
+        dict(key="S5", slug="what_would_you_do", title=["WHAT WOULD", "YOU DO?"], music="episode",
+             name="What Would YOU Do? Gracie's Big Choice",
+             parts=[clip("I'll put it back with the crack turned to the wall.", "From the front, it looks perfect.", pre=0.35, post=0.45),
+                    clip("Should I tell? But then Mama Maple", pre=0.3, post=0.3),
+                    dict(kind="question", seg="QUESTION", which=0),
+                    dict(kind="end", vo="See what Gracie does, in the full episode!",
+                         head=["SEE WHAT", "GRACIE DOES!"])]),
+    ],
+}
+
+
 # ================================================================== helpers
 def find_line(plan, frag):
     for sp in plan.segments:
@@ -469,7 +512,10 @@ class ShortMaker:
         self.vsurf = skia.Surface(VW, VH)
         self.vig = vignette_image()
         self.ono_font = font("title", 104)
-        self.build = os.path.join(ROOT, "build", f"ep{self.num:02d}")
+        self.season = int(self.header["SEASON"]) if "SEASON" in self.header else None
+        self.build = os.path.join(ROOT, "build", f"season{self.season}_e{self.num:02d}" if self.season
+                                  else f"ep{self.num:02d}")
+        self.code = f"S{self.season}E{self.num:02d}" if self.season else f"Ep{self.num:02d}"
         self.all_lines = [le for sp in self.plan.segments for le in sp.lines]
         self.stems = self._stems()
         self.bg_cache = {}
@@ -789,7 +835,7 @@ class ShortMaker:
     def remux(self, spec, out_dir):
         """Rebuild only the audio of an already-rendered Short and swap it in (video stream copied)."""
         parts, total = self.resolve(spec)
-        base = os.path.join(out_dir, f"Virtue_Valley_Ep{self.num:02d}_Short_{spec['key']}_{spec['slug']}")
+        base = os.path.join(out_dir, f"Virtue_Valley_{self.code}_Short_{spec['key']}_{spec['slug']}")
         mp4 = base + ".mp4"
         m4a = self.final_audio(spec, parts, total, base)
         tmp = base + ".remux.mp4"
@@ -802,7 +848,7 @@ class ShortMaker:
     def make(self, spec, out_dir, thumb_path, preview=None):
         parts, total = self.resolve(spec)
         lines = self.timed_lines(parts)
-        base = os.path.join(out_dir, f"Virtue_Valley_Ep{self.num:02d}_Short_{spec['key']}_{spec['slug']}")
+        base = os.path.join(out_dir, f"Virtue_Valley_{self.code}_Short_{spec['key']}_{spec['slug']}")
         vid = base + ".video.mp4"
         if preview is None:
             m4a = self.final_audio(spec, parts, total, base)
@@ -931,7 +977,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     mk = ShortMaker(a.script)
-    specs = SHORTS[mk.num]
+    specs = SEASON_SHORTS[(mk.season, mk.num)] if mk.season else SHORTS[mk.num]
     if a.only:
         keep = set(a.only.split(","))
         specs = [s for s in specs if s["key"] in keep]

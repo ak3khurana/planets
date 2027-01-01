@@ -1,5 +1,8 @@
 # Virtue Valley: YouTube Channel Kit
 
+> **Superseded for launch (January 1):** use `output/season1/LAUNCH_KIT_S1E01.md` for the channel description, keywords, banner text and settings. Virtue Valley has animal and fruit friends only; the Bible series below is a separate project and is not part of this channel.
+
+
 Everything needed to set up the channel: name, description, settings, layout, playlists and brand
 assets. Paste-ready text is in the grey boxes.
 

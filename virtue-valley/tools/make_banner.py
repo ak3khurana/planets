@@ -124,9 +124,9 @@ def scene(c):
         roof = skia.Path(); roof.moveTo(x - 24, y - 20); roof.lineTo(x, y - 40); roof.lineTo(x + 24, y - 20); roof.close()
         c.drawPath(roof, fill(rnd.choice(["#e8504a", "#3d8bff", "#9b6bff"])))
     hills(c, 1010, 46, 340, 1.7, ["#7cc95f", "#5db34a"])
-    # the Virtue Tree (left) and the Spirit Vine arbor (right): visible on TVs and wide screens
-    round_tree(c, 300, 1020, 1.55, series.cfg(1)["colors"])
-    arbor(c, 2270, 1030, 1.0)
+    # the Virtue Tree (left) and an apple tree (right): visible on TVs and wide screens
+    round_tree(c, 300, 1020, 1.55, series.cfg(11)["colors"][:10])
+    round_tree(c, 2270, 1030, 1.35, ["#e8504a", "#ff6b5a", "#e8504a", "#d94238", "#ff6b5a", "#e8504a", "#d94238"])
     rnd = random.Random(21)
     for x in list(range(-40, 980, 150)) + list(range(1620, BW + 60, 150)):
         y = 1104 + rnd.uniform(-8, 8)
@@ -173,10 +173,13 @@ def cast(c):
             ("shelly", 918, 0.6, "happy", 1)]
     right = [("ruby", 1642, 0.62, "happy", -1), ("benny", 1740, 0.6, "excited", -1), ("cody", 1840, 0.62, "happy", -1),
              ("brij", 1950, 0.62, "happy", -1)]
+    # Pip the chick in front (desktop strip); Miss Olive perched in the Virtue Tree (wide screens)
+    left.append(("pip", 772, 0.5, "excited", 1))
     for (cid, x, s, emo, facing) in left + right:
         c.drawOval(skia.Rect.MakeLTRB(x - 52 * s / 0.62, feet - 8, x + 52 * s / 0.62, feet + 10), fill("#2f6b2a", alpha=0.25))
         cards.draw_char(c, cid, x, feet, s, 0.35, emo, facing=facing, look=(0.25 * facing, -0.05),
-                        wave=cid in ("gigi", "benny"), phase=x / 300)
+                        wave=cid in ("gigi", "benny", "pip"), phase=x / 300)
+    cards.draw_char(c, "olive", 330, 835, 0.5, 0.35, "happy", facing=1, look=(0.3, 0.0), wave=True, phase=1.0)
 
 
 def words(c):
@@ -187,7 +190,7 @@ def words(c):
               outline_color=INK, outline_w=10, shadow=(0, 5, "#1a1028", 0.35, 3))
     # little pill: what the channel is
     f = font("fredoka", 30, 700)
-    txt = "Faith  •  Character  •  Family"
+    txt = "Honesty  •  Kindness  •  Courage"
     tw = f.measureText(txt)
     rr = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(cx - tw / 2 - 26, 838, cx + tw / 2 + 26, 884), 23, 23)
     c.drawRRect(rr, fill("#2f8f46", alpha=0.92))
@@ -239,7 +242,59 @@ def profile_picture():
     surf.makeImageSnapshot().save(os.path.join(OUT, "profile_picture_800.png"))
 
 
+def profile_character(cid, name, emo="happy", s=1.25, feet=1130, bg=("#4fb0ff", "#9fd8ff", "#ffe8bf")):
+    """A profile-picture option: one friend, big and smiling, in the valley's sunny circle."""
+    S = 800
+    surf = skia.Surface(S, S)
+    c = surf.getCanvas()
+    c.clear(skia.ColorTRANSPARENT)
+    clip = skia.Path(); clip.addCircle(S / 2, S / 2, S / 2)
+    c.save(); c.clipPath(clip, doAntiAlias=True)
+    c.drawPaint(fill(shader=lin(0, 0, 0, S, list(bg))))
+    for k in range(16):
+        c.save(); c.translate(S / 2, S * 0.5); c.rotate(k * 22.5)
+        ray = skia.Path(); ray.moveTo(0, 0); ray.lineTo(-60, -700); ray.lineTo(60, -700); ray.close()
+        c.drawPath(ray, fill("#fff6d0", alpha=0.22 if k % 2 == 0 else 0))
+        c.restore()
+    glow(c, S / 2, S * 0.45, 330, "#fff3c4", 0.9)
+    p = skia.Path(); p.moveTo(0, S)
+    for i in range(0, 41):
+        x = S * i / 40
+        p.lineTo(x, S * 0.8 - 30 * math.sin(i / 40 * math.pi * 1.3 + 0.3))
+    p.lineTo(S, S); p.close()
+    c.drawPath(p, fill(shader=lin(0, S * 0.74, 0, S, ["#8fd46e", "#4fae45"])))
+    cards.draw_char(c, cid, S / 2, feet, s, 0.5, emo, facing=1, look=(0.0, 0.05), wave=True, phase=0.6)
+    c.restore()
+    c.drawCircle(S / 2, S / 2, S / 2 - 14, stroke("#ffffff", 22))
+    surf.makeImageSnapshot().save(os.path.join(OUT, f"profile_picture_800_{name}.png"))
+
+
+def profile_logo():
+    """A profile-picture option: the Virtue Valley title itself on the sunny sky."""
+    S = 800
+    surf = skia.Surface(S, S)
+    c = surf.getCanvas()
+    c.clear(skia.ColorTRANSPARENT)
+    clip = skia.Path(); clip.addCircle(S / 2, S / 2, S / 2)
+    c.save(); c.clipPath(clip, doAntiAlias=True)
+    c.drawPaint(fill(shader=lin(0, 0, 0, S, ["#4fb0ff", "#9fd8ff", "#ffe8bf"])))
+    glow(c, S / 2, S * 0.5, 360, "#fff3c4", 0.9)
+    p = skia.Path(); p.moveTo(0, S)
+    for i in range(0, 41):
+        x = S * i / 40
+        p.lineTo(x, S * 0.8 - 30 * math.sin(i / 40 * math.pi * 1.3 + 0.3))
+    p.lineTo(S, S); p.close()
+    c.drawPath(p, fill(shader=lin(0, S * 0.74, 0, S, ["#8fd46e", "#4fae45"])))
+    cards.logo(c, S / 2, S * 0.5, 1.0, 9.0, 0.0, tagline=False)
+    c.restore()
+    c.drawCircle(S / 2, S / 2, S / 2 - 14, stroke("#ffffff", 22))
+    surf.makeImageSnapshot().save(os.path.join(OUT, "profile_picture_800_logo.png"))
+
+
 if __name__ == "__main__":
     banner()
     profile_picture()
+    profile_character("gigi", "gracie", "happy", s=3.0, feet=1150)
+    profile_character("pip", "pip", "excited", s=4.0, feet=900)
+    profile_logo()
     print("ok")
