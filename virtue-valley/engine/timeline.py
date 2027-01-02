@@ -869,9 +869,9 @@ def build_subtitles(plans, max_chars=58):
     subs = []
     for plan in plans:
         for le in plan.lines:
-            if not le.text or le.silent:
+            if not tts.strip_tags(le.text) or le.silent:
                 continue
-            words = le.text.split()
+            words = tts.strip_tags(le.text).split()
             chunks = _sub_chunks(words, max_chars)
             total = sum(len(" ".join(c)) for c in chunks) or 1
             wt = le.clip.words if le.clip is not None else []

@@ -40,7 +40,8 @@ ACTION_DUR = {"jump": 0.9, "hop": 0.55, "bounce": 1.4, "shake": 0.7, "tremble": 
               "shrink": 1.6, "spin": 0.6, "wiggle": 1.0, "lean": 1.3, "wave": 1.5, "cheer": 1.3, "point": 1.6,
               "sigh": 1.5, "bow": 1.4, "hug": 2.0, "breathe": 2.6,
               "reach": 1.8, "pickup": 0.7, "gasp": 1.5, "hide": 2.4, "peek": 2.0, "think": 2.6, "hips": 2.2,
-              "cover": 1.8, "shrug": 1.3, "tap": 1.7}
+              "cover": 1.8, "shrug": 1.3, "tap": 1.7,
+              "laugh": 2.4, "giggle": 1.5, "tumble": 1.3, "doubletake": 1.1, "flail": 1.6}
 NAME_RX = {cid: re.compile(rx) for cid, rx in {
     "gigi": r"\b(?:Gigi|Gracie)\b", "shelly": r"\b(?:Shelly|Lily)\b", "ruby": r"\bRuby\b",
     "benny": r"\b(?:Benny|Sunny)\b", "cody": r"\b(?:Cody|Dash)\b", "brij": r"\b(?:Brij|Ezra)\b",
@@ -153,10 +154,12 @@ class Actor:
         self.queued_pose = None
 
     def post_sl(self, t):
-        return posture.amounts(self.posture, self.post_t, self.post_from, t)
+        sp = getattr(self, "post_speed", 1.0)
+        return posture.amounts(self.posture, self.post_t, self.post_from, self.post_t + (t - self.post_t) * sp)
 
     def set_posture(self, t, name, instant=False):
         cur = self.post_sl(t)
+        self.post_speed = 1.0
         self.posture = name
         if instant:
             self.post_t, self.post_from = -99.0, posture.TARGET.get(name, (0.0, 0.0))
@@ -493,6 +496,9 @@ class Stage:
             act = self.actors.get(a[0])
             if act:
                 act.action, act.action_t = a[1], t
+                if a[1] == "tumble":                  # a pratfall ends sitting on the ground
+                    act.set_posture(t + 0.32, "sit")
+                    act.post_speed = 3.0
                 if V3 and a[1] == "tap":       # v3: the chest knock is a beat - the camera moves in on it
                     self.beat = (t, act.id, [(act.x, GROUND_Y + act.yo - ah(act) * 0.5)], 2.8)
         elif n == "pose":
@@ -1227,6 +1233,16 @@ class Renderer:
         if pose.asleep > 0.5 and a.posture in posture.ASLEEP:
             zx, zy = head_w if head_w else (a.x, y + ch.head_top() * 0.8)
             posture.draw_zzz(c, zx, zy - 40, t - a.post_t, 0.9 if ch.height > 200 else 0.7)
+        lw = getattr(self, "_lw", (None, 0))
+        if lw[0] != t:
+            lw = (t, 0)
+        if a.action in ("laugh", "giggle") and 0.12 <= t - a.action_t <= 1.75 and lw[1] < 2:
+            self._lw = (t, lw[1] + 1)       # a group laugh shows at most two "HA HA!"s
+            hx_w, hy_w = head_w if head_w else (a.x, y + ch.head_top() * 0.85)
+            side = 1 if hx_w < 960 else -1
+            word = "HA HA!" if a.action == "laugh" else "hee hee!"
+            fxlib.laugh_word(c, word, ch.color, hx_w + side * (ch.width * 0.55 + 60), hy_w - 30,
+                             t - a.action_t - 0.12, self.ono_font, 0.5 if a.action == "laugh" else 0.4)
         if a.emote and a.emote != "tear" and t - a.emote_t < 2.2:
             if a.emote == "zzz" and a.posture in posture.ASLEEP:
                 pass                        # the sleeper already drifts its own Z's
@@ -1683,7 +1699,8 @@ class Renderer:
             cards.fruit_counter(c, series.lit_count(self.ep - 1), rel, None, big=False)
         self.draw_subtitle(c, t)
         if plan.index == 0:
-            cards.fade(c, rel * 0.5, plan.end - t + 1.0)
+            # the episode opens ON the surprise: only a blink of fade-in
+            cards.fade(c, rel * (3.0 if plan.type == "COLD_OPEN" else 0.5), plan.end - t + 1.0)
             cards.iris(c, 9, plan.end - t)
         else:
             cards.iris(c, rel, plan.end - t)

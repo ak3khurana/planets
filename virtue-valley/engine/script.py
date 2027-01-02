@@ -26,6 +26,8 @@ ACTIONS = "jump hop bounce shake tremble nod headshake shrink spin wiggle lean w
 # hand on chin, hands on hips, hands over mouth, shoulders up
 ACTIONS += "reach gasp hide peek think hips cover shrug breathe".split()
 ACTIONS += ["tap"]                        # v3: knock twice on the chest ("I feel hollow")
+ACTIONS += "laugh giggle tumble doubletake flail".split()     # comedy: belly laugh, giggle, pratfall, double take, windmill
+VOICE_TAGS = ("[laugh]", "[chuckle]", "[gasp]", "[sigh]")     # inline, voiced by the actor (not shown in subtitles)
 POSTURES = "stand sit lie sleep nap doze".split()   # @pose NAME <posture>: held until the next @pose / walk
 EMOTES = "exclaim question heart sparkle sweat zzz music idea storm tear anger dots star".split()
 SETTINGS = "meadow virtue_tree bakery garden river fair forest orchard cottage pond hilltop vine_arbor".split()
@@ -175,6 +177,11 @@ def parse_line(raw, lineno, errors):
                 ln.delivery = tok
             else:
                 errors.append(f"{lineno}: unknown mod '{tok}'")
+    for tg in re.findall(r"\[[^\]]*\]", ln.text):
+        if tg not in VOICE_TAGS:
+            errors.append(f"{lineno}: unknown voice tag {tg} (use {' '.join(VOICE_TAGS)})")
+    if len(re.findall(r"\[[^\]]*\]", ln.text)) > 2:
+        errors.append(f"{lineno}: at most two voice tags per line")
     if len(ln.text.split()) > 45:
         errors.append(f"{lineno}: line has {len(ln.text.split())} words (max 45)")
     return ln

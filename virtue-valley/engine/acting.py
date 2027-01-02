@@ -75,6 +75,7 @@ ARM_POSES = {
     "carry":  (14, -10, 1.0, 58, 40, 1.05),
     "carry2": (62, 44, 1.0, 62, 44, 1.05),            # a big thing hugged in front with both arms
     "pickup": (30, 0, 1.0, 40, 10, 1.4),
+    "belly":  (4, 96, 1.0, 4, 96, 1.0),              # hands on the tummy: a big belly laugh
 }
 
 # resting arm pose per emotion (preset, strength)
@@ -426,6 +427,68 @@ def action_motion(action, u, tau, t, p, facing):
         wsy *= 1 - 0.04 * k
         p.head_dy += 5 * k
         p.look = (0.6 * facing, 0.2)
+    elif action == "laugh":
+        # a real belly laugh: rock back, shake with giggles, double over, come up beaming
+        set_arms(p, "belly", k)
+        p.emotion = "joyful"
+        if not p.speaking:
+            p.mouth = max(p.mouth, (0.45 + 0.4 * abs(math.sin(tau * 2 * math.pi * 3.2))) * k)
+        shake = abs(math.sin(tau * 2 * math.pi * 3.2))
+        dy -= 7 * shake * k
+        wsy *= 1 - 0.035 * shake * k
+        wsx *= 1 + 0.025 * shake * k
+        back = smooth(u / 0.25) * (1 - smooth((u - 0.35) / 0.2))
+        fwd = smooth((u - 0.45) / 0.2) * (1 - smooth((u - 0.82) / 0.18))
+        rot += (-7 * back + 9 * fwd) * facing
+        p.head_rot += -12 * back + 6 * fwd
+    elif action == "giggle":
+        set_arms(p, "shy", k)
+        p.emotion = "joyful"
+        if not p.speaking:
+            p.mouth = max(p.mouth, 0.3 * k * abs(math.sin(tau * 2 * math.pi * 4)))
+        sh = math.sin(tau * 2 * math.pi * 4.2)
+        dy -= 3 * abs(sh) * k
+        rot += 2.5 * sh * k
+        p.head_rot += 5 * k + 3 * sh * k
+    elif action == "tumble":
+        # a harmless pratfall: arms fly up, bump down onto the bottom (the renderer sits them down), dizzy wobble
+        if u < 0.3:
+            v = u / 0.3
+            set_arms(p, "both_up", smooth(v * 2))
+            rot += 14 * math.sin(math.pi * v) * facing
+            dy -= 26 * math.sin(math.pi * v)
+        else:
+            v = (u - 0.3) / 0.7
+            set_arms(p, "open", 1 - 0.5 * v)
+            bump = math.sin(math.pi * clamp(v / 0.25, 0, 1))
+            wsy *= 1 - 0.12 * bump
+            wsx *= 1 + 0.1 * bump
+            rot += 6 * math.sin(tau * 9) * (1 - v)
+            p.head_rot += 8 * math.sin(tau * 7) * (1 - v)
+        p.emotion = "surprised"
+    elif action == "doubletake":
+        # looks, looks away... looks BACK with a little jump
+        if u < 0.35:
+            p.look = (0.3 * facing, 0.0)
+        elif u < 0.55:
+            p.look = (-0.6 * facing, 0.0)
+            p.head_rot -= 8
+        else:
+            v = (u - 0.55) / 0.45
+            p.look = (0.7 * facing, -0.1)
+            dy -= 22 * math.sin(math.pi * clamp(v / 0.5, 0, 1))
+            wsy *= 1 + 0.08 * math.sin(math.pi * clamp(v / 0.5, 0, 1))
+            set_arms(p, "gasp", math.sin(math.pi * v))
+            p.emotion = "surprised"
+    elif action == "flail":
+        # windmilling arms: slipping, wobbling on one foot
+        a = math.sin(tau * 2 * math.pi * 2.2)
+        p.arm_l = 110 + 60 * a
+        p.arm_r = 110 - 60 * a
+        p.bend_l = p.bend_r = 10
+        rot += 9 * math.sin(tau * 2 * math.pi * 1.1) * k
+        dx += 6 * math.sin(tau * 2 * math.pi * 1.1) * k
+        p.emotion = "scared" if u < 0.8 else p.emotion
     elif action == "tap":
         # v3: knocks twice on the chest (pair with @pause 0.45 + @sfx knock), looking down at it
         set_arms(p, "chest", k)

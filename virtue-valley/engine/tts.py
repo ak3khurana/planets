@@ -162,6 +162,7 @@ SMALL_CAPS = {"I", "A", "OK", "TV"}
 
 
 def speakable(text, rules=None):
+    text = TAG_RX.sub(" ", text) if "TAG_RX" in globals() else text
     t = text.replace("—", ", ").replace("–", ", ").replace("…", "...")
     t = re.sub(r"\.{3,}", "...", t)
     # shouted ALL-CAPS words are read as words, not spelled out
@@ -592,6 +593,14 @@ CBX_RULES = [(r"\bthe LORD\b", "the Lord"), (r"\bThe LORD\b", "The Lord"), (r"\b
 LEVEL_V4 = -23.5                  # active RMS (dBFS) of a line, matched to the Kokoro cast's level
 
 
+TAG_RX = re.compile(r"\s*\[(?:laugh|chuckle|gasp|sigh)\]\s*")
+
+
+def strip_tags(text):
+    """Dialogue with its inline voice tags ([laugh], [chuckle], [gasp], [sigh]) removed: for subtitles and timing."""
+    return re.sub(r"\s+", " ", TAG_RX.sub(" ", text or "")).strip()
+
+
 def cbx_text(text):
     t = text.replace("—", ", ").replace("–", ", ").replace("…", "...")
     t = re.sub(r"\.{3,}", "...", t)
@@ -736,7 +745,7 @@ def _cbx_post(key, text, p):
     a[len(a) - fo:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))).astype(np.float32)
     dur = len(a) / sr
     asr = [[w[0] - off, w[1] - off, w[2]] for w in meta["words"]]
-    words = _map_words(text.split(), asr, dur)
+    words = _map_words(strip_tags(text).split(), asr, dur)
     a = resample_poly(a, SR, sr).astype(np.float32) if sr != SR else a
     a = _chain_v4(p)(a[None, :], SR)[0]
     hop = 480

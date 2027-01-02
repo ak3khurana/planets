@@ -744,6 +744,22 @@ def ono_pop(c, word, col, x, y, u, seed, fnt):
     c.restore()
 
 
+def laugh_word(c, word, col, x, y, u, fnt, scale=0.5):
+    """A bouncy "HA HA!" / "hee hee!" beside a laughing character. u = seconds since the laugh began."""
+    if u < 0 or u > 1.6:
+        return
+    from art import draw_text
+    k = ease_out_back(clamp(u / 0.18, 0, 1), 2.4) if u < 0.18 else 1.0
+    a = clamp((1.6 - u) / 0.35, 0, 1)
+    c.save()
+    c.translate(x, y - 26 * u + 5 * math.sin(u * 16))
+    c.rotate(-8 + 6 * math.sin(u * 9))
+    c.scale(scale * k, scale * k)
+    draw_text(c, word, 0, 22, fnt, col, "center", outline_color="#2b2233", outline_w=16, alpha=a,
+              shadow=(0, 6, "#000000", 0.25, 2))
+    c.restore()
+
+
 def rolled_scroll(c, r):
     """A rolled-up paper scroll seen end-on (it rolls toward or away from the camera's side view)."""
     c.drawCircle(0, 0, r, fill("#f6e7c1"))

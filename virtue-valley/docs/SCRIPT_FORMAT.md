@@ -97,7 +97,7 @@ Spell sounds the way they should be spoken: `Hmm-hmm.`, `Leaping lettuce!`, `B-a
 | `@move <id> <x> [y=ground|mid|high]` / `@run <id> <x>` | Walk / run to a new spot (y=high to climb up onto something). |
 | `@face <id> left|right` | Turn. |
 | `@emotion <id> <emotion>` | Change face without speaking. |
-| `@action <id> <action>` | One-shot animation without speaking. |
+| `@action <id> <action>` | One-shot animation without speaking. Comedy actions: `laugh` (a real belly laugh: rocks back, shakes, doubles over), `giggle` (small, shy giggle), `tumble` (harmless pratfall: arms fly up, bump! onto the bottom, a dizzy wobble; the character ends SITTING, so follow with `@pose <id> stand` when they get up), `doubletake` (looks, looks away, looks BACK with a little jump), `flail` (windmilling arms: slipping, wobbling). |
 | `@emote <id> <emote>` | Pop an icon without speaking. |
 | `@pose <id> sit\|lie\|sleep\|nap\|doze\|stand` | Change body posture and HOLD it until the next `@pose` (a walk/run stands them up first). `sit` = really sits down on the ground (or on the seat, if at y=mid); `lie` = lies down, awake; `sleep` = lies down on a pillow under a quilt, eyes closed, breathing, drifting Z's; `nap` = lies down asleep on the grass (no quilt); `doze` = falls asleep sitting up, chin drooping; `stand` = gets up. Before a segment's first line the posture is set instantly (the scene opens with them already asleep/seated). Whenever dialogue or narration says someone sits, sleeps, lies down, naps, dozes off, wakes up or stands up, stage it with `@pose`. |
 | `@prop <prop> <x> [y=ground|table|shelf|high] [scale=1.0]` | Place a prop. |
@@ -232,3 +232,12 @@ ALL (loving): Amen!
 
 ### `GROWNUPS` additions
 Add one or two `TALK:` lines: family discussion questions shown on the card (e.g. `TALK: When is it hardest for you to be patient?`). The `HOST` may invite parents to share their child's "fruit moments" with other parents.
+
+## Voice tags inside dialogue (Season scripts)
+
+A line may carry up to two voice tags, spoken by the actor and hidden from the subtitles:
+`[laugh]`, `[chuckle]`, `[gasp]`, `[sigh]`. Put a laugh or chuckle at the START of the line or between
+sentences, not at the very end (an end laugh is often dropped). A line may be only a tag, e.g.
+`ALL (joyful, laugh): [laugh]` — the whole group laughs together. Pair big laughs with the `laugh`
+action (as a mod or an `@action`) so the laughter is SEEN as well as heard.
+

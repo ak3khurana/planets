@@ -31,6 +31,10 @@ def negations(ws):
     return sum(1 for w in ws if w in NEG or w.endswith("n't"))
 
 
+LAUGHY = re.compile(r"\[(?:laugh|chuckle)\]")
+TAGS = re.compile(r"\[(?:laugh|chuckle|gasp|sigh)\]")
+
+
 def norm(s):
     s = re.sub(r"\[[a-z ]+\]", " ", s.lower())
     s = s.replace("-", " ")
@@ -78,13 +82,16 @@ def main():
                                      condition_on_previous_text=False)
             words = [[w.start, w.end, w.word.strip()] for s in segs for w in (s.words or [])]
             hyp = " ".join(w[2] for w in words)
-            score = difflib.SequenceMatcher(None, exp, norm(hyp)).ratio() if exp else 1.0
+            got = norm(hyp)
+            if LAUGHY.search(j["text"]):        # the recogniser writes a laugh as "ha ha" / "heh": not a word
+                got = [w for w in got if not re.fullmatch(r"(?:ha|he|hah|heh|hee|ho)+h?", w) or w in exp]
+            score = difflib.SequenceMatcher(None, exp, got).ratio() if exp else 1.0
             dur = len(a) / model.sr
             # a runaway take (far too long for its words) is never accepted
-            if exp and dur > 1.2 + 0.75 * len(exp):
+            if exp and dur > 1.2 + 0.75 * len(exp) + 1.6 * len(TAGS.findall(j["text"])):
                 score = min(score, 0.5)
             # a take that loses a "not" / "n't" says the opposite, so it never beats one that keeps it
-            if exp and negations(norm(hyp)) < negations(exp):
+            if exp and negations(got) < negations(exp):
                 score = min(score, 0.6)
             if best is None or score > best[0]:
                 best = (score, a, words, hyp, attempt)
