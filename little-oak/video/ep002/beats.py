@@ -41,7 +41,8 @@ CAST = {
 }
 ALL = ["SAMMY", "HAZEL", "BENNY", "GRANDPA"]
 # caption labels (timeline.py)
-LABELS = {"OWL": "PROFESSOR HOOT", "TURNIP": "MRS. TURNIP", "GRANDPA": "GRANDPA MOSS", "GOOSE": "SHERIFF GOOSE"}
+LABELS = {"OWL": "PROFESSOR HOOT", "TURNIP": "MRS. TURNIP", "GRANDPA": "GRANDPA MOSS", "GOOSE": "SHERIFF GOOSE",
+          "SAMMY+HAZEL+BENNY": "SAMMY, HAZEL & BENNY"}
 
 BEATS = []
 
@@ -59,15 +60,20 @@ def P(id, secs, prompt, **o):
 
 
 # ───────────────────────── COLD OPEN ─────────────────────────
-H("c00", 2.4, seg="Cold Open", sfx=[("shop_bell", 0.3)])  # Trading Post, the next morning; Sammy on the counter
+# SHOCK OPEN (fun pass): frame one is already moving. Yesterday Mrs. Turnip said his pebble was "a rock", so this
+# morning Sammy has brought a much BIGGER one. It is the same boulder Benny fails to lift in the Seed Lab (s24).
+H("c00", 1.0, seg="Cold Open", sfx=[("door_bang", 0.0), ("e2_rumble", 0.05)])  # FRAME ONE: BANG! The Trading Post door flies open and a GIANT round boulder with a big smiley face painted on it rumbles in; behind it, a tiny Sammy pushes with all his might, legs a blur, scarf flying
+L("c00a", "SAMMY", "One seed cake, PLEEEASE!", say="One seed cake, pleeease!", r=6, gap=0.1)  # still pushing, cheeks puffed, eyes squeezed shut (the line lands inside the first two seconds)
+H("c00b", 3.4, sfx=[("e2_rumble", 0.0), ("e2_kathunk", 0.8), ("e2_slide_up", 0.95), ("e2_slide_down", 2.0), ("ting", 3.0)])  # the boulder rolls up a flour-sack ramp onto the Honest Scale: KA-THUNK! The far pan catapults the brass weights and one seed cake high into the air; the ladybug and the field mouse duck; every head tilts up, following it... it falls toward Sammy's wide-open beak... and Mrs. Turnip catches it on a plate an inch above it (ting)
 L("c01", "SAMMY", "Quick question. Would YOU trade a warm, fresh, delicious seed cake... for THIS?",
   say="Quick question. {beat:0.35} Would YOU trade a warm, {beat:0.08} fresh, {beat:0.08} {r:-10 p:+2}delicious seed cake... {beat:0.5} {r:+2 p:+10}for THIS?",
-  r=-4, gap=0.2, sfx=[("pop", 6.3)])
+  r=-4, gap=0.2, sfx=[("pop", 6.3)])  # CHANGED PICTURE: Sammy, perched on top of the boulder on the squashed scale, panting, presents it to camera with both wings; Mrs. Turnip holds the seed cake on its plate beside him
 P("c02", 2.0, "Would YOU trade?")
-L("c03", "SAMMY", "Before you answer: it's smooth. It's round-ish. And if you squint... it's smiling.",
-  say="Before you answer: {beat:0.2} it's smooth. {beat:0.3} It's round-ish. {beat:0.35} And if you squint... {beat:0.55} {r:+6 p:+8}it's smiling.")
+L("c03", "SAMMY", "Before you answer: it's BIG. It's round-ish. And if you squint... it's smiling.",
+  say="Before you answer: {beat:0.2} it's big. {beat:0.3} It's round-ish. {beat:0.35} And if you squint... {beat:0.55} {r:+6 p:+8}it's smiling.")  # CHANGED: "smooth" -> "BIG" (kid logic: bigger rock, more money); he pats the painted smile
 L("c04", "TURNIP", "Sammy, dear, I squinted. It's still a rock.",
   say="Sammy, dear, {beat:0.45} I squinted. {beat:0.7} {r:-6 p:-2}It's still a rock.", pre=0.3, gap=0.45)
+H("c04a", 2.4, sfx=[("e2_creak", 0.1), ("e2_rumble", 0.5), ("e2_splash_far", 2.2)])  # the Honest Scale creaks... tips... the boulder rolls off the pan (Sammy hops clear), across the floor, out the door and away down the lane. Silence. A faraway SPLOOSH (Willow Creek). Sammy winces at the camera.
 L("c05", "SAMMY", "Okay, fine. Then I'll pay you with... a SONG!",
   say="Okay, {beat:0.1} {r:-12 p:-4}fine. {beat:0.3} {=}Then I'll pay you with... {beat:0.45} {r:+8 p:+12}a SONG!", gap=0.25)
 L("c06", "SAMMY", "Ahem.", r=-6, p=-2, gap=0.2)
@@ -93,7 +99,6 @@ H("a00", 1.6, seg="Act One: The Great Trading Tangle", sfx=[("door_bang", 0.2), 
 L("a01", "BENNY", "Good morning, Trading Post! Behold: the Bean-o-Matic Back Scratcher! Reaches every itch! Patent pending!",
   say="Good morning, Trading Post! {beat:0.3} {r:-8 p:+4}Behold: {beat:0.3} {r:+2 p:+8}the Bean-o-Matic Back Scratcher! {beat:0.2} {=}Reaches every itch! {beat:0.3} {r:+4 p:-2 v:-3}Patent, pending!",
   r=6, sfx=[("sparkle", 2.4)])
-L("a02", "TURNIP", "My, my. And what can I do for you, Benny?", say="My, my. {beat:0.3} And what can I do for you, Benny?")
 L("a03", "BENNY", "One jar of your famous honey, please. And I'll pay you with... one Back Scratcher!",
   say="One jar of your famous honey, please. {beat:0.25} And I'll pay you with... {beat:0.4} {p:+10 r:+6}one Back Scratcher!", gap=0.45)
 L("a04", "TURNIP", "I'm a turnip, dear. I don't really have a back. Not one that itches, anyway.",
@@ -105,25 +110,32 @@ L("a07", "BENNY", "A broom! Easy! Be right back!", r=14, p=6, gap=0.1, sfx=[("wh
 H("a08", 1.4, sfx=[("zip", 0.1)])  # montage starts: the little corner clock spins
 H("a09", 1.8, sfx=[("gnaw", 0.0), ("skid", 1.0)])  # Barnaby's Lodge: Barnaby saws a log with his teeth; Benny skids up
 L("a10", "BENNY", "Barnaby! Trade you a Back Scratcher for a broom?", r=8)
-L("a11", "BARNABY", "Sorry, Benny. I need nails. Measure twice, cut once, and never run out of nails!",
-  say="Sorry, Benny. {beat:0.25} I need nails. {beat:0.35} {r:-6 p:+2}Measure twice, {beat:0.1} cut once, {beat:0.2} {=}and never run out of nails!", gap=0.2)
+L("a11", "BARNABY", "Sorry, Benny. I need nails. Measure twice, cut once!",
+  say="Sorry, Benny. {beat:0.25} I need nails. {beat:0.35} {r:-6 p:+2}Measure twice, {beat:0.1} cut once!", gap=0.2)  # CHANGED: trimmed (was "...and never run out of nails!")
+H("a11a", 1.8, sfx=[("e2_chomp", 0.8), ("e2_chomp", 1.25)])  # Barnaby sniffs the Back Scratcher in Benny's hand... and CHOMPS the carved claw clean off, munching happily like corn on the cob; Benny stares at the bare stick
+L("a11b", "BENNY", "It's not a SNACK!", say="It's not a snack!", r=4, gap=0.2)
+L("a11c", "BARNABY", "Oops. Force of habit.", say="Oops. {beat:0.3} Force of habit.", gap=0.3)  # still chewing, a sheepish buck-toothed grin; a wood chip on his whiskers
+# the Very Serious Goose, told three times (the third time flipped at b18): 1) lurking, 2) caught lurking, 3) pouncing... to BUY
+H("a11d", 2.6, sfx=[("zip", 0.0), ("scratch", 0.6), ("scratch", 1.3), ("e2_scribble", 1.8)])  # GOOSE SIGHTING 1 (only we see it): Benny zips off; the camera drifts to the cattails, where SHERIFF GOOSE stands, stern as a statue, rubbing his long neck up and down a cattail stalk, eyes locked on Benny's armful of Back Scratchers. He scribbles in a tiny notebook and waddles after him.
 H("a12", 1.4, sfx=[("zip", 0.0), ("march", 0.5)])  # Ant Hill Works: Ada directs a marching line of workers
 L("a13", "BENNY", "Ada! Nails, for a Back Scratcher?", r=10, p=2)
 L("a14", "ADA", "Nails we've got! But we need string. Many hands, one plan, lots of string!",
   say="Nails we've got! {beat:0.15} But we need string. {beat:0.3} {r:+6 p:+4}Many hands, {beat:0.08} one plan, {beat:0.12} lots of string!",
   sfx=[("whistle", 3.4)], gap=0.2)
+H("a14a", 2.0, sfx=[("scratch", 0.1), ("rattle", 0.4), ("e2_whistle", 0.9)])  # GOOSE SIGHTING 2: behind the scaffold, the Sheriff rubs his neck against the crane rope; the hanging NAILS crate swings and rattles. Benny turns. The goose freezes, snaps his notebook shut and gazes at the sky, whistling innocently
+L("a14b", "BENNY", "Is that goose... following me?!", say="Is that goose... {beat:0.3} following me?!", fx="whisper", r=-4, gap=0.2)  # a gulp; he hugs his Back Scratchers tighter
+L("a14c", "GOOSE", "Don't mind me, son. Just keeping an eye on those sticks.", say="Don't mind me, son. {beat:0.35} Just keeping an eye... {beat:0.2} on those sticks.", r=-4, gap=0.35)  # deadpan, one eye narrowed. (A fair clue: he means he WANTS one.) Benny bolts.
 H("a15", 1.3, sfx=[("zip", 0.0)])  # Felix's Fast Deals: one ball of string under a giant price tag
 L("a16", "FELIX", "String? For you, my friend... one Back Scratcher... plus three more... plus those goggles... plus—",
   say="String? {beat:0.25} {r:-8 p:-2}For you, my friend... {beat:0.35} {=}one Back Scratcher... {beat:0.25} {r:+4 p:+1}plus three more... {beat:0.15} {r:+10 p:+3}plus those goggles... {beat:0.05} {r:+16 p:+5}plus",
   gap=0.02)
 L("a17", "BENNY", "NOPE.", r=-6, p=-8, gap=0.55, sfx=[("whoosh", 0.4)])
-H("a18", 1.6, sfx=[("shop_bell", 0.2), ("stagger", 0.5)])  # back at Turnip's: Benny staggers in with every Back Scratcher
+H("a18", 1.6, sfx=[("shop_bell", 0.2), ("stagger", 0.5)])  # back at Turnip's: Benny staggers in with every Back Scratcher (one now has a beaver bite where its claw was); behind him, the Sheriff's silhouette glides past the shop window (only we see it)
 L("a19", "BENNY", "Mrs. Turnip... I need honey... so I need a broom... so I need nails... so I need string... and NOBODY... wants... Back Scratchers!",
   say="Mrs. Turnip... {beat:0.35} I need honey... {beat:0.25} so I need a broom... {beat:0.15} so I need nails... {beat:0.15} so I need string... {beat:0.4} {r:+6 p:+8}and NOBODY... {beat:0.35} {r:-12 p:-2}wants... {beat:0.35} {r:-6 p:+4}Back Scratchers!",
   r=-4)
 L("a20", "HAZEL", "You've been gone two hours and fourteen minutes. You traded zero things.",
   say="You've been gone two hours and fourteen minutes. {beat:0.55} {r:-6 p:-2}You traded zero things.", sfx=[("stopwatch", 0.0)])
-L("a21", "TURNIP", "And I'm afraid I just sold the last jar of honey on my shelf.", r=-4, p=-2, gap=0.5)
 L("a22", "BENNY", "I've spent all morning in a supply chain.", say="I've spent all morning... {beat:0.35} in a supply chain.", r=-10, p=-4, gap=0.1)
 H("a23", 2.8, sfx=[("flour_poof", 0.35)])  # face-first into the acorn flour; sad trombone (score cue)
 H("a24", 1.6, sfx=[("shop_bell", 0.1)])  # Grandpa Moss in the doorway; he has been arriving for a while
@@ -135,22 +147,31 @@ L("a26", "SAMMY", "Yes! I haven't even looked at it. Okay, I've looked at it for
 L("a27", "GRANDPA", "Mm-hmm. Good steward. Tilly, if Sammy wanted to, would you take that little coin for a seed cake?",
   say="Mm hmm. {beat:0.3} Good steward. {beat:0.65} Tilly, {beat:0.15} if Sammy wanted to, {beat:0.1} would you take that little coin for a seed cake?")
 L("a28", "TURNIP", "In a heartbeat.", r=4, p=4, gap=0.45)
-L("a29", "SAMMY", "But that's not FAIR! My coin is teeny. My pebble is way bigger. And my song was way prettier!",
-  say="But that's not FAIR! {beat:0.25} {r:-8 p:+8}My coin is teeny. {beat:0.15} {=}{r:+2 p:-4}My pebble is way bigger. {beat:0.15} {=}{r:+6 p:+8}And my song was way prettier!")
-L("a30", "HAZEL", "And Benny's Back Scratchers actually DO something!", r=4, p=2)
-L("a31", "BENNY", "Thank you, Hazel.", fx="muffled", r=-6, gap=0.45)
+L("a29", "SAMMY", "But that's not FAIR! My coin is teeny. My rock was WAY bigger. And my song was way prettier!",
+  say="But that's not FAIR! {beat:0.25} {r:-8 p:+8}My coin is teeny. {beat:0.15} {=}{r:+2 p:-4}My rock was way bigger. {beat:0.15} {=}{r:+6 p:+8}And my song was way prettier!")  # CHANGED: "My pebble is way bigger" -> "My rock was WAY bigger" (the boulder)
 L("a32", "SAMMY", "So why does everybody want one little coin, and nobody wants our stuff?",
   say="So why does everybody want one little coin... {beat:0.15} and nobody wants our stuff?", r=-4, p=2, gap=0.45)
 L("a33", "GRANDPA", "One of the oldest questions in the world. Benny... you're hosting the Seed Lab today.",
   say="One of the oldest questions in the world. {beat:0.65} Benny... {beat:0.35} you're hosting the Seed Lab today.", gap=0.2)
-H("a34", 0.7, sfx=[("flour_poof", 0.1)])  # Benny pops up, white with flour like a ghost
-L("a35", "BENNY", "I'm HOSTING?!", r=10, p=14, gap=0.5)
+H("a34", 1.2, sfx=[("flour_poof", 0.1), ("e2_poof_big", 0.15)])  # CHANGED: Benny pops up out of the flour sack so fast it goes POOF: a huge white cloud billows out and fills the whole shop
+L("a35", "BENNY", "I'm HOSTING?!", r=10, p=14, gap=0.5)  # inside the cloud: only his goggles show
+# JOYFUL LAUGHTER 1: everybody is a snowman
+H("a35a", 2.0, sfx=[("e2_sift", 0.2)])  # the cloud settles... EVERYONE is white with flour: Sammy, Hazel, Mrs. Turnip, Grandpa (and his tea), the ladybug, the mouse. They blink. Flour sifts down.
+L("a35b", "TURNIP", "Well. I did need to dust.", say="Well. {beat:0.4} I did need to dust.", gap=0.35)  # sweetly, not a bit cross
+L("a35c", "SAMMY", "Ha ha ha ha!", gap=0.0)
+L("a35d", "HAZEL", "Hee hee hee hee!", pre=-0.6, gap=0.0)
+L("a35e", "BENNY", "Ha ha ha ha ha!", pre=-0.7, gap=0.5)  # big belly laughs; a puff of flour shakes off them with every "ha"; Benny laughs hardest
+H("a35f", 1.2)  # they all turn to Grandpa, expecting... he just blinks, white as a snowman, and sips his tea. Nothing. (His laugh is on its way: s01a.)
 
 # ───────────────────────── THE SEED LAB ─────────────────────────
 H("s00", 2.4, seg="The Seed Lab: The Great Trading Game", sfx=[("lab_bubble", 0.2), ("bulbs", 0.9)])
 L("s01", "BENNY", "Welcome to the Seed Lab's Great Little Oak Trading Game! Three players! Three treasures!",
   say="Welcome to the Seed Lab's {beat:0.1} {r:-4 p:+6}Great Little Oak Trading Game! {beat:0.35} {=}{r:+6 p:+4}Three players! {beat:0.2} Three treasures!",
   r=2, sfx=[("ding", 4.6), ("ding", 5.7)])
+# Grandpa's very late laugh (series gag), new punch: it arrives a whole scene late
+L("s01a", "GRANDPA", "Ho. Ho. Ho.", say="Ho. {beat:0.5} Ho. {beat:0.5} Ho.", gap=0.4)  # out of nowhere, at the bench with his feathers, a flour smudge still on his visor; everyone turns and stares
+L("s01b", "HAZEL", "Grandpa... that was back at the Trading Post!", say="Grandpa... {beat:0.3} that was back at the Trading Post!", gap=0.25)
+L("s01c", "GRANDPA", "Mm-hmm. Still funny.", say="Mm hmm. {beat:0.35} Still funny.", r=-4, gap=0.5)  # perfectly content; Benny snorts behind his bow tie
 L("s02", "BENNY", "Sammy has acorns, but wants berries. Hazel has berries, but wants feathers. Grandpa has feathers, but wants acorns.", r=-6,
   say="Sammy has acorns, {beat:0.1} but wants berries. {beat:0.4} Hazel has berries, {beat:0.1} but wants feathers. {beat:0.4} Grandpa has feathers, {beat:0.1} but wants acorns.",
   sfx=[("acorn_pop", 0.1), ("acorn_pop", 2.6), ("acorn_pop", 5.1)])
@@ -183,7 +204,7 @@ L("s20", "HAZEL", "And good money has six traits. Let me check my numbers!", r=2
 L("s21", "HAZEL", "One: durable. It doesn't rot.", say="One: {beat:0.15} durable. {beat:0.3} It doesn't rot.", sfx=[("pop", 0.2)], gap=0.1)
 H("s22", 1.6, sfx=[("squish", 0.3), ("ting", 1.0)])  # a berry squishes flat; the coin is fine
 L("s23", "HAZEL", "Two: portable, so it's easy to carry.", say="Two: {beat:0.15} portable, {beat:0.1} so it's easy to carry.", sfx=[("pop", 0.2)], gap=0.1)
-H("s24", 2.4, sfx=[("strain", 0.2), ("thud", 1.5)])  # Benny tries to lift the MONEY? boulder; sits down hard
+H("s24", 2.4, sfx=[("strain", 0.2), ("thud", 1.5)])  # Benny tries to lift the MONEY? boulder; sits down hard (optional touch: it is Sammy's smiley boulder from the cold open, fished out of the creek, a strand of weed still on it)
 L("s25", "HAZEL", "Three: divisible. You can make change.", say="Three: {beat:0.15} divisible. {beat:0.25} You can make change.", sfx=[("pop", 0.2)])
 L("s26", "SAMMY", "Can you divide a song?", r=4, p=6, gap=0.15)
 H("s27", 1.5)  # Sammy sings "La—" (audio: songs.py 'la')
@@ -267,21 +288,44 @@ L("b12", "FELIX", "They're backed by the full faith and credit of... ME!",
 H("b13", 4.4, sfx=[("press", 0.0), ("rattle", 1.0), ("clank", 1.9), ("burst", 2.5), ("paper_storm", 2.6)])  # the press jams and bursts
 H("b14", 2.4, sfx=[("snore", 0.3), ("splat", 1.5)])  # a snail tucks in under a Fox Buck; one sticks across the Sheriff's beak
 L("b15", "GOOSE", "HONK! If it smells like a scam, it IS a scam!",
-  say="{beat:0.35} If it smells like a scam, {beat:0.25} {r:-6 p:-2}it IS a scam!", sfx=[("honk", 0.0)])
+  say="{beat:0.35} If it smells like a scam, {beat:0.25} {r:-6 p:-2}it IS a scam!", sfx=[("honk", 0.0)])  # (fun pass: at the sight of the goose, Benny ducks behind Sammy, Back Scratchers and all)
 L("b16", "FELIX", "Come back! You're each worth a HUNDRED coins! ...Each!",
   say="Come back! {beat:0.15} You're each worth a HUNDRED coins! {beat:0.65} {r:-8 p:-4 v:-4}Each!", r=6, fx="offscreen")
+# THE IRONIC TURN: Felix is caught by his own price tag
+H("b16a", 1.6, sfx=[("bulbs", 0.5)])  # Felix scurries back to his cart, arms full of bills. Benny plucks a Fox Buck off a drift, reads the big "100"... and a BEAN-iant idea lights up his face. He marches up to the cart.
+L("b16b", "BENNY", "Mr. Fox! One ball of string, please. Here's a Fox Buck. That's a HUNDRED coins! Keep the change!",
+  say="Mister Fox! {beat:0.2} One ball of string, please. {beat:0.3} Here's a Fox Buck. {beat:0.2} That's a hundred coins! {beat:0.3} {r:+4 p:+4}Keep the change!", r=4)  # slaps it on the counter, grinning
+L("b16c", "FELIX", "I'm not taking THAT! It's worthless!", say="I'm not taking that! {beat:0.15} It's worthless!", r=6, gap=0.1)  # a snap reflex, pushing the bill away with one claw
+H("b16d", 1.8, sfx=[("e2_record_scratch", 0.0)])  # record scratch; dead silence. Every head in the square turns slowly to Felix: Sammy, Hazel, Mrs. Turnip in her doorway, the ladybug, the mouse, even the snail under his Fox Buck blanket. Felix claps a paw over his mouth.
+L("b16e", "FELIX", "...Did I say that out loud?", say="Did I say that... out loud?", r=-6, gap=0.3)  # peeking over his paw
+L("b16f", "HAZEL", "If even Felix won't take Fox Bucks...", gap=0.1)
+L("b16g", "SAMMY+HAZEL+BENNY", "...they're not MONEY!", say="they're not money!", gap=0.4)
 L("b17", "SAMMY", "Sorry, Mr. Fox. I'm a steward. This coin isn't mine to trade for paper anybody can print.",
   say="Sorry, Mr. Fox. {beat:0.35} I'm a steward. {beat:0.45} This coin isn't mine to trade... {beat:0.15} for paper anybody can print.",
-  r=-4, p=-2, gap=0.45)
-H("b18", 1.6)  # the Sheriff, still scratching, spots Benny's armful of Back Scratchers
+  r=-4, p=-2, gap=0.45)  # kindly, patting his pouch
+# FELIX'S FAST EXIT (series gag; Episode 2's getaway: a paper airplane folded from one jumbo Fox Buck)
+L("b17a", "FELIX", "Felix's Fast Deals is now... Felix's Fast EXIT!", say="Felix's Fast Deals is now... {beat:0.3} Felix's Fast Exit!", r=6, sfx=[("sign_flip", 1.2)], gap=0.1)  # he flips the cart sign to CLOSED
+H("b17b", 3.4, sfx=[("e2_fold", 0.1), ("e2_plane", 0.9), ("e2_slide_down", 2.2), ("e2_splash_far", 3.1)])  # snap, snap, snap: he folds a jumbo Fox Buck into a paper airplane, hops aboard and glides off over the rooftops, hat clamped to his head; the plane loops once, wobbles, and dives gently out of sight behind the Honeycomb Bank... a faraway SPLOOSH (the duck pond)
+L("b17c", "FELIX", "Soft landing!", fx="distant", gap=0.6)
+# THE TWIST: the very serious goose was never hunting Benny. He wanted a back scratcher all along.
+H("b18", 2.2, sfx=[("thud", 0.2), ("thud", 0.9)])  # CHANGED: the square goes quiet; a long shadow falls over Benny. He turns, very slowly: the Sheriff towers over him, stern, a Fox Buck still stuck to one cheek, rubbing his neck on the lamp post, eyes locked on Benny's armful
+L("b18a", "BENNY", "Okay, okay! I confess! I traded ZERO things!", say="Okay, okay! {beat:0.2} I confess! {beat:0.3} I traded zero things!", r=6, gap=0.3)  # drops to his knees, wrists held out, Back Scratchers clattering everywhere
 L("b19", "GOOSE", "Son, is that a back scratcher? Do you know how far a goose's neck goes? I'll pay you two coins!",
-  say="Son... {beat:0.25} is that a back scratcher? {beat:0.45} Do you know how far a goose's neck goes? {beat:0.45} {r:+6 p:+4}I'll pay you two coins!")
+  say="Son... {beat:0.25} is that a back scratcher? {beat:0.45} Do you know how far a goose's neck goes? {beat:0.45} {r:+6 p:+4}I'll pay you two coins!",
+  sfx=[("e2_slide_up", 3.2)])  # CHANGED (picture + sfx): on "how far a goose's neck goes" his neck stretches up... and up... and up, to the itch right at the top
+L("b19a", "GOOSE", "Been following you all morning, son. Couldn't work up the nerve to ask.",
+  say="Been following you all morning, son. {beat:0.35} Couldn't work up the nerve to ask.", r=-6, gap=0.4)  # shyly flips his little notebook open: a doodle of a back scratcher with a heart around it
 L("b20", "BENNY", "Sheriff, you have no idea how much I needed to hear that.",
   say="Sheriff... {beat:0.35} you have no idea how much I needed to hear that.", r=-8, p=4, gap=0.45)
-H("b21", 2.2, sfx=[("clinks2", 0.2), ("scratch", 0.9), ("buzz", 1.4)])  # coins to Benny; the Sheriff scratches; Bea buzzes in
+# JOYFUL LAUGHTER 2: the happiest goose in Little Oak
+H("b21", 2.4, sfx=[("clinks2", 0.2), ("scratch", 0.9), ("e2_thump_foot", 1.3)])  # CHANGED: two coins clink into Benny's hand; the Sheriff tries a Back Scratcher on the spot way up his neck: scritch... his eyes roll up in bliss and one webbed foot thumps the cobbles like a happy puppy
+L("b21a", "GOOSE", "Ohhh... right THERE.", say="Ohhh... {beat:0.3} right there.", r=-8, gap=0.2)
+L("b21b", "BENNY", "Ha ha ha ha!", gap=0.0)
+L("b21c", "SAMMY", "Ha ha ha ha!", pre=-0.6, gap=0.0)
+L("b21d", "HAZEL", "Hee hee hee hee!", pre=-0.7, gap=0.0)
+L("b21e", "GOOSE", "Honk honk honk!", say="Honk, honk, honk!", pre=-0.6, gap=0.5, sfx=[("buzz", 0.9)])  # the Sheriff laughs too, a happy honking laugh; Bea buzzes in over the laughter with a fresh jar of honey
 L("b22", "BEA", "Fresh delivery, Tilly! Every drop counts!", say="Fresh delivery, Tilly! {beat:0.2} {r:+4 p:+4}Every drop counts!", r=4)
-L("b23", "TURNIP", "Perfect timing, Bea.", gap=0.2)
-H("b24", 4.6, sfx=[("clink", 0.7), ("whoosh", 1.2), ("clink", 2.0), ("whoosh", 2.6), ("clink", 3.4), ("chime", 4.0)])  # one coin's journey
+H("b24", 4.6, sfx=[("clink", 0.7), ("whoosh", 1.2), ("clink", 2.0), ("whoosh", 2.6), ("clink", 3.4), ("chime", 4.0)])  # one coin's journey (CHANGED detail: the honey costs two coins, so Benny hands over BOTH of the Sheriff's coins and Grandpa's five seed coins stay untouched, as Episode 3 needs)
 L("b25", "BENNY", "Back Scratcher to coins! Coins to honey! No broom! No nails! No STRING!",
   say="Back Scratcher to coins! {beat:0.15} Coins to honey! {beat:0.35} {r:+6 p:+6}No broom! {beat:0.1} No nails! {beat:0.15} {r:+10 p:+12}No STRING!")
 L("b26", "SAMMY", "It's a tiny traveler! Sheriff to Benny, Benny to Mrs. Turnip, Mrs. Turnip to the bees, and everybody gets what they need!",
@@ -307,6 +351,8 @@ L("o01", "OWL", "Sources at the ready! Big kids and grown-ups, this one's for yo
 L("o02", "OWL", "Economists say money does three jobs.", gap=0.4)
 L("o03", "OWL", "It's a medium of exchange, a go-between, like the Sheriff's coins.",
   say="It's a medium of exchange, {beat:0.15} a go-between, {beat:0.1} like the Sheriff's coins.", sfx=[("pop", 0.2)])
+L("o03a", "BENNY", "If there's a medium... is there a LARGE?", say="If there's a medium... {beat:0.2} is there a large?", fx="offscreen", gap=0.25)  # Benny's literal-minded heckle from behind a bookshelf; Hoot peers over her spectacles
+L("o03b", "OWL", "No, Benny. \"Medium\" means in the middle.", say="No, Benny. {beat:0.3} Medium means... in the middle.", gap=0.4)  # patient, peering over her spectacles, the faintest smile
 L("o04", "OWL", "It's a unit of account, a shared measuring stick, so a broom costs \"two coins,\" not \"three nails and some string.\"",
   say="It's a unit of account, {beat:0.15} a shared measuring stick, {beat:0.15} so a broom costs two coins, {beat:0.15} {r:+6 p:+3}not three nails and some string.",
   sfx=[("pop", 0.2)])
@@ -355,15 +401,17 @@ L("q01", "HAZEL", "Seed Recap! Question one: What do we call trading stuff for s
   say="Seed Recap! {beat:0.3} Question one: {beat:0.15} What do we call trading stuff for stuff, {beat:0.1} with no money?", sfx=[("tap_pencil", 1.4)])
 P("q02", 2.0, "What's it called?")
 L("q03", "HAZEL", "Barter!", r=-12, p=6, sfx=[("correct", 0.0)], gap=0.5)
-L("q04", "HAZEL", "Question two: Why wouldn't Mrs. Turnip take Sammy's pebble?",
-  say="Question two: {beat:0.15} Why wouldn't Mrs. Turnip take Sammy's pebble?", sfx=[("tap_pencil", 0.2)])
+L("q04", "HAZEL", "Question two: Why wouldn't Mrs. Turnip take Sammy's big rock?",
+  say="Question two: {beat:0.15} Why wouldn't Mrs. Turnip take Sammy's big rock?", sfx=[("tap_pencil", 0.2)])  # CHANGED: "pebble" -> "big rock" (the boulder)
 P("q05", 2.0, "Why not?")
-L("q06", "HAZEL", "Anyone can pick up a pebble! Good money is limited and accepted.",
-  say="Anyone can pick up a pebble! {beat:0.3} Good money is limited {beat:0.05} and accepted.", sfx=[("correct", 0.0)], gap=0.5)
+L("q06", "HAZEL", "Rocks are everywhere! Good money is limited and accepted.",
+  say="Rocks are everywhere! {beat:0.3} Good money is limited {beat:0.05} and accepted.", sfx=[("correct", 0.0)], gap=0.5)  # CHANGED: "Anyone can pick up a pebble!" -> "Rocks are everywhere!"
 L("q07", "HAZEL", "Question three: What does Proverbs say is better than gold?",
   say="Question three: {beat:0.15} What does Proverbs say is better than gold?", sfx=[("tap_pencil", 0.2)])
 P("q08", 2.0, "Better than gold?")
-L("q09", "HAZEL", "Wisdom!", p=6, sfx=[("correct", 0.0)], gap=0.5)
+L("q09", "HAZEL", "Wisdom!", p=6, sfx=[("correct", 0.0)], gap=0.3)
+L("q09a", "SAMMY", "Better than seed cakes?", fx="offscreen", gap=0.2)  # a small, hopeful voice from behind the board
+L("q09b", "HAZEL", "Even seed cakes, Sammy.", gap=0.5)  # Sammy's head pops up: an astonished "oh!" face
 L("q10", "GRANDPA", "And a Seed from the Past. Last time we learned a word for someone trusted to take care of what belongs to someone else. What's that word?",
   say="And a Seed from the Past. {beat:0.4} Last time we learned a word for someone trusted {beat:0.1} to take care of what belongs to someone else. {beat:0.4} What's that word?")
 P("q11", 2.0, "What's the word?")
@@ -400,5 +448,19 @@ L("e10", "OWL", "If you know a family, classroom, or co-op who would enjoy learn
   gap=0.25)
 L("e11", "ALL", "...that's how a mustard seed grows!", say="that's how a mustard seed grows!", fx="offscreen", gap=0.6)
 
+# ───────────────────────── SUNSET TAG ─────────────────────────
+# The button: the fox who printed a million can't buy one seed cake, and gets Sammy's line from Episode 1.
+# The seed-cake gag, third time flipped: it isn't Sammy who finally gets a seed cake. It's Felix.
+H("x00", 2.2, seg="Sunset Surprise", sfx=[("e2_wheelbarrow", 0.1), ("e2_tummy", 1.3)])  # sunset at the Trading Post: Felix trudges up, damp from the duck pond, a lily pad on his straw hat, pushing a squeaky wheelbarrow heaped with Fox Bucks; his tummy rumbles. Mrs. Turnip leans out of her window.
+L("x01", "FELIX", "One seed cake, please! I'll pay... a MILLION Fox Bucks!", say="One seed cake, please! {beat:0.3} I'll pay... {beat:0.3} a million Fox Bucks!", r=2)  # a grand sweep of his paw at the wheelbarrow
+L("x02", "TURNIP", "Felix, dear... that's paper.", say="Felix, dear... {beat:0.4} that's paper.", gap=0.3)
+L("x03", "FELIX", "But it's my FAVORITE paper!", say="But it's my favorite paper!", r=4, gap=0.5)  # Sammy's line from Episode 1 ("But it's my FAVORITE rock!"), now from the fox
+L("x04", "FELIX", "I spent every coin I had... on ink.", say="I spent every coin I had... {beat:0.4} on ink.", r=-8, gap=0.4, sfx=[("e2_drip", 2.4)])  # he turns out his pockets: empty; a single drop of ink drips out
+H("x05", 1.6, sfx=[("swish", 0.6)])  # Mrs. Turnip's face softens; she slides a warm seed cake across the windowsill to him
+L("x06", "TURNIP", "Pay me tomorrow, dear. With a real coin.", say="Pay me tomorrow, dear. {beat:0.3} With a real coin.", gap=0.3)
+L("x07", "FELIX", "...Deal.", say="Deal.", r=-4, gap=0.5)  # touched; he takes the cake in both paws, a real smile for once
+H("x08", 1.0, sfx=[("pop", 0.2)])  # Sammy's head pops up at the corner of the window; his beak drops open
+L("x09", "SAMMY", "HE got a seed cake?!", say="He got a seed cake?!", r=6, gap=1.0)  # to camera, outraged in the cutest way
+
 # ───────────────────────── END ─────────────────────────
-H("z00", 9.0, seg="End")  # pull back from the Trading Post at sunset; a stray Fox Buck lands in a puddle; oak-leaf logo
+H("z00", 9.0, seg="End")  # pull back from the Trading Post at sunset; one stray Fox Buck flutters off Felix's wheelbarrow, past the window, and lands in a puddle; oak-leaf logo

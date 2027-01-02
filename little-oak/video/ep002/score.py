@@ -2,13 +2,16 @@
 (FluidSynth, FluidR3 GM). Shared cues come from Episode 1 (the series sound: title, lab, owl, challenge,
 recap, grown-ups, outro, Felix's clarinet); the new ones are written for this story:
 
-  curious    cold open: one pizzicato pluck, then a tiptoeing question (Sammy and his pebble)
+  boulder    frame one: the shared banjo chase under the rolling boulder, stopping dead on the KA-THUNK
+  curious    cold open: one pizzicato pluck, then a tiptoeing question (Sammy and his big rock)
   notes      a harp and string bed under Sammy's four notes; the shop holds its breath
   deflate    a sad-balloon bassoon slide
   trading    Act One shop polka (accordion, tuba), Benny's big entrance
   chase      the banjo montage (shared), then Felix's clarinet at his stall
   trudge     Benny staggers back: a weary tuba walk
   trombone   wah-wah-waaah
+  hosting    "I'm HOSTING?!": a brass ta-da inside the flour cloud
+  joy        the two joyful-laughter moments (shared folk trot from Episode 1)
   gameshow   the Seed Lab's game-show fanfare
   tangle     the barter triangle: three voices that keep missing each other
   payoff     coins added: clink-clink-clink, ta-da!
@@ -20,11 +23,16 @@ recap, grown-ups, outro, Felix's clarinet); the new ones are written for this st
   virtue     Virtue Spotlight sting (D major glock + strings)
   press      Felix's clarinet theme with a printing-press percussion layer (ka-chunk, ka-chunk)
   chaos      the press bursts: xylophone runs, timpani, a cymbal swell
-  sheriff    a western shuffle for Sheriff Goose (steel guitar, harmonica, clip-clop)
+  sheriff    a western shuffle for Sheriff Goose (steel guitar, harmonica, clip-clop), also under each goose sighting
+  pitch      Benny's BEAN-iant idea: Felix's bouncy clarinet (shared), cut dead on "It's worthless!"
+  exit       Felix's Fast EXIT by paper airplane (shared galop)
+  mystery    the twist builds: detective pizzicato on tiptoe (shared)
+  shygoose   "Couldn't work up the nerve to ask": the Sheriff's harmonica tune, slow and sweet, no clip-clop
   journey    the coin's journey: flowing pizzicato, glock and flute, building with each hand-off
   seed       Mrs. Turnip's idea: piano, with the waltz's "Wisdom's better" phrase on flute (Sammy's voice)
   waltz      the memory-verse song accompaniment (3/4, D major, 96 BPM; see songdefs.py)
   night      Benny counting coins: a hushed celesta lullaby that turns slightly too precious
+  (Sunset Surprise: Felix's clarinet, soft; then 'seed' for Mrs. Turnip's kindness; the bassoon 'question' button)
 """
 import math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
@@ -32,7 +40,7 @@ from music import (Song, P, DR, chord, midi, expand, arp, strum, bass, pad, grid
                    THEME_A, THEME_CH, FELIX_MEL, FELIX_CH,
                    cue_chase, cue_fenton, cue_sting, cue_title, cue_morning, cue_lab, cue_wonder, cue_verses,
                    cue_heart, cue_prayer, cue_owl, cue_musicbox, cue_challenge, cue_recap, cue_shop, cue_question,
-                   cue_nexttime, cue_grownups, cue_outro)
+                   cue_nexttime, cue_grownups, cue_outro, cue_joy, cue_pitch, cue_exit, cue_mystery)
 import importlib.util  # noqa: E402
 
 _sp = importlib.util.spec_from_file_location('ep002_songdefs', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'songdefs.py'))
@@ -305,6 +313,18 @@ def cue_sheriff(sec):
     return s
 
 
+def cue_shygoose(sec):
+    """The Sheriff confesses he wanted a back scratcher all along: his harmonica tune at half the swagger."""
+    s = Song(84, swing=.12); n = bars_for(sec, 84) * 4
+    gt = s.track(P['steel'], vol=70, pan=40, rev=70); hm = s.track(22, vol=70, pan=70, rev=80)   # harmonica
+    cel = s.track(P['celesta'], vol=52, rev=85, pan=84)
+    prog = [('G', 4), ('C', 4), ('G', 4), ('D7', 4)]
+    strum(gt, prog, 0, n, rhythm=((0, 1), (2, 1)), octave=3, vel=46)
+    hm.mel(0, 'D5:1.5 B4:.5 G4:1 A4:1 | C5:2 E5:1 D5:1 | B4:1.5 G4:.5 A4:2', 54)
+    for k in range(0, n, 4): cel.n(k + 3, 1, 'B5' if (k // 4) % 2 == 0 else 'D6', 44)
+    return s
+
+
 def cue_journey(sec):
     """One coin, four hands: a flowing tune that adds a voice at every hand-off and lands on a chime."""
     s = Song(108); n = bars_for(sec, 108) * 4
@@ -464,20 +484,27 @@ def plan(tl):
     b = tl['beats']; S = lambda k: b[k]['start']; E = lambda k: b[k]['end']
     # (cue, fn, start, end, gain_dB, fade_in, fade_out, duck)
     return [
-        ('curious', cue_curious, S('c00'), S('c06'), -18, 0, .8, True),
+        ('boulder', cue_chase, 0.0, S('c00b') + .8, -14, 0, .12, True),          # frame one; stops dead on the KA-THUNK
+        ('curious', cue_curious, S('c01') - .2, S('c04a') + .1, -18, .3, .3, True),  # silence for the roll-away and the far splash
         ('notes', cue_notes, S('c07'), E('c08') + .3, -14, 0, 1.0, False),
         ('shop', cue_shop, S('c09') - .2, S('c12') + .2, -24, 1.0, .5, True),
         ('deflate', cue_deflate, S('c12') + .1, S('c12') + 2.6, -12, 0, .3, False),
         ('sting', cue_sting, S('c14'), S('c14') + 3.2, -10, 0, .6, False),
         ('title', cue_title, S('t00'), E('t01') + 1.0, -9, 0, 1.0, False),
         ('trading', cue_trading, S('a00'), S('a08') + .2, -20, .2, .6, True),
-        ('chase', cue_chase, S('a08'), S('a15'), -17, .1, .4, True),
+        ('chase', cue_chase, S('a08'), S('a11a') + .6, -17, .1, .15, True),        # cut for the CHOMP
+        ('goose1', cue_sheriff, S('a11d'), E('a11d') + .3, -20, .2, .5, True),     # goose sighting 1
+        ('chase2', cue_chase, S('a12'), S('a14a') + .1, -17, .2, .2, True),
+        ('goose2', cue_sheriff, S('a14a') + .1, E('a14c') + .3, -22, .3, .4, True),  # goose sighting 2
         ('felixstall', cue_felixstall, S('a15'), E('a17') + .2, -19, .2, .3, True),
         ('trudge', cue_trudge, S('a18'), E('a22'), -22, .4, .4, True),
         ('trombone', cue_trombone, S('a23') + .7, S('a23') + 3.0, -10, 0, .3, False),
         ('morning', cue_morning, S('a24') - .2, S('a34'), -22, 1.4, .8, True),
+        ('hosting', cue_hosting, S('a35') + .2, S('a35a') + .9, -14, 0, .6, False),  # then the cloud settles in silence
+        ('joy1', cue_joy, S('a35c') - .1, S('a35f') + .1, -17, .2, .3, True),      # stops for Grandpa's non-reaction
         ('gameshow', cue_gameshow, S('s00'), S('s00') + 3.4, -11, 0, .6, False),
-        ('lab', cue_lab, S('s01') - .2, S('s12'), -22, .4, .8, True),
+        ('lab', cue_lab, S('s01') - .2, S('s01a') - .15, -22, .4, .3, True),       # drops out for the late "Ho. Ho. Ho."
+        ('lab1b', cue_lab, E('s01c') + .1, S('s12'), -22, .8, .8, True),
         ('tangle', cue_tangle, S('s12'), S('s16'), -21, .3, .5, True),
         ('payoff', cue_payoff, S('s16') + .2, E('s16') + 1.2, -14, 0, .6, False),
         ('lab2', cue_lab, S('s17') + .3, S('r00') - .2, -24, .8, 1.4, True),
@@ -491,8 +518,14 @@ def plan(tl):
         ('virtue', cue_virtue, S('r24'), S('r24') + 3.4, -14, 0, .8, False),
         ('press', cue_press, S('b00'), S('b13'), -20, .2, .4, True),
         ('chaos', cue_chaos, S('b13') + .8, E('b14'), -15, .3, .6, False),
-        ('sheriff', cue_sheriff, S('b15') + .6, S('b21'), -21, .4, .6, True),
-        ('journey', cue_journey, S('b21'), E('b26') + .3, -19, .4, 1.0, True),
+        ('sheriff', cue_sheriff, S('b15') + .6, S('b16a') + .2, -21, .4, .4, True),
+        ('pitch', cue_pitch, S('b16a') + .2, S('b16d') + .05, -19, .2, .05, True),  # cut dead on "It's worthless!"
+        ('fenton', lambda sec: cue_fenton(sec, soft=True), S('b16f') - .1, S('b17a') - .1, -24, .8, .3, True),
+        ('exit', cue_exit, S('b17a') + 1.0, S('b17b') + 2.2, -17, .1, .3, True),   # silence for the far splash
+        ('mystery', cue_mystery, S('b18'), S('b19') + 3.0, -19, .3, .2, True),     # stops as the neck goes up
+        ('shygoose', cue_shygoose, S('b19a') - .2, S('b21') + .2, -21, .6, .4, True),
+        ('joy2', cue_joy, S('b21') + .2, S('b22') - .2, -17, .2, .5, True),
+        ('journey', cue_journey, S('b22') - .2, E('b26') + .3, -19, .4, 1.0, True),
         ('heart', cue_heart, S('b27') - .2, S('b29') - .2, -23, 1.0, 1.0, True),
         ('prayer', cue_prayer, S('b29') - .4, E('b30') + .3, -24, 1.2, 1.0, True),
         ('seed', cue_seed, S('b32') - .3, S('o00') - .2, -21, 1.4, 1.2, True),
@@ -504,7 +537,10 @@ def plan(tl):
         ('night', cue_night, S('e00'), E('e06'), -23, .8, .6, True),
         ('question', cue_question, E('e06') - .2, E('e06') + 1.6, -14, 0, .4, False),
         ('teaser', lambda sec: cue_teaser(sec, S('n04') - S('e07') - .1), S('e07') + .1, E('n04') + .2, -14, .2, .8, True),
-        ('grownups', cue_grownups, S('e08') - .4, S('z00') + .2, -22, 1.8, 1.0, True),
+        ('grownups', cue_grownups, S('e08') - .4, S('x00') + .3, -22, 1.8, 1.0, True),
+        ('tagfelix', lambda sec: cue_fenton(sec, soft=True), S('x00') + .2, S('x04') + .2, -22, .6, .8, True),
+        ('grace', cue_seed, S('x05') - .2, E('x07') + .3, -21, .8, .8, True),     # Mrs. Turnip's kindness
+        ('question2', cue_question, E('x09') - .2, E('x09') + 1.6, -14, 0, .4, False),  # "HE got a seed cake?!"
         ('outro', cue_outro, S('z00') - .1, tl['total'], -15, .5, 1.2, False),
     ]
 
@@ -515,11 +551,19 @@ CUE_LUFS = dict(curious=-30, notes=-29, shop=-31, deflate=-26, sting=-23, title=
                 tangle=-31, payoff=-25, lab2=-33, wonder=-30, egypt=-30, tears=-29, sack=-31, tender=-30,
                 lydia=-31, verses=-31, virtue=-26, press=-29, chaos=-26, sheriff=-30, journey=-29, heart=-32,
                 prayer=-34, seed=-31, owl=-33, sprouts=-32, challenge=-29, recap=-31, waltz=-25, night=-32,
-                question=-26, nexttime=-25, teaser=-25, grownups=-33, outro=-24)
+                question=-26, nexttime=-25, teaser=-25, grownups=-33, outro=-24,
+                # fun pass
+                boulder=-27, goose1=-30, chase2=-28, goose2=-31, joy1=-28, lab1b=-32, pitch=-28, fenton=-31,
+                exit=-27, mystery=-30, shygoose=-31, joy2=-28, tagfelix=-31, grace=-31, question2=-26)
 SONG_AT = dict(notes='c07', title='t00', la='s27', song='m00')
 SONG_LUFS = dict(notes=-20.0, title=-19.5, la=-20.5, song=-19.5)
 SONG_WET = dict(notes=.24, title=.16, la=.14, song=.22)
 SFX_DB = dict(bonk=-10, door_bang=-10, zip=-14, gnaw=-14, march=-17, whistle=-14, stagger=-14, flour_poof=-12,
               stopwatch=-14, basket_drop=-12, deflate=-13, clink=-13, squish=-11, strain=-13, wind=-18,
               grain_pour=-18, hammer=-13, press=-14, rattle=-13, clank=-11, burst=-9, paper_storm=-14, honk=-8,
-              buzz=-16, plop=-12, stamp=-10, crickets=-21, bonk2=-10)
+              buzz=-16, plop=-12, stamp=-10, crickets=-21, bonk2=-10,
+              # fun pass (episode sounds in sfxdefs.py)
+              e2_rumble=-12, e2_kathunk=-8, e2_slide_up=-16, e2_slide_down=-16, e2_creak=-16, e2_splash_far=-20,
+              e2_chomp=-11, e2_scribble=-17, e2_whistle=-17, e2_poof_big=-11, e2_sift=-18, e2_record_scratch=-10,
+              e2_fold=-15, e2_plane=-16, e2_thump_foot=-12, e2_tummy=-14, e2_drip=-15, e2_wheelbarrow=-15,
+              scratch=-14, sign_flip=-13)
