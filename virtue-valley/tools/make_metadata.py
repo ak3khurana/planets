@@ -39,7 +39,7 @@ CHAR_TAG_V4 = {"barnaby": "Grandpa Bo the water buffalo", "maple": "Mama Clover 
 CAST_V4 = ("Grandpa Bo the water buffalo, Mama Clover the cow, Miss Olive the owl, Gigi the goat, Shelly the lamb, "
            "Ruby the apple, Benny the banana, Cody the carrot, Brij the eggplant and little Pip the chick")
 S_TAGS = ["character building for kids", "virtues for kids", "good habits for kids", "kindergarten stories",
-          "preschool cartoon", "calm cartoons for kids", "slow TV for kids", "animal cartoon", "fruit cartoon",
+          "preschool cartoon", "funny cartoons for kids", "funny stories for kids", "animal cartoon", "fruit cartoon",
           "homeschool", "life lessons for kids", "emotional intelligence for kids"]
 
 
@@ -254,14 +254,14 @@ def describe_season(ep, plan):
     lines = [f"# Virtue Valley — Season {sn}: {stitle} — Episode {num}: {title}\n",
              "## YouTube title\n", f"{yt_title}\n", "## Description\n", "```"]
     lines.append(f"{h['LOGLINE']}\n")
-    lines.append(f"A gentle {mins}-minute animated story about {v.upper()} for children aged 4–10 (and the grown-ups who "
+    lines.append(f"A funny, heart-warming {mins}-minute animated story about {v.upper()} for children aged 4–10 (and the grown-ups who "
                  f"watch with them), with {CAST_V4}.\n")
     lines.append(f"✨ Today's chant: \"{h['MANTRA']}\"")
     lines.append(f"🎯 Mission: {mission}")
     lines.append("🧠 Pause-and-think questions, a wiggle break, Miss Olive's chalkboard, a quiz "
                  "and a Grown-Ups' Corner.\n")
-    lines.append("Made to be calm and wholesome: bright, friendly colors, an unhurried pace and a clear ending, so it is easy to "
-                 "watch one episode and then go and live it.\n")
+    lines.append("Made for giggles and good hearts: a surprise in the very first second, big belly laughs, a twist nobody sees "
+                 "coming and a happy ending, with bright, friendly colors and a clean, wholesome lesson to go and live.\n")
     lines.append("CHAPTERS")
     for t, name in ch:
         lines.append(f"{fmt_chapter(t)} {name}")

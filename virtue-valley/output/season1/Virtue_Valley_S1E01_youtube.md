@@ -7,36 +7,36 @@ The Cracked Honey Pot 🍯 | Honesty for Kids | Virtue Valley Cartoon S1E1
 ## Description
 
 ```
-Gigi the goat wants to prove she is big enough to help Mama Clover get ready for the Honey Cake Fair, but when she cracks the treasured blue honey pot and hides it, sleepy Benny takes the blame and a heavy gray stone follows her everywhere, until Grandpa Bo's story of a little calf hiding in a hayloft helps her climb down and tell the truth.
+Gigi the goat climbs Mama Clover's top shelf to prove she is big enough, cracks the treasured blue honey pot and hides it, and while sleepy Benny, honey on his nose, takes the blame, a grumpy gray stone follows her everywhere and bumps her at every turn, until Grandpa Bo's hayloft story and a surprising secret about the pot's first crack help her climb down and tell the truth.
 
-A gentle 18-minute animated story about HONESTY for children aged 4–10 (and the grown-ups who watch with them), with Grandpa Bo the water buffalo, Mama Clover the cow, Miss Olive the owl, Gigi the goat, Shelly the lamb, Ruby the apple, Benny the banana, Cody the carrot, Brij the eggplant and little Pip the chick.
+A funny, heart-warming 22-minute animated story about HONESTY for children aged 4–10 (and the grown-ups who watch with them), with Grandpa Bo the water buffalo, Mama Clover the cow, Miss Olive the owl, Gigi the goat, Shelly the lamb, Ruby the apple, Benny the banana, Cody the carrot, Brij the eggplant and little Pip the chick.
 
 ✨ Today's chant: "Tell the truth, set your heart free!"
 🎯 Mission: When I make a mistake, I will tell a grown-up the truth the very same day.
 🧠 Pause-and-think questions, a wiggle break, Miss Olive's chalkboard, a quiz and a Grown-Ups' Corner.
 
-Made to be calm and wholesome: bright, friendly colors, an unhurried pace and a clear ending, so it is easy to watch one episode and then go and live it.
+Made for giggles and good hearts: a surprise in the very first second, big belly laughs, a twist nobody sees coming and a happy ending, with bright, friendly colors and a clean, wholesome lesson to go and live.
 
 CHAPTERS
 0:00 A Big Problem!
-1:02 The Virtue Tree
-1:50 Chapter 1: Big Enough
-3:04 Chapter 2: The Crack in the Pot
-4:07 What Would You Do?
-4:31 Chapter 3: Who Cracked the Pot?
-5:36 Chapter 4: Shake Out the Wiggles
-6:17 Chapter 5: Two Truths and a Tumble
-8:06 Think About It!
-8:30 Chapter 6: Grandpa Bo's Story Stone
-11:39 Chapter 7: The Bravest Words
-13:31 Say It Together
-13:50 Picture It: Miss Olive's Chalkboard
-14:24 The Virtue Fruit
-15:07 Quiz Time!
-16:30 Your Mission
-16:44 Grown-Ups' Corner
-17:12 Next Time
-17:47 Goodbye!
+0:58 The Virtue Tree
+1:54 Chapter 1: Big Enough
+3:43 Chapter 2: The Crack in the Pot
+5:24 What Would You Do?
+5:48 Chapter 3: Who Cracked the Pot?
+7:11 Chapter 4: Shake Out the Wiggles
+8:46 Chapter 5: Two Truths and a Tumble
+11:05 Think About It!
+11:30 Chapter 6: Grandpa Bo's Story Stone
+15:12 Chapter 7: The Bravest Words
+17:42 Say It Together
+18:01 Picture It: Miss Olive's Chalkboard
+18:36 The Virtue Fruit
+19:30 Quiz Time!
+20:53 Your Mission
+21:07 Grown-Ups' Corner
+21:34 Next Time
+22:11 Goodbye!
 
 FOR PARENTS & TEACHERS
 • Children tell the truth more when the adult's first response is calm. Breathe first, then listen.
@@ -53,7 +53,7 @@ Season 1: Good Roots. Twenty virtues, twenty Virtue Fruits on the Great Virtue T
 
 ## Tags
 
-Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, character building for kids, virtues for kids, good habits for kids, kindergarten stories, preschool cartoon, calm cartoons for kids, slow TV for kids, animal cartoon, fruit cartoon, homeschool, life lessons for kids, emotional intelligence for kids, honesty, honesty for kids, honesty story, Grandpa Bo, Gigi the goat
+Virtue Valley, kids cartoon, moral stories for kids, character education, values for kids, social emotional learning, SEL, bedtime stories, character building for kids, virtues for kids, good habits for kids, kindergarten stories, preschool cartoon, funny cartoons for kids, funny stories for kids, animal cartoon, fruit cartoon, homeschool, life lessons for kids, emotional intelligence for kids, honesty, honesty for kids, honesty story, Grandpa Bo, Gigi the goat
 
 ## Upload settings
 
