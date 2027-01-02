@@ -4,44 +4,66 @@ EPISODE: 13
 VIRTUE: Listening
 TITLE: Stay on the Path
 MANTRA: First I hear, then I do — that's real listening!
-LOGLINE: Grandpa Bo asks the friends to stay on the river path because the rain has made the bank soft, and Benny and Cody hear every word but duck under the rope anyway, until a sticky slide into the mud, little Pip's instant stop, and Bo's story of the foggy evening his grandmother's bell brought him home teach them that real listening is hearing, and then doing.
-THUMB_TEXT: STUCK IN MUD!
+LOGLINE: Grandpa Bo ropes off the soggy riverbank and promises the best secret in the valley at the end of the path, but Benny, who hears only "pudding", and Cody, who hears only "racing", duck under the rope for some shiny stones and ride the Great Mud Slide into the muck, until little Pip's instant stop, a surprise about where the best stones were all along, and Bo's story of the fog and his grandmother's bell teach them that real listening is hearing, and then doing.
+THUMB_TEXT: THE GREAT MUD SLIDE!
 THUMB_CHAR: sunny
 THUMB_EMOTION: surprised
-THUMB_PROP: rope
+THUMB_PROP: mud
 THUMB_SETTING: river
 
-# Open loops: (1) how did they end up in the mud, and will Pip listen when the big kids didn't? (cold open -> Ch3)
-#             (2) Miss Olive's question: hearing or listening? Pip: "Plus feet?" (Ch1 -> wiggle game -> resolution)
-#             (3) Bo's "best secret in the valley" at the pond (Ch1 -> resolution 2: the skipping-stone beach)
-#             (4) Benny's honey cake floats away (Ch3 -> resolution 2, it turns up at the pond, very soggy)
+# Open loops: (1) how did they end up in the mud, and will Pip listen when the big kids did not? (cold open -> Ch3)
+#             (2) Miss Olive's question: hearing or listening? Pip: "Plus feet?" (Ch1 -> wiggle game -> picnic: "Both!")
+#             (3) Bo's "best secret in the valley... bring your throwing arms" (Ch1 -> TWIST in Ch5 -> the picnic beach)
+#             (4) Benny's honey cake floats away (Ch3 -> the picnic: it turns up at the pond, very soggy)
 #             (5) the Big Question: is listening done with ears, or with something more? (recap -> SEED)
-# Visible feeling: muddy to the ears; a bite of riverbank sliding away where they stood; the picnic called
-# off; old Bo lifting stones alone at sunset. Pip stops the first time, because a friend said so.
-# Bo's Story Stone: as a young calf he kept building his dam when the fog rolled down from Misty Hill,
-# got lost in the white, stood still, listened, and followed his grandmother's porch bell home.
-# Staging: the class SITS under the Old Oak to hear Bo's warning, while Cody gets up to stretch for a race (heard,
-# not listening); Benny and Cody flop down on the path after the rope pulls them out; "Miss Olive says, stand up /
-# sit down"; Bo sits on a stone with the two boys for his story, and they stand up when they decide to help.
-# Callbacks: stuck in the mud again (Ep 10's Bramble Bog), and the same frog. Cycle: "Listen. Can you hear
-# that? Squelch." (cold open) -> "Listen. Not one squelch." (the picnic).
+# Fun: comic engine = SELECTIVE HEARING. Benny hears only "pudding", Cody hears only "racing" (Ch1 -> Ch5 "I stopped
+#      listening at pudding" -> picnic twist: Benny will not touch the pudding until "Miss Olive says").
+#      Signature set piece = THE GREAT MUD SLIDE: the bouncy "jelly trampoline" bank (boing x3), the slide, the splat,
+#      the frog on the foot, Pip frozen mid-step on one foot, the three-pull rope rescue ("I'll pull the very end!")
+#      that pops them out and drops the whole class in one muddy heap, laughing.
+#      Running gags: "Heard you!" (Ch1) -> "Heard you. And doing it!" -> the rope bell rings and Cody hops back, "Heard it!";
+#      Bo's spectacles ("On your head!"); Pip's ear on the gurgling ground ("That one was my tummy").
+#      Wiggle break: Miss Olive Says, and on the third trick the teacher catches herself.
+# First second: slide sfx, Benny sliding and flailing down the bank: "Whoa! Cody! The riverbank is a slide!"
+# Twist (Ch5, ~65%): the shiny stones on the bank were dull mud pebbles ("dull as toast"); the best skipping stones in
+#      the valley were at the little beach by the Lily Pond, the secret Bo was walking them to. The shortcut was the long
+#      way. "Why did you not just tell us?" "I did. Right after the part about the pudding." Clues: "bring your throwing
+#      arms" (Ch1), Shelly: "they're only shiny because they're wet" (Ch2).
+# Ending: the picnic on the path, "Not one squelch"; the beach; Pip's one skip; the soggy honey cake returns; Benny
+#      refuses Mama Clover's pudding until "Miss Olive says... eat pudding!" and the whole picnic laughs.
+# Staging: the class SITS under the Old Oak; Cody jumps up to stretch for a race nobody is having; Pip LIES with his ear
+#      to the ground (Ch2); everybody tumbles into a heap after the rescue and stands when Bo sends them home; Miss Olive
+#      Says: stand / sit, and Miss Olive sits by mistake; Bo sits with the two boys for his story; they stand to decide.
+# Bo's Story Stone: as a young calf he kept building "Bo's Big Wall" when the fog rolled down from Misty Hill, said
+#      "Excuse me, Grandmother" to a tree (twice), stood still, listened, and followed his grandmother's porch bell home.
+# Cycle: "The riverbank is a slide!" + squelch (cold open) -> "Listen. Not one squelch." (the picnic).
 
-# ---------------------------------------------------------------- HOOK: squelch
-=== COLD_OPEN | setting=river | time=day | bridge=whole | music=tension
-@cast pip 0.2 excited facing=right
-@cast sunny 0.52 worried facing=left
-@cast dash 0.64 worried facing=left
-@prop rope 0.32
-@prop mud 0.58 scale=1.6
+# ---------------------------------------------------------------- HOOK: the Great Mud Slide (first second)
+=== COLD_OPEN | setting=river | time=day | bridge=whole | music=playful
+@cast dash 0.32 excited facing=right
+@cast sunny 0.42 excited facing=right
+@prop rope 0.22
+@prop mud 0.68 scale=1.6
+@sfx slide
+@run sunny 0.62
+@action sunny flail
+SUNNY (surprised, shout): Whoa! Cody! The riverbank is a slide!
+@sfx slide
+@run dash 0.74
+DASH (excited, shout): Wait for me! Whoa, whoa, whoa!
 @sfx splash
-NARRATOR (whisper): Listen. Can you hear that? Squelch. Squelch.
-SUNNY (worried, look=dash): Cody? My feet will not move.
-DASH (worried, shake, look=sunny): Mine either! Stuck in the mud again? This is stickier than the Bramble Bog!
-SUNNY (surprised, look=camera): And it's the same frog! Now he's sitting on my foot.
-NARRATOR: Up there is the river path. Down here is the mud. And stuck in the mud are Benny and Cody.
+@fx splash
+@music tension
+@pause 0.6
+SUNNY (surprised, look=dash): Cody? My feet will not move.
+DASH (worried, shake, look=sunny): Mine either! We're stuck up to our knees!
+SUNNY (surprised, look=camera): And a frog is sitting on my foot. The same frog from the Bramble Bog!
+DASH (worried, look=camera): He looks like he's saying, "You two? Again?"
+NARRATOR: Up there, the river path. Down here, the mud. And stuck in the mud, Benny and Cody.
+@enter pip 0.08 from=left excited
 PIP (excited, bounce, look=dash): I'm coming! Me too! Me too!
-@move pip 0.27
-DASH (worried, shout, look=pip): Pip, stop! Stay on the path!
+@move pip 0.17
+DASH (scared, shout, look=pip): Pip, stop! Stay on the path!
 @pause 1
 NARRATOR (slow): Grandpa Bo warned them. They heard every word. So how did they end up down here?
 NARRATOR: And will little Pip listen... when the big kids did not?
@@ -53,22 +75,27 @@ NARRATOR: And will little Pip listen... when the big kids did not?
 === STORY | setting=virtue_tree | time=dawn | music=wonder
 @cast barnaby 0.6 happy facing=left
 @cast pip 0.38 excited facing=right
+@fx specs_up barnaby
 @sfx birds
 BARNABY (happy, wave, look=camera): Good morning, little ones. Welcome back to the Great Virtue Tree.
-PIP (excited, bounce, look=barnaby): Peep! Can I count? I'll be very reliable about it.
+PIP (excited, bounce, look=barnaby): Peep! Can I count? I'm very reliable now.
 BARNABY (happy, nod, look=pip): Go ahead, Pip.
 PIP (excited, point): Ten, eleven... twelve! Twelve of twenty!
 @fx sparkles
 @sfx chime
-BARNABY (proud, look=camera): Deep blue, for Pip's big job. And for four big kids who made the gate their own.
-PIP (proud, look=camera): The gate goes click now. Really loud.
+BARNABY (proud, look=camera): Deep blue, for Pip's big job. And for four big kids and one garden gate.
+PIP (proud, look=camera): The gate goes click now. Every night.
 BARNABY (thinking, look=camera): Today's root is listening.
 BARNABY (thinking, look=camera, shot=close): Here's my question. Is listening something you do with your ears... or with something more?
 BARNABY (happy, look=camera): Keep this question in your pocket.
 PIP (thinking, look=barnaby): I have two ears. Can I keep it in both?
-BARNABY (happy, look=pip): That's a very good place to start.
+BARNABY (happy, look=pip): [chuckle] Both is a fine place to start. Now, where did I put my spectacles?
+PIP (joyful, point, look=barnaby): On your head, Grandpa Bo!
+@action barnaby reach
+@fx specs_down barnaby
+BARNABY (happy, look=pip): So they are. Thank you, Pip.
 
-# ---------------------------------------------------------------- CH1: the warning (heard, not listened to)
+# ---------------------------------------------------------------- CH1: the warning (pudding, racing, and a secret)
 === STORY | setting=forest | time=day | music=playful | chapter="Soft Like Pudding"
 @caption At the Little Acorn School, under the Old Oak...
 @cast lily 0.12 happy facing=right
@@ -85,60 +112,84 @@ BARNABY (happy, look=pip): That's a very good place to start.
 @pose sunny sit
 @pose pip sit
 @sfx birds
-OLIVE (happy, look=camera): Little acorns, today is the Lily Pond Picnic! We'll walk there along the river path.
-RUBY (excited): The Lily Pond Picnic! Best day of the summer. Core-rect!
+OLIVE (happy, look=camera): Little acorns, today is the Lily Pond Picnic! We'll walk there on the river path.
+RUBY (excited, cheer): Best day of the summer! Core-rect!
 SUNNY (happy, look=olive): I packed three snacks. And one snack for my snacks.
 OLIVE (thinking, look=camera): But first, who-who can tell me the difference between hearing and listening?
 EZRA (thinking, look=olive): Hearing is sound going into your ears. Listening is hearing... plus something.
 PIP (thinking, look=olive): Plus feet?
-OLIVE (happy, look=pip): Feet! Let's think about that today.
-@enter barnaby 0.94 from=right happy
+@pause 0.5
+OLIVE (happy, look=pip): [chuckle] Feet! Let's think about that today.
+@enter barnaby 0.93 from=right happy
 @give rope barnaby
-NARRATOR: Just then, Grandpa Bo came along. Slowly, of course. With a long rope and a sign.
-BARNABY (thinking, look=camera): Before your picnic, little ones, listen carefully. Last night's rain soaked the riverbank. It's soft, like pudding.
-SUNNY (excited, look=barnaby): Pudding? Where?
+NARRATOR: Just then, Grandpa Bo came along. Slowly, of course. With a very long rope.
+BARNABY (thinking, look=camera): Little ones, before your picnic, please listen carefully.
+BARNABY (thinking, look=camera): Last night's rain soaked the riverbank. It's soft, like pudding.
+SUNNY (excited, exclaim, look=barnaby): Pudding? Where?
 BARNABY (happy, headshake, look=sunny): Not the eating kind, Benny. The slippery, sinking kind.
-BARNABY (thinking, look=camera): So I tied a rope along the river. Stay on the path, behind the rope.
-BARNABY (happy, look=camera): And at the pond, I'll show you the best secret in the valley.
+BARNABY (thinking, look=camera): So I tied this rope along the river. Stay on the path, behind the rope. And no racing on the bank.
 @pose dash stand
+DASH (excited, jump): Racing? I'm in! On your marks...
 @action dash reach
-NARRATOR: But Cody had jumped up to stretch for a race. And Benny was unwrapping his first snack.
+BARNABY (happy, look=camera): And at the pond, I'll show you the best secret in the valley. Bring your throwing arms.
+NARRATOR: But Cody was stretching for a race that nobody was having. And Benny was unwrapping snack number one.
 BARNABY (thinking, look=dash): Cody? Benny? Did you hear me?
 DASH (happy, look=camera): Yep! Heard you!
 SUNNY (happy, look=camera): Every word!
-PIP (proud, look=barnaby): Stay on the path. Behind the rope. Soft like pudding. Secret at the pond.
-RUBY (happy, look=pip): Core-rect, Pip. Every word.
-LILY (thinking, look=camera): I noticed something. Cody and Benny heard. But they were not looking.
+OLIVE (thinking, look=sunny): Then, Benny, what is the secret at the pond?
+@pause 0.5
+SUNNY (thinking, look=olive): Pudding?
+DASH (thinking, look=olive): A race?
+@action pip giggle
+OLIVE (thinking, look=pip): Pip? What did Grandpa Bo say?
+PIP (proud, look=barnaby): Stay on the path. Behind the rope. No racing. Soft like pudding, but not the eating kind.
+PIP (proud, look=camera): Secret at the pond. Bring your throwing arms. I brought both of mine.
+@action pip wiggle
+RUBY (happy, look=pip): Core-rect, Pip! Every single word.
+LILY (shy, look=camera): I noticed something. Cody and Benny heard. But their eyes were on snacks and races.
+NARRATOR (slow): And down by the river, something shiny was glinting in the mud.
 
-# ---------------------------------------------------------------- CH2: the test (shiny stones and a shortcut)
+# ---------------------------------------------------------------- CH2: the test (shiny stones, a gurgling bank, a rope)
 === STORY | setting=river | time=day | bridge=whole | music=playful | chapter="Under the Rope"
 @caption Along the river path...
-@cast ruby 0.12 happy facing=right
-@cast lily 0.22 happy facing=right
-@cast pip 0.32 excited facing=right
-@cast ezra 0.42 happy facing=right
-@cast sunny 0.56 happy facing=right
-@cast dash 0.68 excited facing=left
-@prop rope 0.5
-@prop sign 0.8
+@cast ruby 0.1 happy facing=right
+@cast lily 0.18 happy facing=right
+@cast pip 0.26 excited facing=right
+@cast ezra 0.34 happy facing=right
+@cast sunny 0.42 happy facing=right
+@cast dash 0.5 excited facing=left
+@prop rope 0.58
 @sfx birds
 NARRATOR: Grandpa Bo's rope stretched along the river. Behind it, the path. In front of it, the soft, soft bank.
 DASH (excited, bounce): Last one to the pond is a soggy noodle!
-EZRA (thinking, look=dash): Grandpa Bo said walk. On the path. I wrote it down.
-SUNNY (excited, point): Cody, look! Down there, by the water! Shiny, flat skipping stones!
-DASH (excited, look=sunny): The best ones! And a shortcut to the pond, right along the bank!
+EZRA (thinking, look=dash): Grandpa Bo said walk. On the path. I wrote it down. Twice.
+@face dash right
+SUNNY (excited, point): Cody, look! Down there, by the water! Shiny, flat stones!
+DASH (excited, look=sunny): Skipping stones! The best ones! And a shortcut, right along the bank!
 @emotion ruby worried
 RUBY (worried, look=dash): Grandpa Bo said stay behind the rope.
 DASH (happy, shrug, look=ruby): He meant the little kids. We're fast.
-PIP (thinking, look=ruby): Is the rope only for little kids? I'm a little kid.
-RUBY (loving, look=pip): The rope is for everybody, Pip.
-SUNNY (proud, look=ruby): And super careful. Careful is my middle name.
-RUBY (thinking, look=sunny): Your middle name is Snack.
-@sfx boing
-LILY (shy, look=sunny): I noticed something. The grass down there is wobbly. Like it's floating.
-SUNNY (happy, wave, look=lily): We'll be quick. In and out. Nobody will even know.
+RUBY (thinking, look=dash): The rope is for everybody, Cody.
+LILY (shy, look=sunny): I noticed something. Those stones are only shiny because they're wet.
+SUNNY (happy, look=lily): Wet and shiny is the best kind!
+@pose pip lie
+NARRATOR: Then Pip lay down, and put his ear right on the ground.
+EZRA (thinking, look=pip): Pip? What are you doing?
+PIP (thinking, whisper, look=camera): Listening to the riverbank. With my whole head.
+@sfx gulp
 @pause 0.6
-NARRATOR: Benny looked at the rope. Cody looked at the rope. The rope just hung there, waiting.
+PIP (surprised, look=sunny): The ground is gurgling. Like Benny's tummy.
+SUNNY (embarrassed, look=pip): That was not my tummy, Pip.
+@sfx gulp
+@pause 0.5
+SUNNY (embarrassed, look=camera): [chuckle] That one was my tummy.
+ALL (joyful, laugh): [laugh]
+@pose pip stand
+SUNNY (sneaky, look=dash): We'll be quick. In and out. Nobody will even know.
+DASH (sneaky, look=sunny): One stone each. Super careful. Careful is my middle name.
+RUBY (thinking, look=dash): Your middle name is Zoom.
+@pause 0.6
+NARRATOR: Benny looked at the rope. Cody looked at the rope. The rope just hung there... waiting.
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
@@ -148,65 +199,105 @@ B: Stay on the path, like Grandpa Bo said
 C: Go, but be extra careful
 NARRATOR: The stones are shiny. The rope is in the way. What should they do? Say A, B, or C!
 @countdown
-NARRATOR: Being careful is good. But Grandpa Bo knew something they did not. Let's see.
+NARRATOR: Being careful is good. But Grandpa Bo knew something they did not. Hold on tight!
 
-# ---------------------------------------------------------------- CH3: squelch (the cold open, caught up); Pip stops; the first consequence
-=== STORY | setting=river | time=day | bridge=whole | music=tension | chapter="Squelch!"
-@cast ruby 0.12 worried facing=right
-@cast lily 0.2 worried facing=right
-@cast pip 0.27 excited facing=right
-@cast ezra 0.36 worried facing=right
-@cast sunny 0.44 excited facing=right
-@cast dash 0.5 excited facing=right
-@prop rope 0.32
+# ---------------------------------------------------------------- CH3: THE GREAT MUD SLIDE (the cold open, caught up); Pip stops; the rescue heap
+=== STORY | setting=river | time=day | bridge=whole | music=playful | chapter="The Great Mud Slide"
+@cast ruby 0.1 worried facing=right
+@cast lily 0.17 worried facing=right
+@cast ezra 0.24 worried facing=right
+@cast pip 0.31 excited facing=right
+@cast dash 0.38 excited facing=right
+@cast sunny 0.45 excited facing=right
+@prop rope 0.5
 NARRATOR: Under the rope went Cody. Under the rope went Benny.
-@move sunny 0.52
-@move dash 0.64
+@move sunny 0.56
+@move dash 0.61
+@action sunny bounce
+@sfx boing
+SUNNY (surprised, look=dash): Ooh. The grass is bouncy. Like jelly!
+@action dash bounce
+@sfx boing
+DASH (excited, look=sunny): It's a jelly trampoline! Root-tastic!
+@action sunny bounce
+@action dash bounce
+@sfx boing
+@pause 0.5
+@music tension
 @sfx slide
 @fx screen_shake
-@prop mud 0.58 scale=1.6
-NARRATOR: And down the soft bank they slid, all the way to the bottom.
-SUNNY (worried, look=dash): Cody? My feet will not move.
-DASH (worried, shake, look=sunny): Mine either! Stuck in the mud again? This is stickier than the Bramble Bog!
+NARRATOR: And then the jelly... began to slide.
+@run sunny 0.62
+@action sunny flail
+SUNNY (surprised, shout): Whoa! Cody! The riverbank is a slide!
+@run dash 0.74
+DASH (excited, shout): Wait for me! Whoa, whoa, whoa!
+@prop mud 0.68 scale=1.6
 @sfx splash
-SUNNY (sad, look=camera): And there goes my honey cake, floating down the river. Goodbye, honey cake.
-LILY (worried, look=sunny): Hold on, Benny! We're coming!
+@fx splash
+@pause 0.6
+SUNNY (surprised, look=dash): Cody? My feet will not move.
+DASH (worried, shake, look=sunny): Mine either! We're stuck up to our knees!
+@sfx splash
+SUNNY (sad, look=camera): And there goes my honey cake. Floating down the river. Goodbye, honey cake!
 PIP (excited, bounce, look=dash): I'm coming! Me too! Me too!
-DASH (worried, shout, look=pip): Pip, stop! Stay on the path!
+@move pip 0.42
+DASH (scared, shout, look=pip): Pip, stop! Stay on the path!
 @emotion pip surprised
 @pause 0.8
-NARRATOR: And Pip stopped. Right away. The very first time.
+NARRATOR: And Pip stopped. Right away. The very first time. On one foot.
+PIP (surprised, look=camera): I'm stopped. Can I put my other foot down now?
+RUBY (happy, look=pip): [chuckle] Yes, Pip. Both feet. Behind the rope.
 EZRA (determined, look=ruby): We have to pull them out. But we have to stay on the path, too.
-EZRA (excited, idea, look=ruby): Ruby! The rope! We throw them one end and pull from up here.
+EZRA (excited, idea, look=ruby): The rope! Throw them one end, and pull from up here. Measure twice, throw once!
 @give rope ruby
-RUBY (determined, look=dash): Grab on! Everybody pull! One, two, three!
-PIP (determined, look=camera): I'm pulling the very end!
+RUBY (determined, look=dash): Grab on! Everybody, pull!
+ALL (determined, shout): One, two, three... pull!
+@pause 0.6
+NARRATOR: Nothing. Not one wiggle.
+RUBY (determined, shout): Harder! One, two, three... pull!
+@pause 0.6
+NARRATOR: Still nothing. The mud held on like a hug that would not let go.
+PIP (determined, look=camera): Wait! I'll pull the very end!
+@run pip 0.04
+ALL (determined, shout): One, two, three... pull!
 @sfx pop
-@move sunny 0.44
+@run sunny 0.36
 @sfx pop
-@move dash 0.5
-NARRATOR: Pop! Pop! Out came Benny, and out came Cody. Muddy right up to their ears.
-@pose sunny sit
-@pose dash sit
-NARRATOR: They flopped down on the path to catch their breath.
+@run dash 0.44
+@sfx crash
+@action ruby tumble
+@action lily tumble
+@action ezra tumble
+@action pip tumble
+@action sunny tumble
+@action dash tumble
+NARRATOR: Pop! Pop! Out came Benny. Out came Cody. And down went everybody, in one big muddy heap.
+@pause 0.8
+PIP (proud, look=camera): I did it. I'm very strong.
+ALL (joyful, laugh): [laugh]
 @sfx crack
+@unprop mud
 @fx splash
-NARRATOR (slow): Then a big piece of the bank slid into the river. Right where they had been standing.
+@music sad
+NARRATOR (slow): Then, with a great big slurp, the soft bank slid into the river. Right where the boys had stood.
 @pause 1
-@enter barnaby 0.9 from=right worried
+@enter barnaby 0.88 from=right worried
 BARNABY (worried, look=sunny): Benny! Cody! Is anybody hurt?
-SUNNY (embarrassed, headshake, look=barnaby): Just muddy.
+SUNNY (embarrassed, headshake, look=barnaby): Just muddy. Very, very muddy.
 BARNABY (loving, look=sunny): Then I'm glad. Very glad.
 BARNABY (sad, look=camera): But the path is broken at the bend. Nobody can walk it until it's mended.
-BARNABY (loving, look=ruby): No picnic today, little ones. Let's all go home and get warm.
-@pause 0.8
-@music sad
-@pose dash stand
+BARNABY (loving, look=ruby): No picnic today, little ones. Up you get. Home, and get warm.
+@pose ruby stand
+@pose lily stand
+@pose ezra stand
+@pose pip stand
 @pose sunny stand
+@pose dash stand
 DASH (embarrassed, shrug, look=camera): It's just mud. Mud washes off.
 NARRATOR (slow): The mud would wash off. But the broken path... would not.
 
-# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: a listening game)
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: Miss Olive Says, and the teacher gets caught)
 === STORY | setting=meadow | time=day | music=playful | chapter="Miss Olive Says"
 @caption The next morning, at the Little Acorn School...
 @cast gracie 0.14 happy facing=right
@@ -236,25 +327,42 @@ OLIVE (happy, look=camera): Now hop!
 @action dash hop
 @action sunny hop
 @sfx boing
+@pause 0.5
 OLIVE (happy, look=dash): Oh! Did I say, "Miss Olive says"?
 SUNNY (embarrassed, look=dash): We did it again. My feet went before my ears.
-PIP (proud, look=camera): I did not hop! My feet waited for my ears.
-GRACIE (happy, look=pip): Pip wins!
+DASH (embarrassed, giggle, look=sunny): My feet do not even have ears!
+OLIVE (happy, look=camera): Now spin around!
+@action gracie spin
+@action dash spin
+@action sunny spin
+@sfx whoosh
+GRACIE (surprised, look=camera): Leaping lettuce! My hooves spun all by themselves!
+PIP (proud, look=camera): I did not spin. I'm a statue.
 @music warm
 OLIVE (loving, breathe, slow): Miss Olive says, take one slow breath in...
 @pause 2
-OLIVE (loving, slow): ...and out. Miss Olive says, sit down softly.
+OLIVE (loving, slow): ...and out. Now sit down softly.
+@pose olive sit
+@pause 0.8
+NARRATOR: Miss Olive sat down. Nobody else did.
+PIP (surprised, point, look=olive): Miss Olive! You did not say, "Miss Olive says"!
+@action olive doubletake
+OLIVE (surprised, look=camera): Oh, my feathers. I caught myself!
+OLIVE (joyful, laugh): [laugh] Who-who is out? The teacher!
+ALL (joyful, laugh): [laugh]
+@pose olive stand
+OLIVE (happy, look=camera): Miss Olive says, sit down softly.
 @pose gracie sit
 @pose ezra sit
 @pose sunny sit
 @pose dash sit
 @pose pip sit
 @pause 0.6
-OLIVE (thinking, look=pip): Pip, how did you win?
-PIP (thinking, look=olive): I listened with my ears. Then I listened with my feet.
-OLIVE (loving, nod, look=dash): Let's think about that.
+OLIVE (thinking, look=pip): Pip, you were never caught. How?
+PIP (thinking, look=olive): I listened with my ears. Then my ears told my feet.
+OLIVE (loving, nod, look=dash): Ears first, then feet. Let's think about that.
 
-# ---------------------------------------------------------------- CH4: why the rope? (the consequence grows; the heavy feeling)
+# ---------------------------------------------------------------- CH4: why the rope? (the pudding, Pip's question, Bo alone)
 === STORY | setting=bakery | time=day | music=warm | chapter="Why the Rope?"
 @caption After school, at the bakery...
 @cast pip 0.16 happy facing=right
@@ -262,12 +370,17 @@ OLIVE (loving, nod, look=dash): Let's think about that.
 @cast dash 0.42 angry facing=right
 @cast maple 0.7 happy facing=left
 @prop honey_cakes 0.58 y=table
-MAPLE (happy, look=sunny): Oh, my stars and butter. I found mud in places I never knew a banana had.
-SUNNY (embarrassed): Behind my peel. Sorry, Mama Clover.
+@give water_jug maple
+@sfx splash
+@fx splash
+SUNNY (surprised, shake): [gasp] Cold, cold, cold! Thank you, Mama Clover.
+MAPLE (happy, look=sunny): [chuckle] Oh, my stars and butter. I found mud in places I never knew a banana had.
+SUNNY (embarrassed, look=camera): Behind my peel. And inside my ears. I did not know I had ears!
+@action pip giggle
 DASH (angry, hips, look=maple): Grandpa Bo worries too much. Ropes are for little kids.
-SUNNY (sad, look=maple): And now there's no picnic. Everybody's sad, because of us.
-MAPLE (loving, look=sunny): Thank you for telling me how you feel, sweet pea.
-MAPLE (thinking, look=dash): Cody, why do you think Grandpa Bo put up that rope?
+MAPLE (thinking, look=dash): Is that so? I made a great big pudding for that picnic. The eating kind.
+SUNNY (sad, look=maple): Real pudding, and no picnic. The saddest pudding in the world.
+MAPLE (loving, look=dash): Cody, why do you think Grandpa Bo put up that rope?
 DASH (angry, shrug): To spoil our fun?
 @pause 0.6
 PIP (thinking, look=dash): Cody? When you said "Stop!" to me, was that to spoil my fun?
@@ -298,9 +411,9 @@ B: To keep his friends safe
 C: Because he really likes rope
 NARRATOR: Why did Grandpa Bo put up that rope? Think...
 @countdown
-NARRATOR: A warning from someone who loves you is not there to spoil the fun. It's there to keep you safe.
+NARRATOR: A warning from someone who loves you is not there to spoil the fun. And wait until you hear Grandpa Bo's secret.
 
-# ---------------------------------------------------------------- CH5: the mentor at the broken bend; spectacles; the honest question
+# ---------------------------------------------------------------- CH5: the mentor at the broken bend; spectacles; THE TWIST (the stones were at the end of the path)
 === STORY | setting=river | time=sunset | bridge=whole | music=warm | chapter="Stones at Sunset"
 @cast barnaby 0.64 tired facing=left
 @fx specs_up barnaby
@@ -313,24 +426,44 @@ NARRATOR: At the broken bend, Grandpa Bo was lifting stones. Slowly. One at a ti
 @action barnaby sigh
 BARNABY (tired, look=camera): My, my. These old bones are not as quick as they once were.
 SUNNY (sad, whisper, look=dash): He's doing it all by himself. Because of us.
-BARNABY (tired, look=camera): Now, which stones are flat? I could tell, if I had my spectacles.
+BARNABY (tired, look=camera): Now, which of these stones are flat? I could tell, if I had my spectacles.
 DASH (sad, point, look=barnaby): Grandpa Bo... they're on your head.
 @action barnaby reach
 @fx specs_down barnaby
-BARNABY (happy, look=dash): So they are! They were watching the river for me.
+BARNABY (happy, look=dash): [chuckle] So they are! They were watching the sunset for me.
 @move sunny 0.34
 @move dash 0.44
 SUNNY (worried, look=barnaby): Grandpa Bo? Are you mad at us?
 BARNABY (loving, headshake, look=sunny): No, Benny. I was worried. Worried and mad are not the same.
-DASH (sad, look=barnaby): I do not get it. We're fast. We're careful. Why do we have to listen?
+DASH (sad, look=barnaby): We only went down there for the shiny stones. The best skipping stones in the valley.
+@give pebble barnaby
+BARNABY (happy, look=dash): [chuckle] Oh, Cody. Those are mud pebbles. Shiny when they're wet, and dull as toast when they're dry. See? Toast.
+SUNNY (surprised, look=barnaby): Then where are the best skipping stones?
+BARNABY (loving, look=sunny): At the little beach by the Lily Pond. Thousands of them, polished flat by the river.
+BARNABY (loving, look=dash): That was my secret. I was walking you there. On the path.
+@pause 1
+@action dash doubletake
+@action sunny doubletake
+DASH (surprised, look=sunny): The best stones were at the end of the path?
+SUNNY (surprised, look=dash): So the shortcut... was the long way?
+DASH (sad, look=camera): The longest way ever. We never even got there.
+BARNABY (loving, look=dash): My rope was not keeping you from the fun, boys. It was walking you to it.
+DASH (thinking, look=barnaby): Why did you not tell us?
+BARNABY (happy, look=dash): [chuckle] I did. Right after the part about the pudding.
+@pause 0.6
+SUNNY (embarrassed, look=camera): I stopped listening at pudding.
+DASH (embarrassed, look=camera): I stopped at racing.
+@pause 0.6
+DASH (sad, look=barnaby): Grandpa Bo, we're fast. We're careful. Why do we have to listen?
 BARNABY (loving, look=dash): That's an honest question, Cody. I like honest questions.
-BARNABY (loving, look=sunny): Sit on this stone with me. Let me tell you a story from when I was a young calf.
+BARNABY (loving, look=sunny): Sit down here with me. Let me tell you a story from when I was a young calf.
 @pose barnaby sit
 @pose sunny sit
 @pose dash sit
+@drop pebble
 @give story_stone barnaby
 
-# ---------------------------------------------------------------- CH6: Bo's Story Stone (the fog and grandmother's bell)
+# ---------------------------------------------------------------- CH6: Bo's Story Stone (the fog, a very polite tree, and grandmother's bell)
 === STORY | setting=river | time=sunset | bridge=whole | music=warm | chapter="Grandmother's Bell"
 @cast sunny 0.34 thinking facing=right
 @cast dash 0.44 thinking facing=right
@@ -343,27 +476,29 @@ BARNABY (loving, look=sunny): Sit on this stone with me. Let me tell you a story
 NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=dash): When I was a young calf, my grandmother had one rule for me.
 BARNABY (thinking, look=camera): "When the fog rolls down from Misty Hill, come straight home."
-SUNNY (thinking, look=barnaby): Fog? Like a cloud that sits on the ground?
-BARNABY (happy, nod, look=sunny): Just like that. Thick and white, like a big cold blanket.
 @memory on
-BARNABY (proud, look=camera): One evening, I was building a dam in the stream. The best dam a calf ever built.
-BARNABY (sneaky): I saw the fog coming down the hill. I remembered my grandmother's rule.
+BARNABY (proud, look=camera): One evening, I was building a dam in the stream. The best dam a calf ever built. I called it Bo's Big Wall.
+@action sunny giggle
+BARNABY (sneaky): Then I saw the fog coming down the hill. And I remembered my grandmother's rule.
 BARNABY (sneaky, look=dash): And I thought, just five more stones. I'm fast. I'll be careful.
 @emotion dash guilty
 DASH (guilty, whisper, look=barnaby): That's what I said.
 BARNABY (loving, nod, look=dash): I know. That's why I'm telling you.
 @fx dim
-BARNABY (sad, slow): Then the fog came. I could not see the stream, or the trees, or even my own hooves.
-BARNABY (worried, look=sunny): I did not know which way was home. A very small calf, in a very big fog.
+BARNABY (sad, slow): Then the fog came. Thick and white, like cold porridge. I could not see the trees, or even my own hooves.
+BARNABY (embarrassed, look=sunny): I bumped right into a tree. And I said, "Excuse me, Grandmother."
+SUNNY (surprised, look=barnaby): [chuckle] You said sorry to a tree?
+BARNABY (happy, nod, look=sunny): Twice. It was a very polite tree. It never said a word.
+BARNABY (worried, look=dash): But I did not know which way was home. A very small calf, in a very big fog.
 DASH (worried, look=barnaby): Were you scared?
 BARNABY (loving, nod, look=dash): Very. Even big buffalo calves get scared.
 SUNNY (worried, whisper, look=barnaby): What did you do?
 BARNABY (thinking, look=sunny): I stood very still. And I listened.
 @pause 1
 @sfx bell
-BARNABY (loving, look=camera): Far away, I heard it. My grandmother's old bell, ringing on the porch.
+BARNABY (loving, look=camera): Far away, I heard it. Ding... ding... My grandmother's old bell, ringing on the porch.
 @fx undim
-BARNABY (happy, look=dash): I walked toward the sound. One step, then another. Every ring brought me nearer.
+BARNABY (happy, look=dash): I walked toward the sound. Every ring brought me nearer.
 BARNABY (loving): And there she was, ringing and ringing, with a warm blanket over her arm.
 BARNABY (loving, look=sunny): She hugged me tight. She said, "I rang until you came."
 @memory off
@@ -380,7 +515,7 @@ DASH (determined, look=sunny): Benny, I think hearing is only half of listening.
 @pose sunny stand
 SUNNY (determined, nod, look=dash): And the other half is doing.
 
-# ---------------------------------------------------------------- RESOLUTION 1: sorry, forgiveness, and forty hoof-steps of stones
+# ---------------------------------------------------------------- RESOLUTION 1: sorry, forgiveness, forty hoof-steps of stones, and a bell on the rope
 === STORY | setting=river | time=sunset | bridge=whole | music=warm | chapter="Mending the Bend"
 @cast sunny 0.34 determined facing=right
 @cast dash 0.44 determined facing=right
@@ -396,27 +531,40 @@ BARNABY (loving, look=dash): Thank you, boys. I forgive you. And yes, I would lo
 BARNABY (loving, look=dash): And Cody? When you said "Stop" to Pip, he listened. You rang the bell for him.
 @emotion dash proud
 DASH (shy, look=barnaby): I did?
-BARNABY (happy, look=sunny): Now. Flat stones on the bottom. Big ones first.
+BARNABY (happy, look=sunny): Now. Flat stones on the bottom. Big ones first. Did you hear me?
+SUNNY (determined, nod, look=barnaby): Heard you.
+DASH (determined, look=barnaby): And doing it!
 @enter ruby 0.08 from=left happy
 @enter ezra 0.16 from=left happy
 @enter gracie 0.24 from=left excited
 @enter pip 0.9 from=right excited
 RUBY (happy, look=barnaby): We came to help too!
-EZRA (proud, look=dash): Forty hoof-steps. If we all carry stones, it goes much faster.
-GRACIE (excited, jump): Leaping lettuce! I'll carry the big ones!
-RUBY (happy, look=dash): Look at Cody. He's walking slowly, with every stone.
-DASH (proud, look=ruby): Careful is my middle name now.
-SUNNY (happy, look=dash): I thought your middle name was Root-tastic.
+EZRA (proud, look=dash): Forty hoof-steps. Together, it goes faster.
+GRACIE (excited, jump): Leaping lettuce! I'll carry the biggest ones! Three at once!
+@action gracie flail
+GRACIE (surprised, shout): Whoa! Wobble, wobble...
+@sfx crash
+@action gracie tumble
+@pause 0.6
+GRACIE (happy, look=camera): I'm okay! The stones are okay! My bottom is a little surprised.
+ALL (joyful, laugh): [laugh]
+@pose gracie stand
 @fx timelapse
-NARRATOR: So everyone carried stones, until the bend was strong again. Then the rope went back up.
+NARRATOR: So everyone carried stones until the bend was strong again. And Cody walked slowly, with every single one.
 @prop rope 0.5
-@prop sign 0.72
-PIP (proud, look=camera): I painted the new sign. It says, Stay on the Path. With a picture of a banana in mud.
-SUNNY (embarrassed, look=pip): That's... very helpful, Pip.
+@prop bell 0.56
+PIP (proud, look=camera): I tied a bell on the rope. So it rings if anybody gets too near.
+DASH (happy, look=pip): Like your grandmother's bell, Grandpa Bo!
+@move dash 0.52
+@sfx bell
+@action dash hop
+@move dash 0.44
+DASH (surprised, shout): Heard it! Doing it!
+ALL (joyful, laugh): [laugh]
 DASH (happy, look=pip): Pip, if Grandpa Bo says stay behind the rope...
 PIP (happy, look=dash): I stay behind the rope. The very first time. Like you taught me.
 
-# ---------------------------------------------------------------- RESOLUTION 2: the best secret in the valley (the open loops close)
+# ---------------------------------------------------------------- RESOLUTION 2: the best secret in the valley (the loops close; the pudding button)
 === STORY | setting=pond | time=day | music=triumph | chapter="The Best Secret in the Valley"
 @caption A few days later... the Lily Pond Picnic!
 @cast lily 0.12 happy facing=right
@@ -424,33 +572,50 @@ PIP (happy, look=dash): I stay behind the rope. The very first time. Like you ta
 @cast dash 0.36 excited facing=right
 @cast pip 0.48 excited facing=right
 @cast barnaby 0.62 happy facing=left
-@cast olive 0.78 happy facing=left
-@prop picnic_blanket 0.86
+@cast olive 0.76 happy facing=left
+@prop picnic_blanket 0.88
 @prop pebble 0.44
 @sfx birds
 NARRATOR: The friends walked all the way to the pond. On the path. Behind the rope. Every single step.
 OLIVE (happy, look=camera): Who-who stayed on the path today?
 ALL (joyful, cheer): We did!
+PIP (thinking, whisper, look=camera): Listen. Can you hear that?
+@pause 0.8
+PIP (joyful, look=camera): Not one squelch!
 BARNABY (proud, point): And now, as I promised... the best secret in the valley.
-BARNABY (happy, look=dash): This little beach is full of the flattest skipping stones in the valley. Safe and dry.
-BARNABY (thinking): The river carries them down every spring, and leaves them here, where the water is slow.
-DASH (surprised, look=barnaby): The best stones were here the whole time?
-SUNNY (embarrassed, look=camera): He did say there was a secret at the pond. We did not listen to that part, either.
+NARRATOR: A little beach, covered in the flattest skipping stones you ever saw. Safe, and dry.
+DASH (joyful, jump): The best stones! We came the long way. Which was really the short way!
 @sfx splash
 @fx ripple
 DASH (joyful, cheer): One, two, three... seven skips! Root-tastic!
 @sfx splash
 SUNNY (happy, look=camera): My turn! One, two... plop. Two skips and a plop.
+PIP (determined, look=camera): My turn. First, I'll listen to my stone.
+@action pip lean
+PIP (thinking, whisper, look=camera): It says... throw me gently.
+@sfx splash
+@fx ripple
+PIP (joyful, hop): One skip! That's my size of skip!
+ALL (joyful, cheer): Hooray, Pip!
 LILY (surprised, point): I noticed something. Something is floating this way.
 SUNNY (joyful, look=lily): My honey cake! It took the river all the way here!
 @pause 0.6
-SUNNY (embarrassed, look=camera): It's very soggy. I'll let the fish have it.
+SUNNY (embarrassed, look=camera): It's very soggy. I'll let the frog have it.
 PIP (thinking, look=barnaby): Grandpa Bo? Is listening with ears, or with feet?
 BARNABY (happy, look=pip): What do you think, Pip?
 PIP (joyful, hop): Both! Ears first. Then feet!
 OLIVE (proud, look=pip): Pip, I think you just answered my question.
 @fx sparkles pip
-NARRATOR (whisper): Listen. Can you hear that? Not one single squelch. Just friends, a picnic, and a safe path home.
+@enter maple 0.94 from=right happy
+MAPLE (happy, look=sunny): Who wants pudding? Real pudding. The eating kind!
+SUNNY (excited, jump): Pudding! Where?
+@pause 0.5
+@action sunny doubletake
+SUNNY (thinking, look=olive): Wait. Miss Olive, did you say, "Miss Olive says"?
+@pause 0.6
+OLIVE (joyful, laugh, look=sunny): [laugh] Miss Olive says... eat pudding!
+ALL (joyful, laugh): [laugh]
+NARRATOR (whisper): Listen. Can you hear that? Not one single squelch. Just friends, and pudding, and a safe path home.
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
@@ -468,7 +633,7 @@ OLIVE (happy, look=camera): Welcome to my chalkboard! Who-who knows two ways to 
 @reveal left
 OLIVE (thinking): On this path, we hear it... and then do our own thing anyway.
 @reveal l1
-OLIVE (thinking): We can slide into trouble, like Benny and Cody in the mud.
+OLIVE (thinking): We can slide into trouble. Like Benny and Cody, on the Great Mud Slide.
 @reveal l2
 OLIVE (sad): And then others have to fix it. Like Grandpa Bo, carrying stones.
 @reveal right
@@ -476,7 +641,7 @@ OLIVE (happy): On this path, we hear it, and then we do it. Ears first, then fee
 @reveal r1
 OLIVE (happy): We stay safe on the path.
 @reveal r2
-OLIVE (joyful): And sometimes, we find the good surprise. Like the skipping-stone beach!
+OLIVE (joyful): And sometimes, the path leads to the good surprise. Like the skipping-stone beach!
 PIP (excited): That's my path! The listening one!
 
 # ---------------------------------------------------------------- REWARD: the thirteenth Virtue Fruit
@@ -498,28 +663,36 @@ NARRATOR: The thirteenth Virtue Fruit is glowing! Sunshine yellow, bright as a s
 PIP (excited, bounce): Eleven, twelve... thirteen! Thirteen of twenty!
 BARNABY (loving, look=dash): That glow is a picture of the listening growing in your hearts.
 DASH (happy, look=pip): Pip listened first. We just caught up.
+PIP (excited, bounce, look=camera): Grandpa Bo says... everybody jump!
+@action ruby jump
+@action sunny jump
+@action dash jump
+@action ezra jump
+@sfx boing
+BARNABY (happy, look=pip): [chuckle] I did not say that, Pip!
+ALL (joyful, laugh): [laugh]
 BARNABY (happy, look=camera): Thirteen fruits glow. Seven to go. And Harvest Night is getting closer.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: Why did Grandpa Bo put a rope along the river?
-A: The riverbank was soft after the rain
-B: The river was full of fish
-C: To keep the ducks in
-ANSWER: A
-WHY: He warned the friends because he loved them, and wanted them safe.
-Q: In Grandpa Bo's story, what brought him home through the fog?
-A: A lantern
-B: His grandmother's bell
-C: A map
-ANSWER: B
-WHY: He stood still, listened, and walked toward the sound, one step at a time.
 Q: What did Pip do when Cody shouted, "Stop"?
 A: He kept on going
 B: He covered his ears
 C: He stopped right away, the very first time
 ANSWER: C
 WHY: Real listening is hearing, and then doing.
+Q: In Grandpa Bo's story, what brought him home through the fog?
+A: A lantern
+B: His grandmother's bell
+C: A map
+ANSWER: B
+WHY: He stood still, listened, and walked toward the sound, one step at a time.
+Q: Where were the best skipping stones in the valley?
+A: Down on the soft, muddy bank
+B: At the little beach by the Lily Pond, at the end of the path
+C: In Benny's snack bag
+ANSWER: B
+WHY: Grandpa Bo's warning was not keeping them from the fun. It was walking them to it.
 
 === MISSION
 TEXT: When a grown-up gives me a warning, I will stop, look at them, and do it the first time.
@@ -541,14 +714,16 @@ HOST: Tonight, play one round together. Then ask: which of our family rules keep
 === TEASER | setting=fair | time=day | music=mystery
 @cast ezra 0.36 proud facing=right
 @cast pip 0.62 excited facing=left
-@prop checklist 0.28
+@give checklist ezra
 @prop pebble 0.7
 @sfx birds
-NARRATOR: Next time on Virtue Valley... it's time for the Fair Tea Party!
-EZRA (proud, look=camera): I wrote down all the tea party rules. Forty-two of them. Rule one: say please.
-PIP (excited, bounce, look=ezra): I'm practicing! Please! Thank you! Please!
+NARRATOR: Next time on Virtue Valley... it's the Fair Tea Party!
+EZRA (proud, look=camera): I wrote down all the tea party rules. Forty-two of them. Rule seventeen: no giggling.
+@action pip giggle
+PIP (surprised, look=camera): Oops. Is it broken already?
+EZRA (worried, look=pip): Rule seven: no spilling. Little chicks should not pour the tea.
 PIP (happy, look=camera): Thank you, pebble.
-NARRATOR: Forty-two rules for one tea party. So why is nobody smiling? And whose cup is empty?
+NARRATOR: Forty-two rules for one tea party. So why is nobody smiling? And who really spilled the tea?
 NARRATOR (slow): Until then, listen with your ears, and with your feet. Goodbye, friends.
 
 === OUTRO

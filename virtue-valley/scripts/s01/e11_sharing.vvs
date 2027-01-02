@@ -4,50 +4,62 @@ EPISODE: 11
 VIRTUE: Sharing
 TITLE: One Basket of Berries
 MANTRA: Open hands, happy hearts — sharing makes it sweeter!
-LOGLINE: In a dry summer with hardly a berry in Virtue Valley, Gigi the goat climbs to the best berry bush of all and shouts "Finders keepers!", until her full basket leaves her hooves too full to climb and her heart too lonely to smile, and Grandpa Bo's story of the giant watermelon he once hid in the barn helps her open her hands.
+LOGLINE: In a dry summer with hardly a berry in Virtue Valley, Gigi finds the best bush of all, shouts "Finders keepers!" and tries to smuggle two hundred berries past her friends, until the "berry robbers" she guards against all night turn out to be friends bringing her their last fifteen berries, and Grandpa Bo's story of his runaway watermelon helps her open her hooves.
 THUMB_TEXT: ALL MINE?
 THUMB_CHAR: gracie
 THUMB_EMOTION: sneaky
 THUMB_PROP: basket
 THUMB_SETTING: hilltop
 
-# Open loops: (1) why can't the best climber in the valley climb? (cold open -> Ch4 -> resolution)
-#             (2) the ticking clock: will there be a Berry Pie Day tomorrow? (Ch1 -> Ch3 -> resolution -> SEED)
-#             (3) Pip's question: "Then whose is it?" (Ch2 -> resolution, Gigi: "It just grew there, for everybody")
-#             (4) the Big Question in Pip's crowded wing: share, and do you end up with less or more? (recap -> SEED)
-# Visible feeling: hooves too full of basket to climb, leapfrog, or high-five; berries going warm and squishy;
-# a tummy ache; the basket even joins the wiggle break. Free hooves at the end: Gigi climbs again.
+# Open loops: (1) who is tiptoeing up the hill in the dark with a lantern? (cold open -> Ch4 the whispered plan -> Ch5)
+#             (2) why is Gigi's nose purple? (cold open -> Ch2 "It's a purple day" -> Ch3 the purple hoofprints -> Pip's
+#                 purple nose at the very end)
+#             (3) the ticking clock: will there be a Berry Pie Day tomorrow, with only fifteen berries? (Ch1 -> Ch3 -> SEED)
+#             (4) Pip's question "Then whose is it?" (Ch2 -> resolution, Gigi: "It just grew there, for everybody")
+#             (5) can Pip keep a secret? "I never tried one." (Ch2 -> Ch3 "Peep." -> Ch4 "Which part was the secret part?")
+#             (6) the Big Question: share, and do you end up with less or more? (recap -> Story Stone -> SEED)
+# Fun: signature set piece = THE GREAT BERRY SMUGGLE inside Miss Olive's pie-dough wiggle break: Gigi tiptoes in the
+#      back door with a basket taller than she is while everyone's eyes are shut; "Not a peep, Pip!" "Peep."; a berry
+#      pops into Benny's mouth ("Thank you for sharing!" "That was not sharing! That was wiggling!"), one bonks Brij's
+#      glasses, and purple hoofprints lead from the door straight to Gigi. Running gags: Benny's quality checks (two,
+#      then twenty-seven, then all twelve pies); "Finders keepers" x2 -> "Finders sharers!"; Pip and secrets; Cody too
+#      fast to look / runs past the bakery twice; Brij's berry maths ("A bird had it"); Bo's spectacles.
+# First second: CRACK, the dozing guard topples over: "I'm awake! I'm guarding!"
+# Twist (about 60% of the story): the "berry robbers" she hid from in the dark are her friends, who follow the purple
+#      hoofprints, do not touch one berry, and leave her a honey cake topped with their only fifteen berries and an
+#      invitation: "We miss you." Irony: she guarded against the only ones who came to give. Set up by the friends'
+#      whispered plan (a misdirect that sounds like a raid) and Shelly noticing Gigi will be cold and hungry.
+# Ending: finders sharers; Gigi climbs again with free hooves and plays the leapfrog she missed; Pip leapfrogs into the
+#      berry basket and pops up: "Now my nose is purple too!" Everyone laughs, Gigi hardest. Cycle: the purple nose that
+#      gave away a secret becomes the purple nose of a shared joke; "my hooves are full of basket" -> "my hooves are free".
 # Mama Clover never forces the sharing: "They're your berries to choose with."
-# Staging: Gigi SITS guarding her basket (cold open, Ch4) and jumps up for leapfrog; tired Pip flops down on the
-# hilltop; after a night of guarding, Gigi DOZES sitting up at the Old Oak and wakes with a start; Bo sits by
-# the pond and the three sit together for the Story Stone. Cycle: "Nobody can know about my berries" and
-# "my hooves are full of basket" (cold open) -> "it's for all of us" and "I'm back up!" (resolution).
-# Bo's Story Stone: the giant watermelon he hid under the hay. It rolled into this very pond, everyone
-# jumped in after it, and his one shared slice was the sweetest he ever tasted.
+# Staging: Gigi DOZES sitting up, guarding (cold open, Ch5) and topples awake; tired Pip flops down on the hilltop; Gigi
+# tumbles trying to climb with full hooves (Ch2); everyone stands for the wiggle break (the at-home audience too); Bo sits
+# by the pond and the three sit together for the Story Stone.
+# Bo's Story Stone: the giant watermelon he hid under the hay (it looked like a very green haystack), ate alone until his
+# tummy hurt, then tried to share; it rolled through the chicken yard (Pip's great-great-grandma landed on his head) and
+# into this very pond; everyone jumped in after it; his one shared slice was the sweetest he ever tasted.
 
-# ---------------------------------------------------------------- HOOK: full hooves on the hilltop
-=== COLD_OPEN | setting=hilltop | time=day | music=tension
-@cast gracie 0.42 worried facing=right
+# ---------------------------------------------------------------- HOOK: crack! a lantern in the dark
+=== COLD_OPEN | setting=hilltop | time=night | music=mystery
+@cast gracie 0.46 sleepy facing=right
 @give basket gracie
-@pose gracie sit
+@pose gracie doze
+@fx fireflies_on
+@sfx crack
+@action gracie tumble
+GRACIE (surprised, shout, look=camera): [gasp] I'm awake! I'm guarding! Who's there?
 @sfx rustle
-GRACIE (sneaky, whisper, look=camera, shot=close): Nobody can know about my berries. Nobody!
-NARRATOR (whisper): Up on the hilltop, somebody is guarding a secret.
-NARRATOR: This is Gigi. She climbs everything. Trees, fences, and once, the bakery roof.
-NARRATOR: Today, she found the best berry bush in the whole valley.
-@sfx birds
-NARRATOR: Down in the meadow, her friends were playing together.
+@pause 0.5
+GRACIE (scared, whisper, look=camera): Footsteps. And a lantern. Coming up the hill. Berry robbers!
 @pose gracie stand
-GRACIE (excited, look=camera): Leapfrog! I love leapfrog! I'll climb the big rock and look!
-@action gracie reach
-@sfx boing
-@pause 0.6
-GRACIE (surprised, look=camera): Oh. I cannot climb. My hooves are full of basket.
-@emotion gracie sad
-@music sad
-@pause 0.8
-NARRATOR (slow): Gigi has more berries than anyone in Virtue Valley. So why is she all alone?
-NARRATOR: And what could stop the best climber in the valley... from climbing?
+@action gracie hide
+GRACIE (sneaky, whisper, look=camera): Not a peep. Nobody can have my berries. Not one!
+GRACIE (worried, whisper, look=camera): My tummy is wobbling. That's either fear... or the hundred berries I ate.
+NARRATOR (whisper): This is Gigi. She climbs everything. Trees, fences, and once, the bakery roof.
+NARRATOR: Tonight, she's guarding the best berry bush in the whole valley. From everybody.
+@sfx rustle
+NARRATOR: But who is tiptoeing up the hill in the dark? And why is Gigi's nose so purple?
 @sfx whoosh
 
 === TITLE
@@ -72,6 +84,7 @@ BARNABY (happy, look=camera): Keep this question in your pocket.
 PIP (proud, look=camera): Under my wing. Next to the other ten.
 @pause 0.4
 PIP (worried, look=barnaby): It's getting crowded under there.
+BARNABY (joyful, look=pip): [chuckle] Then maybe the questions can share.
 
 # ---------------------------------------------------------------- CH1: the want (Berry Pie Day) and a dry summer
 === STORY | setting=meadow | time=day | music=playful | chapter="Hardly a Berry"
@@ -90,9 +103,11 @@ RUBY (proud, point): I found three. Three perfect berries. Core-rect!
 EZRA (thinking, nod): I checked every bush in the meadow. One and a half berries per bush.
 PIP (thinking, look=ezra): Where's the other half?
 EZRA (embarrassed, look=pip): A bird had it.
+@action lily giggle
 SUNNY (happy, look=olive): I found five! Well, I found seven. Two of them were quality checks.
 OLIVE (surprised, look=sunny): Quality checks, Benny?
 SUNNY (embarrassed, shrug): I had to make sure they were good. They were very good.
+ALL (joyful, laugh): [laugh]
 @sfx whoosh
 @enter dash 0.06 from=left excited
 @run dash 0.9
@@ -100,13 +115,14 @@ DASH (proud, look=olive): I checked every bush from here to the river! Root-tast
 OLIVE (happy, look=dash): Wonderful! And how many berries did you find?
 @pause 0.5
 DASH (embarrassed, look=camera): I was going too fast to look.
+OLIVE (happy, look=camera): [chuckle] The fastest search in the valley. And the emptiest.
 LILY (shy, look=pip): I found four tiny ones. Here, Pip. You can have one.
 @fx sparkles pip
 PIP (joyful, hop, look=lily): A berry! Thank you, Shelly! Is it a pie now?
 EZRA (thinking): A whole pie needs two hundred berries. I measured. And we have... fifteen.
 @emotion ruby worried
 RUBY (worried, look=olive): Miss Olive, will there even be a Berry Pie Day?
-OLIVE (thinking, look=ruby): Is there anywhere we have not looked yet?
+OLIVE (thinking, look=ruby): Let's think it through together. Is there anywhere we have not looked yet?
 @sfx boing
 @enter gracie 0.1 from=left excited
 GRACIE (excited, jump): Leaping lettuce! I know! Up high, where nobody can reach!
@@ -118,9 +134,9 @@ PIP (excited, hop): Me too! Me too! Wait for me, Gigi!
 NARRATOR: And up the hill they went. A goat who climbs everything, and a chick who follows her everywhere.
 NARRATOR (whisper): And behind the big rock, something was waiting.
 
-# ---------------------------------------------------------------- CH2: the test (the best bush) and the wrong turn (finders keepers)
+# ---------------------------------------------------------------- CH2: the test (the best bush), the wrong turn (finders keepers), full hooves
 === STORY | setting=hilltop | time=day | music=wonder | chapter="The Best Bush in the Valley"
-@cast gracie 0.34 excited facing=right y=high
+@cast gracie 0.34 excited facing=right
 @sfx birds
 GRACIE (excited, look=camera): Higher, higher... the top! Oh, look at that!
 NARRATOR: Behind the big rock, where nobody ever climbs, there was a berry bush. A giant one.
@@ -130,21 +146,23 @@ GRACIE (joyful, spin): Purple ones! Red ones! Fat, juicy, sweet ones! It's the b
 @give basket gracie
 @sfx rustle
 NARRATOR: One for the basket. One for Gigi. One for the basket. Two for Gigi.
+@sfx pop
+NARRATOR: Three for Gigi. Four for Gigi...
 @fx sparkles gracie
 @enter pip 0.1 from=left tired
 PIP (tired, look=camera): Peep. Hills are very tall when you are very short.
 @pose pip sit
 @emotion pip surprised
 PIP (surprised, exclaim, look=gracie): Gigi! You found the pie! The whole pie!
-GRACIE (happy, look=pip): It's so many berries, Pip. Enough for every pie in the valley.
+GRACIE (happy, look=pip): So many berries, Pip. Enough for every pie in the valley.
 @pause 0.6
 @emotion gracie sneaky
-GRACIE (sneaky, whisper, look=pip): But let's keep it a secret. Finders keepers.
+GRACIE (sneaky, whisper, look=pip): But we'll keep it a secret. Finders keepers.
 PIP (thinking, look=gracie): What's finders keepers?
 GRACIE (proud, look=pip): It means I found it first. So it's mine.
 PIP (thinking, look=gracie): Did you plant it?
 GRACIE (thinking): Well... no.
-PIP (thinking, question, look=gracie): Who planted it?
+PIP (thinking, question, look=gracie): Then who planted it?
 GRACIE (shrug, look=pip): Nobody. It just grew here.
 PIP (thinking, look=camera): Then whose is it?
 @pause 0.8
@@ -153,8 +171,24 @@ GRACIE (determined, look=pip): Mine. I climbed the highest. Here, Pip. This one 
 PIP (surprised, look=gracie): It's very small.
 GRACIE (embarrassed, look=pip): Small berries are... cute.
 PIP (thinking, look=camera): It is cute. But I wanted a pie one.
-NARRATOR: Gigi filled her basket to the very top. Then she filled her tummy to the very top, too.
-@pose gracie sit
+NARRATOR: Gigi filled her basket to the top. Then higher than the top. Then she filled her tummy, too.
+GRACIE (sneaky, look=pip): Now I'll sneak them home. Pip, can you keep a secret?
+PIP (thinking, look=gracie): I do not know. I never tried one.
+@pose pip stand
+GRACIE (determined, look=camera): Easy-peasy. Over the big rock, and home!
+@action gracie reach
+@pause 0.4
+@action gracie flail
+@sfx crash
+@action gracie tumble
+@sfx pop
+@pause 0.6
+GRACIE (surprised, look=camera): Oh. I cannot climb. My hooves are full of basket.
+PIP (thinking, look=gracie): Gigi? Why is your nose purple?
+@pause 0.5
+GRACIE (embarrassed, look=camera): It's... a purple day.
+@action pip giggle
+NARRATOR: So how would one goat sneak two hundred berries past all her friends?
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
 === QUESTION | kind=choice | seconds=6
@@ -166,28 +200,69 @@ NARRATOR: Gigi has lots. Her friends have hardly any. What would you do? Say A, 
 @countdown
 NARRATOR: Sharing a few is a start. Sharing the whole bush is even bigger. Let's see what Gigi does.
 
-# ---------------------------------------------------------------- CH3: finders keepers at the bakery; the first consequence
-=== STORY | setting=bakery | time=sunset | music=warm | chapter="Finders Keepers"
-@caption That evening, at the Milk and Honey Bakery...
-@cast ruby 0.22 sad facing=right
-@cast sunny 0.34 sad facing=right
-@cast ezra 0.46 thinking facing=right
-@cast maple 0.72 thinking facing=left
-@prop honey_cakes 0.6 y=table
-MAPLE (thinking, look=ruby): Fifteen berries. Plus Benny's two quality checks.
+# ---------------------------------------------------------------- CH3 + WIGGLE BREAK: the Great Berry Smuggle (inside Miss Olive's pie-dough stretch)
+=== STORY | setting=bakery | time=day | music=playful | chapter="The Great Berry Smuggle"
+@caption That afternoon, at the Milk and Honey Bakery...
+@cast ruby 0.3 happy facing=right
+@cast sunny 0.38 happy facing=right
+@cast ezra 0.46 happy facing=right
+@cast dash 0.54 excited facing=right
+@cast lily 0.62 happy facing=right
+@cast pip 0.7 excited facing=left
+@cast olive 0.78 happy facing=left
+@cast maple 0.9 happy facing=left
+NARRATOR: Miss Olive's class came to help Mama Clover get ready for the tiniest Berry Pie Day ever.
+MAPLE (thinking, look=olive): Fifteen berries. Plus Benny's two quality checks.
 SUNNY (embarrassed, look=maple): Those two are inside me now. Sorry.
-MAPLE (loving, headshake): Oh, my stars and butter. That's not even enough for one little pie.
-RUBY (sad, look=maple): So no Berry Pie Day this year?
-MAPLE (loving, look=ruby): Maybe a very tiny one. We could each have a crumb.
-EZRA (thinking): One crumb each. I'll measure them fairly.
-@sfx knock
-@enter gracie 0.1 from=left happy
+PIP (excited, bounce, look=camera): I know a secret! But I'm keeping it. Very, very hard.
+@action lily giggle
+OLIVE (happy, look=camera): Before we roll out the pie dough, let's roll out our wiggles! You too, at home. Stand up!
+OLIVE (happy, reach): Stretch up tall, like a long rolling pin!
+ALL (happy, reach): Tall like a rolling pin!
+OLIVE (joyful, wiggle): Now wiggle like a bowl of berry jelly!
+ALL (joyful, wiggle): Wobble, wobble, wobble!
+@music pastoral
+OLIVE (loving, breathe, slow): Now shut your eyes, and take one slow breath in...
+@pause 1
+@sfx rustle
+@enter gracie 0.08 from=left sneaky
 @give basket gracie
-GRACIE (happy, wave): Hi, Mama Clover! Hi, everybody!
-@emotion sunny surprised
-SUNNY (surprised, exclaim, look=gracie): Gigi! Your basket! It's full to the top!
-EZRA (surprised, look=gracie): Two hundred and twelve berries. Roughly.
-MAPLE (joyful, look=gracie): Enough for a whole pie! Gigi, where did you find them?
+NARRATOR (whisper): And right then, somebody tiptoed in the back door. With a very, very big basket.
+GRACIE (sneaky, whisper, look=camera): Berries stay fresh in the cool pantry. Nobody will ever know. Not a peep!
+@move gracie 0.2
+@action pip peek
+PIP (surprised, whisper, look=gracie): Peep!
+@action gracie flail
+GRACIE (surprised, whisper, look=pip): Pip! Not a peep!
+PIP (thinking, whisper, look=gracie): Peep.
+@pause 0.5
+OLIVE (thinking, slow): ...and out. Who-who? I smell... berries?
+@music playful
+@sfx pop
+SUNNY (surprised, look=camera): Whoa! A berry just flew into my mouth!
+SUNNY (joyful, look=gracie): Thank you for sharing, Gigi!
+GRACIE (embarrassed, look=sunny): That was not sharing! That was wiggling!
+ALL (joyful, laugh): [laugh]
+@sfx pop
+@sfx boing
+EZRA (surprised, look=gracie): And one bonked my glasses. Now everything looks purple.
+@action ruby giggle
+LILY (thinking, look=camera): I noticed something. Purple hoofprints. From the back door... all the way to Gigi.
+@action gracie doubletake
+GRACIE (embarrassed, look=camera): Those are... somebody else's purple hoofprints.
+
+# ---------------------------------------------------------------- CH4: finders keepers, out loud; the first consequence; the friends' whispered plan
+=== STORY | setting=bakery | time=day | music=warm | chapter="Finders Keepers"
+@cast gracie 0.2 embarrassed facing=right
+@give basket gracie
+@cast ruby 0.3 surprised facing=left
+@cast sunny 0.38 surprised facing=left
+@cast ezra 0.46 surprised facing=left
+@cast dash 0.54 surprised facing=left
+@cast lily 0.62 surprised facing=left
+@cast pip 0.7 excited facing=left
+@cast maple 0.88 joyful facing=left
+MAPLE (joyful, look=gracie): Oh, my stars and butter! Gigi, that's enough for a whole pie! Where did you find them?
 @pause 0.6
 @emotion gracie sneaky
 GRACIE (sneaky, look=maple): That's my secret. And these are my berries. Finders keepers.
@@ -197,7 +272,6 @@ SUNNY (shy, look=gracie): Could I have... just one?
 GRACIE (sneaky, look=sunny): Find your own, Benny. I climbed for these.
 RUBY (angry, hips, look=gracie): Gigi! That's not fair!
 GRACIE (determined, look=ruby): It is fair. I found them. Nobody else climbed that high.
-@enter pip 0.2 from=left excited
 PIP (excited, bounce): Gigi found a giant bush! On the hill! Behind the big rock!
 @pause 0.6
 GRACIE (surprised, look=pip): Pip! That was the secret part!
@@ -206,113 +280,108 @@ PIP (worried, look=gracie): Oh. Which part was the secret part?
 MAPLE (loving, look=gracie): Gigi, they're your berries to choose with. Nobody will take them from you.
 MAPLE (loving, look=gracie): I just hope you'll think about it.
 @emotion gracie worried
-GRACIE (worried, look=camera): But now everybody knows! I'd better go and guard my bush.
+GRACIE (worried, look=camera): But now everybody knows! I'd better go and guard my bush. All night long!
 @exit gracie to=left
 @pause 1
-PIP (sad, look=maple): Peep. Gigi did not even say goodnight.
 SUNNY (sad, look=maple): It's funny. I'm not even hungry anymore. I just miss her.
-NARRATOR (slow): And all that night, Gigi would not let go of her basket. Not for one minute.
-
-# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: the basket wiggles too)
-=== STORY | setting=forest | time=day | music=playful | chapter="Shake Out the Wiggles"
-@caption The next morning, under the Old Oak...
-@cast lily 0.14 happy facing=right
-@cast pip 0.26 excited facing=right
-@cast gracie 0.4 sleepy facing=right
-@cast dash 0.54 excited facing=right
-@cast olive 0.76 happy facing=left
-@give basket gracie
-@pose lily sit
-@pose pip sit
-@pose gracie doze
-@pose dash sit
-@sfx birds
-OLIVE (happy, look=camera): Good morning, my little acorns! Today we carry pie tins to the bakery.
-PIP (whisper, look=olive): Gigi is asleep. Hugging her basket.
-@pose gracie sit
-GRACIE (surprised, look=pip): I'm awake! I'm guarding! Nobody touch my berries!
-OLIVE (happy, look=camera): Then let's all shake out our wiggles. You too, at home. Stand up!
-@pose lily stand
-@pose pip stand
-@pose gracie stand
-@pose dash stand
-OLIVE (happy, reach): Stretch up tall, like a tree. Branches high!
-ALL (happy, reach): Tall like a tree!
-NARRATOR: Gigi stretched up tall, too. With her basket.
-OLIVE (joyful, wiggle): Now wiggle, from your ears to your toes!
-ALL (joyful, wiggle): Wiggle, wiggle, wiggle!
-@sfx pop
-DASH (surprised, look=gracie): Whoa! Your berries are wiggling out!
-PIP (happy, look=gracie): Gigi, your basket is doing the wiggle break too!
-@music warm
-OLIVE (loving, breathe, slow): Now one slow breath in, like smelling a warm berry pie...
-@pause 2
-OLIVE (loving, slow): ...and out. Now sit down softly, like a leaf.
-@pose lily sit
-@pose pip sit
-@pose gracie sit
-@pose dash sit
-@pause 1
-OLIVE (thinking, look=gracie): Gigi, what do your hooves love to do?
-GRACIE (thinking, look=olive): Climb. Wiggle. Leapfrog. High fives.
-OLIVE (loving, look=gracie): And what are they doing today?
+LILY (thinking, look=ruby): I noticed something. Gigi will be up there all night. In the dark.
+EZRA (thinking, look=ruby): With no supper.
 @pause 0.8
-GRACIE (sad, look=camera): Holding berries.
-OLIVE (loving, nod, look=gracie): Let's think about that.
+RUBY (determined, look=dash): Are you thinking what I'm thinking?
+DASH (thinking, look=ruby): Rock, paper, scissors?
+@action sunny giggle
+RUBY (determined, whisper, look=camera): Tonight, we follow the purple hoofprints. Up the hill.
+EZRA (determined, whisper, look=ruby): I'll bring the lantern.
+NARRATOR (whisper): And the friends put their heads together, and whispered. What were they planning?
 
-# ---------------------------------------------------------------- CH4: too full to climb (the cold open, caught up); the heavy feeling
-=== STORY | setting=hilltop | time=day | music=sad | chapter="Too Full to Climb"
-@caption That afternoon...
-@cast gracie 0.42 worried facing=right
+# ---------------------------------------------------------------- CH5: berry robbers in the dark (the cold open, caught up) -> THE TWIST; the heavy feeling
+=== STORY | setting=hilltop | time=night | music=mystery | chapter="Berry Robbers in the Dark"
+@caption That night, up on the hill...
+@cast gracie 0.5 sleepy facing=left
 @give basket gracie
-@pose gracie sit
-NARRATOR: All afternoon, Gigi sat and guarded her bush. Nobody came.
-GRACIE (worried, look=camera): Nobody's coming. Good. That's... good.
-@sfx birds
-NARRATOR: Down in the meadow, her friends were playing leapfrog. They only had fifteen berries, but they were laughing anyway.
+@pose gracie doze
+@fx fireflies_on
+NARRATOR (whisper): So that's why Gigi was up on the hill in the dark. Guarding. Well... nearly.
+@sfx crack
+@action gracie tumble
+GRACIE (surprised, shout, look=camera): [gasp] I'm awake! I'm guarding!
+@sfx rustle
+GRACIE (scared, whisper, look=camera): A lantern. Coming up the hill. Berry robbers!
+@drop basket
 @pose gracie stand
-GRACIE (excited, look=camera): Leapfrog! I love leapfrog! I'll climb the big rock and look!
-@action gracie reach
-@sfx boing
-@pause 0.6
-GRACIE (surprised, look=camera): Oh. I cannot climb. My hooves are full of basket.
-NARRATOR: The berries were getting warm in the sun. Soft. Squishy, even.
-@pose gracie sit
-GRACIE (tired, sigh): And my tummy hurts. I ate about a hundred.
-@enter pip 0.1 from=left happy
-PIP (happy, look=gracie): Peep! Gigi! Everybody's playing leapfrog. They miss you.
-PIP (excited, bounce, look=gracie): Cody says a goat is the best leapfrogger in the whole world.
-GRACIE (sad, look=pip): I cannot come, Pip. I have to guard my berries.
-PIP (thinking, look=gracie): Guard them from who?
-GRACIE (worried, look=pip): From... everybody.
-PIP (thinking, look=camera): But everybody is your friend.
+@move gracie 0.12
+@action gracie hide
+@enter sunny 0.91 from=right sneaky
+@enter ezra 0.85 from=right sneaky
+@give lantern ezra
+@enter ruby 0.79 from=right sneaky
+@enter lily 0.73 from=right sneaky
+@enter pip 0.67 from=right sneaky
+@sfx whoosh
+@enter dash 0.61 from=right excited
+@sfx slide
+DASH (embarrassed, whisper, look=ruby): Sorry! Tiptoeing is very slow.
+RUBY (sneaky, whisper, look=ezra): The purple hoofprints stop right here.
+EZRA (sneaky, whisper, point): There's her basket. Full to the very top.
+@action gracie peek
+GRACIE (scared, whisper, look=camera): Oh no. They found my basket!
+@action gracie hide
+SUNNY (thinking, whisper, look=camera): It smells so good. I could eat the whole thing.
+@pause 0.8
+SUNNY (loving, whisper, look=camera): But I will not.
+LILY (worried, whisper, look=ruby): Gigi must be so cold up here. And hungry.
+@prop honey_cakes 0.55
+RUBY (loving, whisper): A honey cake from Mama Clover. With all fifteen of our berries on top.
+@prop invitation 0.505
+PIP (excited, whisper): And the invitation! So she knows she's still invited to Berry Pie Day.
+DASH (thinking, whisper, look=ruby): Even if she never shares?
+RUBY (loving, whisper, look=dash): Even then. She's our friend.
+SUNNY (sad, whisper): I just miss her.
+@exit dash to=right
+@exit lily to=right
+@exit ruby to=right
+@exit ezra to=right
+@exit sunny to=right
+@exit pip to=right
 @pause 1
-@emotion gracie sad
+@action gracie peek
+GRACIE (worried, whisper, look=camera): Are they gone? Did they take my berries?
+@move gracie 0.4
+GRACIE (surprised, look=camera): Two hundred and twelve. Every single one is still here.
+@action gracie doubletake
+GRACIE (surprised, look=camera): [gasp] And a honey cake? With fifteen berries on top? And an invitation?
+@give invitation gracie
+GRACIE (surprised, slow): "For Gigi. So you are not hungry. Please come to Berry Pie Day. We miss you."
+@music sad
+@pause 1.2
+GRACIE (sad, whisper, look=camera): They were not robbers. They were givers. They gave me their only berries.
+@enter pip 0.68 from=right loving
+PIP (loving, look=gracie): Gigi? I came back. I forgot the most important thing.
+@move gracie 0.61
 @fx dim
 PIP (thinking, look=gracie, shot=close): Gigi? Your basket is full. But your face is empty.
 @pause 1
 GRACIE (sad, whisper): These berries were supposed to make me happy.
 PIP (loving, look=gracie): Do you want a hug? My wings are empty.
-@drop basket
-@move pip 0.32
 @action pip hug
 @action gracie hug
 @pause 0.8
 @fx undim
-NARRATOR (slow): And for the first time all day, Gigi put her basket down. Just long enough for a hug.
+NARRATOR (slow): And Gigi hugged her littlest friend with both hooves. No basket at all.
 
 # ---------------------------------------------------------------- QUESTION 2 (think)
 === QUESTION | kind=think | seconds=5
-Q: Gigi has the most berries in the valley. Why is she so sad?
-A: Her berries are too purple
-B: She is all alone with them
-C: She does not like berries anymore
-NARRATOR: The most berries in the valley, and the saddest face. Why? Think...
+Q: Gigi's friends had only fifteen berries. Why did they give them to Gigi?
+A: They did not like berries
+B: They cared about Gigi more than berries
+C: They wanted to trade for her basket
+NARRATOR: Fifteen berries, all they had. They gave them to the friend who said, "Find your own." Why? Think...
 @countdown
-NARRATOR: Keeping everything for yourself can feel very lonely. Let's see where Gigi goes.
+NARRATOR: Her friends cared about Gigi more than berries. So what will Gigi do now?
 
-# ---------------------------------------------------------------- CH5: the mentor at the pond; spectacles; into the Story Stone
-=== STORY | setting=pond | time=sunset | music=warm | chapter="A Long Face by the Pond"
+# ---------------------------------------------------------------- CH6: the mentor at the pond; spectacles; into the Story Stone
+=== STORY | setting=pond | time=dawn | music=warm | chapter="A Long Face by the Pond"
+@caption Early the next morning...
 @cast barnaby 0.64 thinking facing=left
 @pose barnaby sit
 @fx specs_up barnaby
@@ -320,18 +389,18 @@ NARRATOR: Keeping everything for yourself can feel very lonely. Let's see where 
 @enter gracie 0.16 from=left sad
 @give basket gracie
 @enter pip 0.08 from=left thinking
-NARRATOR: Gigi carried her basket down the hill, all the way to the pond. Pip carried nothing at all.
+NARRATOR: Gigi carried her big basket down the hill, all the way to the pond. Pip carried the invitation.
 BARNABY (thinking): Now, where did I put my spectacles? I had them just now.
 GRACIE (sad, point, look=barnaby): Grandpa Bo... they're on your head.
 @action barnaby reach
 @fx specs_down barnaby
-BARNABY (happy, look=gracie): So they are! They like to climb, just like you.
+BARNABY (happy, look=gracie): [chuckle] So they are! They like to climb, just like you.
 @emotion barnaby loving
 BARNABY (loving, look=gracie): That's a big basket for a little goat. And a long face to go with it.
 @move gracie 0.42
-GRACIE (sad, sigh, look=barnaby): I found the best berry bush in the valley. And I kept it all.
-GRACIE (guilty, look=barnaby): I said finders keepers. Benny asked for just one, and I said no.
-GRACIE (sad, look=barnaby): Now my tummy hurts. My berries are squishy. And I'm lonely.
+GRACIE (guilty, look=barnaby): I found the best berry bush in the valley. I said finders keepers. Benny asked for just one, and I said no.
+GRACIE (sad, look=barnaby): And last night, my friends climbed up in the dark, and gave me their only fifteen berries.
+GRACIE (sad, look=barnaby): I have two hundred berries, Grandpa. And I still feel empty.
 @pause 0.8
 BARNABY (loving, nod, look=gracie): Thank you for telling me, Gigi. That took a brave heart.
 @move pip 0.28
@@ -341,8 +410,8 @@ BARNABY (happy, look=pip): Did I ever. Come and sit, both of you. Let me tell yo
 @pose pip sit
 @give story_stone barnaby
 
-# ---------------------------------------------------------------- CH6: Bo's Story Stone (the giant watermelon)
-=== STORY | setting=pond | time=sunset | music=warm | chapter="The Giant Watermelon"
+# ---------------------------------------------------------------- CH7: Bo's Story Stone (the runaway watermelon)
+=== STORY | setting=pond | time=dawn | music=warm | chapter="The Runaway Watermelon"
 @cast pip 0.28 thinking facing=right
 @cast gracie 0.42 sad facing=right
 @cast barnaby 0.64 loving facing=left
@@ -350,28 +419,31 @@ BARNABY (happy, look=pip): Did I ever. Come and sit, both of you. Let me tell yo
 @pose gracie sit
 @pose barnaby sit
 @give story_stone barnaby
-@fx fireflies_on
 @pause 0.6
 NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=gracie): When I was a young calf, I grew a watermelon. Just one.
 BARNABY (proud, look=pip): But oh, what a watermelon. The biggest in the whole valley. Bigger than me!
-BARNABY (sneaky, look=gracie): I did not want to share one bite. So I rolled it into the barn and hid it under the hay.
 @memory on
-BARNABY (thinking): That afternoon was hot. My friends were out in the field, helping bring in the hay.
-BARNABY (sad): They were tired and thirsty. And I was in the dark barn, with my secret.
+BARNABY (sneaky, look=gracie): I did not want to share one bite. So I rolled it into the barn and hid it under the hay.
+BARNABY (embarrassed, look=pip): It did not hide very well. It just looked like a very big, very green haystack.
+@action pip giggle
+BARNABY (sad): My friends were out in the hot field, bringing in the hay. Tired and thirsty. And I was in the dark barn, with my secret.
 GRACIE (guilty, whisper, look=barnaby): That's like me.
 BARNABY (loving, nod, look=gracie): I know. That's why I'm telling you.
-BARNABY (thinking): I cut a slice and ate it. Then another. And another. Four slices, all by myself.
+BARNABY (thinking): I ate a slice. Then another. And another. Four slices, all by myself.
 BARNABY (tired): My tummy hurt. And the funny thing was... it did not taste very sweet.
-BARNABY (sad, look=gracie): Then I heard my friends outside, laughing together. And I was alone, with half a watermelon.
+BARNABY (sad, look=gracie): Then I heard my friends outside, laughing together. And there I was, alone, with half a watermelon.
 @pause 0.8
 GRACIE (sad, look=barnaby): What did you do?
 BARNABY (happy, look=gracie): I decided to roll it outside and share it. But a watermelon that big does not roll where you tell it.
 @sfx whoosh
-BARNABY (happy, look=camera): Out the barn door it went, down the hill, faster and faster...
+BARNABY (excited, look=camera): Out the barn door it went! Down the hill, faster and faster! Right through the chicken yard!
+PIP (surprised, look=barnaby): [gasp] The chicken yard?
+BARNABY (joyful, look=pip): Your great-great-grandma flew right up onto my head. And she stayed there all day.
+@action pip laugh
 @sfx splash
 @fx ripple
-BARNABY (joyful, look=pip): ...right into this very pond!
+BARNABY (joyful, look=camera): And the watermelon rolled... right into this very pond!
 PIP (surprised, look=barnaby): Did the watermelon swim?
 BARNABY (happy, nod, look=pip): Like a big green turtle. And all my friends jumped in after it, laughing.
 BARNABY (loving): We pushed it to the shore together. We cut it into twelve slices, one for everybody.
@@ -381,7 +453,8 @@ BARNABY (loving, look=gracie, shot=close): And it was the sweetest watermelon I 
 @pause 1
 GRACIE (thinking, look=barnaby): You had less... but it tasted like more?
 BARNABY (happy, look=gracie): Funny how that works. Sweet things taste sweetest when we share them.
-PIP (thinking, look=gracie): Gigi, your berries are like the watermelon. Only purple.
+PIP (thinking, look=gracie): Gigi, your berries are like the watermelon. Only purple. And smaller. And not swimming.
+@action gracie giggle
 @pause 0.6
 @emotion gracie determined
 @pose gracie stand
@@ -390,48 +463,50 @@ GRACIE (determined, look=camera): I know what I want to do. And I want to do it 
 @exit gracie to=left
 @exit pip to=left
 @pause 0.6
-BARNABY (happy, look=camera): Some baskets get lighter when you open them.
+BARNABY (happy, look=camera): [chuckle] Some baskets get lighter when you open them.
 
-# ---------------------------------------------------------------- RESOLUTION 1: the brave choice and the repair; grace from Benny
-=== STORY | setting=bakery | time=night | music=warm | chapter="Open Hooves"
+# ---------------------------------------------------------------- RESOLUTION 1: the brave choice and the repair; grace from Benny; finders sharers
+=== STORY | setting=bakery | time=sunset | music=warm | chapter="Finders Sharers"
 @caption That evening, at the bakery...
-@cast sunny 0.24 sad facing=right
-@cast ruby 0.34 sad facing=right
-@cast ezra 0.46 thinking facing=right
-@cast maple 0.74 loving facing=left
-@prop honey_cakes 0.62 y=table
-NARRATOR: Everyone was at the bakery, measuring crumbs for the tiniest Berry Pie Day ever.
-EZRA (thinking, look=maple): Fifteen berries. Seven friends. Two berries each, and one left over.
-SUNNY (sad, look=ezra): The leftover one is mine. I mean... we could share it.
+@cast sunny 0.32 sad facing=right
+@cast ruby 0.4 sad facing=right
+@cast dash 0.48 sad facing=right
+@cast lily 0.56 sad facing=right
+@cast ezra 0.64 thinking facing=right
+@cast maple 0.86 loving facing=left
+NARRATOR: Everyone was at the bakery, getting ready for the tiniest Berry Pie Day ever.
+EZRA (thinking, look=maple): Zero berries. Seven friends. That's zero berries each. I measured.
+SUNNY (happy, look=ezra): I'll have my zero with extra cream, please.
+@action lily giggle
 @sfx knock
-@enter gracie 0.1 from=left shy
+@enter gracie 0.18 from=left shy
 @give basket gracie
-@enter pip 0.04 from=left happy
+@enter pip 0.08 from=left happy
+@give invitation pip
 GRACIE (shy, look=maple): Hi, everybody. Can we come in?
 MAPLE (loving, look=gracie): Always, sweet pea.
-@move gracie 0.56
+@move gracie 0.24
 GRACIE (guilty, look=sunny): I'm sorry I said finders keepers. That bush is not mine. It just grew there, for everybody.
-@unprop basket
-@prop basket 0.56 y=table
+GRACIE (loving, look=ruby): Thank you for the honey cake. And your fifteen berries. Here they are, plus two hundred and twelve more.
+@drop basket
 @sfx sparkle
-GRACIE (loving, look=maple): These berries are for Berry Pie Day. For the whole valley.
-MAPLE (joyful, look=gracie): Oh, my stars and butter! Gigi, thank you.
+MAPLE (joyful, look=gracie): Oh, my stars and butter! Gigi, thank you!
 GRACIE (guilty, look=sunny): Benny, you asked for just one, and I said no. Here. You pick first.
 SUNNY (happy, look=gracie): You came back. That's the sweetest part.
 SUNNY (loving, hug, look=gracie): I forgive you, Gigi.
 @fx hearts sunny
 RUBY (shy, look=gracie): I'm sorry I got so angry. I missed you.
-GRACIE (happy, look=ruby): I missed you too. And guess what? There are lots more!
-GRACIE (excited, jump): Tomorrow, I'll show you all the best bush in the valley. We'll pick it together!
-@move pip 0.3
-PIP (excited, bounce): Me too! Me too!
+GRACIE (happy, look=ruby): I missed you too. Tomorrow, I'll show you all the best bush. We'll pick it together!
+PIP (excited, bounce, look=camera): No more finders keepers. Now it's... finders sharers!
+ALL (joyful, cheer): Finders sharers!
+EZRA (proud, look=maple): Two hundred and twenty-seven berries. Exactly one pie. And twenty-seven quality checks.
+SUNNY (joyful, jump, look=camera): I volunteer!
+ALL (joyful, laugh): [laugh]
+@action gracie laugh
 GRACIE (loving, look=pip): Pip, this one's for you. The biggest, fattest berry in the basket.
 PIP (joyful, hop, look=gracie): It's not small and cute! It's big and cute!
-@pause 0.4
-EZRA (proud, look=maple): Two hundred and twelve berries. Exactly one pie. I measured.
-MAPLE (happy, look=camera): One pie tonight... and who knows how many tomorrow?
 
-# ---------------------------------------------------------------- RESOLUTION 2: many hooves at the best bush (Pip's question answered; Gigi climbs again)
+# ---------------------------------------------------------------- RESOLUTION 2: many hooves at the best bush; Gigi climbs again; leapfrog; the purple button
 === STORY | setting=hilltop | time=day | music=triumph | chapter="The Best Bush, Shared"
 @caption The next morning, up the hill...
 @cast lily 0.12 happy facing=right
@@ -444,28 +519,38 @@ MAPLE (happy, look=camera): One pie tonight... and who knows how many tomorrow?
 @prop basket 0.44
 @sfx birds
 GRACIE (excited, point): Behind the big rock! The best bush in the valley! And it's for all of us!
-ALL (surprised, gasp): Whoa!
-RUBY (excited, look=gracie): Look at all those berries! Core-rect, Gigi. That is the best bush!
+ALL (surprised, gasp): [gasp] Whoa!
+RUBY (excited, look=gracie): Core-rect, Gigi. That is the best bush!
 NARRATOR: And this time, Gigi's hooves were free. So up she went, to the very top branches.
 @move gracie 0.5 y=high
 GRACIE (joyful, look=camera): Leaping lettuce! I'm back up! Catch!
 @sfx pop
 SUNNY (happy, look=gracie): Got it! Into the basket. Not into Benny. Into the basket.
-LILY (happy, look=sunny): I noticed something. Gigi is smiling again.
+@action ruby giggle
 @fx timelapse
 EZRA (proud, look=camera): Seven friends, four minutes, one whole basket. That's seven times faster!
-DASH (excited, bounce): I'll run it to the bakery! Root-tastic!
+DASH (excited, bounce): I'll run and tell Mama Clover! More pies! Root-tastic!
 @run dash 0.98
 @exit dash to=right
-NARRATOR: Cody ran the berries all the way to Mama Clover. He only ran past the bakery twice.
+NARRATOR: Cody ran all the way to the bakery. He only ran past it twice.
+@move gracie 0.56 y=ground
 PIP (thinking, look=gracie): Gigi, you gave your berries away. Do you have less now?
-@move gracie 0.56
 GRACIE (thinking, look=pip): Fewer berries. But more of everything else.
-GRACIE (joyful, look=camera): My friends are back. My hooves are free. And soon, there will be pie!
-@action gracie hug
-@action pip hug
-@fx hearts gracie
-PIP (excited, bounce): Me too! Me too! I want pie too!
+GRACIE (joyful, look=camera): My friends are back. My hooves are free. And now... leapfrog!
+@action gracie jump
+@sfx boing
+NARRATOR: Over Benny. Over Ruby. Over Shelly. The best leapfrogger in the valley was back.
+PIP (excited, bounce): Me too! Me too!
+@run pip 0.44
+@action pip jump
+@sfx boing
+@pause 0.4
+@sfx pop
+NARRATOR: Pip leaped. And leaped. And landed right in the berry basket.
+@pause 0.6
+PIP (surprised, look=camera): Peep! Now my nose is purple too!
+ALL (joyful, laugh): [laugh]
+@action gracie laugh
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
@@ -485,14 +570,14 @@ OLIVE (thinking): One path says, keep it all for me. Finders keepers.
 @reveal l1
 OLIVE (thinking): But then your hooves are too full to climb, or play, or hug.
 @reveal l2
-OLIVE (sad): And your heart gets lonely, like Gigi up on the hilltop.
+OLIVE (sad): And your heart gets lonely, like Gigi up on the hill in the dark.
 @reveal right
-OLIVE (happy): The other path says, open my hands.
+OLIVE (happy): The other path says, open my hands. Finders sharers!
 @reveal r1
 OLIVE (happy): A friend smiles. Like Benny, picking the very first berry.
 @reveal r2
 OLIVE (joyful): And the joy gets bigger. One bush made pies for the whole valley!
-PIP (excited): I pick the path with the pie!
+PIP (excited, look=camera): I pick the path with the pie!
 
 # ---------------------------------------------------------------- REWARD: the eleventh Virtue Fruit (Berry Pie Day under the tree)
 === SEED | time=night | music=wonder
@@ -504,6 +589,7 @@ PIP (excited): I pick the path with the pie!
 @cast pip 0.78 excited
 @prop honey_cakes 0.88
 @fx fireflies_on
+NARRATOR: That night, the whole valley came to the Great Virtue Tree for Berry Pie Day.
 BARNABY (happy, look=camera): Remember the question in your pocket? When you share, do you end up with less, or more?
 PIP (excited, look=camera): I found it! Under my wing, behind the other ten!
 GRACIE (happy, look=camera): More! Fewer berries, but more of everything else.
@@ -513,19 +599,21 @@ BARNABY (proud, point): Now, everyone, look up.
 @sfx chime
 NARRATOR: The eleventh Virtue Fruit is glowing! Peach, soft and warm, like berry pie fresh from the oven.
 PIP (excited, bounce): Nine, ten... eleven! Eleven of twenty!
-BARNABY (loving, look=gracie): That glow is a picture of the sharing growing in your heart, Gigi.
 GRACIE (shy, look=barnaby): I just opened my hooves.
-MAPLE (joyful, look=camera): Twelve pies, from one basket and one bush. Enough for everybody!
+MAPLE (joyful, look=camera): Twelve pies, from one bush! Enough for everybody!
+SUNNY (proud, look=camera): And I did the quality checks. All twelve pies are very good.
+ALL (joyful, laugh): [laugh]
+@action maple laugh
 BARNABY (happy, look=camera): Eleven fruits glow. Nine to go. And then... Harvest Night.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: Why could Gigi not climb the big rock?
-A: She was too sleepy
-B: Her hooves were full of her basket
-C: The rock was too slippery
-ANSWER: B
-WHY: When we hold on to everything, our hands have no room for the things we love.
+Q: Who came tiptoeing up the hill in the dark?
+A: Berry robbers, to take Gigi's berries
+B: A hungry rabbit
+C: Gigi's friends, bringing her their own berries
+ANSWER: C
+WHY: They cared about Gigi more than berries. They gave her their only fifteen, and an invitation.
 Q: In Grandpa Bo's story, what happened to his giant watermelon?
 A: It rolled into the pond, and he shared it with his friends
 B: He ate the whole thing by himself
@@ -534,10 +622,10 @@ ANSWER: A
 WHY: He only got one slice, and it was the sweetest watermelon he ever tasted.
 Q: What did Gigi do with the best berry bush?
 A: She guarded it forever
-B: She hid the berries under her bed
+B: She hid the berries in the pantry
 C: She showed her friends, and they picked together
 ANSWER: C
-WHY: With everyone's hooves and wings together, one bush made pies for the whole valley.
+WHY: Finders sharers! With everyone's hooves and wings together, one bush made pies for the whole valley.
 
 === MISSION
 TEXT: When I have a snack or a toy I love, I will offer some to a friend.
@@ -555,18 +643,17 @@ HOST: Research suggests that sharing grows best when children choose it. A child
 HOST: So invite, rather than force. Try, "Would you like to offer your friend a turn?" Then notice the good feeling together.
 
 # ---------------------------------------------------------------- NEXT TIME: Responsibility (Ep 12, "Pip's Big Job")
-=== TEASER | setting=garden | time=dawn | music=mystery
+=== TEASER | setting=bakery | time=day | music=mystery
 @cast pip 0.38 happy facing=right
 @cast maple 0.64 loving facing=left
-@prop seedling 0.52
-@prop watering_can 0.26
+@prop seedling 0.52 y=table
 @sfx birds
 NARRATOR: Next time on Virtue Valley... Mama Clover needs someone for a very important job.
 MAPLE (loving, look=pip): Pip, will you water my seedlings? Every single morning, while I'm away?
 PIP (surprised, look=maple): Me? A big job? For me?
 @emotion pip excited
 PIP (excited, bounce): Me too! Me too! Wait... just me!
-NARRATOR: Can the littlest friend carry the biggest job? And who left the garden gate open?
+NARRATOR: Can the littlest friend carry the biggest job? And who keeps leaving the garden gate open?
 NARRATOR (slow): Until then, open your hands, and share something sweet. Goodbye, friends.
 
 === OUTRO

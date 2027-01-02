@@ -4,51 +4,70 @@ EPISODE: 7
 VIRTUE: Carefulness
 TITLE: The Wobbly Bridge
 MANTRA: Measure twice, cut once — little details hold big things.
-LOGLINE: When a storm washes away the little bridge to Mother Applewood's orchard the day before Apple Picking Day, Gigi and Benny rush their half with eyeball measuring and one-loop knots, until a soggy sack of potatoes, careful Brij and Grandpa Bo's story of the wren house he built too fast show them that little details hold up big things.
+LOGLINE: When a storm washes away the little bridge to Mother Applewood's orchard the day before Apple Picking Day, Gigi and Benny race to rebuild it with eyeball measuring and quick knots that keep mysteriously untying themselves, until a potato avalanche, a ladybug bridge built by the littlest builder and Grandpa Bo's story of the leaky wren house show them that little details hold up big things.
 THUMB_TEXT: WILL IT HOLD?
 THUMB_CHAR: gracie
 THUMB_EMOTION: surprised
 THUMB_PROP: sack
 THUMB_SETTING: river
 
-# Open loops: (1) how did one quick knot make one giant splash? (cold open -> Ch1 -> Ch2)
+# Open loops: (1) who keeps untying Gigi's knots? (cold open -> Ch1 pop -> Ch2 "a sneaky fish!" -> Ch3 pop-pop-pop -> cottage twist)
 #             (2) can a wobbly bridge ever hold a buffalo? (cold open -> Ch3 -> "Steady as a Mountain")
 #             (3) the Big Question: do little details really matter? (recap -> Story Stone -> SEED)
-#             (4) Pip's ladybug bridge, built "just like Gigi" (Ch1 -> Ch2 -> resolution)
-#             (5) Mama Clover's potatoes in the river: who will tell her? (Ch2 -> Washed Potatoes -> fished out -> potato soup)
-# Cyclical loop: "Will it hold?" and "Easy-peasy!" at the potato test become "Steady as a mountain!" and "Careful-peasy!"
-# Staging: Gigi slumps on the bank and Pip copies her (sits, then stands when Gigi does); everyone sits for the Story Stone.
-# Visible feeling: Gigi's dripping fur and the little storm cloud over her head; Benny saying no to a snack;
-# Pip's twig bridge falling "just like Gigi's". Stage: Team Quick on the left bank, Team Careful on the right.
+#             (4) Mama Clover's soup potatoes in the river: who will tell her? (Ch2 -> Washed Potatoes -> fished out -> potato soup)
+#             (5) Pip's "potato", Mister Lumpy: everybody can see he is gray (Ch2 Shelly's aside -> Mama Clover's wink -> the final check)
+# Fun: signature set piece = THE GREAT POTATO AVALANCHE (pop goes the knot, slide goes the sack, boing goes Benny, splash goes
+#      Gigi, and Pip catches "a potato"). Running gags: the knots that untie themselves (a plank, the whole half like popcorn,
+#      then the twist); Gigi's soakings (in the river twice, then she soaks Miss Olive); Benny's "very good eyeballs"; Gigi ties
+#      the rope around Benny; Cody's crash delivery; Pip's Mister Lumpy; Bo's spectacles; Bo's creaky knee on the bridge.
+# First second: @sfx pop + Gigi flails: "My knot! It untied itself!" and the potato sack slides off the bridge.
+# Twist (~65%): at Grandpa Bo's, Pip's tiny ladybug bridge holds ("I stopped copying you. I copied Brij."), and Gigi's own
+#      knot falls apart in her hooves: nobody was untying them, they were never knots, just quick loops ("not-knots"). The
+#      knot-untier she hunted all day was her own rushing. Reversal at the rebuild: careful Brij rushes his "perfect" last plank,
+#      and the rushy goat finds its hidden crack by checking one more time.
+# Ending: Bo's knee creaks (fake-out), then "Steady as a mountain!"; Gigi dares her knot to untie itself (it stays); "Careful-
+#      peasy!"; potato soup; Pip checks Mister Lumpy one more time... he is a rock. Big laugh, and the rock still gets to cross.
+# Cyclical loop: a sack of potatoes splashes off the bridge, "Easy-peasy!" -> the heaviest buffalo holds ("Will it hold?"
+#      "Steady as a mountain!"), "Careful-peasy!" and potato soup;
+#      Pip copies the rushy Gigi at the start and the careful Gigi at the end.
+# Staging: Gigi and Benny tumble (sit) in the avalanche and stand up again; Pip topples in the wiggle game; Gigi flops down on
+#      Bo's rug at the twist; everyone sits for the Story Stone. Team Quick on the left bank, Team Careful on the right.
 
-# ---------------------------------------------------------------- HOOK: the potato test
+# ---------------------------------------------------------------- HOOK: the potato avalanche
 === COLD_OPEN | setting=river | time=day | bridge=wobbly | music=tension
 @cast sunny 0.18 happy facing=right
-@cast gracie 0.3 proud facing=right
-@cast ezra 0.76 worried facing=left
-@give rope gracie
-@prop sack 0.46
-@sfx heartbeat
-EZRA (worried, whisper, look=camera): Will it hold?
-NARRATOR (whisper): This is the potato test. If the bridge can hold a sack of potatoes, it can hold a friend.
-GRACIE (proud, look=camera): Easy-peasy. Our half was done first!
-NARRATOR: The sack slides onto Gigi's half. Steady, steady...
-@sfx crack
-@fx screen_shake
+@cast pip 0.28 excited facing=right
+@cast gracie 0.44 proud facing=right
+@cast ezra 0.78 worried facing=left
+@give notebook ezra
+@prop sack 0.52
+@sfx pop
+@action gracie flail
+GRACIE (scared, shout): [gasp] My knot! It untied itself!
+@sfx slide
+@roll sack 0.58
+EZRA (scared, shout, look=gracie): The potato sack! It's sliding!
+@sfx crash
+SUNNY (surprised, shout): Potato avalanche!
+@sfx boing
+@action sunny tumble
+SUNNY (surprised, look=camera): Ow! A potato bonked my peel!
+@sfx splash
+@fx splash
 @unprop sack
+GRACIE (determined, shout): No problem! I'll save them!
+@run gracie 0.5
 @sfx splash
 @fx splash
-GRACIE (surprised, gasp): The potatoes!
-@run gracie 0.42
-@sfx splash
-@fx splash
+@action gracie tumble
+@pause 0.8
+GRACIE (embarrassed, look=camera): I saved... zero potatoes.
 @action gracie shake
-GRACIE (surprised, shake): Leaping lettuce! I'm a soggy goat!
-@pause 0.6
-SUNNY (surprised, look=gracie): Was that supposed to happen?
-@fx ripple
+GRACIE (joyful, laugh): [laugh] Leaping lettuce! I'm a soggy goat!
+ALL (joyful, laugh): [laugh]
+@music tension
 NARRATOR: This is Gigi. Fast feet, big heart... and very wet fur.
-NARRATOR: How did one quick little knot make one giant splash?
+NARRATOR: Here's the strange thing. Gigi tied that knot herself, this very morning. So who untied it?
 EZRA (worried, look=camera, shot=close): And tomorrow, the whole valley has to cross this bridge. Even Grandpa Bo.
 NARRATOR (slow): Can a wobbly bridge ever hold a buffalo?
 @sfx whoosh
@@ -69,16 +88,15 @@ PIP (thinking, look=camera): Gold, blue, pink, green, orange... and teal!
 @sfx chime
 PIP (joyful, hop, look=camera): Six of twenty!
 BARNABY (proud, point): Teal is the newest. For the morning Cody came early.
-PIP (happy, look=barnaby): He came so early, the sun was still in bed.
-BARNABY (worried, look=camera): But last night, a big storm rolled through the valley. It washed away the little bridge to the orchard.
+BARNABY (worried, look=camera): But last night, a big storm rolled through. It washed away the little bridge to the orchard.
 BARNABY (thinking, look=camera, shot=close): So here's my question. Do little details really matter? Or are they just... little?
 @emotion pip thinking
 PIP (thinking, look=barnaby): I'm little. Am I a detail?
-BARNABY (loving, look=pip): You're the best detail in the whole valley.
+BARNABY (loving, look=pip): [chuckle] You're the best detail in the whole valley.
 BARNABY (happy, look=camera): Keep this question in your pocket.
 PIP (proud, look=camera): I'll keep it in my littlest feather.
 
-# ---------------------------------------------------------------- CH 1: the want (the bridge by tomorrow), the rush
+# ---------------------------------------------------------------- CH 1: the want (the bridge by sunset), the race, the rush
 === STORY | setting=river | time=day | bridge=broken | music=playful | chapter="Easy-Peasy"
 @caption That morning...
 @cast sunny 0.14 happy facing=right
@@ -90,47 +108,69 @@ PIP (proud, look=camera): I'll keep it in my littlest feather.
 @cast ruby 0.86 happy facing=left
 @give notebook ezra
 @sfx birds
-OLIVE (happy, look=camera): Tomorrow is Apple Picking Day at Mother Applewood's orchard. And everyone crosses this bridge to get there.
+OLIVE (happy, look=camera): Tomorrow is Apple Picking Day. And everyone crosses this bridge to get to the orchard.
 RUBY (worried, look=olive): But the storm washed it away!
-OLIVE (happy, point): So today, we build a new one. One team on each bank. You meet in the middle.
-GRACIE (excited, bounce): Leaping lettuce! Goats are great builders!
+OLIVE (happy, point): So today, we build a new one. One team on each bank. You meet in the middle, by sunset.
+GRACIE (excited, bounce): Leaping lettuce! Goats are great builders! We'll be done by lunchtime. Easy-peasy!
 EZRA (happy, nod): Measure twice, cut once.
 GRACIE (happy, shrug, look=ezra): Twice? Who has time for twice?
 SUNNY (proud, look=camera): I'll measure with my eyeballs. They're very good eyeballs.
 @sfx whoosh
-@enter dash 0.06 from=left excited
+@enter dash 0.08 from=left excited
 @give plank dash
-DASH (proud, look=olive): Planks! Delivered ten minutes early. I planned backwards!
+@run dash 0.44
+@sfx crash
+@action dash tumble
 @drop plank
-PIP (excited, hop, look=dash): With a cushion?
-DASH (proud, look=pip): With a big, fluffy cushion.
-OLIVE (happy, look=dash): Thank you, Cody. Builders, I'll fly back this evening to see your bridge.
+DASH (proud, look=olive): Planks! Delivered ten minutes early!
+@pause 0.6
+DASH (embarrassed, look=camera): I planned everything. Except the stopping part.
+ALL (joyful, laugh): [laugh]
+@pose dash stand
+OLIVE (happy, look=dash): Thank you, Cody. Builders, I'll fly back at sunset to see your bridge.
+OLIVE (thinking, look=camera): Remember, a bridge is only as strong as its smallest knot.
 @exit olive to=right
 @exit dash to=left
 @sfx knock
 @sfx knock
-NARRATOR: Bang! Bang! Gigi and Benny worked fast.
-NARRATOR: Brij measured... and measured again.
+NARRATOR: Bang! Bang! Team Quick worked fast. Team Careful measured... and measured again.
 EZRA (thinking, look=lily): Six pinecones long. Let me measure again. Six pinecones. Now we cut.
 LILY (happy, look=ezra): You measured the same thing twice.
 EZRA (happy, nod, look=lily): That's how I know it's true.
-RUBY (worried, look=ezra): They're halfway already! We're losing!
+RUBY (worried, flail, look=ezra): They're halfway already! Core-rect me if I'm wrong, but we're losing!
 EZRA (happy, look=ruby): It's not a race, Ruby. It's a bridge.
+SUNNY (thinking, look=camera): This plank is... one banana long. And a little bit. Good enough!
 @give rope gracie
-GRACIE (excited, look=camera): I'll tie the ropes. Goats are the best climbers in the valley!
-GRACIE (excited, look=camera): One loop... done! Knots are boring.
+GRACIE (excited, look=camera): Now the ropes. One loop... done! Knots are boring.
 NARRATOR (whisper): Did you see? Just one quick loop. Keep an eye on that knot.
+@face gracie left
+@sfx pop
+@sfx splash
+@fx splash
+@emote pip exclaim
+PIP (surprised, whisper, look=camera): Did you see that? The knot untied itself! All by itself!
+@face gracie right
+GRACIE (surprised, doubletake): What was that splash?
+SUNNY (happy, look=gracie): A fish, probably. A hungry one.
+GRACIE (excited, fast): Silly fish. Now watch this! The fastest knots in the valley! One, two, three!
+@action gracie spin
+@give rope sunny
+@pause 0.6
+SUNNY (surprised, look=gracie): Gigi? You tied the rope around me.
+@pause 0.5
+SUNNY (embarrassed, look=camera): I'm not a post. I'm a banana.
+SUNNY (joyful, laugh): [laugh] This is not very a-peeling!
+ALL (joyful, laugh): [laugh]
+@give rope gracie
 EZRA (worried, shout, look=gracie): Gigi! Tug-test every knot, three times!
 GRACIE (happy, wave, look=ezra): No need! It looks fine!
-@pause 0.8
-@unprop plank
 @prop plank 0.4 scale=0.35
 PIP (excited, look=camera): I'm building a bridge too. For a ladybug!
 PIP (proud, look=gracie): One loop, done! Easy-peasy!
 LILY (shy, look=ezra): I noticed something. Pip does everything Gigi does.
 GRACIE (proud, look=camera): Of course he does. I'm the best builder in the valley!
 @pause 0.6
-@sfx crack
+@sfx pop
 @emote ezra question
 
 # ---------------------------------------------------------------- QUESTION 1 (choice)
@@ -138,217 +178,272 @@ GRACIE (proud, look=camera): Of course he does. I'm the best builder in the vall
 Q: Brij says, "Tug-test every knot, three times." What would you do?
 A: Tug every knot, three times
 B: Skip it. It looks fine!
-C: Tie a pretty bow instead
+C: Tie the rope around Benny
 NARRATOR: Is "looks fine" the same as "is fine"? What would you do? Say A, B, or C!
 @countdown
 NARRATOR: Checking takes a few seconds. Skipping can take a lot longer. Let's see.
 
-# ---------------------------------------------------------------- CH 2: the wrong turn and its first consequence (the cold open, caught up)
+# ---------------------------------------------------------------- CH 2: the potato test (the cold open, caught up: the full avalanche)
 === STORY | setting=river | time=day | bridge=wobbly | music=playful | chapter="The Potato Test"
 @caption By lunchtime...
 @cast sunny 0.16 happy facing=right
 @cast gracie 0.28 proud facing=right
 @cast pip 0.38 happy facing=right
-@cast ezra 0.72 happy facing=left
-@cast ruby 0.84 happy facing=left
+@cast lily 0.64 happy facing=left
+@cast ezra 0.74 happy facing=left
+@cast ruby 0.86 happy facing=left
 @give hammer sunny
-@prop plank 0.4 scale=0.35
-GRACIE (proud, cheer): Ta-da! Done first!
+@prop plank 0.42 scale=0.35
+GRACIE (proud, cheer): Ta-da! Done first! Easy-peasy!
 @sfx tada
-SUNNY (embarrassed, look=gracie): Well... almost. The last plank does not quite reach. It's a little shy.
+SUNNY (embarrassed, look=gracie): Well... almost. The last plank does not quite reach. My eyeballs were a bit sleepy.
 GRACIE (happy, shrug): Stuff some moss in the gap. Nobody will notice.
-EZRA (happy, look=gracie): Before anybody crosses, we test it with something heavy. Mama Clover lent us her sack of potatoes.
+EZRA (happy, look=gracie): Before anybody crosses, we test it with something heavy. Mama Clover lent us her soup potatoes.
 RUBY (thinking, look=ezra): Why potatoes?
 EZRA (proud, look=ruby): Because we test with potatoes, not with friends.
 @prop sack 0.6
-@give rope gracie
-NARRATOR: The sack slid across Brij's half. Steady as a rock.
+NARRATOR: The sack slid across Team Careful's half. Steady as a rock.
+@sfx ding
 @unprop sack
-@prop sack 0.47
+@prop sack 0.52
 @music tension
 @sfx heartbeat
 @emotion gracie worried
 NARRATOR (whisper): Now, Gigi's half. Remember that one quick knot?
-@sfx crack
-@unprop sack
+@pause 0.6
+@sfx pop
+@action gracie flail
+@sfx slide
+@roll sack 0.58
+NARRATOR (fast): Pop went the knot! Slide went the sack! And out bounced the potatoes.
+@sfx boing
+@action sunny tumble
+@sfx boing
+@action ruby doubletake
+@give pebble pip
+PIP (excited, shout): I caught one!
 @sfx splash
 @fx splash
-@pause 0.6
+@unprop sack
+@run gracie 0.5
 @sfx splash
-@fx ripple
+@fx splash
+@action gracie tumble
+@pause 0.8
+@music playful
+PIP (proud, look=gracie): Gigi, look! I saved a potato. His name is Mister Lumpy.
+LILY (thinking, look=pip): I noticed something. That potato is very...
+@pause 0.6
+LILY (shy, whisper, look=camera): Should I tell him? Maybe later.
+@pose sunny stand
+@pose gracie stand
+@move gracie 0.3
 @action gracie shake
-NARRATOR: So that's how it happened. Potatoes in the river, and one goat in after them.
-GRACIE (angry, shake, look=ezra): Those potatoes were too heavy!
+GRACIE (angry, look=ezra): Those potatoes were too heavy!
 EZRA (thinking, look=gracie): They're the same potatoes that crossed my half.
 @pause 0.8
 GRACIE (surprised, look=ezra): Oh.
-@music sad
-GRACIE (embarrassed, look=camera, shot=close): Okay... maybe details do matter.
-@pause 0.6
+@pause 0.5
+GRACIE (determined, look=camera): Then somebody keeps untying my knots! A sneaky fish! Or the river!
+SUNNY (thinking, look=gracie): Rivers do not have hooves, Gigi.
 @unprop plank
 @sfx pop
 PIP (sad, look=gracie): Peep. My ladybug bridge fell down too. I did it just like you, Gigi.
 @emotion gracie guilty
-@pause 1
-@pose gracie sit
-GRACIE (sad, sigh): I'm just a rushy goat.
-@pose pip sit
-SUNNY (sad, look=camera): And my eyeballs are bad rulers.
-RUBY (worried, look=ezra): And those were Mama Clover's potatoes! For her Apple Day soup!
+@music sad
+RUBY (worried, look=ezra): And those were Mama Clover's soup potatoes! For Apple Picking Day!
 @pause 0.6
 SUNNY (worried, look=gracie): Somebody has to tell her.
+@sfx gulp
+GRACIE (worried, look=camera): Somebody. Right. Somebody.
 
-# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: steady builder hands)
-=== STORY | setting=forest | time=day | music=playful | chapter="Steady Hands"
-@caption Under the Old Oak...
-@cast gracie 0.16 sad
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: the Bridge Posts game)
+=== STORY | setting=forest | time=day | music=playful | chapter="Steady Hooves"
+@caption Under the Old Oak, after lunch...
+@cast pip 0.16 happy
 @cast sunny 0.27 tired
-@cast pip 0.38 happy
-@cast lily 0.49 happy
-@cast ruby 0.6 happy
-@cast olive 0.8 happy facing=left
+@cast lily 0.38 happy
+@cast gracie 0.5 sad
+@cast ruby 0.82 happy facing=left
+@cast olive 0.66 happy facing=left
 @pose gracie sit
 @pose sunny sit
 @pose pip sit
-OLIVE (happy, look=camera): Builders need calm, steady hands. So first, let's shake out our wiggles. You too, at home!
-OLIVE (happy, reach): Stand up tall, like a bridge post. Stretch!
+OLIVE (happy, look=camera): Builders need steady legs. So let's play Bridge Posts! You too, at home. Everybody up!
 @pose gracie stand
 @pose sunny stand
 @pose pip stand
+OLIVE (happy, reach): Stand up tall, like a bridge post. Stretch up high!
 @action pip reach
 @action lily reach
-@pause 1.2
-OLIVE (joyful, wiggle): Now wiggle out the jitters. Wiggle, wiggle!
+@pause 1
+OLIVE (happy): Now lift one foot. Steady... steady...
+@action pip flail
+@pause 0.5
+@action pip tumble
+PIP (surprised, look=camera): Oops! This post fell in the river!
+OLIVE (happy, look=pip): [chuckle] Then that post needs a second nail.
+@pose pip stand
+OLIVE (joyful, wiggle): Now wiggle out the jitters! Wiggle, wiggle!
 @action ruby wiggle
 @action sunny wiggle
 GRACIE (sad, wiggle): Even soggy goats?
-OLIVE (happy, look=gracie): Especially soggy goats.
+OLIVE (happy, look=gracie): Especially soggy goats. Give it a big shake!
+@action gracie shake
 @sfx splash
-PIP (surprised, look=camera): Gigi's wiggle made it rain!
+@fx splash
+@emotion olive surprised
+@pause 0.8
+OLIVE (surprised, look=gracie): Thank you, Gigi. I was feeling a little too dry.
+ALL (joyful, laugh): [laugh]
+@action gracie giggle
 @music pastoral
 OLIVE (loving, breathe, slow): Now one slow breath in...
 @pause 2
-OLIVE (loving, slow): ...and out. Steady hands. Ready hands.
-@pause 1
-RUBY (thinking, look=olive): Miss Olive, can steady hands be fast hands too?
+OLIVE (loving, slow): ...and out. Steady hooves. Ready hooves.
+RUBY (thinking, look=olive): Miss Olive, can steady hooves be fast hooves too?
 OLIVE (happy, look=ruby): They can, Ruby. Once they learn to check.
 
-# ---------------------------------------------------------------- CH 3: the consequence grows; the heavy feeling; Miss Olive's question
+# ---------------------------------------------------------------- CH 3: fix it fast; pop-pop-pop; the heavy feeling; a clue on the far bank
 === STORY | setting=river | time=sunset | bridge=wobbly | music=playful | chapter="Fix It Fast"
 @cast sunny 0.16 determined facing=right
 @cast gracie 0.3 determined facing=right
-@cast ruby 0.78 worried facing=left
-@cast pip 0.66 thinking facing=left
+@cast pip 0.64 happy facing=right
+@cast ezra 0.76 happy facing=left
+@cast ruby 0.88 worried facing=left
 @give rope gracie
+@give notebook ezra
 GRACIE (determined, fast): We'll fix it fast! More rope! More knots! Faster!
 SUNNY (determined, fast): More moss! Lots more moss!
 @sfx knock
 @sfx knock
 NARRATOR: Gigi tied ten more quick loops. Benny stuffed in ten more handfuls of moss.
-GRACIE (proud, look=camera): There. Now it has to be strong.
-SUNNY (proud, look=camera): Eleven knots and a moss pillow. What could go wrong?
-@move gracie 0.4
+NARRATOR (whisper): Meanwhile, on the far bank, Brij was showing Pip something. Keep an eye on Pip.
+EZRA (happy, look=pip): Over, under, around, and through. Then tug, tug, tug.
+PIP (proud, nod, look=ezra): Tug, tug, tug!
+@move gracie 0.46
+GRACIE (proud, hips, look=camera): There! Eleven knots! Let's see anybody untie these!
+@pause 0.8
+@sfx pop
+@emote gracie exclaim
+@sfx pop
+@sfx pop
+@action gracie flail
+NARRATOR (fast): Pop! Pop! Pop! Eleven knots, one after another, like popcorn.
 @sfx crack
-@action gracie tremble
 @sfx splash
 @fx splash
-GRACIE (scared, gasp): Whoa! It wobbles even more!
-@run gracie 0.28
-PIP (thinking, look=gracie): Is it a jelly bridge now?
-@music sad
+@action gracie tumble
 @pause 0.8
+SUNNY (surprised, look=gracie): Gigi, you've been in the river more than the fish today.
+@music sad
 @emote gracie storm
 NARRATOR (slow): See that little rain cloud over Gigi? That's how it feels when you try and try, and it still goes wrong.
-GRACIE (sad, sigh): I'll never be a careful goat. Never ever.
-@pose gracie sit
-@pause 1
+GRACIE (sad, look=camera): [sigh] I'll never be a careful goat. Never ever.
 @give sweet_apple ruby
 RUBY (loving, look=sunny): Benny, want an apple? From Mother Applewood.
-SUNNY (sad, headshake): No thanks.
+SUNNY (sad, headshake): No, thanks.
 @pause 0.6
-RUBY (surprised, look=camera): Benny said no to a snack?
-@enter olive 0.62 from=right thinking
+RUBY (surprised, look=camera): Benny said no to a snack? This is serious.
+@enter olive 0.56 from=right thinking
 OLIVE (thinking, look=gracie): Let's think it through together, Gigi. Which knot made it wobble?
 GRACIE (sad, look=olive): I do not know. I did not check even one.
-OLIVE (thinking, look=gracie): Then how could you find out?
-GRACIE (worried, look=olive): Check them... one by one? That will take forever.
-@enter ezra 0.88 from=right happy
-@give notebook ezra
-EZRA (loving, look=gracie): Not forever, Gigi. Just carefully.
-@pose gracie stand
-GRACIE (worried, look=ezra): But it's almost dark. And tomorrow, the whole valley crosses. Even Grandpa Bo.
-SUNNY (worried, look=camera): And Grandpa Bo is the biggest of all.
+OLIVE (loving, look=gracie): Then how could you find out?
+GRACIE (worried, look=olive): Check them one by one? That would take forever. And tomorrow, the whole valley crosses.
+SUNNY (worried, look=camera): And Mama Clover still does not know about her potatoes.
+@sfx gulp
 
-# ---------------------------------------------------------------- QUESTION 2 (think)
-=== QUESTION | kind=think | seconds=6
-Q: The bridge still wobbles. What's the best way to fix it?
-A: Pile on more fast knots
-B: Check every knot and plank, one by one
-C: Put up a sign that says "Walk fast!"
-NARRATOR: More knots? More moss? Or something else? What's the best way to fix it? Think...
+# ---------------------------------------------------------------- QUESTION 2 (predict): the knot mystery
+=== QUESTION | kind=predict | seconds=6
+Q: Gigi's knots keep popping loose. Who do you think is untying them?
+A: A sneaky fish
+B: The river
+C: Nobody. They were never tied tight
+NARRATOR: A sneaky fish? The river? Or something else? What do you think? Say A, B, or C!
 @countdown
-NARRATOR: More fast knots will not help. Careful checking will. Let's see who can show them how.
+NARRATOR: Keep your answer in your pocket. Somebody very little is about to find out.
 
-# ---------------------------------------------------------------- CH 3b: telling Mama Clover (calm, curious, connected, repair)
+# ---------------------------------------------------------------- CH 4: telling Mama Clover (calm, curious, connected, repair)
 === STORY | setting=bakery | time=sunset | music=warm | chapter="Washed Potatoes"
 @cast maple 0.66 happy facing=left
-@prop honey_cakes 0.54 y=table
+@prop cake 0.56 y=table
 @prop bread_loaf 0.48 y=table
 @enter gracie 0.2 from=left guilty
 @enter sunny 0.32 from=left guilty
+@enter pip 0.1 from=left happy
+@give pebble pip
 @emote gracie storm
 MAPLE (surprised, look=gracie): Oh, my stars and butter! Gigi, you're dripping wet.
 GRACIE (guilty, look=maple): Mama Clover... your potatoes are in the river.
 @pause 0.8
 MAPLE (thinking, look=gracie): In the river? Tell me what happened, honey.
-GRACIE (guilty, look=maple): I tied one quick loop and did not check it. The bridge wobbled, and the sack fell in.
-SUNNY (guilty, look=maple): And I measured with my eyeballs. That did not help either.
+GRACIE (guilty, look=maple): I tied quick loops and never checked them. The bridge wobbled, and the sack fell in.
+SUNNY (guilty, look=maple): And I measured with my eyeballs. My eyeballs are very sorry.
 @pause 0.6
 MAPLE (loving, nod, look=gracie): Thank you for telling me straight away. Both of you.
 MAPLE (happy, look=camera): Well! At least they're washed.
-@emotion sunny happy
-SUNNY (happy, look=gracie): That's bananas! She made a joke!
+SUNNY (joyful, laugh, look=gracie): [laugh] That's bananas! She made a joke!
+@action gracie giggle
 GRACIE (determined, look=maple): We'll fish them out tomorrow. Every one we can find.
 MAPLE (loving, look=gracie): That's a fine way to make it right.
+PIP (proud, look=maple): I saved one already. This is Mister Lumpy.
+@emotion maple surprised
+@pause 0.8
+MAPLE (happy, look=pip): Well, now. He's a very... special potato, Pip.
+MAPLE (sneaky, whisper, look=camera): Let's not tell him yet.
 @give bread_loaf maple
 MAPLE (happy, look=sunny): Now, will you carry this loaf to Grandpa Bo's cottage? He's expecting it.
 @give bread_loaf sunny
 @run gracie 0.06
-MAPLE (happy, look=gracie): Carefully, Gigi!
+MAPLE (happy, shout, look=gracie): Carefully, Gigi!
 @move gracie 0.14
 GRACIE (embarrassed, look=camera): Carefully. Right. I'm practicing.
 @exit gracie to=left
 @exit sunny to=left
+@exit pip to=left
 
-# ---------------------------------------------------------------- CH 4: the mentor (leads into the Story Stone)
-=== STORY | setting=cottage | time=sunset | music=warm | chapter="Dripping on the Rug"
+# ---------------------------------------------------------------- CH 5: the twist (Pip's ladybug bridge holds; the not-knots); the mentor
+=== STORY | setting=cottage | time=sunset | music=warm | chapter="The Not-Knots"
 @cast barnaby 0.66 thinking facing=left
-@cast pip 0.5 happy facing=left
-@give spectacles pip
-BARNABY (thinking, look=camera): Now, where did I put my spectacles?
-PIP (happy, look=barnaby): I'm wearing them, Grandpa. Everything is very big.
-BARNABY (happy, look=pip): So you are. A little detail I missed!
+@fx specs_up barnaby
 @sfx knock
+@enter pip 0.44 from=left happy
 @enter gracie 0.2 from=left sad
-@enter sunny 0.32 from=left sad
+@enter sunny 0.31 from=left shy
 @give bread_loaf sunny
-@emote gracie storm
-SUNNY (shy, look=barnaby): Mama Clover sent your bread. I carried it carefully. Very carefully.
-BARNABY (happy, look=sunny): Not one crumb missing. Thank you, Benny.
-BARNABY (happy, look=pip): Pip, may I have my spectacles back? I want to see Gigi properly.
-@give spectacles barnaby
-PIP (surprised, look=camera): Oh! Everything is small again.
-@pause 0.6
+@give pebble pip
+BARNABY (thinking, look=camera): Come in! Now, where did I put my spectacles?
+PIP (joyful, point, look=barnaby): On your head, Grandpa!
+@action barnaby reach
+@fx specs_down barnaby
+BARNABY (happy, look=pip): [chuckle] So they are. A little detail I missed!
 BARNABY (surprised, look=gracie): Gigi? You're dripping on my rug.
-GRACIE (sad, look=barnaby): Our bridge wobbled. Then I fixed it fast, and it wobbled even more.
-GRACIE (sad, sigh): I'm just a rushy goat.
+GRACIE (angry, look=barnaby): Sorry, Grandpa. Somebody keeps untying my knots! Pop, splash! Pop, splash! All day long!
+BARNABY (thinking, look=gracie): Is that so? Show me how you tie one.
+@give rope gracie
+GRACIE (proud, fast): Easy. One loop... done!
+@prop plank 0.5 scale=0.35
+PIP (excited, look=gracie): Wait, Gigi! Watch my new ladybug bridge. Over, under, around, and through. Tug, tug, tug!
+@sfx ding
+PIP (joyful, hop, look=camera): It holds! The ladybug is walking across!
+GRACIE (surprised, look=pip): Pip! How did you do that?
+PIP (happy, look=gracie): I stopped copying you. I copied Brij.
+@pause 0.8
+@sfx pop
+@emote gracie question
+NARRATOR: And right there, in Gigi's own hooves... her knot slid loose. All by itself.
+SUNNY (thinking, look=gracie): Gigi... I do not think those are knots. I think they're not-knots.
+PIP (joyful, giggle): [laugh] Not-knots!
+@pause 0.6
+GRACIE (surprised, look=camera, shot=close): Nobody was untying my knots. I never tied any!
+@action gracie tumble
+GRACIE (sad, look=barnaby): The sneaky knot-untier was me. I'm just a rushy goat. And Pip copies everything I do.
 BARNABY (loving, headshake, look=gracie): You're a quick goat who skipped some steps. And steps can be learned.
 SUNNY (thinking, look=barnaby): Can eyeballs learn too?
 BARNABY (happy, nod, look=sunny): Eyeballs can learn to check twice.
 @give story_stone barnaby
 BARNABY (loving, look=gracie): Come and sit, all of you. Let me tell you a story from when I was a young calf.
 @pose barnaby sit
-@pose gracie sit
 @pose sunny sit
 @pose pip sit
 
@@ -366,12 +461,15 @@ BARNABY (loving, look=gracie): Come and sit, all of you. Let me tell you a story
 @pause 0.6
 NARRATOR: Grandpa Bo turned his smooth Story Stone over in his big hooves.
 BARNABY (thinking, look=gracie): When I was a young calf, a storm blew a little wren's nest right out of our hedge.
-BARNABY (proud): So I said, "Don't worry, Mother Wren. I'll build you a house. By lunchtime!"
+BARNABY (proud): So I said, "No problem, Mother Wren. I'll build you a house. By lunchtime!"
 GRACIE (surprised, look=barnaby): By lunchtime? That's what I said!
-BARNABY (sneaky, look=camera): I grabbed some old boards. No measuring. One nail here, one nail there. "Looks fine," I said.
+BARNABY (sneaky, look=camera): No measuring. One nail here, one nail there. "Looks fine," I said.
 SUNNY (surprised, look=gracie): That's what you said too!
 GRACIE (embarrassed, look=sunny): I'm noticing that.
-BARNABY (happy): Mother Wren moved in. She laid three tiny eggs. Then came the first rain.
+BARNABY (happy, look=pip): I was so quick, I nailed the door on upside down. Mother Wren had to go in feet first.
+PIP (joyful, laugh): [laugh] Feet first!
+ALL (joyful, laugh): [laugh]
+BARNABY (happy): Still, she moved in. She laid three tiny eggs. Then came the first rain.
 PIP (worried, look=barnaby): Uh-oh.
 @music sad
 BARNABY (sad, slow): The roof had a gap, thin as a whisker. Drip. Drip. Drip. Right onto the nest.
@@ -382,21 +480,20 @@ BARNABY (sad, look=gracie): But I felt awful inside. My quick work made her nigh
 @pause 1
 @music warm
 BARNABY (thinking): So I asked my Uncle Fergus to teach me. He built barns, big and strong.
-BARNABY (happy): He said, "Measure twice, cut once. Check every nail. And when you think you're done, say, let me check it one more time."
+BARNABY (happy): Uncle Fergus measured everything twice. His boards. His nails. Even his porridge.
+PIP (thinking, look=barnaby): Did he cut his porridge once?
+BARNABY (happy, look=pip): [chuckle] He tried. It was a very sticky morning.
+BARNABY (happy): He said, "Measure twice, cut once. And when you think you're done, say, let me check it one more time."
 GRACIE (surprised, look=barnaby): That's what Brij says!
-BARNABY (happy, look=gracie): And where do you think Brij heard it?
-@pause 0.6
 BARNABY (proud): My new wren house took a whole week. And when I said, "Let me check it one more time," I found one more gap.
 SUNNY (surprised, look=barnaby): A whole week? For one tiny house?
 BARNABY (proud, nod): The next spring, Mother Wren came back and built her nest inside. That roof never dripped. Not once.
-@pause 0.8
 PIP (thinking, look=barnaby): Did you say sorry to Mother Wren?
 BARNABY (loving, nod, look=pip): I did. She said, "Cheep." I think it meant, "Thank you for trying again."
-PIP (excited, look=barnaby): Is it still there?
-BARNABY (happy, point): Right outside my window. Listen.
+BARNABY (happy, point): And that wren house is still right outside my window. Listen.
 @sfx birds
 @pause 1.5
-PIP (joyful, hop): Wrens! The great-great-great-grandbabies!
+PIP (joyful, look=camera): Wrens! The great-great-great-grandbabies!
 @emotion gracie thinking
 GRACIE (thinking, look=camera, shot=close): Quick work made a drip. Careful work made a home.
 BARNABY (loving, look=gracie): Little things are not little, when big things stand on them. Or sleep under them.
@@ -404,11 +501,11 @@ BARNABY (loving, look=gracie): Little things are not little, when big things sta
 @pose gracie stand
 GRACIE (determined, look=barnaby): Tomorrow at sunrise, I'm fixing our bridge. The careful way. Every single knot.
 @pose sunny stand
-SUNNY (determined, nod): And I'll measure with a real measuring stick. Not my eyeballs.
+SUNNY (determined, nod): And I'll use a real measuring stick. My eyeballs can have the day off.
 @pose pip stand
-PIP (excited, bounce): Me too! Me too! My ladybug bridge too!
+PIP (excited, bounce): Me too! Me too! I'll copy the careful Gigi!
 
-# ---------------------------------------------------------------- RESOLUTION 1: the careful rebuild; the apology; the hidden crack
+# ---------------------------------------------------------------- RESOLUTION 1: the careful rebuild; the apology; the careful one rushes, the quick one checks
 === STORY | setting=river | time=dawn | bridge=wobbly | music=playful | chapter="One More Time"
 @caption The next morning, at sunrise...
 @cast sunny 0.14 determined facing=right
@@ -417,31 +514,33 @@ PIP (excited, bounce): Me too! Me too! My ladybug bridge too!
 @cast lily 0.62 happy facing=left
 @cast ezra 0.74 happy facing=left
 @cast ruby 0.86 happy facing=left
-@give rope gracie
 @give checklist ruby
-@sfx birds
 @give basket sunny
+@sfx birds
 NARRATOR: First, Gigi and Benny waded into the shallows, and fished out Mama Clover's potatoes.
-PIP (proud, look=camera): Seven potatoes. Eight. Nine. That one is a rock.
-SUNNY (happy, look=pip): We'll leave the rock in the river.
+PIP (proud, look=camera): Seven potatoes. Eight. Nine. And a frog.
+SUNNY (happy, look=pip): [chuckle] We'll leave the frog in the river.
 @drop basket
-NARRATOR: Then, knot by knot and plank by plank, the friends rebuilt the bridge. Together, this time.
 GRACIE (shy, look=ezra): Brij? You told me to tug-test. I said knots are boring. I'm sorry I did not listen.
 EZRA (loving, look=gracie): You're listening now. That's what counts.
-GRACIE (determined, look=camera): Count my tugs with me! One. Two. Three!
+@give rope gracie
+GRACIE (determined, look=camera): Over, under, around, and through. Now count my tugs with me! One. Two. Three!
 @action gracie shake
 @sfx ding
+GRACIE (sneaky, look=camera): And now... let's see if it unties itself.
+@pause 1.2
+GRACIE (joyful, laugh): [laugh] It's staying! A real knot!
 SUNNY (determined, look=camera): Measure once. Measure twice. The same! Now we cut.
 @sfx knock
 RUBY (proud, point): Measured twice? Check! Every knot tugged three times? Check!
-RUBY (happy, look=ezra): You know what, Brij? I'm glad it is not a race. I just want it to hold.
 LILY (happy, look=sunny): I noticed something. No moss anywhere.
 SUNNY (proud, look=lily): Moss is for pillows. Not for bridges.
-@prop plank 0.4 scale=0.35
-PIP (proud, look=camera): My ladybug bridge! I tugged it three times. The ladybug is walking across!
-@fx sparkles pip
-EZRA (proud, look=gracie): The last plank. I checked it twice. Perfect.
-GRACIE (thinking, look=ezra): Let me check it one more time.
+@sfx bell
+@emote ruby exclaim
+RUBY (worried, fast): The Apple Day bell! Everybody's coming! Hurry, hurry!
+EZRA (worried, fast, look=gracie): The last plank! I checked it twice. It's perfect. Quick, put it in!
+@pause 0.6
+GRACIE (thinking, look=ezra): Wait. Let me check it one more time.
 @move gracie 0.44
 @action gracie lean
 @pause 1
@@ -449,7 +548,7 @@ GRACIE (thinking, look=ezra): Let me check it one more time.
 @sfx ding
 GRACIE (surprised, look=camera, shot=close): Look! Underneath! A hidden crack, thin as a whisker!
 @pause 0.8
-EZRA (surprised, look=gracie): I checked it twice... and I missed it!
+EZRA (surprised, look=gracie): I checked it twice... and then I rushed! I missed it!
 EZRA (loving, look=gracie): Your quick eyes found what my careful eyes missed.
 GRACIE (shy, look=ezra): Me? The rushy goat?
 EZRA (happy, headshake, look=gracie): No. The careful goat.
@@ -459,51 +558,65 @@ NARRATOR: They fitted a brand-new plank. And Gigi felt a warm, steady glow insid
 @sfx heartbeat
 NARRATOR (whisper): Just in time. Because the heaviest friend in the valley was on his way...
 
-# ---------------------------------------------------------------- RESOLUTION 2: the buffalo test; grace; joy
+# ---------------------------------------------------------------- RESOLUTION 2: the buffalo test; the knee fake-out; joy; Mister Lumpy
 === STORY | setting=river | time=day | bridge=new | music=warm | chapter="Steady as a Mountain"
 @caption Apple Picking Day!
-@cast lily 0.58 happy facing=left
 @cast sunny 0.12 happy facing=right
 @cast gracie 0.22 happy facing=right
 @cast pip 0.31 excited facing=right
+@cast lily 0.58 happy facing=left
 @cast olive 0.66 happy facing=left
 @cast ezra 0.76 happy facing=left
 @cast ruby 0.86 happy facing=left
+@give pebble pip
 @sfx birds
 @enter barnaby 0.04 from=left happy
-@move barnaby 0.36
+@move barnaby 0.4
 BARNABY (happy, look=camera): Before anyone crosses, somebody has to test it. The heaviest one goes first.
 PIP (surprised, look=barnaby): That's you, Grandpa!
 BARNABY (happy, nod): That's me.
 PIP (thinking, look=barnaby): Did you check yourself one more time?
 BARNABY (happy, look=pip): I did. Still big.
+@action pip giggle
 @music tension
 @sfx heartbeat
 NARRATOR (whisper): The biggest test of all. Hold your breath with me...
 @move barnaby 0.5
-@pause 1
+EZRA (worried, whisper, look=camera): Will it hold?
+@pause 0.8
+@sfx crack
+ALL (scared): [gasp]
+@pause 0.8
+BARNABY (happy, look=camera): Oh, that was just my knee. It's older than the bridge.
+ALL (joyful, laugh): [laugh]
 @action barnaby bounce
-@pause 1.2
+@pause 1
 @music triumph
 @sfx applause
 @fx confetti
 BARNABY (joyful, shout): Steady as a mountain!
-@pause 0.6
 ALL (joyful, cheer): Hooray!
 OLIVE (proud, look=gracie): Quick feet and careful eyes. What a team.
 GRACIE (joyful, jump, look=camera): Not easy-peasy. Careful-peasy! Details do matter!
-@give sweet_apple sunny
-SUNNY (thinking, look=camera): Let me check this apple one more time.
-@pause 0.6
-SUNNY (joyful, look=camera): Yep. Delicious. My appetite is back!
 @enter maple 0.04 from=left happy
 @give basket maple
 MAPLE (joyful, look=gracie): And I brought potato soup. Made with the cleanest potatoes in the valley!
-@enter dash 0.94 from=right excited
-DASH (excited, bounce, look=barnaby): My turn to cross! I'll walk. Carefully. Then I'll run.
-LILY (happy, look=gracie): I noticed something. Nobody is wobbling.
-PIP (excited, bounce, look=barnaby): Grandpa, can the ladybug cross your bridge too?
-BARNABY (loving, look=pip): Every bridge in this valley is for ladybugs too, Pip.
+SUNNY (joyful, look=maple): My appetite is back! Let me check that soup one more time. Just to be careful.
+@enter dash 0.95 from=right excited
+DASH (proud, hips, look=camera): I ran all the way here. And this time, I planned the stopping part!
+PIP (proud, look=maple): Mama Clover, Mister Lumpy wants to be in the soup too. He's very brave.
+MAPLE (sneaky, look=pip): Are you sure, Pip? Maybe check him one more time.
+PIP (thinking, look=camera): Let me check it one more time.
+@action pip lean
+@sfx knock
+@sfx knock
+@pause 0.8
+@emote pip exclaim
+PIP (surprised, doubletake, look=camera): Mister Lumpy is a rock!
+ALL (joyful, laugh): [laugh]
+LILY (happy, look=pip): I noticed that yesterday. I was saving it for later.
+PIP (joyful, laugh): [laugh] He's still my friend. He can test ladybug bridges!
+BARNABY (loving, look=pip): Every bridge in this valley is for ladybugs too, Pip. And for very brave rocks.
 PIP (joyful, look=camera): Peep! Last one to the orchard is a careful egg!
 
 # ---------------------------------------------------------------- CHANT
@@ -528,15 +641,16 @@ GRACIE (embarrassed): "It looks fine!" I know that one.
 @reveal l2
 OLIVE (thinking): Then it wobbles... and falls.
 @reveal l3
-OLIVE (loving): And you have to start all over again.
+OLIVE (loving): And you have to start all over again. And again.
 @reveal right
 OLIVE (happy): This path starts with slowing down, just a little.
 @reveal r1
 OLIVE (happy): Measure twice. Tug three times.
 @reveal r2
-EZRA (proud): Then check it one more time!
+EZRA (proud): Then check it one more time! Even when you're in a hurry.
 @reveal r3
 OLIVE (joyful): And it holds strong. Which path will you choose?
+PIP (proud, look=camera): And tie knots. Not not-knots!
 
 # ---------------------------------------------------------------- REWARD: the seventh Virtue Fruit (7 of 20)
 === SEED | time=sunset | music=wonder
@@ -547,6 +661,7 @@ OLIVE (joyful): And it holds strong. Which path will you choose?
 @cast ezra 0.63 happy
 @cast pip 0.74 excited
 @cast ruby 0.85 happy
+@give pebble pip
 BARNABY (happy, look=camera): Remember the question in your pocket?
 PIP (excited, look=barnaby): It's in my littlest feather!
 BARNABY (thinking, look=camera): Do little details really matter?
@@ -557,27 +672,29 @@ BARNABY (proud, point): Look up, everyone.
 @sfx chime
 NARRATOR: The seventh Virtue Fruit is glowing! Plum purple, just like Brij.
 PIP (joyful, hop, look=camera): Seven! Seven of twenty!
-LILY (happy, look=ezra): I noticed something. It's the same purple as you, Brij.
-EZRA (proud, look=lily): I measured. It's exactly the same.
+EZRA (proud, look=lily): I measured. It's exactly my purple.
 GRACIE (thinking, look=camera): Let me check it one more time.
+@action gracie lean
 @pause 0.8
 GRACIE (joyful, jump): Yep! Still glowing!
-EZRA (happy, look=gracie): I'm writing that down. Gigi checked. Twice is good. One more time is better.
+PIP (thinking, look=barnaby): Is Mister Lumpy glowing too?
+BARNABY (happy, look=pip): [chuckle] No, Pip. He's still a rock. A very good rock.
+ALL (joyful, laugh): [laugh]
 BARNABY (happy, look=camera): Seven fruits glow. Thirteen more to grow before Harvest Night, and the Golden Blossom.
 BARNABY (loving, look=camera): Roots first, then fruits.
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: Why did Gigi's half of the bridge wobble?
-A: The breeze blew too hard
-B: She rushed and skipped the checks
+Q: Why did Gigi's knots keep untying themselves?
+A: A sneaky fish untied them
+B: They were quick loops that she never tug-tested
 C: The potatoes were too bouncy
 ANSWER: B
-WHY: Gigi tied one quick loop and skipped the tug test. Little details hold up big things.
+WHY: Nobody untied them. Gigi rushed and skipped the checks. Little details hold up big things.
 Q: In Grandpa Bo's story, what went wrong with the wren house he built by lunchtime?
 A: The roof dripped on the nest
 B: It was too small for the wrens
-C: It blew away in the breeze
+C: It blew away in the storm
 ANSWER: A
 WHY: A gap as thin as a whisker let the rain in. He built it again, carefully, and it never dripped.
 Q: What did Gigi say before she found the hidden crack?
@@ -585,7 +702,7 @@ A: "Easy-peasy!"
 B: "Good enough!"
 C: "Let me check it one more time."
 ANSWER: C
-WHY: Checking one more time catches little mistakes before they grow big.
+WHY: Checking one more time catches little mistakes before they grow big. Even careful builders need it.
 
 === MISSION
 TEXT: When I finish a job, I will say, "Let me check it one more time," and check it again.
@@ -610,12 +727,11 @@ HOST: And when something wobbles, stay calm. Ask, "What happened? How could we c
 @give lantern lily
 @fx rain_on
 NARRATOR: Next time on Virtue Valley... a storm, a lantern, and the shyest lamb in the valley.
-NARRATOR: When the thunder rumbles, Shelly wants to hide. But tonight, little Pip has gone back into the woods...
-NARRATOR: ...and only Shelly knows the way.
+NARRATOR: Little Pip has gone back into the dark woods. And only Shelly knows the secret path.
 @sfx thunder
 @action lily tremble
 LILY (scared, whisper, look=camera): Me? Carry the lantern? But I'm the most scared lamb in the valley.
-NARRATOR: Can someone be scared and brave at the same time? What do you think?
+NARRATOR: What spooky shapes are waiting in the dark? And what will Shelly do when the lantern goes out?
 @pause 1
 NARRATOR (slow): Until then, check it one more time. Goodbye, friends!
 

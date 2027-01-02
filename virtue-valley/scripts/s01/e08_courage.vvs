@@ -4,44 +4,65 @@ EPISODE: 8
 VIRTUE: Courage
 TITLE: Shelly and the Storm Lantern
 MANTRA: Brave is doing right, even when I'm scared.
-LOGLINE: When a storm rolls into Virtue Valley and little Pip goes back to the Old Oak for Shelly's toy lamb, shy Shelly, who is scared of thunder, the dark and speaking up, must find her loudest voice and carry the storm lantern down the mushroom path, and Grandpa Bo's story of the dark cellar stairs shows her that brave isn't never being scared.
-THUMB_TEXT: CAN SHELLY BE BRAVE?
+LOGLINE: When a storm rolls into Virtue Valley and little Pip goes back to the Old Oak for Shelly's toy lamb, shy Shelly, who is scared of thunder, the dark and speaking up, must find her loudest voice and carry the storm lantern past three very silly monsters, and when the lantern goes out, the quiet secret nobody ever let her tell lights the way.
+THUMB_TEXT: A MONSTER?!
 THUMB_CHAR: lily
 THUMB_EMOTION: scared
 THUMB_PROP: lantern
 THUMB_SETTING: forest
 
-# Open loops: (1) why is the shyest lamb holding the storm lantern, and who is waiting for her light? (cold open -> Ch3 -> Mushroom Path)
-#             (2) the Big Question: is being brave the same as never feeling scared? (recap -> Q2 -> Story Stone -> Honey Milk -> SEED)
-#             (3) Shelly's whispered secret, the white-mushroom path (Ch1 -> Ch3 -> Mushroom Path)
-#             (4) Miss Olive's storm rule, "Stay put. A grown-up will come." (Ch1 -> Stay Put -> Mushroom Path -> quiz)
+# Open loops: (1) why is the shyest lamb holding the storm lantern, and who is waiting for her light? (cold open -> Ch3 -> Glowing Path)
+#             (2) the Big Question: is being brave the same as never feeling scared? (recap -> Story Stone -> Honey Milk -> SEED)
+#             (3) Shelly's whispered secret: the white mushrooms make a path, "and at night they do something special" (Ch1 -> Ch3 ->
+#                 the lantern goes out -> they glow)
+#             (4) Miss Olive's storm rule, "Stay put. A grown-up will come." (Ch1 -> Stay Put -> Glowing Path -> quiz)
 #             (5) Miss Olive's question that Shelly never got to answer (Ch1 -> Honey Milk, answered out loud)
-# Cyclical loop: a whisper nobody hears ("Pip, can you hear me?", "Never mind") becomes a shout everyone hears;
-# the knocking knees of the cold open knock once more before Shelly's loud answer. Pip: "never scared" -> "scared and brave".
-# Staging: the friends sit for Storm-Song Night and Shelly jumps up to shout; Pip sits in the hollow and dozes off,
-# safe and calm; everyone sits while they wait for the lightning to pass.
-# Safety: Shelly tells the grown-ups; everyone waits indoors until the lightning passes; Mama Clover and Grandpa Bo go
-# with her. Pip is shown safe and dry in the Old Oak's hollow before the search, so no child is left in fear.
-# Visible feeling: the little storm cloud over Shelly's head; her whisper nobody hears; the lantern shining brighter
-# with every brave step (a picture of courage, not magic).
+#             (6) Benny's umbrella that rolls away in the storm (Ch2 -> it is the cold open's "monster")
+# Fun: signature set piece = THE THREE MONSTERS OF THE MUSHROOM PATH: a skinny-necked monster (Benny's lost umbrella, stuck in the
+#      mud), a thunder growl behind them (Benny's tummy), two glowing eyes in a tree (Miss Olive: "I forget how spooky I look"),
+#      whose fright knocks out the lantern. Running gags: the brave-brag contest (Benny once ate a pie in the dark); Shelly's whisper
+#      nobody hears, then the shout that knocks Benny off his seat ("I did not know Shelly had a loud"); Shelly's knocking knees;
+#      Thunder Freeze (the third boom is Mama Clover's pot lid); Benny's hungry tummy; Bo's spectacles jumping onto his head;
+#      Pip "putting"; the three "never scared" friends diving under the table.
+# First second: @sfx thunder + lightning + Shelly flails: "A monster! With a skinny neck and a big round head!" ... an umbrella.
+# Twist (~72%): the lantern falls in a puddle and goes out in the dark woods. The brave-talkers panic; the scared lamb shouts
+#      "Everybody, stop!" and asks them to wait in the dark. Then her secret appears: the little white mushrooms GLOW, a path
+#      of tiny lights to the Old Oak. You can only see it when the light goes out (set up in Ch1 and Ch3). Earlier irony: the three
+#      braggers hide under the table and the most scared lamb is the only one standing; Grandpa Bo, the biggest of all, is
+#      still a little scared of the dark, and goes anyway.
+# Ending: Shelly answers Miss Olive's question in a tiny whisper, everyone leans in... then she says it LOUD and they all tumble
+#      over; she laughs, "I think I found my loud." Cycle: "Pip, can you hear me?" whispered -> shouted and answered; Pip's
+#      "I'm never scared!" -> "I'm scared AND brave!"; the monster umbrella goes home with Benny.
+# Safety: Shelly tells the grown-ups; everyone waits indoors until the lightning passes; Grandpa Bo carries the rope and Miss
+#      Olive watches from above; Mama Clover keeps the others safe at the bakery. Pip is shown safe and dry in the Old Oak's
+#      hollow before the search, so no child is left in fear. The glow mushrooms are real nature (no magic).
+# Staging: the friends sit at Storm-Song Night, stand for Thunder Freeze, Cody topples; Shelly stands to shout and Benny tumbles;
+#      the three braggers duck down; Pip sits in the hollow and dozes off; everyone sits for the Story Stone; the final shout
+#      tumbles the leaners onto their bottoms.
 
-# ---------------------------------------------------------------- HOOK: the shyest lamb at the edge of the dark woods
+# ---------------------------------------------------------------- HOOK: the skinny-necked monster
 === COLD_OPEN | setting=forest | time=night | weather=storm | music=storm
-@cast lily 0.42 scared facing=right
+@cast lily 0.36 scared facing=right
 @give lantern lily
+@prop umbrella 0.66
 @fx rain_on
 @sfx thunder
 @fx lightning
-LILY (scared, whisper): Pip? Pip, can you hear me?
-NARRATOR (slow): A dark forest. A rumbling storm. And one small lamb, holding a lantern.
-@emote lily storm
-LILY (scared, tremble): Thunder... why does it always have to be thunder?
+@action lily flail
+LILY (scared, shout): [gasp] A monster! With a skinny neck and a big round head!
+@sfx heartbeat
+@action lily hide
+@pause 0.8
+@action lily peek
+LILY (surprised, whisper): Oh. It's an umbrella. Stuck in the mud.
+LILY (embarrassed, giggle, look=camera): [chuckle] Silly umbrella. Silly me.
+@sfx knock
 @sfx knock
 NARRATOR: Hear that knocking? That's not a door. That's Shelly's knees.
+NARRATOR: This is Shelly. She's scared of thunder, scared of the dark, and scared of speaking up. Tonight, she has all three.
 LILY (scared, whisper, look=camera, shot=close): I'm the most scared lamb in the valley. But somebody needs my light.
-NARRATOR: This is Shelly. She's scared of thunder, scared of the dark, and scared of speaking up.
-NARRATOR: Tonight, she has all three.
 @sfx thunder
+LILY (scared, whisper): Pip? Pip, can you hear me?
 @pause 0.6
 NARRATOR (slow): So why is the shyest lamb in the valley holding the storm lantern? And who is waiting for her light?
 
@@ -60,17 +81,22 @@ PIP (thinking, look=camera): Gold, blue, pink, green, orange, teal... and purple
 @fx sparkles
 @sfx chime
 PIP (joyful, hop, look=camera): Seven of twenty!
-BARNABY (proud, point): Plum purple is the newest. For a bridge that holds steady, because Gigi checked one more time.
+BARNABY (proud, point): Plum purple is the newest. For a bridge that holds, because Gigi checked one more time.
 @sfx thunder
+@action barnaby jump
+@fx specs_up barnaby
 @emote pip exclaim
-PIP (surprised, look=barnaby): What was that?
-BARNABY (thinking, look=camera): Brij's notebook says a storm is coming by sundown.
+PIP (surprised, look=barnaby): Grandpa! Your spectacles jumped onto your head!
+BARNABY (happy, look=pip): [chuckle] They wanted a better look at that cloud.
+@action barnaby reach
+@fx specs_down barnaby
+BARNABY (thinking, look=camera): Brij says a big storm is coming by sundown.
 BARNABY (thinking, look=camera, shot=close): So here's my question. Is being brave the same as never feeling scared?
 PIP (proud, hips, look=camera): I'm never scared! Except of thunder. And the dark. And that big goose.
 BARNABY (happy, look=camera): Keep this question in your pocket.
 PIP (happy, look=camera): Under my wing. Where it's warm.
 
-# ---------------------------------------------------------------- CH 1: brave talk; the storm rule; Shelly's whispered secret
+# ---------------------------------------------------------------- CH 1: brave talk; Shelly's whispered secret; the storm rule
 === STORY | setting=meadow | time=day | weather=cloudy | music=playful | chapter="Brave Talk"
 @caption Later that day, at the Little Acorn School...
 @cast lily 0.14 shy facing=right
@@ -83,8 +109,10 @@ PIP (happy, look=camera): Under my wing. Where it's warm.
 @give toy_lamb lily
 @sfx birds
 DASH (proud, hips): I'm the bravest in the valley. I raced a thundercloud once!
-GRACIE (proud, look=dash): I'm braver. I climbed the tallest rock in the whole valley!
+GRACIE (proud, bounce, look=dash): I'm braver. I climbed the tallest rock in the whole valley!
 RUBY (proud, look=camera): Brave means you're never scared of anything. Core-rect?
+SUNNY (proud, look=camera): I'm brave too. I once ate a whole pie... in the dark.
+@action gracie giggle
 PIP (excited, bounce): I'm never scared of anything too! Me too! Me too!
 LILY (shy, whisper): I'm scared of lots of things.
 NARRATOR: Did anybody hear Shelly? Nobody did. Except maybe you.
@@ -100,27 +128,30 @@ LILY (shy, look=olive): Well, I think...
 DASH (excited, shout): Watch me jump this mushroom!
 @action dash jump
 @sfx boing
+@action dash tumble
+@pause 0.6
+SUNNY (happy, look=camera): A very brave jump. Over a very small mushroom.
+DASH (joyful, laugh, look=camera): [laugh] I'm okay! The mushroom won.
+ALL (joyful, laugh): [laugh]
+@pose dash stand
 @emotion lily embarrassed
 @action lily shrink
 LILY (embarrassed, whisper): Never mind.
-SUNNY (happy, look=dash): That was a very brave jump, Cody. Over a very small mushroom.
-@pause 0.6
-NARRATOR: Shelly had something special to say. Want to hear it? Lean in. She'll whisper it to you.
-LILY (shy, whisper, look=camera, shot=close): I noticed something. The little white mushrooms make a path. Straight through the woods to the Old Oak.
+NARRATOR: Shelly had something special to say. Lean in. She'll whisper it to you.
+LILY (shy, whisper, look=camera, shot=close): I noticed something. The little white mushrooms make a path, straight through the woods to the Old Oak.
+LILY (shy, whisper, look=camera): And at night, they do something special. But nobody ever asks me.
 NARRATOR: Keep that secret in your pocket. It's going to matter.
 @sfx thunder
 @enter ezra 0.76 from=right worried
 @give notebook ezra
 EZRA (worried, look=olive): Miss Olive, my notebook says the storm is coming sooner. Maybe this afternoon.
-OLIVE (happy, look=camera): Then let's say our storm rule together. If a storm ever catches you outside, find a dry hollow and stay put.
-OLIVE (loving, look=camera): A grown-up will come.
+OLIVE (happy, look=camera): Then let's say our storm rule. If a storm ever catches you outside, find a dry hollow and stay put. A grown-up will come.
 ALL (happy): Stay put. A grown-up will come!
 PIP (proud, look=camera): Stay put. I'm very good at putting.
-@give toy_lamb lily
 EZRA (thinking, look=pip): Putting means staying in one place, Pip. Not moving, even a little.
 @pose pip sit
 PIP (proud, look=ezra): Then I'm very good at it. I'm putting right now.
-LILY (loving, look=camera): And Woolly is good at staying right beside me. Aren't you, Woolly?
+LILY (loving, look=camera): And Woolly is good at staying right beside me. Right, Woolly?
 @sfx thunder
 NARRATOR (whisper): But by sundown, Woolly would not be beside her at all...
 
@@ -133,15 +164,20 @@ NARRATOR (whisper): But by sundown, Woolly would not be beside her at all...
 @cast sunny 0.56 happy
 @cast dash 0.7 excited facing=left
 @prop toy_lamb 0.22
+@give umbrella sunny
 PIP (excited, hop): Hide and Peep! Ready or not, here I come! Peep!
-NARRATOR: Under the Old Oak, the friends played Hide and Peep. Shelly set Woolly down on a root, to watch.
 SUNNY (sneaky, hide, whisper, look=camera): I'm hiding behind this mushroom. Do not tell.
 PIP (excited, point, look=sunny): Found you, Benny! Your peel is sticking out.
 SUNNY (embarrassed, look=pip): It's a very small mushroom.
+@action gracie giggle
 @sfx thunder
 @music tension
-@emote sunny exclaim
-SUNNY (surprised, look=camera): That thunder sounded hungry.
+GRACIE (surprised, look=sunny): Whoa. That thunder sounded hungry.
+SUNNY (embarrassed, look=camera): That one was my tummy.
+@sfx whoosh
+@roll umbrella 0.98
+SUNNY (surprised, shout): My umbrella! Come back!
+@unprop umbrella
 DASH (excited, shout): Storm's coming! Everybody to Mama Clover's bakery for Storm-Song Night! Race you!
 @run dash 0.95
 @exit dash to=right
@@ -150,17 +186,14 @@ DASH (excited, shout): Storm's coming! Everybody to Mama Clover's bakery for Sto
 @move lily 0.4
 @move pip 0.5
 NARRATOR: Everyone hurried out of the woods. Then, at the edge of the trees, Shelly stopped.
-@emotion lily worried
-LILY (worried, gasp): Oh! Woolly! I left Woolly at the Old Oak.
+LILY (worried, look=camera): [gasp] Oh! Woolly! I left Woolly at the Old Oak.
 @sfx thunder
 @action lily tremble
 LILY (scared, look=camera): But the woods are getting dark. And the thunder is so loud.
-@emotion pip excited
 PIP (excited, hips, look=lily): I'll get Woolly! I'm the bravest! I'm never scared of anything!
 @face pip left
 @move pip 0.2
 @exit pip to=left
-@emotion lily surprised
 LILY (worried, whisper): Pip, wait...
 @pause 1
 NARRATOR (whisper): Shelly saw Pip go. She wanted to call out. She wanted to tell somebody.
@@ -185,8 +218,8 @@ NARRATOR: Shelly is the only one who saw. What would you do? Say A, B, or C out 
 @countdown
 NARRATOR: Telling a grown-up is the smart choice, and the brave one. But for a shy lamb, speaking up can feel very big.
 
-# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: thunder wiggles at Storm-Song Night)
-=== STORY | setting=bakery | time=night | weather=storm | music=playful | chapter="Thunder Wiggles"
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: Thunder Freeze at Storm-Song Night)
+=== STORY | setting=bakery | time=night | weather=storm | music=playful | chapter="Thunder Freeze"
 @caption Storm-Song Night, at the Milk and Honey Bakery...
 @cast lily 0.14 worried
 @cast sunny 0.25 happy
@@ -201,26 +234,41 @@ NARRATOR: Telling a grown-up is the smart choice, and the brave one. But for a s
 @pose dash sit
 @pose ruby sit
 @prop lantern 0.62 y=table
+@give honey_cakes sunny
 @fx rain_on
 @sfx thunder
 MAPLE (loving, look=lily): There you are, Shelly. You look as pale as a cloud, honey. Is something wrong?
 LILY (shy, look=maple): I... I'm fine.
 NARRATOR (whisper): Shelly's words got stuck again. Right in her throat.
-@pause 0.8
-OLIVE (happy, look=camera): When thunder makes us jumpy, we shake out the jumpies. Everybody up, friends at home too!
+OLIVE (happy, look=camera): When thunder makes us jumpy, we play Thunder Freeze! Everybody up, friends at home too!
 @pose sunny stand
 @pose gracie stand
 @pose dash stand
 @pose ruby stand
 @pose lily stand
-OLIVE (happy, reach): Stand up tall, like a tree in the breeze. And sway.
-@action gracie reach
-@action ruby reach
-@pause 1.2
-OLIVE (joyful, wiggle): Now wiggle! Wiggle the thunder right out of your toes!
+OLIVE (joyful, wiggle): Wiggle, wiggle, wiggle! And when the thunder booms... freeze!
 @action sunny wiggle
 @action dash wiggle
-SUNNY (joyful, wiggle): My toes are wiggling louder than the thunder!
+@action gracie wiggle
+@sfx thunder
+@pause 1.2
+@action dash flail
+@action dash tumble
+DASH (embarrassed, look=camera): I froze on one foot. Not my best plan.
+@action gracie giggle
+@pose dash stand
+OLIVE (joyful, wiggle): Wiggle again!
+@action ruby wiggle
+@action sunny wiggle
+@sfx thunder
+@pause 1.2
+SUNNY (worried, look=olive): Miss Olive? I froze with a honey cake in my mouth. Can my mouth unfreeze?
+OLIVE (happy, look=sunny): [chuckle] Your mouth may unfreeze, Benny.
+@sfx crash
+@pause 1
+NARRATOR: Boom! Everybody froze again. But that was not thunder.
+MAPLE (embarrassed, look=camera): Oh, my stars and butter. That was my soup pot lid.
+ALL (joyful, laugh): [laugh]
 @music pastoral
 OLIVE (loving, breathe, slow): Now a Brave Breath. In, slow and deep...
 @pause 2
@@ -230,11 +278,10 @@ OLIVE (loving, slow): ...and out. Now sit, snug as a bug.
 @pose dash sit
 @pose ruby sit
 @pose lily sit
-@pause 1
 @action lily breathe
 NARRATOR: Shelly took the Brave Breath too. But her eyes kept going to the window.
 
-# ---------------------------------------------------------------- CH 3: the heavy feeling; speaking up; calm grown-ups; who will carry the lantern?
+# ---------------------------------------------------------------- CH 3: speaking up; calm grown-ups; the braggers hide; who will carry the lantern?
 === STORY | setting=bakery | time=night | weather=storm | music=playful | chapter="Louder Than the Song"
 @cast lily 0.14 worried
 @cast sunny 0.25 joyful
@@ -250,56 +297,74 @@ NARRATOR: Shelly took the Brave Breath too. But her eyes kept going to the windo
 @pose ruby sit
 @prop lantern 0.62 y=table
 @fx rain_on
-NARRATOR: Everyone was singing. Nobody noticed one little chair by the window, sitting empty. Nobody except Shelly.
-@pause 0.6
+NARRATOR: Everyone was singing. Nobody noticed one little spot by the window, empty. Nobody except Shelly.
 ALL (joyful, music, shout): Boom, boom, thunder! We're not scared of you!
 SUNNY (joyful, wiggle, shout): Boom, boom, banana!
 @emote lily storm
 @sfx heartbeat
-NARRATOR: See the little storm cloud over Shelly? That's how fear feels inside. Rumbly, and gloomy.
 LILY (worried, whisper): Excuse me... everyone?
 ALL (joyful, music, shout): Boom, boom, thunder!
+LILY (worried): Excuse me, please?
+@pose sunny stand
+SUNNY (joyful, wiggle, shout): Everybody, the banana part! Boom, boom, banana!
 NARRATOR: Nobody heard. Shelly's voice felt as tiny as a dandelion seed.
 @music think
 NARRATOR: So Shelly took one more Brave Breath. Breathe with her. In...
 @action lily breathe
 @pause 2
 NARRATOR: ...and out.
-@pause 1.5
+@pause 1
 @emotion lily determined
 LILY (determined, look=camera, shot=close): I'm scared. And I can do this.
 @pose lily stand
-@pause 0.6
+@pause 0.5
+@fx screen_shake
 LILY (determined, shout): Everybody, stop! Pip is in the woods!
 @music none
-@pause 0.6
+@sfx crash
+@action sunny tumble
 @emotion gracie surprised
 @emotion dash surprised
 @emotion maple surprised
 @pause 1.2
 GRACIE (surprised, look=lily): Leaping lettuce! Shelly shouted!
+SUNNY (surprised, look=camera): I did not know Shelly had a loud.
 @music warm
 @move maple 0.3
 MAPLE (loving, look=lily): Thank you for telling us, Shelly. When did he go?
-LILY (guilty, look=maple): Before the storm. He went back to the Old Oak, for Woolly. I saw him go... and I did not say anything.
-LILY (sad, look=maple): I'm sorry.
+LILY (guilty, look=maple): Before the storm. He went back to the Old Oak, for Woolly. I saw him go... and I did not say anything. I'm sorry.
 MAPLE (loving, nod, look=lily): You're telling us now. That's what matters.
 BARNABY (thinking, look=lily): Pip knows the storm rule. I'm sure he's in the Old Oak's hollow, staying put.
 @sfx thunder
 @fx lightning
-MAPLE (determined, look=camera): We never go out while lightning flashes. As soon as it passes, we go. All together.
+MAPLE (determined, look=camera): We never go out while lightning flashes. As soon as it passes, we go.
 @pose dash stand
-DASH (determined, look=maple): The long road around the woods? That takes ages!
-LILY (determined, look=dash): Wait. The white mushrooms make a path, straight to the Old Oak. It's the quickest way.
-DASH (surprised, look=lily): Whoa. How do you know that?
-LILY (shy, look=dash): I notice things.
-BARNABY (loving, look=lily): Then someone has to carry the lantern at the front, to show the way.
 @pose gracie stand
-GRACIE (proud, hop, look=barnaby): I'll carry it! I'm the bravest!
-BARNABY (loving, look=gracie): You can walk right behind, Gigi. But only Shelly knows the mushroom path.
+@pose ruby stand
+DASH (determined, hips): I'll go! I'm the bravest! I raced a thundercloud!
+GRACIE (determined, hips): Me too! I'm never scared!
+RUBY (determined): Core-rect!
+@sfx thunder
+@fx lightning
+@pose dash sit
+@pose gracie sit
+@pose ruby sit
+@action dash hide
+@action gracie hide
+@action ruby hide
+@pause 1
+NARRATOR: One big boom... and the three bravest friends in the valley ducked under the table.
+DASH (scared, whisper, look=camera): I'm not scared. I'm just... checking the floor.
+BARNABY (happy, look=dash): [chuckle] It's a very good floor, Cody.
+NARRATOR: And the only friend still standing... was the most scared lamb in the valley.
+LILY (scared, look=camera): I'm not brave. My knees are too scared to move.
+BARNABY (loving, look=lily): Shelly, someone has to carry the lantern at the front. What's the quickest way to the Old Oak?
+LILY (shy, look=barnaby): The white mushrooms make a path. Straight through the woods.
+DASH (surprised, peek, look=lily): Whoa. How do you know that?
+LILY (shy, look=dash): I notice things.
+BARNABY (loving, look=lily): Then only Shelly knows the way.
 @pause 1
 NARRATOR: Everyone looked at Shelly.
-@pause 1
 LILY (scared, whisper, look=camera): Me? But I'm the most scared lamb in the valley.
 @pause 1.2
 
@@ -316,21 +381,12 @@ PIP (scared, whisper): Stay put, Woolly. A grown-up will come.
 PIP (scared, look=camera): I am not scared.
 @pause 0.8
 PIP (shy, look=camera): I'm a little bit scared.
-PIP (loving, whisper): But I'll hold you, Woolly. Then we're both a little bit brave.
+PIP (surprised, look=camera): Woolly is shaking! Oh. No. That's me.
+PIP (loving, whisper): I'll hold you, Woolly. Then we're both a little bit brave.
 PIP (loving, slow): Peep, peep, little sheep. Grown-ups come. So we can sleep.
 @emotion pip sleepy
 @pose pip doze
-@sfx snore
 @pause 1.5
-
-# ---------------------------------------------------------------- QUESTION 2 (think): the Big Question, tested
-=== QUESTION | kind=think | seconds=6
-Q: Shelly's knees were knocking, but she spoke up anyway. Was that brave?
-A: No. Brave means not being scared
-B: Yes. Brave means doing right, even when you're scared
-NARRATOR: Shelly was scared, and she spoke up anyway. Was that brave? Think...
-@countdown
-NARRATOR: Shelly's knees were knocking. And she spoke up anyway. That's what brave can look like.
 
 # ---------------------------------------------------------------- STORY STONE MEMORY: the dark cellar stairs (while they wait for the lightning to pass)
 === STORY | setting=bakery | time=night | weather=storm | music=warm | chapter="One Step, Two Step"
@@ -354,6 +410,8 @@ BARNABY (sad): One stormy night, the lamp in our barn went out. My little sister
 BARNABY (thinking): My mother said, "Bo, the lamp oil is down in the cellar. Will you fetch it?"
 GRACIE (worried, look=barnaby): The dark cellar?
 BARNABY (guilty, nod, look=gracie): I looked at those dark stairs... and I hid in the hay. I pretended to be asleep.
+BARNABY (embarrassed, look=camera): I even did a pretend snore. My mother said, "Bo, buffaloes do not snore with their eyes open."
+SUNNY (joyful, laugh): [laugh] With their eyes open!
 @music sad
 BARNABY (sad, slow): My mother had a sore leg. So she went down those stairs herself. One slow step at a time.
 BARNABY (sad, look=lily): I heard every slow step. That night, I felt smaller than a mouse.
@@ -365,87 +423,168 @@ BARNABY (loving, nod, look=lily): I know. That's why I'm telling you.
 BARNABY (thinking): The next stormy night, the lamp went out again. And Daisy cried again.
 BARNABY (scared, look=camera): My knees knocked. But I said, "I'm scared, and I'm going."
 BARNABY (happy): And on every stair, I sang a silly song. One step, two step, buffalo step!
-@pause 0.8
-SUNNY (happy, look=barnaby): A buffalo step song? That's bananas!
-BARNABY (happy, nod): At the bottom, it was just a cellar. Potatoes, jars, and one very surprised mouse.
-GRACIE (surprised, look=barnaby): Was the mouse scared too?
-BARNABY (happy, look=gracie): Very. So we were both brave together.
+@action barnaby bounce
+BARNABY (sneaky, look=gracie): At the bottom, in the dark, I saw two shiny eyes.
+GRACIE (scared, look=barnaby): [gasp] A monster?
+BARNABY (happy, look=gracie): A mouse. Sitting on a potato. He squeaked. I squeaked. We both jumped. I think I jumped higher.
+ALL (joyful, laugh): [laugh]
 BARNABY (loving): I carried the oil up. The lamp glowed. And Daisy stopped crying.
 BARNABY (loving, look=lily): I was scared the whole way, Shelly. But I loved Daisy more than I feared the dark.
 @pause 1
 @emotion lily thinking
-LILY (thinking, look=camera, shot=close): So being brave does not mean never being scared. Brave is being scared... and going anyway. Because you love someone.
+LILY (thinking, look=camera, shot=close): So brave does not mean never scared. Brave is being scared... and going anyway. Because you love someone.
 BARNABY (proud, look=lily): You found that out yourself.
+LILY (thinking, look=barnaby): Grandpa, are you still scared of the dark?
+BARNABY (loving, nod, look=lily): A little. Every time. And tonight, I'm going anyway. Will you carry the lantern, if I hold your hoof?
 @emotion lily determined
 @pose lily stand
 @give lantern lily
 LILY (determined, look=barnaby): I'll carry the lantern. For Pip.
 @fx rain_off
-@pause 0.6
 @enter maple 0.86 from=right determined
 @give rope maple
-MAPLE (determined, look=camera): The lightning has passed. Rope ready. Coats on. We go together.
+MAPLE (determined, look=camera): The lightning has passed. Coats on. Rope ready. I'll keep everyone else safe and warm right here.
+@give rope barnaby
 @pose barnaby stand
 @pose gracie stand
 @pose sunny stand
+GRACIE (determined, look=lily): I'll walk right behind you, Shelly.
+SUNNY (determined, look=camera): And I'll walk right behind Gigi. It's the safest spot.
 
-# ---------------------------------------------------------------- RESOLUTION 1: the mushroom path; the brave choice; Pip found
-=== STORY | setting=forest | time=night | weather=rain | music=tension | chapter="The Mushroom Path"
+# ---------------------------------------------------------------- RESOLUTION 1: the mushroom path; three silly monsters; the light goes out
+=== STORY | setting=forest | time=night | weather=rain | music=tension | chapter="Three Monsters"
 @fx rain_on
-@enter lily 0.12 from=left scared
+@prop umbrella 0.66
+@enter lily 0.36 from=left scared
 @give lantern lily
-@enter maple 0.04 from=left determined
-@give rope maple
+@enter gracie 0.26 from=left determined
+@enter sunny 0.17 from=left worried
+@enter barnaby 0.07 from=left loving
+@give rope barnaby
 NARRATOR: Into the dark woods they went. And at the very front... one small lamb, with one small lantern.
-@sfx thunder
 @action lily tremble
 LILY (scared, whisper): One step, two step...
-@enter barnaby 0.02 from=left loving
-BARNABY (loving, look=lily): Lamb step.
-@enter gracie 0.06 from=left determined
+BARNABY (loving, whisper): Buffalo step.
 GRACIE (determined, whisper): Goat step!
+SUNNY (worried, whisper): Banana step.
 LILY (determined, look=camera): One step, two step, lamb step!
-@move lily 0.3
-@fx sparkles lily
-NARRATOR: Did you see? With every brave step, Shelly's lantern seemed to shine a little brighter. That's how brave feels from the inside.
-@sfx rustle
-@emotion lily scared
-LILY (scared, gasp): Oh! What's that? A monster, with long, wiggly arms!
-@action lily reach
-NARRATOR: Shelly lifted her lantern high.
+@move lily 0.44
+@move gracie 0.34
+@move sunny 0.25
+@move barnaby 0.13
+@pause 0.6
+@action lily flail
+LILY (scared, shout): [gasp] A monster! With a skinny neck and a big round head!
+@action gracie hide
+@action sunny hide
+@action barnaby jump
+@fx specs_up barnaby
 @pause 0.8
-LILY (surprised, look=camera): It's just a branch. A wiggly old branch.
-BARNABY (happy, look=lily): A little light helps us see what's really there.
-@enter olive 0.7 from=right happy
-OLIVE (happy, look=lily): Who-who goes there? Just me, Shelly. My owl eyes will watch the path from above.
-LILY (surprised, look=olive): Miss Olive! You made my heart jump.
-OLIVE (loving, look=lily): And it jumped right back into place. Keep going. You're doing it.
-@exit olive to=right
-@emotion lily determined
-@move maple 0.2
-@move barnaby 0.12
-@move gracie 0.3
-@move lily 0.48
-@fx glow lily
+NARRATOR: Shelly lifted her lantern high.
+@action lily reach
+@pause 0.6
+LILY (surprised, look=camera): It's an umbrella. Stuck in the mud.
+SUNNY (joyful, look=camera): My umbrella! I've been looking everywhere for you!
+@run sunny 0.6
+@give umbrella sunny
+BARNABY (happy, look=lily): [chuckle] And my spectacles jumped onto my head again.
+@action barnaby reach
+@fx specs_down barnaby
+BARNABY (loving, look=lily): A little light helps us see what's really there. Keep going, Shelly.
+@move sunny 0.25
+@pause 0.6
+@sfx thunder
+@emote gracie exclaim
+GRACIE (scared, whisper): [gasp] Thunder? I thought the storm was over!
+@sfx thunder
+LILY (scared, whisper): It's coming from... right behind us.
+@pause 1
+SUNNY (embarrassed, look=camera): Sorry. That was my tummy. It missed the honey cakes.
+@action gracie laugh
+GRACIE (joyful, laugh): [laugh] Benny! Your tummy is louder than the storm!
+@move lily 0.52
+@move gracie 0.42
+@pause 0.6
+@emote lily exclaim
+LILY (scared, whisper, look=camera): Two glowing eyes. Up in that tree. Looking right at us.
+@enter olive 0.8 from=right happy
+OLIVE (happy, look=lily): Who-who goes there?
+@action gracie flail
+@action gracie jump
+@sfx whoosh
+@roll lantern 0.58
+@sfx splash
+@unprop lantern
+@fx dim
+@music none
+NARRATOR (whisper): Gigi jumped so high, she bumped the lantern. It rolled into a puddle... and went out.
+@pause 1
+OLIVE (embarrassed, look=camera): Oh, dear. That was my fault. I forget how spooky I look.
+GRACIE (scared, shout): I cannot see anything!
+SUNNY (scared, shout): Which way is Pip? Which way is home? Which way is my umbrella?
+@action gracie flail
+@action sunny flail
+NARRATOR (slow): The lantern was out. The woods were dark. And everyone was waiting to see what the most scared lamb in the valley would do.
+
+# ---------------------------------------------------------------- QUESTION 2 (predict): in the dark
+=== QUESTION | kind=predict | seconds=6
+Q: The lantern went out, and everyone is in a panic. What should Shelly do?
+A: Run home as fast as she can
+B: Take a Brave Breath, and speak up
+C: Hide under a mushroom
+NARRATOR: It's dark, and Shelly is very scared. What do you think she should do? Say A, B, or C!
+@countdown
+NARRATOR: A Brave Breath, and speak up. Now, watch what happens when the light goes out.
+
+# ---------------------------------------------------------------- RESOLUTION 2: the twist (the glowing path); Pip found
+=== STORY | setting=forest | time=night | weather=rain | music=tension | chapter="The Glowing Path"
+@cast barnaby 0.13 worried facing=right
+@cast sunny 0.25 scared facing=right
+@cast gracie 0.38 scared facing=right
+@cast lily 0.5 scared facing=right
+@cast olive 0.82 worried facing=left
+@give umbrella sunny
+@fx dim
+@fx rain_on
+@action gracie flail
+@action lily breathe
+@pause 1.5
+LILY (determined, shout): Everybody, stop! Stand still!
+@pause 1
+NARRATOR: Everybody stopped. Even Grandpa Bo. Even the owl.
+LILY (loving, look=gracie): When the light goes out, we wait. Our eyes need a little time.
+@pause 2
+@music wonder
+@sfx sparkle
+@fx sparkles
+NARRATOR (whisper): And then, one by one, tiny lights began to glow. Little white mushrooms, shining like a string of stars, all the way to the Old Oak.
+@fx sparkles lily
+GRACIE (surprised, look=lily): [gasp] The mushrooms are glowing!
+LILY (happy, look=camera): That's my secret. At night, the little white mushrooms glow.
+OLIVE (happy, look=lily): Glow mushrooms. They shine a little every night. But you can only see them when the lantern is out.
+SUNNY (thinking, look=camera): So we had to lose the light to find the path? That's bananas.
+BARNABY (loving, look=lily): Shelly, you noticed what nobody else did. Show us the way.
+LILY (determined): One step, two step, lamb step!
+@move lily 0.62
+@move gracie 0.5
+@move sunny 0.38
+@move barnaby 0.25
+@pause 0.6
 LILY (determined, shout): Pip! It's Shelly! Can you hear me?
 @pause 1.2
-@enter pip 0.86 from=right surprised
+@enter pip 0.92 from=right surprised
 @give toy_lamb pip
 PIP (surprised, look=lily): Shelly? Shelly! I stayed put!
-@run pip 0.62
+@run pip 0.74
+@fx undim
 @music warm
 @fx rain_off
-MAPLE (joyful, look=pip): Oh, my stars and butter! There you are, little one.
-@move maple 0.5
-MAPLE (loving, look=pip): You stayed put, just like the rule. I'm so proud of you.
+BARNABY (joyful, look=pip): There you are, little one. You stayed put, just like the rule. I'm so proud of you.
 PIP (shy, look=lily): I was not brave. I was scared the whole time.
 LILY (loving, look=pip): Me too, Pip. The whole way here.
 PIP (thinking, look=lily): You were scared? But you came anyway.
 LILY (loving, nod, look=pip): Being brave does not mean never being scared. Brave is doing right, even when you're scared.
 PIP (surprised, look=lily): Then I was brave too? I stayed put, even when I was scared.
-BARNABY (proud, look=pip): Brave and smart, Pip. Just like the storm rule.
-PIP (thinking, look=barnaby): Grandpa, did you sing the buffalo song too?
-BARNABY (happy, look=pip): All the way here. Very quietly.
 @give toy_lamb lily
 PIP (happy, look=lily): Here's Woolly. She did not cry once.
 LILY (loving, look=pip): That's because she had you.
@@ -453,50 +592,59 @@ LILY (loving, look=pip): That's because she had you.
 @fx hearts lily
 @fx fireflies_on
 NARRATOR: The storm rolled away. And out came the fireflies, to light the way home.
-@pause 1
 
-# ---------------------------------------------------------------- RESOLUTION 2: grace, repair, joy; Shelly answers out loud
+# ---------------------------------------------------------------- RESOLUTION 3: grace, repair, joy; Shelly answers out loud
 === STORY | setting=bakery | time=night | music=warm | chapter="Honey Milk"
 @caption Back at the bakery...
 @cast ruby 0.06 guilty
 @cast pip 0.16 happy
 @cast lily 0.27 happy
 @cast dash 0.38 guilty
-@cast ezra 0.94 happy facing=left
 @cast gracie 0.49 happy
 @cast sunny 0.6 happy
 @cast olive 0.72 happy facing=left
 @cast maple 0.84 happy facing=left
+@cast ezra 0.94 happy facing=left
 @prop honey_cakes 0.62 y=table
-@give lantern lily
+@prop lantern 0.42 y=table
 @give scarf pip
 NARRATOR: Back at the bakery, there was warm honey milk for everybody. And a scarf for one little chick.
-LILY (shy, look=pip): Pip, I saw you go, and I stayed quiet. I'm sorry. I should have said something right away.
+LILY (shy, look=pip): Pip, I saw you go, and I stayed quiet. I'm sorry. I should have told a grown-up right away.
 PIP (loving, look=lily): I forgive you, Shelly. You came with the light.
 @action pip hug
 @fx hearts pip
-DASH (guilty, look=lily): Shelly, I'm sorry I talked over you. Twice. Your mushroom path found Pip.
-DASH (embarrassed, look=camera): And I said brave means never scared. I was wrong. Shelly was the most scared, and the bravest.
+DASH (guilty, look=lily): Shelly, I'm sorry I talked over you. Twice. And I said brave means never scared. I was wrong.
+DASH (embarrassed, look=camera): Shelly was the most scared, and the bravest. I was just checking the floor.
 LILY (happy, look=dash): Thank you, Cody. I forgive you.
 RUBY (embarrassed, look=lily): And I said brave means never scared. Core-wrong!
-@pause 0.4
-SUNNY (happy, look=ruby): Did Ruby just say she was wrong? That's bananas!
-SUNNY (happy, look=camera): Storm-Song Night was a lot more exciting than usual.
+SUNNY (happy, look=ruby): [chuckle] Did Ruby just say she was wrong? That's bananas!
+@give honey_cakes sunny
+SUNNY (joyful, look=camera): And my tummy says thank you for the honey cakes.
 OLIVE (loving, look=lily): Shelly, I asked a question this morning, and your hoof stayed down. Will you try again?
 OLIVE (thinking, look=lily): What do you think brave means?
-@pause 1.2
+@pause 1
 NARRATOR: Everyone was quiet. Everyone was listening. This time, nobody jumped a mushroom.
 @sfx knock
-@action lily tremble
-LILY (determined, look=camera, shot=close): Brave is doing right, even when I'm scared.
+@sfx knock
+LILY (shy, whisper): Brave is...
+@action gracie lean
+@action dash lean
+@action sunny lean
+@action ruby lean
+NARRATOR (whisper): Everybody leaned in. Nearer... and nearer...
 @pause 0.6
-ALL (joyful, cheer): Hooray for Shelly!
-@pause 0.6
+LILY (determined, shout, look=camera): Brave is doing right, even when I'm scared!
+@action gracie tumble
+@action dash tumble
+@action sunny tumble
+@action ruby tumble
+@pause 0.8
+ALL (joyful, laugh): [laugh]
+LILY (joyful, laugh): [laugh] I think I found my loud.
 MAPLE (loving, look=lily): Oh, my stars and butter. Our brave little lamb.
 @fx glow lily
 @sfx chime
-EZRA (proud, look=lily): I wrote down your answer, Shelly. Every single word.
-GRACIE (excited, jump): Leaping lettuce! That's the bravest thing I ever heard!
+EZRA (proud, look=lily): I wrote down your answer, Shelly. Every single word. In very big letters.
 PIP (excited, bounce): Me too! Me too! I'm scared and brave!
 
 # ---------------------------------------------------------------- CHANT
@@ -519,7 +667,7 @@ OLIVE (happy): Brave is speaking up for a friend, even when your voice feels tin
 @reveal is3
 OLIVE (happy): And brave is telling a grown-up when someone needs help.
 @reveal not1
-OLIVE (thinking): Brave does not mean you never feel scared. Everybody feels scared sometimes.
+OLIVE (thinking): Brave does not mean you never feel scared. Everybody feels scared sometimes. Even owls.
 @reveal not2
 DASH (embarrassed): Brave is not showing off. Not even over a mushroom.
 @reveal not3
@@ -536,6 +684,7 @@ PIP (proud, look=camera): And if you get lost, you stay put!
 @cast dash 0.74 happy
 @cast sunny 0.85 happy
 @give lantern lily
+@give umbrella sunny
 @fx fireflies_on
 BARNABY (happy, look=camera): Remember the question in your pocket?
 PIP (excited, look=barnaby): It's still under my wing. It stayed put!
@@ -547,8 +696,12 @@ BARNABY (proud, point): Look up, everyone.
 @sfx chime
 NARRATOR: The eighth Virtue Fruit is glowing! Warm red, like a little lantern flame.
 PIP (joyful, hop, look=camera): Eight! Eight of twenty!
-LILY (loving, look=camera): It's glowing, even in the dark.
+LILY (loving, look=camera): It glows in the dark. Just like my mushrooms.
 DASH (happy, look=lily): It's the color of your shout, Shelly.
+@fx specs_up barnaby
+PIP (joyful, point, look=barnaby): Grandpa! Your spectacles jumped again!
+BARNABY (happy, look=pip): [chuckle] They wanted a better look at the fruit.
+ALL (joyful, laugh): [laugh]
 BARNABY (happy, look=camera): Eight fruits glow. Twelve more to grow, and then... Harvest Night.
 PIP (excited, look=barnaby): And the Golden Blossom!
 BARNABY (loving, look=pip): Roots first, then fruits.
@@ -567,12 +720,12 @@ B: "One step, two step, buffalo step!"
 C: "Ready or not, here I come!"
 ANSWER: B
 WHY: He was scared the whole way down. But he loved his little sister more than he feared the dark.
-Q: When the storm caught Pip outside, what did he do?
-A: Ran home through the storm
-B: Climbed the tallest tree
-C: Stayed put in a dry hollow, and waited for a grown-up
-ANSWER: C
-WHY: That's the storm rule. Find a dry hollow, stay put, and a grown-up will come.
+Q: When the lantern went out, how did Shelly find the way to Pip?
+A: She followed Benny's tummy
+B: She waited in the dark, and the little white mushrooms glowed
+C: She ran home for another lantern
+ANSWER: B
+WHY: Shelly stayed calm, spoke up, and used what she had noticed. Brave can be quiet, and it can be loud.
 
 === MISSION
 TEXT: When something feels scary but right, I will take a Brave Breath and say, "I'm scared, and I can do this."
@@ -595,11 +748,11 @@ HOST: Tonight, ask your child about one brave thing they did today. Then tell th
 === TEASER | setting=orchard | time=day | music=mystery
 @cast ruby 0.42 worried facing=right
 @cast applewood 0.72 happy
-NARRATOR: Next time on Virtue Valley... Ruby's friends are coming to the orchard. And Ruby has some rules for her mama.
-RUBY (worried, look=applewood): Mama, please. When my friends come, no old songs. No "little blossom." And no crooked-branch story.
+NARRATOR: Next time on Virtue Valley... Ruby is throwing the shiniest, most grown-up party in the valley. And she has some rules for her mama.
+RUBY (worried, look=applewood): Mama, please. No old songs. No old stories. And please do not call me little blossom.
 APPLEWOOD (loving, slow, look=ruby): I'll try, my little blossom.
 RUBY (embarrassed, look=camera): Mama!
-NARRATOR: Why is Mother Applewood's big branch so crooked? And why do her old ways make Ruby want to hide?
+NARRATOR: Will Ruby's shiny new party be a hit? And what is the secret of Mother Applewood's crooked old branch?
 @pause 1
 NARRATOR (slow): Until then, be brave and kind. Goodbye, friends!
 

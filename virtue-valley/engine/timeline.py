@@ -114,6 +114,33 @@ def chorus_speakers(onstage):
     return kids
 
 
+SLEEPY = ("sleep", "nap", "doze")
+
+
+def chorus_map(seg):
+    """For every ALL line in a segment: the young friends on stage *and awake* when it is said.
+    A friend asleep (or dozing) under the blanket keeps quiet; a tumble or any waking pose rejoins.
+    Both passes use this, so the voices registered are exactly the voices laid out."""
+    onstage, asleep, out = set(), set(), {}
+    for it in seg.items:
+        if it.kind == "dir" and it.args:
+            n, who = it.name, it.args[0]
+            if n in ("cast", "enter"):
+                onstage.add(who)
+                asleep.discard(who)
+            elif n == "exit":
+                onstage.discard(who)
+                asleep.discard(who)
+            elif n == "pose" and len(it.args) > 1:
+                (asleep.add if it.args[1] in SLEEPY else asleep.discard)(who)
+            elif n == "action" and len(it.args) > 1 and it.args[1] == "tumble":
+                asleep.discard(who)          # a tumble lands them sitting up, awake
+        elif it.kind == "line" and it.speaker == "ALL":
+            awake = onstage - asleep
+            out[id(it)] = awake if awake & set(KIDS) else onstage
+    return out
+
+
 CHORUS_LEAD = None     # v3: the episode's focus character leads the chorus, a little louder
 CHOIR = list(KIDS)     # who voices the automatic chorus lines (mantra, verse, bye-bye)
 
@@ -308,8 +335,9 @@ def compile_episode(ep, onstage_lookup=None):
             if it.kind == "dir" and it.name in ("cast", "enter") and it.args:
                 onstage.add(it.args[0])
         onstage_by_seg.append(onstage)
+        cmap = chorus_map(seg)
         for l in spoken_lines(seg):
-            reg_line(l, onstage)
+            reg_line(l, cmap.get(id(l), onstage))
         if seg.type == "QUESTION":
             f = seg.fields
             opts = f"A: {f['A']}. B: {f['B']}." + (f" Or C: {f['C']}." if "C" in f else "")
@@ -395,6 +423,7 @@ def compile_episode(ep, onstage_lookup=None):
             last_spk = None
             onstage = set()
             spoke = False
+            cmap = chorus_map(seg)
             for it in seg.items:
                 if it.kind == "dir":
                     if not spoke and it.name in ("prop", "give", "pose") or (not spoke and it.name == "fx" and it.args[0] == "spots"):
@@ -437,9 +466,10 @@ def compile_episode(ep, onstage_lookup=None):
                     if last_spk is not None:
                         t += gap
                     if it.speaker == "ALL":
-                        keys = [synth.add(it.text, k, it.emotion, it.delivery) for k in chorus_speakers(onstage)]
+                        awake = cmap.get(id(it), onstage)
+                        keys = [synth.add(it.text, k, it.emotion, it.delivery) for k in chorus_speakers(awake)]
                         clip = clip_of(keys)
-                        actors = [k for k in KIDS if k in onstage]
+                        actors = [k for k in KIDS if k in awake]
                     else:
                         clip = synth.get(synth.add(it.text, it.speaker, it.emotion, it.delivery))
                         actors = [] if it.speaker in ("NARRATOR", "HOST") else [it.speaker]

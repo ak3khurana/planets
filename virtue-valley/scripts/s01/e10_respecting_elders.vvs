@@ -4,50 +4,75 @@ EPISODE: 10
 VIRTUE: Respecting Elders
 TITLE: Grandpa Bo's Long Walk
 MANTRA: Listen to elders with love — their wisdom lights the way.
-LOGLINE: On Grandpa Bo's once-a-year Long Walk, the fast young friends race ahead, copy his slow steps and never let him finish, until they take the wrong path at the three gray stones and land in the Bramble Bog, where a slow, kind buffalo sits down in the mud and tells them how his own grandpa once found him in the very same spot.
-THUMB_TEXT: TOO SLOW, GRANDPA?
+LOGLINE: On Grandpa Bo's once-a-year Long Walk, the speedy young friends giggle at his slow steps and never let him finish his story about the snail who beat him in a race, until a shortcut at the three gray stones plops them all into the Bramble Bog, and they discover that the slow story they kept interrupting was the way out all along.
+THUMB_TEXT: BEATEN BY A SNAIL?
 THUMB_CHAR: dash
-THUMB_EMOTION: embarrassed
+THUMB_EMOTION: surprised
 THUMB_PROP: mud
 THUMB_SETTING: pond
 
-# Open loops: (1) how did the friends get stuck in the Bramble Bog? (cold open -> Ch4 -> Ch5)
-#             (2) what was Grandpa Bo trying to say about the three gray stones? (cold open -> Ch1 -> Ch2 -> Ch4 -> Story Stone)
-#             (3) the snail story nobody lets him finish: what happened at the finish line? (Ch2 -> resolution, Pip retells it)
-#             (4) the ticking clock and the promise: a surprise waits at stop eleven, but only if they reach the
-#                 top by sunset (Ch1 -> bog -> One Slow Hoof -> Stop Number Eleven: you can see the whole valley)
-#             (5) the Big Question: why listen to elders, even when they're slow? (recap -> Story Stone -> SEED)
-# Visible feeling: Bo's shoulders dropping at each giggle; Bo sitting alone by the path under falling leaves; the mud
-# holding tighter the more the friends hurry. The way out of the mud is the elder's slow wisdom itself.
-# Staging: Bo SITS alone by the path (Ch3) and sits down in the mud (Ch5 -> One Slow Hoof), then gets up to lift Pip;
-# the racers flop down at Halfway Meadow, Miss Olive has them stand and sit; everyone sits for the hilltop supper.
-# Cycle: "I'm the fastest... and I cannot move" (cold open) -> "the slowest walk, and the best day" (hilltop).
-# Not a finale: ten of twenty is halfway. The bog is sticky and silly, never dangerous.
+# Open loops: (1) how did seven friends end up stuck in the Bramble Bog? (cold open -> Ch4 -> Ch5)
+#             (2) the snail who beat Grandpa Bo in a race: who won, and how? (cold open -> Ch1 -> Ch2 -> Ch3 -> Story Stone)
+#             (3) what was Grandpa Bo trying to say about the three gray stones? (Ch1 -> Ch2 -> Ch4 -> the twist in the bog)
+#             (4) the promise: a surprise at stop eleven, but only by sunset (Ch1 -> bog -> Stop Number Eleven: the whole
+#                 valley, and the Virtue Tree's nine lights far away)
+#             (5) Benny's snack stops: "Are any of them snack stops?" (Ch1 -> Ch2 -> Ch4 -> honey cakes at stop eleven)
+#             (6) the Big Question: why listen to elders, even when they're slow? (recap -> Story Stone -> SEED)
+# Fun: signature set piece = the Bramble Bog escape attempts (Cody hurries and sinks, Brij's rope with nobody on the other
+#      end, Gigi's big jump) and then the slow-motion copy-me escape, where Cody goes too fast, sinks again, then pops out.
+#      Running gags: the snail story nobody lets Bo finish (three interruptions, each one clue further); "We know, we
+#      know!"; the frog(s) on Benny's head (the frog Ep 13 calls back); Benny's snack stops; Bo's spectacles; Shelly's
+#      small voice nobody hears, until she is LOUD ("Everybody! Stop! Wiggling!"); Pip's left wing / right wing;
+#      the Rabbit, Buffalo, Snail game with a surprise "Owl!" ending. Laughing WITH, never at: the mocking copy in Ch2 is
+#      shown as sneaky (hands over mouths, Bo's face falls); every real laugh includes the one the joke is on.
+# First second: SPLASH, and the fastest runner in the valley windmills in the mud: "I'm not moving!"
+# Twist (about 60%): in the bog, Brij's notebook scraps of the snail story ("three gray stones... the snail went left, I
+#      went right, because right looked shorter... very squishy") show the snail story was the warning all along. A second
+#      surprise: Pip was never stuck (too light to sink); he stayed in the mud so his friends would not be stuck alone,
+#      just as Grandpa Rowan sat down in the mud with young Bo.
+# Ending: the Slow Buffalo Parade up the left path (copying Bo with love now); stop eleven's view; honey cakes (finally a
+#      snack stop); Pip tells the snail story in one breath; Bo's spectacles stayed on his nose all day: "Nobody was in a
+#      hurry." Everyone laughs, Bo loudest. Cycle: "the fastest runner... and I'm not moving!" -> "the slowest walker...
+#      and I made it to the top!"
+# Bo's Story Stone: the snail race on his first Long Walk with slow Grandpa Rowan ("go left, never right"; "I know, I
+# know!"); stuck in this very bog with a frog on his head; Rowan's slow steps, sitting down in the mud, "lean back, lift
+# one hoof"; and at the top of Lookout Hill, the snail was already waiting.
+# Staging: Gigi and others tumble and sit in the mud, standing back up before the escape; Bo SITS alone by the path (Ch3)
+# and sits down in the mud (Ch6 -> One Slow Hoof), then stands; Benny DOZES at Halfway Meadow; the class stands, plays
+# and sits; everyone sits for the hilltop supper. The bog is sticky and silly, never dangerous.
 
-# ---------------------------------------------------------------- HOOK: stuck in the mud
+# ---------------------------------------------------------------- HOOK: splash! the fastest runner cannot move
 === COLD_OPEN | setting=pond | time=day | music=tension
 @prop mud 0.24
 @prop mud 0.5
 @prop mud 0.76
 @cast lily 0.1 worried facing=right
-@cast dash 0.2 worried facing=right
+@cast dash 0.22 surprised facing=right
 @cast gracie 0.32 worried facing=right
-@cast pip 0.44 worried facing=right
+@cast pip 0.44 thinking facing=right
 @cast ruby 0.56 worried facing=left
 @cast sunny 0.68 worried facing=left
 @cast ezra 0.8 worried facing=left
 @sfx splash
-@action dash shake
-DASH (worried, shout, look=camera): Help! I'm the fastest runner in the valley, and I cannot move!
-GRACIE (worried, look=dash): Leaping lettuce! My hooves are stuck like jam in a jar!
-NARRATOR (whisper): Deep in the Bramble Bog, the mud is thick, and sticky, and very, very slow.
-SUNNY (surprised, look=ruby): And there's a frog sitting on my head.
+@fx splash
+@action dash flail
+DASH (surprised, shout, look=camera): [gasp] Whoa! I'm the fastest runner in the valley... and I'm not moving!
 @sfx boing
-PIP (thinking, look=dash): Grandpa Bo tried to tell us about three gray stones. But we never let him finish.
-DASH (guilty, look=pip): Because he was too slow. And his stories were too long.
-@pause 1
+@action gracie tumble
+GRACIE (surprised, look=dash): Leaping lettuce! I jumped in to save you. Now I'm stuck too!
+@sfx boing
+@emote sunny exclaim
+SUNNY (surprised, look=camera): And a frog just landed on my head.
+@pause 0.6
+SUNNY (thinking, look=camera): He looks very comfortable.
+@action pip giggle
+NARRATOR (whisper): Deep in the Bramble Bog, the mud is thick, and sticky, and very, very slow.
+EZRA (worried, look=ruby): I measured twice. And I still stepped in it.
+PIP (thinking, look=dash): Grandpa Bo tried to tell us about three gray stones. And a snail. But we never let him finish.
+DASH (embarrassed, look=pip): Because he was too slow!
+@pause 0.6
 NARRATOR: Just this morning, these friends set out on Grandpa Bo's Long Walk.
-NARRATOR: So how did they end up stuck in the mud? And what was Grandpa Bo trying to tell them?
+NARRATOR: So how did they end up in the mud? And who is the snail that beat Grandpa Bo in a race?
 @sfx whoosh
 
 === TITLE
@@ -59,27 +84,28 @@ NARRATOR: So how did they end up stuck in the mud? And what was Grandpa Bo tryin
 @sfx birds
 BARNABY (happy, wave, look=camera): Good morning, little ones. Welcome back to the Great Virtue Tree.
 PIP (excited, bounce, look=barnaby): Can I count? I'll count slowly. Slow is my best speed.
-BARNABY (happy, nod, look=pip): Go ahead, Pip.
+BARNABY (happy, nod, look=pip): Go ahead, Pip. Take all the time you need.
 @action pip point
-PIP (thinking, look=camera): Gold, blue, pink, green, orange, teal, purple, red... and soft green!
+PIP (thinking, slow, look=camera): Gold... blue... pink... green...
+@pause 0.6
+PIP (worried, look=barnaby): Grandpa, is this too slow?
+BARNABY (joyful, look=pip): [chuckle] Pip, nothing is too slow at the Virtue Tree.
+PIP (thinking, look=camera): Orange, teal, purple, red... and soft green!
 @fx sparkles
 @sfx chime
 PIP (joyful, hop, look=camera): Nine of twenty!
-BARNABY (proud, point): Soft green is the newest. For the day Ruby listened to her mama's story, all the way to the end.
-PIP (happy, look=barnaby): And the crooked branch was the strongest one!
-BARNABY (thinking, look=camera): Today's root is respecting our elders. Grandmas, grandpas, and all the older folks who walked the path before us.
-PIP (thinking, look=barnaby): Like you, Grandpa? You walked lots of paths.
-BARNABY (happy, look=pip): Lots and lots. Slowly.
+BARNABY (proud, point): Soft green, for the day Ruby listened to her mama, all the way to the end.
+BARNABY (thinking, look=camera): Today's root is respecting our elders. The grandmas and grandpas who walked the path before us.
 BARNABY (thinking, look=camera, shot=close): So here's my question. Why should we listen to our elders, even when they talk slowly, and walk slowly?
 BARNABY (happy, look=camera): Keep this question in your pocket.
-PIP (proud, look=camera): Under my wing. With the other nine.
+PIP (proud, look=camera): Under my wing. With the other nine. Slowly.
 
-# ---------------------------------------------------------------- CH 1: the want (go fast); the promise at stop eleven; the first interruption
+# ---------------------------------------------------------------- CH 1: the want (go fast); the promise at stop eleven; snail story, try one
 === STORY | setting=cottage | time=dawn | music=playful | chapter="Eleven Stops"
 @caption That same morning...
 @cast ezra 0.06 happy facing=right
 @cast lily 0.14 happy facing=right
-@cast sunny 0.22 happy facing=right
+@cast sunny 0.22 sleepy facing=right
 @cast ruby 0.3 happy facing=right
 @cast gracie 0.38 excited facing=right
 @cast dash 0.46 excited facing=right
@@ -90,32 +116,46 @@ PIP (proud, look=camera): Under my wing. With the other nine.
 @fx specs_up barnaby
 @sfx birds
 BARNABY (happy, look=camera): Good morning! Today is my Long Walk. Once a year, all the way around the valley, to the top of Lookout Hill.
-DASH (excited, bounce, look=barnaby): Race you to the top!
+DASH (excited, bounce, look=barnaby): Race you to the top! Ready, set, go!
+@run dash 0.98
+@exit dash to=right
+@sfx whoosh
+@pause 1.2
+@enter dash 0.46 from=right embarrassed
+DASH (embarrassed, look=barnaby): Which way is the top?
+ALL (joyful, laugh): [laugh]
 BARNABY (happy, headshake, look=dash): It's not a race, Cody. It's a walk. A long, slow walk, with eleven stops, and a story at every one.
 GRACIE (worried, look=dash): Eleven stories?
-SUNNY (happy, look=barnaby): Do the stops have snacks?
+SUNNY (sleepy, look=barnaby): Are any of them snack stops?
+BARNABY (happy, look=sunny): Stop number eleven.
+@action sunny doubletake
+SUNNY (surprised, look=camera): Eleven? That's bananas. I'll be a dried banana by then.
+@action pip giggle
 MAPLE (happy, look=sunny): I'll meet you at the top with a picnic supper. Bo always gets there just as the sun goes down.
 BARNABY (thinking, look=pip): And at stop number eleven, there's a surprise. But only if we get there by sunset.
 PIP (surprised, look=barnaby): What kind of surprise?
 BARNABY (happy, look=pip): The kind you have to walk to.
 BARNABY (thinking, look=camera): Now, before we go. Where did I put my spectacles?
-ALL (happy): On your head!
+ALL (happy, point): On your head!
 @action barnaby reach
 @fx specs_down barnaby
-BARNABY (happy, look=pip): So they are. Thank you, little ones.
-BARNABY (thinking, look=dash): Now, one important thing. When we get to the three gray stones, remember to...
-DASH (excited, look=gracie): Come on! Let's go!
+BARNABY (joyful, look=pip): [chuckle] So they are. They always get there before me.
+BARNABY (thinking, look=dash): Now. Did I ever tell you about the snail who beat me in a race? It all started at three gray stones...
+DASH (excited, look=gracie): We know, we know! A snail beat Grandpa! Come on, let's go!
 @run dash 0.98
 @run gracie 0.98
 @exit dash to=right
 @exit gracie to=right
+PIP (excited, hop, look=barnaby): We know, we know!
+@run pip 0.98
+@exit pip to=right
 @pause 0.6
-BARNABY (happy, look=maple): Well. I'll tell them at the next stop.
-MAPLE (loving, look=barnaby): Oh, my stars and butter. Such a hurry.
-EZRA (happy, look=barnaby): I'll walk with you, Grandpa. For a little while.
-NARRATOR: Remember those three gray stones. They're going to matter.
+BARNABY (happy, look=maple): Well. I'll finish it at the next stop.
+@give notebook ezra
+EZRA (happy, look=barnaby): I'll walk with you, Grandpa. I'm writing down every stop.
+NARRATOR: Remember that snail. And remember those three gray stones. They are going to matter.
 
-# ---------------------------------------------------------------- CH 2: the test (patience); the wrong turn begins (copying, interrupting)
+# ---------------------------------------------------------------- CH 2: the test (patience); snail story, try two; the mocking copy (laughing AT)
 === STORY | setting=forest | time=day | music=playful | chapter="The Snail Story"
 @caption Stop number two...
 @cast pip 0.12 happy facing=right
@@ -126,26 +166,33 @@ NARRATOR: Remember those three gray stones. They're going to matter.
 @cast gracie 0.52 tired facing=right
 @cast dash 0.6 tired facing=right
 @cast barnaby 0.78 happy facing=left
+@give notebook ezra
 @sfx birds
 NARRATOR: Grandpa Bo walked very slowly. One big hoof. Then the other.
 @action dash hips
 DASH (tired, look=camera): We've been waiting forever. Maybe two forevers.
-BARNABY (happy, look=pip): This is stop number two. Did I ever tell you about the snail who beat me in a race?
-GRACIE (tired, sigh, look=barnaby): Yes, Grandpa. Two times.
-BARNABY (happy, look=gracie): Well, it was a very fast snail. And a very hot day. And right before the finish line, I...
+EZRA (proud, look=dash): Four hundred and twelve steps since the cottage. I counted.
+SUNNY (happy, look=barnaby): Is this a snack stop?
+BARNABY (happy, look=sunny): This is a story stop.
+SUNNY (sad, sigh, look=camera): [sigh] Stories are not crunchy.
+BARNABY (happy, look=pip): Now, about that snail. We lined up at the three gray stones. The snail went left. But I went right, because right looked shorter...
+GRACIE (tired, look=barnaby): Is this the part where the snail wins?
+BARNABY (happy, look=gracie): Well, it was a very hot day. And the right path got very...
 @action dash sigh
-NARRATOR: And while Grandpa Bo talked, Cody began to copy him.
+NARRATOR: And while Grandpa Bo talked, Cody had an idea. Not a kind one.
 @emotion dash sneaky
-DASH (sneaky, slow, look=gracie): Look at me. I'm a slow old buffalo. One big hoof.
+@move dash 0.9
+DASH (sneaky, slow, look=gracie): Look at me. I'm a slow old buffalo. One... big... hoof.
+@action dash lean
 @action gracie cover
 GRACIE (sneaky, look=dash): Now, where did I put my spectacles?
 @action sunny cover
 @action ruby cover
-NARRATOR: The friends giggled. And Grandpa Bo heard every giggle.
-@emotion barnaby sad
 PIP (excited, bounce, look=barnaby): Too slow, Grandpa! Too slow!
+NARRATOR: The friends snickered behind his back. And Grandpa Bo heard every snicker.
+@emotion barnaby sad
 @pause 1.2
-BARNABY (thinking, look=dash): Now, about the three gray stones. When you get there...
+BARNABY (sad, look=dash): Now, about those three gray stones. When you get there, remember...
 DASH (excited, look=barnaby): We know, we know! Can we go on ahead?
 NARRATOR (whisper): They did not know. Not one of them.
 
@@ -155,11 +202,11 @@ Q: Grandpa Bo walks slowly and tells long stories. What would you do?
 A: Run on ahead without him
 B: Walk beside him and listen to his story
 C: Copy his slow walk to make friends laugh
-NARRATOR: Your legs want to go fast. What would you do? Say A, B, or C out loud!
+NARRATOR: Your legs want to zoom. Your ears want to wander. What would you do? Say A, B, or C out loud!
 @countdown
-NARRATOR: Waiting for someone slower takes patience. Let's see what the friends do.
+NARRATOR: Waiting for someone slower takes patience. And a slow story can hide something important. Let's see.
 
-# ---------------------------------------------------------------- CH 3: the consequence lands (Bo left behind, sitting alone)
+# ---------------------------------------------------------------- CH 3: the consequence lands (Bo left behind, sitting alone; the snail, try three)
 === STORY | setting=forest | time=day | music=sad | chapter="Go On Ahead"
 @cast barnaby 0.24 sad facing=right
 @cast lily 0.42 worried facing=left
@@ -191,48 +238,67 @@ NARRATOR (whisper): And Grandpa Bo sat down beside the path, all by himself.
 @fx leaves_fall
 @give story_stone barnaby
 NARRATOR (slow): Grandpa Bo has walked this path for sixty years. He knows every root, every puddle, and every wrong turn.
-BARNABY (sad, whisper, look=camera): I hope they wait for me at the three gray stones.
+NARRATOR: Then something came sliding up the path beside him. A little snail. Very, very slowly.
+BARNABY (happy, look=camera): [chuckle] Well, hello. Your great-great-great-grandpa beat me in a race, you know.
+@pause 0.8
+BARNABY (loving, whisper, look=camera): I hope my young friends wait for me at the three gray stones.
 @pause 1.2
 
-# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: slow steps, fast hops)
-=== STORY | setting=meadow | time=day | music=playful | chapter="Halfway Meadow"
+# ---------------------------------------------------------------- WIGGLE BREAK (inside the story: Rabbit, Buffalo, Snail... Owl!)
+=== STORY | setting=meadow | time=day | music=playful | chapter="Rabbit, Buffalo, Snail"
 @caption Halfway Meadow...
-@cast pip 0.14 happy
-@cast gracie 0.26 happy
-@cast dash 0.38 proud
-@cast sunny 0.5 happy
-@cast ruby 0.62 guilty
-@cast ezra 0.74 happy
+@cast pip 0.14 tired facing=right
+@cast gracie 0.26 tired facing=right
+@cast dash 0.38 proud facing=right
+@cast sunny 0.5 sleepy facing=right
+@cast ruby 0.62 guilty facing=right
+@cast ezra 0.74 happy facing=right
 @pose pip sit
 @pose gracie sit
 @pose dash sit
-@pose sunny sit
+@pose sunny doze
 @pose ruby sit
 @pose ezra sit
 @enter olive 0.88 from=right happy
 OLIVE (surprised, look=dash): Who-who! Halfway already? But where's Bo?
 DASH (proud, look=olive): Way back there. He's too slow. He told us to go on ahead.
-OLIVE (thinking, look=dash): Did he, now. Well, those legs have been zooming. Up you get! You too, at home. Stand up!
+OLIVE (thinking, look=dash): Did he, now. Well, let's play a game. Up you get! You too, at home. Stand up!
 @pose pip stand
 @pose gracie stand
 @pose dash stand
-@pose sunny stand
 @pose ruby stand
 @pose ezra stand
-OLIVE (happy, slow): First, walk like a big, slow buffalo. Big, heavy steps. Stomp, stomp.
-@action gracie lean
-@action ezra lean
-@pause 1
-OLIVE (excited, hop): Now hop like a speedy rabbit! Hop, hop, hop!
+@sfx snore
+PIP (thinking, look=camera): Benny is already playing snail.
+@pose sunny stand
+SUNNY (surprised, look=olive): I'm up! I'm up! I'm a rabbit!
+@action pip giggle
+OLIVE (happy, look=camera): When I say rabbit, hop fast. When I say buffalo, stomp slow. And when I say snail... slowest of all!
+OLIVE (excited, shout): Rabbit!
 @action dash hop
 @action pip hop
-PIP (excited, hop): I'm a speedy chick!
-OLIVE (joyful, wiggle): Now wiggle your whole self, from your ears to your toes!
-@action sunny wiggle
-@action ruby wiggle
-SUNNY (happy, wiggle): Bananas are great wigglers. Look at me go!
+@action gracie hop
+OLIVE (happy, slow): Buffalo!
+@action ezra lean
+@action ruby lean
+SUNNY (happy, slow): Stomp... stomp...
+OLIVE (thinking, whisper): Snail.
+@pause 1.2
+NARRATOR: Everybody froze. Everybody except Cody.
+@action dash shake
+DASH (determined, look=olive): I'm being a snail! A very fast snail!
+OLIVE (excited, shout): And now... owl! Turn your head all the way around!
+@action dash spin
+@action gracie spin
+@pause 0.5
+@action dash tumble
+@sfx boing
+DASH (surprised, look=camera): Whoa. The whole meadow is spinning.
+ALL (joyful, laugh): [laugh]
+OLIVE (joyful, giggle, look=dash): [chuckle] Only owls can do that one, Cody.
+@pose dash stand
 @music pastoral
-OLIVE (loving, breathe, slow): One slow breath in, slow like a buffalo...
+OLIVE (loving, breathe, slow): Now one slow breath in, slow like a buffalo...
 @pause 2
 OLIVE (loving, slow): ...and out. Now sit down, gently.
 @pose pip sit
@@ -241,13 +307,12 @@ OLIVE (loving, slow): ...and out. Now sit down, gently.
 @pose sunny sit
 @pose ruby sit
 @pose ezra sit
-@pause 1
-OLIVE (thinking, look=dash): Slow walkers see things fast walkers miss. Let's think it through together. Did Bo tell you anything about the way ahead?
-DASH (happy, shrug, look=olive): Something about stones. We'll figure it out.
+@pause 0.8
+OLIVE (thinking, look=dash): Let's think it through together. Did Bo tell you anything about the way ahead?
+DASH (happy, shrug, look=olive): Something about a snail. And some stones. We'll figure it out.
 OLIVE (thinking, look=camera): Who-who. I think I'll fly back and walk with Bo for a while.
 @exit olive to=left
 @enter lily 0.04 from=left sad
-@move lily 0.08
 LILY (sad, look=ruby): Grandpa was sitting all alone. Under the falling leaves.
 RUBY (guilty, look=lily): Maybe we should have waited.
 @pose dash stand
@@ -266,15 +331,19 @@ DASH (determined, look=ruby): No time for waiting! Next stop, the three gray sto
 @cast gracie 0.64 excited facing=left
 @cast dash 0.72 excited facing=left
 @cast sunny 0.8 happy facing=left
+@give notebook ezra
 NARRATOR: Then the path came to three gray stones. And there, it split in two.
 GRACIE (thinking, point, look=dash): One path goes left, up the hill, around and around. Long and twisty.
 DASH (excited, point, look=gracie): And one path goes right, straight down. Short and easy!
-EZRA (thinking, look=camera): Grandpa tried to tell me about these stones. But I was busy counting his steps. Four hundred and twelve.
+EZRA (thinking, look=camera): Grandpa said something about these stones. I wrote it down.
+EZRA (thinking, look=ruby): It says, "It all started at three gray stones." Then Cody said, "We know, we know."
 RUBY (worried, look=dash): We never let him finish. Not even once.
-LILY (shy, look=dash): Maybe we should wait for Grandpa.
+@action pip shrug
+PIP (thinking, look=camera): Which way is left? Is it this wing? Or that wing?
+LILY (shy, whisper, look=dash): Maybe we should wait for Grandpa.
+NARRATOR: But Shelly's voice was very small. And nobody heard it.
+SUNNY (happy, look=pip): Short and easy sounds like a snack stop to me.
 DASH (excited, headshake, look=lily): Waiting is slow! Right is faster. Right is right there!
-PIP (thinking, look=camera): Which one is left? I never know which one is left.
-SUNNY (happy, look=pip): Short and easy sounds good to me.
 GRACIE (excited, look=camera): Follow me! Easy-peasy!
 @exit gracie to=right
 @exit dash to=right
@@ -285,76 +354,143 @@ GRACIE (excited, look=camera): Follow me! Easy-peasy!
 @emotion lily worried
 @exit lily to=right
 @pause 0.6
-NARRATOR: The right path was short. And it was easy. And then, it got squishy.
+NARRATOR: The right path was short. And it was easy. And then... it got squishy.
 
-# ---------------------------------------------------------------- CH 4b: the consequence grows (hurrying makes it worse; the sun is sinking)
-=== STORY | setting=pond | time=day | music=tension | chapter="The Bramble Bog"
+# ---------------------------------------------------------------- CH 5: the Bramble Bog (slapstick escapes; Shelly is loud; THE TWIST)
+=== STORY | setting=pond | time=day | music=playful | chapter="The Bramble Bog"
 @prop mud 0.24
 @prop mud 0.5
 @prop mud 0.76
 @cast lily 0.1 worried facing=right
-@cast dash 0.2 worried facing=right
+@cast dash 0.22 worried facing=right
 @cast gracie 0.32 worried facing=right
-@cast pip 0.44 worried facing=right
+@cast pip 0.44 thinking facing=right
 @cast ruby 0.56 worried facing=left
 @cast sunny 0.68 worried facing=left
 @cast ezra 0.8 worried facing=left
 @sfx splash
-NARRATOR: And that's how they ended up stuck in the Bramble Bog.
-DASH (determined, shake, look=camera): I'll just hurry out! Faster, faster!
+NARRATOR: And that's how seven friends ended up in the Bramble Bog.
+DASH (determined, shake, look=camera): No problem! I'll just hurry out! Faster, faster!
+@action dash flail
 @sfx slide
 DASH (surprised, look=gracie): I'm sinking! The more I hurry, the stucker I get!
 PIP (thinking, look=dash): Stucker is a word now.
-GRACIE (worried, look=camera): I can climb anything. But I cannot climb out of mud!
-SUNNY (sad, look=gracie): And that frog is still sitting on my head.
+@give rope ezra
+EZRA (determined, look=ruby): I have a plan. And a rope! Everybody grab on.
+EZRA (proud, look=camera): Measure twice, pull once!
+ALL (determined): One, two, three... pull!
+@action ezra lean
+@action ruby lean
+@action sunny lean
+@pause 0.5
 @sfx boing
+@action ezra tumble
+@action ruby tumble
+@action sunny tumble
+@sfx splash
+NARRATOR: There was just one problem. Everybody was pulling. And nobody was on the other end.
 @pause 0.6
-EZRA (worried, point, look=ruby): Look at the sun. It's already sliding down. We'll never reach the top by sunset.
-RUBY (guilty, look=gracie): If we had listened to Grandpa, we would know the way.
-LILY (sad, look=camera): I noticed something. Nobody here knows the way out. Only Grandpa does.
-EZRA (guilty, look=lily): And he's way back there. Because we left him behind.
+@drop rope
+GRACIE (determined, look=camera): My turn! Goats can jump out of anything!
+@action gracie jump
+@sfx boing
+@pause 0.4
+@sfx splash
+@fx splash
+@action gracie tumble
+GRACIE (surprised, look=dash): Anything... except mud.
+@pause 0.6
+SUNNY (surprised, look=camera): Now I'm covered in mud. I'm a chocolate banana.
+ALL (joyful, laugh): [laugh]
+@action sunny laugh
+@pose gracie stand
+@pose ezra stand
+@pose ruby stand
+@pose sunny stand
+LILY (shy, whisper): I noticed something...
+NARRATOR: But everybody was too busy wiggling.
+@action dash shake
+@action gracie shake
+@action pip wiggle
+LILY (determined, shout, look=camera): Everybody! Stop! Wiggling!
+@pause 0.8
+NARRATOR: Everybody froze. Even the frog.
+LILY (shy, look=dash): The more we wiggle, the deeper we sink. So let's be very, very still.
+@action dash doubletake
+DASH (surprised, look=lily): Shelly! I did not know you could be that loud!
+LILY (shy, giggle, look=dash): [chuckle] Me neither.
+@music tension
+EZRA (worried, point, look=ruby): But look at the sun. It's already sliding down. We'll never reach the top by sunset.
+RUBY (guilty, look=ezra): If only we had let Grandpa finish his story.
+@give notebook ezra
+EZRA (thinking, look=ruby): Wait. I wrote down every bit he told us.
+EZRA (thinking, slow): Stop one. "It all started at three gray stones."
+EZRA (thinking, slow): Stop two. "The snail went left. But I went right, because right looked shorter. And the path got very..."
+@pause 0.8
+PIP (thinking, look=camera): Very what?
+@sfx slide
+SUNNY (surprised, look=pip): Very squishy?
+@pause 0.6
+@music mystery
+RUBY (surprised, gasp, look=ezra): [gasp] Three gray stones. Right looked shorter. Squishy! Grandpa's story was never just about a snail!
+@action dash doubletake
+DASH (surprised, look=camera): It was about this bog! He was telling us the way... the whole time!
+LILY (sad, look=camera): And we kept saying, "We know, we know."
+PIP (worried, look=dash): We did not know. Not even a little bit.
 @pause 1
-PIP (loving, look=camera): He'll come. Grandpa's slow, but he always comes.
-@pause 1
+NARRATOR (slow): So what happened to young Grandpa Bo, stuck in the Bramble Bog? And how did he ever get out?
 
-# ---------------------------------------------------------------- QUESTION 2 (think)
-=== QUESTION | kind=think | seconds=6
-Q: Why do you think Grandpa Bo kept trying to tell the friends about the three gray stones?
-A: He just wanted to tell a long story
-B: He knew the way, and wanted to keep them safe
-C: He wanted everybody to walk slowly
-NARRATOR: Grandpa kept trying to tell them. And the friends kept running. Why did he keep trying? Think...
+# ---------------------------------------------------------------- QUESTION 2 (predict)
+=== QUESTION | kind=predict | seconds=6
+Q: Long ago, young Grandpa Bo got stuck in this very bog. How do you think he got out?
+A: He hurried and wiggled as fast as he could
+B: Someone slow and wise came, and showed him the way
+C: He is still stuck there
+NARRATOR: Young Grandpa Bo was stuck in the mud. How did he get out? Think, and say A, B, or C!
 @countdown
-NARRATOR: Elders have walked the path before us. Their slow words can keep our feet out of the mud.
+NARRATOR: Well, it's not C. Grandpa Bo is not in the mud. At least... not yet.
 
-# ---------------------------------------------------------------- CH 5: the mentor sits down in the mud
+# ---------------------------------------------------------------- CH 6: slow, heavy steps (a frog fake-out); the elder sits down in the mud
 === STORY | setting=pond | time=day | music=warm | chapter="Slow, Heavy Steps"
-@prop mud 0.24
-@prop mud 0.5
-@prop mud 0.76
-@cast lily 0.1 worried facing=right
-@cast dash 0.2 worried facing=right
-@cast gracie 0.32 worried facing=right
-@cast pip 0.44 worried facing=right
-@cast ruby 0.56 worried facing=right
-@cast sunny 0.68 worried facing=right
-@cast ezra 0.76 worried facing=right
+@prop mud 0.2
+@prop mud 0.43
+@prop mud 0.64
+@prop mud 0.9
+@cast lily 0.08 worried facing=right
+@cast dash 0.18 worried facing=right
+@cast gracie 0.28 worried facing=right
+@cast pip 0.38 worried facing=right
+@cast ruby 0.48 worried facing=right
+@cast sunny 0.58 worried facing=right
+@cast ezra 0.68 worried facing=right
 NARRATOR: Then the friends heard something. Slow, heavy steps.
 @sfx knock
 @pause 0.6
 @sfx knock
+PIP (joyful, hop, look=camera): I know those steps!
+@sfx boing
+@emote sunny exclaim
+NARRATOR: Out of the reeds jumped... a very big frog. Right onto Benny's head.
+@pause 0.5
+SUNNY (thinking, look=camera): Now I have two frogs. I'm a frog hotel.
+@action ruby giggle
+@sfx knock
+@pause 0.6
+@sfx knock
 @enter barnaby 0.98 from=right happy
-@move barnaby 0.88
-@enter olive 0.96 from=right happy
-@move olive 0.95
-PIP (joyful, hop, look=barnaby): Grandpa! I told you! Slow, but he always comes!
+@move barnaby 0.9
+@enter olive 0.79 from=right happy
+PIP (joyful, hop, look=barnaby): Grandpa! Slow, but he always comes!
 BARNABY (happy, look=dash): Well, well. You found the Bramble Bog.
 DASH (worried, look=barnaby): Grandpa, pull us out! Quick!
 BARNABY (loving, headshake, look=dash): Not quick. First, I'm going to sit down.
 @pose barnaby sit
 @sfx splash
-GRACIE (surprised, look=barnaby): In the mud?
-BARNABY (happy, look=gracie): Somebody once sat in this very mud with me. Let me tell you a story from when I was a young calf.
+@fx splash
+GRACIE (surprised, gasp, look=barnaby): [gasp] In the mud?
+BARNABY (happy, look=gracie): [chuckle] At my age, mud is very comfortable. Like a warm bath. With frogs.
+ALL (joyful, laugh): [laugh]
+BARNABY (loving, look=dash): Now. Would you like to hear the end of the snail story?
 DASH (embarrassed, look=barnaby): Is it long?
 BARNABY (loving, look=dash): As long as it needs to be.
 @pause 0.8
@@ -362,147 +498,191 @@ BARNABY (loving, look=dash): As long as it needs to be.
 DASH (guilty, look=barnaby): Okay. We're listening, Grandpa. All the way to the end.
 OLIVE (loving, look=camera): Who-who. Now that's the sound of good listening.
 
-# ---------------------------------------------------------------- STORY STONE MEMORY: Grandpa Rowan's slow steps
-=== STORY | setting=pond | time=day | music=warm | chapter="Grandpa Rowan's Slow Steps"
-@prop mud 0.24
-@prop mud 0.5
-@prop mud 0.76
-@cast lily 0.1 happy facing=right
-@cast dash 0.2 guilty facing=right
-@cast gracie 0.32 guilty facing=right
-@cast pip 0.44 happy facing=right
-@cast ruby 0.56 happy facing=right
-@cast sunny 0.68 happy facing=right
-@cast ezra 0.76 happy facing=right
-@cast barnaby 0.88 loving facing=left
+# ---------------------------------------------------------------- STORY STONE MEMORY: the snail who beat me (Grandpa Rowan's slow steps)
+=== STORY | setting=pond | time=day | music=warm | chapter="The Snail Who Beat Me"
+@prop mud 0.2
+@prop mud 0.43
+@prop mud 0.64
+@prop mud 0.9
+@cast lily 0.08 happy facing=right
+@cast dash 0.18 guilty facing=right
+@cast gracie 0.28 guilty facing=right
+@cast pip 0.38 happy facing=right
+@cast ruby 0.48 happy facing=right
+@cast sunny 0.58 happy facing=right
+@cast ezra 0.68 happy facing=right
+@cast barnaby 0.9 loving facing=left
 @pose barnaby sit
 @give story_stone barnaby
 NARRATOR: Grandpa Bo turned his smooth Story Stone over in his muddy hooves.
-BARNABY (happy, look=dash): When I was a young calf, I was quick. Not as quick as you, Cody. But quick.
-BARNABY (happy): My grandpa, Grandpa Rowan, was the slowest buffalo in the valley. Every year he walked the Long Walk. And one year, he took me.
+BARNABY (happy, look=dash): When I was a young calf, I was quick. Not as quick as you, Cody. But oh, did I like to brag.
+BARNABY (happy): My grandpa, Grandpa Rowan, was the slowest buffalo in the valley. One year, he took me on the Long Walk.
+@memory on
 BARNABY (guilty): He stopped at every tree and told a story. I rolled my eyes. I copied his slow walk behind his back.
 @emotion gracie embarrassed
 BARNABY (guilty, look=camera): And I said, "Your stories are too long, Grandpa. And you're too slow."
 PIP (guilty, whisper, look=barnaby): Just like me. Too slow, Grandpa.
-BARNABY (sad, slow): Grandpa Rowan just said, "Go on ahead. But at the three gray stones, go left. Never right."
-BARNABY (embarrassed): Did I listen? No. I heard "go on ahead," and off I ran. At the stones, I went right. It looked shorter.
+BARNABY (happy, look=pip): At the three gray stones, we met a little snail. And I said, "I bet I can beat you to the top!"
+BARNABY (happy): The snail did not even look up.
+@action lily giggle
+BARNABY (sad, slow): Grandpa Rowan said, "At the three gray stones, go left. Never right. The right path ends in..."
+BARNABY (embarrassed, look=dash): And I said, "I know, I know!" And off I ran.
+DASH (guilty, whisper, look=gracie): That's what we said.
+BARNABY (embarrassed): The snail went left. I went right. It looked shorter. And then it got very squishy.
 RUBY (surprised, look=barnaby): Into the Bramble Bog?
-BARNABY (sad, nod, look=ruby): Right into this very mud. I pulled and pushed, and the more I hurried, the deeper I sank.
-BARNABY (sad): I was stuck there a long time. Cold, and muddy, and covered in burrs.
+BARNABY (sad, nod, look=ruby): Right into this very mud. I pulled and I pushed, and the more I hurried, the deeper I sank.
+BARNABY (sad): I was stuck there a long, long time. Cold, and muddy, with a frog on my head.
+@sfx knock
+@pause 0.5
 @sfx knock
 BARNABY (loving, slow): Then I heard it. Slow, heavy steps. It was Grandpa Rowan. Slow, but he always came.
 BARNABY (loving): He did not scold me. He sat right down in the mud beside me. And he told me a story.
 EZRA (surprised, look=barnaby): Just like you did, Grandpa.
-BARNABY (happy, nod, look=ezra): Just like I did. He told me about the day he got stuck in this bog, as a young calf.
-SUNNY (surprised, look=barnaby): That's bananas! Your grandpa got stuck here too?
-BARNABY (joyful, look=sunny): And his grandpa before him. And every one of them learned the same thing.
+BARNABY (happy, nod, look=ezra): Just like I did. He got stuck here too, when he was a calf. So did his grandpa!
 @music think
 BARNABY (thinking, look=camera, shot=close): Hurrying makes the mud hold tighter. Lean back. Lift one hoof, slowly. Then the other.
 BARNABY (happy): That time, I listened. All the way to the end. And out I came, one slow hoof at a time.
-BARNABY (loving): I walked beside him for the rest of the Long Walk. Eleven stops. Eleven stories. I still remember every one.
+@memory off
+PIP (thinking, look=barnaby): But Grandpa. Who won the race?
+@pause 0.6
+BARNABY (happy, look=pip): When Grandpa Rowan and I finally reached the top of Lookout Hill...
+BARNABY (joyful, laugh, look=pip): [laugh] The snail was already there. Waiting for us!
+ALL (joyful, laugh): [laugh]
+@action pip laugh
+BARNABY (happy, look=pip): The snail took the right way. Which was the left way.
+PIP (thinking, look=camera): Left was right. And right was wrong. I knew it.
 @pause 1
 @emotion dash thinking
-DASH (thinking, look=barnaby): You were not too slow, Grandpa. You knew the way. We just did not listen.
-BARNABY (proud, look=dash): You found that out yourself. Now, shall we find out if it works?
+DASH (thinking, look=barnaby): You were never too slow, Grandpa. You knew the way. We just did not listen.
+BARNABY (proud, look=dash): You found that out yourself. Now. Shall we see if it works?
 
-# ---------------------------------------------------------------- RESOLUTION 1: the elder's wisdom gets them out; sorry; grace
+# ---------------------------------------------------------------- RESOLUTION 1: copy me, slowly (the copying, transformed); Pip's surprise; sorry; grace
 === STORY | setting=pond | time=day | music=playful | chapter="One Slow Hoof"
-@prop mud 0.24
-@prop mud 0.5
-@prop mud 0.76
-@cast lily 0.1 determined facing=right
-@cast dash 0.2 determined facing=right
-@cast gracie 0.32 determined facing=right
-@cast pip 0.44 worried facing=right
-@cast ruby 0.56 determined facing=right
-@cast sunny 0.68 determined facing=right
-@cast ezra 0.76 determined facing=right
-@cast barnaby 0.88 happy facing=left
+@prop mud 0.2
+@prop mud 0.43
+@prop mud 0.64
+@prop mud 0.9
+@cast lily 0.08 determined facing=right
+@cast dash 0.18 determined facing=right
+@cast gracie 0.28 determined facing=right
+@cast pip 0.38 happy facing=right
+@cast ruby 0.48 determined facing=right
+@cast sunny 0.58 determined facing=right
+@cast ezra 0.68 determined facing=right
+@cast barnaby 0.9 happy facing=left
 @pose barnaby sit
-EZRA (determined, look=camera): Lean back. Lift one foot, slowly. Measure twice, pull once!
+BARNABY (happy, look=dash): Now, copy me. Nice and slow.
+DASH (surprised, look=barnaby): Copy you? But we copied you before. To be silly.
+BARNABY (loving, look=dash): This time, copy me to learn. That's the best kind of copying.
+BARNABY (happy, slow): Lean back...
 @action ezra lean
+@action gracie lean
+@action ruby lean
+@action lily lean
+ALL (determined, slow): Lean back...
+BARNABY (happy, slow): Now lift one hoof. Slowly.
 @sfx pop
 EZRA (joyful, look=barnaby): It worked!
-@action gracie lean
 @sfx pop
-GRACIE (joyful, look=camera): Leaping lettuce! Slow is the fast way!
-DASH (determined, slow, look=camera): One slow foot. Then the other.
-@action dash lean
+GRACIE (joyful, hop, look=camera): Leaping lettuce! Slow is the fast way!
 @sfx pop
-DASH (joyful, jump): I'm out! Slowly!
-@action ruby lean
-@action sunny lean
-@action lily lean
+RUBY (joyful, look=lily): Core-rect! I'm out!
 @sfx pop
-PIP (worried, look=barnaby): But I do not have hooves. Just tiny chick feet!
-@pose barnaby stand
-BARNABY (loving, reach, look=pip): Then I'll lift you, little one.
+LILY (happy, giggle): Me too!
+DASH (excited, fast, look=camera): Slow hoof, slow hoof, fast, fast, fast!
+@action dash flail
+@sfx slide
+DASH (embarrassed, look=camera): Oops. Stucker again.
+@action gracie giggle
+DASH (determined, slow, look=barnaby): One... slow... hoof.
+@pause 0.6
 @sfx pop
-PIP (joyful, hop): Peep!
+@action dash tumble
+@sfx boing
+DASH (joyful, look=camera): I'm out! I'm the slowest runner in the valley!
+@action dash laugh
+@pose dash stand
+BARNABY (joyful, laugh, look=dash): [laugh] Root-tastic, Cody!
+@sfx pop
+SUNNY (happy, look=camera): Out! And both frogs jumped off. Bye-bye, frogs!
+@pause 0.5
+@sfx boing
+SUNNY (surprised, look=camera): One came back.
+ALL (joyful, laugh): [laugh]
+BARNABY (happy, look=pip): Now you, Pip. Lean back, lift one...
+@action pip hop
+PIP (happy, look=barnaby): Peep! I was never stuck. I'm too little to sink.
+@action gracie doubletake
+GRACIE (surprised, look=pip): Pip! Then why did you stay in the mud all afternoon?
+PIP (loving, look=gracie): Because you were all stuck. I did not want you to be stuck alone.
+@fx hearts pip
 @music warm
+BARNABY (loving, look=pip): Pip, that's just what Grandpa Rowan did for me.
 @pause 0.8
 PIP (guilty, look=barnaby): Grandpa, I'm sorry I said too slow. You're not too slow. You're just right.
-DASH (guilty, look=barnaby): I'm sorry I raced ahead and copied your slow walk. That was unkind.
+DASH (guilty, look=barnaby): I'm sorry I copied your walk to make everyone laugh. That was unkind. And we kept saying "we know," when we did not know.
 GRACIE (guilty, look=barnaby): And I'm sorry I made fun of your spectacles.
-RUBY (guilty, look=barnaby): We did not let you finish. Not even once. I'm sorry, Grandpa.
 @pause 1
+@pose barnaby stand
 BARNABY (loving, look=pip): I forgive you. Every one of you. We elders were young once too. We remember the hurry.
-BARNABY (happy, look=camera): Now. Shall we go left?
-LILY (shy, look=barnaby): Will you show us the way, Grandpa? And tell us the stories?
-@give notebook ezra
-EZRA (proud, look=barnaby): I'll write them all down. Every stop.
-BARNABY (joyful, look=ezra): Even the snail?
+LILY (shy, look=barnaby): Will you tell us all the stories, Grandpa?
+BARNABY (joyful, look=lily): Even the snail?
 ALL (joyful): Even the snail!
 PIP (worried, look=barnaby): But the sun, Grandpa! Can we still get to the top in time?
-BARNABY (happy, look=pip): If we walk together, one steady step at a time, we'll be there just as it sets.
+BARNABY (happy, look=pip): If we walk together, one steady step at a time, we'll get there just as it sets. This way. Left!
 
-# ---------------------------------------------------------------- RESOLUTION 2: the top of Lookout Hill; listening, joy
+# ---------------------------------------------------------------- RESOLUTION 2: the Slow Buffalo Parade to the top of Lookout Hill; the surprise; the button
 === STORY | setting=hilltop | time=sunset | music=warm | chapter="Stop Number Eleven"
 @caption Stop number eleven...
 @prop picnic_blanket 0.62
-@cast lily 0.1 happy facing=right
-@cast pip 0.18 happy facing=right
-@cast ezra 0.26 happy facing=right
-@cast sunny 0.34 happy facing=right
-@cast ruby 0.42 happy facing=right
-@cast gracie 0.5 happy facing=right
-@cast dash 0.58 happy facing=right
-@cast barnaby 0.7 happy facing=left
 @cast maple 0.86 joyful facing=left
 @give honey_cakes maple
-@give notebook ezra
-NARRATOR: Just as the sun went down, a slow buffalo and his fast young friends reached the top of Lookout Hill. Together.
+NARRATOR: Up the long, twisty left path they came. One slow buffalo, and seven friends copying every step. With love, this time.
+@enter barnaby 0.7 from=left happy
+@enter pip 0.58 from=left happy
+@enter dash 0.5 from=left happy
+@enter gracie 0.42 from=left happy
+@enter ruby 0.34 from=left happy
+@enter sunny 0.26 from=left happy
+@enter ezra 0.18 from=left happy
+@enter lily 0.1 from=left happy
+DASH (happy, slow, look=camera): Are. We. There. Yet?
+@pause 0.5
+BARNABY (joyful, look=dash): [chuckle] We're there, Cody.
+@action pip laugh
 MAPLE (joyful, look=barnaby): Right on time! Oh, my stars and butter. Muddy to the knees, all of you! Sit down, sit down.
 @pose lily sit
-@pose pip sit
 @pose ezra sit
 @pose sunny sit
 @pose ruby sit
 @pose gracie sit
 @pose dash sit
+@pose pip sit
 BARNABY (happy, look=camera): Stop number eleven. And these old legs have earned a rest.
 @pose barnaby sit
-BARNABY (loving): Grandpa Rowan brought me here at the end of my first Long Walk. He said, "Now you know the way. One day, you'll show someone else."
-LILY (happy, look=barnaby): I noticed something. You can see the whole valley from up here. The bakery, the river, the Virtue Tree.
+LILY (happy, look=barnaby): I noticed something. You can see the whole valley from up here.
+PIP (surprised, point, look=camera): And the Virtue Tree! Nine little lights, far away!
 PIP (surprised, look=barnaby): Is that the surprise, Grandpa?
 BARNABY (loving, look=pip): That's the surprise. And that's the thing about elders. We've walked a long way. So we can see a long way.
 @give honey_cakes sunny
-SUNNY (joyful, look=maple): Honey cakes! That's bananas! The longest walk, and the yummiest stop.
-EZRA (proud, look=camera): I wrote down all eleven stories. My favorite is stop number seven. The winter the river froze.
-PIP (excited, look=barnaby): Can I tell the snail story? I know it now. All the way to the end!
-@pose pip stand
-BARNABY (happy, nod, look=pip): Go ahead, Pip.
-PIP (proud, look=camera): Once, Grandpa raced a snail.
-PIP (excited, look=camera): Right before the finish line, Grandpa stopped to tell a story. So the snail won!
-@pause 0.8
-BARNABY (joyful, look=pip): Pip, that's exactly what happened.
+SUNNY (joyful, look=maple): Honey cakes! Finally, a snack stop!
+@action sunny laugh
+PIP (excited, look=barnaby): Can I tell the snail story? All the way to the end?
+BARNABY (happy, nod, look=pip): Go ahead, Pip. Nobody will interrupt.
+PIP (proud, fast, look=camera): Grandpa raced a snail. Grandpa went right, which was wrong. The snail went left, which was right. And the snail won!
+@pause 0.6
+BARNABY (joyful, laugh, look=pip): [laugh] Pip, that's exactly what happened.
+ALL (joyful, laugh): [laugh]
+DASH (happy, look=barnaby): This morning, I was the fastest runner in the valley. And I got stuck.
+DASH (joyful, look=camera): Tonight, I'm the slowest walker in the valley... and I made it to the top!
+BARNABY (loving, look=dash): And someday, Cody, you'll show someone else the way.
+@pause 0.6
+@action pip doubletake
+PIP (surprised, point, look=barnaby): Grandpa! Your spectacles are on your nose. You did not lose them once all day!
+BARNABY (joyful, look=pip): [chuckle] Well, Pip. Nobody was in a hurry.
+ALL (joyful, laugh): [laugh]
+@action barnaby laugh
 @fx hearts
-ALL (joyful): Again! Again!
-DASH (happy, look=barnaby): This morning, I was the fastest in the valley. Today, I was the slowest. And it was root-tastic!
-DASH (excited, look=barnaby): Can we come on the Long Walk again next year?
-BARNABY (joyful, look=dash): Every year, little ones. And someday, you'll show someone else the way.
-PIP (surprised, point, look=barnaby): Grandpa! Your spectacles are on your nose. You did not lose them once!
-BARNABY (happy, look=pip): Well, Pip. Nobody was in a hurry.
 
 # ---------------------------------------------------------------- CHANT
 === MANTRA
@@ -520,13 +700,13 @@ STEP: r2 | We learn what they know | book
 STEP: r3 | We find the way! | star
 OLIVE (happy, look=camera): Welcome to my chalkboard! Here are two ways to walk with an elder.
 @reveal left
-OLIVE (thinking): This path starts with hurrying, and interrupting.
+OLIVE (thinking): This path starts with hurrying, and interrupting. "We know, we know!"
 @reveal l1
 OLIVE (sad): The elder feels left behind.
 @reveal l2
 OLIVE (thinking): And we miss what they know.
 @reveal l3
-DASH (embarrassed, look=camera): Then you get stuck in the mud. I know that one.
+OLIVE (thinking, look=camera): And then... squish. Stuck in the mud. With a frog on your head.
 @reveal right
 OLIVE (happy): This path starts with slowing down, and listening.
 @reveal r1
@@ -534,7 +714,7 @@ OLIVE (loving): The elder feels loved.
 @reveal r2
 OLIVE (happy): We learn what they know.
 @reveal r3
-OLIVE (joyful, look=camera): And we find the way! Which path will you choose?
+OLIVE (joyful, look=camera): And we find the way! Just like the snail. Which path will you choose?
 
 # ---------------------------------------------------------------- REWARD: the tenth Virtue Fruit (10 of 20, halfway)
 === SEED | time=sunset | music=wonder
@@ -547,7 +727,7 @@ OLIVE (joyful, look=camera): And we find the way! Which path will you choose?
 @cast dash 0.8 happy
 @cast ezra 0.9 happy
 BARNABY (happy, look=camera): Remember the question in your pocket?
-PIP (proud, look=barnaby): Under my wing! I carried it all the way up the hill.
+PIP (proud, look=barnaby): Under my wing! All the way up the hill.
 BARNABY (thinking, look=camera): Why should we listen to our elders, even when they talk slowly, and walk slowly?
 @pause 1.2
 BARNABY (loving, look=camera): Because elders have walked the path before us. When we slow down and listen, they feel loved, and we learn the way.
@@ -555,31 +735,36 @@ BARNABY (proud, point): Look up, everyone.
 @fx seed_glow
 @sfx chime
 NARRATOR: The tenth Virtue Fruit is glowing! Silver blue, like the evening sky over Lookout Hill.
+PIP (excited, bounce, look=camera): Can I count it? Slowly?
+DASH (loving, look=pip): Take your time, Pip. Nobody's in a hurry.
+@action gracie giggle
 PIP (joyful, hop, look=camera): Ten! Ten of twenty!
-EZRA (thinking, look=camera): Ten of twenty is exactly half. I counted twice.
 PIP (thinking, look=barnaby): Halfway to Harvest Night, Grandpa. Will the Golden Blossom really bloom?
 BARNABY (happy, look=camera): Ten fruits glow. Ten more to grow. Roots first, then fruits.
+SUNNY (happy, look=camera): And ten more snack stops?
+@action barnaby laugh
+ALL (joyful, laugh): [laugh]
 
 # ---------------------------------------------------------------- RETRIEVAL PRACTICE
 === QUIZ
-Q: What was Grandpa Bo trying to tell the friends?
-A: At the three gray stones, go left
-B: Stop number two has snacks
-C: Run as fast as you can
+Q: What was Grandpa Bo's snail story really about?
+A: The way past the three gray stones: go left, never right
+B: A snail who loved snacks
+C: How to run very fast
 ANSWER: A
-WHY: He knew the way. The friends just never let him finish.
+WHY: The slow story the friends kept interrupting was the map all along.
 Q: In Grandpa Bo's story, who came for him when he was stuck in the bog?
 A: A fast rabbit
 B: His slow, kind Grandpa Rowan
-C: Nobody came
+C: The snail
 ANSWER: B
 WHY: Grandpa Rowan was slow, but he always came. And he sat down in the mud beside him.
 Q: How did the friends get out of the sticky mud?
 A: They hurried as fast as they could
 B: They waited for the mud to dry
-C: They leaned back and lifted one foot slowly
+C: They copied Grandpa Bo, leaned back, and lifted one hoof slowly
 ANSWER: C
-WHY: The elder's slow wisdom showed them the way out.
+WHY: The elder's slow wisdom showed them the way out. This time, they copied him to learn.
 
 === MISSION
 TEXT: When an older person is talking, I will slow down and listen all the way to the end.
@@ -596,16 +781,16 @@ HOST: Welcome to the Grown-Ups' Corner. Young children move fast. Elders often m
 HOST: This week, plan one unhurried visit or call with an older relative or neighbor. Let your child ask the questions.
 HOST: And when an elder tells a story you've heard before, let your child see you listen anyway.
 
-# ---------------------------------------------------------------- OPEN LOOP -> EP 11 (Sharing)
+# ---------------------------------------------------------------- OPEN LOOP -> EP 11 (Sharing, "One Basket of Berries")
 === TEASER | setting=hilltop | time=day | music=mystery
 @cast gracie 0.4 excited facing=right
 @give basket gracie
 @cast pip 0.7 surprised facing=left
-NARRATOR: Next time on Virtue Valley... One Basket of Berries! It's a dry summer, and the berry bushes are almost bare.
-GRACIE (excited, look=camera): Leaping lettuce! The best berry bush in the whole valley! Finders keepers. They're all mine!
-PIP (surprised, look=gracie): All of them? What about everybody else?
-GRACIE (sneaky, whisper, look=pip): Nobody can know about my berries.
-NARRATOR: What could stop the best climber in the valley from climbing? And will Gigi keep every berry... or open her hands?
+NARRATOR: Next time on Virtue Valley... One Basket of Berries!
+GRACIE (excited, look=camera): Leaping lettuce! The best berry bush in the whole valley! Finders keepers!
+PIP (thinking, look=gracie): Gigi? Why is your nose purple?
+GRACIE (sneaky, whisper, look=pip): Nobody can know about my berries. Nobody!
+NARRATOR: Can one goat sneak two hundred berries past all her friends? And who is tiptoeing up the hill in the dark?
 @pause 1
 NARRATOR (slow): Until then, slow down and listen. Goodbye, friends!
 
