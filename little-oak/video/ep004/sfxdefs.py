@@ -16,6 +16,16 @@ All names start with e4_ so they never clash with the shared library or other ep
   owl         e4_peek (the camel's lunchbox lid)
   challenge   e4_paperbag
   open loop   e4_erase, e4_snap (Hazel's pencil), e4_inhale (deep breath)
+fun pass (January 2027)
+  cold open   e4_toboggan (the leaf sled on the iced branch; also Felix's tail-sled), e4_frost_lens (frost ferns creep
+              over the lens), e4_squeak (a wingtip wipes a peephole), e4_icicle (an icicle grows on Felix's nose),
+              e4_flick (he flicks it off)
+  act one     e4_tiptoe (the little spider sets to work), e4_knock (Grandpa knocking inside the frozen shortcut),
+              e4_bead (one frozen dewdrop), e4_chime (the dewdrop collar rings when Sammy shivers), e4_chime_tune (he
+              shivers out a tune on it), e4_melt, e4_drip, e4_fluff (Hazel's tail-blanket)
+  act two     e4_tap (tiny taps at the door), e4_roll (the giant yarn ball trundles over the floorboards), e4_bump (it
+              comes to rest), e4_pat, e4_claps (the spider applauds with eight feet), e4_gulp (the magpies)
+  tag         e4_tinychatter (the spider's eight knees knocking)
 """
 import numpy as np
 from scipy import signal
@@ -325,6 +335,144 @@ def inhale():
     return (bp(noise(d), 900, 3500) * .7 + bp(noise(d), 300, 900) * .2) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2 * (t / d) ** .5
 
 
+
+# ───────── fun pass (January 2027) ─────────
+def toboggan():
+    """a curled leaf hissing down an iced branch: bright frosty hiss with little bumps, spray at the end"""
+    d = 1.4; t = T(d)
+    hiss = glide_noise(d, lambda u: 2600 + 1800 * u, .35) * (0.7 + .3 * np.sin(2 * np.pi * 9 * t) ** 2)
+    b = hiss * env(d, .02, .35) * .7
+    for a in (.18, .46, .71, .93): place(b, M(thump(160, .12, .4) * .35, click(.01, 2200) * .3), a)
+    place(b, hp(noise(.4), 4000) * dec(.4, 9) * .35, 1.0)                  # the frost spray
+    return b
+
+
+def frost_lens():
+    """frost ferns spreading over glass: a fine, rising crystalline crackle that settles (no bang)"""
+    d = 1.1; b = buf(d)
+    for k in range(70):
+        a = (k / 70) ** 1.4 * .7
+        place(b, click(.006, rng.uniform(3500, 9000)), a + rng.uniform(0, .03), rng.uniform(.15, .45) * (1 - k / 110))
+    for _ in range(8): place(b, bell(rng.uniform(5000, 8000), .5, 10, ((1, 1), (2.3, .2))) * .2, rng.uniform(.1, .7))
+    return b + hp(noise(d), 6000) * np.sin(np.pi * T(d) / d) ** 2 * .05
+
+
+def squeak():
+    d = .28; t = T(d)
+    f = 1300 + 500 * np.sin(np.pi * t / d)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 1.5 * .5 + bp(noise(d), 1500, 4000) * .08
+
+
+def icicle():
+    """an icicle grows: a glassy upward glint ending in a tiny tink"""
+    b = buf(.7)
+    place(b, chirp(2400, 5200, .35) * np.linspace(.1, .5, int(.35 * SR)), 0)
+    place(b, bell(6200, .4, 12, ((1, 1), (2.4, .3))) * .8, .34)
+    return b
+
+
+def flick():
+    return M(click(.01, 3000) * .6, bell(3300, .35, 11, ((1, 1), (2.6, .35))) * .5, chirp(1800, 900, .12) * dec(.12, 25) * .2)
+
+
+def tiptoe():
+    """the little spider sets off: eight feet, very light pizzicato steps"""
+    b = buf(1.8)
+    for i in range(12):
+        place(b, M(wood(1700 + 180 * (i % 4), .04) * .5, click(.006, 4500) * .3), .06 + i * .13, .35 + .1 * (i % 2))
+    return b
+
+
+def knock():
+    """a knock on thick wood heard from outside (the little door is frozen: a dull, muffled knock)"""
+    return lp(M(thump(120, .22, .6), wood(420, .15) * .6), 1800)
+
+
+def bead():
+    f = rng.uniform(3400, 4600)
+    return bell(f, .6, 9, ((1, 1), (2.32, .35), (4.1, .12)))
+
+
+def chime():
+    """the dewdrop collar shivers: a wind chime of ice beads"""
+    d = 1.6; b = buf(d); a = 0.0
+    while a < 1.0:
+        place(b, bell(rng.choice([3136, 3520, 3951, 4699, 5274]), .8, 7, ((1, 1), (2.4, .25))), a, rng.uniform(.2, .5))
+        a += rng.uniform(.04, .09)
+    return b
+
+
+def chime_tune():
+    """Sammy shivers a tune out of the collar: ting-ting, ting-ting, ting-ting-ting (a shimmer around each note)"""
+    seq = [(3136, .22), (3136, .22), (4699, .22), (4699, .22), (5274, .22), (5274, .22), (4699, .5)]
+    b = buf(2.2); a = .05
+    for f, d in seq:
+        place(b, bell(f, .7, 6, ((1, 1), (2.4, .25))), a, .7)
+        for j in range(3): place(b, bell(f * rng.uniform(1.18, 1.5), .3, 14, ((1, 1),)) * .15, a + .03 + j * .04)
+        a += d
+    return b
+
+
+def melt():
+    """ice letting go: a soft hiss and a trickle"""
+    d = 1.2; t = T(d)
+    hiss = hp(noise(d), 3500) * np.sin(np.pi * t / d) * .25
+    trickle = buf(d)
+    for _ in range(26):
+        f = rng.uniform(900, 2200); place(trickle, chirp(f, f * 1.7, .03) * dec(.03, 70), rng.uniform(.2, 1.1), rng.uniform(.15, .4))
+    return hiss + trickle
+
+
+def drip():
+    return M(chirp(700, 1900, .05) * dec(.05, 30), bell(2000, .35, 12, ((1, 1), (2.2, .2))) * .5)
+
+
+def fluff():
+    d = .9; t = T(d)
+    return lp(bp(noise(d), 200, 1800), 1200) * np.sin(np.pi * t / d) ** 2 * .8
+
+
+def tap():
+    return M(wood(1500, .06) * .6, click(.008, 2600) * .4)
+
+
+def roll():
+    """a big soft ball of yarn trundling over floorboards: a woolly rumble with a board creak or two"""
+    d = 2.2; t = T(d)
+    rum = lp(noise(d), 260) * (0.75 + .25 * np.sin(2 * np.pi * 2.2 * t)) * env(d, .25, .5)
+    b = rum * 1.3
+    for a in (.35, 1.1, 1.7): place(b, creak(.3, 150, 30) * .12, a)
+    for a in np.arange(.1, 2.0, .36): place(b, thump(95, .12, .3) * .2, a)
+    return b
+
+
+def bump():
+    return M(thump(90, .3, .4) * .8, lp(noise(.25), 900) * dec(.25, 14) * .4)
+
+
+def pat():
+    return M(lp(noise(.08), 1500) * dec(.08, 45) * .7, thump(180, .08, .3) * .3)
+
+
+def claps():
+    """tiny applause from eight feet: a soft, quick pitter-patter"""
+    d = 1.5; b = buf(d); a = 0.02
+    while a < 1.2:
+        place(b, bp(noise(.02), 2500, 7000) * dec(.02, 160), a, rng.uniform(.3, .7) * (1 - a / 1.6)); a += rng.uniform(.035, .06)
+    return b
+
+
+def gulp():
+    return M(chirp(320, 120, .2) * dec(.2, 11) * .6, lp(noise(.2), 600) * dec(.2, 18) * .4)
+
+
+def tinychatter():
+    d = 1.2; b = buf(d); a = 0.0
+    while a < 1.05:
+        place(b, click(.005, rng.uniform(5000, 6500)), a, rng.uniform(.3, .6)); a += rng.uniform(.03, .045)
+    return b * np.minimum(1, T(d) / .05)
+
+
 SFX = dict(
     e4_frost=frost, e4_snag=snag, e4_unravel=unravel, e4_land=land, e4_wind=wind, e4_chatter=chatter, e4_kazoo=kazoo,
     e4_breath=breath, e4_thaw=thaw,
@@ -336,4 +484,9 @@ SFX = dict(
     e4_stove=stove, e4_yarn=yarn, e4_basket_lift=basket_lift, e4_needles=needles,
     e4_slide_down=lambda: slide(1700, 330, .75, .02), e4_flop=flop, e4_gust=gust,
     e4_peek=peek, e4_paperbag=paperbag, e4_erase=erase, e4_snap=snap, e4_inhale=inhale,
+    # fun pass
+    e4_toboggan=toboggan, e4_frost_lens=frost_lens, e4_squeak=squeak, e4_icicle=icicle, e4_flick=flick,
+    e4_tiptoe=tiptoe, e4_knock=knock, e4_bead=bead, e4_chime=chime, e4_chime_tune=chime_tune, e4_melt=melt,
+    e4_drip=drip, e4_fluff=fluff, e4_tap=tap, e4_roll=roll, e4_bump=bump, e4_pat=pat, e4_claps=claps,
+    e4_gulp=gulp, e4_tinychatter=tinychatter,
 )
