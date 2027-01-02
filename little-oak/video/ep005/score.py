@@ -5,9 +5,21 @@ the new ones are written for this story. Hazel's worry lives in A minor; the com
 dry, the verse) answers in F and D major; the memory-verse march is in C, and the episode ends unresolved,
 because the coins are still somewhere under the willow.
 
+Fun pass (January 2027): the cold open is now the shock open (Sammy planted in a flowerpot) with a shared tiptoe, a
+comic "dun-dun-DUNNN" for the VANISHER and the shared detective pizzicato (cue_mystery); the Act One set-piece gets
+a balloon waltz with the pops played on the frame; both joyful-laughter moments get the shared folk trot (cue_joy);
+the hat chase gets the shared banjo chase, Felix's "WIND-PROOF!" his bouncy pitch (cue_pitch), and his getaway the
+shared oompah exit. Music drops out for the comic silences: Grandpa's "Or a funny wind", the flump before "Okay.
+New plan.", the heap before "The Vanisher... is the WIND?!", Benny's "...by the WEATHER", the leaf on Benny's nose,
+and the long smile before Grandpa's late "Ho. Ho. Ho.".
+
+  vanisher    "It's a... VANISHER!": a comic dun-dun-DUNNN (tuba, bassoon, timpani, tremolo), soft again at the
+              next morning's breeze ("Hold on to something!")
+  float       the worry bubbles lift them: a rising celesta-and-flute balloon waltz; then each pop on a pizzicato
+              (synced to the sfx) and a tuba flump for the landing
+  twinkle     the tag's button: Grandpa catches the leaf in his saucer (a harp flick and two celesta notes in G)
   burial      the willow at dusk: hushed pizzicato tiptoe, a low clarinet, a harp, a celesta glint (A minor);
-              in the cold open it ends on a hanging E7 under "Why would anyone BURY their money?"
-  rewind      EARLIER THAT DAY: a harp glissando down and back up, strings swelling into the title
+              also under Hazel's private "...Underground." (hush)
   foxbucks    "Fox Bucks?": Felix's clarinet motif and a shiver of tremolo strings (Sammy shudders)
   spiral      the panic spiral: a pizzicato ostinato that speeds up and climbs a semitone at a time, then drops
               to one low note for "...never enough?"
@@ -24,9 +36,9 @@ because the coins are still somewhere under the willow.
   trust       she put God first: warm strings, harp and horn in F, swelling at sunrise-after-sunrise
   courage     Virtue Spotlight sting (D major glock, harp, brass)
   ladder      Act Two ranking: marimba and pizzicato in G with a three-note glockenspiel "ladder"
-  slink       Felix slinks off: a chromatic clarinet slither
   jumpy       every rustle makes her jump: a tiptoe with a string stab on each startle
-  wind        the wind rises (tremolo crescendo) and the pinecone tumbles down the bank (falling pizzicato)
+  wind        the wind rises (tremolo crescendo), the Vanisher's three low notes, very softly, and the pinecone
+              tumbles down the bank (falling pizzicato)
   cello       one low cello note as it bobs away
   toobright   "I slept great!": a too-bright, too-fast xylophone tune with one sour note
   look        Grandpa's thoughtful look: a held string chord and one questioning celesta note
@@ -41,7 +53,7 @@ from music import (Song, P, DR, chord, midi, expand, arp, strum, bass, pad, grid
                    THEME_A, THEME_CH, FELIX_MEL, FELIX_CH,
                    cue_fenton, cue_title, cue_morning, cue_lab, cue_wonder, cue_verses, cue_heart, cue_prayer,
                    cue_owl, cue_musicbox, cue_challenge, cue_recap, cue_shop, cue_magpies, cue_question,
-                   cue_grownups)
+                   cue_grownups, cue_tiptoe, cue_chase, cue_exit, cue_pitch, cue_mystery, cue_joy)
 import importlib.util  # noqa: E402
 
 _sp = importlib.util.spec_from_file_location('ep005_songdefs', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'songdefs.py'))
@@ -91,17 +103,17 @@ def cue_burial(sec, q_at=None):
     return s
 
 
-def cue_rewind(sec):
-    """Time runs back: harp glissando down and up, strings swell toward the title's G major (on D)."""
-    s = Song(60); hp = s.track(P['harp'], vol=84, rev=88, pan=40); st = s.track(P['slowstr'], vol=70, rev=90)
-    ce = s.track(P['celesta'], vol=56, rev=90, pan=84)
-    down = ['A6', 'G6', 'E6', 'D6', 'C6', 'A5', 'G5', 'E5', 'D5', 'C5', 'A4', 'G4', 'E4', 'D4', 'C4', 'A3']
-    for k, nm in enumerate(down): hp.n(k * .06, .5, nm, 60 - k)
-    for k, nm in enumerate(['D4', 'F#4', 'A4', 'D5', 'F#5', 'A5', 'D6']): hp.n(1.15 + k * .1, 1.2, nm, 50 + k * 2)
-    for j, v in enumerate((26, 36, 46, 56)):
-        for p in (midi('D3'), midi('A3'), midi('F#4')): st.n(.6 + j * .45, .5 if j < 3 else 1.2, p, v)
-    ce.n(1.9, 1.0, 'A6', 40); ce.n(2.1, .8, 'D7', 36)
-    s.length = 3
+def cue_vanisher(sec):
+    """A comic dun-dun-DUNNN in A minor: two short low hits and a long one that sags (tuba, bassoon, timpani)."""
+    s = Song(60); tu = s.track(P['tuba'], vol=100, rev=45); bs = s.track(P['bassoon'], vol=90, rev=55, pan=60)
+    tm = s.track(P['timp'], vol=100, rev=45); tr_ = s.track(P['tremolo'], vol=74, rev=80)
+    pz = s.track(P['pizz'], vol=80, rev=40, pan=44)
+    for x, nm, d, v in ((0, 'A1', .18, 96), (.26, 'A1', .18, 100), (.52, 'F1', 1.2, 110)):
+        tu.n(x, d, nm, v); bs.n(x, d, midi(nm) + 24, v - 14); tm.n(x, d, midi(nm) + 12 if nm == 'A1' else 'F2', v - 10)
+    for p in ('A3', 'C4', 'E4'): tr_.n(.52, 1.1, p, 56)
+    bs.n(.95, .8, 'D#3', 60)                                  # the long note sags a little (a comic wilt)
+    pz.n(1.75, .25, 'A2', 62)
+    s.length = math.ceil(max(sec, 2.2))
     return s
 
 
@@ -163,6 +175,27 @@ def cue_bag(sec):
         for k, nm in enumerate(['C4', 'A3', 'G3', 'E3', 'D3', 'C3']): bn.n(c + .85 + k * .11, .13, nm, 90 - k * 5)
     pz.n(3.75, .3, 'C3', 70); pz.n(3.95, .3, 'G2', 62)
     s.length = 5
+    return s
+
+
+def cue_float(sec, pop_at):
+    """Up, up and away: a rising 3/4 balloon waltz (celesta, flute, harp) climbing a step every bar; at pop_at (s)
+    the pops land on pizzicato notes falling down the scale (synced to the pop sfx: +.2, .9, 1.2, 1.45, 1.65 s),
+    a tuba flump at +2.3, then silence."""
+    s = Song(60); ce = s.track(P['celesta'], vol=74, rev=85, pan=70); fl = s.track(P['flute'], vol=64, rev=85, pan=40)
+    hp = s.track(P['harp'], vol=60, rev=85, pan=30); pz = s.track(P['pizz'], vol=90, rev=40, pan=56)
+    tu = s.track(P['tuba'], vol=96, rev=35)
+    bar = 1.2; k = 0; t = 0.0
+    while t < pop_at - .2:                                    # oom-pah-pah on harp, a bubbly celesta on top
+        base = midi('C4') + [0, 2, 4, 5, 7, 9, 11, 12][min(k, 7)]
+        hp.n(t, .5, base - 12, 46); hp.n(t + bar / 3, .3, base + 4, 36); hp.n(t + 2 * bar / 3, .3, base + 7, 36)
+        ce.n(t, .35, base + 12, 54); ce.n(t + .4, .35, base + 16, 50); ce.n(t + .8, .35, base + 19, 50)
+        fl.n(t, bar * .95, base + 12, 40 + k * 3)
+        t += bar; k += 1
+    for j, (dt, nm) in enumerate(((.2, 'G5'), (.9, 'E5'), (1.2, 'C5'), (1.45, 'G4'), (1.65, 'E4'))):
+        pz.n(pop_at + dt, .2, nm, 80 - j * 3)
+    tu.n(pop_at + 2.3, .6, 'C2', 96)
+    s.length = math.ceil(max(sec, pop_at + 3.2))
     return s
 
 
@@ -293,14 +326,6 @@ def cue_ladder(sec):
     return s
 
 
-def cue_slink(sec):
-    s = Song(60); cl = s.track(P['clarinet'], vol=92, rev=55, pan=70); pz = s.track(P['pizz'], vol=80, rev=40)
-    for k, nm in enumerate(['E5', 'D#5', 'D5', 'C#5', 'C5', 'B4', 'A#4', 'A4']): cl.n(.1 + k * .17, .2, nm, 76 - k * 3)
-    cl.n(1.5, .3, 'E4', 56); pz.n(1.75, .3, 'A2', 64)
-    s.length = 3
-    return s
-
-
 def cue_jumpy(sec):
     """A tiptoe home; a string stab and a xylophone squeak on every startle (.6, 2.0, 3.3 s)."""
     s = Song(60); pz = s.track(P['pizz'], vol=82, rev=40, pan=50); st = s.track(P['strings'], vol=86, rev=60)
@@ -323,6 +348,8 @@ def cue_wind(sec):
     for j in range(5):
         for p in (midi('E3') + j, midi('B3') + j): tr_.n(j * .5, .55 if j < 4 else 1.7, p, 30 + j * 11)
     fl.n(.4, 1.6, 'B5', 34); fl.n(2.0, 1.0, 'C6', 40)
+    bs = s.track(P['bassoon'], vol=70, rev=80, pan=40)           # the Vanisher, very softly (only we hear it)
+    for x, nm, d in ((.3, 'A2', .25), (.75, 'A2', .25), (1.2, 'F2', 1.0)): bs.n(x, d, nm, 46)
     t, gap = 2.4, .26
     for nm in ['E4', 'C4', 'A3', 'F3', 'E3', 'C3', 'A2', 'F2']:
         pz.n(t, .2, nm, 70); t += gap; gap = max(.12, gap * .85)
@@ -477,6 +504,15 @@ def cue_teaser(sec, title_at):
     return s
 
 
+def cue_twinkle(sec):
+    """The tag's button: a quick harp flick up and two celesta notes in G (the drift lullaby then takes over)."""
+    s = Song(60); hp = s.track(P['harp'], vol=74, rev=88, pan=36); ce = s.track(P['celesta'], vol=80, rev=90, pan=70)
+    for k, nm in enumerate(['G4', 'B4', 'D5', 'G5', 'B5']): hp.n(k * .05, .8, nm, 50 + k * 3)
+    ce.n(.35, .9, 'D6', 60); ce.n(.7, 1.2, 'G6', 56)
+    s.length = 2
+    return s
+
+
 def cue_drift(sec):
     """Night on Willow Creek: the Little Oak theme on celesta over harp, stopping on the dominant (to be continued)."""
     s = Song(84); n = 13
@@ -499,15 +535,21 @@ def plan(tl):
     b = tl['beats']; S = lambda k: b[k]['start']; E = lambda k: b[k]['end']
     # (cue, fn, start, end, gain_dB, fade_in, fade_out, duck)
     return [
-        ('burial', lambda sec: cue_burial(sec, q_at=S('c08') - .2), 0.0, S('c09') + .1, -18, 1.5, .4, True),
-        ('rewind', cue_rewind, S('c09'), S('t00') + .1, -14, 0, .3, False),
+        # cold open (the shock open): SPLOOSH and "Who PLANTED me?!" play dry; music tiptoes in with Mrs. Turnip
+        ('tiptoe', cue_tiptoe, S('c12') + .2, S('c19') + .2, -22, .6, .4, True),
+        ('vanisher', cue_vanisher, S('c20'), S('c21') - .05, -13, 0, .25, False),     # silence for "Or a funny wind."
+        ('mystery', cue_mystery, S('c23') - .1, S('c27'), -21, .2, .4, True),
+        ('question0', cue_question, S('c27') + .1, S('t00') + .1, -14, 0, .3, False),
         ('title', cue_title, S('t00'), E('t01') + .4, -9, 0, .8, False),
         ('morning', cue_morning, S('a00') - .2, S('a21'), -21, 1.2, 1.2, True),
         ('foxbucks', cue_foxbucks, S('a21') - .05, S('a22') + .3, -14, 0, .3, False),
         ('spiral', lambda sec: cue_spiral(sec, S('a24') + 11.66 - S('a23')), S('a23'), S('a25') + .05, -18, .3, .1, True),
-        ('freeze', cue_freeze, S('a25'), S('a26'), -16, 0, .15, False),
+        ('freeze', cue_freeze, S('a25'), S('a25a'), -16, 0, .15, False),
+        ('float', lambda sec: cue_float(sec, S('a25d') - S('a25a')), S('a25a'), S('a25d') + 3.0, -16, .1, .2, True),
         ('bag', cue_bag, S('a26'), S('a27'), -14, 0, .3, False),
-        ('heart', cue_heart, S('a27') + .4, S('a30'), -23, 2.0, 1.0, True),
+        ('heart', cue_heart, S('a27') + .4, S('a28a') - .1, -23, 2.0, .6, True),
+        ('joy1', cue_joy, S('a28a'), S('a29') + .2, -21, .3, 1.0, True),             # JOYFUL LAUGHTER 1
+        ('heart2', cue_heart, S('a29') - .1, S('a30'), -23, 1.2, 1.0, True),
         ('slowrise', cue_slowrise, S('a30'), S('s00'), -16, .2, .3, False),
         ('lab', cue_lab, S('s00'), S('s06'), -22, .2, .6, True),
         ('countout', cue_countout, S('s06'), S('s07') + .2, -12, 0, .3, False),
@@ -525,14 +567,22 @@ def plan(tl):
         ('shop', cue_shop, S('b08'), S('b11'), -22, .4, 1.0, True),
         ('fenton1', cue_fenton, S('b12') - .2, S('b13') + .1, -19, .2, .2, True),
         ('magpies', cue_magpies, S('b13'), E('b15') + .3, -19, .1, .4, True),
-        ('fenton2', cue_fenton, S('b16') - .2, S('b20'), -20, .3, .3, True),
-        ('slink', cue_slink, S('b20'), S('b21'), -14, 0, .2, False),
+        ('fenton2', cue_fenton, S('b16') - .2, S('b19b') + .15, -20, .3, .1, True),  # stops dead on the door bang
+        # the twist: the hat chase, the heap, "The Vanisher... is the WIND?!"
+        ('chase', cue_chase, S('b19c'), S('b19e') + .8, -16, 0, .4, True),
+        ('mystery2', cue_mystery, S('b19f') - .1, S('b19g') + .4, -22, .2, .5, True),  # silence for the penny drop
+        ('nestdream', cue_musicbox, S('b19i'), S('b19j') - .1, -20, .3, .4, False),   # silence for "...by the WEATHER."
+        ('joy2', cue_joy, S('b19k') - .1, S('b19p') - .2, -19, .3, .8, True),        # JOYFUL LAUGHTER 2
+        ('pitch', cue_pitch, S('b19p') - .1, S('b19q') + .1, -19, .2, .1, True),     # stops dead on the WHOOSH
+        ('exit', cue_exit, S('b19q') + .4, S('b19s') + .3, -16, 0, .6, True),
+        ('hush', cue_burial, S('b19s') + .2, S('b21'), -22, 1.0, .6, True),          # "...Underground."
         ('jumpy', cue_jumpy, S('b21'), S('b22') - .1, -15, 0, .3, False),
         ('prayer', cue_prayer, S('b22') - .3, S('b23'), -24, 1.2, 1.0, True),
         ('burial2', cue_burial, S('b23') - .4, S('b26') + .1, -18, 1.2, .4, True),
         ('wind', cue_wind, S('b26'), S('b26') + 4.2, -16, .3, .15, False),
         ('cello', cue_cello, S('b26') + 4.2, S('b28'), -16, .05, 1.2, False),
-        ('toobright', cue_toobright, S('b28') + .2, S('b34'), -20, .3, .6, True),
+        ('toobright', cue_toobright, S('b28') + .2, S('b33a'), -20, .3, .2, True),
+        ('vanisher2', cue_vanisher, S('b33a') + .1, S('b33c'), -19, 0, .3, False),   # silence for the leaf
         ('look', cue_look, S('b34'), S('o00'), -16, .4, .8, False),
         ('owl', cue_owl, S('o00'), S('o11') - .2, -24, .5, 1.6, True),
         ('sprouts', cue_musicbox, S('o11') - .2, S('k00') - .1, -23, 1.0, 1.0, True),
@@ -542,18 +592,23 @@ def plan(tl):
         ('kit', cue_kit, S('e00') + .1, S('e04'), -19, 0, .8, True),
         ('question', cue_question, S('e04') + .2, S('e05') + .1, -14, 0, .3, False),
         ('teaser', lambda sec: cue_teaser(sec, S('n04') - S('e05') - .1), S('e05') + .1, E('n04') + .2, -14, .1, .8, True),
-        ('grownups', cue_grownups, S('e06') - .4, S('z00') + .2, -22, 1.8, 1.0, True),
+        ('grownups', cue_grownups, S('e06') - .4, S('x00') + .3, -22, 1.8, 1.0, True),
+        # tag "Better Late Than Never": a night music box that fades away for the long smile and the late laugh
+        ('night', cue_musicbox, S('x00'), S('x02') + .8, -24, 1.0, 1.0, True),
+        ('twinkle', cue_twinkle, S('x07') + 1.6, S('z00') + .4, -17, 0, .3, False),
         ('drift', cue_drift, S('z00') - .1, tl['total'] + .4, -15, .6, 1.2, False),
     ]
 
 
 # ───────── mix settings for this episode (lib/mix.py) ─────────
-CUE_LUFS = dict(burial=-31, rewind=-27, title=-25.5, morning=-31, foxbucks=-27, spiral=-31, freeze=-30, bag=-27, heart=-32,
-                slowrise=-28, lab=-32, countout=-26, lab2=-33, lab3=-33, think=-32, wonder=-30, drought=-31,
-                lament=-30, tremble=-28, trust=-29, verses=-31, courage=-26, ladder=-31, shop=-32, fenton1=-29,
-                magpies=-29, fenton2=-30, slink=-27, jumpy=-27, prayer=-34, burial2=-31, wind=-28, cello=-29,
-                toobright=-31, look=-29, owl=-32, sprouts=-32, challenge=-29, recap=-31, march=-25, kit=-29,
-                question=-26, teaser=-25, grownups=-33, drift=-25)
+CUE_LUFS = dict(tiptoe=-31, vanisher=-24, mystery=-31, question0=-26, title=-25.5, morning=-31, foxbucks=-27,
+                spiral=-31, freeze=-30, float=-28, bag=-27, heart=-32, joy1=-30, heart2=-32, slowrise=-28, lab=-32,
+                countout=-26, lab2=-33, lab3=-33, think=-32, wonder=-30, drought=-31, lament=-30, tremble=-28,
+                trust=-29, verses=-31, courage=-26, ladder=-31, shop=-32, fenton1=-29, magpies=-29, fenton2=-30,
+                chase=-28, mystery2=-32, nestdream=-31, joy2=-29, pitch=-29, exit=-28, hush=-33, jumpy=-27,
+                prayer=-34, burial2=-31, wind=-28, cello=-29, toobright=-31, vanisher2=-28, look=-29, owl=-32,
+                sprouts=-32, challenge=-29, recap=-31, march=-25, kit=-29, question=-26, teaser=-25, grownups=-33,
+                night=-34, twinkle=-27, drift=-25)
 SONG_AT = dict(title='t00', song='m00')
 SONG_LUFS = dict(title=-19.5, song=-19.5)
 SONG_WET = dict(title=.16, song=.20)
@@ -563,5 +618,7 @@ SFX_DB = dict(e5_creek=-22, e5_rustle=-19, e5_dig=-15, e5_plink=-14, e5_pat=-15,
               e5_flour=-17, e5_crossout=-15, e5_steps=-16, e5_gulp=-19, e5_startle=-15, e5_leaf=-17,
               e5_beetle=-14, e5_hop=-14, e5_gust=-15, e5_roll=-14, e5_splash=-12, e5_land=-14, e5_velvet=-14,
               e5_fireworks=-15, e5_frog=-16, e5_letterfall=-14, e5_lock=-13, e5_creak=-15,
+              e5_water=-13, e5_shake=-15, e5_slide=-18, e5_airsip=-16, e5_float=-20, e5_flump=-14, e5_swirl=-16,
+              e5_knock=-13, e5_boxride=-15, e5_sip=-18,
               correct=-16, pop=-14, ting=-15, clinks1=-15, clinks2=-15, sign_flip=-14, flip=-12, squish=-11, wind=-18,
               crickets=-21)

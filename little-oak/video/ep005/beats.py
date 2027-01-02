@@ -32,6 +32,37 @@ beat before them; questions to the viewer are followed by a 2-3 s pause with the
 Continuity for the animators (Episodes 9 and 10 pay this off): the weeping willow, the big flat stone at the water's
 edge, SEVEN hops counted with small on-screen numerals, the pinecone on top. The pinecone rolls into the creek
 where only the audience sees it (b25-b26), and drifts past a sleeping frog in the End tag (z00).
+
+Fun pass (January 2027, STANDARDS.md §0; see the FUN FORMULA block in the script). Unchanged beats keep their ids (the
+animation exists); new beats have letter suffixes (a25a, b19a...) or new numbers (the Cold Open is now c10-c27, the
+tag x00-x07). The old hushed burial flash-forward (c00-c09) and Felix's slink-off (b20) are removed. The story now:
+  - SHOCK OPEN (c10-c27): frame one, SPLOOSH: Sammy wakes up planted in a flowerpot, nest and all, under Mrs.
+    Turnip's watering can ("Who PLANTED me?!"). Benny's blueprint and Grandpa's teacup have vanished too. "It's a...
+    VANISHER!" Grandpa: "Mm. Or a funny wind." Nobody listens.
+  - ACT ONE SET-PIECE (a25a-a25e): Hazel's worry bubbles lift her off the ground like balloons, with Sammy and Benny
+    dangling below ("You're worrying us UP!"), until Grandpa says "Pop one, Sammy." JOYFUL LAUGHTER 1 (a28a-a28c):
+    "I'm a really good breather" finally makes Hazel giggle, and the three laugh together.
+  - THE TWIST (b19a-b19j, about two-thirds through the story): the Vanisher is the WIND. A gust steals Felix's hat
+    seconds after he warns Hazel about the Vanisher; the hat chase ends at a heap of leaves holding every lost thing.
+    Clues: dry leaves in Sammy's nest (c12), the blueprint gone but the heavy wrench left (c16), Grandpa's "Or a funny
+    wind" (c21), the leaf on Hazel's clipboard (a01a). JOYFUL LAUGHTER 2 (b19k-b19m): "We got robbed... by the WEATHER."
+    The hat chase (b19d) is the Act Two set-piece: three grabs, and the third catches a butterfly instead.
+  - RULE OF THREE: Felix's Fort-in-a-Box: "Unbreakable! Unpickable!" (b16), then "Unbreakable! Unpickable! And...
+    WIND-PROOF!" and the wind takes it at once (b19p-b19q). Also the hat chase's three grabs (b19d) and the walk-home
+    startles (b21).
+  - IRONY / PARADOX: the one who hides it loses it. Hazel learns the wind carries off whatever sits ON the ground, so
+    she hides her coins UNDER it (b19t-b19u)... and marks the spot with a pinecone, the wind's favourite kind of
+    thing. The audience now knows exactly what the wind will do (b26). Felix's "wind-proof" box is the first thing the
+    wind takes, and becomes his Fast EXIT (b19r).
+  - Series gags, fresh punch: Grandpa's shortcut (down the Trading Post's drainpipe, then a sip from a teacup that
+    isn't there, c17-c18); Episode 1's "Funny wind we've been having" comes back, and this time it's true (b19o);
+    Felix's getaway vehicle (his own "wind-proof" box, lid up like a sail, b19q-b19r); Professor Hoot's notes blow
+    away ("scarcity... of paperweights", o08a-o08b); Grandpa's late laugh, now a whole day late (x04).
+  - GREAT ENDING: Hazel's honest prayer and the burial (her whisper "Nobody can see...", heard in the Episode 4
+    teaser, now plays on the flat stone, b23a; "Pinecone... you're in charge.", b25a); next morning the
+    friends dive for cover from a breeze ("It was a leaf.", b33a-b33d); Grandpa's long look. TAG "Better Late Than
+    Never" (x00-x07), starring Grandpa and Sammy: Grandpa's slow laugh finally arrives, a whole day late.
+  - Laughter is voiced ("Ha ha ha!"); overlapping laughs use pre=-0.6.
 """
 
 CAST = {
@@ -70,19 +101,34 @@ def P(id, secs, prompt, **o):
 
 
 # ───────────────────────── COLD OPEN ─────────────────────────
-H("c00", 7.0, seg="Cold Open", sfx=[("e5_creek", 0.0), ("e5_rustle", 2.2)])  # dusk; the great weeping willow by Willow Creek, long branches trailing in the water; slow low push in toward the roots
-H("c01", 3.8, sfx=[("e5_dig", 0.2), ("glint", 2.3)])  # low camera: only two small, careful paws digging between the roots; soil flies; something glints
-L("c02", "HAZEL", "Nobody can see. Nobody can know. Just to be safe...",
-  say="Nobody can see. {beat:0.5} Nobody can know. {beat:0.7} {r:-8 p:-3}Just to be safe...",
-  fx="whisper", r=-10, p=-2, pre=0.2, gap=0.4)  # V.O., whispering: hushed, quick glances, then slower on the last words
-H("c03", 4.2, sfx=[("e5_plink", 0.35), ("e5_plink", 0.8), ("e5_dig", 1.5), ("e5_pat", 2.5)])  # two coins drop into the hole: plink, plink; the paws push the soil back and pat it flat
-H("c04", 2.8, sfx=[("e5_pinecone", 1.1)])  # the paws set a pinecone on top, just so (turn it a little; pat it once)
-L("c05", "HAZEL", "There. Now nothing can happen to you.",
-  say="There. {beat:0.6} {r:-6 p:-2}Now nothing can happen to you.", fx="whisper", r=-10, p=-2, gap=0.4)  # tender, to the coins
-H("c06", 5.2, sfx=[("e5_scurry", 0.2), ("e5_rustle", 1.6)])  # the paws scurry out of frame; the willow branches sway; a breeze rustles
-H("c07", 3.4, sfx=[("e5_wobble", 0.5)])  # close on the pinecone: it wobbles... but stays. For now.
-H("c08", 4.4)  # ON-SCREEN TEXT: Why would anyone BURY their money? (over the dark willow)
-H("c09", 2.8, sfx=[("e5_rewind", 0.1)])  # the image rewinds with a soft whoosh (sun climbing back up); ON-SCREEN TEXT: EARLIER THAT DAY
+# Fun pass: the SHOCK OPEN replaces the old hushed burial flash-forward (c00-c09, removed). Frame one is already
+# mid-SPLOOSH: no establishing shot. Set: outside the Trading Post (shop door and window, a window box, a drainpipe).
+H("c10", 0.8, seg="Cold Open", sfx=[("e5_water", 0.0)])  # NEW: FRAME ONE, tight: Sammy fast asleep in his nest... and the nest is sitting in a clay flowerpot between two petunias; a watering can's spout is ALREADY pouring on his head, SPLOOSH; his eyes snap open
+L("c11", "SAMMY", "GAAAH! Who PLANTED me?!", say="Gaaaah! {beat:0.2} {r:+6 p:+10}Who planted me?!",
+  r=8, p=10, gap=0.2)  # NEW: bolt upright, dripping, a petunia flopped over his head like a sun hat (the line lands inside the first two seconds)
+H("c12", 2.0, sfx=[("e5_shake", 0.3)])  # NEW: pull back: the flowerpot sits in the window box outside the Trading Post; Mrs. Turnip, watering can still tilted, mouth a perfect O; Sammy shakes himself dry like a puppy and sprinkles her spectacles; CLUE: crinkly brown leaves are tangled all through his nest
+L("c13", "TURNIP", "Oh my stars! Sammy! I thought you were a petunia!",
+  say="Oh my stars! {beat:0.3} Sammy! {beat:0.3} {r:-2 p:+4}I thought you were a petunia!", r=4, p=2)  # NEW: flustered, polishing her spectacles on her apron
+L("c14", "SAMMY", "How did my whole NEST get into a FLOWERPOT?!",
+  say="How did my whole nest {beat:0.1} get into a flowerpot?!", r=6, p=8, gap=0.3)  # NEW: hugging the pot's rim, baffled; the petunia still on his head
+H("c15", 1.2, sfx=[("skid", 0.5)])  # NEW: Benny hurries up the lane and skids to a stop, holding up a big iron wrench
+L("c16", "BENNY", "My blueprint's gone! I weighed it down with my wrench... and the wrench is still here!",
+  say="My blueprint's gone! {beat:0.35} I weighed it down with my wrench... {beat:0.45} {r:+4 p:+8}and the wrench is still here!",
+  r=-2)  # NEW: baffled, waggling the heavy wrench; CLUE: the heavy thing stayed, the paper flew
+H("c17", 2.2, sfx=[("rattle", 0.05), ("e5_slide", 0.45), ("pop", 1.15), ("e5_airsip", 1.6)])  # NEW: GRANDPA'S SHORTCUT: something rattles down the Trading Post's drainpipe and Grandpa Moss pops out of the narrow spout like a cork (a giant tortoise from a tiny pipe), POP, lands neatly on the doormat, raises his hand to sip his tea... there is no teacup in it; he sips air
+L("c18", "GRANDPA", "Shortcut. ...Hm. Has anyone seen my teacup?",
+  say="Shortcut. {beat:0.9} {r:-4 p:-2}Hm. {beat:0.4} {=}Has anyone seen my teacup?", r=-10, p=-3, gap=0.4)  # NEW: pleased with himself; then he looks down at his empty hand
+L("c19", "SAMMY", "Things are vanishing all over Little Oak! It's a... VANISHER!",
+  say="Things are vanishing all over Little Oak! {beat:0.35} It's a... {beat:0.5} {r:+6 p:+10}Vanisher!", r=6, p=6, gap=0.1)  # NEW: eyes huge; the petunia slides down over one eye
+H("c20", 1.4, sfx=[("gasp_swoosh", 0.05)])  # NEW: DUN-DUN-DUNNN (music sting): Sammy and Benny clutch each other; Mrs. Turnip hugs her watering can; quick push in on their faces
+L("c21", "GRANDPA", "Mm. Or a funny wind.", say="Mm. {beat:0.35} Or a funny wind.", r=-12, p=-3, pre=0.1, gap=0.15)  # NEW: mild and reasonable, to nobody in particular; CLUE: nobody listens
+L("c22", "SAMMY+BENNY", "A VANISHER!", say="A Vanisher!", r=4, p=6, gap=0.2)  # NEW: together, ignoring him completely; Grandpa shrugs
+H("c23", 1.0, sfx=[("skid", 0.3)])  # NEW: Hazel skids in, dark circles under her eyes, clipboard under one arm
+L("c24", "HAZEL", "A Vanisher?! My COINS!", say="A Vanisher?! {beat:0.3} {r:+8 p:+10}My coins!", r=6, p=8, gap=0.2)  # NEW: panic; she tears open her little pouch
+H("c25", 1.3, sfx=[("clinks2", 0.35)])  # NEW: two coins tumble into her paw; she counts them with one finger
+L("c26", "HAZEL", "Phew. Still two. ONLY two... but still two.",
+  say="Phew. {beat:0.35} Still two. {beat:0.5} {r:-8 p:-4}Only two... {beat:0.35} {=}but still two.", r=-2, gap=0.4)  # NEW: relief; then the old sinking feeling; then brave
+H("c27", 3.0, sfx=[("pop", 0.2)])  # NEW: ON-SCREEN TEXT: Who is the VANISHER... and how will Hazel keep her coins safe? (a dry leaf tumbles along the bottom of the frame; nobody notices)
 
 # ───────────────────────── TITLE STING ─────────────────────────
 H("t00", 11.0, seg="Title")  # chant + swoop through Little Oak (audio built by songs.py 'title')
@@ -91,6 +137,7 @@ H("t01", 3.2, sfx=[("e5_scribble", 0.1), ("e5_letterfall", 1.6)])  # episode tit
 # ───────────────────────── ACT ONE ─────────────────────────
 H("a00", 4.2, seg="Act One: Six Coins of Plans", sfx=[("e5_birds", 0.0)])  # morning beneath the Old Oak; Sammy flutters down and Benny strolls up; they lean in over Hazel's shoulder
 H("a01", 2.6, sfx=[("tap_pencil", 1.2)])  # close on Hazel: dark circles under her eyes, pencil smudges on her nose, a clipboard with three columns; she taps it, ready to present
+H("a01a", 1.4, sfx=[("e5_rustle", 0.1), ("e5_leaf", 0.55)])  # NEW: CLUE: a breeze ruffles her pages and a dry leaf lands right on column two; Hazel flicks it off without looking
 L("a02", "HAZEL", "Twenty-eight days until the Harvest Fair, and I have a plan. Three plans.",
   say="Twenty-eight days until the Harvest Fair, {beat:0.2} and I have a plan. {beat:0.5} {r:+4 p:+6}Three plans.", gap=0.57)  # brisk and proud, a little over-tired
 L("a03", "HAZEL", "Column one: fabric for a costume in the Harvest Parade. Two coins.",
@@ -128,12 +175,20 @@ L("a24", "HAZEL", "If I pick the costume, I won't have a gift. If I pick the gif
   say="If I pick the costume, {beat:0.08} I won't have a gift. {beat:0.2} {r:+6 p:+3}If I pick the gift, {beat:0.05} I won't have the seeds. {beat:0.15} {r:+12 p:+6}If I pick the seeds, {beat:0.05} everyone in the parade will have a costume except me. {beat:0.12} {r:+20 p:+11}What if I pick wrong? {beat:0.08} {r:+28 p:+15}What if I need the coins later? {beat:0.08} {r:+32 p:+18}What if there's just... {beat:0.85} {r:-14 p:-4}never enough?",
   sfx=[("e5_bubbles", 0.4)], gap=0.22)  # faster and faster, higher and higher, the bubbles crowding in; then the last two words small and scared
 H("a25", 2.2)  # the bubbles jam together around her head; she freezes, eyes wide
+H("a25a", 3.6, sfx=[("e5_float", 0.2)])  # NEW: ACT ONE SET-PIECE: the worry bubbles keep multiplying... and LIFT: Hazel rises off the grass like a bunch of balloons; Sammy grabs her tail and floats up too; Benny grabs Sammy's feet; all three drift up past Grandpa's bench, legs dangling
+L("a25b", "SAMMY", "Hazel! You're worrying us UP!", say="Hazel! {beat:0.3} {r:+6 p:+10}You're worrying us up!", r=6, p=8, gap=0.2)  # NEW: dangling, feet kicking, looking down at the ground getting smaller
+L("a25c", "GRANDPA", "Pop one, Sammy.", r=-14, p=-3, pre=0.3, gap=0.2)  # NEW: calm as a pond, from his bench, not even getting up
+H("a25d", 3.0, sfx=[("pop", 0.2), ("pop", 0.9), ("pop", 1.2), ("pop", 1.45), ("pop", 1.65), ("e5_flump", 2.3)])  # NEW: Sammy pecks one bubble: POP; the rest go pop-pop-pop-pop in a chain; all three drop softly back onto the clover, FLUMP: a heap of tail and feathers, Benny at the bottom, nobody hurt
+L("a25e", "BENNY", "...Okay. New plan.", say="Okay. {beat:0.4} New plan.", fx="muffled", r=-10, p=-4, pre=0.3, gap=0.5)  # NEW: deadpan, from the bottom of the heap (only his feet stick out); Hazel rolls off, sits up and reaches for her paper bag (a26)
 H("a26", 4.4, sfx=[("e5_bag", 0.2)])  # she breathes into a paper bag: it inflates and deflates, twice
 L("a27", "HAZEL", "Okay, okay, okay, okay. Deep breath, Hazel.",
   say="Okay, okay, okay, okay. {beat:0.6} Deep breath, Hazel.",
   r=-2, sfx=[("e5_breath", 4.3)], gap=1.8)  # talking herself down; then the breath, in and out
 L("a28", "SAMMY", "Want me to breathe for you? I'm a really good breather.",
   say="Want me to breathe for you? {beat:0.45} {r:+4 p:+6}I'm a really good breather.", gap=0.7)  # sincere, generous
+L("a28a", "HAZEL", "Pfff... hee hee hee!", say="Pfff... {beat:0.3} hee hee hee hee!", r=4, p=8, pre=0.3, gap=0.0)  # NEW: JOYFUL LAUGHTER 1: she tries to keep a straight face behind the paper bag, and can't; the first giggle of her whole week
+L("a28b", "SAMMY", "Ha ha ha ha!", say="Ha ha ha ha ha!", pre=-0.6, gap=0.0)  # NEW: so pleased he made her laugh that he laughs too, toppling backwards into the clover
+L("a28c", "BENNY", "Heh heh heh! Ha ha!", say="Heh heh heh! {beat:0.2} Ha ha ha!", pre=-0.8, gap=0.7)  # NEW: Benny joins in; the three of them laughing together on the grass; Grandpa smiles on his bench
 L("a29", "GRANDPA", "Hazel. What you're feeling has a name. And the wisest person I know about \"not enough\" runs the Trading Post. Let's go see Tilly.",
   say="Hazel. {beat:0.6} What you're feeling has a name. {beat:0.55} And the wisest person I know about not enough... {beat:0.25} runs the Trading Post. {beat:0.5} {r:+2 p:+2}Let's go see Tilly.",
   r=-6, p=-2, gap=0.42)  # gently, a hand on her shoulder
@@ -157,6 +212,7 @@ L("s07", "HAZEL", "Five left over. What if I stack the cards? Or squish them?",
   sfx=[("e5_cards", 2.4), ("squish", 3.55)])  # staring; then trying everything
 L("s08", "BENNY", "Hazel, you can't out-organize scarcity.", say="Hazel, {beat:0.25} you can't out-organize scarcity.", r=-4, gap=0.2)  # kindly
 L("s09", "HAZEL", "I can try.", r=-8, p=-2, pre=0.6, gap=0.5)  # beat; small and stubborn, still squishing
+H("s09a", 2.2, sfx=[("squish", 0.2), ("boing", 1.0), ("e5_cards", 1.1)])  # NEW: she squishes the five leftover cards into one tight wad... BOING: they spring open and flutter everywhere; one lands on Grandpa's nose; he doesn't move
 L("s10", "TURNIP", "That's scarcity, dear. There isn't enough of everything for everyone to have everything they want.",
   say="That's scarcity, dear. {beat:0.5} There isn't enough of everything {beat:0.1} for everyone {beat:0.1} to have everything they want.",
   sfx=[("badge", 0.3)])
@@ -254,16 +310,47 @@ L("b17", "HAZEL", "You want me to spend my two coins... to protect my two coins?
 L("b18", "FELIX", "It's called peace of mind, sweetheart. Peace of mind costs extra.",
   say="It's called peace of mind, {beat:0.1} sweetheart. {beat:0.55} {r:-8 p:-3}Peace of mind costs extra.", gap=0.3)  # oily, leaning in
 L("b19", "HAZEL", "No, thank you!", r=4, p=6, gap=0.3)  # firm
-H("b20", 2.0, sfx=[("swish", 0.4)])  # Felix slinks off
+L("b19a", "FELIX", "Suit yourself. But don't come crying to me when the VANISHER strikes!",
+  say="Suit yourself. {beat:0.35} {r:+4 p:+4}But don't come crying to me when the Vanisher strikes!",
+  gap=0.1)  # NEW (replaces b20, Felix slinking off): a grand tip of his straw hat, and he flings the shop door open to leave
+H("b19b", 2.6, sfx=[("door_bang", 0.15), ("e5_swirl", 0.3), ("swoop", 1.3)])  # NEW: WHOOSH: a gust bursts in through the open door, rattling the honey jars and flipping Mrs. Turnip's price tags; it plucks the hat right off Felix's head and sails it out into the town square; his ears stand straight up
+L("b19c", "FELIX", "My HAT! The VANISHER!", say="My hat! {beat:0.3} {r:+8 p:+10}The Vanisher!", r=6, p=8, gap=0.1)  # NEW: the irony lands on him first; he bolts out after it, Hazel right behind him
+H("b19d", 5.2, sfx=[("skid", 0.2), ("boing", 0.9), ("e5_swirl", 1.6), ("e5_flump", 2.4), ("swish", 3.7), ("ting", 4.2)])  # NEW: ACT TWO SET-PIECE, THE HAT CHASE, one wide held shot across the town square: the hat skips on the breeze like a stone on a pond. Grab one: Felix dives, the hat hops, he lands softly on his tummy in the clover (boing). Grab two: Hazel leaps, the hat lifts, she lands in a leaf pile (flump), only her tail sticking out. Grab three: Sammy (a spare flowerpot from the window box on his head as a helmet) and Benny (a butterfly net) on "Vanisher patrol" swing the net... and catch a butterfly, who looks at Benny politely; he lets her go; the hat floats on
+H("b19e", 2.0, sfx=[("skid", 0.2), ("skid", 0.45), ("skid", 0.7)])  # NEW: the hat settles on top of a big heap of leaves piled against the hedge in the corner of the square; everyone skids to a stop behind it, one, two, three, in a row
+L("b19f", "SAMMY", "Grandpa's teacup! Benny's blueprint! And... a RING LIGHT?",
+  say="Grandpa's teacup! {beat:0.2} Benny's blueprint! {beat:0.4} And... {beat:0.3} {r:-4 p:+8}a ring light?", r=6, p=6, gap=0.3)  # NEW: pointing at what pokes out of the heap: the teacup, the blueprint, a kite, one mitten, Mrs. Turnip's price tags... and the magpies' ring light
+H("b19g", 2.6, sfx=[("e5_swirl", 0.2), ("ting", 1.5)])  # NEW: silence; a tiny gust puffs in and drops one more leaf on top of the heap... then a dandelion puff, like the cherry on a sundae; the friends look at the heap... at the sky... at each other
+L("b19h", "SAMMY", "The Vanisher... is the WIND?!", say="The Vanisher... {beat:0.5} {r:+8 p:+12}is the wind?!", pre=0.2, gap=0.2)  # NEW: THE TWIST: the penny drops; feathers up
+H("b19i", 3.6, sfx=[("ripple", 0.0), ("snore", 0.5), ("e5_swirl", 0.9), ("snore", 1.9), ("plop", 2.9), ("ripple", 3.3)])  # NEW: a soft dream-ripple, back to last night: Sammy snores in his nest on the Old Oak; a breeze lifts the whole nest like a little boat and floats it over the moonlit rooftops (he snores on, one wing over his eyes) and sets it down, softly, in Mrs. Turnip's flowerpot; ripple back
+L("b19j", "BENNY", "We got robbed... by the WEATHER.", say="We got robbed... {beat:0.6} {r:-6 p:-4}by the weather.", r=-8, p=-3, gap=0.2)  # NEW: deadpan, the butterfly net over his shoulder
+L("b19k", "HAZEL", "Pfff! Ha ha ha ha!", say="Pfff! {beat:0.2} Ha ha ha ha ha!", r=4, p=6, gap=0.0)  # NEW: JOYFUL LAUGHTER 2: no thief after all! Hazel snorts first, and the relief bubbles out of her
+L("b19l", "SAMMY", "Ha ha ha ha ha!", say="Ha ha ha ha ha ha!", pre=-0.6, gap=0.0)  # NEW: the flowerpot helmet slides down over his eyes
+L("b19m", "BENNY", "Heh heh! Ha ha ha!", say="Heh heh! {beat:0.2} Ha ha ha ha!", pre=-0.8, gap=0.6)  # NEW: all three flop backwards into the soft heap, laughing together; leaves puff up around them like confetti
+H("b19n", 1.6, sfx=[("e5_steps", 0.1), ("e5_leaf", 1.0)])  # NEW: Grandpa Moss arrives at last, at his own pace (the chase is long over), plucks his teacup out of the heap and blows a leaf out of it
+L("b19o", "GRANDPA", "Mm. Funny wind we've been having.", say="Mm. {beat:0.35} Funny wind we've been having.", r=-10, p=-3, gap=0.4)  # NEW: mild as ever (the Episode 1 line, and this time it's true); the kids look at him: he DID say so
+L("b19p", "FELIX", "Then you NEED a Fort-in-a-Box! Unbreakable! Unpickable! And... WIND-PROOF!",
+  say="Then you need a Fort-in-a-Box! {beat:0.35} {=}{r:+6 p:+3}Unbreakable! {beat:0.35} Unpickable! {beat:0.35} And... {beat:0.4} {r:+8 p:+8}wind-proof!",
+  sfx=[("e5_knock", 2.2), ("e5_lock", 3.5)])  # NEW: RULE OF THREE: Felix pops up out of the heap, his hat dropping neatly onto his head, the Fort-in-a-Box held high: "Unbreakable!" (knock-knock), "Unpickable!" (click), "...WIND-PROOF!" (a proud pat)
+H("b19q", 1.6, sfx=[("e5_swirl", 0.0), ("whoosh", 0.5)])  # NEW: the flip: WHOOSH: a gust catches the lid, it flips up like a sail, and the box takes off across the square with Felix hanging on to the handle, feet skimming the clover; Benny holds out the butterfly net to help, a moment too late
+L("b19r", "FELIX", "Felix's Fast Deals is now... Felix's Fast EXIT! I meant to do thiiis!",
+  say="Felix's Fast Deals is now... {beat:0.4} {r:+6 p:+6}Felix's Fast Exit! {beat:0.3} {r:+10 p:+10}I meant to do thiiis!",
+  sfx=[("e5_boxride", 0.0)], gap=0.3)  # NEW: FELIX'S GETAWAY VEHICLE: the Fort-in-a-Box, lid up like a sail, bounces him away over the hill like a rodeo pony, one paw waving his hat; nobody laughs AT him; Sammy waves goodbye
+H("b19s", 2.4)  # NEW: the friends gather up the lost things: Benny hugs his blueprint, Mrs. Turnip collects her price tags, Glitz and Glam swoop down and carry off their ring light between them; Hazel stands a little apart, both paws around her pouch, watching the last leaves skitter across the ground; the music hushes; the camera eases in on her
+L("b19t", "HAZEL", "If the wind can carry off a whole nest... nothing on top of the ground is safe.",
+  say="If the wind can carry off a whole nest... {beat:0.45} {r:-6 p:-2}nothing on top of the ground is safe.", fx="whisper", r=-8, p=-2, gap=0.3)  # NEW: to herself, thinking hard
+L("b19u", "HAZEL", "...Underground.", say="Underground.", fx="whisper", r=-12, p=-4, pre=0.4, gap=0.8)  # NEW: her eyes go wide; an idea (the audience can guess exactly what it is); she clamps the pouch shut
 H("b21", 4.4, sfx=[("e5_rustle", 0.3), ("e5_startle", 0.6), ("e5_leaf", 1.6), ("e5_startle", 2.0), ("e5_beetle", 2.9), ("e5_startle", 3.3)])  # Hazel's paw is clamped over her coin pouch; on the walk home every rustle makes her jump: a falling leaf; a beetle; her own shadow
 L("b22", "HAZEL", "God, I believe You'll supply what I need. I do. Mostly. Help me with the \"mostly.\"",
   say="God, {beat:0.35} I believe You'll supply what I need. {beat:0.45} I do. {beat:0.9} {r:-6 p:-4}Mostly. {beat:0.65} {=}Help me with the mostly.",
   fx="whisper", r=-10, p=-2, gap=0.6)  # whispering a prayer, honest
-H("b23", 5.0, sfx=[("e5_creek", 0.0), ("crickets", 1.0)])  # dusk at the willow, matching the cold open; now we see Hazel's whole face, anxious and determined; she stands on the big flat stone at the creek's edge
+H("b23", 5.0, sfx=[("e5_creek", 0.0), ("crickets", 1.0)])  # dusk at the willow (no more breeze, for now); we see Hazel's whole face, anxious and determined; she stands on the big flat stone at the creek's edge
+L("b23a", "HAZEL", "Nobody can see. Nobody can know...", say="Nobody can see. {beat:0.5} Nobody can know...",
+  fx="whisper", r=-10, p=-2, pre=0.2, gap=0.5)  # NEW: on the flat stone, a quick glance left, a glance right (the whisper heard in the Episode 4 teaser)
 L("b24", "HAZEL", "One, two, three, four, five, six... seven hops from the flat stone. Just until the seed wagon comes. Just to be safe.",
   say="One, {beat:0.4} two, {beat:0.4} three, {beat:0.4} four, {beat:0.4} five, {beat:0.4} six... {beat:0.55} {r:-4 p:-2}seven hops from the flat stone. {beat:0.55} {=}Just until the seed wagon comes. {beat:0.5} {r:-8 p:-4}Just to be safe.",
   r=-4, p=-2, v=-1, gap=0.5, sfx=[("e5_hop", t) for t in (0.0, 0.74, 1.6, 2.72, 3.54, 4.35, 5.5)])  # counting each hop out loud (small numerals 1-7 on screen, one per hop); a soft hop lands on each number
 H("b25", 5.2, sfx=[("e5_dig", 0.2), ("e5_plink", 1.7), ("e5_plink", 2.1), ("e5_pat", 2.9), ("e5_pinecone", 3.9), ("e5_scurry", 4.5)])  # she digs; the coins go in: plink, plink; she pats the soil flat and sets the pinecone on top; then she scurries home
+L("b25a", "HAZEL", "Pinecone... you're in charge.", say="Pinecone... {beat:0.4} you're in charge.", fx="whisper", r=-8, p=-2, pre=0.2, gap=0.4)  # NEW: her head pops back around the willow trunk; a tiny, serious salute to the pinecone; and she's gone (the audience knows what the wind likes to carry)
 H("b26", 5.4, sfx=[("e5_gust", 0.0), ("e5_roll", 2.4), ("e5_splash", 4.2)])  # the wind rises; the breeze tips the pinecone; it rolls down the bank... and plops into Willow Creek
 H("b27", 4.6, sfx=[("e5_creek", 0.2)])  # it bobs away downstream, out of sight; the spot under the willow now looks exactly like every other spot under the willow (a single low cello note)
 H("b28", 2.2, sfx=[("e5_birds", 0.0), ("e5_land", 1.2)])  # the next morning: Sammy lands beside Hazel at the Old Oak
@@ -274,6 +361,10 @@ L("b32", "BENNY", "You look tired, Hazel.", r=-6, p=-2, gap=0.3)  # concerned
 L("b33", "HAZEL", "Me? I slept great. I definitely didn't lie awake all night worrying about... nothing. Nothing at all.",
   say="{r:+6 p:+12}Me? {beat:0.2} I slept great. {beat:0.25} {=}{r:+10 p:+8}I definitely didn't lie awake all night worrying about... {beat:0.65} {r:-2 p:+4}nothing. {beat:0.45} {r:-8 p:-2}Nothing at all.",
   gap=0.5)  # far too fast, then it trails off
+H("b33a", 1.6, sfx=[("e5_rustle", 0.1), ("e5_startle", 0.35)])  # NEW: a breeze riffles through the Old Oak: Sammy and Benny leap and hug the trunk, eyes squeezed shut; Hazel clamps both paws over her (empty) pouch and glances off toward the willow
+L("b33b", "SAMMY", "Hold on to something!", r=8, p=10, gap=0.2)  # NEW: clinging on for dear life
+H("b33c", 1.8, sfx=[("e5_leaf", 0.6)])  # NEW: the breeze passes... and one single leaf floats down and lands on Benny's nose; nothing else happens at all
+L("b33d", "BENNY", "...It was a leaf.", say="It was a leaf.", r=-10, p=-4, pre=0.2, gap=0.5)  # NEW: deadpan, still hugging the trunk; the leaf flutters on his nose as he talks; they let go, sheepish
 H("b34", 3.6)  # Grandpa Moss, on his bench, looks at Hazel for a long moment: a small, thoughtful look; he says nothing yet
 
 # ───────────────────────── THE OWL'S DEEP DIVE ─────────────────────────
@@ -295,6 +386,9 @@ L("o06", "OWL", "Thomas Sowell put it with his usual bite: \"The first lesson of
 H("o07", 2.4)  # SOURCE CARD: Thomas Sowell, Is Reality Optional?, 1993
 L("o08", "OWL", "Important distinction: scarcity is not the same as poverty. Billionaires face scarcity too: of time, of attention, of years. Scarcity just means every \"yes\" costs something.",
   say="Important distinction: {beat:0.2} scarcity is not the same as poverty. {beat:0.5} Billionaires face scarcity too: {beat:0.2} of time, {beat:0.12} of attention, {beat:0.12} of years. {beat:0.5} Scarcity just means {beat:0.1} every yes {beat:0.1} costs something.")
+H("o08a", 1.8, sfx=[("e5_swirl", 0.0), ("pages", 0.4), ("pages", 1.0)])  # NEW: a gust through the open library window: Professor Hoot's notes lift off the lectern and flutter around her like doves; she pins the last one with one talon, spectacles knocked sideways
+L("o08b", "OWL", "Ahem. Even an owl faces scarcity... of paperweights.",
+  say="Ahem. {beat:0.35} Even an owl faces scarcity... {beat:0.5} {r:-6 p:-2}of paperweights.", gap=0.4)  # NEW: straightening her spectacles with great dignity
 L("o09", "OWL", "Oaks, try this: write your goals for this month at the top of a page, and your resources (money, hours, energy) at the bottom. Then rank the goals. You've just done what Robbins described.",
   say="Oaks, {beat:0.15} try this: {beat:0.2} write your goals for this month at the top of a page, {beat:0.15} and your resources, {beat:0.1} money, hours, energy, {beat:0.1} at the bottom. {beat:0.4} Then rank the goals. {beat:0.4} You've just done what Robbins described.",
   sfx=[("pages", 0.1)])
@@ -318,6 +412,11 @@ H("k03", 3.2)  # ON-SCREEN: WHEN I want more than I can have, I WILL rank my wan
 L("k04", "BENNY", "With a grown-up, list three things your family would like to do this month, and rank them together. Ladder's on page five of your Steward's Seed Journal.",
   say="With a grown-up, {beat:0.1} list three things your family would like to do this month, {beat:0.15} and rank them together. {beat:0.45} Ladder's on page five of your Steward's Seed Journal!",
   sfx=[("flip", 5.6)])
+L("k04a", "BENNY", "Number one: snacks. Number two: snacks. Number three...",
+  say="Number one: {beat:0.15} snacks. {beat:0.35} Number two: {beat:0.15} snacks. {beat:0.35} {r:-4 p:+4}Number three...",
+  sfx=[("chalk", 0.5), ("chalk", 2.0)], gap=0.1)  # NEW: proudly chalking SNACKS on rung one, SNACKS on rung two, chalk hovering over rung three
+L("k04b", "SAMMY", "Benny! They're all the SAME!", say="Benny! {beat:0.3} They're all the same!", r=6, p=8, gap=0.3)  # NEW
+L("k04c", "BENNY", "I'm very decided.", r=-10, p=-4, pre=0.2, gap=0.5)  # NEW: deadpan, chalking SNACKS on rung three
 L("k05", "SAMMY", "And remember: you're not choosing because you're scared. You're choosing because God's got you!",
   say="And remember: {beat:0.2} you're not choosing because you're scared. {beat:0.4} {r:+4 p:+6}You're choosing because God's got you!", gap=0.5)
 
@@ -344,6 +443,7 @@ P("q11", 2.0, "Name one!")
 L("q12", "SAMMY", "Durable, portable, divisible, uniform, limited, or accepted! I said all six. Show-off.",
   say="Durable, {beat:0.05} portable, {beat:0.05} divisible, {beat:0.05} uniform, {beat:0.05} limited, {beat:0.05} or accepted! {beat:0.55} {r:-6 p:-2}I said all six. {beat:0.45} {r:-10 p:-4}Show-off.",
   r=6, sfx=[("pop", 0.05), ("pop", 0.68), ("pop", 1.35), ("pop", 2.12), ("pop", 2.89), ("pop", 3.45), ("correct", 4.0)], gap=0.6)  # rattled off at top speed; then pleased with himself, then mock-scolding himself
+H("q12a", 1.4, sfx=[("e5_rustle", 0.2), ("boing", 0.6)])  # NEW: Sammy takes a bow; a breeze flips his tail feathers up like a fan; he freezes, then tiptoes off the board
 
 # ───────────────────────── MEMORY VERSE SONG ─────────────────────────
 H("m00", 42.0, seg="Memory Verse Song")  # march in C major, 104 BPM, 4/4, 72 beats, leader (Sammy) and chorus (audio built by songs.py; see songdefs.py); karaoke lyrics on screen
@@ -369,6 +469,17 @@ L("e08", "GRANDPA", "If this series is helping your family have those conversati
   say="If this series is helping your family have those conversations, {beat:0.15} would you tell another family about it? {beat:0.5} A word from a friend {beat:0.1} is the best kind of seed. {beat:0.6} {r:-6 p:-2}Little by little, {beat:0.15} faithful and true...",
   gap=0.25)
 L("e09", "ALL", "...that's how a mustard seed grows!", say="that's how a mustard seed grows!", fx="offscreen", gap=0.6)
+
+# ───────────────────────── TAG: BETTER LATE THAN NEVER ─────────────────────────
+# Fun pass: the after-story button, starring Grandpa and Sammy. Grandpa's slow laugh arrives a whole day late.
+H("x00", 3.6, seg="Better Late Than Never", sfx=[("crickets", 0.0), ("e5_rustle", 1.8)])  # NEW: that night, the Old Oak under the stars: Sammy's nest is back on its branch, tied down with a criss-cross of Hazel's string and a neat bow; Sammy dozes in it. Below, Grandpa Moss sits with his teacup (rescued from the heap); a little breeze comes by, and he lays one hand over the top of the cup
+L("x01", "GRANDPA", "Not this time.", r=-12, p=-3, pre=0.1, gap=0.3)  # NEW: quiet, very pleased with himself
+H("x02", 2.0, sfx=[("e5_sip", 0.3)])  # NEW: the breeze moves on; he sips; then, very slowly, a smile spreads across his face
+L("x03", "GRANDPA", "Sammy... in a flowerpot.", say="Sammy... {beat:0.5} in a flowerpot.", r=-12, p=-3, gap=0.4)  # NEW: to himself, remembering; his shoulders begin to shake
+L("x04", "GRANDPA", "Ho. Ho. Ho.", say="Ho. {beat:0.5} Ho. {beat:0.5} Ho.", r=-8, gap=0.5)  # NEW: his slow, famous laugh, at long last
+L("x05", "SAMMY", "Grandpa... that was YESTERDAY.", say="Grandpa... {beat:0.4} that was yesterday.", r=-6, p=2, gap=0.3)  # NEW: one sleepy eye peeking over the rim of his nest
+L("x06", "GRANDPA", "I know. It just got to me.", say="I know. {beat:0.5} {r:-4 p:-2}It just got to me.", r=-12, p=-3, gap=0.3)  # NEW: twinkling
+H("x07", 2.4, sfx=[("e5_leaf", 0.9), ("ting", 1.7)])  # NEW: Sammy flops back into his nest, grinning; a single leaf drifts down, and Grandpa catches it in his saucer without even looking; he sips
 
 # ───────────────────────── END ─────────────────────────
 H("z00", 9.0, seg="End", sfx=[("e5_creek", 0.0), ("crickets", 0.4), ("e5_frog", 3.4)])  # night; moonlight on Willow Creek; far downstream a lone pinecone drifts lazily past a sleeping frog; fade to the Little Oak oak-leaf logo (the music ends on an unresolved note)

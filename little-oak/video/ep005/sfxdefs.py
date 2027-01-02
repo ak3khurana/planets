@@ -18,11 +18,18 @@ All names start with e5_ so they never clash with the shared library or other ep
   act two     e5_crossout (Hazel crosses out the costume), e5_gulp, e5_lock (Fort-in-a-Box: "Unpickable!"),
               e5_startle (every rustle makes her jump), e5_leaf, e5_beetle, e5_land (Sammy lands)
   open loop   e5_velvet (the cloth whipped off the kit), e5_fireworks (small ones)
+  fun pass (January 2027)
+  cold open   e5_water (the watering can: SPLOOSH, then drips), e5_shake (Sammy shakes himself dry), e5_slide (slide
+              whistle: Grandpa's stump shortcut), e5_airsip (a slurp from a teacup that isn't there)
+  act one     e5_float (the worry bubbles lift them: a slow, wobbly rising whistle), e5_flump (soft landing in a heap)
+  act two     e5_swirl (a playful gust full of leaves: the Vanisher), e5_knock (knock-knock on the Fort-in-a-Box),
+              e5_boxride (the box sails off, bumping away over the hill)
+  tag         e5_sip (a real sip of tea at last)
 Everything is soft-edged: no sharp transients louder than the voices, no harsh highs (made-for-kids, calm pacing).
 """
 import numpy as np
 from scipy import signal
-from sfx import (SR, rng, T, noise, bp, lp, hp, dec, att, fade, place, buf, M, bell, chirp, pluck, whoosh,
+from sfx import (SR, rng, T, noise, bp, lp, hp, dec, att, fade, place, buf, M, bell, chirp, pluck, whoosh, sweep_noise,
                  thump, click, wood, flap_fx)
 
 
@@ -291,10 +298,114 @@ def creak():
     return bp(x, 350, 2200) * np.sin(np.pi * t / d) * .6
 
 
+# ───────────── fun pass (January 2027) ─────────────
+
+def slide_whistle(f0, f1, d=.7, wob=.012):
+    t = T(d)
+    f = f0 * (f1 / f0) ** (t / d)
+    y = np.sin(2 * np.pi * np.cumsum(f * (1 + wob * np.sin(2 * np.pi * 6 * t))) / SR)
+    breath = bp(noise(d), 1500, 5000) * .05
+    return (y * .6 + breath) * np.minimum(1, t * 25) * np.minimum(1, (d - t) * 12)
+
+
+def drip(f=1400):
+    return chirp(f * .7, f * 1.6, .05) * dec(.05, 45) * .5
+
+
+def water():
+    """the watering can: a splashy pour (SPLOOSH) that thins to a trickle, then a few drips off a beak"""
+    d = 1.5; t = T(d)
+    pour = bp(noise(d), 500, 4500) * (np.clip(t / .03, 0, 1) * np.exp(-t * 2.2)) * (.7 + .3 * np.sin(2 * np.pi * 13 * t))
+    b = buf(1.9)
+    place(b, pour * .7, 0)
+    place(b, M(lp(noise(.2), 900) * dec(.2, 14), thump(170, .12, .5) * .4), 0, .7)
+    for a, f in ((1.0, 1500), (1.3, 1250), (1.62, 1400)):
+        place(b, drip(f), a)
+    return b
+
+
+def shake():
+    """a wet little shake, brrrrrr, droplets flicked everywhere"""
+    d = .75; t = T(d)
+    am = .5 + .5 * np.sign(np.sin(2 * np.pi * 22 * t))
+    b = buf(1.1)
+    place(b, bp(noise(d), 900, 5000) * lp(am, 60) * env(d, .05, .2) * .5, 0)
+    for i in range(7):
+        place(b, drip(rng.uniform(1100, 2000)), .12 + i * .13 + rng.uniform(0, .04), .5)
+    return b
+
+
+def slide():
+    """Grandpa's shortcut: down the slide whistle, out of the knothole"""
+    return slide_whistle(1500, 420, .7)
+
+
+def airsip():
+    """a long, hopeful slurp... of nothing, and a tiny squeak of surprise"""
+    d = .55; t = T(d)
+    slurp = bp(noise(d), 1800, 6000) * (.3 + .7 * np.abs(np.sin(2 * np.pi * 7 * t))) * env(d, .05, .15) * .35
+    b = buf(.9)
+    place(b, slurp, 0)
+    place(b, chirp(900, 1500, .12) * env(.12, .02, .05) * .25, .6)
+    return b
+
+
+def float_up():
+    """the worry bubbles lift off: a slow, wobbly, rising slide whistle (balloon-ish, gentle)"""
+    return slide_whistle(300, 900, 2.6, wob=.03) * .8
+
+
+def flump():
+    """a soft landing in a heap: thump + rustle, nobody hurt"""
+    b = buf(.9)
+    place(b, thump(95, .3, 1.5) * .8, 0)
+    place(b, bp(noise(.6), 1200, 6000) * dec(.6, 7) * .35, .02)
+    return b
+
+
+def swirl(d=1.8):
+    """the Vanisher: a playful gust that rises and twirls away, full of leaves (no howl, nothing scary)"""
+    t = T(d)
+    sw = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5
+    centre = 700 + 900 * np.sin(np.pi * t / d)
+    x = sweep_noise(d, 400, 1800) * .6 + bp(noise(d), 300, 1400) * .4
+    whistle = np.sin(2 * np.pi * np.cumsum(centre) / SR) * .035
+    leaves = bp(noise(d), 2500, 7000) * (np.abs(np.sin(2 * np.pi * 5.5 * t)) ** 3) * .25
+    return (x + whistle + leaves) * sw
+
+
+def knock():
+    """knock-knock on a sturdy box"""
+    return place(place(buf(.5), M(wood(420, .1), thump(120, .08, .4) * .4), 0), M(wood(440, .1), thump(120, .08, .4) * .4), .18)
+
+
+def boxride():
+    """the Fort-in-a-Box sails off: quick bumpy wooden knocks that bounce away into the distance, a flap of the lid"""
+    d = 2.6
+    b = buf(d)
+    place(b, whoosh(.6, 400, 1800, .4), 0)
+    t, gap = .1, .16
+    while t < 2.3:
+        g = max(.08, 1 - t / 2.4)
+        place(b, M(wood(rng.uniform(380, 520), .07), thump(110, .07, .4) * .3), t, .8 * g)
+        t += gap * rng.uniform(.8, 1.3)
+    place(b, flap_fx(.5, 9) * .4, .5)
+    return lp(b, 5000)
+
+
+def sip():
+    """a real, contented sip of tea"""
+    d = .45; t = T(d)
+    return bp(noise(d), 1500, 5000) * (.3 + .7 * np.abs(np.sin(2 * np.pi * 5 * t))) * env(d, .06, .15) * .3
+
+
 SFX = dict(e5_dig=dig, e5_plink=plink, e5_pat=pat, e5_pinecone=pinecone, e5_scurry=scurry, e5_rustle=rustle,
            e5_wobble=wobble, e5_rewind=rewind, e5_creek=creek, e5_birds=birds, e5_scribble=scribble,
            e5_bubbles=bubbles, e5_bag=bag, e5_breath=breath, e5_shudder=shudder, e5_cards=cards, e5_runout=runout,
            e5_cricket=cricket, e5_sticks=sticks, e5_flour=flour, e5_crossout=crossout, e5_steps=steps, e5_gulp=gulp,
            e5_startle=startle, e5_leaf=leaf, e5_beetle=beetle, e5_hop=hop, e5_gust=gust, e5_roll=roll,
            e5_splash=splash, e5_land=land, e5_velvet=velvet, e5_fireworks=fireworks, e5_frog=frog,
-           e5_letterfall=letterfall, e5_lock=lock, e5_creak=creak)
+           e5_letterfall=letterfall, e5_lock=lock, e5_creak=creak,
+           # fun pass
+           e5_water=water, e5_shake=shake, e5_slide=slide, e5_airsip=airsip, e5_float=float_up, e5_flump=flump,
+           e5_swirl=swirl, e5_knock=knock, e5_boxride=boxride, e5_sip=sip)
