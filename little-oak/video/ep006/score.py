@@ -57,6 +57,22 @@ bends, so it glides and wobbles like the real thing (silly and friendly, never s
               a question, then a warm G major chord on the title
   grownups    the grown-ups' moment (shared)
   outro       the end (shared)
+
+Fun pass (January 2027):
+  tug / tug2 / tug3   the two Bennys: a heave-ho see-saw of tuba and trombone, timpani and a snare roll climbing a
+                      semitone a bar; it opens the episode on frame one and stops dead on the SPROING (and on the
+                      BOING when the two Bennys find they share one pouch)
+  exitslow    Felix's Fast EXIT at a snail's pace: the getaway galop crawling on tuba and bassoon, one weary hop a
+              beat, cut dead before "...This is the QUICK part."
+  pitch       the twist: Felix boings back with his FREE offer (shared cue_pitch, his bouncy clarinet)
+  ghost3      the biggest ghost tag rises over the free kit (this episode's ghost cue again)
+  free / free2  "Free costs the most of all" and Hazel's "For once, I'm really not." (shared cue_heart); the music
+              is out for Felix's "pebble with a FACE... I mean, a seed."
+  joy1, joy2  the two joyful-laughter moments (shared cue_joy, the bright folk trot)
+  exitfast    "NOW it's quick!": the same getaway galop at full speed (shared cue_exit)
+  magpies     the tag: Glitz and Glam find the kit (shared cue_magpies)
+  swap        the magpies trade the kit back and forth: a xylophone figure that speeds up into a blur, then stops dead
+  bassoon3    the third moth: the empty-pouch bassoon droop, once more
 """
 import math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
@@ -64,7 +80,8 @@ import mido  # noqa: E402
 from music import (Song, P, DR, chord, midi, expand, arp, strum, bass, pad, grid, bars_for,  # noqa: E402
                    THEME_A, THEME_CH, FELIX_MEL, FELIX_CH,
                    cue_fenton, cue_title, cue_morning, cue_lab, cue_wonder, cue_verses, cue_torn, cue_heart,
-                   cue_prayer, cue_owl, cue_challenge, cue_recap, cue_question, cue_grownups, cue_outro)
+                   cue_prayer, cue_owl, cue_challenge, cue_recap, cue_question, cue_grownups, cue_outro,
+                   cue_exit, cue_joy, cue_magpies, cue_pitch)
 import importlib.util  # noqa: E402
 
 _sp = importlib.util.spec_from_file_location('ep006_songdefs', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'songdefs.py'))
@@ -708,11 +725,59 @@ def cue_teaser(sec, t_felix, t_q, t_title):
     return s
 
 
+# ───────── fun pass (January 2027) ─────────
+def cue_tug(sec):
+    """The two Bennys: a heave-ho see-saw, tuba on the pull one way and trombone on the pull the other, timpani under
+    both, a snare roll that gets louder; everything climbs a semitone every bar. Stops dead wherever it is cut."""
+    bpm = 104; s = Song(bpm); n = beats(sec, bpm) + 1
+    tu = s.track(P['tuba'], vol=108, rev=30, pan=40); tb = s.track(P['trombone'], vol=100, rev=40, pan=88)
+    tm = s.track(P['timp'], vol=100, rev=40); dr = s.track(0, drum=True, vol=80)
+    for b in range(n):
+        up = b // 4
+        if b % 2 == 0: tu.n(b, .85, midi('D2') + up, 100)
+        else: tb.n(b, .85, midi('A2') + up, 96)
+        tm.n(b, .3, midi('D2') + up, 80 + (14 if b % 4 == 0 else 0))
+        for k in range(4): dr.n(b + k * .25, .2, DR['snare'], 46 + k * 6 + min(30, b * 3))
+    s.length = n
+    return s
+
+
+def cue_slowexit(sec):
+    """Felix's Fast EXIT at a snail's pace: the getaway galop's tune (shared cue_exit) crawling at 56 BPM on tuba and
+    bassoon, with one low woodblock 'hop' a beat."""
+    bpm = 56; s = Song(bpm); n = beats(sec, bpm) + 1
+    tu = s.track(P['tuba'], vol=100, rev=30); bn = s.track(P['bassoon'], vol=96, rev=45, pan=76)
+    dr = s.track(0, drum=True, vol=70)
+    bass(tu, [('Cm', 4), ('G7', 4)], 0, n, 'oompah', octave=2, vel=88)
+    for b in range(n): dr.n(b, .2, DR['wblo'], 62)
+    bn.mel(0, 'C4:.5 D4:.5 Eb4:.5 F4:.5 G4:.5 Ab4:.5 G4:.5 F4:.5 | D4:.5 F4:.5 Ab4:.5 B4:.5 D5:1 R:1', 82)
+    s.length = n
+    return s
+
+
+def cue_swap(sec):
+    """The magpies trade the kit back and forth: a xylophone 'clink-swap' figure over kick and clap that speeds up
+    and up into a blur (the acceleration is written into the note lengths), then stops dead."""
+    bpm = 120; s = Song(bpm); n = beats(sec, bpm)
+    xy = s.track(P['xylo'], vol=90, pan=76, rev=40); sb = s.track(P['synbass'], vol=84, rev=20)
+    dr = s.track(0, drum=True, vol=78)
+    fig = ['C6', 'G5', 'E6', 'G5']
+    b, d, k = 0.0, .75, 0
+    while b < n - .3:
+        xy.n(b, d * .9, fig[k % 4], 84)
+        if k % 2 == 0: sb.n(b, d * 1.8, 'C2' if k % 4 == 0 else 'G1', 80)
+        dr.n(b, .1, DR['clap'] if k % 2 else DR['kick'], 66 + min(34, k))
+        b += d; d = max(.12, d * .9); k += 1
+    s.length = b + .1
+    return s
+
+
 # ───────── placement on the episode timeline ─────────
 def plan(tl):
     b = tl['beats']; S = lambda k: b[k]['start']; E = lambda k: b[k]['end']
     # (cue, fn, start, end, gain_dB, fade_in, fade_out, duck)
     cues = [
+        ('tug', cue_tug, S('c10'), S('c14') + .15, -15, 0, .05, True),          # frame one, stops dead on the SPROING
         ('bassoon', cue_bassoon, S('c00') + 1.15, S('c01') - .05, -12, 0, .4, False),
         ('rewind', cue_rewind, S('c03'), S('c03b'), -14, 0, .3, False),
         ('reveal', lambda sec: cue_reveal(sec, 3.0), S('c03b'), S('c04') - .05, -14, .2, .4, True),
@@ -725,6 +790,8 @@ def plan(tl):
         ('dream', cue_dream, S('a16') - .05, E('a16b'), -17, .8, .3, True),
         ('torn', cue_torn, S('a18') - .05, E('a18b'), -20, .6, .8, True),
         ('memory', cue_heart, S('a19') - .05, E('a20b'), -21, .6, .8, True),
+        ('tug2', cue_tug, S('a20c') - .05, S('a20g') + 1.1, -16, .05, .05, True),   # stops dead on the BOING; "Aw, beans" in silence
+        ('tug3', cue_tug, S('a20i'), S('a20i') + .9, -16, 0, .05, True),           # the tug again, cut on the SPROING; the spin and "Oof." in silence
         ('moss', cue_morning, S('a21') - .05, E('a26') + .3, -22, 1.2, .8, True),
         ('zip', cue_zip, S('a27'), E('a27'), -15, 0, .3, False),
         ('labintro', cue_labintro, S('s00'), E('s00'), -15, 0, .4, False),
@@ -746,16 +813,24 @@ def plan(tl):
         ('caught', cue_caught, S('b05') - .05, E('b06') + .2, -18, 0, .4, True),
         ('stand', cue_stand, S('b07') - .05, E('b09') + .3, -20, 1.0, .8, True),
         ('felix4', cue_fenton, S('b10') - .05, E('b12'), -20, .2, .8, True),
+        ('exitslow', cue_slowexit, S('b12a') - .3, S('b12b') - .05, -16, .1, .05, True),   # cut dead before "...This is the QUICK part."
         ('shopping', cue_shopping, S('b13'), S('b14') + 1.0, -18, .2, .4, True),
         ('bassoon2', cue_bassoon, S('b14') + 1.15, S('b15') - .05, -12, 0, .4, False),
         ('build', lambda sec: cue_build(sec, S('b20') - S('b16')), S('b16'), E('b20'), -17, .2, .8, True),
         ('wilt', cue_wilt, S('b22') - .05, E('b24') + .2, -23, 1.0, .8, True),
+        ('pitch', cue_pitch, S('b24a') + .2, E('b24d'), -19, .2, .3, True),
+        ('ghost3', cue_ghost, S('b24e'), E('b24f'), -18, .2, .6, True),
+        ('free', cue_heart, S('b24g') - .05, E('b24h') + .1, -22, .6, .3, True),     # then out for "pebble with a FACE"
+        ('free2', cue_heart, S('b24j') - .05, S('b24k'), -22, .5, .2, True),
+        ('joy1', cue_joy, S('b24k'), E('b24n') + .3, -17, .1, .4, True),             # out again for "Nobody wants FREE?"
+        ('exitfast', cue_exit, S('b24p') + .95, E('b24q') + .3, -15, 0, .5, True),   # "NOW it's quick!": the same galop at full speed
         ('firstcup', cue_firstcup, S('b25') + 1.0, E('b28') + .2, -22, 1.0, .6, True),
         ('earned', cue_earned, S('b29') - .05, S('b30'), -17, .3, .3, True),
         ('flip', cue_flip, S('b30'), E('b30'), -16, 0, .4, False),
         ('secret2', lambda sec: cue_hint(sec, 'hazel'), S('b33'), E('b33'), -18, .2, .6, False),
         ('sure', cue_heart, S('b34') - .05, S('b36'), -22, .8, .8, True),
         ('prayer', cue_prayer, S('b36'), E('b38') + .3, -24, 1.0, 1.0, True),
+        ('joy2', cue_joy, S('b38e') - .05, S('o00') - .1, -17, .1, .8, True),       # after "...Ninety-nine." (b38a-b38d in silence)
         ('owl', cue_owl, S('o00'), S('o12') - .1, -24, .5, 1.2, True),
         ('bees', lambda sec: cue_waggle(sec, S('o13') + 3.1 - (S('o12') - .1)), S('o12') - .1, S('o13') + 3.6, -20, .6, .3, True),
         ('challenge', cue_challenge, S('k00'), S('q00') - .05, -17, 0, 1.0, True),
@@ -764,7 +839,10 @@ def plan(tl):
         ('evening', cue_evening, S('e00'), E('e02') + .1, -21, .4, .8, True),
         ('question', cue_question, S('e03'), S('e04') - .05, -15, 0, .4, False),
         ('teaser', lambda sec: cue_teaser(sec, S('n02') - S('e04'), S('n03') - S('e04'), S('n04') - S('e04')), S('e04'), E('n04'), -14, .1, .8, True),
-        ('grownups', cue_grownups, S('e05'), S('z00') - .05, -22, 1.4, 1.0, True),
+        ('grownups', cue_grownups, S('e05'), S('x00') - .05, -22, 1.4, 1.0, True),
+        ('magpies', cue_magpies, S('x00'), S('x06'), -17, .1, .2, True),
+        ('swap', cue_swap, S('x06'), S('x08') + .2, -15, 0, .05, True),            # stops dead at sunset; "Are we rich yet?" in silence
+        ('bassoon3', cue_bassoon, S('x10') + .6, S('z00') - .05, -12, 0, .4, False),
         ('outro', cue_outro, S('z00'), tl['total'], -15, .5, 1.2, False),
     ]
     # no two cues overlap: each ends where the next begins at the latest
@@ -776,7 +854,9 @@ def plan(tl):
 
 
 # ───────── mix settings for this episode (lib/mix.py) ─────────
-CUE_LUFS = dict(bassoon=-24, rewind=-26, reveal=-26, felix1=-29, hint=-29, title=-25.5, jewels=-30, idea=-30, felix2=-30,
+CUE_LUFS = dict(tug=-28, tug2=-28, tug3=-28, exitslow=-28, pitch=-29, ghost3=-29, free=-32, free2=-32, joy1=-27,
+                exitfast=-27, joy2=-27, magpies=-28, swap=-27, bassoon3=-24,
+                bassoon=-24, rewind=-26, reveal=-26, felix1=-29, hint=-29, title=-25.5, jewels=-30, idea=-30, felix2=-30,
                 dream=-28, torn=-31, memory=-32, moss=-31, zip=-27, labintro=-25, lab1=-32, ghost=-29, define=-31,
                 ghost2=-27, lab2=-33, secret=-30, segue=-32, ring=-30, palace=-30, brick=-30, hebrews=-31, walkaway=-29,
                 verse=-30, virtue=-26, felix3=-29, caught=-28, stand=-30, felix4=-29, shopping=-28, bassoon2=-24,
@@ -793,4 +873,6 @@ SFX_DB = dict(e6_pouch=-12, e6_moth=-15, e6_rewind=-14, e6_birds=-21, e6_cart=-1
               e6_paint=-16, e6_squirt=-11, e6_leaf=-15, e6_cricket=-15, e6_bell=-10, e6_squeeze=-13, e6_pour=-13,
               e6_sip=-13, e6_coinflip=-12, e6_willow=-19, e6_quill=-17, e6_glass=-14, e6_waggle=-15, e6_bookfall=-11,
               e6_mmhm=-12, e6_wipe=-17, e6_sign_creak=-16, e6_till=-12, crickets=-22, buzz=-16, clink=-13, hammer=-13,
-              cart_squeal=-14, acorn_pop=-14)
+              cart_squeal=-14, acorn_pop=-14,
+              e6_split=-12, e6_sproing=-11, e6_wobble=-15, e6_pogo=-13, e6_launch=-11, e6_goggles=-14,
+              e6_squeak=-12, e6_swap=-13)

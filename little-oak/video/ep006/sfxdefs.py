@@ -16,6 +16,8 @@ Every name starts with e6_. Levels are set in ep006/score.py (SFX_DB).
   the library             e6_quill, e6_glass (a gentle crack and tinkle), e6_waggle (the bee's dance), e6_bookfall,
                           e6_mmhm (Bea's muffled happy buzz)
   everything else         e6_birds, e6_rustle, e6_rummage, e6_wipe, e6_sign_creak
+  fun pass (Jan 2027)     e6_split, e6_sproing, e6_wobble (two Bennys), e6_pogo, e6_launch (Felix's coil-spring exit),
+                          e6_goggles, e6_squeak (the twist), e6_swap (the magpies' trading blur)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../lib')
@@ -306,3 +308,79 @@ def sign_creak():
         place(b, bp(cr, 400, 2500) * np.sin(np.pi * t / L) ** 2, at, .5)
     return b
 SFX['e6_sign_creak'] = sign_creak
+
+
+# ── fun pass (January 2027) ──
+#   two Bennys     e6_split (POP: a doubled bloop and a puff of leaves), e6_sproing (the drawstring snaps back: a
+#                  springy metal twang), e6_wobble (dizzy slide-whistle wobble down, after the spin)
+#   Felix's exit   e6_pogo (one weary, heavy boing of the coil spring), e6_launch (the spring, suddenly light: BOOOING,
+#                  up and away)
+#   the twist      e6_goggles (Benny's goggles snap down), e6_squeak (Sammy squeezed in the hug, like a squeeze toy)
+#   the tag        e6_swap (coins and kit swapped back and forth, clinks speeding up into a blur, then a stop)
+def slide_whistle(f0, f1, d=.7, wob=0.0, wob_hz=5.0):
+    """a slide whistle from f0 to f1 (exponential glide), with an optional wobble (depth as a fraction)."""
+    t = T(d)
+    f = f0 * (f1 / f0) ** (t / d) * (1 + wob * np.sin(2 * np.pi * wob_hz * t) + .012 * np.sin(2 * np.pi * 6 * t))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    breath = bp(noise(d), 1500, 5000) * .05
+    return (y * .6 + breath) * np.minimum(1, t * 25) * np.minimum(1, (d - t) * 12)
+
+
+def split():
+    d = .75; b = buf(d)
+    place(b, chirp(260, 1300, .14) * dec(.14, 10) * .8, 0)
+    place(b, chirp(330, 1550, .14) * dec(.14, 10) * .7, .07)
+    place(b, click(.01, 2500) * .6, 0)
+    place(b, rustle(.55, 130, 1200, 6000, .01, .3) * .6, .08)
+    return b
+SFX['e6_split'] = split
+
+
+def sproing():
+    d = 1.1; t = T(d)
+    f = 250 * (1 + .9 * np.exp(-t * 8)) * (1 + .16 * np.sin(2 * np.pi * 15 * t) * np.exp(-t * 2))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * dec(d, 3.2)
+    y2 = np.sin(2 * np.pi * np.cumsum(f * 2.76) / SR) * dec(d, 6.5) * .3       # the metal of the spring
+    return M(att(y * .7 + y2, .002), whoosh(.5, 600, 3000, .35) * .3)
+SFX['e6_sproing'] = sproing
+SFX['e6_wobble'] = lambda: slide_whistle(1100, 380, .95, wob=.07, wob_hz=5.5)
+
+
+def pogo():
+    d = .6; t = T(d)
+    f = 105 * (1 + .35 * np.exp(-t * 7)) * (1 + .1 * np.sin(2 * np.pi * 11 * t))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * dec(d, 6) * .8
+    sq = bp(signal.sawtooth(2 * np.pi * np.cumsum(1500 + 300 * np.sin(np.pi * t / d)) / SR), 1000, 3000) * dec(d, 22) * .08
+    return M(att(y, .003), sq, thump(70, .2, .8) * .3)
+SFX['e6_pogo'] = pogo
+
+
+def launch():
+    d = 1.8; t = T(d)
+    f = 110 * (600 / 110) ** np.clip(t / .9, 0, 1) * (1 + .12 * np.sin(2 * np.pi * 9 * t))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t * 30) * np.exp(-np.maximum(0, t - .6) * 3)
+    return M(y * .75, whoosh(d, 300, 5000, .45) * .6, thump(60, .3, 1.5) * .5)
+SFX['e6_launch'] = launch
+
+
+def squeak():
+    d = .24; t = T(d)
+    f = 1350 + 550 * np.sin(np.pi * t / d)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = bp(signal.sawtooth(ph, .5) * .6 + np.sin(ph) * .4, 900, 4200)
+    return y * np.sin(np.pi * t / d) ** .6 * .7
+SFX['e6_squeak'] = squeak
+
+
+def swap():
+    """clinks that speed up from about 3 a second to a blur over 3.4 s, a soft swish under each, then a stop."""
+    d = 3.8; b = buf(d); at, gap, k = 0.0, .36, 0
+    while at < 3.35:
+        place(b, coin_clink() * .8, at)
+        place(b, bp(noise(.08), 1500, 5000) * dec(.08, 30) * .25, at + .02)
+        if k % 2: place(b, wood(1300 + 200 * (k % 4), .05) * .3, at + .01)
+        at += gap; gap = max(.055, gap * .9); k += 1
+    place(b, coin_clink() * 1.0, 3.45)
+    return b
+SFX['e6_swap'] = swap
+SFX['e6_goggles'] = lambda: M(click(.02, 2600), wood(1500, .05) * .4, bp(noise(.09), 300, 1400) * dec(.09, 40) * .5)

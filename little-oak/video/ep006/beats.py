@@ -26,6 +26,42 @@ books, quills, dates and quotations; Bastiat's broken window is shown as a stray
 Voice direction: each line is cast for a feeling first (deadpan, dreamy, torn, delighted, tender, sheepish), then
 shaped with rate/pitch and in-line prosody at phrase breaks. Scripture is read a touch slower and lower.
 The beat ids are used by the score (score.py), the songs (songdefs.py) and the shot list.
+
+Fun pass (January 2027, STANDARDS.md §0; see the FUN FORMULA block in the script). Unchanged beats keep their ids (the
+animation exists); new beats have letter suffixes (a20c, b24a...) or new numbers (the Shock Open is c10-c14, before
+c00; the tag is x00-x11). No beat is removed (shots_b.js reads every old id). The story now:
+  - SHOCK OPEN (c10-c14): frame one, mid-tug, TWO Benny Beans fight over ONE pouch: "MY five coins!" "No, MY five
+    coins!" "Wait. Why am I fighting... ME?" SPROING: they snap back into one Benny, who spins through the whole day
+    and wobbles to a stop in the afternoon, pouch empty (c00). It is a flash of the Act One set-piece.
+  - ACT ONE SET-PIECE, "Two Bennys" (a20c-a20j): Felix and the friends each pull a hand; POP, there are two Bennys:
+    "Now I can do BOTH!" ...with one pouch: "Aw, beans. Still only five coins." (the lesson of scarcity, played as a
+    gag). SPROING: he spins across the square until one wrinkly finger stops him dead (a20j): Grandpa, arrived unseen
+    as always: "Somewhere between the first Benny and the second." Felix: "Does he ALWAYS do that?" All three:
+    "Always." (a21a-a21d)
+  - FELIX'S GETAWAY (b12-b12b): a pogo ride on his cart's coil spring, so weighed down by the gilded kit that he
+    bounces one inch at a time; a snail overtakes him ("...This is the QUICK part."). He is still boinging in the
+    background of the build montage and the opening-day silence (b16-b21, clues).
+  - THE TWIST (b24a-b24q, about two-thirds through the story): Felix boings back at the slowest moment with his best
+    offer ever, the kit for FREE. "Then it's got no ghost tag!" Benny pulls his goggles down: the biggest ghost tag
+    yet, YOUR TWO BEST FRIENDS (the guidebook's only step). Felix can't see it. PARADOX: FREE can cost the MOST.
+    Fair clues: the shimmer behind the kit's tag (c07, a22b), "Step 1: sell this kit to two friends" (a07-a08),
+    Grandpa's "Even free things have ghost tags" (s21), Felix going nowhere (b16-b21). Felix's "pebble with a FACE"
+    is the third, flipped (a03, b08). JOYFUL LAUGHTER 1 (b24k-b24n): a group hug that makes Sammy squeak like a toy.
+    IRONY: Felix can't get away quick while he holds on to get-rich-quick; he tosses the kit ("Felix's Fast
+    EXIT!"), and the spring launches him over the willow ("NOW it's quick!").
+  - RULE OF THREE: "pebble with a face" (Sammy, Sammy, Felix); Felix's sweeteners (half price, a second visor, then
+    FREE, the one that costs the most); "percent sure" (90... 70; 70... 60; flipped to 100... 99, b38a-b38d); the
+    moth (c00, b14, and out of the empty kit in the tag).
+  - GREAT ENDING: Benny's "I looked at both price tags. Even the ghost ones." and his prayer; then "A hundred
+    percent! ...Ninety-nine. I've still got nine cups to sell." and JOYFUL LAUGHTER 2 (b38e-b38g); then the tag
+    "Step Two" (x00-x11), starring Glitz and Glam: they find the kit, follow its one step by selling it to each
+    other ("Sold it! Bought it!") until sunset, still holding the same five coins: "There's no step two!"
+  - Chuckles in the teaching segments: Benny leaps into Hazel's arms at the ghost tag ("A SPOOKY price tag.", s07-
+    s08b); in the Deep Dive the free lunch's little ghost tag wags at Professor Hoot's sandwich (o10, beside the card),
+    then photobombs her Recap ("Yes, dear. We know.", q03a-q03b). (The Deep Dive also keeps Bea's book fall, o13;
+    the Challenge keeps Sammy's sheet, k06-k07.)
+  - Laughter is voiced ("Ha ha ha!"); overlapping laughs use pre=-0.6. Two Bennys speaking at once are one BENNY line
+    (one voice, two mouths on screen).
 """
 
 CAST = {
@@ -38,6 +74,8 @@ CAST = {
     "OWL": ("en-GB-HollieNeural", -4, -4),          # Professor Hoot
     "TURNIP": ("en-IE-EmilyNeural", -6, -6),        # Mrs. Tilly Turnip
     "BARNABY": ("en-CA-LiamNeural", -6, -10),       # Barnaby the beaver (Episode 2), one call from afar
+    "GLITZ": ("en-US-AriaNeural", 12, 24),          # the magpie vloggers, as in Episode 1 (the tag, fun pass)
+    "GLAM": ("en-US-JennyNeural", 12, 30),
 }
 ALL = ["SAMMY", "HAZEL", "BENNY", "GRANDPA"]
 # caption labels (timeline.py)
@@ -59,7 +97,13 @@ def P(id, secs, prompt, **o):
 
 
 # ───────────────────────── COLD OPEN ─────────────────────────
-H("c00", 3.0, seg="Cold Open", sfx=[("e6_pouch", 0.3), ("e6_pouch", 1.05), ("e6_moth", 1.75)])  # close on Benny Bean holding his coin pouch upside down; he shakes it once, twice: nothing falls; one tiny moth flutters out and away (a single comic bassoon note in the score)
+# SHOCK OPEN (fun pass, c10-c14, NEW): a flash of the Act One set-piece (a20c-a20j), seen out of context. No fade-in.
+H("c10", 1.0, seg="Cold Open", sfx=[("strain", 0.0), ("skid", 0.3)])  # NEW. FRAME ONE, no fade-in, the music already mid-heave: TWO identical Benny Beans nose to nose in the morning square, each hauling on the drawstring of ONE coin pouch stretched taut between them, heels skidding; Felix's glittering kit on the left, a berry bush and the crumpled blueprint on the right
+L("c11", "BENNY", "MY five coins!", say="My five coins!", r=6, p=4, gap=0.05)  # NEW. the LEFT Benny (the kit side), through gritted teeth
+L("c12", "BENNY", "No, MY five coins!", say="No! {beat:0.1} My five coins!", r=6, p=12, gap=0.1)  # NEW. the RIGHT Benny (the stand side), a touch higher
+L("c13", "BENNY", "Wait. Why am I fighting... ME?", say="Wait. {beat:0.25} Why am I fighting... {beat:0.2} me?", r=-4, p=6)  # NEW. both Bennys at once (one voice, two mouths): they stop tugging, look at each other, then at us
+H("c14", 3.2, sfx=[("e6_sproing", 0.15), ("spin", 0.6), ("timesweep", 0.8), ("e6_wobble", 2.3)])  # NEW. SPROING: the drawstring snaps back and yanks the two Bennys together into one, in a puff of green leaves; he spins like a top while the square whirls round him and the sun races across the sky from morning to afternoon; he wobbles to a stop, dizzy, the pouch upside down in his hand (straight into c00's framing; the old dip-in at c00 goes)
+H("c00", 3.0, sfx=[("e6_pouch", 0.3), ("e6_pouch", 1.05), ("e6_moth", 1.75)])  # CHANGED (seg label moved to c10; picture as before): close on Benny Bean holding his coin pouch upside down; he shakes it once, twice: nothing falls; one tiny moth flutters out and away (a single comic bassoon note in the score)
 L("c01", "BENNY", "I just spent all five coins. ALL of them. And I'm pretty sure I chose right.",
   say="I just spent all five coins. {beat:0.45} {r:-10 p:-4}All of them. {beat:0.55} {=}{r:+2 p:+6}And I'm pretty sure... {beat:0.15} I chose right.",
   r=-2)  # to camera: deadpan, then a brave little smile
@@ -131,7 +175,25 @@ H("a19b", 2.4, sfx=[("e6_bling", 0.2)])  # a quick memory insert (Episode 5): Ha
 L("a20", "SAMMY", "And it's not even really your money. It's Grandpa's, entrusted!",
   say="And it's not even really your money. {beat:0.25} {r:+4 p:+6}It's Grandpa's, {beat:0.2} entrusted!", gap=0.2)  # helpful, a little too loud
 H("a20b", 1.8, sfx=[("glint", 0.3)])  # Benny looks down at his pouch; a soft golden memory of Grandpa's old hands placing five coins in his (Episode 1)
-H("a21", 3.0, sfx=[("e6_rustle", 0.3), ("gasp_swoosh", 1.3)])  # GRANDPA MOSS is simply there beside them; nobody saw him come; nobody ever does; the friends jump
+# ACT ONE SET-PIECE (fun pass, a20c-a20j, NEW): "Two Bennys". Pulled both ways, Benny pops into two: now he can do BOTH!
+# ...with one pouch. The Cold Open's flash (c10-c14) is the tug at a20i. SPROING: he spins across the square until one
+# wrinkly finger stops him: Grandpa, who arrived unseen, as always ("Does he ALWAYS do that?" "Always.").
+L("a20c", "FELIX", "Entrusted, schmentrusted! This way, my boy!",
+  say="Entrusted, {beat:0.05} shmentrusted! {beat:0.25} {r:+6 p:+6}This way, my boy!", r=6, sfx=[("swish", 1.9)])  # NEW. barging in; he grabs Benny's right hand and hauls him toward the kit
+L("a20d", "SAMMY+HAZEL", "No, THIS way, Benny!", say="No, {beat:0.05} this way, Benny!", r=4, sfx=[("swish", 0.1)])  # NEW. they grab his left hand and haul toward the blueprint
+H("a20e", 2.4, sfx=[("strain", 0.0), ("skid", 0.6), ("skid", 1.3), ("e6_split", 1.9)])  # NEW. tug-of-war: Benny sways left... right... left, heels skidding, his backward cap spinning round on his head; POP! a puff of green leaves, and there are TWO Benny Beans; Felix tumbles back holding one, Sammy and Hazel tumble back holding the other
+L("a20f", "BENNY", "Whoa! There's TWO of me! Now I can do BOTH!",
+  say="Whoa! {beat:0.2} There's two of me! {beat:0.3} {r:+6 p:+8}Now I can do both!", r=4, p=6, sfx=[("clack", 2.6)])  # NEW. both Bennys at once (one voice, two mouths), thrilled; they high-five
+H("a20g", 1.8, sfx=[("whoosh", 0.1), ("boing", 1.1)])  # NEW. kit-Benny dashes for the kit and stand-Benny for the blueprint... BOING, both jerk to a stop: ONE pouch, its drawstring pulled tight between them; they peek inside: five coins, not ten
+L("a20h", "BENNY", "...Aw, beans. Still only five coins.", say="Aw, beans. {beat:0.35} {r:-6 p:-4}Still only five coins.", r=-6, p=-2)  # NEW. both Bennys, flat, in unison, to camera
+H("a20i", 2.8, sfx=[("strain", 0.0), ("e6_sproing", 0.9), ("spin", 1.2)])  # NEW. they narrow their eyes and tug (the Cold Open's tug, glimpsed again without words); SPROING: the drawstring yanks them back together into one Benny, who spins like a top across the square, faster and faster, toward the left of frame
+H("a20j", 1.2, sfx=[("catch", 0.3)])  # NEW. one wrinkly finger reaches into frame and stops him dead, mid-spin, by the button of his cap, the way you stop a spinning top
+H("a21", 3.0, sfx=[("e6_rustle", 0.3), ("gasp_swoosh", 1.3)])  # CHANGED (picture only, fun pass): GRANDPA MOSS is simply there beside them, still stopping the dizzy Benny with one finger on his cap, teacup in his other hand, not a drop spilled; nobody saw him come; nobody ever does; the friends jump
+L("a21a", "HAZEL", "Grandpa?! When did you get here?", say="Grandpa?! {beat:0.2} When did you get here?", r=4, p=6)  # NEW. astonished
+L("a21b", "GRANDPA", "Oh... somewhere between the first Benny and the second.",
+  say="Oh... {beat:0.3} somewhere between the first Benny {beat:0.1} and the second.", r=-4, sfx=[("e6_sip", 3.9)])  # NEW. perfectly calm; a sip of tea; Benny wobbles, dizzy, still held up by one finger
+L("a21c", "FELIX", "Does he ALWAYS do that?", say="Does he always do that?", r=-2, p=2, gap=0.3)  # NEW. ears flat, to the friends
+L("a21d", "SAMMY+HAZEL+BENNY", "Always.", r=-6, p=-4, gap=0.45)  # NEW. flat, in unison, without looking round (the series gag, said out loud at last)
 L("a22", "GRANDPA", "Mm-hmm. And every trade-off has a hidden price tag.",
   say="Mm hmm. {beat:0.4} And every trade-off {beat:0.1} has a hidden price tag.", r=-2, gap=0.2)  # unhurried, a twinkle
 H("a22b", 1.4, sfx=[("e6_ghost_turn", 0.2)])  # the camera drifts to the kit's 5-COINS tag; for a blink, a faint second tag shimmers behind it, then is gone
@@ -157,9 +219,11 @@ P("s05", 3.0, "What's the REAL cost?")
 L("s06", "SAMMY", "Most people think the cost is just the number on the tag. Five coins. Done. But watch this...",
   say="Most people think the cost is just the number on the tag. {beat:0.3} Five coins. {beat:0.2} Done. {beat:0.55} {r:-12 p:-4 v:-4}But watch this...",
   gap=0.2)  # brisk, then a stage whisper
-H("s07", 4.0, sfx=[("e6_dim", 0.1), ("e6_ghost", 1.0)])  # the lab lights dim; a ghostly, softly glowing second price tag floats up from the kit path, wobbling: "Ooooooo" (CAPTION as a sound effect: [ghostly Ooooooo]); silly, never scary
+H("s07", 4.0, sfx=[("e6_dim", 0.1), ("e6_ghost", 1.0), ("whoosh", 2.0), ("stagger", 2.3)])  # CHANGED (picture + sfx, fun pass): the lab lights dim; a ghostly, softly glowing second price tag floats up from the kit path, wobbling: "Ooooooo" (CAPTION as a sound effect: [ghostly Ooooooo]); silly, never scary; at the "Ooooo" Benny leaps straight into little Hazel's arms, and she staggers under a bean three times her height
 L("s08", "SAMMY", "A GHOST TAG! I love it!",
   say="{r:-6 p:+12}A ghost tag! {beat:0.3} {r:+6 p:+8}I love it!", r=4, gap=0.3)  # delighted, wings up
+L("s08a", "HAZEL", "Benny. It's a price tag.", say="Benny. {beat:0.3} It's a price tag.", r=-6, p=-4, gap=0.25)  # NEW. flat, straining, Benny still in her arms
+L("s08b", "BENNY", "A SPOOKY price tag.", say="A spooky {beat:0.05} price tag.", r=-4, p=8, gap=0.4)  # NEW. not getting down; hugging his knees
 H("s09", 3.0, sfx=[("e6_ghost_turn", 0.3)])  # the ghost tag turns; it reads: THE BERRY-ADE STAND YOU'LL NEVER BUILD
 L("s10", "GRANDPA", "When you choose something, you give up the next-best thing you could have had. That's called opportunity cost. It's the ghost tag on every choice.",
   say="When you choose something, {beat:0.15} you give up the next-best thing you could have had. {beat:0.5} That's called {beat:0.1} {r:-8 p:-2}opportunity cost. {beat:0.45} {=}It's the ghost tag {beat:0.1} on every choice.",
@@ -251,22 +315,56 @@ L("b11", "BENNY", "Mr. Fox, if those visors were lucky, you'd be wearing both of
   say="Mister Fox, {beat:0.2} if those visors were lucky... {beat:0.35} {r:-4 p:-2}you'd be wearing both of them.", gap=0.6)  # kind but unanswerable
 L("b12", "FELIX", "Fine! Enjoy your WORK! Kids these days. Thinking.",
   say="Fine! {beat:0.15} {r:+4 p:+4}Enjoy your work! {beat:0.6} {=}{r:-8 p:-5 v:-5}Kids these days. {beat:0.45} {r:-12 p:-6 v:-6}Thinking.",
-  sfx=[("e6_pack", 0.3), ("cart_squeal", 3.2)])  # packing up in a huff; then muttering as he wheels away
+  sfx=[("e6_pack", 0.3), ("clank", 2.0), ("e6_pogo", 3.3)])  # CHANGED (sfx + picture, fun pass): packing up in a huff, the heavy gilded kit under his arm; on "Kids these days" he yanks the big coil spring off his cart's axle, stands it on end and hops on like a pogo stick; muttering "Thinking." he boings away (no wheeling off)
+# FELIX'S GETAWAY, PART ONE (series gag, fun pass, b12a-b12b, NEW): the pogo spring is so weighed down by the gilded kit
+# that he bounces one weary inch at a time. Part two, the Fast EXIT itself, is at the end of the twist (b24o-b24q).
+H("b12a", 2.4, sfx=[("e6_pogo", 0.2), ("e6_pogo", 1.2), ("e6_pogo", 2.2)])  # NEW. boing... boing... boing: one weary inch at a time; a snail slides past him, and out of frame
+L("b12b", "FELIX", "...This is the QUICK part.", say="This is the... {beat:0.15} quick part.", r=-8, p=-4, v=-2, gap=0.5, sfx=[("e6_pogo", 1.5)])  # NEW. deadpan, to camera, mid-boing
 H("b13", 4.8, sfx=[("clink", 0.5), ("clink", 1.9), ("clink", 3.1), ("e6_cups", 3.4)])  # montage: Benny pays Ada the ant for a basket of berries (clink), Mrs. Turnip for a jar of honey (clink), and buys a stack of ten acorn cups (clink, clink, clink)
 H("b14", 2.6, sfx=[("e6_pouch", 0.25), ("e6_pouch", 0.95), ("e6_moth", 1.55)])  # he shakes his pouch: empty; a moth flies out (matching the cold open exactly, same framing, same bassoon note)
 L("b15", "BENNY", "And THAT'S how I got here.", say="And that's {beat:0.1} how I got here.", r=-4, p=2, gap=0.6)  # to camera, a shrug and a grin
-H("b16", 6.0, sfx=[("e6_saw", 0.3), ("hammer", 3.4), ("hammer", 3.9), ("hammer", 4.4)])  # montage to the main theme on banjo: Benny, Sammy and Hazel build the stand from scrap wood; Benny saws, then hammers
+H("b16", 6.0, sfx=[("e6_saw", 0.3), ("hammer", 3.4), ("hammer", 3.9), ("hammer", 4.4)])  # CHANGED (picture, fun pass): montage to the main theme on banjo: Benny, Sammy and Hazel build the stand from scrap wood; Benny saws, then hammers; far in the background, tiny, Felix is still boinging slowly across the square on his spring (a clue for the twist; he stays in the distance through b21)
 L("b17", "BARNABY", "Measure twice!", fx="distant", r=-2, gap=0.3)  # Barnaby the beaver, calling from far across the square
 H("b18", 5.4, sfx=[("e6_ratchet", 0.4), ("e6_ratchet", 1.2), ("e6_paint", 2.2), ("e6_paint", 2.7), ("e6_squirt", 4.3)])  # the Squeeze-o-Matic goes up: a lever, a wheel, a funnel; Hazel paints the sign: BENNY'S BERRY-ADE, 1 COIN; Sammy tests the lever and gets squirted in the face; he licks his beak happily
 L("b19", "SAMMY", "Mmm! That's a ten out of ten!", say="Mmm! {beat:0.2} That's a ten out of ten!", r=4, gap=0.5)  # dripping purple, blissful
 H("b20", 2.4, sfx=[("sign_flip", 0.4), ("sparkle", 1.0)])  # opening day: the OPEN sign flips; Benny stands behind the counter, beaming
-H("b21", 4.4, sfx=[("e6_leaf", 0.4), ("e6_cricket", 2.2)])  # nobody comes. A leaf blows past. A cricket chirps. Benny's smile slowly wilts (no music: a full 4 seconds of quiet)
+H("b21", 4.4, sfx=[("e6_leaf", 0.4), ("e6_cricket", 2.2), ("e6_pogo", 3.6)])  # CHANGED (sfx + picture, fun pass): nobody comes. A leaf blows past. A cricket chirps. Benny's smile slowly wilts (no music: a full 4 seconds of quiet); far behind him, one faint boing: Felix, only as far as the creek, bounces one weary inch
 L("b22", "BENNY", "Seventy percent sure. Sixty...",
   say="Seventy percent sure. {beat:0.7} {r:-8 p:-4}Sixty...", r=-10, p=-4, v=-1.5, gap=0.4)  # quietly, to himself
 L("b23", "SAMMY", "Benny, it's only been four minutes.",
   say="Benny, {beat:0.2} it's only been four minutes.", r=-6, p=-2)  # patting his arm, gently
 L("b24", "HAZEL", "Good things take time to grow. Even berry-ade.",
   say="Good things take time to grow. {beat:0.35} {r:+2 p:+4}Even berry ade.", r=-4, gap=0.5)  # warm, wise
+# THE TWIST (fun pass, b24a-b24q, NEW; about two-thirds through the story): at the slowest moment Felix boings back with
+# his best offer ever, the kit for FREE. "Then it's got no ghost tag!" Benny pulls his goggles down: the biggest ghost
+# tag yet, YOUR TWO BEST FRIENDS. Paradox: FREE can cost the MOST. Clues: c07, a22b, a07-a08, s21, b16-b21.
+H("b24a", 1.8, sfx=[("e6_pogo", 0.3), ("e6_pogo", 1.1)])  # NEW. boing... boing: Felix bounces into frame beside the stand on his coil spring, the kit under his arm, puffing; he has got exactly as far as the creek
+L("b24b", "SAMMY", "Mr. Fox? You only got as far as the CREEK?", say="Mister Fox? {beat:0.2} You only got as far as the creek?", r=-2, p=4)  # NEW. genuinely puzzled
+L("b24c", "FELIX", "I'm pacing myself. Slow day? Then here's my best offer EVER: the kit... FREE!",
+  say="I'm pacing myself. {beat:0.35} {r:+4 p:+4}Slow day? {beat:0.15} Then here's my best offer ever: {beat:0.2} the kit... {beat:0.3} {r:+8 p:+8}free!",
+  r=4, sfx=[("sparkle", 5.0)])  # NEW. puffing; then the showman again, hopping off and holding the kit out over the counter
+L("b24d", "SAMMY", "FREE? Then it's got no ghost tag!", say="Free? {beat:0.2} {r:+6 p:+8}Then it's got no ghost tag!", r=4, p=6)  # NEW. delighted; he thinks he has solved it (he has forgotten Grandpa's "Even free things have ghost tags")
+H("b24e", 3.6, sfx=[("e6_goggles", 0.3), ("e6_ghost", 0.8)])  # NEW. Benny pulls his goggles down over his eyes (snap); through them the faint shimmer behind the kit's tag grows into a ghost tag, the biggest yet, wobbling "Ooooo"; Sammy and Hazel stare; Felix looks over his shoulder, baffled, and waves a paw right through it: he can't see it
+H("b24f", 1.6, sfx=[("e6_ghost_turn", 0.2)])  # NEW. the ghost tag turns: YOUR TWO BEST FRIENDS (held long enough to read twice; it drifts between Sammy and Hazel)
+L("b24g", "BENNY", "Step one: sell this kit to two friends. So FREE costs the most of all: my two best friends.",
+  say="Step one: {beat:0.15} sell this kit to two friends. {beat:0.55} {r:-4 p:-2}So free costs the most of all: {beat:0.3} my two best friends.",
+  r=-6)  # NEW. the penny drops; quiet and sure; he pushes his goggles back up
+L("b24h", "BENNY", "And I'm not selling my friends a pebble.", say="And I'm not selling my friends... {beat:0.15} a pebble.", r=-4, p=2)  # NEW. a wry little smile
+L("b24i", "FELIX", "It's not a pebble! It's a pebble with a FACE! ...I mean, a seed.",
+  say="It's not a pebble! {beat:0.15} {r:+6 p:+6}It's a pebble with a face! {beat:0.7} {=}{r:-8 p:-6 v:-3}I mean... {beat:0.1} a seed.",
+  r=6, gap=0.5)  # NEW. the third "pebble with a face", flipped: it comes from Felix himself; then the slow, sheepish correction (music out)
+L("b24j", "HAZEL", "Besides, friends are worth more than five hundred coins. Not that I'm counting... For once, I'm really not.",
+  say="Besides, {beat:0.1} friends are worth more than five hundred coins. {beat:0.35} Not that I'm counting... {beat:0.55} {r:-4 p:+4}For once, {beat:0.1} I'm really not.",
+  r=-2, p=2)  # NEW. Hazel's running gag, flipped: the one thing she won't count; she tucks her clipboard behind her back
+# JOYFUL LAUGHTER 1 (NEW)
+H("b24k", 1.8, sfx=[("squish", 0.2), ("e6_squeak", 0.6), ("e6_squeak", 1.3)])  # NEW. the friends pile into a hug over the counter; squeezed in the middle, Sammy squeaks like a squeeze toy; Benny squeezes again, just to check: squeak!
+L("b24l", "BENNY", "Ha ha ha!", say="Ha ha ha ha!", gap=0.0)  # NEW
+L("b24m", "SAMMY", "Ha ha ha ha!", pre=-0.6, gap=0.0)  # NEW. giggling, and squeaking once more
+L("b24n", "HAZEL", "Hee hee hee!", pre=-0.8, gap=0.5)  # NEW
+L("b24o", "FELIX", "Nobody wants FREE? Fine! Felix's Fast EXIT!",
+  say="Nobody wants free? {beat:0.2} {r:+4 p:+2}Fine! {beat:0.2} {r:+6 p:+6}Felix's Fast Exit!", r=6)  # NEW. the series line; back on his spring, he tosses the kit over his shoulder (who needs it?)
+H("b24p", 2.2, sfx=[("e6_rustle", 0.3), ("thud", 0.5), ("e6_launch", 1.0)])  # NEW. the kit thumps into a bush behind the stand; the coil spring, suddenly light, goes BOOOING and launches Felix sky-high over the willow
+L("b24q", "FELIX", "Whoa-oa-oa! NOW it's quick!", say="Whoa oa oa oa! {beat:0.2} {r:+6 p:+8}Now it's quick!", fx="distant", r=4, gap=0.7)  # NEW. the irony: he couldn't get away quick while he held on to get-rich-quick; a twinkle in the sky where he vanishes
 H("b25", 2.0, sfx=[("e6_bell", 0.8)])  # a breath of quiet; then the bell on the stand dings: MRS. TURNIP stands there, holding out a coin
 L("b26", "TURNIP", "One cup of your finest, please.", say="One cup of your finest, {beat:0.1} please.", r=-2, gap=0.4)  # grand and kind
 H("b27", 4.6, sfx=[("e6_ratchet", 0.2), ("e6_squeeze", 0.6), ("e6_pour", 2.4), ("e6_sip", 3.8)])  # Benny pulls the lever; the Squeeze-o-Matic whirs; a perfect cup of purple berry-ade; Mrs. Turnip sips
@@ -287,6 +385,16 @@ L("b37", "BENNY", "Lord, this stand is Yours. Help me run it honest and serve fo
   say="Lord, {beat:0.2} this stand is Yours. {beat:0.45} Help me run it honest {beat:0.1} and serve folks well. {beat:0.4} Amen.",
   r=-10, p=-2, v=-1)  # a quiet prayer
 L("b38", "ALL", "Amen!", gap=0.7)
+# ENDING LAUGH (fun pass, b38a-b38g, NEW): "percent sure", the third time, flipped (90... 70 in the Cold Open; 70... 60
+# on opening day; now 100... 99)
+L("b38a", "SAMMY", "So, Benny, how sure are you NOW?", say="So, Benny, {beat:0.15} how sure are you now?", r=2, p=4)  # NEW. nudging him, grinning
+L("b38b", "BENNY", "A hundred percent!", say="{r:+4 p:+10}A hundred percent!", r=2, gap=0.2)  # NEW. arms up
+H("b38c", 1.4, sfx=[("clink", 0.6)])  # NEW. he peeks into the till jar: one coin (clink); then at the stack of nine clean acorn cups
+L("b38d", "BENNY", "...Ninety-nine. I've still got nine cups to sell.", say="Ninety-nine. {beat:0.4} {r:-4 p:-2}I've still got nine cups to sell.", r=-6, p=-2, gap=0.1)  # NEW. honest, with a lopsided grin
+# JOYFUL LAUGHTER 2 (NEW): all four laugh together, Grandpa last and slowest
+L("b38e", "SAMMY+HAZEL", "Ha ha ha ha!", say="Ha ha ha ha!", gap=0.0)  # NEW
+L("b38f", "BENNY", "Ha ha ha!", say="Ha ha ha ha!", pre=-0.6, gap=0.0)  # NEW
+L("b38g", "GRANDPA", "Heh heh heh.", say="Heh, heh, heh.", pre=-0.6, r=-8, gap=0.8)  # NEW. a slow, warm chuckle, his shell shaking
 
 # ───────────────────────── THE OWL'S DEEP DIVE ─────────────────────────
 H("o00", 2.8, seg="The Owl's Deep Dive: That Which Is Not Seen", sfx=[("pages", 0.3), ("swish", 1.7)])  # Little Oak College Library; Professor Hoot wears a ghost sheet with two eyeholes; she pulls it off with a flourish
@@ -312,7 +420,7 @@ H("o08", 2.4)  # SOURCE CARD: Thomas Sowell, A Conflict of Visions, 1987
 L("o09", "OWL", "And Milton Friedman popularized a phrase that became the title of his 1975 book: \"There's no such thing as a free lunch.\"",
   say="And Milton Friedman popularized a phrase {beat:0.1} that became the title of his nineteen seventy-five book: {beat:0.35} {r:-4 p:+2}There's no such thing as a free lunch.",
   sfx=[("pages", 0.2)])  # a lunch tray slides in with a ghost tag on the sandwich
-H("o10", 2.4)  # SOURCE CARD: Milton Friedman, There's No Such Thing as a Free Lunch, 1975
+H("o10", 2.4, sfx=[("e6_ghost2", 0.4)])  # CHANGED (picture + sfx, fun pass): SOURCE CARD: Milton Friedman, There's No Such Thing as a Free Lunch, 1975 (kept clear and readable); beside it, Professor Hoot reaches for the sandwich on the lunch tray, and its little ghost tag pops up and wobbles "Ooooo" at her; she draws her wing back, dignified
 L("o11", "OWL", "Oaks, here's your application. That \"free\" app on your phone? It has a ghost tag. You pay with your time, your attention, and often your data. Before you click \"free,\" ask: what am I giving up that I can't see?",
   say="Oaks, {beat:0.1} here's your application. {beat:0.35} That free app on your phone? {beat:0.3} It has a ghost tag. {beat:0.35} You pay with your time, {beat:0.1} your attention, {beat:0.1} and often your data. {beat:0.45} Before you click free, {beat:0.1} ask: {beat:0.2} {r:-4 p:-2}what am I giving up that I can't see?",
   sfx=[("phone_ping", 1.9)])
@@ -343,6 +451,8 @@ L("q01", "OWL", "A guest Seed Recap! Question one: What do we call the next-best
   sfx=[("tap_pencil", 2.4)])
 P("q02", 2.0, "What's it called?")
 L("q03", "OWL", "Opportunity cost! The ghost tag.", say="Opportunity cost! {beat:0.25} The ghost tag.", sfx=[("correct", 0.0)], gap=0.5)
+H("q03a", 1.8, sfx=[("e6_ghost2", 0.1)])  # NEW (fun pass). the sandwich's little ghost tag (o10) is back: it pops up beside Professor Hoot's shoulder and wobbles "Ooooo" at her, very pleased with itself
+L("q03b", "OWL", "Yes, dear. We know.", say="Yes, dear. {beat:0.3} We know.", r=-6, p=-2, gap=0.5)  # NEW. without looking; the ghost tag sinks sheepishly out of frame
 L("q04", "OWL", "Question two: What was the ghost tag on Felix's kit?",
   say="Question two: {beat:0.15} What was the ghost tag on Felix's kit?", sfx=[("tap_pencil", 0.2)])
 P("q05", 2.0, "What was it?")
@@ -387,6 +497,23 @@ L("e07", "OWL", "If Little Oak is helping, a kind word to another parent, or a s
   say="If Little Oak is helping, {beat:0.15} a kind word to another parent, {beat:0.1} or a subscription so you don't miss an episode, {beat:0.1} would be a lovely way to keep the seeds growing. {beat:0.55} {r:-6 p:-2}Little by little, {beat:0.15} faithful and true...",
   r=-4, gap=0.25)
 L("e08", "ALL", "...that's how a mustard seed grows!", say="that's how a mustard seed grows!", fx="offscreen", gap=0.6)
+
+# ───────────────────────── STEP TWO (the tag) ─────────────────────────
+# fun pass (x00-x11, NEW), starring Glitz and Glam. That afternoon the magpies find Felix's kit in the bush, read its
+# only step and do exactly what it says, selling it back and forth to each other with the same five coins until
+# sunset (which carries straight into z00). Their catchphrase, flipped twice; the third moth; the button.
+H("x00", 2.4, seg="Step Two", sfx=[("swoop", 0.2), ("e6_rustle", 1.4)])  # NEW. mid-afternoon, the bush behind Benny's stand where Felix tossed the kit; Glitz and Glam swoop down, phone first, and tug the glittering kit out of the leaves
+L("x01", "GLITZ", "Hey MagPics fam! Look what we FOUND!", say="Hey Mag Pics fam! {beat:0.2} Look what we found!", fx="phone_bright", sfx=[("phone_ping", 0.0)])  # NEW. to her phone, selfie angle
+L("x02", "GLAM", "Like it! Want it!", gap=0.12)  # NEW
+L("x03", "GLITZ+GLAM", "GOT it!", say="Got it!", r=4, sfx=[("shutter", 0.2)], gap=0.4)  # NEW
+L("x04", "GLAM", "Step one: sell this kit to two friends.", say="Step one: {beat:0.15} sell this kit to two friends.", r=-2, sfx=[("e6_page", 0.0)])  # NEW. she flips open the one-page guidebook and reads aloud, slowly; Glitz reads over her shoulder
+L("x05", "GLITZ+GLAM", "...SELL it!", say="Sell it!", r=4, pre=0.4, gap=0.3)  # NEW. they look at each other for a beat; then, brightly (the catchphrase, flipped)
+H("x06", 3.6, sfx=[("e6_swap", 0.0)])  # NEW. they sell the kit back and forth across the stand's counter, five coins one way, the kit the other: clink-swap, clink-swap, faster and faster, until they are a glittering blur; behind them the sun sinks toward the hills
+L("x07", "GLITZ+GLAM", "Sold it! Bought it! Sold it! Bought it!", r=14, p=4, gap=0.2)  # NEW. gabbling, inside the blur
+H("x08", 1.4, sfx=[("freeze", 0.1)])  # NEW. sunset; the blur stops dead; panting, they look down: Glitz holds the kit and Glam holds the same five coins, exactly as they started
+L("x09", "GLITZ", "Are we rich yet?", say="Are we rich... {beat:0.1} yet?", r=-6, p=-2, gap=0.4)  # NEW. hopeful, out of breath
+H("x10", 1.6, sfx=[("e6_page", 0.2), ("e6_moth", 0.8)])  # NEW. Glam flips the guidebook to the next page: blank; Glitz lifts the kit's lid: empty; one tiny moth flutters out (the third moth) and away into the sunset
+L("x11", "GLITZ+GLAM", "There's no step two!", r=-4, p=-4, gap=0.8)  # NEW. the button: flat, in unison, to camera
 
 # ───────────────────────── END ─────────────────────────
 H("z00", 9.0, seg="End", sfx=[("e6_sign_creak", 0.4), ("e6_till", 3.2), ("crickets", 4.6)])  # sunset over Benny's Berry-ade; the sign swings; Benny drops his first coin into a little jar labeled TILL: 1; fade to the Little Oak oak-leaf logo
