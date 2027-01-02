@@ -622,15 +622,71 @@ def cue_outro(sec):
     return s
 
 
+# ───────── fun-pass cues (January 2027) ─────────
+def cue_standoff(sec):
+    """the coin spins on the counter: a dusty western standoff (slow twang, low tremolo pedal, a ticking rim)"""
+    s = Song(66); n = bars_for(sec, 66) * 4
+    gt = s.track(P['steel'], vol=84, pan=40, rev=75); st = s.track(P['tremolo'], vol=70, rev=80)
+    dr = s.track(0, drum=True, vol=58)
+    for b in range(0, n, 4):
+        st.n(b, 4, 'E2', 62); st.n(b, 4, 'B2', 54)
+        gt.n(b, 1.5, 'E3', 80); gt.n(b + 1.5, .5, 'G3', 66); gt.n(b + 2, 2, 'B2', 72)
+        for x in (0, 1, 2, 3): dr.n(b + x, .2, DR['rim'], 50 + (12 if x == 0 else 0))
+    return s
+
+
+def cue_pitch(sec):
+    """Felix's escalating sales pitch: his clarinet theme, bouncier, climbing a step each time"""
+    s = Song(126, swing=.12); n = bars_for(sec, 126) * 4
+    cl = s.track(P['clarinet'], vol=100, pan=74, rev=45); bs = s.track(P['tuba'], vol=92, pan=56, rev=25)
+    dr = s.track(0, drum=True, vol=70)
+    bass(bs, FELIX_CH, 0, n, 'oompah', octave=2, vel=92)
+    grid(dr, 0, n, {'snare': [1, 3], 'hat': [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'kick': [0, 2]}, 64)
+    b = 0
+    while b < n - 1: b = cl.mel(b, FELIX_MEL, 98)
+    return s
+
+
+def cue_mystery(sec):
+    """the twist: Hazel squints at the brand on the stick; detective pizzicato on tiptoe, then a question"""
+    s = Song(84); n = bars_for(sec, 84) * 4
+    pz = s.track(P['pizz'], vol=92, rev=50); cel = s.track(P['celesta'], vol=66, rev=75, pan=78)
+    cb = s.track(P['cello'], vol=70, rev=60)
+    walk = ['A2', 'C3', 'E3', 'G#3', 'A3', 'G#3', 'E3', 'C3']
+    for b in range(n * 2):
+        pz.n(b * .5, .3, walk[b % 8], 70 + (10 if b % 4 == 0 else 0))
+    for b in range(0, n, 8):
+        cel.mel(b, 'E6:1 R:1 D#6:1 R:1 | E6:.5 F6:.5 G#6:1 R:2', 62)
+    cb.n(max(0, n - 4), 4, 'E2', 70)
+    return s
+
+
+def cue_joy(sec):
+    """the homemade swing: the Little Oak theme at a bright, bouncy folk trot (banjo, fiddle, claps)"""
+    s = Song(116); n = bars_for(sec, 116) * 4
+    banjo = s.track(P['banjo'], vol=90, pan=44, rev=35); fid = s.track(P['fiddle'], vol=92, pan=84, rev=55)
+    gt = s.track(P['steel'], vol=76, pan=56, rev=40); bs = s.track(P['abass'], vol=96, rev=25)
+    dr = s.track(0, drum=True, vol=80); gl = s.track(P['glock'], vol=62, rev=70, pan=70)
+    arp(banjo, THEME_CH, 0, n, pat=(0, 2, 4, 1, 3, 5, 2, 4), sub=.5, octave=4, vel=66, span=1.2)
+    strum(gt, THEME_CH, 0, n, octave=3, vel=62)
+    bass(bs, THEME_CH, 0, n, 'oompah', vel=88)
+    grid(dr, 0, n, {'kick': [0, 2], 'clap': [1, 3], 'tamb': [.5, 1.5, 2.5, 3.5]}, 74)
+    b = 0
+    while b < n - 1: b = fid.mel(b, THEME_A, 86)
+    for k in range(0, n, 8): gl.n(k, 2, 'D6', 50)
+    return s
+
+
 # ───────── placement on the episode timeline ─────────
 def plan(tl):
     b = tl['beats']; S = lambda k: b[k]['start']; E = lambda k: b[k]['end']
     # (cue, fn, start, end, gain_dB, fade_in, fade_out, duck)
     return [
-        ('chase', cue_chase, 0.0, S('c03'), -14, .1, .8, True),
-        ('fenton1', cue_fenton, S('c03') - .2, S('c10') + .05, -16, .4, .15, True),
-        ('tiptoe', cue_tiptoe, S('c10') + .9, S('c13'), -22, .6, .4, True),
-        ('sting', cue_sting, S('c13'), S('c13') + 3.2, -10, 0, .6, False),
+        ('chase', cue_chase, 0.0, S('c03') + .35, -14, 0, .5, True),                 # the crash; stops dead as the barrel wobbles
+        ('fenton1', cue_fenton, S('c06') - .2, S('c10') + .05, -16, .4, .15, True),
+        ('standoff', cue_standoff, S('c10') + .9, S('c14'), -19, .3, .2, True),
+        ('tiptoe', cue_tiptoe, S('c14') + .9, S('c17'), -22, .6, .4, True),
+        ('sting', cue_sting, S('c17'), S('c17') + 3.2, -10, 0, .6, False),
         ('title', cue_title, S('t00'), E('t01') + 1.0, -9, 0, 1.0, False),
         ('morning', cue_morning, S('a00') - .5, S('a25') - .2, -21, 1.5, 1.2, True),
         ('fenton2', lambda sec: cue_fenton(sec, soft=True), S('a25') - .3, S('s00') - .3, -22, 1.0, 1.2, True),
@@ -641,9 +697,13 @@ def plan(tl):
         ('fenton3', cue_fenton, S('b00') - .4, S('b04'), -20, .8, .3, True),
         ('magpies', cue_magpies, S('b04') - .1, S('b08') + .2, -19, .2, .6, True),
         ('torn', cue_torn, S('b08') + .2, S('b14') + .3, -20, 1.0, .8, True),
-        ('resolve', cue_resolve, S('b14') + .2, S('b16') + .05, -20, .8, .1, True),
-        ('exit', cue_exit, S('b18') - .3, S('b20') + .3, -18, .2, .6, True),
-        ('heart', cue_heart, S('b20') + .2, S('b27') + .4, -21, 1.4, 1.6, True),
+        ('resolve', cue_resolve, S('b14') + .2, S('b15') + .2, -20, .8, .4, True),
+        ('pitch', cue_pitch, S('b15') + .1, S('b15f') + .1, -19, .2, .15, True),       # Felix's kazoo song plays alone
+        ('mystery', cue_mystery, S('b17a') + .1, S('b17f') + .3, -20, .3, .6, True),
+        ('exit', cue_exit, S('b18') - .3, E('b19b') + .3, -18, .2, .6, True),
+        ('heart', cue_heart, S('b20') + .2, S('b25c') + .2, -21, 1.4, 1.0, True),
+        ('joy', cue_joy, S('b25c') + .1, S('b25k') - .3, -17, .4, .3, True),           # stops for Grandpa's late "Ho. Ho. Ho."
+        ('heart2', cue_heart, S('b26') - .5, S('b27') + .4, -22, 1.2, 1.6, True),
         ('prayer', cue_prayer, S('b27') - .3, S('b29') + .2, -24, 1.6, 1.2, True),
         ('pipsong', cue_pipsong, S('b29') - .3, S('o00') - .3, -20, .6, 1.4, True),
         ('owl', cue_owl, S('o00'), S('o08') + .3, -24, .5, 1.6, True),
@@ -654,7 +714,9 @@ def plan(tl):
         ('shop', cue_shop, S('e00'), S('e04') + .2, -22, .4, .6, True),
         ('question', cue_question, S('e04') + 2.3, S('e05') + .3, -14, 0, .4, False),
         ('teaser', lambda sec: cue_teaser(sec, S('n03') - S('e05') - .1), S('e05') + .1, E('n03') + .2, -14, .2, .8, True),
-        ('grownups', cue_grownups, S('e06') - .6, S('z00') + .2, -22, 1.8, 1.0, True),
+        ('grownups', cue_grownups, S('e06') - .6, S('x00') + .3, -22, 1.8, 1.0, True),
+        ('sneak', cue_tiptoe, S('x00') + .1, S('x02') + .3, -20, .3, .5, True),
+        ('swinghum', cue_musicbox, S('x02') + .2, S('x04') + .12, -24, .8, .05, True),  # cuts off at the freeze
         ('outro', cue_outro, S('z00') - .1, tl['total'], -15, .5, 1.2, False),
     ]
 

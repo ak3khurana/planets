@@ -7,6 +7,45 @@ learn) and, where possible, a measurement in `tools/` that checks it.
 ## Cast rule (the creator's, non-negotiable)
 The characters are only animals, birds, fruits and vegetables, as in Episode 1, and every story plot belongs to them. Biblical people may appear briefly in the Ring Window to make a point (as Adam does in Episode 1), never as the focus of the plot and never as speaking characters; most of the Ring Window is told through places, objects, animals and light, with Scripture on screen and Grandpa Moss telling it. Historical thinkers appear only as books, quills, dates and quotations. See `little-oak/bible/00_SERIES_BIBLE.md`, the Reverence Rule.
 
+## 0. Fun and story: the Little Oak Fun Formula (the creator's, January 2027)
+The creator's note after Episode 1: "the fun part is very low... joyful laughter... a surprise, shocking thing in the
+first second, then a twist, then a great ending... twists, irony, paradox, excitement, longing for what comes next."
+Fun is the reason a child presses play again; the lesson rides on it. Every episode's script is written to this
+formula before any voice or shot is made.
+
+1. **Shock open (0:00–0:05).** Frame one is already in the middle of something big, surprising and funny: a crash, a
+   fall, an impossible sight, a thing where it should never be. No sunrise, no establishing pan. A character's
+   gasp, yell or line lands inside the first two seconds, and the shock poses the episode's question.
+2. **A laugh at least every 30 seconds** of story (Cold Open, Acts One and Two, the ending), and a chuckle inside
+   every teaching segment (Seed Lab, Deep Dive, Challenge, Recap). The Ring Window stays reverent: wonder, not gags.
+3. **One comic set-piece per act**: a chase, a chain reaction, a disguise, a contraption, a slapstick escalation of
+   three. Staged in held, readable shots (see §1): the comedy comes from timing, reactions and anticipation, never
+   from fast cutting.
+4. **Rule of three and running gags.** Each episode has one gag told three times, the third time flipped; series
+   gags return with a new punch each episode (Grandpa's "I know a shortcut", Hazel's "Not that I'm counting... I'm
+   counting", Benny's BEAN-iant ideas, Felix's cart turning into a new getaway vehicle, Glitz and Glam's "Like it!
+   Want it! Got it!", Professor Hoot's books).
+5. **Joyful laughter on screen**: at least two moments where the friends laugh together, big, warm belly-laughs
+   that invite the child to laugh along. We laugh with each other, never at anyone's pain or shame.
+6. **Irony and paradox.** The lesson has a kid-sized paradox ("open wings hold more", "the slow one gets there
+   first", "the more you give, the richer you are"), and the story proves it with an ironic turn: the trickster is
+   caught by his own rule, the one who grabs loses, the one who lets go gains.
+7. **A real twist at about two-thirds**, set up with clues a sharp child can spot on a second watch, that changes
+   what the story was about. It must feel surprising and, in hindsight, inevitable.
+8. **A great ending**: the emotional payoff, then a laugh, then a final button gag (often an after-the-credits tag
+   with the trickster or a running gag paid off). The NEXT TIME teaser ends on a cliffhanger question so the child
+   longs for the next episode.
+9. **Clean fun.** No meanness, no potty humour, no put-downs, no scary peril; slapstick never hurts (soft landings,
+   instant bounce-backs, stars and feathers, not pain). Elders are gently teased and always wise. The trickster is
+   foiled by consequences and shown grace, not humiliated.
+10. **Kid comedy toolbox**: double takes, squash-and-stretch takes, spit takes with hay or juice, literal-minded
+    Benny, confidently wrong answers, a dramatic pause then an anticlimax, fourth-wall asides, tiny characters doing
+    enormous things, size surprises, animal jokes (tortoise slow, squirrel nuts, bean puns, owl "whooo"), comic
+    sound effects (boing, slide whistle, bonk, kazoo, squeak) on the exact frame.
+- Episodes may run longer (up to about 17 minutes) to make room for the fun; the teaching segments keep their length.
+- *Check:* the script's header lists its Shock Open, Twist, Great Ending, rule-of-three gag, the two laughter
+  moments and its paradox; a read-through marks every laugh beat, and no stretch of story runs 30 s without one.
+
 ## 1. Pacing: calm and followable
 - **Average shot length at least 4 s** over the episode (Episode 1: 6.9 s). No shot under 1.0 s except a deliberate
   gag; montages may cut every 1.5–2 s. No whip pans or snap zooms; cameras drift and ease.

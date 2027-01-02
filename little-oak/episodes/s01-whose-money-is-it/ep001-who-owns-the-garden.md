@@ -1,5 +1,5 @@
 # EP 001 — Who Owns the Garden?
-**Season 1: Whose Money Is It?** · Episode 1 of 120 · Target runtime 10:45
+**Season 1: Whose Money Is It?** · Episode 1 of 120 · Target runtime about 16:30 (fun-pass revision, January 2027)
 
 ## EPISODE CARD
 - **Big Idea (one sentence):** God owns everything, and we are His stewards: trusted managers of whatever He places in our hands.
@@ -19,6 +19,14 @@
 - **Spiral Callbacks:** None (series premiere). Seeds planted for Ep 2 (money), Ep 5 (Hazel buries her coins), Ep 7 (Sammy's singing earns coins), Ep 10 (the reckoning at the Harvest Fair), Ep 37 (Grandpa's 80 years of compounding), Ep 70 (Felix's redemption).
 - **Season Arc Beat:** Grandpa Moss entrusts the seed money (Benny 5, Hazel 2, Sammy 1) until the Harvest Fair. Sammy learns he is a steward, not an owner. Hazel resolves to keep hers "very, very safe," the first hint of her fear.
 
+## FUN FORMULA (STANDARDS.md §0)
+- **Shock Open (0:00):** frame one, Sammy bursts out of the Old Oak's crown upside down like a rocket, rings the clock-tower bell with his head, boings off a clothesline and splashes into Felix's glitter barrel. "WHOA-OA-OA! It's MINE! ALL MIIINE!" lands in the first second.
+- **Twist (about 9:30):** the Sparkle Swings are built from Grandpa's missing garden-fence sticks (Hazel finds the "M.G." brand). Clues: the gaps in Grandpa's fence in Act One ("Funny wind we've been having"), the bare sticks under a tarp on Felix's cart in the Cold Open.
+- **Irony:** Felix's own rule, "Possession is nine-tenths of the law," said twice to grab Sammy's coin, is turned back on him: by his rule the sticks are Grandpa's. **Paradox:** the tighter you clutch, the less it's yours; open wings keep more (Sammy lets go of "mine" and ends up with the best swing in Little Oak, for free).
+- **Rule of three:** Grandpa's "Shortcut." He beats everyone to the cart (with tea), beats them to the Seed Lab, and in the Sunset Surprise we finally SEE the shortcut: a spiral root-slide. "Wheeeee!" Also Felix's pitch: swing + perch + bell, + a mirror, + a song (the song is what drives everyone off).
+- **Joyful laughter:** Benny's "my whistle, my mud" (Seed Lab); Benny flipping off the homemade swing and Grandpa's very late "Ho. Ho. Ho." that sets everyone off again (Act Two).
+- **Great Ending:** Sammy borrows one stick ("Steward's honor!"), makes a free swing, Glitz and Glam flip their catchphrase ("Like it! Want it! ...Can't BUY it!"), the friends laugh, pray and sing. **Button:** at sunset Felix returns the fence, sneaks a swing, hums the memory verse, catches the camera ("What? ...It's on loan."), and Grandpa arrives by shortcut. **Cliffhanger:** "Will Little Oak fall for Felix's Fox Bucks?!"
+
 ## THUMBNAIL & TITLE PACK
 - **Title A (primary):** Whose Money Is It REALLY? (Stewardship for Kids)
 - **Title B (A/B test):** Sammy Shouted "MINE!"... Then Grandpa Said THIS
@@ -31,28 +39,34 @@
 ## SCRIPT
 
 ### [0:00] COLD OPEN
-[VISUAL: Golden morning over Little Oak. Dew on spiderwebs. A tiny blur zips through the treetops, leaving a trail of loose feathers. It's SAMMY SPARROW, red scarf flapping, clutching something that glints.]
-[MUSIC: Bouncy banjo-and-fiddle chase theme.]
+[VISUAL: FRAME ONE. An explosion of leaves and feathers bursts out of the Old Oak's crown: SAMMY SPARROW, upside down, spinning like a rocket, red scarf flapping, clutching a glinting coin.]
+[MUSIC: Bouncy banjo-and-fiddle chase theme, already running.]
 
-**SAMMY:** *(breathless, ecstatic)* It's MINE! All MINE! And I know EXACTLY what I'm gonna buy!
+**SAMMY:** *(spinning, ecstatic)* WHOA-OA-OA! It's MINE! ALL MIIINE!
 
-[VISUAL: Sammy crash-lands, tumbling beak over tail into the town square, and skids to a stop in front of a flashy neon-striped cart: FELIX'S FAST DEALS. A gleaming, glittering bird swing rotates on a pedestal.]
-[SFX: Cash-register "cha-CHING!"]
+[VISUAL: A ricochet chain. BONG: he rings the clock-tower bell with his head. BOING: he bounces off Mrs. Turnip's clothesline and shoots through the laundry. SPLOOSH: he lands head-first in the glitter barrel beside a flashy cart, FELIX'S FAST DEALS. (Under a tarp on the cart: a pile of plain, bare sticks.) The barrel wobbles. Silence. Sammy pops up glittering from beak to tail, a polka-dot sock on his head.]
+[SFX: Bong! Boing! Slide whistle down. Plop. Sparkle.]
 
-**FELIX:** *(sliding into frame, striped vest, straw boater, gold-tooth grin)* Well, well, WELL! If it isn't my favorite little customer! Feast your eyes, my friend, on the one, the only... SPARKLE SWING!
+**SAMMY:** Ta-daaa! *(beat)* Nailed the landing.
+
+[VISUAL: He shakes like a wet puppy. Glitter sprays all over FELIX's face.]
+
+**FELIX:** Ah... ah... ah-CHOO! *(sneezes the glitter away in a sparkly cloud; recovers, all grin)* Well, well, WELL! A customer who arrives BY AIR! Feast your eyes, my sparkly friend, on the one, the only... SPARKLE SWING!
 **SAMMY:** *(gasping)* Wow! Shiny!
 **FELIX:** Today only, it can be yours for just... one... coin.
-**SAMMY:** I HAVE one coin! Look! *(holds it up; it glows)*
-**FELIX:** Then drop it right here in the ol' Felix fund, and let's make some memories!
+**SAMMY:** I HAVE one coin! Look!
 
-[VISUAL: Sammy's wing extends. The coin hovers over Felix's open paw in slow motion.]
+[VISUAL: The coin slips from his glittery wing. Slow motion: it flips end over end... and lands spinning on its edge on the counter. Sammy's wingtip and Felix's paw freeze an inch away, on either side. Eyes narrow. A tumbleweed rolls past. A lonesome harmonica note.]
+
+**FELIX:** *(whispering)* Possession is nine-tenths of the law, kid. Whoever grabs it first...
+
 [SFX: Far away, a slow, heavy... THUD. ...THUD.]
 
 **GRANDPA MOSS:** *(distant, unhurried)* Sammy... wait for me...
 
-[VISUAL: Freeze-frame on the coin, mid-air. Sammy turns to camera.]
+[VISUAL: Freeze-frame on the standoff. Sammy turns to camera.]
 
-**SAMMY:** *(to camera)* Okay, so... that's Grandpa Moss. He's a tortoise. He'll be here in about... twenty minutes. *(beat)* Which gives me just enough time to tell you how I got this coin. And why Grandpa thinks it might not even be mine!
+**SAMMY:** *(to camera)* Okay, so... that's Grandpa Moss. He's a tortoise. He'll be here in about... twenty minutes. *(beat)* Which gives me just enough time to tell you how I got this coin... and why Grandpa says it was never mine in the first place!
 [ON-SCREEN TEXT: Whose coin is it... REALLY?]
 
 ### [0:45] TITLE STING
@@ -82,8 +96,19 @@
 [SFX: Clink-clink-clink-clink-clink.]
 
 **BENNY:** Five?! BEAN-iant! I'll turn this into a FORTUNE!
+
+[VISUAL: Benny instantly digs five little holes, drops a coin into each, and waters them from his cap.]
+
+**HAZEL:** Benny... money doesn't grow in the ground.
+**BENNY:** Not with THAT attitude!
+**GRANDPA MOSS:** *(chuckling)* Dig them up, son. Coins don't sprout... but you're closer to the truth than you know.
 **GRANDPA MOSS:** Hazel... two coins.
-**HAZEL:** *(holding them like fragile eggs)* Two. Okay. Okay, okay, okay. Deep breath. I will be very, very careful.
+**HAZEL:** *(holding them like fragile eggs)* Two! Okay, okay, okay, okay. Deep breath, Hazel. I will be very, very careful.
+
+[VISUAL: Hazel wraps her two coins in a leaf, then another leaf, a sock, a string, a walnut shell, a tiny lockbox... and sits on it.]
+
+**BENNY:** Hazel, you can't even SEE them anymore.
+**HAZEL:** Exactly! Nobody can. Safe!
 **GRANDPA MOSS:** And Sammy... one coin.
 **SAMMY:** *(looking at his single coin, then at Benny's five)* Only... one?
 **GRANDPA MOSS:** Each according to what you're ready for, little one. *(taps the tiny mustard plant on his shell)* And never forget: a mustard seed is one of the smallest seeds in the garden. You'd be surprised what a small seed can become.
@@ -102,7 +127,17 @@
 **BENNY:** Should we... carry you?
 **GRANDPA MOSS:** No, no. I know a shortcut.
 
-[VISUAL: Back to the present, matching the cold open. The coin hovers over Felix's paw. A shadow falls across the cart. Grandpa Moss is finally there, slightly out of breath. Benny and Hazel are behind him.]
+[VISUAL: Grandpa shuffles off past his garden fence. Several sticks are missing, like gaps in a smile.]
+
+**HAZEL:** Grandpa, your garden fence is missing sticks again!
+**GRANDPA MOSS:** Mm. Funny wind we've been having.
+
+[VISUAL: Back to the present. Benny and Hazel skid into the square, gasping, and stop dead: Grandpa Moss is ALREADY standing beside the cart, sipping a cup of tea. Sammy and Felix are still frozen in their standoff over the spinning coin, twenty minutes later, trembling and sweating.]
+
+**HAZEL:** *(panting)* How... did you... get here FIRST?!
+**GRANDPA MOSS:** Shortcut. *(sip)*
+
+[VISUAL: Grandpa stops the spinning coin with one claw and hands it to Sammy. Sammy and Felix flop out of the standoff, gasping.]
 
 **FELIX:** *(smirking)* Well, if it isn't Mr. Moss. The original slow-and-steady. How's that working out for ya, old-timer?
 **GRANDPA MOSS:** *(calmly adjusting his visor)* Eighty years of compound interest, son. Pretty well.
@@ -119,13 +154,18 @@
 [VISUAL: The Seed Lab, a sunny workbench carved into the Old Oak's roots. Jars, acorns, a chalkboard, and a little brass bell. Bright, clean "lab" lighting. Hazel wears safety goggles for no reason.]
 [MUSIC: Curious, plucky "experiment" theme.]
 
+[VISUAL: Benny and Hazel race in, panting. Grandpa Moss is already at the workbench with his tea.]
+
+**BENNY:** How does he DO that?!
+**GRANDPA MOSS:** Shortcut. *(sip)*
 **HAZEL:** Welcome to the Seed Lab! Today's experiment: Owner... or Steward?
 **BENNY:** I brought two things. Thing one: my wooden whistle. I carved it myself. Totally mine.
 
 [VISUAL: Benny tosses the whistle in the air, catches it, spins it, flips it behind his back, and drops it in the mud.]
 [SFX: Splat.]
 
-**BENNY:** *(shrugging)* Eh. My whistle, my mud.
+**BENNY:** *(shrugging)* Eh. My whistle, my mud. *(snort-laughs at his own joke)* Heh heh heh! HA!
+[VISUAL: Sammy and Hazel can't help it: all three crack up together.]
 **HAZEL:** Thing two: a book from the Little Oak Library. *(holds it up carefully)* It's called *Squirrels Through the Ages*. Highly recommended.
 
 [VISUAL: Benny reaches to toss the book in the air. Hazel GASPS and snatches it back, hugging it.]
@@ -204,25 +244,72 @@
 [PAUSE: 3 sec. Viewer response beat]
 **SAMMY:** *(determined)* Yeah. I think so too.
 **SAMMY:** Mr. Fox... no, thank you.
-**FELIX:** *(sputtering)* No?! Do you know what you're passing up? This is a once-in-a-lifetime—
+**FELIX:** *(sputtering)* No?! Okay, okay, okay. The swing, the Glitter Perch... AND a bell! *(ding!)*
+**SAMMY:** No, thank you.
+**FELIX:** The swing, the perch, the bell... AND a mirror! Look at that handsome bird!
+
+[VISUAL: Sammy admires his reflection... fluffs his crest... catches himself and shakes his head.]
+
+**SAMMY:** ...No, thank you.
+**FELIX:** Swing! Perch! Bell! Mirror! And... I'll SING for you! *(clears throat; a kazoo wobbles along, badly)* ♪ Sparkle, sparkle, little swiiing... how I wonder what you briiing... ♪
+
+[VISUAL: Birds flee the tree. Hazel covers her ears. A crack zigzags across one lens of Benny's goggles.]
+
+**SAMMY, HAZEL & BENNY:** NO, THANK YOU!
 
 [SFX: A loud CRACK!]
-[VISUAL: Overhead, Glam's Sparkle Swing snaps. The glitter paint flakes off in a shower, revealing plain gray twigs underneath. Glam tumbles, unhurt, into a soft hay bale.]
+[VISUAL: Overhead, Glam's Sparkle Swing snaps. The glitter paint flakes off in a shower, revealing plain gray sticks underneath. Glam tumbles, unhurt, into a soft hay bale.]
 
 **GLAM:** *(spitting out hay)* It's... it's just painted STICKS!
+
+[VISUAL: A bare stick clatters at Hazel's feet. She lifts her goggles and squints. Close-up: a tiny oak-leaf brand burned into the wood: "M.G."]
+
+**HAZEL:** M.G.... Moss Garden! These are the sticks from Grandpa's fence! I counted them on Tuesday. Not that I was counting. *(beat)* I was counting.
+
+[VISUAL: Everyone turns, slowly, to look at Felix. He tugs his collar, grinning far too wide.]
+[SFX: Gulp.]
+
+**FELIX:** Uh... finders keepers?
+**GRANDPA MOSS:** *(mildly)* I thought possession was nine-tenths of the law, son.
+
+[VISUAL: Felix opens his mouth... and closes it. His own words fly out in a cartoon ribbon, loop around like a boomerang, and bonk him on the head.]
+
+**BENNY:** *(whispering to camera)* Ohhh, he got him AGAIN.
 **FELIX:** *(quickly flipping a sign to CLOSED)* Would you look at the time! Felix's Fast Deals is now Felix's Fast EXIT!
 
-[SFX: Cart wheels squealing away.]
+[SFX: Cart wheels squealing. Boing. A tiny bicycle bell.]
+[VISUAL: The cart squeals off; a wheel pops loose and rolls back past the friends; Felix wobbles away down the lane pedalling the last wheel like a unicycle.]
+
+**GRANDPA MOSS:** *(calling after him, kindly)* Felix! Bring my fence back by Friday... and you can keep the glitter!
+**FELIX:** *(distant)* ...Deal!
+
 [VISUAL: Sammy flutters down to Grandpa Moss and holds out the coin with both wings.]
 
 **SAMMY:** Grandpa... I don't know yet what the best thing to do with this coin is. But I know it isn't that. *(beat)* Will you help me learn how to take care of it?
 **GRANDPA MOSS:** *(eyes glistening)* Sammy... that is the very best question a steward can ask.
-**BENNY:** *(jumping in)* I'm gonna make mine GROW! I've got about fourteen BEAN-iant ideas already!
+**BENNY:** *(jumping in)* I'm gonna make mine GROW! And NOT in the dirt this time. I've got fourteen BEAN-iant ideas already!
 **HAZEL:** *(clutching her two coins to her chest)* And I'm going to keep mine safe. Very, very, VERY safe.
 
-[VISUAL: Grandpa Moss glances at Hazel a moment longer than the others. A small, thoughtful look. Then he smiles.]
+[VISUAL: Grandpa Moss glances at Hazel (patting her lumpy wrapped bundle) a moment longer than the others. A small, thoughtful look. Then he smiles.]
 
-**GRANDPA MOSS:** Why don't we thank the Owner?
+**SAMMY:** Grandpa? Could I borrow ONE stick? I'll bring it back. Steward's honor!
+**GRANDPA MOSS:** Steward's honor.
+
+[VISUAL: Sammy ties Hazel's string to the stick and hangs it from a low branch of the Old Oak: a plain, perfect swing. He hops on. He swings. Pure joy.]
+
+**GLITZ:** *(swooping in, filming)* Hey MagPics fam! Look at THIS swing!
+**GLAM:** Like it! Want it!
+**GLITZ AND GLAM:** ...Can't BUY it!
+
+[VISUAL: Benny squeezes onto the swing beside Sammy, swings far too high, and flips over backwards into a leaf pile.]
+[SFX: Slide whistle up. Boing. Bonk.]
+
+**BENNY:** *(popping out of the leaves)* I'm okay! Ha ha ha!
+[VISUAL: Sammy and Hazel burst out laughing. Big, happy belly-laughs. They laugh until they run out of breath... and stop. Silence. Then:]
+**GRANDPA MOSS:** Ho. *(beat)* Ho. *(beat)* Ho.
+[VISUAL: Everyone looks at Grandpa, whose laugh has only just arrived, and they all burst out laughing all over again.]
+
+**GRANDPA MOSS:** Why don't we stop and thank the Owner?
 
 [VISUAL: The four of them bow their heads beneath the Old Oak. Golden light through the leaves.]
 
@@ -238,7 +325,9 @@
 [VISUAL: The Little Oak Library: a towering tree-library, spiral shelves, floating lanterns. PROFESSOR HOOT, great horned owl in a tweed cape, swoops onto a reading desk. Books flutter to her wing as she names them.]
 [MUSIC: Curious pizzicato "thinking" theme.]
 
-**PROFESSOR HOOT:** Whooo's ready to go deeper? Sprouts, this part is for your big brothers, sisters, and grown-ups... but stick around, because there's a surprise at the end just for you!
+**PROFESSOR HOOT:** Whooo's ready to go deeper?
+**BENNY:** *(off-screen)* Me! Wait. How deep? I can't swim!
+**PROFESSOR HOOT:** *(chuckles)* Not that kind of deep, Benny. Sprouts, this part is for your big brothers, sisters, and grown-ups... but stick around, because there's a surprise at the end just for you!
 **PROFESSOR HOOT:** When the New Testament talks about a "steward," it uses the Greek word *oikonomos*: *oikos* means "house," and *nomos* means "law" or "management." A steward was the household manager, the one who ran an estate for its owner. From *oikonomos* comes *oikonomia*, "household management," and that word comes into English as... *economy.*
 [ON-SCREEN TEXT: oikos (house) + nomos (management) → oikonomia → ECONOMY]
 **PROFESSOR HOOT:** So every time you hear about "the economy," remember: the word began as stewardship. And our English word "steward" comes from the Old English *stigweard*, the keeper of the hall.
@@ -260,6 +349,15 @@
 **BENNY:** Here's the plan. When you pick up a toy, a book, or a coin this week, you'll ask: "Who does this really belong to? And how would God want me to take care of it?"
 **HAZEL:** Then make your own "Entrusted to Me" labels with a grown-up and stick them on your piggy bank, your bookshelf, even your bedroom door. You'll find the label page in your Steward's Seed Journal, page one!
 **SAMMY:** And I'm putting one on my scarf! *(beat)* And my beak.
+
+[VISUAL: Benny slaps an ENTRUSTED TO ME label on Grandpa Moss's shell. Grandpa slowly turns his head to read it.]
+
+**BENNY:** There! Now you're entrusted to me, Grandpa!
+**GRANDPA MOSS:** Well then, son... you'd better carry me home.
+
+[VISUAL: Benny pushes. Heaves. His goggles fog up. Grandpa doesn't budge an inch.]
+
+**BENNY:** ...I'll get a wagon.
 
 ### [9:30] SEED RECAP
 [VISUAL: The Seed Recap board: three big acorns, each hiding a question. Sammy taps them like a game-show host.]
@@ -292,6 +390,8 @@
 [VISUAL: Sammy looks at the camera, baffled.]
 
 **SAMMY:** Okay... so what IS money, anyway?!
+[VISUAL: NEXT TIME ON LITTLE OAK: glimpses of Episode 2. Sheriff Goose: "HONK! If it smells like a scam, it IS a scam!"]
+**SAMMY:** *(V.O.)* Will Little Oak fall for Felix's Fox Bucks?!
 [ON-SCREEN TEXT: NEXT TIME: What Is Money, Anyway?]
 
 [VISUAL: Golden evening. Grandpa Moss on his bench beneath the Old Oak. He looks warmly into the camera.]
@@ -299,7 +399,28 @@
 **GRANDPA MOSS:** Grown-ups, welcome to Little Oak. Over the episodes ahead, we hope to help your children learn to work, give, save, spend, invest, and build, all as faithful stewards of what belongs to God. If this has been a blessing to your family, subscribing and sharing it with a family from your church or school is a wonderful way to plant a seed. Little by little, faithful and true...
 **ALL:** *(off-screen)* ...that's how a mustard seed grows!
 
-### [10:45] END
+### SUNSET SURPRISE (after the Grown-Ups' Moment)
+[VISUAL: Sunset over the Old Oak. FELIX tiptoes in with an armful of fence sticks and plants them back in Grandpa's fence, one by one.]
+
+**FELIX:** *(muttering)* Bring it back by Friday... keep the glitter... Who SAYS that?
+
+[VISUAL: He spots Sammy's homemade swing. Looks left. Looks right. Sits. Swings. A tiny smile creeps in.]
+
+**FELIX:** *(humming, off-key)* Hmm hm hmm... the earth is the Lord's...
+
+[VISUAL: He notices the camera and freezes mid-swing.]
+
+**FELIX:** What? *(beat)* ...It's on loan.
+
+[VISUAL: At the foot of the Old Oak, Grandpa Moss steps into a knothole... and at last we SEE his shortcut: a spiral root-slide inside the tree.]
+
+**GRANDPA MOSS:** Wheeeee!
+
+[VISUAL: He pops out beside the swing, perfectly calm. Felix tumbles off into a soft pile of leaves.]
+
+**GRANDPA MOSS:** Evening, Felix. *(beat)* Shortcut.
+
+### END
 [VISUAL: The camera pulls back from the Old Oak at sunset. The tiny mustard plant on Grandpa's shell sways in the breeze. Fade to Little Oak oak-leaf logo.]
 [MUSIC: Theme melody, gentle acoustic outro.]
 
