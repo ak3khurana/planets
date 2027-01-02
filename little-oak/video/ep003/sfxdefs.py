@@ -5,6 +5,19 @@
 Every name starts with e3_. Levels are set in ep003/score.py (SFX_DB). The dream sounds are woozy and comic, never
 frightening; the Ring Window sounds (sandals, dust, footsteps) are soft and natural; the open-hand exhale is a real,
 gentle breath.
+
+Fun pass (January 2027): cartoon sounds for the new gags, soft and bouncy (slapstick never hurts)
+  shock open  e3_squeegee (rubber on a gleaming coin), e3_rope_spin (the plank spins like a propeller),
+              e3_bucket_clonk (a hollow bucket lands on Benny's head, suds slosh)
+  Fort Bean   e3_vine (the yank), e3_clang (tin-cap bell), e3_chute (acorn down the gutter, the lever clicks),
+              e3_net (the leaf net drops, WHUMP), e3_creak (the branch creaks as the net sways)
+  shortcut    e3_bubbles (blub, blub), e3_surface (Grandpa rises out of the moat), e3_sip (tea), e3_drip,
+              e3_root_pop (Grandpa pops out of a root knothole at sunset)
+  seed lab    e3_knock_small (the hammer's one sulky knock from inside the toolbox)
+  the twist   e3_zing (Felix's cloth buffs the coin to a mirror), e3_twist (a hushed glassy ting and air swell)
+  fast exit   e3_splash (the cart into the moat), e3_sail (the cloth snaps full), e3_toot (a tiny brass horn)
+  sticky hug  e3_stretch (a wing stretching like taffy), e3_shloop (they pop apart)
+  tag         e3_innocent (the fussy crow's innocent little whistle)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../lib')
@@ -182,3 +195,94 @@ def mouse_snore():
         place(b, inb, a); place(b, whis, a + .75)
     return b
 SFX['e3_mouse_snore'] = mouse_snore
+
+
+# ── fun pass (January 2027) ──
+def squeegee():
+    d = .32; t = T(d)
+    f = 1500 + 900 * np.sin(np.pi * t / d) + 160 * np.sin(2 * np.pi * 38 * t)        # rubber chatter on a shiny surface
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.55 + .45 * (np.sin(2 * np.pi * 52 * t) > 0))
+    return lp(y, 5000) * env(d, .02, .08) * .6 + bp(noise(d), 2500, 7000) * env(d, .02, .1) * .08
+SFX['e3_squeegee'] = squeegee
+def rope_spin():
+    d = 1.4; b = buf(d); t = T(d)
+    rate = 6 + 14 * np.clip(t / .6, 0, 1) * np.clip((d - t) / .5, 0, 1)             # whirr up, then wind down
+    whirr = bp(noise(d), 500, 2600) * (0.35 + .65 * (np.sin(2 * np.pi * np.cumsum(rate) / SR) > .2)) * env(d, .05, .3) * .5
+    place(b, whirr, 0)
+    for a in (0, .5, 1.05): place(b, lp(signal.sawtooth(2 * np.pi * np.cumsum(90 + 30 * np.sin(2 * np.pi * 3 * T(.3))) / SR), 900) * env(.3, .03, .1) * .3, a)
+    return b
+SFX['e3_rope_spin'] = rope_spin
+def bucket_clonk():
+    b = buf(1.2)
+    place(b, bell(330, .7, 7, ((1, 1), (1.52, .6), (2.4, .35), (3.9, .15))) * .6, 0)     # a hollow wooden-bucket clonk
+    place(b, thump(140, .2, .6) * .5, 0)
+    for _ in range(7): place(b, droplet(R.uniform(500, 800), R.uniform(1300, 2100), .07), .25 + R.uniform(0, .7), R.uniform(.2, .45))   # suds drip
+    return b
+SFX['e3_bucket_clonk'] = bucket_clonk
+SFX['e3_vine'] = lambda: M(whoosh(.35, 500, 2600, .4) * .6, lp(signal.sawtooth(2 * np.pi * np.cumsum(120 + 80 * T(.35) / .35) / SR), 1400) * env(.35, .02, .15) * .25)
+SFX['e3_clang'] = lambda: M(bell(1240, 1.0, 6, ((1, 1), (2.31, .7), (3.6, .4), (5.1, .2))) * .6, click(.01, 3000) * .6)
+def chute():
+    d = 1.2; b = buf(d); a = 0.0; k = 0
+    while a < .85:                                                             # tok-tok-tok, faster as it rolls downhill
+        place(b, wood(620 + 40 * (k % 2), .06), a, .55); a += max(.07, .16 - k * .012); k += 1
+    place(b, M(click(.012, 2400), wood(1500, .04) * .6), .95, .9)               # the lever clicks
+    return b
+SFX['e3_chute'] = chute
+SFX['e3_net'] = lambda: M(thump(80, .4, .8) * .8, rustle(.7, 90, 1200, 7000) * .7, place(buf(1.0), lp(signal.sawtooth(2 * np.pi * np.cumsum(85 + 20 * np.sin(2 * np.pi * 2 * T(.4))) / SR), 800) * env(.4, .05, .2) * .2, .45))
+SFX['e3_creak'] = lambda: (lambda d: lp(signal.sawtooth(2 * np.pi * np.cumsum(75 + 25 * np.sin(2 * np.pi * .9 * T(d))) / SR), 900) * (np.sin(2 * np.pi * 11 * T(d)) > .4) * env(d, .2, .4) * .3)(1.2)
+def bubbles():
+    d = 1.3; b = buf(d)
+    for a in (0, .35, .62, .85, 1.0, 1.1):
+        f0 = R.uniform(180, 320)
+        place(b, chirp(f0, f0 * 2.6, .09) * np.sin(np.pi * T(.09) / .09) * .6, a, R.uniform(.5, 1))
+    return b + lp(noise(d), 400) * env(d, .2, .3) * .05
+SFX['e3_bubbles'] = bubbles
+def surface():
+    d = 1.6; b = buf(d)
+    place(b, sweep_noise(.7, 300, 1800, .6) * env(.7, .35, .25) * .7, 0)         # the water heaves up...
+    place(b, M(lp(noise(.5), 2500) * dec(.5, 9) * .5, thump(90, .3, .5) * .3), .55)   # ...and parts
+    for _ in range(10): place(b, droplet(R.uniform(600, 900), R.uniform(1500, 2400), .06), .7 + R.uniform(0, .85), R.uniform(.2, .45))
+    return b
+SFX['e3_surface'] = surface
+SFX['e3_sip'] = lambda: (lambda d: bp(noise(d), 800, 3200) * np.sin(np.pi * T(d) / d) ** 2 * .5 + place(buf(d), chirp(700, 1100, .12) * dec(.12, 20) * .2, .45))(.7)
+SFX['e3_drip'] = lambda: (lambda b: [place(b, droplet(R.uniform(650, 950), R.uniform(1700, 2600), .06), a, R.uniform(.35, .7)) for a in (0, .3, .5, .85, 1.15)] and b)(buf(1.4))
+SFX['e3_root_pop'] = lambda: M(chirp(500, 180, .08) * dec(.08, 25) * .8, thump(160, .12, 1.5) * .5, place(buf(.8), lp(signal.sawtooth(2 * np.pi * np.cumsum(110 + 40 * T(.3)) / SR), 1000) * env(.3, .03, .1) * .2, .2))
+SFX['e3_knock_small'] = lambda: M(wood(260, .12) * .6, thump(140, .12, .3) * .3)
+def zing():
+    d = .35
+    return M(chirp(900, 4200, .18) * env(.18, .005, .08) * .5, place(buf(d), bell(5200, .3, 12, ((1, 1), (2.1, .3))) * .35, .15), bp(noise(d), 4000, 9000) * env(d, .01, .2) * .08)
+SFX['e3_zing'] = zing
+def twist():
+    d = 2.0; t = T(d)
+    air = lp(noise(d), 700) * env(d, .6, .9) * .12
+    return air + place(buf(d), bell(2093, 1.6, 3, ((1, 1), (2.0, .25), (3.0, .1))) * .3, .1)
+SFX['e3_twist'] = twist
+def splash():
+    d = 1.5; b = buf(d)
+    place(b, thump(70, .35, 1.0) * .7, 0)
+    place(b, lp(noise(.6), 3500) * dec(.6, 7) * .8, .02)                        # SPLOOSH
+    for _ in range(14): place(b, droplet(R.uniform(500, 900), R.uniform(1400, 2600), .07), .2 + R.uniform(0, 1.1), R.uniform(.2, .5))
+    return b
+SFX['e3_splash'] = splash
+SFX['e3_sail'] = lambda: M(whoosh(.4, 250, 1500, .3) * .5, place(buf(.6), bp(noise(.08), 400, 3000) * dec(.08, 40) * .9, .12), place(buf(.6), bp(noise(.06), 500, 3500) * dec(.06, 50) * .6, .22))
+def toot():
+    b = buf(.8)
+    for a, f, d in ((0, 523, .16), (.2, 659, .32)):                             # a tiny brass horn: toot-toooot
+        t = T(d); y = signal.sawtooth(2 * np.pi * f * t) * .6 + signal.square(2 * np.pi * f * t) * .2
+        place(b, lp(y, 2600) * env(d, .01, .05) * .5, a)
+    return b
+SFX['e3_toot'] = toot
+def stretch():
+    d = 1.2; t = T(d)
+    f = 160 * (2.4 ** (t / d)) * (1 + .03 * np.sin(2 * np.pi * 9 * t))        # a rubbery, rising taffy squeak
+    y = lp(signal.sawtooth(2 * np.pi * np.cumsum(f) / SR), 1800) * (0.6 + .4 * np.sin(2 * np.pi * 14 * t))
+    return y * env(d, .1, .05) * .35
+SFX['e3_stretch'] = stretch
+SFX['e3_shloop'] = lambda: M(chirp(700, 180, .16) * dec(.16, 14) * .7, lp(noise(.2), 1500) * dec(.2, 25) * .4, place(buf(.4), chirp(1200, 2400, .06) * dec(.06, 30) * .25, .12))
+def innocent():
+    b = buf(1.4)
+    for a, f0, f1, d in ((0, 1568, 1319, .28), (.32, 1319, 1760, .34), (.72, 1760, 1568, .4)):   # whee-ooo, oo-whee, whee
+        t = T(d); f = f0 * (f1 / f0) ** (t / d)
+        place(b, (np.sin(2 * np.pi * np.cumsum(f * (1 + .008 * np.sin(2 * np.pi * 6 * t))) / SR) + bp(noise(d), f0 * .9, f0 * 1.3) * .08) * env(d, .03, .08) * .5, a)
+    return b
+SFX['e3_innocent'] = innocent

@@ -47,6 +47,21 @@ box, challenge, recap, Felix's clarinet, sting, question, grown-ups, outro) come
   choice      cozy or shiny: warm strings and a glinting glock take turns
   teaser      the NEXT TIME bed for Episode 4 (Needs vs. Wants: Cozy or Shiny?): a chilly pizzicato tiptoe and
               sparkles, then a cozy chord and harp sweep on the title
+
+Fun pass (January 2027): new cues for the new gags (comic timing first; the deadpan lines and the twist sit in silence)
+  smudge      the smudge's motif (a17a, and again for the mirror mimicry at b08c): a sly celesta "peek" over tiptoe
+              pizzicato, asking "what IS that?"
+  fortbean    Fort Bean's chain reaction (a20a) at 120 BPM, so each link lands on a beat: a clockwork tick-tock, a glock
+              CLANG, a xylophone acorn rolling down the chute, a piccolo "ta-da" on the flag, a wood-block CLACK, a
+              bassoon "uh-oh" climb, and a tuba-and-timpani BWOMP on the net; then nothing at all (a20b, a21 are dry)
+  giggle      the laughter beds (s18c, b19e): a giggly xylophone and pizzicato, hee-hee thirds tumbling down
+  shanty      Felix's Fast Exit by sea (b13b): a pompous little accordion-and-tuba sea shanty that goes round and round
+              the same four bars (and stops dead for "Mr. Fox? It's a circle.")
+  taffy       the sticky wing (b19a-b19c): a tremolo stretching up and up, and a pizzicato PLINK when they pop apart
+  golddream   the tag (x00-x03): the Coin Crows' march, now in G MAJOR on bassoon, clarinet and glockenspiel, busy and
+              cheerful; it stops for "I saw that."
+  (shared cues reused: cue_pitch for Felix's ZING-ZING buffing, cue_realize again for "The smudge... is ME?", and
+  cue_fenton, soft, for Felix's sheepish paddle away)
 """
 import math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
@@ -54,7 +69,7 @@ from music import (Song, P, DR, chord, midi, expand, arp, strum, bass, pad, grid
                    THEME_A, THEME_CH, FELIX_MEL, FELIX_CH,
                    cue_chase, cue_fenton, cue_sting, cue_title, cue_lab, cue_wonder, cue_verses, cue_tiptoe,
                    cue_heart, cue_prayer, cue_owl, cue_musicbox, cue_challenge, cue_recap, cue_question,
-                   cue_grownups, cue_outro)
+                   cue_grownups, cue_outro, cue_pitch)
 import importlib.util  # noqa: E402
 
 _sp = importlib.util.spec_from_file_location('ep003_songdefs', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'songdefs.py'))
@@ -686,13 +701,120 @@ def cue_teaser(sec, title_at):
     return s
 
 
+# ───────── fun pass (January 2027) ─────────
+def cue_smudge(sec):
+    """The smudge: tiptoe pizzicato in E minor and a celesta that peeks (B-C-B... ?), like squinting at something."""
+    s = Song(88); n = max(4, nbeats(sec, 88))
+    pz = s.track(P['pizz'], vol=84, rev=50, pan=44); cel = s.track(P['celesta'], vol=70, rev=80, pan=80)
+    bn = s.track(P['bassoon'], vol=64, rev=55, pan=64)
+    for b in range(n): pz.n(b, .3, ('E3', 'B3', 'G3', 'B3')[b % 4], 60 + (8 if b % 4 == 0 else 0))
+    for b in range(0, n, 4):
+        cel.mel(b + .5, 'B5:.5 C6:.5 B5:.5 R:.5 | ' if (b // 4) % 2 == 0 else 'B5:.5 C6:.5 D#6:1', 52)   # peek... peek... ?
+    bn.mel(max(0, n - 2), 'D#3:.5 E3:1.5', 48)
+    s.length = n
+    return s
+
+
+def cue_fortbean(sec):
+    """Fort Bean's security system, placed exactly at a20a. 120 BPM (a beat is 0.5 s), so the links of the chain land
+    on the sfx: vine 0, CLANG 0.45 s (beat 1), chute 0.9 s (beats 2-3.5, the acorn rolling down), flag 1.9 s (beat 4),
+    CLACK 2.5 s (beat 5), the net 3.4 s (beat 7: BWOMP). Then it stops dead."""
+    s = Song(120); n = 8
+    pz = s.track(P['pizz'], vol=86, rev=40, pan=44); gl = s.track(P['glock'], vol=80, rev=70, pan=84)
+    xy = s.track(P['xylo'], vol=80, rev=45, pan=70); pc = s.track(P['piccolo'], vol=80, rev=60, pan=60)
+    bn = s.track(P['bassoon'], vol=84, rev=50, pan=56); tu = s.track(P['tuba'], vol=96, rev=40)
+    tm = s.track(P['timp'], vol=96, rev=50); dr = s.track(0, drum=True, vol=70, rev=40)
+    for k in range(12): dr.n(k * .5, .1, DR['wbhi'] if k % 2 == 0 else DR['wblo'], 44)    # tick-tock, the clockwork
+    for p in ('C6', 'E6', 'G6'): gl.n(.9, 1.0, p, 74)                                     # CLANG
+    xy.mel(1.75, 'G6:.25 F6:.25 E6:.25 D6:.25 C6:.25 B5:.25 A5:.25 G5:.25', 60)          # tok-tok-tok down the chute
+    pc.mel(3.75, 'G5:.25 C6:.75', 72)                                                    # ta-da! FORT BEAN
+    for p in ('C4', 'E4', 'G4'): pz.n(3.8, .4, p, 70)
+    dr.n(5.0, .2, DR['wblo'], 80)                                                        # CLACK
+    bn.mel(5.25, 'C3:.25 C#3:.25 D3:.25 D#3:.25 E3:.25 F3:.25', 62)                     # uh... oh...
+    tu.n(6.8, 1.2, 'C2', 96); tm.n(6.8, 1.0, 'C2', 100); dr.n(6.8, .4, DR['kick'], 90)    # BWOMP
+    s.length = n
+    return s
+
+
+def cue_giggle(sec, lead=0.0):
+    """A giggle bed: hee-hee thirds tumbling down the xylophone over a bouncing pizzicato. With `lead` seconds, it starts
+    with a warm held chord first (a tender line before the laugh)."""
+    bpm = 132; s = Song(bpm); n = max(4, nbeats(sec, bpm)); L0 = round(lead * bpm / 60 * 2) / 2
+    xy = s.track(P['xylo'], vol=76, rev=45, pan=76); pz = s.track(P['pizz'], vol=80, rev=40, pan=40)
+    st = s.track(P['strings'], vol=60, rev=90); gl = s.track(P['glock'], vol=56, rev=80, pan=90)
+    if L0 > 0:
+        for p in voicing('Fmaj7', midi('E3')): st.n(0, L0 + .5, p, 40)
+        gl.n(.5, 2, 'A6', 40)
+    b = L0
+    while b < n - 1:
+        xy.mel(b, 'C6:.25 A5:.25 R:.25 Bb5:.25 G5:.25 R:.25 A5:.25 F5:.25 | R:.5 G5:.25 E5:.25 F5:1', 58)
+        for k, nm in enumerate(('F3', 'C4', 'A3', 'C4')): pz.n(b + k, .25, nm, 62)
+        b += 4
+    s.length = n
+    return s
+
+
+def cue_shanty(sec):
+    """Felix's Fast Exit by sea: a pompous little sea shanty (accordion, tuba, tambourine) that goes round and round
+    the same four bars."""
+    s = Song(120); n = bars_for(sec, 120) * 4
+    ac = s.track(P['accordion'], vol=86, rev=55, pan=60); tu = s.track(P['tuba'], vol=88, rev=40)
+    dr = s.track(0, drum=True, vol=56, rev=40)
+    prog = [('D', 4), ('A7', 4), ('D', 4), ('A7', 2), ('D', 2)]
+    bass(tu, prog, 0, n, 'oompah', octave=1, vel=74)
+    grid(dr, 0, n, {'tamb': [1, 3], 'kick': [0]}, 50)
+    b = 0
+    while b < n - 1:
+        b = ac.mel(b, 'A4:.5 D5:.5 D5:.5 E5:.5 F#5:1 D5:1 | E5:.5 C#5:.5 A4:1 A4:1 R:1 | '
+                      'A4:.5 D5:.5 D5:.5 E5:.5 F#5:.5 G5:.5 A5:1 | G5:.5 E5:.5 C#5:.5 E5:.5 D5:2', 70)
+    return s
+
+
+def cue_taffy(sec, at):
+    """The sticky wing: a string tremolo stretching up and up, then a pizzicato PLINK (with a harp flop) `at` seconds
+    in, on the SHLOOP as they pop apart."""
+    s = Song(90); n = max(4, nbeats(sec, 90))
+    tr_ = s.track(P['tremolo'], vol=76, rev=80); pz = s.track(P['pizz'], vol=90, rev=50)
+    hp = s.track(P['harp'], vol=70, rev=85, pan=36)
+    steps = max(4, int(round(at * 90 / 60 * 2)))
+    for k in range(steps): tr_.n(k * .5, .55, midi('G3') + k, 40 + k * 3)                 # stretching... stretching...
+    e = steps * .5
+    pz.n(e, .3, 'C6', 84)                                                                 # PLINK
+    for j, nm in enumerate(('C6', 'G5', 'E5', 'C5', 'G4', 'C4')): hp.n(e + .2 + j * .06, 1.2, nm, 56)   # they flop onto their backs
+    s.length = n
+    return s
+
+
+# the Coin Crows' march, turned cheerful: the same tune in G major
+BOSS_MAJ = ('G4:1 B4:1 D5:1 D5:1 | E5:1 D5:1 B4:1 G4:1 | C5:1 A4:1 F#4:1 A4:1 | D5:4 | '
+            'G4:1 B4:1 D5:1 G5:1 | F#5:1 E5:1 D5:1 B4:1 | C5:1 B4:1 A4:1 F#4:1 | G4:4')
+BOSS_MAJ_CH = [('G', 4), ('C', 2), ('G', 2), ('C', 2), ('D7', 2), ('D7', 4), ('G', 4), ('D7', 2), ('Em', 2), ('C', 2), ('D7', 2), ('G', 4)]
+
+
+def cue_golddream(sec):
+    """The tag: the Coin Crows now work for Benny. Their march in G major, bustling (bassoon, clarinet, glockenspiel,
+    pizzicato oom-pah, wood blocks for the hammers); the dream shimmer on vibraphone at the start."""
+    s = Song(104); n = bars_for(sec, 104) * 4
+    bn = s.track(P['bassoon'], vol=84, rev=50, pan=60); cl = s.track(P['clarinet'], vol=80, rev=55, pan=36)
+    gl = s.track(P['glock'], vol=60, rev=80, pan=88); pz = s.track(P['pizz'], vol=82, rev=40)
+    vb = s.track(P['vibes'], vol=58, rev=90, pan=96); dr = s.track(0, drum=True, vol=56, rev=40)
+    for j, nm in enumerate(('G5', 'A5', 'B5', 'D6', 'E6', 'G6')): vb.n(j * .17, 1.4, nm, 44 - j * 2)   # the dream ripples in, warm
+    bass(pz, BOSS_MAJ_CH, 0, n, 'oompah', octave=2, vel=66)
+    grid(dr, 0, n, {'wbhi': [0, 2], 'wblo': [1, 3]}, 44)
+    b = 1; k = 0
+    while b < n - 1:
+        b = (bn if k % 2 == 0 else cl).mel(b, BOSS_MAJ, 66, oct_shift=-1 if k % 2 == 0 else 0, legato=.7); k += 1
+    for x in range(1, n, 8): gl.n(x + 3, 1.5, 'D6', 40)
+    return s
+
+
 # ───────── placement on the episode timeline ─────────
 def plan(tl):
     b = tl['beats']; S = lambda k: b[k]['start']; E = lambda k: b[k]['end']
     # (cue, fn, start, end, gain_dB, fade_in, fade_out, duck)   (levels are set by CUE_LUFS below)
     return [
         # cold open
-        ('dreammarch', cue_dreammarch, S('c00'), S('c09') + .7, -20, .3, .5, True),
+        ('dreammarch', cue_dreammarch, S('c00'), S('c09') + .7, -20, 0, .5, True),       # frame one: already playing (shock open)
         ('marchstop', cue_marchstop, S('c09') + .5, S('c10') - .1, -16, 0, .4, False),
         ('realize', cue_realize, S('c10') - .1, S('c12'), -24, .4, .2, True),
         ('hohoho', cue_hohoho, S('c12'), E('c12') + .5, -18, 0, .5, True),
@@ -704,8 +826,10 @@ def plan(tl):
         ('counting', cue_counting, S('a07') - .2, S('a11'), -24, .8, .6, True),
         ('tiptoe', cue_tiptoe, S('a11'), S('a13') + .04, -24, .3, .04, True),     # the record scratch stops it dead
         ('hurt', cue_hurt, S('a15'), S('a17'), -22, .8, 1.2, True),
-        ('moat', cue_moat, S('a18'), S('a22') - .1, -24, .4, .6, True),
-        ('grandpa', cue_grandpa, S('a22'), S('a27') + 1.2, -25, 1.0, 1.0, True),
+        ('smudge', cue_smudge, S('a17a') - .1, S('a18') + .3, -24, .2, .4, True),
+        ('moat', cue_moat, S('a18'), S('a20a') + .15, -24, .4, .15, True),
+        ('fortbean', cue_fortbean, S('a20a'), S('a20a') + 3.9, -16, 0, .3, False),   # the chain; then dry for a20b and a21
+        ('grandpa', cue_grandpa, S('a21a'), S('a27') + 1.2, -25, 1.0, 1.0, True),   # he rises out of the moat to his slow cello
         ('dreamflash', cue_dreamflash, S('a27') + 1.5, S('a29') + .1, -22, .3, .1, True),
         ('panic', cue_panic, S('a30') + .2, E('a33') + .3, -26, .2, .4, True),
         ('easy', cue_easy, S('a34') - .1, E('a35') - .3, -25, .5, .5, True),
@@ -717,7 +841,8 @@ def plan(tl):
         ('imagine', lambda sec: cue_imagine(sec, S('s08') + .9 - S('s07') - .2), S('s07') + .2, S('s09') + .2, -25, .8, .6, True),
         ('ponder', cue_ponder, S('s10'), E('s10') + .2, -26, .3, .4, False),
         ('lab2', cue_lab, S('s11'), S('s16'), -25, .6, .8, True),
-        ('puppet', cue_puppet, S('s16') + .4, S('s19'), -23, .4, .4, True),
+        ('puppet', cue_puppet, S('s16') + .4, S('s18b') + .1, -23, .4, .2, True),   # runs on under the knocking toolbox, stops on the pat
+        ('giggle', cue_giggle, S('s18c') - .05, S('s19') - .1, -20, .05, .4, True),
         ('servant', cue_servant, S('s19'), S('s23'), -25, .4, .6, True),
         ('tuesday', cue_tuesday, S('s23'), S('r00') - .2, -25, .4, 1.4, True),
         # ring window
@@ -735,12 +860,19 @@ def plan(tl):
         ('fenton', cue_fenton, S('b02') - .1, S('b06'), -20, .1, .6, True),
         ('freeze', cue_freeze, S('b06'), S('b08') - .8, -24, .4, .4, True),
         ('wilt', cue_wilt, S('b08') - .8, S('b08') + 1.3, -22, 0, .5, True),
+        ('buff', cue_pitch, S('b08a'), S('b08c') + .2, -20, 0, .3, True),
+        ('mirror', cue_smudge, S('b08c') + .2, S('b08e'), -24, .2, .05, True),       # the smudge motif again; cut dead for the twist
+        ('realize2', cue_realize, S('b08f') - .1, S('b09'), -24, .6, .4, True),     # b08e itself is silent
         ('resolve', cue_resolve, S('b09'), S('b12'), -24, .4, .4, True),
         ('openhand', lambda sec: cue_openhand(sec, 2.0), S('b12'), S('b13') + 1.0, -17, .3, 1.0, True),
-        ('felixexit', lambda sec: cue_fenton(sec, soft=True), S('b13') + .6, S('b14') + .4, -24, .4, .4, True),
+        ('felixexit', lambda sec: cue_fenton(sec, soft=True), S('b13') + .6, S('b13a') + .3, -24, .4, .3, True),
+        ('shanty', cue_shanty, S('b13a') + .5, S('b13c') - .05, -18, .1, .05, True),   # stops dead: "It's a circle." is dry
+        ('sheepish', lambda sec: cue_fenton(sec, soft=True), S('b13d'), S('b14') + .4, -24, .3, .4, True),
         ('run', cue_run, S('b14') + 1.6, S('b15'), -22, 0, .3, True),
         ('sorry', cue_heart, S('b15') + .2, S('b19') + .6, -24, 1.0, .6, True),
-        ('hooray', cue_hooray, S('b19') + .9, S('b20') - .1, -16, 0, .5, True),
+        ('hooray', cue_hooray, S('b19') + .9, S('b19a') + .4, -16, 0, .4, True),
+        ('taffy', lambda sec: cue_taffy(sec, S('b19c') + .1 - S('b19a') - .2), S('b19a') + .2, E('b19c') + .3, -20, .2, .4, True),
+        ('giggle2', lambda sec: cue_giggle(sec, S('b19e') - S('b19d') + .1), S('b19d') - .1, S('b20') - .3, -20, .3, .4, True),
         ('romp', cue_chase, S('b20') - .5, E('b22'), -18, .1, .8, True),
         ('sunset', cue_sunset, S('b23'), S('b28') + .4, -24, 1.0, 1.0, True),
         ('prayer', cue_prayer, S('b28') - .2, E('b30') + .7, -24, 1.2, 1.2, True),
@@ -758,7 +890,9 @@ def plan(tl):
         ('choice', cue_choice, S('e05'), E('e06') - .2, -24, .4, .3, True),
         ('question', cue_question, E('e06') - .2, S('e08'), -16, 0, .3, False),
         ('teaser', lambda sec: cue_teaser(sec, S('n04') - S('e08')), S('e08'), E('n04') + .2, -14, 0, .6, True),
-        ('grownups', cue_grownups, S('e09') - .2, S('z00') + .2, -22, 1.8, 1.0, True),
+        ('grownups', cue_grownups, S('e09') - .2, S('x00') + .3, -22, 1.8, 1.0, True),
+        # the tag: Sweet Dreams
+        ('golddream', cue_golddream, S('x00') + .6, S('x04') - .05, -18, .8, .1, True),   # stops for "I saw that." (dry)
         ('outro', cue_outro, S('z00') - .1, tl['total'], -15, .5, 1.2, False),
     ]
 
@@ -771,7 +905,10 @@ CUE_LUFS = dict(dreammarch=-32, marchstop=-27, realize=-34, hohoho=-30, gulp=-33
                 church=-31, verses=-31, virtue=-26, fist=-33, fenton=-29, freeze=-33, wilt=-29, resolve=-33,
                 openhand=-27, felixexit=-32, run=-30, sorry=-32, hooray=-25, romp=-28, sunset=-32, prayer=-34,
                 idea=-28, owl=-32, sprouts=-31.5, challenge=-29, recap=-32, twostep=-25, frost=-32, felixcart=-31,
-                choice=-32, question=-27, teaser=-25, grownups=-33, outro=-24)
+                choice=-32, question=-27, teaser=-25, grownups=-33, outro=-24,
+                # fun pass
+                smudge=-32, fortbean=-27, giggle=-31, buff=-29, mirror=-33, realize2=-34, shanty=-28, sheepish=-32,
+                taffy=-31, giggle2=-31, golddream=-29)
 SONG_AT = dict(title='t00', song='m00')
 SONG_LUFS = dict(title=-19.5, song=-19.5)
 SONG_WET = dict(title=.16, song=.20)
@@ -783,4 +920,9 @@ SFX_DB = dict(e3_dream_in=-14, e3_scrub=-19, e3_loom=-18, e3_cloth_drop=-14, e3_
               e3_button=-15, e3_box=-14, e3_acorn_nudge=-16, e3_hug=-15, e3_leafpile=-13, e3_flop=-14, e3_unfold=-16,
               e3_ladder=-16, e3_nope=-16, e3_water=-19, e3_shell_tap=-14, e3_pat=-15, e3_pencil=-18, e3_wrench=-15,
               e3_frost=-18, e3_gust=-17, e3_chatter=-16, e3_mouse_snore=-17, e3_hush=-24,
-              hammer=-12, wind=-18, scratch=-11, thud=-10, whistle=-15, cart_squeal=-14, stamp=-12, clinks2=-15)
+              hammer=-12, wind=-18, scratch=-11, thud=-10, whistle=-15, cart_squeal=-14, stamp=-12, clinks2=-15,
+              # fun pass
+              e3_squeegee=-17, e3_rope_spin=-16, e3_bucket_clonk=-14, e3_vine=-17, e3_clang=-15, e3_chute=-15,
+              e3_net=-13, e3_creak=-19, e3_bubbles=-17, e3_surface=-15, e3_sip=-18, e3_drip=-19, e3_root_pop=-14,
+              e3_knock_small=-15, e3_zing=-16, e3_twist=-19, e3_splash=-13, e3_sail=-16, e3_toot=-15, e3_stretch=-16,
+              e3_shloop=-14, e3_innocent=-16, zip=-15, plop=-14, snore=-17, freeze=-15, swish=-15)

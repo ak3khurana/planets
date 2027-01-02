@@ -36,6 +36,24 @@ Voice direction for this episode
     open a hand and say the challenge words with them (k05-k06: the production and enactment effects, saying and doing
     something aloud makes it stick); a 2 s pause after Sammy's open-loop question (e07).
 
+Fun pass (January 2027, STANDARDS.md §0; see the FUN FORMULA block in the script). Unchanged beats keep their ids (the
+animation exists); new beats have letter suffixes (c00a, a20a, b08a...), and the new tag is x00-x05. The story now:
+  - SHOCK OPEN (c00-c00c): frame one, tiny Benny is a window-washer scrubbing a coin as big as a barn door; the coin is
+    the Head Crow's medallion. The dream then plays as before.
+  - THE SMUDGE, told three times, the third flipped: "This one has a smudge" (a04); "It's BACK! It follows me
+    EVERYWHERE!" (a17a, the fair clue); THE TWIST (b08a-b08g): Felix's thousand-percent cloth turns the coin into a
+    mirror, and the smudge is Benny's own grumpy face. Payoff: Sammy's sticky wing leaves a print on Benny's cheek,
+    "my favorite smudge" (b19d).
+  - PARADOX: shiny coins, dull bean (the shinier his coins got, the grumpier he got). Fort Bean's security net catches
+    its own guard (a20a); Felix's getaway sails round and round the ring moat, going nowhere (b13a-b13e).
+  - Series gags: Grandpa's "Shortcut." up out of the moat (a21a-a21c) and, silently, out of a root at sunset (b25);
+    Felix's Fast EXIT, by sea (b13a); Professor Hoot heckled by Benny's off-screen question (o02a-o02b); Benny's
+    BEAN-iant engineering (Fort Bean, a20a).
+  - Joyful laughter: the hammer in time-out (s18c-s18d); the sticky hug (b19e-b19f). Tag: the Coin Crows now work for
+    Benny (x00-x05), the cold open turned round.
+  - Laughter and "Uh-oh" are voiced lines; overlapping laughs use pre=-0.6. Deadpan lines (a20b, b13c, x04) sit
+    in a music-free pocket (see score.py); the twist (b08e) is the episode's one dead-silent hold.
+
 The beat ids are referenced by the score (score.py), the songs (songdefs.py) and the shot list (shots_*.js).
 """
 
@@ -48,7 +66,7 @@ CAST = {
     "FELIX": ("en-US-RogerNeural", 6, -2),
     "OWL": ("en-GB-HollieNeural", -4, -4),
     "BARNABY": ("en-CA-LiamNeural", -6, -10),      # Episode 2's beaver builder
-    "GLITZ": ("en-US-AriaNeural", 12, 24),          # Episode 1's magpie, heard in the NEXT TIME teaser
+    "GLITZ": ("en-US-AriaNeural", 12, 24),          # Episode 1's magpie (no longer heard here since the fun pass; kept in the voice table)
     # new in Episode 3: the COIN CROWS of Benny's dream. Three pompous, coin-hoarding CROWS (birds, not people, not coins)
     # who each wear a giant gold coin on a ribbon like a mayor's medallion and perch over tiny Benny like stuffy bank
     # managers, bossing him around: they are what his five coins have become in the dream (money acting as the boss).
@@ -79,16 +97,30 @@ def P(id, secs, prompt, **o):
 
 
 # ───────────────────────── COLD OPEN: the bossy-coin dream ─────────────────────────
-H("c00", 3.6, seg="Cold Open", sfx=[("e3_dream_in", 0.0), ("e3_scrub", 1.6)])
-#   A dream: a purple, shadowy, crooked Benny's workshop (Dutch tilt, slow looming push-in). Tiny BENNY scrubs furiously
-#   at one of his five coins. Three huge COIN CROWS perch over him on the shelves like stuffy bank managers, each wearing
-#   a giant gold coin (embossed with an oak leaf) on a ribbon like a medallion; beaks up, eyes half-closed, frowning.
-#   Comic, never scary.
+# SHOCK OPEN: frame one is already mid-swing. No fade-in, no establishing shot.
+H("c00", 0.8, seg="Cold Open", sfx=[("e3_squeegee", 0.0), ("e3_squeegee", 0.4)])
+#   CHANGED (was the 3.6 s fade-in on the dream workshop). FRAME ONE: a gold coin as big as a barn door fills the screen,
+#   gleaming in purple dream light, an oak leaf embossed on it. SQUEEEAK! Tiny BENNY swings across its face on a
+#   window-washer's plank hung from two ropes, scrubbing in a blur with a big sponge; a bucket of suds swings under the
+#   plank. (Second-watch clue: wherever his sponge goes, a little dark "smudge" in the gleam follows it. It is his own
+#   reflection, frowning.)
+L("c00a", "BENNY", "Scrub-a-dub-dub! Shine, shine, SHIIINE!", say="Scrub a dub dub! Shine, shine, shiiine!", r=12, p=6,
+  sfx=[("e3_squeegee", 0.9), ("e3_squeegee", 1.4)], gap=0.1)  # NEW: the line lands at 0.8 s, singing while he scrubs
+H("c00b", 2.5, sfx=[("e3_rope_spin", 0.1), ("e3_bucket_clonk", 0.9)])
+#   NEW. WHOOSH: the plank swings out too far and spins Benny round its ropes like a propeller; he ends upside down with
+#   the bucket on his head (hollow clonk, suds dripping), still scrubbing the air. Then the camera eases back... and
+#   back: the giant coin is the MEDALLION on the puffed-out chest of the HEAD COIN CROW, perched high on the shelf of the
+#   purple, crooked dream-workshop; tiny Benny dangles from its ribbon like a window-washer on a skyscraper. The other
+#   two Coin Crows peer down, unimpressed. (Crows: stuffy bank managers, comic, never scary.)
+H("c00c", 1.4, sfx=[("zip", 0.1), ("plop", 0.9)])
+#   NEW. The Head Crow gives his ribbon a flick: the plank zips down it like a zip line and Benny lands, PLOP, on a soft
+#   heap of polishing cloths in his lamp pool on the floor beside his five coins... and goes straight on scrubbing a coin
+#   without missing a beat. (Ends on the existing wide of c01.)
 L("c01", CROWS, "POLISH THE COINS! COUNT THEM AGAIN!", say="Polish the coins! {beat:0.35} Count them again!", fx="thought", r=-2, gap=0.25)
 L("c02", "BENNY", "Yes, sir! Right away, sir! One... two...",
   say="Yes, sir! {beat:0.08} Right away, sir! {beat:0.25} {r:+4 p:+2}One... {beat:0.15} two...", r=10, p=4,
   sfx=[("e3_scrub", 0.1)], gap=0.2)
-L("c03", "CROW2", "You missed a spot!", say="You missed {beat:0.05} a spot!", fx="thought", r=2, p=2, gap=0.15)  # the fussy crow at the back leans in, monocle glinting
+L("c03", "CROW2", "You missed a spot!", say="You missed {beat:0.05} a spot!", fx="thought", r=2, p=2, gap=0.15)  # the fussy crow at the back leans in, monocle glinting (second-watch clue: the "spot" his wing points at is Benny's reflection in the coin)
 L("c04", "BENNY", "Sorry, sir!", r=14, p=8, sfx=[("e3_scrub", 0.5)], gap=0.3)
 L("c05", "CROW", "And polish the edges! Coins have EDGES, you know!",
   say="And polish the edges! {beat:0.4} Coins have {beat:0.1} {r:-10 p:-4}edges, {beat:0.12} {=}you know!", fx="thought")
@@ -151,14 +183,40 @@ L("a16", "HAZEL", "Benny, money's a go-between, remember? It's meant to go somew
   r=-6, p=-2)  # gently; her paw traces a circle in the air
 L("a17", "BENNY", "I'm not obsessed. I'm... diligent.", say="I'm not obsessed. {beat:0.55} I'm... {beat:0.5} {r:-8 p:+4}diligent.",
   sfx=[("e3_polish", 3.0)], gap=0.7)  # a dainty little polish on the last word
+L("a17a", "BENNY", "The smudge is BACK! It follows me EVERYWHERE!",
+  say="The smudge is back! {beat:0.3} {r:+6 p:+6}It follows me everywhere!", r=4,
+  sfx=[("e3_polish", 0.2), ("swish", 1.9)], gap=0.5)
+#   NEW (the smudge, second time: the fair clue). Nose to the coin, he scrubs; then he whips the coin behind his back and
+#   peeks round at it: still there. In the gleam, the little dark shape is exactly where his face reflects, and it scowls
+#   when he scowls. (Only Benny ever sees it: from anywhere else the coin just shines.)
 H("a18", 3.4, sfx=[("e3_paddle", 0.6)])  # Hazel notices a thin ring of dew-water dug all the way round the stump; a beetle paddles across it on a leaf
 L("a19", "HAZEL", "Benny. Did you dig a moat around your stump?", say="Benny. {beat:0.5} Did you dig a moat... {beat:0.25} around your stump?", r=-6, gap=0.5)
 L("a20", "BENNY", "It's a vault. A vault needs a moat. INTRUDER!",
   say="It's a vault. {beat:0.3} A vault needs a moat. {beat:0.65} {r:+10 p:+14 v:+2}Intruder!", sfx=[("e3_alarm", 2.9)], gap=0.4)  # he spots the beetle
+# ACT ONE SET-PIECE: Fort Bean's security system, and the guard it catches is Benny
+H("a20a", 4.4, sfx=[("e3_vine", 0.0), ("e3_clang", 0.45), ("e3_chute", 0.9), ("sign_flip", 1.9), ("clack", 2.5),
+                    ("e3_net", 3.4)])
+#   NEW. ONE HELD WIDE SHOT of the stump, the camera easing along the chain (no cutting). Benny yanks a vine and his
+#   security system goes off, link by link: CLANG, a tin-cap bell on a twig post; an acorn rolls down a bark-gutter chute,
+#   tok-tok-tok, and knocks a lever; SPROING, a flag pops up: FORT BEAN, KEEP OUT; CLACK, a ruler drawbridge on the moat flips up
+#   (the beetle glides calmly underneath it on his leaf). The last link: a leaf net hung in the branches drops, WHUMP...
+#   right on top of Benny, who is scooped up and left dangling from a branch over his own stump, still hugging his coins.
+L("a20b", "BENNY", "Nobody gets past Fort Bean.", say="Nobody gets past... {beat:0.2} Fort Bean.", r=-8, p=-4,
+  sfx=[("e3_creak", 0.0)], gap=0.5)  # NEW: deadpan, from inside the net, swinging gently (the branch creaks)
 L("a21", "HAZEL", "This is fine. Everything is fine.", say="{r:-6 p:-4}This is fine. {beat:0.5} Everything... {beat:0.2} is fine.",
-  r=-6, p=-2, gap=0.8)  # to camera, deadpan, one eyelid twitching
-H("a22", 3.8, sfx=[("e3_shuffle", 0.0)])
-#   GRANDPA MOSS shuffles up. He takes a long, slow look at Benny... at the coins... and at the empty spot where Sammy was.
+  r=-6, p=-2, gap=0.8)  # to camera, deadpan, one eyelid twitching (if the net is in frame behind her, Benny swings in it)
+H("a21a", 2.4, sfx=[("e3_bubbles", 0.0), ("e3_surface", 1.1)])
+#   NEW (series gag: Grandpa's "Shortcut." Episode 1 showed his root-slide; today he comes up where no tortoise could
+#   possibly fit). Blub... blub... bubbles rise in the thin little moat, and GRANDPA MOSS rises out of it like a
+#   submarine: his head, his dripping spectacles, then his whole shell garden, a teacup balanced on his visor. He takes
+#   the cup down, calm as Sunday.
+L("a21b", "BENNY", "INTRUDER! ...Oh. Hi, Grandpa.", say="Intruder! {beat:0.6} {r:-8 p:-4}Oh. {beat:0.2} Hi, Grandpa.", r=6, p=8,
+  gap=0.35)  # NEW: from the net, pointing; then sheepish
+L("a21c", "GRANDPA", "Shortcut.", r=-4, sfx=[("e3_sip", 0.9)], gap=0.6)  # NEW: a slow sip of tea
+H("a22", 3.8, sfx=[("e3_drip", 0.0), ("e3_shuffle", 0.4), ("plop", 1.5)])
+#   CHANGED picture (was: Grandpa shuffles up). Grandpa wades up onto the island, dripping, and with one claw unhooks the
+#   net: Benny plops gently back onto his stump. Then Grandpa takes a long, slow look at Benny... at the coins... and at
+#   the empty spot where Sammy was.
 L("a23", "GRANDPA", "Benny, son... whose coins are those?", say="Benny, son... {beat:0.55} whose coins are those?", r=-6, gap=0.55)
 L("a24", "BENNY", "God's! Entrusted to me. That's why I have to guard them every second!",
   say="God's! {beat:0.15} Entrusted to me. {beat:0.5} {r:+6 p:+6}That's why I have to guard them every second!", r=2)
@@ -224,6 +282,14 @@ L("s17", "BARNABY", "\"Hit everything! The table! The door! Your THUMB!\"",
   sfx=[("e3_knock", 1.25), ("e3_knock", 1.95)], gap=0.4)  # as the hammer: he makes it hop on the bench like a puppet, in a gruff voice
 L("s18", "BARNABY", "I'd put it in the toolbox and shut the lid, that's what.",
   say="I'd put it in the toolbox {beat:0.1} and shut the lid, {beat:0.3} {r:-6 p:-2}that's what.", sfx=[("e3_lid", 2.15)], gap=0.45)
+H("s18a", 1.4, sfx=[("e3_knock", 0.15), ("e3_knock", 0.45), ("e3_knock", 0.75)])
+#   NEW (the Seed Lab's chuckle). The shut toolbox rattles and hops on the bench: knock-knock-knock! from inside (the bossy
+#   hammer wants out). Everyone stares at it.
+L("s18b", "BARNABY", "Time-out, mister.", say="Time out, {beat:0.1} mister.", r=-6, p=-2, sfx=[("e3_pat", 0.2), ("e3_knock_small", 1.3)],
+  gap=0.15)  # NEW: he pats the lid firmly, like a dad; one small, sulky knock from inside, then the box goes still
+# JOYFUL LAUGHTER 1: the whole bench cracks up (Grandpa's shell garden shakes with his silent chuckle)
+L("s18c", "SAMMY", "Ha ha ha ha!", say="Ha ha ha ha ha!", gap=0.0)  # NEW: laughing so hard he tips backwards off his acorn cap onto the soft bench mat, goggles over his face
+L("s18d", "HAZEL", "Hee hee hee!", pre=-0.6, gap=0.5)  # NEW: behind her clipboard; Barnaby chuckles silently, slapping his tail on the floor
 H("s19", 3.0, sfx=[("flip", 0.1), ("chalk", 0.8), ("chalk", 1.8)])
 #   The chalkboard flips to two arrow diagrams (chalk doodles of Benny the bean, no people). TOP: a smiling Benny -> coin ->
 #   little hearts (GOD & NEIGHBORS), label SERVANT. BOTTOM: a coin wearing a crown -> a tiny, tired Benny, label MASTER. (Top/bottom and shape carry the meaning, not colour.)
@@ -324,6 +390,26 @@ L("b07", "BENNY", "Wait. I'd spend two coins... so I could spend MORE time servi
   say="Wait. {beat:0.55} I'd spend two coins... {beat:0.3} so I could spend MORE time... {beat:0.25} {r:-6 p:+2}serving the other three?", r=-4)
 L("b08", "FELIX", "...When you say it like that, it sounds bad.", say="When you say it like that... {beat:0.35} {r:-6 p:-4}it sounds bad.",
   r=-4, p=-2, pre=0.8, gap=0.4)  # a long beat first; caught
+# THE TWIST: Felix's thousand-percent cloth turns the coin into a mirror, and the smudge is Benny himself
+H("b08a", 1.6, sfx=[("e3_zing", 0.1), ("e3_zing", 0.4), ("e3_zing", 0.7), ("glint", 1.1)])
+#   NEW. Felix recovers in a flash: ZING-ZING-ZING! He buffs the coin peeking out of Benny's fist with the Golden Polishing
+#   Cloth (absurd glitter flies) until it flashes like a mirror, then tilts Benny's fist up in front of Benny's face like a
+#   hand mirror.
+L("b08b", "FELIX", "Ta-da! You can see your FACE in it!", say="Ta-da! {beat:0.1} {r:-4 p:+4}You can see your face in it!", r=4, gap=0.3)  # NEW
+L("b08c", "BENNY", "The smudge! It's still there! Right... there!",
+  say="The smudge! {beat:0.2} It's still there! {beat:0.35} {r:-10}Right... {beat:0.4} there!", r=2,
+  sfx=[("e3_polish", 2.5)], gap=1.0)
+#   NEW. Nose to the coin, squinting; he rubs at it with his thumb, and in the mirror-bright coin a little grumpy face rubs
+#   back. In the long gap: he frowns at it, it frowns back; he squints, it squints; he pulls a face, it pulls the same face.
+L("b08d", "FELIX", "Kid... that's not a smudge. That's YOU.",
+  say="Kid... {beat:0.3} that's not a smudge. {beat:0.4} {r:-6 p:-2}That's you.", r=-4, p=-2, gap=0.3)
+#   NEW. Peering over Benny's shoulder; gently, for once (even Felix is a little sorry to say it)
+H("b08e", 1.6, sfx=[("e3_twist", 0.0)])
+#   NEW: THE TWIST. The music stops dead. Close on the mirror-bright coin: a tired, droopy-eyed, baggy, scowling little
+#   bean face stares back, goggles askew. Benny blinks. It blinks.
+L("b08f", "BENNY", "The smudge... is ME?", say="The smudge... {beat:0.5} {r:-8 p:-4}is me?", r=-10, p=-4, v=-1, gap=0.5)  # NEW: very small
+L("b08g", "BENNY", "The shinier my coins got... the grumpier I got!",
+  say="The shinier my coins got... {beat:0.35} {r:+4 p:+4}the grumpier I got!", r=-2, gap=0.35)  # NEW: the paradox, dawning
 L("b09", "BENNY", "That's the dream! That's the bossy-coin dream!", say="That's the dream! {beat:0.2} {r:+6 p:+6}That's the bossy-coin dream!", r=4, p=2)
 L("b10", "BENNY", "Nope. Coins, you work for ME.", say="Nope. {beat:0.45} Coins, {beat:0.2} {r:-4 p:-4}you work for ME.", r=-4, p=-2,
   sfx=[("e3_stand", 0.0)])  # standing up on the stump, chin up
@@ -334,7 +420,22 @@ H("b12", 4.8, sfx=[("e3_exhale", 2.0), ("glint", 3.6)])
 #   out, as if he's set down a heavy backpack (shoulders drop, eyes close for a moment, a small smile).
 L("b13", "FELIX", "Fine! But don't come crying to me when your coins are only nine hundred percent as shiny as they could be!",
   say="Fine! {beat:0.3} But don't come crying to me {beat:0.1} when your coins are only {beat:0.1} {r:+4 p:+4}nine hundred percent {beat:0.1} {=}as shiny as they could be!",
-  r=4, sfx=[("whoosh", 5.0)])  # backing away, still talking, then gone
+  r=4)  # backing away, still talking (CHANGED: sfx only; the whoosh is gone, because he no longer vanishes here: see b13a)
+# FELIX'S FAST EXIT (series gag; Episode 1's was a wobbling unicycle): by sea, round and round the ring moat, going nowhere
+L("b13a", "FELIX", "Felix's Fast EXIT... by SEA!", say="Felix's Fast Exit... {beat:0.3} {r:+6 p:+6}by sea!", r=4, sfx=[("sign_flip", 0.1)],
+  gap=0.2)  # NEW: he flips the little sign on his cart from OPEN to CLOSED
+H("b13b", 3.2, sfx=[("e3_splash", 0.2), ("e3_sail", 0.9), ("e3_toot", 1.4)])
+#   NEW. SPLOOSH: he tips his cart upside down into the moat; it bobs up the right way as a little boat. Up goes the Golden
+#   Polishing Cloth on his cane for a sail, a toot on a tiny brass horn, and he glides away, majestic, round the curve of
+#   the moat and out of sight behind the stump... and straight back into view from the OTHER side, still waving grandly.
+#   Round he goes again, slower; the beetle on its leaf overtakes him. Benny watches, his open hand still out.
+L("b13c", "BENNY", "Mr. Fox? It's a circle.", say="Mr. Fox? {beat:0.3} It's a circle.", r=-4, gap=0.4)
+#   NEW: kindly, not mocking, pointing the way out down the moat's little runoff stream. (Felix's getaway only goes round
+#   and round, like Hazel's "around and around your stump": money that only goes in circles gets nowhere.)
+L("b13d", "FELIX", "...I knew that. Thanks, kid.", say="I knew that. {beat:0.6} {r:-6 p:-2}Thanks, kid.", r=-4, p=-2, pre=0.3, gap=0.2)  # NEW
+H("b13e", 1.8, sfx=[("e3_paddle", 0.1), ("wind", 0.7)])
+#   NEW. Felix paddles off down the runoff stream with a sheepish wave. A gust snatches the Golden Polishing Cloth off his
+#   cane and it flutters away over the trees (it lands in Benny's workshop: the mouse's blanket in z00).
 H("b14", 3.6, sfx=[("e3_button", 0.4), ("e3_box", 1.2), ("whoosh", 1.9), ("e3_acorn_nudge", 3.0)])
 #   Benny tucks the coins into his pouch, buttons it, and stores it in his workshop box. Then he runs for the meadow.
 #   Sammy sits alone on the sideline, nudging an acorn with his foot.
@@ -345,6 +446,19 @@ L("b16", "BENNY", "I'm sorry I snapped at you. You're not sticky. Okay, you're a
 L("b17", "SAMMY", "More than FIVE coins?!", say="More than {r:+6 p:+10}five coins?!", r=4, p=6, gap=0.3)  # lighting up
 L("b18", "BENNY", "More than five HUNDRED.", say="More than five... {beat:0.25} {r:+4 p:+6}hundred.", r=-4, gap=0.3)
 L("b19", "SAMMY", "Hip-hip-HOORAY!", say="Hip hip, hooray!", r=6, sfx=[("e3_hug", 1.1)], gap=0.5)  # flinging himself into a hug
+# JOYFUL LAUGHTER 2, and the smudge's payoff: the "sticky" wing leaves Benny a smudge he keeps
+H("b19a", 1.6, sfx=[("e3_stretch", 0.3)])
+#   NEW. They let go... and don't. Sammy's wing is stuck fast to Benny's cheek. They lean apart; the wing-tip stretches
+#   like taffy...
+L("b19b", "SAMMY", "Uh-oh.", pre=-0.7, r=-6, p=-2, gap=0.2)  # NEW
+H("b19c", 1.4, sfx=[("e3_shloop", 0.1), ("e3_flop", 0.35)])
+#   NEW. SHLOOP! They pop apart and tumble onto their backs in the soft grass. On Benny's cheek: a perfect, golden, sticky
+#   sparrow-wing print. Sammy gasps and scrambles over to wipe it off. (The print stays on Benny's cheek for the rest of
+#   Act Two and in the tag.)
+L("b19d", "BENNY", "Leave it. It's my favorite smudge.", say="Leave it. {beat:0.4} {r:-4 p:+2}It's my favorite smudge.", r=-6,
+  gap=0.3)  # NEW: stopping Sammy's wing, touching the wingprint, grinning (the boy who scrubbed every smudge now keeps one)
+L("b19e", "BENNY", "Ha ha ha ha!", say="Ha ha ha ha ha!", gap=0.0)  # NEW: they look at each other... and burst out laughing, rolling in the grass
+L("b19f", "SAMMY", "Hee hee hee hee!", pre=-0.6, gap=0.5)  # NEW
 L("b20", "HAZEL", "Captain Bean! Your team's down by three!", say="Captain Bean! {beat:0.2} Your team's down by three!", r=4, p=4,
   pre=0.6, sfx=[("whistle", -0.55)])  # blowing a whistle
 L("b21", "BENNY", "Then let's go!", r=8, p=6, gap=0.3)
@@ -356,7 +470,10 @@ L("b24", "BENNY", "My coins are still five. Same as this morning. But I feel lig
   say="My coins are still five. {beat:0.3} Same as this morning. {beat:0.65} {r:-4 p:+2}But I feel lighter. {beat:0.5} {r:-8 p:-2}Like I got something back.",
   r=-8, p=-2, gap=0.5)
 L("b25", "GRANDPA", "Your heart, son. The coins never should've had it.", say="Your heart, son. {beat:0.55} {r:-6 p:-2}The coins never should've had it.",
-  r=-8, pre=1.1, sfx=[("e3_shuffle", -1.1)], gap=0.5)  # strolling up, eventually
+  r=-8, pre=1.1, sfx=[("e3_root_pop", -0.9)], gap=0.5)
+#   CHANGED picture and sfx (was: strolling up, eventually). POP: Grandpa's head rises out of a knothole in an Old Oak root
+#   right beside the flopped kids' heads, teacup and all (a silent "shortcut": no word needed). A beat; the kids jump;
+#   then he speaks, tender and unhurried.
 L("b26", "BENNY", "And I'm done just guarding them. Money's a tool, right? Tools are for building. I'm gonna build something that helps people.",
   say="And I'm done just guarding them. {beat:0.4} Money's a tool, right? {beat:0.3} Tools are for building. {beat:0.5} {r:+4 p:+6}I'm gonna build something that helps people.")
 L("b27", "GRANDPA", "Mm-hmm. Now that sounds like a servant at work. Shall we thank the Master?",
@@ -378,6 +495,10 @@ L("o01", "OWL", "Hoo-hoo! Big kids and grown-ups, pull up a branch. Sprouts, don
 L("o02", "OWL", "There's an old proverb, so old that nobody is sure who said it first: \"Money is a good servant but a bad master.\" Modern research suggests the proverb has a point.",
   say="There's an old proverb, {beat:0.1} so old that nobody is sure who said it first: {beat:0.35} {r:-6 p:-2}Money is a good servant, {beat:0.1} but a bad master. {beat:0.5} {=}Modern research suggests the proverb has a point.",
   sfx=[("pages", 0.1)])
+L("o02a", "BENNY", "Ooh! Can my money make my BED?", say="Ooh! {beat:0.2} Can my money make my bed?", fx="offscreen", r=4,
+  gap=0.3)  # NEW (the Deep Dive's chuckle; series gag: Benny heckles from off-screen, as in Episode 1's "I can't swim!")
+L("o02b", "OWL", "Not that kind of servant, Benny.", say="Not that kind of servant, {beat:0.1} Benny.", r=-4, gap=0.45)
+#   NEW: over her spectacles toward the voice, amused; a book she was holding gives a tiny shrug of its covers
 L("o03", "OWL", "Psychologists Tim Kasser and Richard Ryan found that people who put financial success at the very center of their life goals tended to report lower well-being than people who prized relationships, personal growth, and community.",
   say="Psychologists Tim Kasser and Richard Ryan found {beat:0.15} that people who put financial success at the very center of their life goals {beat:0.2} tended to report lower well-being {beat:0.15} than people who prized relationships, {beat:0.08} personal growth, {beat:0.08} and community.")
 H("o04", 2.0)  # SOURCE CARD: Kasser & Ryan, "A Dark Side of the American Dream," Journal of Personality and Social Psychology, 1993
@@ -467,9 +588,14 @@ P("e07", 2.0, "Cozy... or shiny?")
 H("e08", 1.1, sfx=[("pop", 0.1)])  # the NEXT TIME on LITTLE OAK banner swoops in
 L("n01", "SAMMY", "Next time on Little Oak... my scarf comes undone, and I've got one coin and two choices!",
   say="{r:-8 p:-2}Next time on Little Oak... {beat:0.25} {=}my scarf comes undone, {beat:0.1} {r:+4 p:+6}and I've got one coin {beat:0.05} and two choices!",
-  gap=0.2)  # glimpses: Sammy's scarf snags a twig and unravels into a giant red web across the forest; Sammy in a leaf shawl
-L("n02", "HAZEL", "Need... or want?", say="Need... {beat:0.35} Or... want?", r=-8, p=2, gap=0.25)  # glimpse: the Great Basket Sort (house = NEED, star = WANT); Hazel holds up a scarf
-L("n03", "GLITZ", "Where's the SEAT?!", say="Where's the seat?!", pre=0.4, sfx=[("thud", -0.35)], gap=0.3)  # glimpse: Glitz plops onto the Sparkle Swing 2.0 and drops straight through the seatless frame
+  gap=0.2)
+#   CHANGED picture only (line unchanged). The glimpses show Episode 4's SITUATION, not its set-pieces (its cold open may
+#   change in its own fun pass): glimpse 1 becomes Sammy shivering in the frost as a loose thread of his red scarf
+#   unravels behind him (instead of the giant red yarn web); glimpse 2 (leaf shawl, one coin, scarf-or-swing chips) stays.
+L("n02", "HAZEL", "Need... or want?", say="Need... {beat:0.35} Or... want?", r=-8, p=2, gap=0.25)  # glimpse: Hazel sorting baskets (house = NEED, star = WANT), holding up a scarf
+L("n03a", "SAMMY", "Will I spend my ONLY coin?!", say="Will I spend my only coin?!", r=2, p=4, pre=0.3, gap=0.3)
+#   NEW: the cliffhanger question (replaces Glitz's "Where's the SEAT?!", an Episode 4 gag). Glimpse: Sammy's wing hovers
+#   over his one coin, a cozy red scarf on one side, the glittering Sparkle Swing 2.0 on the other; freeze on his wide eyes.
 H("n04", 2.3, sfx=[("sparkle", 0.2)])  # TITLE: Needs vs. Wants: Cozy or Shiny?  (Episode 4)
 H("e09", 1.8, sfx=[("e3_gust", 0.0)])  # Grandpa Moss on his bench beneath the Old Oak, frost on his shell garden
 L("e10", "GRANDPA", "Grown-ups, our children are always watching how we hold our money: with clenched fists or open hands. These three certainly watch me.",
@@ -480,7 +606,26 @@ L("e11", "GRANDPA", "If this episode sparked a good conversation at your table, 
   gap=0.25)
 L("e12", "ALL", "...that's how a mustard seed grows!", say="that's how a mustard seed grows!", fx="offscreen", gap=0.6)
 
+# ───────────────────────── SWEET DREAMS (the tag, after the Grown-Ups' Moment) ─────────────────────────
+# The button gag: the cold open turned round. Same dream, same crows; this time the money works for Benny.
+H("x00", 2.8, seg="Sweet Dreams", sfx=[("snore", 0.1), ("e3_dream_in", 0.8), ("hammer", 2.1)])
+#   NEW. Dusk, Benny's workshop: Benny snoozes in a hammock, smiling, the golden wingprint still on his cheek. A shimmer
+#   ripples in: his dream again, but warm and GOLD this time, not purple. The three Coin Crows, in acorn-cap hard hats and
+#   tool belts, are hammering together a big wooden cup on stilts (IDEA #9, question marks chalked all over it), while
+#   Benny, his normal size now, directs them from a blueprint.
+L("x01", "BENNY", "A little to the left... Perfect!", say="A little to the left... {beat:0.3} {r:+4 p:+4}Perfect!", gap=0.3)  # NEW
+L("x02", "CROW", "Yes, sir. Right away, sir.", say="Yes, sir. {beat:0.2} Right away, sir.", fx="thought", r=-6, p=-2,
+  sfx=[("hammer", 0.3), ("hammer", 1.6)], gap=0.3)  # NEW: the Head Crow, hammering, grumbling (the cold open's "Yes, sir! Right away, sir!" turned round)
+H("x03", 1.2, sfx=[("e3_polish", 0.35)])
+#   NEW. Behind them, the fussy crow (monocle) sneaks a tiny cloth out from under his wing and gives his own medallion a
+#   secret little polish...
+L("x04", "BENNY", "I saw that.", r=-8, p=-2, gap=0.2)  # NEW: without even looking up from the blueprint
+H("x05", 1.5, sfx=[("freeze", 0.0), ("e3_innocent", 0.3)])
+#   NEW. The fussy crow freezes mid-polish, whips the cloth behind his back and whistles innocently at the ceiling; the
+#   other two crows snicker into their wings. The gold dream dissolves back into the dusk workshop (z00).
+
 # ───────────────────────── END ─────────────────────────
 H("z00", 9.0, seg="End", sfx=[("e3_mouse_snore", 1.6)])
-#   Benny's workshop at dusk. The Golden Polishing Cloth lies forgotten in a corner; a mouse is using it as a blanket
-#   (tiny snore). Fade to the Little Oak oak-leaf logo.
+#   Benny's workshop at dusk (after the tag the dream dissolves back to it). The Golden Polishing Cloth that blew off
+#   Felix's boat lies forgotten in a corner; a mouse is using it as a blanket (tiny snore). Fade to the Little Oak
+#   oak-leaf logo. (Comment only: the picture is unchanged.)
