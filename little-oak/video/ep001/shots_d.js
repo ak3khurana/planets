@@ -41,7 +41,7 @@ function owlAt(t, o = {}) {
   const x = lerp(2100, LIB.ox, swoop), y = lerp(200, LIB.oy, swoop) - Math.sin(swoop * Math.PI) * 120;
   let pose = o.pose || 'gesture';
   if (swoop < 1) pose = 'present';
-  return A('owl', t, { x, y, s: 1.25, pose, look: o.look || [.5, -.1], wink: o.wink, tilt: o.tilt }) + (swoop < 1 ? FX.feathers(t, S('o00') + .2, x, y - 200, 5, 21) : '');
+  return A('owl', t, { x, y, s: 1.25, pose, look: o.look || [.5, -.1], wink: o.wink, tilt: o.tilt, mood: o.mood }) + (swoop < 1 ? FX.feathers(t, S('o00') + .2, x, y - 200, 5, 21) : '');
 }
 // desk props: candle, open books, globe, a coffee mug (for the endowment effect)
 function deskProps(t, mug = true) {
@@ -61,13 +61,36 @@ function deskPropsV2(t, mug) {
 }
 trans(S('o00'), 'leaf', 1.2, { seed: 9 });
 cut(S('o00'), t => libScene(t, [960, 600, 1.05], deskProps(t) + owlAt(t)) + FX.segCard("Owl's Deep Dive", 'Words, Minds & Hearts', prog(t, S('o00') - .1, S('o01') + 1.6, Ease.lin)));
+// o01 / o01a / o01b: "Whooo's ready to go deeper?" — "Me! Wait. How deep? I can't swim!" (Benny, off-screen left):
+// Hoot turns his head right round toward the voice, holds, then turns back with a chuckle: "Not that kind of deep, Benny."
+function p2owlBack(k) {   // the back of Hoot's head, centred on 0,0 (rig units)
+  let s = `<ellipse rx="70" ry="56" fill="#c9955a"/>` + STYLE.lune(0, 0, 70, 56, 330, 125, '#a7743f') + STYLE.lune(0, 0, 68, 54, 178, 262, '#d9ad73');
+  for (let r = 0; r < 3; r++) for (let c = -3; c <= 3; c++) { const x = c * 18 + (r % 2) * 9, y = -22 + r * 18; if (Math.abs(x) < 56 - r * 6) s += `<path d="M${x - 8} ${y}Q${x} ${y + 9} ${x + 8} ${y}" stroke="#a7743f" stroke-width="3" fill="none" opacity=".7"/>`; }
+  return s + `<path d="M-6 -50Q0 0 -4 52M6 -50Q2 0 6 52" stroke="#86583a" stroke-width="3" fill="none" opacity=".45"/>`;
+}
+function p2owlTurn(t, q, o) {
+  const owl = owlAt(t, o);
+  if (q <= 0) return owl;
+  const k = 1.25, br = Math.sin(t * 1.8) * 2, hx = LIB.ox, hy = LIB.oy + (-196 + br) * k, id = uid('p2oh');
+  let s = owl + `<clipPath id="${id}"><ellipse cx="${f1(hx)}" cy="${f1(hy)}" rx="${f1(72 * k)}" ry="${f1(58 * k)}"/></clipPath>`;
+  s += `<ellipse cx="${f1(hx)}" cy="${f1(hy)}" rx="${f1(71 * k)}" ry="${f1(57 * k)}" fill="#c9955a"/><g clip-path="url(#${id})">`;
+  const sf = Math.max(.001, 1 - q), sb = Math.max(.001, q), D = 90 * k;
+  if (q < 1) s += `<g transform="translate(${f1(hx - q * D)} 0) scale(${f2(sf)} 1) translate(${f1(-hx)} 0)">${owl}</g>`;
+  s += `<g transform="translate(${f1(hx + (1 - q) * D)} ${f1(hy)}) scale(${f2(sb * k)} ${f2(k)})">${p2owlBack(k)}</g>`;
+  return s + `</g>`;
+}
 cut(S('o01'), t => {
-  let s = libScene(t, camKF(t, [[S('o01'), [960, 600, 1.05]], [En('o01'), [760, 640, 1.3]]]), deskProps(t) + owlAt(t, { pose: 'gesture' }));
-  // "for big brothers, sisters and grown-ups" tag, then the surprise gift for Sprouts
-  const a = pin(t, Wq('o01', 'sprouts', .15) + .4, Wq('o01', 'stick', .7));
+  const c = camKF(t, [[S('o01'), [960, 600, 1.05]], [S('o01a') - .2, [760, 630, 1.3]], [En('o01b'), [760, 640, 1.34]]]);
+  const turn0 = S('o01a') + .05, back0 = S('o01b') - .4;
+  const q = t < back0 ? Ease.io(clamp((t - turn0) / .35)) : 1 - Ease.io(clamp((t - back0) / .4));
+  const chuckle = t > back0 + .3 && t < p2pe('o01b', 1, .18) + .5;
+  const o = { pose: chuckle ? 'idle' : 'gesture', look: q > .5 ? [-1, -.1] : [.5, -.1], tilt: chuckle ? Math.sin((t - back0) * 14) * 4 : 0 };
+  let s = libScene(t, c, deskProps(t) + (chuckle ? owlAt(t, Object.assign(o, { mood: 'joy' })) : p2owlTurn(t, q, o)));
+  // "For Saplings & Oaks" tag, then the surprise gift for Sprouts
+  const a = pin(t, p2ph('o01b', 2, .22) + .4, p2ph('o01b', 5, .66));
   if (a > 0 && STYLE_V2) s += `<g opacity="${f2(a)}">${tile(1380, 300, 640, 190, `<g transform="translate(-230 0)">${V2K.seal(56, { face: STYLE.mix(STYLE.PAL.sageLit, STYLE.PAL.milk, .55) })}<g transform="translate(0 4) scale(1.25)">${sproutV2()}</g></g>` + txt(50, -18, 'For Saplings & Oaks', { size: 40, fill: '#6b3f12', stroke: false }) + txt(50, 36, '(and curious grown-ups)', { size: 30, font: 'Nunito', fill: '#2a86b8', stroke: false }), 1)}</g>`;
   else if (a > 0) s += `<g opacity="${f2(a)}">${tile(1380, 300, 640, 190, `<g transform="translate(-230 0)"><circle r="56" fill="#e8f0d8" stroke="${OUT}" stroke-width="4"/><path d="M0 40 V-10" stroke="#5f9a3c" stroke-width="8"/><path d="M0 -6 q-36 -8 -40 -40 q30 2 40 40z M0 -16 q34 -14 38 -44 q-30 4 -38 44z" fill="#7ab85a" stroke="${OUT}" stroke-width="3"/></g>` + txt(50, -18, 'For Saplings & Oaks', { size: 40, fill: '#6b3f12', stroke: false }) + txt(50, 36, '(and curious grown-ups)', { size: 30, font: 'Nunito', fill: '#2a86b8', stroke: false }), 1)}</g>`;
-  const g = pop(t, Wq('o01', 'surprise', .85) - .2);
+  const g = pop(t, p2ph('o01b', 6, .77) + .85 - .2);
   if (g > 0) s += `<g transform="translate(1380 640) scale(${f2(popScale(g) * 1.6)}) rotate(${f2(Math.sin(t * 6) * 6)})">${ICON.gift(1)}</g>` + (STYLE_V2 ? V2K.slip(1380, 790, 'Sprouts: a surprise at the end!', { size: 40 }) : txt(1380, 790, 'Sprouts: a surprise at the end!', { size: 40, font: 'Nunito', fill: '#fff7e6', sw: 8 }));
   return s;
 });
@@ -227,9 +250,22 @@ cut(S('o09'), t => {
 });
 
 // ═════════════ STEWARD CHALLENGE ═════════════
+// the Old Oak after Act Two: Grandpa's fence (gaps until Felix brings the sticks back), the leaf pile, Sammy's swing
+function p2oakDress(t, o = {}) {
+  const th = 2.5 * Math.sin(t * 1.3) + (o.sway || 0), r = th * Math.PI / 180;
+  const L = [P2SW.lx + P2SW.L * Math.sin(r), P2SW.ly + P2SW.L * Math.cos(r)], R = [P2SW.rx + P2SW.R * Math.sin(r), P2SW.ry + P2SW.R * Math.cos(r)];
+  return { back: p2garden(o.miss || P2F.gaps) + (o.noPile ? '' : p2leafPile(t, P2SW.pile[0], P2SW.pile[1], 1)), swing: o.noSwing ? '' : p2homeSwing(L, R, [1, 1]), L, R };
+}
+// the ENTRUSTED TO ME label Benny slaps on Grandpa's shell
+function p2label(x, y, k = 1, rot = -8) {
+  const P = STYLE.PAL;
+  return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${f2(k)})"><path d="M-114 -48H114V48H-114Z" fill="${P.barkDk}" opacity=".18" transform="translate(4 5)"/><path d="M-114 -48H114V48H-114Z" fill="${P.milk}"/><path d="M-114 -48H114V-39H-114Z" fill="${P.coral}"/><path d="M-114 37H114V48H-114Z" fill="${P.paper2}"/>` +
+    `<text x="0" y="-4" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="36" fill="${P.vermDk}">ENTRUSTED</text><text x="0" y="31" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="36" fill="${P.inkSoft}">TO ME</text></g>`;
+}
 function chalCast(t) {
   let s = '';
-  const ch = ['hazel', 'benny', 'sammy'];
+  const D = p2oakDress(t);
+  s += D.back + D.swing;
   const cast = { hazel: 760, benny: 1060, sammy: 1340 };
   const lm = lookMap(t, cast);
   s += A('hazel', t, { x: 760, y: 935, s: 1.0, pose: t > S('k03') && t < En('k03') ? 'stickers' : 'clip', look: lm.hazel, mood: 'happy' });
@@ -238,6 +274,35 @@ function chalCast(t) {
   s += A('sammy', t, { x: 1340, y: 935, s: 1.05, f: -1, pose: 'stand', look: lm.sammy, mood: t > S('k04') ? 'excited' : 'happy', tagOnBeak: tagB ? 1 : 0 });
   if (tagS) s += godTag(1330, 830, .5, 14, { op: 1 });
   return s;
+}
+// k05–k09: Benny labels Grandpa. "Well then, son... you'd better carry me home." Benny heaves; Grandpa doesn't budge.
+const P2GK = { gx: 430, gy: 935, gs: .8, bx: 178, lab: [292, 806] };
+function p2chalEnd(t) {
+  const tag = p2sx('k05', 'tag', 0, .33), st = [p2sx('k08', 'strain', 0, .1), p2sx('k08', 'strain', 1, .5)];
+  const D = p2oakDress(t);
+  let s = D.back + D.swing;
+  // Hazel and Sammy watch from the right
+  s += A('hazel', t, { x: 1010, y: 935, s: 1.0, f: -1, pose: 'clip', mood: t > S('k08') ? 'smug' : 'happy', look: [-1, 0] });
+  s += A('sammy', t, { x: 1190, y: 935, s: 1.05, f: -1, pose: 'stand', look: [-1, -.1], mood: t > S('k09') ? 'joy' : t > S('k07') ? 'excited' : 'happy', tagOnBeak: 1 }) + godTag(1180, 830, .5, 14, { op: 1 });
+  // Grandpa: turns his head slowly to read the label on his back, then the twinkle
+  let gl = [1, 0], hdx = 0, lid, brow = 0, happy = false, closed = false;
+  if (t > tag + .2 && t < S('k07')) { const u = Ease.io(clamp((t - tag - .4) / 1.6)); gl = [lerp(1, -1, u), lerp(0, .35, u)]; hdx = -26 * u; lid = .3 * u; }
+  if (t > S('k07') - .1 && t < S('k08')) { gl = [-1, .1]; hdx = -14; brow = t > p2ph('k07', 1, .4) ? .6 : 0; }
+  if (t > S('k08')) { happy = true; gl = [1, 0]; }
+  s += A('grandpa', t, { x: P2GK.gx, y: P2GK.gy, s: P2GK.gs, look: gl, headDx: hdx, lid, browLift: brow, happy, closed });
+  if (t > tag - .02) { const k = popScale(clamp((t - tag) / .25)); s += p2label(P2GK.lab[0], P2GK.lab[1], .72 * k + .001, -10); if (t - tag < .4) s += FX.star(P2GK.lab[0] + 40, P2GK.lab[1] - 30, 12 * (1 - (t - tag) / .4), 1); }
+  // Benny
+  let bx, by = 940, f = 1, pose = 'idle', mood = 'happy', look = [.6, 0], rot = 0, fog = 0, sweat = '';
+  if (t < tag) { const u = Ease.out(clamp((t - S('k05')) / .45)); bx = lerp(1500, P2GK.bx, u); pose = u < 1 ? 'excited' : 'reach'; mood = 'determined'; if (u < 1) sweat += p2speed(bx + 60, 800, -1, 0, 120, 1 - u, 3); }
+  else if (t < S('k08')) { bx = P2GK.bx; pose = t < tag + .35 ? 'reach' : 'idle'; mood = t > S('k06') ? 'cocky' : 'happy'; look = t > S('k07') ? [.8, -.2] : [.5, -.3]; if (t > S('k07') + .3) mood = 'surprised'; }
+  else if (t < S('k09')) {
+    const a = t - S('k08'), heave = Math.max(p2hump(t, st[0] - .05, st[0] + .7), p2hump(t, st[1] - .05, st[1] + .8));
+    bx = P2GK.bx - 6 + Math.sin(t * 40) * 3 * heave; pose = 'reach'; mood = 'determined'; rot = 14 + heave * 10; fog = clamp(a / 1.6); look = [1, 0];
+    sweat += p2sweat(bx - 30, 660 + (a * 60) % 40, .9, heave) + p2sweat(bx + 44, 650 + (a * 50 + 20) % 40, .8, heave * .8);
+  } else { bx = P2GK.bx - 20; pose = 'flop'; mood = 'flop'; fog = 1; look = [0, 0]; }
+  s += A('benny', t, { x: bx, y: by, s: .95, f, pose, mood, look, rot });
+  if (fog > 0 && pose !== 'flop') s += `<g transform="translate(${f1(bx)} ${by}) rotate(${f2(rot)}) scale(.95)">${p2lensFog(fog, p2bennyDy(t, pose))}</g>`;
+  return s + sweat;
 }
 trans(S('k00'), 'leaf', 1.1, { seed: 12 });
 cut(S('k00'), t => {
@@ -278,6 +343,8 @@ cut(S('k03'), t => {
   return s + '</g>';
 });
 cut(S('k04'), t => oakScene(t, camKF(t, [[S('k04'), [1300, 760, 2.0]], [En('k04'), [1320, 770, 2.15]]]), chalCast(t), { rays: .4 }));
+cut(S('k05'), t => oakScene(t, camKF(t, [[S('k05'), [760, 780, 1.4]], [S('k08'), [740, 785, 1.48]]]), p2chalEnd(t), { rays: .4 }));
+cut(S('k08'), t => oakScene(t, camKF(t, [[S('k08'), [520, 800, 1.6]], [En('k09') + .5, [510, 805, 1.68]]]), p2chalEnd(t), { rays: .4 }));
 
 // ═════════════ SEED RECAP ═════════════
 const RQ = [
@@ -462,7 +529,7 @@ cut(Wq('n01', 'fox', .42) - .15, t => {
   let inner = PROP.press(SQ.cartX, SQ.cartY, SQ.cartS, st);
   inner += A('felix', t, { x: SQ.cartX - 360, y: 1010, s: 1.05, pose: 'present', mood: 'sly', toothGlint: .6, look: [.5, -.2] });
   const c = camKF(t, [[TZ.g2() - .15, [1360, 720, 1.18]], [TZ.g3(), [1380, 700, 1.27]]], Ease.sine);
-  return teaseFrame(t, squareScene(t, c, inner, { noCart: true }), TZ.g2() - .15) + nextBanner(t);
+  return teaseFrame(t, squareScene(t, c, inner, { noCart: true, grade: true }), TZ.g2() - .15) + nextBanner(t);
 });
 // 3) "...and a very serious goose!" then the HONK
 function gooseShot(t, honk) {
@@ -471,13 +538,27 @@ function gooseShot(t, honk) {
 }
 cut(Wq('n01', 'and', .68) - .1, t => {
   const c = camKF(t, [[TZ.g3() - .1, [910, 790, 1.4]], [En('n01'), [905, 770, 1.52]]], Ease.sine);
-  return teaseFrame(t, squareScene(t, c, gooseShot(t, false), { noCart: true }), TZ.g3() - .1) + nextBanner(t);
+  return teaseFrame(t, squareScene(t, c, gooseShot(t, false), { noCart: true, grade: true }), TZ.g3() - .1) + nextBanner(t);
 });
 cut(S('n02'), t => {
   const lt = t - S('n02'), honk = lt < .9;
   const sk = shake(t, S('n02'), 7, .45);
   const c = camKF(t, [[S('n02'), [910, 740, 1.55]], [En('n02'), [910, 750, 1.66]]], Ease.sine);
-  return teaseFrame(t, `<g transform="translate(${f1(sk[0])} ${f1(sk[1])})">${squareScene(t, c, gooseShot(t, honk), { noCart: true })}</g>`, S('n02') - 1) + nextBanner(t);
+  return teaseFrame(t, `<g transform="translate(${f1(sk[0])} ${f1(sk[1])})">${squareScene(t, c, gooseShot(t, honk), { noCart: true, grade: true })}</g>`, S('n02') - 1) + nextBanner(t);
+});
+// 3b) n02a: "Will Little Oak fall for Felix's Fox Bucks?!" — Fox Bucks rain on the square; Sammy looks up, beak open
+cut(S('n02a'), t => {
+  const lt = t - S('n02a');
+  let inner = PROP.press(SQ.cartX, SQ.cartY, SQ.cartS, { state: 'run', t, placard: true });
+  inner += A('felix', t, { x: SQ.cartX - 360, y: 1010, s: 1.05, pose: 'present', mood: 'sly', toothGlint: .6, look: [-.6, -.2] });
+  for (let i = 0; i < 16; i++) { const a = (lt + i * .41) % 3.4, x = 560 + (i * 191) % 940 + Math.sin(a * 2 + i) * 40, y = 120 + a * 290; if (y < 980) inner += foxBuck(x, y, .5, Math.sin(a * 3 + i) * 28); }
+  const c = camKF(t, [[S('n02a'), [1180, 680, 1.1]], [En('n02a'), [1160, 670, 1.16]]], Ease.sine);
+  let sv = squareScene(t, c, inner, { noCart: true, grade: true });
+  const end = p2pe('n02a', 0, .95);
+  sv += A('sammy', t, { x: 520, y: 1110, s: 1.9, pose: 'stand', mood: t > end - .9 ? 'worried' : 'wonder', look: [.6, -1], wingA: t > end - .9 ? 100 : undefined, tilt: -6 });
+  const q = pop(t, end - .7, .4);
+  if (q > 0 && STYLE_V2) sv += `<g transform="translate(790 500) scale(${f2(popScale(q))}) rotate(8)">${V2K.word(0, 0, '?!', { size: 150, depth: 10, rim: V2K.PAL.milk })}</g>`;
+  return teaseFrame(t, sv, S('n02a')) + nextBanner(t);
 });
 // 4) the title: What Is Money, Anyway?  (Episode 2)
 trans(S('n03'), 'dip', .5, { col: '#fff4d6' });
@@ -493,7 +574,8 @@ cut(S('n03'), t => {
 
 // ═════════════ GROWN-UPS' MOMENT (golden evening) ═════════════
 function eveCast(t, o = {}) {
-  let s = '';
+  const D = p2oakDress(t);
+  let s = D.back + D.swing;
   s += A('grandpa', t, { x: 700, y: 935, s: .95, look: o.look || [.15, .05], smile: true, lid: .3 });
   if (!o.noKids) {
     s += A('hazel', t, { x: 1250, y: 940, s: .9, f: -1, pose: 'book', mood: 'happy', look: [-.4, 0] });
@@ -530,14 +612,184 @@ cut(S('e08'), t => {
   return s;
 });
 
+// ═════════════ SUNSET SURPRISE (x00–x09) ═════════════
+// Felix tiptoes back with the fence sticks and plants them, one per clack, muttering; tries Sammy's swing, hums the
+// memory verse off-key, catches us watching ("It's on loan."); Grandpa takes his shortcut: into a knothole, down the
+// root-slide ("Wheeeee!"), up beside the swing with his tea. Felix tumbles into the leaves. "Evening, Felix. ...Shortcut."
+let _p2k3 = null;
+function p2K3() {
+  if (_p2k3) return _p2k3;
+  const c1 = p2sx('x00', 'clack', 0, .44), c2 = p2sx('x00', 'clack', 1, .75);
+  return (_p2k3 = {
+    tip: p2sx('x00', 'e1_tiptoe', 0, .06), plant: [c1, c2, p2ph('x01', 0, .02) + .45, p2ph('x01', 1, .45) + .35, p2ph('x01', 2, .75) + .3],
+    spin: p2sx('x02', 'spin_swing', 0, .5), freeze: p2sx('x04', 'freeze', 0, .1), thud: p2sx('x06', 'thud', 0, .2),
+    slide: p2sx('x07', 'e1_slide_down', 0, 0), pop: p2sx('x08', 'pop', 0, .12), rustle: p2sx('x08', 'e1_rustle', 0, .44),
+  });
+}
+const P2X = { knot: [936, 930], exitX: 1150, gx: 1090 };
+// the swing under Felix: still until he sits, swinging, frozen mid-air when he sees us, then on again
+function p2xSwingTh(t, K) {
+  if (t < K.spin) return 2 * Math.sin(t * 1.3);
+  const A = 17 * Ease.out(clamp((t - K.spin) / 1.5)), th = A * Math.sin(Math.PI * .9 * (t - K.spin));
+  if (t < K.freeze) return th;
+  const thF = 17 * Math.sin(Math.PI * .9 * (K.freeze - K.spin)), un = p2pe('x05', 1, .9) + .35;
+  if (t < un) return thF;
+  const decay = t > K.rustle ? Math.exp(-(t - K.rustle) * .5) : 1;
+  return thF * Math.cos(Math.PI * .9 * (t - un)) * decay * (t > En('x09') ? Math.exp(-(t - En('x09')) * .4) : 1) + (t > En('x09') ? 2 * Math.sin(t * 1.3) * clamp(t - En('x09')) : 0);
+}
+function p2xSwing(t, K) {
+  const th = p2xSwingTh(t, K), r = th * Math.PI / 180;
+  const L = [P2SW.lx + P2SW.L * Math.sin(r), P2SW.ly + P2SW.L * Math.cos(r)], R = [P2SW.rx + P2SW.R * Math.sin(r), P2SW.ry + P2SW.R * Math.cos(r)];
+  return { th, L, R, c: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2] };
+}
+// a knothole at the foot of the Old Oak (his shortcut's door), and the root hole it comes out of by the swing
+const p2knothole = (x, y, k = 1) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(k)})"><path d="M-52 4C-56 -40 -34 -76 0 -78C34 -76 56 -40 52 4Z" fill="${STYLE.PAL.barkDk}"/><path d="M-40 4C-42 -30 -26 -60 0 -62C26 -60 42 -30 40 4Z" fill="#2b1a14"/><path d="M-52 4C-56 -40 -34 -76 0 -78L-2 -64C-28 -60 -42 -32 -40 4Z" fill="${STYLE.PAL.bark}"/></g>`;
+function p2rootHole(x, y, k = 1, open = 1) {
+  if (open <= 0) return '';
+  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f2(k * open)} ${f2(k)})"><ellipse rx="150" ry="24" fill="${STYLE.PAL.woodDk}"/><ellipse cy="2" rx="128" ry="17" fill="#2b1a14"/>${[-130, -70, 0, 70, 130].map((dx, i) => `<ellipse cx="${dx}" cy="${-14 + (i % 2) * 4}" rx="22" ry="10" fill="${i % 2 ? STYLE.PAL.wood : STYLE.PAL.woodLit}"/>`).join('')}</g>`;
+}
+// the cutaway: a cross-section of the ground under the Old Oak with the spiral root-slide (path shared with Grandpa)
+function p2slidePt(u) {
+  if (u < .62) { const v = u / .62, a = v * Math.PI * 2 * 2.25; return [700 + Math.sin(a) * 190 * (1 - v * .15), 380 + v * 420 + Math.sin(a + Math.PI / 2) * 38]; }
+  const v = (u - .62) / .38, P0 = p2slidePt(.6199), P1 = [1050, 1010], P2 = [1620, 360];
+  return [(1 - v) * (1 - v) * P0[0] + 2 * v * (1 - v) * P1[0] + v * v * P2[0], (1 - v) * (1 - v) * P0[1] + 2 * v * (1 - v) * P1[1] + v * v * P2[1]];
+}
+definePlate('p2_slide_cut', { x: 0, y: 0, w: 1920, h: 1080 }, () => {
+  const P = STYLE.PAL, dk = STYLE.dk, lit = STYLE.lit;
+  let s = `<rect width="1920" height="360" fill="#f3b98a"/><rect y="150" width="1920" height="210" fill="#f6cf98"/><circle cx="1500" cy="250" r="90" fill="#fbe3a6"/>`;
+  // the soil in calm, greyed earth tones, so the honey slide is the one bright thing down here
+  const soil = ['#ad9078', '#9c8069', '#8a705c'];
+  s += `<rect y="360" width="1920" height="720" fill="${soil[0]}"/><rect y="560" width="1920" height="520" fill="${soil[1]}"/><rect y="820" width="1920" height="260" fill="${soil[2]}"/>`;
+  for (let i = 0; i < 40; i++) { const x = (i * 211) % 1920, y = 400 + (i * 137) % 640; s += `<ellipse cx="${x}" cy="${y}" rx="${10 + i % 4 * 5}" ry="${6 + i % 3 * 3}" fill="${i % 2 ? dk(soil[1], .16) : lit(soil[0], .12)}" opacity=".7"/>`; }
+  // the roots, spreading under the ground
+  for (const [x1, y1, x2, y2, x3, y3, w] of [[640, 360, 420, 520, 200, 700, 46], [760, 360, 900, 600, 860, 900, 40], [560, 380, 300, 460, 60, 520, 30], [820, 370, 1200, 470, 1500, 640, 34], [700, 380, 620, 700, 700, 1000, 30]]) s += `<path d="M${x1} ${y1}Q${x2} ${y2} ${x3} ${y3}" stroke="${P.woodDk}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="M${x1 - 4} ${y1}Q${x2 - 4} ${y2 - 6} ${x3 - 4} ${y3}" stroke="${P.wood}" stroke-width="${w * .35}" fill="none" stroke-linecap="round"/>`;
+  // grass line and the foot of the trunk (cut away), the swing's ground on the right
+  s += `<path d="M0 352H1920V372H0Z" fill="${P.moss}"/><path d="M0 346H1920V356H0Z" fill="${P.sage}"/>`;
+  s += `<path d="M420 360C460 220 480 60 470 -20H980C970 60 990 220 1040 360Z" fill="${P.wood}"/><path d="M800 360C800 200 790 60 800 -20H980C970 60 990 220 1040 360Z" fill="${P.woodDk}"/><path d="M470 -20H560C552 120 560 260 540 360H420C460 220 480 60 470 -20Z" fill="${P.woodLit}"/>`;
+  for (let i = 0; i < 6; i++) s += `<path d="M${520 + i * 80} 0C${510 + i * 80} 120 ${530 + i * 80} 240 ${520 + i * 80} 340" stroke="${dk(P.wood, .16)}" stroke-width="5" fill="none" opacity=".6"/>`;
+  s += `<path d="M560 360C560 300 600 262 640 262C680 262 720 300 720 360Z" fill="#2b1a14"/>`;
+  // the slide: a polished honey tube with a lit rim
+  let d = ''; for (let i = 0; i <= 160; i++) { const [x, y] = p2slidePt(i / 160); d += (i ? 'L' : 'M') + f1(x) + ' ' + f1(y); }
+  s += `<path d="${d}" stroke="${P.ochreDk}" stroke-width="64" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${P.honey}" stroke-width="48" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${P.honeyLit}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-6 -8)" opacity=".8"/>`;
+  s += `<path d="M1540 360C1540 320 1580 300 1620 300C1660 300 1700 320 1700 360Z" fill="#2b1a14"/>`;
+  // the swing's strings coming down into the top right (where he comes out)
+  s += `<path d="M1760 -10V250M1880 -10V250" stroke="#a58a58" stroke-width="5"/><path d="M1740 252H1900V266H1740Z" fill="${P.greyL}"/>`;
+  return s;
+}, 1.0);
+function p2slideFrame(t) {
+  const t0 = S('x07') - .2, t1 = S('x08') + .12, u = clamp((t - t0) / (t1 - t0)), v = Ease.in(u) * .85 + u * .15;
+  const [x, y] = p2slidePt(v), [x2, y2] = p2slidePt(Math.min(1, v + .01)), ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+  let s = P('p2_slide_cut');
+  s += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f2(ang)})">` + A('grandpa', t, { x: -92, y: 46, s: .46, happy: true, headRot: -10 }) + `</g>`;
+  s += p2speed(x, y, Math.cos(ang * Math.PI / 180), Math.sin(ang * Math.PI / 180), 90, 1, 3);
+  return s;
+}
+// Felix sitting on the swing (his rig only stands): the body is clipped at the seat, the legs dangle over its front
+// edge and kick with the swing. Local frame: origin on the seat top, y down.
+function p2felixSit(t, fo, kick = 0) {
+  const id = uid('p2fs'), sh = 'M-18 6Q-20 -4 -8 -7Q8 -9 16 -2Q20 2 18 6Z';
+  const leg = (hx, kx, col, w) => { const ax = kx - 4 - kick, ay = 60; return `<path d="M${hx} -5L${kx} 0L${f1(ax)} ${ay}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(${f1(ax - 8)} ${ay + 5}) scale(-1 1) rotate(${f2(-kick * 1.2)})"><path d="${sh}" fill="#33241f"/><path d="M-16 -1Q-14 -6 -6 -6.5Q4 -7.5 10 -4Q2 -4.5 -6 -3.5Q-12 -3 -16 -1Z" fill="#54403a"/></g>`; };
+  return leg(8, -24, '#45291d', 12) + `<clipPath id="${id}"><path d="M-200 -400H200V3H-200Z"/></clipPath><g clip-path="url(#${id})">${A('felix', t, { ...fo, x: 0, y: 77, s: .95, f: -1, rot: 0 })}</g>` + leg(-10, -44, '#553828', 13);
+}
+// Felix with the fence sticks (the ones he has not planted yet are in his arms)
+function p2sunsetCast(t, o = {}) {
+  const K = p2K3(), pl = K.plant;
+  let planted = 0; for (const tp of pl) if (t >= tp) planted++;
+  const miss = P2F.gaps.slice(planted);
+  const D = p2oakDress(t, { miss, noSwing: true, noPile: true });
+  let s = D.back;
+  let felixBack = '', felixFront = '', pileOver = '';
+  // the knothole and the root hole
+  s += p2knothole(P2X.knot[0], P2X.knot[1], 1);
+  const holeOpen = t > K.pop - .25 ? clamp((t - K.pop + .25) / .2) : 0;
+  s += p2rootHole(P2X.exitX, 942, .8, holeOpen);
+  // the swing
+  const sw = p2xSwing(t, K);
+  s += p2homeSwing(sw.L, sw.R, [1, 1]);
+  // Grandpa: steps into the knothole (x06), pops out of the root hole by the swing (x08)
+  if (t > S('x06') - .5 && t < S('x07')) {
+    const a = t - K.thud;
+    if (a < 0) s += A('grandpa', t, { x: 600, y: 935, s: .8, look: [0, 0], smile: true, lid: .25 });
+    else if (a < .35) { const id = uid('p2kh'), u = a / .35; s += `<clipPath id="${id}"><path d="M${P2X.knot[0] - 40} ${P2X.knot[1] + 4}C${P2X.knot[0] - 42} ${P2X.knot[1] - 30} ${P2X.knot[0] - 26} ${P2X.knot[1] - 60} ${P2X.knot[0]} ${P2X.knot[1] - 62}C${P2X.knot[0] + 26} ${P2X.knot[1] - 60} ${P2X.knot[0] + 42} ${P2X.knot[1] - 30} ${P2X.knot[0] + 40} ${P2X.knot[1] + 4}Z"/></clipPath><g clip-path="url(#${id})">${A('grandpa', t, { x: lerp(700, P2X.knot[0] - 150, u), y: 935 + u * 120, s: lerp(.5, .2, u), happy: true })}</g>`; }
+    if (a > 0 && a < .9) s += FX.dust(t, K.thud, P2X.knot[0], P2X.knot[1], 5, 95);
+  }
+  let gStand = '';
+  if (t > K.pop - .12) {
+    const u = clamp((t - K.pop + .12) / .3), hop = u < 1 ? -Math.sin(u * Math.PI) * 60 : 0, id = uid('p2gp');
+    const sip = t > p2ph('x09', 1, .7) - .1 && t < p2pe('x09', 1, .95) + .45, held = typeof FUNA !== 'undefined' && FUNA.teacup ? FUNA.teacup(t) : p2teacup(0, 0);
+    const g = A('grandpa', t, { x: P2X.gx, y: lerp(1120, 935, Ease.out(u)) + hop, s: .8, pose: 'hold', holding: held, reach: sip ? 1.3 : .92, look: t > S('x09') - .2 ? [1, .1] : [0, 0], smile: true, lid: sip ? .9 : .28, bow: sip ? .12 : 0 });
+    gStand = u < 1 ? `<clipPath id="${id}"><path d="M0 0H1920V942H0Z"/></clipPath><g clip-path="url(#${id})">${g}</g>` : g;
+    if (t - K.pop < .8 && t > K.pop) s += FX.dust(t, K.pop, P2X.exitX, 940, 6, 97);
+  }
+  // Felix
+  let fx = 2250, fy = 905, f = -1, pose = 'chase', mood = 'sly', look = [-.6, 0], tilt = 0, hat = 0, rot = 0, blink, ft = t * .45, holdN = 5 - planted, seat = false;
+  if (t < S('x02')) {
+    const keys = [[S('x00'), 2260]]; pl.forEach((tp, i) => { keys.push([tp - .42, p2gapX(P2F.gaps[i]) + 34]); keys.push([tp + .12, p2gapX(P2F.gaps[i]) + 34]); });
+    fx = kf(t, keys.map(([a, b]) => [a, [b]]))[0];
+    const moving = !pl.some(tp => t > tp - .42 && t < tp + .12);
+    pose = moving ? 'chase' : 'lean'; fy = 905 - (moving ? Math.abs(Math.sin(t * 4.2)) * 12 : 0); mood = t > S('x01') ? (t > p2ph('x01', 2, .75) ? 'oops' : 'sly') : 'sly';
+    look = moving ? [-.7, .2] : [-.5, .6];
+    if (t > p2ph('x01', 2, .75) - .05 && t < En('x01')) { look = [0, 0]; tilt = -8; }
+  } else if (t < K.spin - .15) {
+    const a = t - S('x02'); fx = p2gapX(P2F.gaps[4]) + 34; pose = 'idle'; mood = 'sly'; holdN = 0;
+    if (a < .25) look = [-1, .2]; else if (a < .45) { look = [0, 0]; mood = 'shock'; } else if (a < .6) look = [-1, .2]; else if (a < .8) look = [-1, 0]; else if (a < 1.0) { look = [1, 0]; }
+    const hop0 = K.spin - .75; if (t > hop0) { const u = clamp((t - hop0) / .6); fx = lerp(fx, sw.c[0], Ease.io(u)); fy = lerp(905, sw.c[1] + 75, u) - Math.sin(u * Math.PI) * 70; pose = 'chase'; ft = t; }
+  } else seat = true;
+  if (seat && t < K.rustle) {
+    holdN = 0; fx = sw.c[0] + 4; fy = sw.c[1] - 2; pose = 'shrug'; rot = -sw.th * .25; mood = 'happy'; look = [-.4, -.2];
+    if (t > S('x03') && t < En('x03') + .2) { blink = 1; tilt = Math.sin(t * 3) * 5; }
+    if (t > K.freeze - .05 && t < S('x06')) { blink = 0; look = [0, 0]; mood = 'shock'; tilt = 0; hat = t < S('x05') ? .4 : 0; }
+    if (t > S('x05') && t < S('x06')) { mood = t > p2ph('x05', 1, .55) - .1 ? 'smug' : 'oops'; hat = t > p2ph('x05', 1, .55) ? .8 : 0; look = t > p2ph('x05', 1, .55) ? [-1, -.3] : [0, 0]; }
+    if (t > K.pop - .05) { mood = 'shock'; look = [-1, 0]; hat = .7; fy -= p2hump(t, K.pop, K.pop + .35) * 30; }
+  }
+  if (t >= K.rustle - .3 && seat) {
+    if (t < K.rustle) { /* still on the seat (startled) */ }
+    else if (t < K.rustle + .45) {
+      const u = (t - K.rustle) / .45, x0 = sw.c[0] + 4, y0 = sw.c[1] + 75;
+      fx = lerp(x0, P2SW.pile[0] + 10, u); fy = lerp(y0, 930, u) - Math.sin(u * Math.PI) * 90; rot = u * 200; pose = 'shrug'; mood = 'shock'; hat = 1;
+    } else {
+      // in the leaves: legs up, then he sits up, dazed, a leaf on his hat
+      const up = clamp((t - (S('x09') + .2)) / .4), id = uid('p2fl');
+      if (up <= 0) { pileOver = `<clipPath id="${id}"><path d="M1500 0H2100V${P2SW.pile[1] - 30}H1500Z"/></clipPath><g clip-path="url(#${id})">${A('felix', t, { x: P2SW.pile[0] + 10, y: 846, s: .95, f: -1, rot: 190 + Math.sin(t * 14) * 6, pose: 'chase', mood: 'shock', t: t * 1.6 })}</g>`; fx = null; }
+      else { fx = P2SW.pile[0] + 8; fy = lerp(1060, 990, Ease.out(up)); pose = 'idle'; mood = 'oops'; hat = .6; blink = .45; look = [-1, -.1]; rot = -6; }
+    }
+  }
+  if (fx !== null) {
+    const sitting = seat && t < K.rustle;
+    const fl = sitting ? `<g transform="translate(${f1(fx)} ${f1(fy)}) rotate(${f2(rot)})">${p2felixSit(t, { pose, mood, look, tilt, hatTip: hat, blink, t: ft }, t > K.freeze - .05 && t < p2pe('x05', 1, .9) + .35 ? 0 : -sw.th * .45)}</g>` : A('felix', t, { x: fx, y: fy, s: .95, f, pose, mood, look, tilt, hatTip: hat, blink, rot, t: ft });
+    let arm = '';
+    if (holdN > 0) { for (let i = 0; i < holdN; i++) arm += p2fs(fx - 18 + i * 5, fy - 124 - i * 3, -28 + i * 6, P2F.gaps[planted + i], { k: .92 }); }
+    const inPile = t > K.rustle + .45;
+    const id = uid('p2fc');
+    const body = inPile ? `<clipPath id="${id}"><path d="M1500 0H2100V${P2SW.pile[1] - 24}H1500Z"/></clipPath><g clip-path="url(#${id})">${fl}</g>` : fl + arm;
+    if (t < S('x02') || inPile) felixBack = body; else felixFront = body;
+    if (inPile && t > S('x09') + .5) felixFront += GEO.leaf(fx + 10, fy - 262, .55, 30, STYLE.PAL.coral);
+  }
+  // a stick on its way into the fence (it drops in with a clack)
+  pl.forEach((tp, i) => { const a = t - (tp - .28); if (a > 0 && a < .28) { const x = p2gapX(P2F.gaps[i]); s += p2fs(x, lerp(724, P2F.y - 64, Ease.in(a / .28)), lerp(-24, 0, a / .28), P2F.gaps[i]); } if (t > tp && t < tp + .5) s += FX.star(p2gapX(P2F.gaps[i]), 780, 8 * (1 - (t - tp) / .5), 1); });
+  // humming: wobbly notes
+  if (t > S('x03') && t < En('x03') + 1.5) s += p2sourNotes(t, S('x03') + .1, En('x03'), sw.c[0] - 60, sw.c[1] - 180, -1);
+  s += felixBack + p2leafPile(t, P2SW.pile[0], P2SW.pile[1], 1, t > K.rustle + .4 ? t - K.rustle - .4 : -1) + pileOver + felixFront + gStand;
+  return s;
+}
+trans(S('x00'), 'leaf', 1.1, { seed: 24 });
+function p2sun(t, c) { return oakScene(t, c, p2sunsetCast(t), { ev: 1, rays: .9 }); }
+cut(S('x00'), t => p2sun(t, camKF(t, [[S('x00'), [1820, 800, 1.45]], [S('x02'), [1760, 800, 1.5]]])));
+cut(S('x02'), t => p2sun(t, camKF(t, [[S('x02'), [1600, 770, 1.45]], [S('x04'), [1560, 760, 1.55]]])));
+cut(S('x04'), t => p2sun(t, camKF(t, [[S('x04'), [1490, 730, 2.1]], [S('x06'), [1490, 730, 2.2]]])));
+cut(S('x06'), t => p2sun(t, camKF(t, [[S('x06'), [800, 790, 1.7]], [S('x07'), [830, 800, 1.8]]])));
+cut(S('x07') - .2, t => p2slideFrame(t));
+cut(S('x08') + .12, t => p2sun(t, camKF(t, [[S('x08'), [1440, 790, 1.4]], [S('x09'), [1450, 790, 1.42]]])));
+cut(S('x09'), t => p2sun(t, camKF(t, [[S('x09'), [1470, 800, 1.55]], [S('z00'), [1480, 800, 1.6]]])));
+
 // ═════════════ END: sunset pullback, logo ═════════════
 cut(S('z00'), t => {
   const lt = t - S('z00');
-  const c = camKF(lt, [[0, [760, 620, 2.2]], [4.2, [960, 420, .78]]], Ease.io);
-  let s = oakScene(t, c, eveCast(t), { ev: 1, rays: 1 });
+  const c = camKF(lt, [[0, [1480, 800, 1.6]], [4.2, [960, 420, .78]]], Ease.io);
+  let s = oakScene(t, c, p2sunsetCast(t), { ev: 1, rays: 1 });
   const lg = pop(t, S('z00') + 3.6, .9);
   if (lg > 0) {
-    s += `<rect width="1920" height="1080" fill="#2a1408" opacity="${f2(lg * .55)}"/>`;
+    s += `<rect width="1920" height="1080" fill="#2e2219" opacity="${f2(lg * .55)}"/>`;
     s += `<g transform="translate(960 420) scale(${f2(popScale(lg))})">`;
  // oak-leaf emblem (style 2: an ochre seal with a flat two-tone oak leaf; the wordmark printed like the title card)
     if (STYLE_V2) {
